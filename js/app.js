@@ -1,0 +1,511 @@
+/* Vice City Almanac · app.js
+ *
+ * The core: hash router, shell wiring, sheets, toasts and one delegated
+ * event listener per event type. Loaded last. Views register themselves
+ * with VCA.route() before this file boots the first render.
+ *
+ * See blueprint/03-frontend-contract.md.
+ */
+(function () {
+  'use strict';
+
+  var VCA = (window.VCA = window.VCA || {});
+  var doc = document;
+  var SITE = 'Vice City Almanac';
+
+  /* ---------- registries (views call these while loading) ---------- */
+
+  // VCA.route and VCA.act are defined in store.js so views can register
+  // while loading; this file only reads what they registered.
+  var routes = VCA._routes;
+  var acts = VCA._acts;
+
+  /* ---------- reading the address ---------- */
+
+  function safeDecode(s) {
+    try { return decodeURIComponent(s); } catch (err) { return s; }
+  }
+
+  function parseHash(hash) {
+    var h = (hash || '').replace(/^#/, '');
+    if (!h || h.charAt(0) !== '/') h = '/';
+    var qi = h.indexOf('?');
+    var path = qi < 0 ? h : h.slice(0, qi);
+    var query = {};
+    if (qi >= 0) {
+      h.slice(qi + 1).split('&').forEach(function (pair) {
+        if (!pair) return;
+        var eq = pair.indexOf('=');
+        var k = safeDecode(eq < 0 ? pair : pair.slice(0, eq));
+        var v = eq < 0 ? '' : safeDecode(pair.slice(eq + 1).replace(/\+/g, ' '));
+        query[k] = v;
+      });
+    }
+    return { path: path.length > 1 ? path.replace(/\/+$/, '') : path, query: query };
+  }
+
+  function buildHash(path, query) {
+    var parts = [];
+    Object.keys(query || {}).forEach(function (k) {
+      var v = query[k];
+      if (v === null || v === undefined || v === '') return;
+      parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+    });
+    return '#' + path + (parts.length ? '?' + parts.join('&') : '');
+  }
+
+  function match(path) {
+    for (var i = 0; i < routes.length; i++) {
+      var m = routes[i].regex.exec(path);
+      if (!m) continue;
+      var params = {};
+      routes[i].keys.forEach(function (k, j) { params[k] = m[j + 1] === undefined ? null : safeDecode(m[j + 1]); });
+      return { route: routes[i], params: params };
+    }
+    return null;
+  }
+
+  /* ---------- which dock place a path belongs to ---------- */
+
+  var NAV = [
+    ['today', ['/', '/start']],
+    ['search', ['/search']],
+    ['track', ['/track', '/before', '/catch-up', '/chapter']],
+    ['you', ['/me']],
+    ['browse', ['/browse', '/e', '/c', '/topic', '/glossary', '/guides', '/pulse', '/disputes', '/changes', '/patches', '/sources', '/lab', '/about']]
+  ];
+
+  function navPlace(path) {
+    for (var i = 0; i < NAV.length; i++) {
+      var prefixes = NAV[i][1];
+      for (var j = 0; j < prefixes.length; j++) {
+        var p = prefixes[j];
+        if (p === '/' ? path === '/' : (path === p || path.indexOf(p + '/') === 0)) return NAV[i][0];
+      }
+    }
+    return null;
+  }
+
+  /* ---------- rendering ---------- */
+
+  var outlet = null;
+  var current = { path: null, query: {}, hash: null };
+  var scrollMemory = Object.create(null);
+  var navByLink = false;
+  var firstRender = true;
+
+  function fallbackPage(title, message) {
+    var ui = VCA.ui || {};
+    var esc = ui.esc || function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+    var head = ui.pageHead ? ui.pageHead(title, {}) : '<h1>' + esc(title) + '</h1>';
+    var body = ui.empty ? ui.empty('none', message, { action: { label: 'Go to Today', href: '#/' } })
+      : '<p>' + esc(message) + '</p><p><a href="#/">Go to Today</a></p>';
+    return { title: title, html: '<div class="page">' + head + body + '</div>' };
+  }
+
+  function resolve(path, query) {
+    if (!VCA.store || !VCA.store.ready) {
+      return fallbackPage('The knowledge base did not load',
+        'The data file (js/kb.js) is missing or empty. If you are running a local copy, build it with: python tools/build.py');
+    }
+    var m = match(path);
+    if (!m) return fallbackPage('No such page', 'Nothing lives at this address. It may have been renamed.');
+    try {
+      var out = m.route.handler(m.params, query);
+      if (typeof out === 'string') out = { title: '', html: out };
+      if (!out || typeof out.html !== 'string') return fallbackPage('No such page', 'This page had nothing to show.');
+      return out;
+    } catch (err) {
+      if (window.console) console.error(err);
+      return fallbackPage('Something broke on this page',
+        'The page could not be drawn. The rest of the Almanac still works. (' + (err && err.message ? err.message : 'unknown error') + ')');
+    }
+  }
+
+  function render(opts) {
+    opts = opts || {};
+    var parsed = parseHash(window.location.hash);
+    var leaving = current.hash;
+    if (leaving && !opts.keepScroll) scrollMemory[leaving] = window.scrollY;
+
+    // Remember what had focus so a re-render (ticking a box) does not lose it.
+    var focusSel = null;
+    if (opts.keepScroll && doc.activeElement && outlet.contains(doc.activeElement)) {
+      focusSel = focusSelector(doc.activeElement);
+    }
+    var y = window.scrollY;
+
+    var page = resolve(parsed.path, parsed.query);
+    current = { path: parsed.path, query: parsed.query, hash: window.location.hash };
+
+    outlet.innerHTML = page.html;
+    doc.title = page.title ? page.title + ' · ' + SITE : SITE;
+    setNav(navPlace(parsed.path));
+    bindShell();
+
+    if (typeof page.after === 'function') {
+      try { page.after(outlet); } catch (err) { if (window.console) console.error(err); }
+    }
+
+    if (opts.keepScroll) {
+      window.scrollTo(0, y);
+      if (focusSel) {
+        var again = outlet.querySelector(focusSel);
+        if (again) again.focus({ preventScroll: true });
+      }
+    } else if (!navByLink && !firstRender && scrollMemory[current.hash] !== undefined) {
+      window.scrollTo(0, scrollMemory[current.hash]); // back or forward
+    } else {
+      window.scrollTo(0, 0);
+      if (!firstRender) outlet.focus({ preventScroll: true });
+    }
+    navByLink = false;
+    firstRender = false;
+  }
+
+  // A selector that will find "the same" control after the outlet is redrawn.
+  function focusSelector(el) {
+    if (el.id) return '#' + cssEscape(el.id);
+    var d = el.dataset || {};
+    if (!d.act) return null;
+    var sel = '[data-act="' + d.act + '"]';
+    ['item', 'state', 'scope', 'group', 'value', 'key', 'claim'].forEach(function (k) {
+      if (d[k] !== undefined) sel += '[data-' + k + '="' + String(d[k]).replace(/"/g, '\\"') + '"]';
+    });
+    return sel;
+  }
+
+  function cssEscape(s) {
+    return window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
+  }
+
+  VCA.rerender = function (opts) { render(opts || { keepScroll: true }); };
+
+  VCA.go = function (hash, opts) {
+    if (hash.charAt(0) !== '#') hash = '#' + hash;
+    navByLink = true;
+    if (opts && opts.replace) {
+      window.history.replaceState(null, '', hash);
+      render(opts.keepScroll ? { keepScroll: true } : {});
+    } else if (window.location.hash === hash) {
+      render({});
+    } else {
+      window.location.hash = hash; // fires hashchange
+    }
+  };
+
+  VCA.current = function () { return { path: current.path, query: Object.assign({}, current.query) }; };
+
+  // Change query parameters on the current page without adding history.
+  VCA.setQuery = function (patch, opts) {
+    // Start from the live address, not the last render: a view may have
+    // rewritten the query itself (search-as-you-type, "show more").
+    var live = parseHash(window.location.hash);
+    var q = Object.assign({}, live.path === current.path ? live.query : current.query, patch || {});
+    window.history.replaceState(null, '', buildHash(current.path, q));
+    render(opts || { keepScroll: true });
+  };
+
+  /* ---------- the shell: dock, position tile, edition line, theme ---------- */
+
+  function setNav(place) {
+    doc.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === place) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function shortDate(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1] + ' ' + p[0];
+  }
+
+  function shellValues() {
+    var p = VCA.profile.get(), set = VCA.profile.isSet();
+    var chapter = !set ? '–' : p.stage === 'before' ? '0' : p.stage === 'finished' ? '✓' : String(p.chapter);
+    var chapterLabel = !set ? 'Position not set' : p.stage === 'before' ? 'Not started yet'
+      : p.stage === 'finished' ? 'Story finished' : 'Chapter ' + p.chapter + ' of 5';
+    var meta = VCA.store ? VCA.store.meta : {};
+    return {
+      'you-chapter': chapter,
+      'you-chapter-label': chapterLabel,
+      'you-ceiling': '≤' + p.ceiling,
+      'you-ceiling-label': 'Spoilers up to grade ' + p.ceiling,
+      'you-label': chapterLabel + ', spoilers up to grade ' + p.ceiling,
+      'edition': meta.dataAsOf ? 'Edition of ' + shortDate(meta.dataAsOf) : 'Edition not built',
+      'data-as-of': meta.dataAsOf ? shortDate(meta.dataAsOf) : ''
+    };
+  }
+
+  // Any element with data-bind="name" gets its text from here; with
+  // data-bind-label="name" its aria-label. Works in the shell and in views.
+  function bindShell() {
+    var v = shellValues();
+    doc.querySelectorAll('[data-bind]').forEach(function (el) {
+      var k = el.getAttribute('data-bind');
+      if (v[k] !== undefined) el.textContent = v[k];
+    });
+    doc.querySelectorAll('[data-bind-label]').forEach(function (el) {
+      var k = el.getAttribute('data-bind-label');
+      if (v[k] !== undefined) el.setAttribute('aria-label', v[k]);
+    });
+  }
+
+  var systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function applyTheme() {
+    var t = VCA.profile.get().theme;
+    if (t === 'system') t = systemDark && !systemDark.matches ? 'light' : 'dark';
+    doc.documentElement.setAttribute('data-theme', t);
+    doc.documentElement.setAttribute('data-platform', VCA.profile.get().platform);
+  }
+
+  /* ---------- sheet (modal bottom sheet / dialog) ---------- */
+
+  var sheetEl = null, sheetReturn = null, sheetOnClose = null, sheetPushed = false, sheetRedraw = null;
+
+  // After a tick or a peek inside an open sheet, redraw the sheet, not the page.
+  function redrawAfter(el, ev, d) {
+    if (VCA.sheet.isOpen() && VCA.sheet.body() && VCA.sheet.body().contains(el)) {
+      if (sheetRedraw) { sheetRedraw(VCA.sheet.body(), el, d); return; }
+      if (acts['sheet-redraw']) { acts['sheet-redraw'](el, ev, d); return; }
+    }
+    render({ keepScroll: true });
+  }
+
+  function focusable(root) {
+    return Array.prototype.filter.call(
+      root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'),
+      function (el) { return el.offsetParent !== null || el === doc.activeElement; });
+  }
+
+  VCA.sheet = {
+    open: function (opts) {
+      if (!sheetEl) return;
+      opts = opts || {};
+      var title = sheetEl.querySelector('[data-sheet-title]'), body = sheetEl.querySelector('[data-sheet-body]');
+      if (title) title.textContent = opts.title || '';
+      if (body) body.innerHTML = opts.html || '';
+      sheetReturn = doc.activeElement;
+      sheetOnClose = opts.onClose || null;
+      sheetRedraw = opts.redraw || null;
+      sheetEl.hidden = false;
+      // The Back button closes the sheet instead of leaving the page.
+      try { window.history.pushState({ vcaSheet: true }, ''); sheetPushed = true; } catch (err) { sheetPushed = false; }
+      sheetEl.setAttribute('data-open', 'true');
+      doc.documentElement.setAttribute('data-sheet-open', 'true');
+      var first = body ? focusable(body)[0] : null;
+      (first || sheetEl.querySelector('[data-act="sheet-close"]') || sheetEl).focus({ preventScroll: true });
+    },
+    close: function (fromHistory) {
+      if (!sheetEl || sheetEl.hidden) return;
+      if (sheetPushed && !fromHistory) { sheetPushed = false; window.history.back(); }
+      sheetPushed = false;
+      sheetEl.hidden = true;
+      sheetEl.removeAttribute('data-open');
+      doc.documentElement.removeAttribute('data-sheet-open');
+      var cb = sheetOnClose;
+      sheetOnClose = null;
+      sheetRedraw = null;
+      if (sheetReturn && doc.contains(sheetReturn)) sheetReturn.focus({ preventScroll: true });
+      sheetReturn = null;
+      if (cb) cb();
+    },
+    isOpen: function () { return !!sheetEl && !sheetEl.hidden; },
+    body: function () { return sheetEl ? sheetEl.querySelector('[data-sheet-body]') : null; }
+  };
+
+  /* ---------- toast ---------- */
+
+  var toastEl = null, toastTimer = null, toastUndo = null;
+
+  VCA.toast = function (message, opts) {
+    if (!toastEl) return;
+    opts = opts || {};
+    window.clearTimeout(toastTimer);
+    toastUndo = opts.undo || null;
+    toastEl.innerHTML = '';
+    var box = doc.createElement('div');
+    box.className = 'toast';
+    var msg = doc.createElement('span');
+    msg.className = 'toast__msg';
+    msg.textContent = message;
+    box.appendChild(msg);
+    if (toastUndo) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'toast__undo';
+      b.setAttribute('data-act', 'toast-undo');
+      b.textContent = opts.undoLabel || 'Undo';
+      box.appendChild(b);
+    }
+    toastEl.appendChild(box);
+    toastTimer = window.setTimeout(function () { toastEl.innerHTML = ''; toastUndo = null; }, opts.ms || (toastUndo ? 6000 : 3500));
+  };
+
+  /* ---------- built-in actions ---------- */
+
+  VCA.act('sheet-close', function () { VCA.sheet.close(); });
+
+  VCA.act('toast-undo', function () {
+    var fn = toastUndo;
+    toastUndo = null;
+    window.clearTimeout(toastTimer);
+    toastEl.innerHTML = '';
+    if (fn) fn();
+  });
+
+  // Open a veil for this visit.
+  VCA.act('peek', function (el, ev, d) {
+    if (!d.scope) return;
+    if (VCA.vis.isPeeked(d.scope)) VCA.vis.unpeek(d.scope); else VCA.vis.peek(d.scope);
+    redrawAfter(el, ev, d);
+  });
+
+  // Tick a checklist item. Pressing the state it already has clears it.
+  VCA.act('tick', function (el, ev, d) {
+    if (!d.item) return;
+    var now = VCA.track.state(d.item);
+    var want = d.state || 'done';
+    VCA.track.set(d.item, now === want ? 'open' : want);
+    redrawAfter(el, ev, d);
+  });
+
+  VCA.act('star', function (el, ev, d) {
+    if (!d.claim) return;
+    var on = VCA.track.star(d.claim);
+    VCA.toast(on ? 'Saved to your list' : 'Removed from your list');
+    redrawAfter(el, ev, d);
+  });
+
+  // Facet chips keep their state in the address, so a filtered list can be
+  // linked to and survives a reload. Choosing the active value clears it.
+  VCA.act('facet', function (el, ev, d) {
+    if (!d.group) return;
+    var patch = {};
+    if (d.group === '*') {
+      // "Clear filters": drop every parameter except the search text.
+      Object.keys(current.query).forEach(function (k) { if (k !== 'q') patch[k] = null; });
+    } else {
+      patch[d.group] = current.query[d.group] === d.value ? null : d.value;
+    }
+    VCA.setQuery(patch);
+  });
+
+  VCA.act('theme', function (el, ev, d) {
+    var order = ['dark', 'light', 'system'];
+    var next = d.value || order[(order.indexOf(VCA.profile.get().theme) + 1) % order.length];
+    VCA.profile.set({ theme: next });
+    VCA.toast(next === 'system' ? 'Theme follows your device' : (next === 'dark' ? 'Dark theme' : 'Light theme'));
+  });
+
+  VCA.act('back', function () { window.history.back(); });
+
+  VCA.act('copy', function (el, ev, d) {
+    var text = d.text || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { VCA.toast('Copied'); }, function () { VCA.toast('Could not copy'); });
+    } else {
+      VCA.toast('Copying is not available here');
+    }
+  });
+
+  /* ---------- delegated events ---------- */
+
+  function dispatch(attr, ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[' + attr + ']') : null;
+    if (!el) return false;
+    var fn = acts[el.getAttribute(attr)];
+    if (!fn) return false;
+    fn(el, ev, el.dataset);
+    return true;
+  }
+
+  function onClick(ev) {
+    var link = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (link && link.getAttribute('href').charAt(0) === '#' && !link.hasAttribute('data-act')) {
+      navByLink = true;
+      if (VCA.sheet.isOpen()) { sheetPushed = false; VCA.sheet.close(true); }
+      if (link.getAttribute('href') === window.location.hash) { ev.preventDefault(); render({}); }
+      return;
+    }
+    var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!el || el.disabled) return;
+    var tag = el.tagName;
+    // Selects, text inputs and forms act on change / input / submit instead.
+    if (tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'FORM') return;
+    if (tag === 'INPUT' && ['checkbox', 'radio', 'button', 'submit'].indexOf(el.type) < 0) return;
+    var fn = acts[el.getAttribute('data-act')];
+    if (!fn) return;
+    if (tag === 'A' || tag === 'BUTTON') ev.preventDefault();
+    fn(el, ev, el.dataset);
+  }
+
+  function onKeydown(ev) {
+    if (ev.key === 'Escape' && VCA.sheet.isOpen()) { ev.preventDefault(); VCA.sheet.close(); return; }
+    if (ev.key === 'Tab' && VCA.sheet.isOpen()) {
+      var f = focusable(sheetEl);
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && doc.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && doc.activeElement === last) { ev.preventDefault(); first.focus(); }
+      return;
+    }
+  }
+
+  /* ---------- boot ---------- */
+
+  function boot() {
+    outlet = doc.getElementById('outlet') || doc.querySelector('main') || doc.body;
+    sheetEl = doc.getElementById('sheet');
+    toastEl = doc.getElementById('toast');
+    if (sheetEl) sheetEl.hidden = true;
+
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+
+    doc.addEventListener('click', onClick);
+    doc.addEventListener('keydown', onKeydown);
+    doc.addEventListener('change', function (ev) { dispatch('data-change', ev); });
+    doc.addEventListener('input', function (ev) { dispatch('data-input', ev); });
+    doc.addEventListener('submit', function (ev) {
+      var form = ev.target && ev.target.closest ? ev.target.closest('form[data-submit]') : null;
+      if (!form) return;
+      ev.preventDefault();
+      var fn = acts[form.getAttribute('data-submit')];
+      if (fn) fn(form, ev, form.dataset);
+    });
+
+    window.addEventListener('hashchange', function () {
+      if (VCA.sheet.isOpen()) { sheetPushed = false; VCA.sheet.close(true); }
+      render({});
+    });
+    window.addEventListener('popstate', function () {
+      if (VCA.sheet.isOpen()) VCA.sheet.close(true);
+    });
+
+    if (systemDark) {
+      var onScheme = function () { applyTheme(); };
+      if (systemDark.addEventListener) systemDark.addEventListener('change', onScheme);
+      else if (systemDark.addListener) systemDark.addListener(onScheme);
+    }
+
+    VCA.profile.onChange(function (state, what) {
+      applyTheme();
+      bindShell();
+      if (what && what.external) render({ keepScroll: true });
+    });
+
+    applyTheme();
+    doc.documentElement.setAttribute('data-ready', 'true');
+    render({});
+  }
+
+  VCA.parseHash = parseHash;
+  VCA.buildHash = buildHash;
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
