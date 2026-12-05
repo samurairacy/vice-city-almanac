@@ -1,0 +1,465 @@
+#!/usr/bin/env python3
+"""Apply editorial patch files to the v2 authoring files under data/.
+
+    python tools/apply_patch.py docs/editorial/patch-foo.json [more.json ...]
+    python tools/apply_patch.py --dry-run docs/editorial/patch-*.json
+
+Patch format: docs/editorial/README.md. Stdlib only.
+
+All patches are checked first, against the data as it will be after the
+earlier patches in the list; if any check fails nothing is written and every
+problem is printed (exit 1). Every key a patch touches must exist (or be
+created by a patch in the same run); unknown fields are refused, never
+ignored. Re-runnable: a patch that is already applied changes nothing
+(sets to the same value, adds what is there, removes what is gone, and new
+objects identical to the existing ones are skipped). Files are written in
+the same canonical form as tools/migrate_v2.py, so diffs stay small. Run
+python tools/build.py afterwards: the build is the real gate.
+"""
+import argparse
+import json
+import re
+import sqlite3
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "tools"))
+from migrate_v2 import CLAIM_ORDER, ENTITY_ORDER, LINK_ORDER, SOURCE_ORDER, dump, ordered  # noqa: E402
+from build import CLAIM_KEY_RE, DISPUTE_KEY_RE, ENTITY_KEY_RE, SLUG_RE, is_date, norm_url  # noqa: E402
+
+TOP_FIELDS = {"claims", "entities", "new_entities", "new_claims", "new_sources", "relations", "notes"}
+CLAIM_EDIT_FIELDS = {"set", "audiences_add", "audiences_remove", "tags_add", "tags_remove",
+                     "entities_add", "entities_remove", "why"}
+CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
+                    "status", "dispute", "text", "detail", "kind"}
+NEEDS_WHY = {"text", "status", "spoiler"}
+ENTITY_EDIT_FIELDS = {"set", "attrs", "aliases_add", "why"}
+ENTITY_SET_FIELDS = {"spoiler", "chapter", "summary", "name"}
+MISSABLE_FIELDS = {"cutoff", "available_after", "recovery", "recover_how", "claim", "stakes", "replaceable_by", "note"}
+RELATION_FIELDS = {"from", "relation", "to", "claim", "note"}
+CLAIM_FIELDS = set(CLAIM_ORDER)
+ENTITY_FIELDS = set(ENTITY_ORDER) | {"domain"}
+SOURCE_FIELDS = set(SOURCE_ORDER) | {"domain"}
+# the attrs tools/build.py loads, per entity type (missable is allowed on every type)
+ATTRS = {
+    "chapter": {"number", "ends_with"},
+    "mission": {"kind", "order", "giver", "point_of_no_return", "protagonist", "unlocks"},
+    "character": {"role", "first_chapter"},
+    "region": {"parent"},
+    "location": {"region", "kind", "services"},
+    "weapon": {"class", "unique", "base_weapon", "acquisition", "preinstalled", "carries_over"},
+    "gear": {"category", "unlock_how", "use"},
+    "vehicle": {"class", "acquisition"},
+    "app": {"unlock_how", "functions"},
+    "system": {"per_character", "levels"},
+    "stat": {"governs", "trained_by", "levels"},
+    "activity": {"kind", "repeatable", "duo", "trains", "rewards"},
+    "setting": {"menu_path", "default", "options", "recommended"},
+    "control": {"context", "action", "bindings"},
+    "collectible-set": {"count", "reward"},
+    "collectible": {"set", "order", "where", "location"},
+    "trophy": {"grade", "gamerscore", "hidden", "requirement"},
+    "item": {"category", "effect", "price"},
+    "cheat": {"effect", "unlock_requirement", "blocks_trophies", "input"},
+    "patch": {"date", "platform", "version", "versions", "highlights"},
+    "faction": {"territory"},
+    "media": {"kind"},
+    "resource": {"kind", "url"},
+    "term": set(),
+}
+
+
+def codes():
+    db = sqlite3.connect(":memory:")
+    db.executescript((ROOT / "db" / "schema.sql").read_text(encoding="utf-8"))
+    get = lambda t: {r[0] for r in db.execute(f'SELECT code FROM "{t}"')}
+    return {"status": get("claim_status"), "kind": get("claim_kind"), "audience": get("audience"),
+            "recovery": get("miss_recovery"), "relation": get("relation_type"), "stance": get("stance"),
+            "access": get("access_mode"), "source_kind": get("source_kind"),
+            "stakes": get("miss_stakes"), "basis": get("evidence_basis"),
+            "entity_type": get("entity_type")}
+
+
+class Data:
+    def __init__(self):
+        self.files = {}
+        for kind in ("sources", "entities", "claims"):
+            for p in sorted((DATA / kind).glob("*.json")):
+                self.files[(kind, p.stem)] = json.loads(p.read_text(encoding="utf-8"))
+        rp = DATA / "relations.json"
+        self.relations = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else []
+        rd = DATA / "redirects.json"
+        red = json.loads(rd.read_text(encoding="utf-8")) if rd.exists() else {}
+        self.redirect = {r["old"]: r["new"] for k in ("entities", "claims") for r in red.get(k, [])}
+        self.touched = Counter()       # file -> changes
+
+    def domains(self, kind):
+        return {stem for k, stem in self.files if k == kind}
+
+    def claims(self):
+        return {c["id"]: (stem, c) for (k, stem), rows in self.files.items() if k == "claims" for c in rows}
+
+    def entities(self):
+        out = defaultdict(list)
+        for (k, stem), rows in self.files.items():
+            if k == "entities":
+                for e in rows:
+                    out[e["id"]].append((stem, e))
+        return out
+
+    def urls(self):
+        return {norm_url(s["url"]) for (k, _), rows in self.files.items() if k == "sources" for s in rows}
+
+    def chapters(self):
+        return {e["attrs"].get("number") for (k, _), rows in self.files.items() if k == "entities"
+                for e in rows if e.get("type") == "chapter"}
+
+
+class Patcher:
+    def __init__(self, data, vocab):
+        self.d, self.v = data, vocab
+        self.errors = []
+
+    def err(self, where, msg):
+        self.errors.append(f"{where}: {msg}")
+
+    def unknown(self, where, obj, allowed):
+        extra = sorted(set(obj) - allowed)
+        if extra:
+            self.err(where, f"unknown field(s) {extra}")
+        return not extra
+
+    def entity_exists(self, key, where, types=None):
+        if not isinstance(key, str) or not ENTITY_KEY_RE.match(key):
+            self.err(where, f"{key!r} is not an entity key")
+            return False
+        if key not in self.d.entities():
+            hint = f" (retired; use `{self.d.redirect[key]}`)" if key in self.d.redirect else ""
+            self.err(where, f"entity `{key}` does not exist{hint}")
+            return False
+        if types and key.split(":")[0] not in types:
+            self.err(where, f"`{key}` must be a {' or '.join(sorted(types))}")
+            return False
+        return True
+
+    def claim_exists(self, key, where):
+        if key not in self.d.claims():
+            hint = f" (retired; use `{self.d.redirect[key]}`)" if key in self.d.redirect else ""
+            self.err(where, f"claim `{key}` does not exist{hint}")
+            return False
+        return True
+
+    def check_value(self, where, field, v):
+        chapters = self.d.chapters()
+        ok = {
+            "spoiler": lambda: v in (0, 1, 2, 3), "action_spoiler": lambda: v is None or v in (0, 1, 2, 3),
+            "impact": lambda: v in (1, 2, 3), "status": lambda: v in self.v["status"],
+            "kind": lambda: v in self.v["kind"],
+            "chapter_from": lambda: v is None or v in chapters, "chapter_to": lambda: v is None or v in chapters,
+            "chapter": lambda: v is None or v in chapters,
+            "dispute": lambda: v is None or (isinstance(v, str) and DISPUTE_KEY_RE.match(v)),
+            "text": lambda: isinstance(v, str) and 0 < len(v.strip()) <= 240,
+            "detail": lambda: v is None or isinstance(v, str), "action": lambda: v is None or isinstance(v, str),
+            "summary": lambda: isinstance(v, str) and v.strip(), "name": lambda: isinstance(v, str) and v.strip(),
+            "spoils_until": lambda: v is None or v in chapters or (isinstance(v, str) and v.startswith(("mission:", "chapter:"))
+                                                                     and self.entity_exists(v, where, {"mission", "chapter"})),
+        }[field]()
+        if not ok:
+            self.err(where, f"{field} {v!r} is not a valid value")
+        return bool(ok)
+
+    def mark(self, kind, stem):
+        self.d.touched[f"data/{kind}/{stem}.json"] += 1
+
+    # -- the sections --------------------------------------------------------
+    def new_sources(self, rows, w):
+        for i, s in enumerate(rows):
+            wi = f"{w} new_sources[{i}]"
+            if not isinstance(s, dict) or not self.unknown(wi, s, SOURCE_FIELDS):
+                continue
+            dom, url = s.get("domain"), norm_url(s.get("url"))
+            if dom not in self.d.domains("sources"):
+                self.err(wi, f"domain {dom!r} has no sources file")
+                continue
+            if not (isinstance(url, str) and re.match(r"^https?://\S+$", url)):
+                self.err(wi, f"url {s.get('url')!r} is not http(s)")
+                continue
+            if s.get("tier") not in (1, 2, 3, 4, 5) or s.get("kind") not in self.v["source_kind"] \
+                    or s.get("access") not in self.v["access"] or not is_date(s.get("retrieved")):
+                self.err(wi, "needs tier 1-5, a known kind, a known access and a retrieved date")
+                continue
+            row = {k: v for k, v in s.items() if k != "domain"}
+            rows_ = self.d.files[("sources", dom)]
+            same = [r for r in rows_ if norm_url(r["url"]) == url]
+            if same:
+                if same[0] != row:
+                    self.err(wi, f"<{url}> already exists in sources/{dom}.json with different fields")
+                continue
+            rows_.append(row)
+            self.mark("sources", dom)
+
+    def new_entities(self, rows, w):
+        for i, e in enumerate(rows):
+            wi = f"{w} new_entities[{i}]"
+            if not isinstance(e, dict) or not self.unknown(wi, e, ENTITY_FIELDS):
+                continue
+            key, dom = e.get("id"), e.get("domain")
+            m = ENTITY_KEY_RE.match(key) if isinstance(key, str) else None
+            if not m or m.group(1) not in self.v["entity_type"] or e.get("type", m.group(1)) != m.group(1):
+                self.err(wi, f"id {key!r} must be `<type>:<slug>` with a known type matching `type`")
+                continue
+            if dom not in self.d.domains("entities"):
+                self.err(wi, f"domain {dom!r} has no entities file")
+                continue
+            if key in self.d.redirect:
+                self.err(wi, f"`{key}` is a retired key; pick another")
+                continue
+            if not (self.check_value(wi, "name", e.get("name")) and self.check_value(wi, "summary", e.get("summary"))
+                    and self.check_value(wi, "spoiler", e.get("spoiler")) and self.check_value(wi, "chapter", e.get("chapter"))):
+                continue
+            attrs = e.get("attrs") or {}
+            if not self.unknown(wi + ".attrs", attrs, ATTRS[m.group(1)] | {"missable"}):
+                continue
+            row = {"id": key, "type": m.group(1), "name": e["name"], "summary": e["summary"], "spoiler": e["spoiler"],
+                   "chapter": e.get("chapter"), "aliases": e.get("aliases") or [], "attrs": attrs,
+                   "sources": e.get("sources") or []}
+            for u in row["sources"]:
+                if norm_url(u) not in self.d.urls():
+                    self.err(wi, f"source <{u}> is in no sources file (add it under new_sources)")
+            existing = [x for d, x in self.d.entities().get(key, []) if d == dom]
+            if existing:
+                if ordered(existing[0], ENTITY_ORDER) != ordered(row, ENTITY_ORDER):
+                    self.err(wi, f"`{key}` already exists in entities/{dom}.json with different fields")
+                continue
+            self.d.files[("entities", dom)].append(row)
+            self.mark("entities", dom)
+
+    def new_claims(self, rows, w):
+        for i, c in enumerate(rows):
+            wi = f"{w} new_claims[{i}]"
+            if not isinstance(c, dict) or not self.unknown(wi, c, CLAIM_FIELDS):
+                continue
+            key = c.get("id")
+            m = CLAIM_KEY_RE.match(key) if isinstance(key, str) else None
+            if not m or m.group(1) not in self.d.domains("claims"):
+                self.err(wi, f"id {key!r} must be `<domain>.<slug>` for a domain with a claims file")
+                continue
+            if key in self.d.redirect:
+                self.err(wi, f"`{key}` is a retired key; pick another")
+                continue
+            ok = all(self.check_value(wi, f, c.get(f)) for f in ("text", "kind", "status", "spoiler", "impact"))
+            ok &= all(self.check_value(wi, f, c.get(f)) for f in ("chapter_from", "chapter_to", "dispute", "spoils_until",
+                                                                  "action_spoiler") if f in c)
+            links = c.get("sources") or []
+            if not links and c.get("status") != "debunked":
+                self.err(wi, "a claim needs at least one source link")
+                ok = False
+            for j, s in enumerate(links):
+                if not isinstance(s, dict) or not self.unknown(f"{wi}.sources[{j}]", s, set(LINK_ORDER)):
+                    ok = False
+                    continue
+                if norm_url(s.get("url")) not in self.d.urls():
+                    self.err(f"{wi}.sources[{j}]", f"<{s.get('url')}> is in no sources file (add it under new_sources)")
+                    ok = False
+                if s.get("stance") not in self.v["stance"] or s.get("access") not in self.v["access"]:
+                    self.err(f"{wi}.sources[{j}]", "stance or access not in the vocabulary")
+                    ok = False
+                if s.get("basis") is not None and s["basis"] not in self.v["basis"]:
+                    self.err(f"{wi}.sources[{j}]", f"basis {s['basis']!r} not in the vocabulary")
+                    ok = False
+            for ek in c.get("entities") or []:
+                ok &= self.entity_exists(ek, f"{wi}.entities")
+            for a in c.get("audience") or []:
+                if a not in self.v["audience"]:
+                    self.err(wi, f"audience {a!r} unknown")
+                    ok = False
+            if not ok:
+                continue
+            existing = self.d.claims().get(key)
+            if existing:
+                if ordered(existing[1], CLAIM_ORDER) != ordered(c, CLAIM_ORDER):
+                    self.err(wi, f"claim `{key}` already exists with different fields")
+                continue
+            self.d.files[("claims", m.group(1))].append(dict(c))
+            self.mark("claims", m.group(1))
+
+    def claim_edits(self, edits, w):
+        for key, ed in sorted(edits.items()):
+            wi = f"{w} claims[{key}]"
+            if not isinstance(ed, dict) or not self.unknown(wi, ed, CLAIM_EDIT_FIELDS) or not self.claim_exists(key, wi):
+                continue
+            stem, c = self.d.claims()[key]
+            sets = ed.get("set") or {}
+            if not self.unknown(wi + ".set", sets, CLAIM_SET_FIELDS):
+                continue
+            if NEEDS_WHY & set(sets) and not (isinstance(ed.get("why"), str) and ed["why"].strip()):
+                self.err(wi, f"setting {sorted(NEEDS_WHY & set(sets))} needs a `why`")
+                continue
+            if not all(self.check_value(wi, f, v) for f, v in sets.items()):
+                continue
+            before = json.dumps(c, sort_keys=True)
+            for f, v in sets.items():
+                if v is None and f in ("action", "action_spoiler", "spoils_until"):
+                    c.pop(f, None)          # v2-only fields are omitted when empty
+                else:
+                    c[f] = v
+            for field, add, rem in (("audience", "audiences_add", "audiences_remove"), ("tags", "tags_add", "tags_remove"),
+                                    ("entities", "entities_add", "entities_remove")):
+                cur = list(c.get(field) or [])
+                for x in ed.get(add) or []:
+                    if field == "audience" and x not in self.v["audience"]:
+                        self.err(wi, f"audience {x!r} unknown")
+                        continue
+                    if field == "tags" and not (isinstance(x, str) and SLUG_RE.match(x)):
+                        self.err(wi, f"tag {x!r} is not kebab case")
+                        continue
+                    if field == "entities" and not self.entity_exists(x, f"{wi}.{add}"):
+                        continue
+                    if x not in cur:
+                        cur.append(x)
+                for x in ed.get(rem) or []:
+                    if x in cur:
+                        cur.remove(x)
+                c[field] = cur
+            if json.dumps(c, sort_keys=True) != before:
+                self.mark("claims", stem)
+
+    def entity_edits(self, edits, w):
+        for key, ed in sorted(edits.items()):
+            wi = f"{w} entities[{key}]"
+            if not isinstance(ed, dict) or not self.unknown(wi, ed, ENTITY_EDIT_FIELDS) or not self.entity_exists(key, wi):
+                continue
+            rows = self.d.entities()[key]
+            owners = self.v["owners"]
+            owner = owners.get(key.split(":")[0])
+            stem, e = next(((d, x) for d, x in rows if d == owner), rows[0])   # the row the build keeps
+            sets = ed.get("set") or {}
+            if not self.unknown(wi + ".set", sets, ENTITY_SET_FIELDS):
+                continue
+            if not all(self.check_value(wi, f, v) for f, v in sets.items()):
+                continue
+            attrs = ed.get("attrs") or {}
+            if not self.unknown(wi + ".attrs", attrs, ATTRS[e["type"]] | {"missable"}):
+                continue
+            mis = attrs.get("missable")
+            if isinstance(mis, dict):
+                if not self.unknown(wi + ".attrs.missable", mis, MISSABLE_FIELDS):
+                    continue
+                if mis.get("recovery") is not None and mis["recovery"] not in self.v["recovery"]:
+                    self.err(wi, f"missable.recovery {mis['recovery']!r} unknown")
+                    continue
+                if mis.get("stakes") is not None and mis["stakes"] not in self.v["stakes"]:
+                    self.err(wi, f"missable.stakes {mis['stakes']!r} unknown")
+                    continue
+                if mis.get("cutoff") is not None and not self.entity_exists(mis["cutoff"], wi + ".missable.cutoff", {"mission", "chapter"}):
+                    continue
+                if mis.get("claim") is not None and not self.claim_exists(mis["claim"], wi + ".missable.claim"):
+                    continue
+            before = json.dumps(e, sort_keys=True)
+            e.update(sets)
+            for a, v in attrs.items():
+                e.setdefault("attrs", {})[a] = v
+            for a in ed.get("aliases_add") or []:
+                if isinstance(a, str) and a.strip() and a not in e.setdefault("aliases", []):
+                    e["aliases"].append(a)
+            if json.dumps(e, sort_keys=True) != before:
+                self.mark("entities", stem)
+
+    def relations(self, rows, w):
+        for i, r in enumerate(rows):
+            wi = f"{w} relations[{i}]"
+            if not isinstance(r, dict) or not self.unknown(wi, r, RELATION_FIELDS):
+                continue
+            if r.get("relation") not in self.v["relation"]:
+                self.err(wi, f"relation {r.get('relation')!r} unknown")
+                continue
+            ok = self.entity_exists(r.get("from"), wi + ".from") & self.entity_exists(r.get("to"), wi + ".to")
+            if r.get("claim") is not None:
+                ok &= self.claim_exists(r["claim"], wi + ".claim")
+            if not ok:
+                continue
+            same = [x for x in self.d.relations if (x.get("from"), x.get("relation"), x.get("to")) ==
+                    (r["from"], r["relation"], r["to"])]
+            if same:
+                if same[0] != r:
+                    self.err(wi, "this edge already exists with a different claim or note")
+                continue
+            self.d.relations.append(dict(r))
+            self.d.touched["data/relations.json"] += 1
+
+    def apply(self, patch, w):
+        if not isinstance(patch, dict):
+            self.err(w, "top level must be an object")
+            return
+        self.unknown(w, patch, TOP_FIELDS)      # reported; the known sections are still checked
+        # new objects first, so edits and relations in the same patch can use them
+        self.new_sources(patch.get("new_sources") or [], w)
+        self.new_entities(patch.get("new_entities") or [], w)
+        self.new_claims(patch.get("new_claims") or [], w)
+        self.claim_edits(patch.get("claims") or {}, w)
+        self.entity_edits(patch.get("entities") or {}, w)
+        self.relations(patch.get("relations") or [], w)
+        for n in patch.get("notes") or []:
+            print(f"NOTE {w}: {n}")
+
+
+def write(data):
+    out = {}
+    for (kind, stem), rows in data.files.items():
+        if f"data/{kind}/{stem}.json" not in data.touched:
+            continue
+        if kind == "claims":
+            rows = [ordered(dict(c, sources=[ordered(s, LINK_ORDER) for s in c.get("sources") or []]), CLAIM_ORDER) for c in rows]
+        elif kind == "entities":
+            rows = [ordered(e, ENTITY_ORDER) for e in rows]
+        else:
+            rows = [ordered(s, SOURCE_ORDER) for s in rows]
+        out[DATA / kind / f"{stem}.json"] = dump(rows)
+    if "data/relations.json" in data.touched:
+        out[DATA / "relations.json"] = dump(data.relations)
+    written = []
+    for path, text in out.items():
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8", newline="\n")
+            written.append(path.relative_to(DATA.parent).as_posix())
+    return written
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("patches", nargs="+", help="patch files (docs/editorial/patch-*.json)")
+    ap.add_argument("--dry-run", action="store_true", help="check and summarise; write nothing")
+    args = ap.parse_args(argv)
+    vocab = codes()
+    vocab["owners"] = json.loads((DATA / "vocab.json").read_text(encoding="utf-8")).get("entity_owner", {})
+    data = Data()
+    p = Patcher(data, vocab)
+    for name in args.patches:
+        path = Path(name)
+        try:
+            patch = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as e:
+            p.err(name, f"unreadable: {e}")
+            continue
+        p.apply(patch, path.name)
+    if p.errors:
+        print(f"REFUSED: {len(p.errors)} problem(s); nothing written")
+        for e in p.errors:
+            print("  " + e)
+        return 1
+    print("Changes per file" + (" (dry run, nothing written)" if args.dry_run else "") + ":")
+    for f, n in sorted(data.touched.items()):
+        print(f"  {n:4d}  {f}")
+    if not data.touched:
+        print("  none: every patch is already applied")
+    if not args.dry_run:
+        written = write(data)
+        print(f"Files written: {len(written)}. Now run: python tools/build.py")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,120 @@
+{
+  "key": "missables-chapter-3",
+  "title": "Chapter 3 missables",
+  "summary": "What closes during Chapter 3. The chapter has no flagged point of no return; The Cartel Heist acts as its finale and closes what is left.",
+  "spoiler": 1,
+  "chapter_from": 3,
+  "chapter_to": 3,
+  "state": "published",
+  "updated_on": "2026-12-06",
+  "items": [
+    {
+      "key": "halifax-follow-ups",
+      "entity": "activity:halifax-follow-ups",
+      "cutoff": "mission:heist-planning",
+      "missable": true,
+      "claim": "story-structure.ch3-dubious-provenance-followups",
+      "chapter": 3,
+      "spoiler": 1,
+      "note": "Includes Halifax's optional call. A community report says one follow-up can vanish once heist planning starts."
+    },
+    {
+      "key": "missing-link-pistol",
+      "label": "Monty's 1992 Pistol: take it before leaving the photo room in The Missing Link",
+      "entity": "weapon:montys-1992-pistol",
+      "cutoff": "mission:the-missing-link",
+      "missable": true,
+      "claim": "story-structure.ch3-monty-pistol",
+      "chapter": 3,
+      "spoiler": 1
+    },
+    {
+      "key": "safe-word-kalinga",
+      "label": "Gil's Kalinga .50: finish the safecracking practice in Safe Word",
+      "entity": "weapon:gils-kalinga-50",
+      "cutoff": "mission:safe-word",
+      "missable": true,
+      "claim": "story-structure.ch3-gil-kalinga",
+      "chapter": 3,
+      "spoiler": 1
+    },
+    {
+      "key": "bricked-up-bag",
+      "label": "Take the bag from the first room in Bricked Up",
+      "entity": "item:boobies-bricks-bag",
+      "cutoff": "mission:bricked-up",
+      "missable": true,
+      "claim": "story-structure.ch3-boobies-bricks",
+      "chapter": 3,
+      "spoiler": 1
+    },
+    {
+      "key": "race-against-yago",
+      "entity": "mission:race-against-yago",
+      "cutoff": "mission:the-cartel-heist",
+      "missable": true,
+      "claim": "story-structure.ch3-race-against-yago-timed",
+      "chapter": 3,
+      "spoiler": 1,
+      "note": "Time-limited: do it as soon as it appears. Whether missing it blocks Yago's strand is contested."
+    },
+    {
+      "key": "pink-growler",
+      "label": "Solve the laptop puzzle in the Bayside apartment",
+      "entity": "vehicle:vanessas-pink-growler",
+      "cutoff": "mission:the-cartel-heist",
+      "missable": true,
+      "claim": "story-structure.ch3-vanessas-growler",
+      "chapter": 3,
+      "spoiler": 1
+    },
+    {
+      "key": "1010-murals",
+      "label": "Open the 1010 Snapmatic post, then photograph the five murals",
+      "entity": "collectible-set:1010-murals",
+      "cutoff": "mission:the-cartel-heist",
+      "missable": true,
+      "claim": "completion.1010-murals-missable",
+      "chapter": 3,
+      "spoiler": 1,
+      "note": "Photos taken before opening the post do not count."
+    },
+    {
+      "key": "y-hotel-cars",
+      "entity": "vehicle:y-hotel-driveway-cars",
+      "cutoff": "mission:the-cartel-heist",
+      "missable": true,
+      "claim": "story-structure.ch3-y-hotel-cars",
+      "chapter": 3,
+      "spoiler": 1
+    },
+    {
+      "key": "save-before-cartel-heist",
+      "label": "Make a manual save in a new slot before The Cartel Heist",
+      "claim": "story-structure.ch3-no-explicit-ponr",
+      "missable": false,
+      "chapter": 3,
+      "spoiler": 1
+    },
+    {
+      "key": "brets-rifle",
+      "label": "Bret Vogel's hunting rifle",
+      "claim": "story-structure.ch3-bret-rifle-recoverable",
+      "missable": false,
+      "chapter": 3,
+      "spoiler": 1,
+      "group": "Often called missable, but not",
+      "note": "Can still be earned later in Chapter 3 if skipped earlier."
+    },
+    {
+      "key": "kenton-final",
+      "label": "Kenton's final quest",
+      "claim": "world-activities.kenton-maritime-dispute",
+      "missable": false,
+      "chapter": 3,
+      "spoiler": 1,
+      "group": "Often called missable, but not",
+      "note": "Opens in Chapter 3 and can be finished in free roam."
+    }
+  ]
+}

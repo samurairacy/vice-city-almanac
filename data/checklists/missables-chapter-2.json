@@ -1,0 +1,91 @@
+{
+  "key": "missables-chapter-2",
+  "title": "Chapter 2 missables",
+  "summary": "What closes during Chapter 2. Checking Out is the point of no return and the last mission of the chapter, and it ends access to the Starlet Motel.",
+  "spoiler": 1,
+  "chapter_from": 2,
+  "chapter_to": 2,
+  "state": "published",
+  "updated_on": "2026-12-06",
+  "items": [
+    {
+      "key": "kyle-strawberry",
+      "entity": "mission:hazardous-materials",
+      "cutoff": "mission:checking-out",
+      "missable": true,
+      "claim": "progression.kyle-strawberry",
+      "chapter": 2,
+      "spoiler": 1,
+      "note": "Permanent stamina boost. Reported missable if you miss Kyle's first job; no exact deadline."
+    },
+    {
+      "key": "pool-at-delights",
+      "entity": "activity:delights-cabaret-pool-game",
+      "cutoff": "mission:checking-out",
+      "missable": true,
+      "claim": "story-structure.ch2-delights-pool-game",
+      "chapter": 2,
+      "spoiler": 1,
+      "note": "Guides disagree on whether it comes back later."
+    },
+    {
+      "key": "wyman-encounter",
+      "entity": "activity:wyman-motel-encounter",
+      "cutoff": "mission:checking-out",
+      "missable": true,
+      "claim": "story-structure.ch2-wyman-dominator",
+      "chapter": 2,
+      "spoiler": 1,
+      "note": "Ultimate Edition only. Guides disagree on whether it can be done in Chapter 3."
+    },
+    {
+      "key": "motel-collectibles",
+      "entity": "collectible:starlet-motel-cards-and-magazines",
+      "cutoff": "mission:checking-out",
+      "missable": true,
+      "claim": "story-structure.ch2-motel-collectibles",
+      "chapter": 2,
+      "spoiler": 1,
+      "note": "Not needed for 100%; some have copies elsewhere."
+    },
+    {
+      "key": "save-before-checking-out",
+      "label": "Make a manual save in a new slot before Checking Out",
+      "claim": "story-structure.ch2-ponr-checking-out",
+      "missable": false,
+      "chapter": 2,
+      "spoiler": 1
+    },
+    {
+      "key": "checking-out-shotgun",
+      "label": "Gutterball Moreland 850: take the shotgun from the bed at the start of Checking Out",
+      "entity": "weapon:gutterball-moreland-850",
+      "cutoff": "mission:checking-out",
+      "missable": true,
+      "claim": "story-structure.ch2-checking-out-shotgun",
+      "chapter": 2,
+      "spoiler": 1
+    },
+    {
+      "key": "billys-mud-club",
+      "label": "Billy's Mud Club missions",
+      "entity": "mission:thrillbillies",
+      "claim": "story-structure.ch2-billy-continues-ch3",
+      "missable": false,
+      "chapter": 2,
+      "spoiler": 1,
+      "group": "Often called missable, but not",
+      "note": "They continue into Chapter 3, so Checking Out does not close them."
+    },
+    {
+      "key": "yard-sale-hat",
+      "label": "The yard-sale hat",
+      "claim": "community.arthur-morgan-hat",
+      "missable": false,
+      "chapter": 2,
+      "spoiler": 1,
+      "group": "Often called missable, but not",
+      "note": "Community reports: still found in Chapter 3, and yard sales recur as late as Chapter 5."
+    }
+  ]
+}

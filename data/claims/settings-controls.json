@@ -1,0 +1,4874 @@
+[
+  {
+    "id": "settings-controls.settings-tabs",
+    "text": "Settings are split into Control Scheme, Controller, Gameplay, Display, UI, Camera, Audio and Account tabs, with Restore Default and Restore All at the bottom.",
+    "detail": "Both sources are tier 4; tab names are consistent with the menu paths in Beebom, GTABase and Red Bull.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "menus"
+    ],
+    "entities": [
+      "setting:restore-defaults"
+    ],
+    "sources": [
+      {
+        "url": "https://www.player.one/gta-6-confirms-high-contrast-shaders-camera-comfort-settings-theyre-spread-across-different-164539",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the tabs and the two restore buttons."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Dumps every tab with the same names."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.no-difficulty-setting",
+    "text": "There is no difficulty selector; the nearest thing is the Accessible Combat and Reduced Vehicle Damage toggles under Gameplay settings.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "difficulty",
+      "accessibility"
+    ],
+    "entities": [
+      "setting:accessible-combat",
+      "setting:reduced-vehicle-damage"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+        "stance": "supports",
+        "access": "read",
+        "note": "States there is no overall difficulty setting."
+      },
+      {
+        "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+        "stance": "supports",
+        "access": "read",
+        "note": "Describes the toggles as the way to make it easier."
+      },
+      {
+        "url": "https://www.ggrecon.com/articles/gta-6-easy-mode-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Calls them an easy mode hidden in accessibility."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.accessible-combat-effect",
+    "text": "Accessible Combat lowers enemy health and the damage you take, and the game shows a balance warning before it saves the change.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "accessibility",
+      "combat"
+    ],
+    "entities": [
+      "setting:accessible-combat"
+    ],
+    "sources": [
+      {
+        "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+        "stance": "supports",
+        "access": "read",
+        "note": "Less enemy health, less damage taken."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Describes the warning prompt."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Quotes the balance warning."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+        "stance": "supports",
+        "access": "snippet",
+        "note": "Search summary of the official page lists the same effect."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.reduced-vehicle-damage-effect",
+    "text": "Reduced Vehicle Damage makes cars take less damage from crashes and gunfire, though several hard high-speed crashes can still disable one.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "accessibility",
+      "driving"
+    ],
+    "entities": [
+      "setting:reduced-vehicle-damage"
+    ],
+    "sources": [
+      {
+        "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+        "stance": "supports",
+        "access": "read",
+        "note": "Less damage in collisions and shootouts."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Still possible to wreck after several high-speed crashes."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Less damage in crashes or combat."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.reduced-vehicle-damage-bug-fixed",
+    "text": "Title Update 930.087.001 fixed cars taking unrealistic damage while Reduced Vehicle Damage was enabled.",
+    "detail": "Patched on 30 Nov 2026 (PS5 01.003.000, Xbox 1.0.3.0 per secondary reports). Before the patch the toggle could misbehave.",
+    "kind": "bug",
+    "status": "patched",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "patch",
+      "accessibility"
+    ],
+    "entities": [
+      "setting:reduced-vehicle-damage",
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "Patch notes list the reduced vehicle damage fix."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "mentions",
+        "access": "snippet",
+        "note": "Official notes; not opened."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-06",
+    "version": "930.087.001",
+    "patched_by": [
+      {
+        "patch": "patch:title-update-930-087-001",
+        "effect": "invalidates"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.assists-do-not-block-trophies",
+    "text": "Accessible Combat and Reduced Vehicle Damage do not disable trophies or achievements, and do not block saving, unlike cheats.",
+    "detail": "No source tested Auto Drive, Simplified Mini Games or Lock-On against trophies specifically; Kotaku's statement covers accessibility options in general.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "completionist"
+    ],
+    "tags": [
+      "trophies",
+      "accessibility"
+    ],
+    "entities": [
+      "setting:accessible-combat",
+      "setting:reduced-vehicle-damage"
+    ],
+    "sources": [
+      {
+        "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+        "stance": "supports",
+        "access": "read",
+        "note": "Says accessibility options do not disable trophies or saving, unlike cheats."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Says they do not alter the story or disable Trophies."
+      },
+      {
+        "url": "https://www.ggrecon.com/articles/gta-6-easy-mode-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Relays Push Square's testing."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.other-assists-trophies-unverified",
+    "text": "Simplified Mini Games, Auto Drive (Unrestricted) and Lock-On targeting also leave trophies enabled.",
+    "detail": "No source confirms each toggle individually. Worth a hands-on check: enable one, earn a trophy.",
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "trophies",
+      "accessibility"
+    ],
+    "entities": [
+      "setting:simplified-mini-games",
+      "setting:auto-drive",
+      "setting:targeting"
+    ],
+    "sources": [
+      {
+        "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+        "stance": "mentions",
+        "access": "read",
+        "note": "General statement about accessibility options, not each toggle."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Seed report says assists do not disable trophies."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.cheats-block-trophies",
+    "text": "Cheats, unlike the accessibility toggles, switch off trophies and achievements for the session; keep a clean save before experimenting.",
+    "detail": "Sources disagree on saving: Kotaku says cheats block saving, Beebom says you can still save. Cheat specifics belong to the cheats domain.",
+    "kind": "warning",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "trophies",
+      "cheats"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+        "stance": "supports",
+        "access": "read",
+        "note": "Contrasts cheats, which disable trophies and saving, with accessibility options."
+      },
+      {
+        "url": "https://beebom.com/do-cheats-disable-trophies-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Session-long block, reasoning from GTA V and RDR2."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.assists-pinpointed-by-powerpyx",
+    "text": "PowerPyx advises leaving the damage assists off and switching them on only for a mission you are stuck on or for post-story collectible clean-up.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "accessibility"
+    ],
+    "entities": [
+      "setting:accessible-combat",
+      "setting:reduced-vehicle-damage"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Suggests limited use because they change balance."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Off at first, try the intended version."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.simplified-mini-games-scope",
+    "text": "Simplified Mini Games eases timing and trigger-feathering inputs in workouts, hotwiring and basketball.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "accessibility",
+      "minigames"
+    ],
+    "entities": [
+      "setting:simplified-mini-games"
+    ],
+    "sources": [
+      {
+        "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+        "stance": "supports",
+        "access": "read",
+        "note": "Exercising, hotwiring, shooting hoops."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Basketball, hot-wiring, gym workouts."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+        "stance": "supports",
+        "access": "snippet",
+        "note": "Search summary: minigames and multi-input interactions such as exercising and hotwiring."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.simplified-mini-games-tools-lead",
+    "text": "Simplified Mini Games also covers the Slim Jim, Snap Gun, safe cracking and pool minigames.",
+    "detail": "Only the gym, hotwiring and basketball are named by read sources.",
+    "kind": "mechanic",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "accessibility",
+      "minigames"
+    ],
+    "entities": [
+      "setting:simplified-mini-games"
+    ],
+    "sources": [
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Seed list includes these."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.accessibility-full-list",
+    "text": "The Accessibility block also has Tap Assist, Hold Delay, Hold Assist, per-action hold/press modes, Fishing input style and Auto Equip Helmet.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "accessibility"
+    ],
+    "entities": [
+      "setting:tap-assist",
+      "setting:hold-delay",
+      "setting:hold-assist",
+      "setting:action-input-modes",
+      "setting:fishing-input",
+      "setting:auto-equip-helmet"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists these with defaults."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the same with value ranges."
+      },
+      {
+        "url": "https://www.ggrecon.com/articles/gta-6-easy-mode-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Mentions tap and hold assists and auto-equip helmet."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.fishing-hold",
+    "text": "Setting Fishing to Hold under Gameplay > Accessibility replaces endless stick circling when reeling.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "accessibility",
+      "fishing"
+    ],
+    "entities": [
+      "setting:fishing-input"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hold avoids stick wear and drift."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Avoids repeated stick circles."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Options Rotate, Hold, Pull."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.visual-accessibility",
+    "text": "Display and UI include High Contrast Shaders, Brightness Reduction, Protan/Deutan/Tritan colour filters, four UI text sizes and large map markers.",
+    "detail": "GGRecon is tier 2 but only names the options; values come from tier 4 playday.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "accessibility",
+      "display"
+    ],
+    "entities": [
+      "setting:high-contrast-shaders",
+      "setting:brightness-reduction",
+      "setting:color-adjustments",
+      "setting:ui-text-size"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Full lists."
+      },
+      {
+        "url": "https://www.ggrecon.com/articles/gta-6-easy-mode-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Names high contrast shaders, larger UI text, colour-blind modes."
+      },
+      {
+        "url": "https://www.player.one/gta-6-confirms-high-contrast-shaders-camera-comfort-settings-theyre-spread-across-different-164539",
+        "stance": "supports",
+        "access": "read",
+        "note": "High-contrast shaders under Display."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.audio-accessibility",
+    "text": "Audio settings include Mono Audio, Tinnitus Reduction, Mute Licensed Music, screen narration and audio descriptions.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "audio",
+      "accessibility"
+    ],
+    "entities": [
+      "setting:mono-audio",
+      "setting:tinnitus-reduction",
+      "setting:mute-licensed-music",
+      "setting:screen-narration"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Setup and Narration sections."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Recommends Tinnitus Reduction and Mute Licensed Music."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.mute-licensed-music-not-shield",
+    "text": "Mute Licensed Music is meant for streaming and recording, but Red Bull warns it is not a complete guarantee against copyright claims.",
+    "detail": null,
+    "kind": "warning",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "audio",
+      "streaming"
+    ],
+    "entities": [
+      "setting:mute-licensed-music"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "States the caveat."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.control-schemes-three",
+    "text": "Three control schemes are offered, Default, Classic and Left-Handed; sources describe no free button remapping.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "controls",
+      "control-scheme"
+    ],
+    "entities": [
+      "setting:control-scheme"
+    ],
+    "sources": [
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Names Classic and Left-Handed alongside Default."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default, Classic, left-handed."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same three."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Notes Left-Handed exists."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.default-run-on-l3",
+    "text": "In the Default scheme you run by clicking the left stick (L3), not by holding Cross/A as in GTA V.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "controls",
+      "control-scheme"
+    ],
+    "entities": [
+      "setting:control-scheme",
+      "control:run"
+    ],
+    "sources": [
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Sprint no longer on Cross."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Run: Click L3 / Click Left Stick."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default maps run to L3."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.classic-scheme-changes",
+    "text": "Classic moves Run to Cross/A, Jump to Square/X, Melee to Circle/B and Crouch to L3, close to the GTA V layout.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "controls",
+      "control-scheme"
+    ],
+    "entities": [
+      "setting:control-scheme"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists exactly these four changes."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Classic for the GTA 5 layout."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Classic moves run back to X/A."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.sensitivity-defaults-7",
+    "text": "All six sensitivity and acceleration sliders start at 7 on a 0 to 14 scale.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "controller",
+      "sensitivity"
+    ],
+    "entities": [
+      "setting:horizontal-look-sensitivity",
+      "setting:vertical-look-sensitivity",
+      "setting:horizontal-aim-sensitivity",
+      "setting:vertical-aim-sensitivity",
+      "setting:look-acceleration",
+      "setting:aim-acceleration"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default 7 on all six."
+      },
+      {
+        "url": "https://nerdschalk.com/best-controller-settings-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "PS5 screen shows 7 on all six."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default 7, range 0-14."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Look and aim default 7."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.aim-response-curves-four",
+    "text": "Aim Response Curve has four options: Standard (default), Linear, Precision and Aggressive.",
+    "detail": "Precision is slow on small pushes and fast at full tilt; Aggressive is fast even on tiny pushes; Linear is 1:1 (GTA BOOM).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "controller",
+      "aiming"
+    ],
+    "entities": [
+      "setting:aim-response-curve"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Explains all four."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists all four."
+      },
+      {
+        "url": "https://nerdschalk.com/best-controller-settings-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Says there are four, shows Standard and Linear."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default is standard."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.deadzone-default-4",
+    "text": "Both stick deadzones default to 4.",
+    "detail": "Settled by a screenshot of an untouched Controller screen. Could differ by platform: playday's list is from Xbox, Beebom's from PS5 (DualSense section).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "controller",
+      "deadzone"
+    ],
+    "entities": [
+      "setting:left-stick-deadzone",
+      "setting:right-stick-deadzone"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default 4 left and right."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Around 4."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Lists 0-10 with default 5."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.deadzone-default-5",
+    "text": "Both stick deadzones default to 5 on a 0 to 10 scale.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "controller",
+      "deadzone"
+    ],
+    "entities": [
+      "setting:left-stick-deadzone",
+      "setting:right-stick-deadzone"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Xbox listing: 0-10, default 5."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Default 4."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.aim-assist-range-0-5",
+    "text": "Aim Assist Strength runs from 0 to 5 and defaults to 4.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "aiming"
+    ],
+    "entities": [
+      "setting:aim-assist-strength"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "0 to 5, default 4."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Roughly 0 to 5."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "0-4, default 4."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.aim-assist-range-0-4",
+    "text": "Aim Assist Strength runs from 0 to 4, so the default of 4 is already the maximum.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "aiming"
+    ],
+    "entities": [
+      "setting:aim-assist-strength"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "0-4 (4)."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "0 to 5."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.controller-tab-path",
+    "text": "Sensitivity, inversion, deadzone and DualSense options are on the Controller tab, one bumper press (R1/RB) right of Control Scheme.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "controller",
+      "menus"
+    ],
+    "entities": [
+      "setting:left-stick-deadzone",
+      "setting:adaptive-speed-limiter"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Press R1/RB to reach Controller."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Pause > Settings > Controller."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Options > Settings > Controller > DualSense Wireless Controller Features."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.aircraft-inversion-default-on",
+    "text": "Aircraft Movement inversion ships switched On, independently of camera inversion, so planes may pitch the opposite way to what you expect.",
+    "detail": "Dexerto recommends On (flight-stick style). It is a preference: switch it Off if you want stick-up to mean nose-up.",
+    "kind": "warning",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "controller",
+      "aircraft"
+    ],
+    "entities": [
+      "setting:invert-aircraft-movement"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default On, can cause nose-dives; recommends Off."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Recommends leaving it On."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.free-aim-keeps-assists",
+    "text": "Switching Targeting to Free Aim does not turn off Shooting Assist or Drive-By Assist; disable them separately for truly unassisted aim.",
+    "detail": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "aiming",
+      "assists"
+    ],
+    "entities": [
+      "setting:targeting",
+      "setting:shooting-assist",
+      "setting:drive-by-assist"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Warns about exactly this."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Free Aim usually paired with Aim Assist 0."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.targeting-modes",
+    "text": "Targeting offers Lock-On (snaps to the nearest target), Partial (default, soft slowdown near targets) and Free Aim (no pull).",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "aiming"
+    ],
+    "entities": [
+      "setting:targeting"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Explains all three."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default Partial."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Partial recommended, Lock-On and Free Aim alternatives."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lock-on toggle makes shooting easier."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.targeting-lock-on-for-beginners",
+    "text": "Players who struggle in gunfights can switch Targeting to Lock-On, a lighter fix than Accessible Combat that leaves enemy health untouched.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "aiming"
+    ],
+    "entities": [
+      "setting:targeting"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lock-On for casual play."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lock-On suits casual or driving-heavy play."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lock-on makes it easier to shoot enemies."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.responsiveness-raise-acceleration",
+    "text": "The usual fix for heavy-feeling aim is to raise Look and Aim Acceleration well above 7, switch to Linear and lower both deadzones.",
+    "detail": "GTABase argues the Standard curve is what feels sluggish. A slow ramp is magnified by the 30fps cap.",
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "controller",
+      "responsiveness"
+    ],
+    "entities": [
+      "setting:look-acceleration",
+      "setting:aim-acceleration",
+      "setting:aim-response-curve",
+      "setting:right-stick-deadzone"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "Raise acceleration, Linear, lowest deadzones."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Acceleration 10-14, deadzones 1-2, Linear pairs with high acceleration."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.responsiveness-curve-debate",
+    "text": "Sources split on the best curve: GTABase favours Linear, Red Bull and Dexerto keep Standard, GTA BOOM suggests Precision for fine aim, Beebom offers Linear or Precision.",
+    "detail": "Not a factual dispute: it is a taste question. Linear is the pick of the two sources most focused on responsiveness.",
+    "kind": "sentiment",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "curious"
+    ],
+    "tags": [
+      "controller",
+      "responsiveness",
+      "debate"
+    ],
+    "entities": [
+      "setting:aim-response-curve"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "Linear."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Standard."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Standard."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Precision for headshots, Linear for consistency."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Linear or Precision."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.deadzone-zero-caution",
+    "text": "Do not drop deadzones straight to 0: lower them one step at a time and stop at the value where the camera no longer drifts with your thumbs off the sticks.",
+    "detail": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "controller",
+      "deadzone"
+    ],
+    "entities": [
+      "setting:left-stick-deadzone",
+      "setting:right-stick-deadzone"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Explicit method: start at 2, raise by 1 until drift stops."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "As low as possible without drift."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "Keep defaults if the pad drifts."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "0 on the right stick only without drift."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.reddit-responsive-preset",
+    "text": "A widely shared r/GTA6 preset uses look 12, aim 14, acceleration 14, left deadzone 2, right deadzone 0-1 and the Precision curve.",
+    "detail": "Values sit inside the 0-14 slider range confirmed by GTA BOOM and playday, and match GTA BOOM's 10-14 acceleration advice. Needs a direct read of the thread.",
+    "kind": "recommendation",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "curious"
+    ],
+    "tags": [
+      "controller",
+      "responsiveness",
+      "community"
+    ],
+    "entities": [
+      "setting:horizontal-look-sensitivity",
+      "setting:aim-acceleration",
+      "setting:aim-response-curve",
+      "setting:right-stick-deadzone"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y1do7i/everything_i_did_to_make_gta_6_more_responsive_on/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Thread as described by ChatGPT; not opened."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Relays the preset."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.right-deadzone-zero-recentring-lead",
+    "text": "A right-stick deadzone of 0 can stop the vehicle camera from recentring behind the car while driving.",
+    "detail": "Plausible (any stick noise counts as manual camera input) but no read source says it. If confirmed, the advice is right deadzone 1.",
+    "kind": "bug",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "controller",
+      "deadzone",
+      "driving"
+    ],
+    "entities": [
+      "setting:right-stick-deadzone",
+      "setting:vehicle-camera-follow"
+    ],
+    "sources": [
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Seed report, attributed to the r/GTA6 preset thread."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y1do7i/everything_i_did_to_make_gta_6_more_responsive_on/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Thread not opened."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.feel-not-input-lag",
+    "text": "Several writers argue the weighty feel comes from animation-driven movement and the 30fps cap rather than raw input lag, so settings help only partly.",
+    "detail": "Seen in search summaries only; the pages were not opened. Search budget ran out before follow-up.",
+    "kind": "sentiment",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "optimiser"
+    ],
+    "tags": [
+      "responsiveness",
+      "debate"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://frvr.com/blog/features/gta-6-finally-fixes-rockstars-fatal-flaw-as-the-game-boasts-the-series-most-responsive-controls-yet/",
+        "stance": "supports",
+        "access": "snippet",
+        "note": "Search summary: movement handling, not input lag, explains the feel."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Ties sluggishness to the Standard curve and 30fps."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.tv-game-mode",
+    "text": "Turn on your TV's Game Mode and disable motion smoothing; 120Hz output and VRR will not raise the 30fps frame rate.",
+    "detail": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "optimiser"
+    ],
+    "tags": [
+      "display",
+      "latency"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "TV setup section."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.speed-limiter-trigger",
+    "text": "On PS5 with the Adaptive Speed Limiter on, R2 has a resistance point; holding the trigger there keeps you at the road's speed limit.",
+    "detail": "Push Square says it needs Adaptive Triggers Resistance on as well. Beebom and Dexerto turn it off for races. No Xbox equivalent is described.",
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "ps5",
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "dualsense",
+      "driving",
+      "police"
+    ],
+    "entities": [
+      "setting:adaptive-speed-limiter",
+      "control:accelerate"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hold R2 to the first resistance point."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Resistance stop on R2, default On."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.speed-limiter-default-on",
+    "text": "The Adaptive Speed Limiter ships switched on, which some players mistake for the car being stuck slow under light throttle.",
+    "detail": "A search result titled 'Car stuck at 20 mph on PS5? Adaptive Speed Limiter fix' (dtgre.com) suggests this confusion is common; not opened.",
+    "kind": "warning",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "ps5",
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "dualsense",
+      "driving"
+    ],
+    "entities": [
+      "setting:adaptive-speed-limiter"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default On."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Recommends Off."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.adaptive-triggers-off-competitive",
+    "text": "Beebom and Dexerto both switch Adaptive Triggers Resistance and Vibration off for crisper shooting and less finger fatigue.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "ps5",
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "dualsense"
+    ],
+    "entities": [
+      "setting:adaptive-triggers-resistance",
+      "setting:adaptive-triggers-vibration"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Off for combat/races."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Both off."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.touchpad-camera-option",
+    "text": "Setting Touch Pad Button (View Button on Xbox) to Camera makes it cycle third-person camera distance instead of opening the map.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "camera",
+      "controller"
+    ],
+    "entities": [
+      "setting:touch-pad-view-button"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "Recommends Camera; replaces the hold-D-pad-Down distance menu."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Xbox View Button: Map or Camera."
+      },
+      {
+        "url": "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Uses the Camera setting in the glitch."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.thirty-fps-all-consoles",
+    "text": "GTA VI targets 30fps on every console, PS5 Pro included, and there is no Performance mode to choose.",
+    "detail": "No source describes any graphics mode menu. Digital Foundry thinks 60fps is unlikely on console because of the CPU.",
+    "kind": "meta",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "optimiser"
+    ],
+    "tags": [
+      "performance",
+      "platform"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://wccftech.com/rockstar-grand-theft-auto-vi-30-fps-ps5-pro-no-performance-mode/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rockstar confirmed 30fps everywhere, no Performance mode."
+      },
+      {
+        "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+        "stance": "supports",
+        "access": "snippet",
+        "note": "Search summary of the Newswire post states the 30fps target."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/news/gta-6-xbox-series-s-performance-analysis-admires-the-effort-but-says-significant-frame-drops-are-a-problem/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Digital Foundry measured 30fps targets on Xbox."
+      }
+    ],
+    "first_seen": "2026-11-10",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.ps5-pro-extras",
+    "text": "PS5 Pro adds PSSR upscaling and ray-traced shadows, which are exclusive to it, but no higher frame rate.",
+    "detail": null,
+    "kind": "meta",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "ps5",
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "performance",
+      "platform",
+      "ps5-pro"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://wccftech.com/rockstar-grand-theft-auto-vi-30-fps-ps5-pro-no-performance-mode/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Reports both, though it says the PSSR detail came from datamining."
+      },
+      {
+        "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+        "stance": "supports",
+        "access": "snippet",
+        "note": "Search summary: ray-traced shadows only on PS5 Pro, PSSR clarity."
+      }
+    ],
+    "first_seen": "2026-11-10",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.series-s-720p",
+    "text": "Digital Foundry found Xbox Series S renders at about 720p and often runs in the mid-20s fps, dropping near 20 in heavy fights.",
+    "detail": null,
+    "kind": "meta",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "xbox",
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "performance",
+      "platform",
+      "series-s"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/news/gta-6-xbox-series-s-performance-analysis-admires-the-effort-but-says-significant-frame-drops-are-a-problem/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Reports Oliver Mackenzie's counts."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.series-x-1440p",
+    "text": "Digital Foundry found Xbox Series X renders at roughly 1440p and holds 30fps through most typical play, dipping in busy scenes.",
+    "detail": null,
+    "kind": "meta",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "xbox",
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "performance",
+      "platform"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/news/gta-6-xbox-series-s-performance-analysis-admires-the-effort-but-says-significant-frame-drops-are-a-problem/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Mostly stable 30fps on Series X."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.base-ps5-dips",
+    "text": "Digital Foundry found the PS5 Pro holds 30fps more consistently than the base PS5, which can dip below its target.",
+    "detail": "Search summaries put base PS5 and Pro at about 1440p internal with drops to around 23fps on base PS5 (TweakTown); those pages returned 403.",
+    "kind": "meta",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "ps5",
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "performance",
+      "platform"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/news/gta-6-xbox-series-s-performance-analysis-admires-the-effort-but-says-significant-frame-drops-are-a-problem/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Mentions a related VGC headline only; no figures."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.xbox-cloud-series-s",
+    "text": "Xbox Cloud Gaming streams the game using Xbox Series S graphics settings, which also lets Xbox One owners play.",
+    "detail": null,
+    "kind": "meta",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "xbox",
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "platform",
+      "cloud"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://wccftech.com/rockstar-grand-theft-auto-vi-30-fps-ps5-pro-no-performance-mode/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Cloud on Xbox One uses Series S settings."
+      },
+      {
+        "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+        "stance": "supports",
+        "access": "snippet",
+        "note": "Search summary says the same."
+      }
+    ],
+    "first_seen": "2026-11-10",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.xbox-resume-framerate-fixed",
+    "text": "Title Update 930.087.001 fixed an incorrect frame rate on Xbox Series X|S after resuming the game from suspend.",
+    "detail": null,
+    "kind": "bug",
+    "status": "patched",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "xbox",
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "performance",
+      "patch",
+      "quick-resume"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "Listed under performance fixes."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "mentions",
+        "access": "snippet",
+        "note": "Official notes; not opened."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-06",
+    "version": "930.087.001",
+    "patched_by": [
+      {
+        "patch": "patch:title-update-930-087-001",
+        "effect": "invalidates"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.motion-blur-default-10",
+    "text": "Motion Blur Strength defaults to 10 (maximum).",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "display"
+    ],
+    "entities": [
+      "setting:motion-blur-strength"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default 10."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Lists 3-10 with default 3; looks garbled."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.motion-blur-default-3",
+    "text": "Motion Blur Strength defaults to 3.",
+    "detail": "Beebom and Red Bull recommend 0 or 1, so the slider must reach 0, which conflicts with playday's 3-10 range.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "display"
+    ],
+    "entities": [
+      "setting:motion-blur-strength"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "3-10 (3)."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Default 10."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.motion-blur-lower",
+    "text": "Lower Motion Blur Strength to 0-2 for a sharper image when turning, accepting that blur also hides some 30fps judder.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "display"
+    ],
+    "entities": [
+      "setting:motion-blur-strength"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "0 or 1."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "0 or low."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lower it, but blur masks 30fps."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.vignette-not-adjustable",
+    "text": "The game's vignette cannot be turned off, so the image stays slightly soft even with motion blur at 0.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "display"
+    ],
+    "entities": [
+      "setting:motion-blur-strength"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "States vignette cannot be adjusted."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.brightness-calibration-night",
+    "text": "If nights look too dark, raise brightness in Settings > Display > Brightness Calibration and calibrate HDR for your own TV.",
+    "detail": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "display",
+      "hdr"
+    ],
+    "entities": [
+      "setting:brightness-calibration"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Night darkness tip."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Calibrate on your own screen."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.gore-toggles",
+    "text": "Display > Visual Effects has a Dismemberment toggle (default Off) and a Blood & Gore level (default High).",
+    "detail": "Corrects the seed's placement of Dismemberment under Gameplay. Tier 4 only.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "display"
+    ],
+    "entities": [
+      "setting:dismemberment",
+      "setting:blood-and-gore"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists both."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Seed placed Dismemberment under Gameplay."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.movement-speed-default-walk",
+    "text": "Movement Speed has four steps (Walk, Fast Walk, Jog, Run) and defaults to Walk, the slowest pace at full stick push.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "movement"
+    ],
+    "entities": [
+      "setting:movement-speed"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default Walk, recommends Jog or Run."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Four options."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Recommends Fast Walk; default not stated."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Tested; advises changing it from Walk."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.movement-speed-fast-walk",
+    "text": "Set Movement Speed to Fast Walk or Jog: you still walk slowly by easing the stick, but a full push covers ground much faster.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "movement"
+    ],
+    "entities": [
+      "setting:movement-speed"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "Fast Walk, ease off for slow walk."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Jog or Run."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "note": "Change it from Walk."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.vehicle-camera-high",
+    "text": "Set vehicle camera height to High to see over traffic and avoid crashes; it can also be changed while driving from the hold-D-pad-Down menu.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "camera",
+      "driving"
+    ],
+    "entities": [
+      "setting:camera-height-vehicles",
+      "control:quick-navigation"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+        "stance": "supports",
+        "access": "read",
+        "note": "High for traffic visibility."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "High."
+      },
+      {
+        "url": "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hold D-pad Down to pick one of three heights in play."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.camera-bob-comfort",
+    "text": "Camera Bob defaults to 10; dropping it to 3-5 and turning Camera Shake off reduces motion sickness and steadies aim.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "camera",
+      "comfort",
+      "accessibility"
+    ],
+    "entities": [
+      "setting:camera-bob",
+      "setting:camera-shake"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default 10, suggests 3-5; shake off."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Bob 5 or lower; shake off."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Bob 1-10 (10)."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.camera-tab-sections",
+    "text": "The Camera tab has separate sections for on foot, land and water vehicles (driver and passenger), aircraft, underwater, cinematic and comfort.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "optimiser"
+    ],
+    "tags": [
+      "camera",
+      "menus"
+    ],
+    "entities": [
+      "setting:camera-height-on-foot",
+      "setting:vehicle-camera-follow",
+      "setting:aircraft-follow-roll"
+    ],
+    "sources": [
+      {
+        "url": "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+        "stance": "supports",
+        "access": "read",
+        "note": "On foot, vehicles with driver/passenger, aircraft, cinematic."
+      },
+      {
+        "url": "https://www.player.one/gta-6-confirms-high-contrast-shaders-camera-comfort-settings-theyre-spread-across-different-164539",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the same sections plus comfort and underwater."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Full values."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.cinematic-cam-frequency",
+    "text": "Kill-shot and crash cinematic cameras have a frequency slider (1-5, default 3); lower it if the cut-aways break the flow of fights and chases.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "camera"
+    ],
+    "entities": [
+      "setting:cinematic-kill-crash-frequency"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Range and default."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Reduce if they break the flow."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.notifications-on",
+    "text": "Switch on all HUD and progress notifications early so you see collectible finds and every change to your Criminal Profile and relationship.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "completionist"
+    ],
+    "tags": [
+      "hud",
+      "notifications"
+    ],
+    "entities": [
+      "setting:hud-notifications",
+      "setting:progress-notifications"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Turn on all notifications under UI Settings."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Help text and reminders on at the start."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists Criminal Profile, Relationship and Collections toggles."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.minimap-always-on",
+    "text": "Set Minimap and Compass to On rather than Dynamic so the map never hides when you need it.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "hud",
+      "navigation"
+    ],
+    "entities": [
+      "setting:minimap-and-compass"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Always visible."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Options On, Dynamic, Off."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.subtitles-three-modes",
+    "text": "Subtitles can be Off, Mission Only or On; only On subtitles ambient dialogue outside missions.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "subtitles",
+      "hud"
+    ],
+    "entities": [
+      "setting:subtitles"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Three options."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Recommends on to follow dialogue outside missions."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.npc-subtitles-reveal-events-lead",
+    "text": "Turning subtitles fully On reveals ambient NPC chatter that hints at nearby random events.",
+    "detail": null,
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "completionist"
+    ],
+    "tags": [
+      "subtitles",
+      "random-events"
+    ],
+    "entities": [
+      "setting:subtitles"
+    ],
+    "sources": [
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Seed claim."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Confirms only that an On option beyond Mission Only exists."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.units-clock",
+    "text": "Units for distance, weight, temperature and the 12/24-hour clock are set under UI > Units of Measurement.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "hud"
+    ],
+    "entities": [
+      "setting:units-of-measurement"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists all four."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Recommends metric and 24-hour."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.aim-sensitivity-below-look",
+    "text": "Keep aim sensitivity one or two steps below look sensitivity: fast camera swings while exploring, finer corrections when aiming.",
+    "detail": null,
+    "kind": "recommendation",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "controller",
+      "sensitivity"
+    ],
+    "entities": [
+      "setting:horizontal-aim-sensitivity",
+      "setting:horizontal-look-sensitivity"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Aim one step below look."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Look 7+, aim 5-6."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Look 8/7, aim 5/5."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.auto-drive-how",
+    "text": "To auto drive, set a waypoint, hold D-pad Down and press Options/Menu for Cinematic Mode, then hold Circle/B; R2/L2 change between three speeds.",
+    "detail": "Cancel by holding the same button. Other buttons may cancel with side effects, such as jumping out. The AI obeys traffic law, so it is slower than driving yourself.",
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "auto-drive",
+      "driving"
+    ],
+    "entities": [
+      "system:cinematic-mode",
+      "setting:auto-drive",
+      "control:cinematic-auto-drive"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "note": "Steps and three speeds, speed 2 default."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same input sequence, R2 speeds up."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same inputs."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Control table."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.auto-drive-restricted-default",
+    "text": "Auto Drive defaults to Restricted: the prompt is greyed out unless you are on a public road in a safe situation. Unrestricted allows it anywhere, including chases.",
+    "detail": "Kotaku warns the driving AI can still crash. GTABase advises against using it in police chases.",
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "auto-drive"
+    ],
+    "entities": [
+      "setting:auto-drive"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "note": "Public roads only by default; Unrestricted in Settings > Gameplay."
+      },
+      {
+        "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+        "stance": "supports",
+        "access": "read",
+        "note": "Unrestricted works during pursuits."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Default Restricted."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.no-first-person-mode",
+    "text": "There is no full first-person mode; first-person views appear only in the inspect view, through optics and when looking at the phone.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "camera",
+      "first-person"
+    ],
+    "entities": [
+      "term:first-person-glitch",
+      "setting:phone-display"
+    ],
+    "sources": [
+      {
+        "url": "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+        "stance": "supports",
+        "access": "read",
+        "note": "States it outright."
+      },
+      {
+        "url": "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b",
+        "stance": "supports",
+        "access": "read",
+        "note": "Glitch exists because there is no mode."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Inspect is a static first-person view."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.phone-display-first-person",
+    "text": "Camera > Comfort > Phone Display can be set to First Person so the phone is viewed from the character's eyes.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "camera",
+      "phone"
+    ],
+    "entities": [
+      "setting:phone-display"
+    ],
+    "sources": [
+      {
+        "url": "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Phone view can be enabled in camera settings."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Phone Display: Default or First Person."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.first-person-phone-glitch-patched",
+    "text": "The phone-and-camera-button trick that locked the driving camera in first person was patched on 30 Nov in update 930.087.001.",
+    "detail": "The method: Touch Pad Button set to Camera, open the phone in the driver's seat and tap Camera while putting it away.",
+    "kind": "exploit",
+    "status": "patched",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "camera",
+      "first-person",
+      "patch"
+    ],
+    "entities": [
+      "term:first-person-glitch",
+      "patch:title-update-930-087-001",
+      "setting:touch-pad-view-button"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b",
+        "stance": "supports",
+        "access": "read",
+        "note": "Phone method patched in 01.003.000."
+      },
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "Fixes being stuck in first person after using the phone."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": "930.087.001",
+    "patched_by": [
+      {
+        "patch": "patch:title-update-930-087-001",
+        "effect": "invalidates"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.first-person-garage-glitch",
+    "text": "A garage variant of the first-person glitch still worked after the 30 Nov patch: drive out of a full garage with the phone up past a second registered car.",
+    "detail": "Make a manual save first: reloading it is the only reliable way back to third person. Cutscenes reset the view.",
+    "kind": "exploit",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "camera",
+      "first-person"
+    ],
+    "entities": [
+      "term:first-person-glitch"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b",
+        "stance": "supports",
+        "access": "read",
+        "note": "Updated 2 Dec with the garage method; author tested it."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": "930.087.001",
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.inspect-first-person",
+    "text": "Hold L2 and click R3 (LT + RS) while standing still for a first-person inspect view to read signs; R2/RT zooms, but you cannot move.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "camera",
+      "hidden-control"
+    ],
+    "entities": [
+      "control:inspect-first-person"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Inspect in first person; R2 zoom; keep holding L2."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Inspect surroundings L2 + R3."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same, Xbox LT + RS."
+      },
+      {
+        "url": "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Temporary closer look."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.photo-studio-access",
+    "text": "Photo Studio opens from the pause menu (Square on PS5, X on Xbox) and is available from the opening prologue.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "photo-mode"
+    ],
+    "entities": [
+      "system:photo-studio",
+      "control:photo-studio"
+    ],
+    "sources": [
+      {
+        "url": "https://www.techradar.com/gaming/gta-6-players-hail-the-games-photo-mode-as-a-cinematography-simulator-pro-lighting-tools-help-capture-its-graphically-beautiful-world",
+        "stance": "supports",
+        "access": "read",
+        "note": "Pause then Square/X."
+      },
+      {
+        "url": "https://beebom.com/gta-6-photo-mode/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Pause > Photo Studio, from Lucia's prologue."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.photo-studio-tools",
+    "text": "Photo Studio offers aspect ratio, depth of field, exposure, grain, up to five placeable lights, 17 filters and a vignette, but no time or weather control.",
+    "detail": "Characters' poses and expressions cannot be set in Photo Studio (TechRadar citing IGN). Some options are unavailable during cutscenes (Beebom).",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "photo-mode"
+    ],
+    "entities": [
+      "system:photo-studio"
+    ],
+    "sources": [
+      {
+        "url": "https://www.techradar.com/gaming/gta-6-players-hail-the-games-photo-mode-as-a-cinematography-simulator-pro-lighting-tools-help-capture-its-graphically-beautiful-world",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lighting, filters, DoF, exposure, grain."
+      },
+      {
+        "url": "https://beebom.com/gta-6-photo-mode/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Five lights; time/weather cannot change."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.phone-selfie-poses",
+    "text": "The phone camera's selfie mode has its own poses and facial expressions, and the rear camera zooms 5x with grid lines and 17 filters.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "photo-mode",
+      "phone"
+    ],
+    "entities": [
+      "control:phone"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-photo-mode/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Six poses, seven expressions for Jason."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.photo-studio-sentiment",
+    "text": "Players and photographers have praised Photo Studio's lighting tools, calling the game a cinematographer simulator.",
+    "detail": null,
+    "kind": "sentiment",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "photo-mode",
+      "community"
+    ],
+    "entities": [
+      "system:photo-studio"
+    ],
+    "sources": [
+      {
+        "url": "https://www.techradar.com/gaming/gta-6-players-hail-the-games-photo-mode-as-a-cinematography-simulator-pro-lighting-tools-help-capture-its-graphically-beautiful-world",
+        "stance": "supports",
+        "access": "read",
+        "note": "Reports filmmaker and X reactions."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.cinematic-mode-hud",
+    "text": "Cinematic Mode adds letterbox bars and hides the HUD and minimap; hold D-pad Down again to return to the normal camera.",
+    "detail": "Visual description seen only in a search summary of allthings.how.",
+    "kind": "mechanic",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "camera",
+      "cinematic"
+    ],
+    "entities": [
+      "system:cinematic-mode"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Calls it Cinematic Mode, no visual detail."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.camera-fixes-tu",
+    "text": "Title Update 930.087.001 fixed the game camera turning wrongly, clipping through walls and detaching from the player, and the phone clipping into the body.",
+    "detail": null,
+    "kind": "bug",
+    "status": "patched",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "camera",
+      "patch"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "Camera fixes listed."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "mentions",
+        "access": "snippet",
+        "note": "Official notes."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-06",
+    "version": "930.087.001",
+    "patched_by": [
+      {
+        "patch": "patch:title-update-930-087-001",
+        "effect": "invalidates"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.leave-engine-running",
+    "text": "Double-tap Triangle (Y) to jump out and leave the engine running; hold it to stop the car before you get out.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "hidden-control",
+      "driving"
+    ],
+    "entities": [
+      "control:leave-engine-running",
+      "control:exit-vehicle"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Double-tap Triangle."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Double-tap / hold distinction, Xbox Y."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.boat-autopilot-walk",
+    "text": "Double-tapping Triangle (Y) at a boat's helm lets you leave the controls while the boat holds a straight course.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "hidden-control",
+      "boat"
+    ],
+    "entities": [
+      "control:leave-engine-running"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Keep boat moving."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.duck-hide-police",
+    "text": "Hold Circle (B) in a vehicle to duck behind the wheel and avoid being spotted by police who know you but not your car.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "hidden-control",
+      "police"
+    ],
+    "entities": [
+      "control:duck-in-vehicle"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hide from cops."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Duck while driving."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Duck (hide from cops)."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.headlights-circle",
+    "text": "Tap Circle (B) while driving to switch the headlights.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "driving"
+    ],
+    "entities": [
+      "control:headlights"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Headlights Circle/B."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Headlights Circle."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.indicators-dpad",
+    "text": "Tap D-pad Left or Right while driving to use the turn signals.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "hidden-control",
+      "driving"
+    ],
+    "entities": [
+      "control:indicators"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Indicators."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Turn signals."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Indicate Left/Right."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.radio-double-tap",
+    "text": "Double-tap D-pad Left to switch the radio on or off; it also works on foot with earbuds in, and holding Left opens the full radio menu.",
+    "detail": "The seed's 'headphones allow radio on foot' is supported: Push Square names earbuds, GTABase lists a radio menu on foot, swimming and parachuting.",
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "hidden-control",
+      "radio"
+    ],
+    "entities": [
+      "control:radio-toggle"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Car or on foot with earbuds."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Radio on/off; radio menu on foot."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Toggle radio."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.vehicle-menu",
+    "text": "Hold D-pad Left in a vehicle and flick the right stick to Vehicle for windows, headlights, hazards, convertible roofs and, on boats, the anchor.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "hidden-control",
+      "vehicle-menu",
+      "boat"
+    ],
+    "entities": [
+      "control:vehicle-menu"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Windows, headlights, anchor."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Windows, headlights, hazards, roofs."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Vehicle menu hold D-pad Left."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.vehicle-menu-extras-lead",
+    "text": "The vehicle menu also controls interior light, engine on/off, underglow and aircraft systems.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "vehicle-menu"
+    ],
+    "entities": [
+      "control:vehicle-menu"
+    ],
+    "sources": [
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Seed list."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Says options vary by vehicle."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.door-attack-kick",
+    "text": "Press Square (X) while driving to swing the car door into someone, or on a bike to kick a nearby rider off.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "hidden-control",
+      "combat"
+    ],
+    "entities": [
+      "control:door-attack-kick"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Door attack and bike kick."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hit with door / kick bikes."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.rest-lean",
+    "text": "Hold Circle (B) near a wall, railing or seat to rest, lean or sit.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "hidden-control"
+    ],
+    "entities": [
+      "control:rest-sit-lean"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Take a break."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Sit or lean."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rest / sit."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.flip-off",
+    "text": "Hold L2 and press R1 (LT + RB) while unarmed to flip someone off; in a car, R1 alone does it.",
+    "detail": null,
+    "kind": "easter-egg",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "hidden-control"
+    ],
+    "entities": [
+      "control:flip-off",
+      "control:middle-finger-vehicle"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "On foot and driving."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Must be unarmed."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.yell-at-drivers",
+    "text": "Click R3 (RS) in a vehicle to yell at nearby drivers and pedestrians.",
+    "detail": null,
+    "kind": "easter-egg",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "hidden-control"
+    ],
+    "entities": [
+      "control:yell"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Road rage."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Yell."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.flip-overturned-car",
+    "text": "Right an overturned car yourself: click L3 (LS) beside it, then hold Square (X).",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "hidden-control",
+      "driving"
+    ],
+    "entities": [
+      "control:flip-vehicle"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Flip overturned vehicle."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.push-jet-ski-r1",
+    "text": "Hold R1 (RB) behind a beached jet ski to push it back into the water.",
+    "detail": "Corrects the seed report, which gave L1.",
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "hidden-control",
+      "boat"
+    ],
+    "entities": [
+      "control:push-jet-ski"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hold R1/RB."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hold R1/RB."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "contradicts",
+        "access": "relay",
+        "note": "Seed says hold L1."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.wheelie-stoppie",
+    "text": "On a motorcycle, pull the left stick back while accelerating for a wheelie, or push it forward for a stoppie.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "bike"
+    ],
+    "entities": [
+      "control:wheelie-stoppie"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Left stick down/up."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.partner-two-cars",
+    "text": "To move two cars at once, hold D-pad Right and press Cross (A) to have your partner drive, then in your car hold Right and press Square (X) to have them follow.",
+    "detail": "Push Square suggests it for getaway cars before robberies; the seed report suggests it for delivering two cars in vehicle sales.",
+    "kind": "strategy",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "partner",
+      "hidden-control"
+    ],
+    "entities": [
+      "control:partner-menu",
+      "control:partner-drive",
+      "control:partner-follow"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Take two cars."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hand over wheel = hold Right + Cross."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Seed mentions partner following in a second vehicle."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "settings-controls.hold-triangle-partner-back-seat",
+    "text": "Holding Triangle (Y) when entering a car with your partner seats you as a passenger; Beebom says holding it at the passenger door holds it open for the partner.",
+    "detail": "Two tier 2 sources describe hold-Triangle at a car differently; may be context-dependent. Needs a hands-on check.",
+    "kind": "hidden-feature",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "partner",
+      "hidden-control"
+    ],
+    "entities": [
+      "control:interact"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+        "stance": "supports",
+        "access": "read",
+        "note": "Straight into the back seat."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hold car door for partner."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Seed: takes the passenger seat."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.switch-character",
+    "text": "Switch between Jason and Lucia by holding D-pad Right and pressing R1 (RB).",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "controls",
+      "partner"
+    ],
+    "entities": [
+      "control:switch-character"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hold D-pad Right + R1/RB."
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.interact-people-hold-l2",
+    "text": "Interact with people by holding L2 (LT) to target them, not D-pad Up; hold D-pad Up is the WAiNK app on foot and vehicle interact.",
+    "detail": "Corrects the seed report.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "controls"
+    ],
+    "entities": [
+      "control:interact-people",
+      "control:waink"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Interact with people Hold L2; WAiNK Hold D-pad Up."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Aim/Interact Hold L2; WAiNK Hold D-pad Up."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "contradicts",
+        "access": "relay",
+        "note": "Seed says hold D-pad Up interacts with NPCs."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.focus-l3-r3",
+    "text": "Focus (slow motion) is activated with L3 + R3 (both sticks), and can be moved to another input under Gameplay > Accessibility.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "controls",
+      "focus"
+    ],
+    "entities": [
+      "control:focus",
+      "setting:focus-input"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Focus L3+R3."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Focus L3+R3 or Alternate."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "LS+RS or View Button."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.focus-while-driving-lead",
+    "text": "Focus can also be triggered while driving with L3 + R3.",
+    "detail": "In vehicles L3 is horn/nitrous per GTABase; unverified.",
+    "kind": "mechanic",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "focus",
+      "driving"
+    ],
+    "entities": [
+      "control:focus"
+    ],
+    "sources": [
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Seed claim."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.non-vital-targeting",
+    "text": "While aiming, press L3 + R3 to switch to targeting yellow non-vital areas such as arms and knees for non-lethal takedowns.",
+    "detail": "Same input as Focus; Push Square does not say whether this is Focus itself. A yellow X on the reticle means debilitated, red X means killed.",
+    "kind": "hidden-feature",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "aiming",
+      "criminal-profile"
+    ],
+    "entities": [
+      "control:focus"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Press L3 and R3 to aim at yellow non-vital areas."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.aim-down-sights-r3",
+    "text": "Click R3 (RS) while aiming a weapon with an optic to look down the sights; D-pad Left switches shoulder.",
+    "detail": "Shacknews lists the shoulder swap and scope zoom as holds; GTABase as taps. Minor; whichever works.",
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "aiming"
+    ],
+    "entities": [
+      "control:aim-down-sights",
+      "control:switch-shoulder"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Zoom/ADS and switch shoulder."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "ADS and shoulder swap."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Switch Shoulder on (hold) D-pad Left."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.drink-hand-dpad-left",
+    "text": "D-pad Left also swaps which hand holds a drink.",
+    "detail": null,
+    "kind": "easter-egg",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "hidden-control"
+    ],
+    "entities": [
+      "control:switch-shoulder"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Change beverage hand."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.quick-navigation-r3",
+    "text": "Hold D-pad Down for quick navigation to nearby shops, missions and waypoints, then press R3 on one to set a GPS route.",
+    "detail": null,
+    "kind": "hidden-feature",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "navigation"
+    ],
+    "entities": [
+      "control:quick-navigation"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hold Down, R3 to set route."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Quick navigation."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Quick Navigation hold D-pad Down."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.dpad-down-wallet",
+    "text": "Tap D-pad Down to show the HUD with your objective, cash and BuckMe balance.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "hud"
+    ],
+    "entities": [
+      "control:hud-objective"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Wallet and BuckMe balances."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Show HUD & objective."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.waink-hold",
+    "text": "Hold D-pad Up to jump straight into the WAiNK app, then hold R1 (RB) to scan a vehicle; binoculars plus R1 studies animals.",
+    "detail": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "completionist"
+    ],
+    "tags": [
+      "waink",
+      "phone"
+    ],
+    "entities": [
+      "control:waink",
+      "control:waink-scan"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Faster than via the phone; binoculars + R1."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "WAiNK hold D-pad Up, scan hold R1."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.quick-heals",
+    "text": "Quick-use healing items without the wheel: L1 + Square (LB + X) for Zombix, L1 + Triangle (LB + Y) for adrenaline.",
+    "detail": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "combat",
+      "healing"
+    ],
+    "entities": [
+      "control:heal-zombix",
+      "control:heal-adrenaline"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Both shortcuts."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.rydeme-skip",
+    "text": "In a RydeMe taxi, hold L2 (LT) to look at the driver, then hold Triangle (Y) to skip the trip for $100.",
+    "detail": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "travel"
+    ],
+    "entities": [
+      "control:interact-people"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Skip for $100."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.grab-takedown",
+    "text": "Sneak up and hold R2 (RT) to grab an enemy, then tap Square (X) for a non-lethal stealth takedown.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "stealth",
+      "combat"
+    ],
+    "entities": [
+      "control:grab-from-behind"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Grab and takedown."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+        "stance": "supports",
+        "access": "read",
+        "note": "Grab with R2 to knock out."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.flick-cigarette",
+    "text": "While smoking, hold L2 and press R2 (LT + RT) to flick the cigarette at someone.",
+    "detail": null,
+    "kind": "easter-egg",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "hidden-control"
+    ],
+    "entities": [
+      "control:flick-cigarette"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Flick cigarette."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.help-menu-lead",
+    "text": "The pause menu's Help section documents many mechanics the game never prompts, under tabs such as Vehicles and Wanted & Heat.",
+    "detail": "Page not opened; search budget ran out. A screenshot of the Help menu tabs would settle it.",
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "help-menu"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Seed claim."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-guide-20-things-game-doesnt-tell-you/",
+        "stance": "supports",
+        "access": "snippet",
+        "note": "Search summary only."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.controls-gtabase-table",
+    "text": "The default layouts for every context (on foot, combat, melee, cars, aircraft, bicycles, swimming, parachute) can be viewed in Settings > Control Scheme.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "controls"
+    ],
+    "entities": [
+      "setting:control-scheme"
+    ],
+    "sources": [
+      {
+        "url": "https://nerdschalk.com/best-controller-settings-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the preview categories."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same categories."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Table taken from those screens."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.aircraft-controls",
+    "text": "Planes use the left stick for pitch and roll, R2/L2 for throttle, Square/Circle (X/B) for yaw and L3 for landing gear; helicopters climb with R2.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [],
+    "tags": [
+      "controls",
+      "aircraft"
+    ],
+    "entities": [
+      "control:plane-yaw",
+      "control:aircraft-throttle",
+      "control:undercarriage"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Planes and helicopters tables."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Aircraft table."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.shoot-r1-in-vehicles",
+    "text": "In cars, on bikes, in aircraft and under a parachute you shoot with R1 (RB), not R2, which accelerates.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "controls",
+      "driving",
+      "combat"
+    ],
+    "entities": [
+      "control:shoot-from-vehicle"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Shoot (vehicles...) R1."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Shoot R1 in vehicles."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  }
+]

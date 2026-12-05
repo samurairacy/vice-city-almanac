@@ -1,0 +1,4133 @@
+[
+ {
+  "id": "setting:control-scheme",
+  "type": "setting",
+  "name": "Control Scheme",
+  "summary": "Picks one of three preset button layouts; there is no free button remapping described by any source.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Control Scheme",
+   "options": [
+    "Default",
+    "Classic",
+    "Left-Handed"
+   ],
+   "default": "Default",
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "Default",
+     "why": "Run on L3 frees the face buttons and matches modern shooters."
+    },
+    {
+     "audience": "casual",
+     "value": "Classic",
+     "why": "GTA V veterans get run on Cross/A, jump on Square/X and melee on Circle/B back."
+    }
+   ]
+  },
+  "sources": [
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know"
+  ]
+ },
+ {
+  "id": "setting:horizontal-look-sensitivity",
+  "type": "setting",
+  "name": "Horizontal Look Sensitivity",
+  "summary": "Slider for the sideways free-camera turn speed of the right stick.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Aim & Look Sensitivity",
+   "options": "0-14",
+   "default": 7,
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "8-9 (look)",
+     "why": "Faster turns in firefights without losing control (Beebom); 8-12 if turning feels slow (GTA BOOM)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://nerdschalk.com/best-controller-settings-gta-6/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:vertical-look-sensitivity",
+  "type": "setting",
+  "name": "Vertical Look Sensitivity",
+  "summary": "Slider for the up-down free-camera turn speed of the right stick.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Aim & Look Sensitivity",
+   "options": "0-14",
+   "default": 7,
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "8-9 (look)",
+     "why": "Faster turns in firefights without losing control (Beebom); 8-12 if turning feels slow (GTA BOOM)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://nerdschalk.com/best-controller-settings-gta-6/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:horizontal-aim-sensitivity",
+  "type": "setting",
+  "name": "Horizontal Aim Sensitivity",
+  "summary": "Slider for the sideways turn speed while aiming of the right stick.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Aim & Look Sensitivity",
+   "options": "0-14",
+   "default": 7,
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "One or two steps below look",
+     "why": "Keeps fine corrections easy and reduces overshoot (Beebom, Red Bull 5-6)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://nerdschalk.com/best-controller-settings-gta-6/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:vertical-aim-sensitivity",
+  "type": "setting",
+  "name": "Vertical Aim Sensitivity",
+  "summary": "Slider for the up-down turn speed while aiming of the right stick.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Aim & Look Sensitivity",
+   "options": "0-14",
+   "default": 7,
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "One or two steps below look",
+     "why": "Keeps fine corrections easy and reduces overshoot (Beebom, Red Bull 5-6)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://nerdschalk.com/best-controller-settings-gta-6/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:look-acceleration",
+  "type": "setting",
+  "name": "Look Acceleration",
+  "summary": "How quickly the free camera ramps up to its top turn speed when the right stick is held over.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Aim & Look Sensitivity",
+   "options": "0-14",
+   "default": 7,
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "10-14",
+     "why": "A slow ramp at 30fps reads as input lag; raising it is the main fix for heavy-feeling turns (GTABase, GTA BOOM)."
+    },
+    {
+     "audience": "casual",
+     "value": "6-7",
+     "why": "Beebom prefers slightly lower values for smoother, predictable full-tilt turns."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://nerdschalk.com/best-controller-settings-gta-6/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience"
+  ]
+ },
+ {
+  "id": "setting:aim-acceleration",
+  "type": "setting",
+  "name": "Aim Acceleration",
+  "summary": "How quickly the aiming camera ramps up to its top speed.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Aim & Look Sensitivity",
+   "options": "0-14",
+   "default": 7,
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "10-14",
+     "why": "Removes the sluggish ramp when snapping between targets (GTA BOOM, GTABase)."
+    },
+    {
+     "audience": "casual",
+     "value": "5-6",
+     "why": "Beebom lowers it to avoid speed spikes when tracking strafing enemies."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://nerdschalk.com/best-controller-settings-gta-6/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience"
+  ]
+ },
+ {
+  "id": "setting:aim-response-curve",
+  "type": "setting",
+  "name": "Aim Response Curve",
+  "summary": "Maps right-stick travel to aim speed: Standard (balanced), Linear (1:1), Precision (slow near centre, fast at full tilt), Aggressive (fast even on small pushes).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Aim & Look Sensitivity",
+   "options": [
+    "Standard",
+    "Linear",
+    "Precision",
+    "Aggressive"
+   ],
+   "default": "Standard",
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "Linear",
+     "why": "Most consistent and responsive; pairs with high acceleration (GTABase, GTA BOOM)."
+    },
+    {
+     "audience": "casual",
+     "value": "Standard",
+     "why": "Slower near the centre for fine adjustments (Red Bull, Dexerto)."
+    },
+    {
+     "audience": "completionist",
+     "value": "Precision",
+     "why": "Best for headshots and fine tracking (GTA BOOM)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://nerdschalk.com/best-controller-settings-gta-6/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:invert-look",
+  "type": "setting",
+  "name": "Inverted Controls: Look",
+  "summary": "Inverts camera axes.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Inverted Controls",
+   "options": [
+    "Default",
+    "Vertical",
+    "Horizontal",
+    "Both"
+   ],
+   "default": "Default",
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "Default",
+     "why": "Only change it if you always play inverted."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:invert-aircraft-movement",
+  "type": "setting",
+  "name": "Inverted Controls: Aircraft Movement",
+  "summary": "Inverts the pitch axis for planes and helicopters, independently of the camera inversion.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Inverted Controls",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "On",
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "Off if you fly non-inverted",
+     "why": "It ships On regardless of camera inversion, which causes surprise nose-dives (Beebom)."
+    },
+    {
+     "audience": "casual",
+     "value": "On",
+     "why": "Dexerto keeps it On (flight-sim style)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:vibration-haptics-strength",
+  "type": "setting",
+  "name": "Vibration & Haptics Strength",
+  "summary": "Strength of controller rumble and DualSense haptics.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Controller Features",
+   "options": "0-10",
+   "default": 10,
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "7-8",
+     "why": "Less hand fatigue over long sessions (Beebom); 10 for full immersion."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:left-stick-deadzone",
+  "type": "setting",
+  "name": "Deadzone (Left Stick)",
+  "summary": "How much left-stick travel is ignored before movement registers.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Controller Features",
+   "options": "0-10",
+   "default": "4 (Beebom, GTA BOOM) or 5 (playday): disputed",
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "1-2",
+     "why": "Small pushes register sooner; raise one step at a time only if the character creeps."
+    },
+    {
+     "audience": "beginner",
+     "value": "Default",
+     "why": "Keep the default on an older pad with stick drift."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience"
+  ]
+ },
+ {
+  "id": "setting:right-stick-deadzone",
+  "type": "setting",
+  "name": "Deadzone (Right Stick)",
+  "summary": "How much right-stick travel is ignored before the camera or aim moves.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Controller Features",
+   "options": "0-10",
+   "default": "4 (Beebom, GTA BOOM) or 5 (playday): disputed",
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "0-2",
+     "why": "Removes the lag-like dead patch around centre; 0 only on a pad with no drift (GTA BOOM)."
+    },
+    {
+     "audience": "beginner",
+     "value": "2-3",
+     "why": "Beebom: start at 2 and raise by 1 until the camera stops creeping with thumbs off the stick."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:adaptive-triggers-resistance",
+  "type": "setting",
+  "name": "Adaptive Triggers Resistance",
+  "summary": "DualSense trigger resistance effects (PS5 only).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > DualSense Wireless Controller Features",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "On",
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "Off",
+     "why": "Crisper L2/R2 and less finger fatigue in combat and races (Beebom, Dexerto)."
+    },
+    {
+     "audience": "casual",
+     "value": "On",
+     "why": "Needed for the speed-limit trigger point and adds feel in story play."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you"
+  ]
+ },
+ {
+  "id": "setting:adaptive-triggers-vibration",
+  "type": "setting",
+  "name": "Adaptive Triggers Vibration",
+  "summary": "Vibration felt through the DualSense triggers, controlled separately from resistance (PS5 only).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > DualSense Wireless Controller Features",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "On",
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "Off",
+     "why": "Beebom and Dexerto both turn it off."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:adaptive-speed-limiter",
+  "type": "setting",
+  "name": "Adaptive Speed Limiter",
+  "summary": "PS5 only: R2 stiffens at the point where the car would hold the road's speed limit, so you can cruise legally or press through.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > DualSense Wireless Controller Features",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "On",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "On",
+     "why": "Easy legal cruising that avoids drawing attention."
+    },
+    {
+     "audience": "optimiser",
+     "value": "Off",
+     "why": "The resistance stop gets in the way of full throttle in races and chases (Beebom, Dexerto)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you"
+  ]
+ },
+ {
+  "id": "setting:touch-pad-view-button",
+  "type": "setting",
+  "name": "Touch Pad Button / View Button",
+  "summary": "What the PS5 touch pad or Xbox View button does: open the map, or cycle third-person camera distance.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "Touch Pad Button",
+   "View Button"
+  ],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > Controller Features",
+   "options": [
+    "Map",
+    "Camera"
+   ],
+   "default": "Map",
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "Camera",
+     "why": "One press cycles camera distance instead of the hold-D-pad-Down menu (GTABase)."
+    },
+    {
+     "audience": "beginner",
+     "value": "Map",
+     "why": "One-press map access (Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b"
+  ]
+ },
+ {
+  "id": "setting:light-bar-effect",
+  "type": "setting",
+  "name": "Light Bar Effect",
+  "summary": "DualSense light bar effects (PS5 only).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Controller > DualSense Wireless Controller Features",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "On",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "Off",
+     "why": "Saves controller battery (Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:targeting",
+  "type": "setting",
+  "name": "Targeting",
+  "summary": "Aim help mode: Lock-On snaps to targets, Partial softly slows the reticle near targets, Free Aim gives no pull.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Combat",
+   "options": [
+    "Lock-On",
+    "Partial",
+    "Free Aim"
+   ],
+   "default": "Partial",
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "Lock-On",
+     "why": "Easiest shooting, also helps in driving-heavy fights."
+    },
+    {
+     "audience": "casual",
+     "value": "Partial",
+     "why": "Helps without taking over the camera (Beebom, Red Bull, GTA BOOM)."
+    },
+    {
+     "audience": "optimiser",
+     "value": "Free Aim",
+     "why": "Full manual control; also turn off Shooting and Drive-By Assist, which Free Aim does not disable."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/"
+  ]
+ },
+ {
+  "id": "setting:aim-assist-strength",
+  "type": "setting",
+  "name": "Aim Assist Strength",
+  "summary": "How strongly aim assist pulls toward targets.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Combat",
+   "options": "0-5 (Beebom, GTA BOOM) or 0-4 (playday): disputed",
+   "default": 4,
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "4",
+     "why": "Helps at mid range at 30fps (Beebom, Red Bull)."
+    },
+    {
+     "audience": "optimiser",
+     "value": "0 with Free Aim",
+     "why": "GTA BOOM."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:lock-on-time",
+  "type": "setting",
+  "name": "Lock-On Time",
+  "summary": "Lock-On tuning slider.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Combat",
+   "options": null,
+   "default": 4,
+   "recommended": []
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba"
+  ]
+ },
+ {
+  "id": "setting:lock-on-target-switch",
+  "type": "setting",
+  "name": "Lock-On Target Switch",
+  "summary": "When on, flicking the right stick cycles locked targets.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Combat",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "On with Lock-On",
+     "why": "Beebom."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba"
+  ]
+ },
+ {
+  "id": "setting:shooting-assist",
+  "type": "setting",
+  "name": "Shooting Assist",
+  "summary": "Assist that smooths tracking during sustained fire; stays on even in Free Aim unless switched off.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Combat",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "On",
+   "recommended": []
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba"
+  ]
+ },
+ {
+  "id": "setting:drive-by-assist",
+  "type": "setting",
+  "name": "Drive-By Assist",
+  "summary": "Auto-aim help when shooting from vehicles; stays on in Free Aim unless switched off.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Combat",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "On",
+   "recommended": []
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba"
+  ]
+ },
+ {
+  "id": "setting:quick-draw",
+  "type": "setting",
+  "name": "Quick Draw",
+  "summary": "Lets you fire straight away without the full aim-down animation.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Combat",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "On",
+   "recommended": []
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:cover-selection",
+  "type": "setting",
+  "name": "Cover Selection",
+  "summary": "Whether cover is chosen from camera direction and movement, or movement only.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Combat",
+   "options": [
+    "Camera & Movement",
+    "Movement Only"
+   ],
+   "default": "Camera & Movement",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "Movement Only",
+     "why": "If the game keeps snapping you to the wrong wall (Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:holster-in-vehicle",
+  "type": "setting",
+  "name": "Holster in Vehicle",
+  "summary": "Whether weapons are put away automatically when you get in a vehicle.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Combat",
+   "options": [
+    "Automatic",
+    "Manual"
+   ],
+   "default": "Automatic",
+   "recommended": []
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:movement-speed",
+  "type": "setting",
+  "name": "Movement Speed",
+  "summary": "Default on-foot pace at full stick push outside combat. Walk is the shipped default.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Movement",
+   "options": [
+    "Walk",
+    "Fast Walk",
+    "Jog",
+    "Run"
+   ],
+   "default": "Walk",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "Fast Walk",
+     "why": "Close to the intended pace but quicker indoors; ease the stick to walk slowly (GTABase)."
+    },
+    {
+     "audience": "optimiser",
+     "value": "Jog or Run",
+     "why": "Covers ground faster on foot (Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba"
+  ]
+ },
+ {
+  "id": "setting:combat-movement-speed",
+  "type": "setting",
+  "name": "Combat Movement Speed",
+  "summary": "Pace at full stick push during combat.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Movement",
+   "options": [
+    "Walk",
+    "Fast Walk",
+    "Jog"
+   ],
+   "default": "Fast Walk",
+   "recommended": []
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:stand-and-sprint",
+  "type": "setting",
+  "name": "Stand & Sprint",
+  "summary": "Whether sprinting stands you up from a crouch.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Movement",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "Off",
+     "why": "Keeps you crouched for stealth (Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:tap-assist",
+  "type": "setting",
+  "name": "Tap Assist",
+  "summary": "Replaces button mashing with fewer taps or a hold.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "Off",
+    "2x",
+    "3x",
+    "4x",
+    "Hold"
+   ],
+   "default": "Off",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:hold-delay",
+  "type": "setting",
+  "name": "Hold Delay",
+  "summary": "Scales how long hold prompts take.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": "0%-250% in 25% steps",
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:hold-assist",
+  "type": "setting",
+  "name": "Hold Assist",
+  "summary": "Shortens hold-to-interact prompts.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "Off",
+    "2x",
+    "3x",
+    "4x"
+   ],
+   "default": "Off",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "2x",
+     "why": "Less sluggish looting prompts (Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:focus-input",
+  "type": "setting",
+  "name": "Focus (input)",
+  "summary": "Which input activates Focus.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "L3 + R3 / LS + RS",
+    "Alternate (View Button on Xbox per playday)"
+   ],
+   "default": "L3 + R3",
+   "recommended": []
+  },
+  "sources": [
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:action-input-modes",
+  "type": "setting",
+  "name": "D-Pad Actions, Aiming, Interact, Loadout, Nitrous (input modes)",
+  "summary": "Per-action choice between holding and pressing/toggling.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "Hold",
+    "Hold & Release",
+    "Press"
+   ],
+   "default": "Hold",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "Nitrous: Press",
+     "why": "Single click for a boost (Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:fishing-input",
+  "type": "setting",
+  "name": "Fishing (input)",
+  "summary": "How the reel is worked when fishing.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "Rotate",
+    "Hold",
+    "Pull"
+   ],
+   "default": "Rotate",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "Hold",
+     "why": "Avoids endless stick circles and stick wear (Beebom, Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:simplified-mini-games",
+  "type": "setting",
+  "name": "Simplified Mini Games",
+  "summary": "Simplifies minigames and multi-input interactions such as exercising, hotwiring and shooting hoops.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "Simplified Minigames"
+  ],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "On",
+     "why": "Less hassle in gym, hotwiring and basketball (Red Bull)."
+    },
+    {
+     "audience": "completionist",
+     "value": "Off",
+     "why": "Beebom keeps standard balance; no source says it affects trophies."
+    }
+   ]
+  },
+  "sources": [
+   "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features"
+  ]
+ },
+ {
+  "id": "setting:auto-drive",
+  "type": "setting",
+  "name": "Auto Drive",
+  "summary": "Controls when the Cinematic Mode autopilot may be used: Restricted (safe scenarios, public roads) or Unrestricted (anywhere, including chases).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "Restricted",
+    "Unrestricted"
+   ],
+   "default": "Restricted",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "Restricted",
+     "why": "Autopilot only where it drives safely (Red Bull, Beebom)."
+    },
+    {
+     "audience": "beginner",
+     "value": "Unrestricted",
+     "why": "If you want the AI to drive during chases or off-road; it may still crash (Kotaku)."
+    }
+   ]
+  },
+  "sources": [
+   "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:auto-equip-helmet",
+  "type": "setting",
+  "name": "Auto Equip Helmet",
+  "summary": "Puts a helmet on automatically when riding motorcycles.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.ggrecon.com/articles/gta-6-easy-mode-accessibility-options/"
+  ]
+ },
+ {
+  "id": "setting:accessible-combat",
+  "type": "setting",
+  "name": "Accessible Combat",
+  "summary": "Reduces enemy health and the damage the player takes; the closest thing to an easy mode.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "Off at first",
+     "why": "It changes the balance; try the intended version first (Red Bull, PowerPyx)."
+    },
+    {
+     "audience": "completionist",
+     "value": "On for clean-up",
+     "why": "Does not block trophies; PowerPyx suggests it for hard missions or post-story collectible runs."
+    }
+   ]
+  },
+  "sources": [
+   "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+   "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+   "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features"
+  ]
+ },
+ {
+  "id": "setting:reduced-vehicle-damage",
+  "type": "setting",
+  "name": "Reduced Vehicle Damage",
+  "summary": "Vehicles take less damage from crashes and gunfire.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Gameplay > Accessibility",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "On",
+     "why": "Fewer wrecked cars; does not block trophies."
+    }
+   ]
+  },
+  "sources": [
+   "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+   "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+   "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26"
+  ]
+ },
+ {
+  "id": "setting:brightness-calibration",
+  "type": "setting",
+  "name": "Brightness / HDR Calibration",
+  "summary": "Display calibration screens for brightness and HDR, plus safe zone.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Display",
+   "options": null,
+   "default": null,
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "Calibrate on your own TV",
+     "why": "Copied numbers do not transfer between screens; raise it if nights are too dark (PowerPyx, Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.powerpyx.com/gta-6-tips-tricks/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:motion-blur-strength",
+  "type": "setting",
+  "name": "Motion Blur Strength",
+  "summary": "Strength of camera motion blur.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Display > Visual Effects",
+   "options": "0-10 (playday lists 3-10)",
+   "default": "10 (GTABase) or 3 (playday): disputed",
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "0-2",
+     "why": "Sharper image during fast camera moves (Beebom, Red Bull)."
+    },
+    {
+     "audience": "casual",
+     "value": "Default or slightly lower",
+     "why": "Blur hides some 30fps judder; vignette cannot be turned off anyway (GTABase)."
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://beebom.com/gta-6-best-controller-settings/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:dismemberment",
+  "type": "setting",
+  "name": "Dismemberment",
+  "summary": "Gore toggle in the visual effects list.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Display > Visual Effects",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:blood-and-gore",
+  "type": "setting",
+  "name": "Blood & Gore",
+  "summary": "Amount of blood effects.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Display > Visual Effects",
+   "options": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "default": "High",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:visual-effect-intensities",
+  "type": "setting",
+  "name": "Player Status, Hit and Awareness Effects Intensity",
+  "summary": "Sliders for full-screen status, hit and awareness effects.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Display > Visual Effects",
+   "options": "1-5",
+   "default": 5,
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "Lower",
+     "why": "Reduce them if they block your view (Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:focus-trail-colorblind-mode",
+  "type": "setting",
+  "name": "Focus Trail Colorblind Mode",
+  "summary": "Colour-blind variant of the Focus trail effect.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Display > Visual Effects",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:brightness-reduction",
+  "type": "setting",
+  "name": "Brightness Reduction",
+  "summary": "Reduces glare from bright light sources.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Display > Visual Effects",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:high-contrast-shaders",
+  "type": "setting",
+  "name": "High Contrast Shaders",
+  "summary": "Makes characters and objects stand out from the scene.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Display",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.player.one/gta-6-confirms-high-contrast-shaders-camera-comfort-settings-theyre-spread-across-different-164539",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "https://www.ggrecon.com/articles/gta-6-easy-mode-accessibility-options/"
+  ]
+ },
+ {
+  "id": "setting:ui-text-size",
+  "type": "setting",
+  "name": "UI Text Size",
+  "summary": "Size of interface text.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI",
+   "options": [
+    "Small",
+    "Medium",
+    "Large",
+    "Extra Large"
+   ],
+   "default": null,
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "Medium or Large",
+     "why": "Readability on a TV across the room (Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:color-adjustments",
+  "type": "setting",
+  "name": "Color Adjustments",
+  "summary": "Colour-blind filters.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI",
+   "options": [
+    "Off",
+    "Protan",
+    "Deutan",
+    "Tritan"
+   ],
+   "default": "Off",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:subtitles",
+  "type": "setting",
+  "name": "Subtitles",
+  "summary": "Whether dialogue is subtitled: never, only in missions, or everywhere.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI > Subtitles & Captions",
+   "options": [
+    "Off",
+    "Mission Only",
+    "On"
+   ],
+   "default": null,
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "On, with speaker names and a background",
+     "why": "Follow ambient and busy-scene dialogue too (Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:closed-captions",
+  "type": "setting",
+  "name": "Closed Captions",
+  "summary": "Captions for non-speech sounds.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI > Subtitles & Captions",
+   "options": [
+    "Off",
+    "Non-Speech",
+    "Environment",
+    "On"
+   ],
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:minimap-and-compass",
+  "type": "setting",
+  "name": "Minimap and Compass",
+  "summary": "Shows the minimap and compass always, dynamically, or never.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI > Navigation",
+   "options": [
+    "On",
+    "Dynamic",
+    "Off"
+   ],
+   "default": null,
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "On",
+     "why": "The map never vanishes when you need it (Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:gps-turn-indicators",
+  "type": "setting",
+  "name": "GPS Turn Indicators",
+  "summary": "Turn indicators for GPS routes.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI > Navigation",
+   "options": [
+    "On",
+    "Highways",
+    "Off"
+   ],
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:hud-notifications",
+  "type": "setting",
+  "name": "HUD Notifications",
+  "summary": "Per-type toggles: ticker feed, Criminal Profile, Relationship, help text, reminder tips, objectives, phone, area and street names.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI > HUD Notifications",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": null,
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "All on",
+     "why": "You see how actions change your Criminal Profile and relationship (PowerPyx); mute some later if cluttered (Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.powerpyx.com/gta-6-tips-tricks/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:progress-notifications",
+  "type": "setting",
+  "name": "Progress Notifications",
+  "summary": "Master and per-type toggles for collections, stunts, basketball, map updates, weapons, vehicles, animals and challenges.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI > Progress Notifications",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": null,
+   "recommended": [
+    {
+     "audience": "completionist",
+     "value": "All on",
+     "why": "Tracks new collectibles as you find them (PowerPyx)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "setting:reticle-shape",
+  "type": "setting",
+  "name": "Reticle Shape",
+  "summary": "Crosshair style; related options cover size, centre dot, hit markers and visibility.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI > Reticle",
+   "options": [
+    "Complex",
+    "Simple",
+    "Dot",
+    "None"
+   ],
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:projectile-arc",
+  "type": "setting",
+  "name": "Projectile Arc",
+  "summary": "When the throw arc is drawn for grenades and thrown objects.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI > Reticle",
+   "options": [
+    "Off (Toggle On)",
+    "On (Toggle Off)",
+    "Always On",
+    "Always Off"
+   ],
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:units-of-measurement",
+  "type": "setting",
+  "name": "Units of Measurement",
+  "summary": "Distance, weight, temperature and clock format.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > UI > Units of Measurement",
+   "options": [
+    "Metric/Imperial",
+    "kg/lb",
+    "C/F",
+    "12h/24h"
+   ],
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:camera-height-on-foot",
+  "type": "setting",
+  "name": "Height (On Foot)",
+  "summary": "Third-person camera height on foot.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > On Foot",
+   "options": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "default": null,
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "High",
+     "why": "Wider view over cover (Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:camera-height-vehicles",
+  "type": "setting",
+  "name": "Height (All Vehicles)",
+  "summary": "Third-person camera height for land and water vehicles; can also be changed in play from the hold-D-pad-Down menu.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Land & Water Vehicles",
+   "options": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "default": null,
+   "recommended": [
+    {
+     "audience": "beginner",
+     "value": "High",
+     "why": "Easier to see oncoming traffic and avoid crashes (GTABase, Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+   "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:vehicle-camera-follow",
+  "type": "setting",
+  "name": "Driver/Passenger Follow Speed and Delay",
+  "summary": "How quickly the vehicle camera swings back behind the car, set separately for driver and passenger.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Land & Water Vehicles",
+   "options": "1-10",
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/"
+  ]
+ },
+ {
+  "id": "setting:camera-shake",
+  "type": "setting",
+  "name": "Camera Shake",
+  "summary": "Handheld-style camera shake.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Comfort",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": null,
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "Off",
+     "why": "Steadier crosshair during explosions (Beebom, Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:camera-bob",
+  "type": "setting",
+  "name": "Camera Bob",
+  "summary": "Camera bounce while moving.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Comfort",
+   "options": "1-10",
+   "default": 10,
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "3-5",
+     "why": "Natural movement without a handheld-documentary look; helps motion-sensitive players (Red Bull, Beebom)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "setting:camera-preference",
+  "type": "setting",
+  "name": "Camera Preference",
+  "summary": "Lets the game remember your preferred camera views for different situations.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Comfort",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": null,
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "On",
+     "why": "Red Bull."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:weapon-sway",
+  "type": "setting",
+  "name": "Weapon Sway",
+  "summary": "Weapon sway while aiming.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Comfort",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:phone-display",
+  "type": "setting",
+  "name": "Phone Display",
+  "summary": "Shows the phone in third person or from a first-person view.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Comfort",
+   "options": [
+    "Default",
+    "First Person"
+   ],
+   "default": "Default",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/"
+  ]
+ },
+ {
+  "id": "setting:aircraft-follow-roll",
+  "type": "setting",
+  "name": "Follow Roll (Aircraft)",
+  "summary": "Whether the aircraft camera rolls with the plane, plus roll speed and deadzone sliders.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Aircraft",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/"
+  ]
+ },
+ {
+  "id": "setting:cinematic-kill-crash-frequency",
+  "type": "setting",
+  "name": "Kill Shot and Vehicle Crash Frequency",
+  "summary": "How often cinematic kill-cam and crash-cam shots trigger.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Cinematic",
+   "options": "1-5",
+   "default": 3,
+   "recommended": [
+    {
+     "audience": "optimiser",
+     "value": "Low",
+     "why": "Fewer interruptions to the flow of a fight or chase (Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:idle-camera",
+  "type": "setting",
+  "name": "Idle Camera",
+  "summary": "Cinematic camera when the player is idle.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Camera > Cinematic",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:tinnitus-reduction",
+  "type": "setting",
+  "name": "Tinnitus Reduction",
+  "summary": "Reduces the ringing effect after explosions.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Audio > Setup",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "On",
+     "why": "Recommended for headset users (Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:mute-licensed-music",
+  "type": "setting",
+  "name": "Mute Licensed Music",
+  "summary": "Mutes licensed songs, for streamers and recorders.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Audio > Setup",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": [
+    {
+     "audience": "curious",
+     "value": "On when streaming",
+     "why": "Red Bull warns it is not a full copyright shield."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:mono-audio",
+  "type": "setting",
+  "name": "Mono Audio",
+  "summary": "Mixes audio to mono.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Audio > Setup",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:gps-voice",
+  "type": "setting",
+  "name": "GPS Voice",
+  "summary": "Spoken or tone GPS guidance.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Audio > Setup",
+   "options": [
+    "On",
+    "Tones",
+    "Voice",
+    "Off"
+   ],
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+  ]
+ },
+ {
+  "id": "setting:volume-sliders",
+  "type": "setting",
+  "name": "Volume (Master, SFX, UI, Dialogue, Music, Media)",
+  "summary": "Separate volume sliders.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Audio > Volume",
+   "options": "1-10",
+   "default": 10,
+   "recommended": [
+    {
+     "audience": "casual",
+     "value": "Dialogue high, Music/SFX 7-8",
+     "why": "Keeps conversations audible over action (Red Bull)."
+    }
+   ]
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox"
+  ]
+ },
+ {
+  "id": "setting:screen-narration",
+  "type": "setting",
+  "name": "Screen Narration and Audio Descriptions",
+  "summary": "Menu narration and audio description of scenes.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings > Audio > Narration",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "default": "Off",
+   "recommended": []
+  },
+  "sources": [
+   "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "https://www.player.one/gta-6-confirms-high-contrast-shaders-camera-comfort-settings-theyre-spread-across-different-164539"
+  ]
+ },
+ {
+  "id": "setting:restore-defaults",
+  "type": "setting",
+  "name": "Restore Default / Restore All",
+  "summary": "Buttons at the bottom of Settings that undo changes for one option or for everything.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "menu_path": "Pause > Settings (bottom)",
+   "options": null,
+   "default": null,
+   "recommended": []
+  },
+  "sources": [
+   "https://www.player.one/gta-6-confirms-high-contrast-shaders-camera-comfort-settings-theyre-spread-across-different-164539",
+   "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b"
+  ]
+ },
+ {
+  "id": "system:photo-studio",
+  "type": "system",
+  "name": "Photo Studio",
+  "summary": "The pause-menu photo mode with free camera, lighting, depth of field and filters.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "Photo Mode"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://www.techradar.com/gaming/gta-6-players-hail-the-games-photo-mode-as-a-cinematography-simulator-pro-lighting-tools-help-capture-its-graphically-beautiful-world",
+   "https://beebom.com/gta-6-photo-mode/"
+  ]
+ },
+ {
+  "id": "system:cinematic-mode",
+  "type": "system",
+  "name": "Cinematic Mode",
+  "summary": "Letterboxed driving camera with the HUD hidden, from which Auto Drive is started.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "Cinematic camera"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+   "https://beebom.com/gta-6-secret-controls/",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "term:first-person-glitch",
+  "type": "term",
+  "name": "First-person camera glitch",
+  "summary": "A camera bug that leaves the view at eye level while driving; there is no official first-person mode.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {},
+  "sources": [
+   "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b",
+   "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/"
+  ]
+ },
+ {
+  "id": "control:run",
+  "type": "control",
+  "name": "Run (Default scheme)",
+  "summary": "Run (Default scheme): Click L3 on PS5, Click Left Stick on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Run (Default scheme)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Click L3"
+    },
+    {
+     "platform": "xbox",
+     "input": "Click Left Stick"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know"
+  ]
+ },
+ {
+  "id": "control:jump-climb",
+  "type": "control",
+  "name": "Jump / climb / vault (Default scheme)",
+  "summary": "Jump / climb / vault (Default scheme): Cross on PS5, A on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Jump / climb / vault (Default scheme)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Cross"
+    },
+    {
+     "platform": "xbox",
+     "input": "A"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:crouch",
+  "type": "control",
+  "name": "Crouch",
+  "summary": "Crouch: Circle on PS5, B on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Crouch",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Circle"
+    },
+    {
+     "platform": "xbox",
+     "input": "B"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:rest-sit-lean",
+  "type": "control",
+  "name": "Rest, sit or lean against a nearby surface",
+  "summary": "Rest, sit or lean against a nearby surface: Hold Circle on PS5, Hold B on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Rest, sit or lean against a nearby surface",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold Circle"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold B"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:lean-on-railing",
+  "type": "control",
+  "name": "Lean on a wall or railing",
+  "summary": "Lean on a wall or railing: Click R3 on PS5, Click Right Stick on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Lean on a wall or railing",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Click R3"
+    },
+    {
+     "platform": "xbox",
+     "input": "Click Right Stick"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:take-cover",
+  "type": "control",
+  "name": "Take or leave cover",
+  "summary": "Take or leave cover: R1 on PS5, RB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Take or leave cover",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "R1"
+    },
+    {
+     "platform": "xbox",
+     "input": "RB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:interact",
+  "type": "control",
+  "name": "Interact with doors, items and vehicles",
+  "summary": "Interact with doors, items and vehicles: Triangle on PS5, Y on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Interact with doors, items and vehicles",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Triangle"
+    },
+    {
+     "platform": "xbox",
+     "input": "Y"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:interact-people",
+  "type": "control",
+  "name": "Target a person to interact (talk, whistle, gesture)",
+  "summary": "Target a person to interact (talk, whistle, gesture): Hold L2 on PS5, Hold LT on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Target a person to interact (talk, whistle, gesture)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold L2"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold LT"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "control:phone",
+  "type": "control",
+  "name": "Open phone",
+  "summary": "Open phone. Same input on PS5 and Xbox: D-pad Up (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "phone",
+   "action": "Open phone",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "D-pad Up"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know"
+  ]
+ },
+ {
+  "id": "control:waink",
+  "type": "control",
+  "name": "Open the WAiNK app directly",
+  "summary": "Open the WAiNK app directly. Same input on PS5 and Xbox: Hold D-pad Up (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "phone",
+   "action": "Open the WAiNK app directly",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "Hold D-pad Up"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "control:waink-scan",
+  "type": "control",
+  "name": "Scan a vehicle (WAiNK open) or study an animal through binoculars",
+  "summary": "Scan a vehicle (WAiNK open) or study an animal through binoculars: Hold R1 on PS5, Hold RB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Scan a vehicle (WAiNK open) or study an animal through binoculars",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold R1"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold RB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "control:reject-call",
+  "type": "control",
+  "name": "Reject an incoming call",
+  "summary": "Reject an incoming call: Circle on PS5, B on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "phone",
+   "action": "Reject an incoming call",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Circle"
+    },
+    {
+     "platform": "xbox",
+     "input": "B"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:focus",
+  "type": "control",
+  "name": "Activate Focus",
+  "summary": "Activate Focus: L3 + R3 on PS5, Left Stick + Right Stick on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Activate Focus",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "L3 + R3"
+    },
+    {
+     "platform": "xbox",
+     "input": "Left Stick + Right Stick"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-best-controller-settings/"
+  ]
+ },
+ {
+  "id": "control:inspect-first-person",
+  "type": "control",
+  "name": "Static first-person inspect view (stationary; R2 zooms)",
+  "summary": "Static first-person inspect view (stationary; R2 zooms): Hold L2 + click R3 on PS5, Hold LT + click Right Stick on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Static first-person inspect view (stationary; R2 zooms)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold L2 + click R3"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold LT + click Right Stick"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/",
+   "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/"
+  ]
+ },
+ {
+  "id": "control:look-behind",
+  "type": "control",
+  "name": "Look behind",
+  "summary": "Look behind: Hold R3 on PS5, Hold Right Stick on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Look behind",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold R3"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold Right Stick"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:loadout",
+  "type": "control",
+  "name": "Open loadout / item wheel",
+  "summary": "Open loadout / item wheel: Hold L1 on PS5, Hold LB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Open loadout / item wheel",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold L1"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold LB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:holster",
+  "type": "control",
+  "name": "Holster weapon",
+  "summary": "Holster weapon: L1 on PS5, LB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Holster weapon",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "L1"
+    },
+    {
+     "platform": "xbox",
+     "input": "LB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/"
+  ]
+ },
+ {
+  "id": "control:map",
+  "type": "control",
+  "name": "Open map",
+  "summary": "Open map: Touch Pad on PS5, View on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "menu",
+   "action": "Open map",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Touch Pad"
+    },
+    {
+     "platform": "xbox",
+     "input": "View"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:pause",
+  "type": "control",
+  "name": "Pause menu",
+  "summary": "Pause menu: Options on PS5, Menu on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "menu",
+   "action": "Pause menu",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Options"
+    },
+    {
+     "platform": "xbox",
+     "input": "Menu"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout"
+  ]
+ },
+ {
+  "id": "control:photo-studio",
+  "type": "control",
+  "name": "Open Photo Studio from the pause menu",
+  "summary": "Open Photo Studio from the pause menu: Square (in pause menu) on PS5, X (in pause menu) on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "menu",
+   "action": "Open Photo Studio from the pause menu",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Square (in pause menu)"
+    },
+    {
+     "platform": "xbox",
+     "input": "X (in pause menu)"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.techradar.com/gaming/gta-6-players-hail-the-games-photo-mode-as-a-cinematography-simulator-pro-lighting-tools-help-capture-its-graphically-beautiful-world",
+   "https://beebom.com/gta-6-photo-mode/"
+  ]
+ },
+ {
+  "id": "control:hud-objective",
+  "type": "control",
+  "name": "Show HUD, objective and wallet",
+  "summary": "Show HUD, objective and wallet. Same input on PS5 and Xbox: D-pad Down (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "menu",
+   "action": "Show HUD, objective and wallet",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "D-pad Down"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know"
+  ]
+ },
+ {
+  "id": "control:quick-navigation",
+  "type": "control",
+  "name": "Quick navigation: nearby shops, missions and waypoints (R3 sets GPS)",
+  "summary": "Quick navigation: nearby shops, missions and waypoints (R3 sets GPS). Same input on PS5 and Xbox: Hold D-pad Down (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "menu",
+   "action": "Quick navigation: nearby shops, missions and waypoints (R3 sets GPS)",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "Hold D-pad Down"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know"
+  ]
+ },
+ {
+  "id": "control:partner-menu",
+  "type": "control",
+  "name": "Partner command menu",
+  "summary": "Partner command menu. Same input on PS5 and Xbox: Hold D-pad Right (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Partner command menu",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "Hold D-pad Right"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you"
+  ]
+ },
+ {
+  "id": "control:switch-character",
+  "type": "control",
+  "name": "Switch between Jason and Lucia",
+  "summary": "Switch between Jason and Lucia: Hold D-pad Right + R1 on PS5, Hold D-pad Right + RB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Switch between Jason and Lucia",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold D-pad Right + R1"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold D-pad Right + RB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout"
+  ]
+ },
+ {
+  "id": "control:partner-drive",
+  "type": "control",
+  "name": "Hand over the wheel to your partner",
+  "summary": "Hand over the wheel to your partner: Hold D-pad Right + Cross on PS5, Hold D-pad Right + A on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Hand over the wheel to your partner",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold D-pad Right + Cross"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold D-pad Right + A"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:partner-follow",
+  "type": "control",
+  "name": "Tell your partner (in another car) to follow you",
+  "summary": "Tell your partner (in another car) to follow you: Hold D-pad Right + Square on PS5, Hold D-pad Right + X on Xbox (Default scheme). Xbox input is the standard face-button equivalent.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Tell your partner (in another car) to follow you",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold D-pad Right + Square"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold D-pad Right + X"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you"
+  ]
+ },
+ {
+  "id": "control:flip-off",
+  "type": "control",
+  "name": "Flip the bird (unarmed, targeting someone)",
+  "summary": "Flip the bird (unarmed, targeting someone): Hold L2 + R1 on PS5, Hold LT + RB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Flip the bird (unarmed, targeting someone)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold L2 + R1"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold LT + RB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:flick-cigarette",
+  "type": "control",
+  "name": "Flick a lit cigarette at someone",
+  "summary": "Flick a lit cigarette at someone: Hold L2 + R2 on PS5, Hold LT + RT on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Flick a lit cigarette at someone",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold L2 + R2"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold LT + RT"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:shove-vehicle",
+  "type": "control",
+  "name": "Shove a vehicle you are pushing",
+  "summary": "Shove a vehicle you are pushing: Hold Square on PS5, Hold X on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Shove a vehicle you are pushing",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold Square"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold X"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout"
+  ]
+ },
+ {
+  "id": "control:push-vehicle",
+  "type": "control",
+  "name": "Start pushing a vehicle",
+  "summary": "Start pushing a vehicle. Same input on PS5 and Xbox: Left Stick (walk into the front or rear) (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Start pushing a vehicle",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "Left Stick (walk into the front or rear)"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout"
+  ]
+ },
+ {
+  "id": "control:flip-vehicle",
+  "type": "control",
+  "name": "Flip an overturned vehicle",
+  "summary": "Flip an overturned vehicle: L3, then hold Square on PS5, Left Stick click, then hold X on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Flip an overturned vehicle",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "L3, then hold Square"
+    },
+    {
+     "platform": "xbox",
+     "input": "Left Stick click, then hold X"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:push-jet-ski",
+  "type": "control",
+  "name": "Push a beached jet ski into the water",
+  "summary": "Push a beached jet ski into the water: Hold R1 on PS5, Hold RB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "boat",
+   "action": "Push a beached jet ski into the water",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold R1"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold RB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:check-engine",
+  "type": "control",
+  "name": "Check a vehicle's engine",
+  "summary": "Check a vehicle's engine: L1 on PS5, LB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Check a vehicle's engine",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "L1"
+    },
+    {
+     "platform": "xbox",
+     "input": "LB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout"
+  ]
+ },
+ {
+  "id": "control:grab-from-behind",
+  "type": "control",
+  "name": "Grab an enemy from behind (then tap Square/X for a non-lethal takedown)",
+  "summary": "Grab an enemy from behind (then tap Square/X for a non-lethal takedown): Hold R2 on PS5, Hold RT on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Grab an enemy from behind (then tap Square/X for a non-lethal takedown)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold R2"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold RT"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know"
+  ]
+ },
+ {
+  "id": "control:slide-over-hood",
+  "type": "control",
+  "name": "Slide over a car bonnet",
+  "summary": "Slide over a car bonnet: Cross (while running) on PS5, A (while running) on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Slide over a car bonnet",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Cross (while running)"
+    },
+    {
+     "platform": "xbox",
+     "input": "A (while running)"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:heal-zombix",
+  "type": "control",
+  "name": "Quick-use Zombix (restores half health)",
+  "summary": "Quick-use Zombix (restores half health): L1 + Square on PS5, LB + X on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Quick-use Zombix (restores half health)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "L1 + Square"
+    },
+    {
+     "platform": "xbox",
+     "input": "LB + X"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "control:heal-adrenaline",
+  "type": "control",
+  "name": "Quick-use adrenaline (stronger heal)",
+  "summary": "Quick-use adrenaline (stronger heal): L1 + Triangle on PS5, LB + Y on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Quick-use adrenaline (stronger heal)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "L1 + Triangle"
+    },
+    {
+     "platform": "xbox",
+     "input": "LB + Y"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "control:aim",
+  "type": "control",
+  "name": "Aim",
+  "summary": "Aim: Hold L2 on PS5, Hold LT on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aiming",
+   "action": "Aim",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold L2"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold LT"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:shoot",
+  "type": "control",
+  "name": "Shoot (on foot, swimming)",
+  "summary": "Shoot (on foot, swimming): R2 on PS5, RT on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aiming",
+   "action": "Shoot (on foot, swimming)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "R2"
+    },
+    {
+     "platform": "xbox",
+     "input": "RT"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:aim-down-sights",
+  "type": "control",
+  "name": "Zoom / aim down sights with an optic",
+  "summary": "Zoom / aim down sights with an optic: Click R3 on PS5, Click Right Stick on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aiming",
+   "action": "Zoom / aim down sights with an optic",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Click R3"
+    },
+    {
+     "platform": "xbox",
+     "input": "Click Right Stick"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:switch-shoulder",
+  "type": "control",
+  "name": "Switch aiming shoulder",
+  "summary": "Switch aiming shoulder. Same input on PS5 and Xbox: D-pad Left (Shacknews: hold) (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aiming",
+   "action": "Switch aiming shoulder",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "D-pad Left (Shacknews: hold)"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:scope-zoom",
+  "type": "control",
+  "name": "Zoom scope in / out",
+  "summary": "Zoom scope in / out. Same input on PS5 and Xbox: D-pad Up / D-pad Down (Shacknews: hold) (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aiming",
+   "action": "Zoom scope in / out",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "D-pad Up / D-pad Down (Shacknews: hold)"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:quick-swap-weapon",
+  "type": "control",
+  "name": "Quick-swap weapon",
+  "summary": "Quick-swap weapon: Triangle on PS5, Y on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aiming",
+   "action": "Quick-swap weapon",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Triangle"
+    },
+    {
+     "platform": "xbox",
+     "input": "Y"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:quick-throw",
+  "type": "control",
+  "name": "Quick-throw last explosive",
+  "summary": "Quick-throw last explosive: Hold R1 on PS5, Hold RB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aiming",
+   "action": "Quick-throw last explosive",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold R1"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold RB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:detonate",
+  "type": "control",
+  "name": "Detonate explosives",
+  "summary": "Detonate explosives. Same input on PS5 and Xbox: D-pad Right (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aiming",
+   "action": "Detonate explosives",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "D-pad Right"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:melee",
+  "type": "control",
+  "name": "Punch / kick (hold for heavy attack)",
+  "summary": "Punch / kick (hold for heavy attack): Square on PS5, X on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "melee",
+   "action": "Punch / kick (hold for heavy attack)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Square"
+    },
+    {
+     "platform": "xbox",
+     "input": "X"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:block-counter",
+  "type": "control",
+  "name": "Block (hold) / counter or dodge (tap)",
+  "summary": "Block (hold) / counter or dodge (tap): Cross on PS5, A on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "melee",
+   "action": "Block (hold) / counter or dodge (tap)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Cross"
+    },
+    {
+     "platform": "xbox",
+     "input": "A"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:grapple",
+  "type": "control",
+  "name": "Grapple (hold Square/X then mash for a chokehold)",
+  "summary": "Grapple (hold Square/X then mash for a chokehold): Hold R2 on PS5, Hold RT on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "melee",
+   "action": "Grapple (hold Square/X then mash for a chokehold)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold R2"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold RT"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:accelerate",
+  "type": "control",
+  "name": "Accelerate",
+  "summary": "Accelerate: R2 on PS5, RT on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Accelerate",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "R2"
+    },
+    {
+     "platform": "xbox",
+     "input": "RT"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:brake-reverse",
+  "type": "control",
+  "name": "Brake / reverse",
+  "summary": "Brake / reverse: L2 on PS5, LT on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Brake / reverse",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "L2"
+    },
+    {
+     "platform": "xbox",
+     "input": "LT"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:handbrake",
+  "type": "control",
+  "name": "Handbrake",
+  "summary": "Handbrake: Cross on PS5, A on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Handbrake",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Cross"
+    },
+    {
+     "platform": "xbox",
+     "input": "A"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:horn-nitrous",
+  "type": "control",
+  "name": "Horn / nitrous",
+  "summary": "Horn / nitrous: Click L3 on PS5, Click Left Stick on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Horn / nitrous",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Click L3"
+    },
+    {
+     "platform": "xbox",
+     "input": "Click Left Stick"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:headlights",
+  "type": "control",
+  "name": "Headlights",
+  "summary": "Headlights: Circle on PS5, B on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Headlights",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Circle"
+    },
+    {
+     "platform": "xbox",
+     "input": "B"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you"
+  ]
+ },
+ {
+  "id": "control:duck-in-vehicle",
+  "type": "control",
+  "name": "Duck behind the wheel to hide from police",
+  "summary": "Duck behind the wheel to hide from police: Hold Circle on PS5, Hold B on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Duck behind the wheel to hide from police",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold Circle"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold B"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "control:vehicle-menu",
+  "type": "control",
+  "name": "Vehicle menu (then right stick to Vehicle: windows, hazards, roof, boat anchor)",
+  "summary": "Vehicle menu (then right stick to Vehicle: windows, hazards, roof, boat anchor). Same input on PS5 and Xbox: Hold D-pad Left (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Vehicle menu (then right stick to Vehicle: windows, hazards, roof, boat anchor)",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "Hold D-pad Left"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:indicators",
+  "type": "control",
+  "name": "Left / right turn signal",
+  "summary": "Left / right turn signal. Same input on PS5 and Xbox: D-pad Left / D-pad Right (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Left / right turn signal",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "D-pad Left / D-pad Right"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you"
+  ]
+ },
+ {
+  "id": "control:radio-toggle",
+  "type": "control",
+  "name": "Radio on/off (also on foot with earbuds)",
+  "summary": "Radio on/off (also on foot with earbuds). Same input on PS5 and Xbox: Double-tap D-pad Left (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Radio on/off (also on foot with earbuds)",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "Double-tap D-pad Left"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:cinematic-auto-drive",
+  "type": "control",
+  "name": "Enter Cinematic Mode, then start Auto Drive (waypoint required)",
+  "summary": "Enter Cinematic Mode, then start Auto Drive (waypoint required): Hold D-pad Down + Options, then hold Circle on PS5, Hold D-pad Down + Menu, then hold B on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Enter Cinematic Mode, then start Auto Drive (waypoint required)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Hold D-pad Down + Options, then hold Circle"
+    },
+    {
+     "platform": "xbox",
+     "input": "Hold D-pad Down + Menu, then hold B"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+   "https://beebom.com/gta-6-secret-controls/",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "control:shoot-from-vehicle",
+  "type": "control",
+  "name": "Shoot from a vehicle, bike or parachute",
+  "summary": "Shoot from a vehicle, bike or parachute: R1 on PS5, RB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Shoot from a vehicle, bike or parachute",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "R1"
+    },
+    {
+     "platform": "xbox",
+     "input": "RB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:door-attack-kick",
+  "type": "control",
+  "name": "Hit someone with the car door / kick from a bike",
+  "summary": "Hit someone with the car door / kick from a bike: Square on PS5, X on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Hit someone with the car door / kick from a bike",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Square"
+    },
+    {
+     "platform": "xbox",
+     "input": "X"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "https://beebom.com/gta-6-secret-controls/",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "control:middle-finger-vehicle",
+  "type": "control",
+  "name": "Middle finger from a vehicle",
+  "summary": "Middle finger from a vehicle: R1 on PS5, RB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Middle finger from a vehicle",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "R1"
+    },
+    {
+     "platform": "xbox",
+     "input": "RB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you"
+  ]
+ },
+ {
+  "id": "control:yell",
+  "type": "control",
+  "name": "Yell at drivers and pedestrians",
+  "summary": "Yell at drivers and pedestrians: Click R3 on PS5, Click Right Stick on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Yell at drivers and pedestrians",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Click R3"
+    },
+    {
+     "platform": "xbox",
+     "input": "Click Right Stick"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:exit-vehicle",
+  "type": "control",
+  "name": "Exit vehicle (hold to stop first)",
+  "summary": "Exit vehicle (hold to stop first): Triangle on PS5, Y on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Exit vehicle (hold to stop first)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Triangle"
+    },
+    {
+     "platform": "xbox",
+     "input": "Y"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:leave-engine-running",
+  "type": "control",
+  "name": "Jump out leaving the engine running; on a boat, leave the helm while it keeps going",
+  "summary": "Jump out leaving the engine running; on a boat, leave the helm while it keeps going: Double-tap Triangle on PS5, Double-tap Y on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "vehicle",
+   "action": "Jump out leaving the engine running; on a boat, leave the helm while it keeps going",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Double-tap Triangle"
+    },
+    {
+     "platform": "xbox",
+     "input": "Double-tap Y"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:wheelie-stoppie",
+  "type": "control",
+  "name": "Wheelie (stick back) / stoppie (stick forward) while accelerating on a motorcycle",
+  "summary": "Wheelie (stick back) / stoppie (stick forward) while accelerating on a motorcycle. Same input on PS5 and Xbox: Left Stick back / forward (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "bike",
+   "action": "Wheelie (stick back) / stoppie (stick forward) while accelerating on a motorcycle",
+   "bindings": [
+    {
+     "platform": null,
+     "input": "Left Stick back / forward"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://beebom.com/gta-6-secret-controls/"
+  ]
+ },
+ {
+  "id": "control:plane-yaw",
+  "type": "control",
+  "name": "Yaw left / right (planes) or turn (helicopters)",
+  "summary": "Yaw left / right (planes) or turn (helicopters): Square / Circle on PS5, X / B on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aircraft",
+   "action": "Yaw left / right (planes) or turn (helicopters)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Square / Circle"
+    },
+    {
+     "platform": "xbox",
+     "input": "X / B"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:aircraft-throttle",
+  "type": "control",
+  "name": "Throttle up / down (planes) or climb / descend (helicopters)",
+  "summary": "Throttle up / down (planes) or climb / descend (helicopters): R2 / L2 on PS5, RT / LT on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aircraft",
+   "action": "Throttle up / down (planes) or climb / descend (helicopters)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "R2 / L2"
+    },
+    {
+     "platform": "xbox",
+     "input": "RT / LT"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:undercarriage",
+  "type": "control",
+  "name": "Raise / lower landing gear",
+  "summary": "Raise / lower landing gear: Click L3 on PS5, Click Left Stick on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "aircraft",
+   "action": "Raise / lower landing gear",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Click L3"
+    },
+    {
+     "platform": "xbox",
+     "input": "Click Left Stick"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:bicycle-sprint",
+  "type": "control",
+  "name": "Pedal sprint on a bicycle",
+  "summary": "Pedal sprint on a bicycle: Cross on PS5, A on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "bike",
+   "action": "Pedal sprint on a bicycle",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Cross"
+    },
+    {
+     "platform": "xbox",
+     "input": "A"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:bunnyhop",
+  "type": "control",
+  "name": "Bunnyhop on a bicycle",
+  "summary": "Bunnyhop on a bicycle: Circle on PS5, B on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "bike",
+   "action": "Bunnyhop on a bicycle",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Circle"
+    },
+    {
+     "platform": "xbox",
+     "input": "B"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:swim-dive",
+  "type": "control",
+  "name": "Dive underwater",
+  "summary": "Dive underwater: R1 on PS5, RB on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "swimming",
+   "action": "Dive underwater",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "R1"
+    },
+    {
+     "platform": "xbox",
+     "input": "RB"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:parachute-open",
+  "type": "control",
+  "name": "Open parachute",
+  "summary": "Open parachute: Cross on PS5, A on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "parachute",
+   "action": "Open parachute",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Cross"
+    },
+    {
+     "platform": "xbox",
+     "input": "A"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:parachute-detach",
+  "type": "control",
+  "name": "Detach parachute",
+  "summary": "Detach parachute: Triangle on PS5, Y on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "context": "parachute",
+   "action": "Detach parachute",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Triangle"
+    },
+    {
+     "platform": "xbox",
+     "input": "Y"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ }
+]

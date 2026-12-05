@@ -1,0 +1,312 @@
+# tools
+
+| file | what |
+| :-- | :-- |
+| `build.py` | compiles `data/` through `db/schema.sql` into the generated `js/kb.js` and `js/kb-schema.js`, and gates the data |
+| `migrate_v2.py` | the round 3 one-off: rewrote `data/` from intake v1 to v2 (re-runnable; a second run changes nothing) |
+| `apply_patch.py` | applies editorial patch files (`docs/editorial/patch-*.json`) to the v2 data files |
+| `intake_lint.py` | the overseer's first quick linter for research files; **superseded by `build.py`**, which checks everything it did and more. Kept for reference |
+
+Stdlib Python 3.14 only. No Node, no pip.
+
+## Commands
+
+    python tools/build.py                       build, gate, write js/kb.js, js/kb-schema.js, docs/build-report.md
+    python tools/build.py --check               build and compare with the committed generated files; writes nothing;
+                                                exit 1 on any difference or fatal check (run before every commit)
+    python tools/build.py --sqlite db/kb.sqlite also write the database for local inspection (*.sqlite is git-ignored)
+    python tools/build.py --report PATH         write the markdown report elsewhere (default docs/build-report.md, git-ignored)
+
+    python tools/apply_patch.py --dry-run docs/editorial/patch-a.json [...]   check patches, print changes per file
+    python tools/apply_patch.py docs/editorial/patch-a.json [...]             apply them, then run tools/build.py
+
+    python tools/migrate_v2.py [--dry-run]      the v1 to v2 migration (already run on 2026-12-06)
+
+`apply_patch.py` checks every patch before writing anything: every key it
+touches must exist (or be created earlier in the same run), unknown fields
+are refused, `set` on a claim's text, status or spoiler needs a `why`, and
+a retired key is refused with the live key named. If any check fails,
+nothing is written. Applying a patch twice changes nothing. Files are
+rewritten in the canonical form below. The build remains the real gate.
+
+**Canonical file form** (both scripts): 2-space indent, `\n` line ends,
+UTF-8 with non-ASCII unescaped, and fixed key order (claims: `id text
+detail action action_spoiler kind status spoiler spoils_until chapter_from
+chapter_to platform audience tags entities sources first_seen last_checked
+version patched_by dispute impact`; entities: `id type name summary spoiler
+chapter aliases attrs sources`). v2-only claim fields are omitted when empty.
+
+The stdout summary gives row counts, stubs, rejected rows, status above
+evidence by domain, every failing `chk_` view, `warn_` counts by view, and
+how many findings of each kind the report holds. **The report is the
+reading list**: every merge conflict, unknown value, dangling reference and
+normalisation, with file and row.
+
+**`js/kb.js` and `js/kb-schema.js` are generated. Never edit them by hand.**
+`--check` fails unless they are byte-identical to what the build produces.
+
+## What the build does
+
+1. Executes `db/schema.sql` in an in-memory SQLite database with
+   `PRAGMA foreign_keys = ON`, then opens one transaction with
+   `PRAGMA defer_foreign_keys = ON` (subtypes reference each other).
+2. Seeds the open vocabularies from `data/vocab.json`.
+3. Reads `data/runs.json` and any `data/runs/<run-key>.json` ledgers.
+4. Reads `data/redirects.json` first, so a retired key used anywhere is
+   followed to its live key (and listed under *References to retired
+   keys*). Then reads `data/{sources,entities,claims}/<domain>.json` in sorted file
+   order. The domain is the file stem. A file that does not parse (an agent
+   may be mid-write) is skipped and listed under *Unreadable files*.
+5. **Merges sources**: one source per URL, normalised by trimming and
+   removing a trailing slash. The row read with `access: read` is preferred,
+   and its fields win, with nulls filled from the other rows. Publisher
+   names are canonicalised through `publisher_alias` and
+   `publisher_alias_prefix` (`Reddit r/GTA6` becomes publisher `Reddit`,
+   community `r/GTA6`). Tier conflicts resolve to the publisher's
+   `publisher_tier` when vocab.json has one, otherwise to the higher (more
+   cautious) number. Each conflict is listed. Pages that appear under two
+   spellings of a URL (www or not) are listed, not merged. Reddit URLs that
+   are not a post (`/r/<sub>/comments/<id>/<slug>`, `redd.it/<id>`, a share
+   link) and community posts dated before the release (2026-11-19) are
+   listed for an editor; nothing is changed.
+6. **Merges entities**: one entity per key. The owning domain comes from
+   `entity_owner` (a `null` owner means the first definer in file order).
+   The owner's name, summary, spoiler and chapter win. Attrs fill nulls
+   from the other files. Id lists (`unlocks`, `trains`, `trained_by`) and
+   free-text lists (`services`, `functions`) are unioned. Any other conflict between two non-null values is listed with
+   both files. Aliases and sources are unioned.
+7. **Maps attrs** onto subtype tables, child lists and relation edges (the
+   field-by-field table is in the data-architecture note). An attr the
+   build does not know is listed under *Unknown attrs (not loaded)*. It is
+   not loaded: register it or promote it to a column.
+8. **Loads claims**, their links, entities, tags and audiences, and one
+   `claim_check` row (`initial`) per claim from `last_checked`; then
+   `data/disputes.json`, run ledgers, `data/relations.json`,
+   `data/checklists/*.json` and `data/guides/*.json` (shapes below). Inline
+   links in guide prose are resolved here.
+9. **Creates stubs** for every entity key referenced but not defined
+   (`is_stub = 1`, name from the slug), so foreign keys hold.
+10. **Assigns integer IDs in sorted natural-key order** (overseer ruling 1:
+    no registry). The browser never stores integers; localStorage holds
+    natural keys.
+11. Inserts every row. A row SQLite refuses is listed under *Rejected rows*
+    and left out. A deferred foreign-key violation found before commit is
+    removed and listed the same way.
+12. Runs `foreign_key_check`, `integrity_check`, every `chk_` view and every
+    `warn_` view, prints the summary and writes the report.
+13. If nothing fatal happened, writes the generated files (or, with
+    `--check`, compares them).
+
+Same input, same bytes: sorted inputs, sorted IDs, `ORDER BY` primary key
+on export, no clock anywhere (`data_as_of` is the latest run's `ended_on`),
+`\n` line endings, and an `input_digest` (sha256 of `db/schema.sql` and
+every `data/**/*.json`, with line endings normalised) in both the header
+and `schema_info`.
+
+## What gets generated
+
+`js/kb.js`:
+
+    window.VCA_KB = {"format":1,"schema_version":2,"data_as_of":"…","input_digest":"…","tables":{
+    "<table>":{"cols":[…],"rows":[
+    [row],
+    …]},
+    …}};
+
+It holds every base table in schema order, rows in primary-key order, one
+row per line, and nothing else. (The first build also shipped two derived
+tables, `d_claim_summary` and `d_search`; round 3 dropped them: nothing read
+them, the app derives from base tables, and the SQL lab has the `v_` views
+they copied. That saved about 0.3 MB.)
+
+`js/kb-schema.js` sets `window.VCA_SCHEMA` to the DDL as a string (written
+as an array of lines joined with `\n`, so schema diffs stay line by line).
+The SQL lab rebuilds the database with sql.js: run `VCA_SCHEMA`, turn
+foreign keys off, then `INSERT OR REPLACE` every table from `VCA_KB` in
+order (the seeded lookups are already present).
+
+## The gate
+
+Every `chk_` view must be empty, or the build fails and writes no generated
+files. So must *Fatal* findings (a published guide with an unresolved link,
+a redirect to a key nobody defines, a malformed guide or checklist) and
+rejected rows. The switches at the top of `build.py`:
+
+- `FATAL_STATUS_ABOVE_EVIDENCE = True`, `FATAL_REJECTED_ROWS = True`, and
+  `FIRST_RUN_EXCUSED = {}`: the first run relaxed all three; the round 3
+  migration cleaned the data and they are fatal again.
+- `FATAL_VANISHED_KEYS = False`: before overwriting `js/kb.js` the build
+  reads the public keys in it (claims, entities, guides, checklists,
+  checklist items, sources) and lists every one that is gone without a
+  redirect under *Public keys that vanished without a redirect*. A warning
+  for now; set it to True once editors work with redirects as a habit.
+  Sources have no redirects yet and are listed but never counted.
+
+Two editor review lists are report-only: *Spoilery slugs to review*
+(claims graded 2 or 3, and entities graded 3, whose key contains an
+outcome word such as ending, dies, betray, final; re-slug with a redirect)
+and the source checks in step 5.
+
+## Adding a domain
+
+1. Pick a kebab-case domain key, for example `online`.
+2. Add it to `data/runs.json` under the run that will produce it (a new
+   run entry for a new round), and give it a label in `vocab.json`
+   `domains`.
+3. If it owns an entity type, add the type to `vocab.json` `entity_owner`.
+   A new entity *type* is a schema change: add an `entity_type` row, a
+   subtype table and a mapping in `build.py` `map_entity`.
+4. The agent writes `data/sources/online.json`, `data/entities/online.json`
+   and `data/claims/online.json` per `blueprint/01-research-contract.md`.
+   Claim ids start with `online.`.
+5. Run `python tools/build.py`. Then add any new publishers to
+   `publisher_tier` and any new open-vocabulary codes to `lookups`, as the
+   report asks.
+
+## Recording a re-check run
+
+Domain files hold **current state**. A run file holds **what one run did**,
+and is append-only.
+
+1. Add the run to `data/runs.json` (`key` `run-YYYY-MM-DD-<slug>`, `kind`
+   `recheck`, dates, `model`, `domains`).
+2. Write `data/runs/<run-key>.json`:
+
+        {
+          "run": { "key": "run-2026-12-20-recheck", "kind": "recheck",
+                   "started_on": "2026-12-20", "ended_on": "2026-12-21",
+                   "model": "…", "domains": ["economy"] },
+          "checks": [
+            { "claim": "economy.stash-bag-duplication", "checked_on": "2026-12-20",
+              "outcome": "patched", "status": "patched", "version": "930.087.001",
+              "note": "One line on what was found." }
+          ],
+          "retrievals": [
+            { "url": "https://…", "retrieved_on": "2026-12-20", "access": "read",
+              "outcome": "changed", "score": 7100, "comments": 950 }
+          ],
+          "patch_effects": [
+            { "claim": "economy.stash-bag-duplication",
+              "patch": "patch:title-update-930-087-001", "effect": "invalidates" }
+          ]
+        }
+
+   Record **every claim looked at**, including those that held (`outcome:
+   held`). A claim with no row keeps its older last-checked date, so its
+   staleness shows.
+
+   - outcomes: `initial held strengthened weakened revised patched refuted
+     unverifiable`;
+   - retrieval outcomes: `ok changed moved gone paywalled blocked`;
+   - patch effects: `introduces changes invalidates survives`.
+3. In the claim's domain file, change `status` if it changed, and add any
+   new `sources` links.
+4. Build. `chk_status_vs_latest_check` fails if the claim's status and its
+   latest check disagree, which catches either half of the edit being
+   forgotten.
+
+`v_claim_status_history` and `v_claim_status_change` then show the
+transitions.
+
+## data/vocab.json
+
+| key | what |
+| :-- | :-- |
+| `domains` | label per domain |
+| `entity_owner` | entity type to owning domain (`null`: first definer) |
+| `protagonist_map` | intake v1 `jason`/`lucia`/`both` to character ids |
+| `publisher_alias`, `publisher_alias_prefix` | publisher name variants to one canonical name |
+| `publisher_tier` | default tier per canonical publisher (resolves source tier conflicts; `warn_tier_differs_from_publisher`) |
+| `publisher_tier_conflicts` | the record of agents' disagreements, for the overseer |
+| `lookups` | rows added to open lookups: `weapon_class`, `activity_kind`, `item_category`, `control_context`, `community_platform` |
+| `fact_attribute` | attributes allowed in the `entity_fact` escape hatch |
+
+Intake values for open vocabularies are slugified (`cash stash` becomes
+`cash-stash`, and is counted in the report). A value that is still unknown
+is stored as NULL and listed under *Unknown vocabulary*.
+
+## Intake shapes the build accepts (v1 and v2)
+
+| field | v1 | v2 |
+| :-- | :-- | :-- |
+| missable (any entity) | `true`/`false` | `{"cutoff": id or [ids], "available_after": …, "recovery": "never/later-chapter/post-story/reload-only/unknown", "recover_how": "…", "stakes": "trophy/completion/reward/story/none/unknown", "replaceable_by": "…", "claim": key}`. `stakes` (lookup `miss_stakes`, default unknown) says what missing it costs; `replaceable_by` says where an equivalent can be had |
+| control | `platform` + `input` | `bindings: [{"platform": "ps5"/"xbox"/null, "input": "…"}]` |
+| mission protagonist | `jason`/`lucia`/`both` | character id or list of ids |
+| claim version | `"01.002.002"` | `"ps5 1.02"` or `{"label", "platform"}` |
+| claim patch | (in `detail`) | `patched_by: {"patch": id, "effect": …}` or a list |
+| claim spoiler point | none | `spoils_until`: chapter number, `chapter:` id or `mission:` id; `action`, `action_spoiler` |
+| source copy | none | `copy_of`: URL |
+| how a source knows | none | `sources[].basis`: `official tested observed testimony inference assertion` (lookup `evidence_basis`, stored on `claim_source.basis`; null means not recorded, as for the whole first run). Separate from the tier: the tier rates the publisher, the basis rates this passage's evidence |
+| disputes | key only | `data/disputes.json`: `[{key, question, settle_by, opened_on, resolved_on, resolution, resolved_run}]` (also accepted: `{"disputes": [...]}` or an object keyed by dispute key) |
+| recommendation evidence | none | `recommended[].claim`: claim key |
+| patch versions | `version` + numeric aliases | `versions: [{"label": "01.003.000", "platform": "ps5"}, …]`: every number the update shows as, per platform (`null`: the same everywhere). A claim version without a platform resolves to the one platform that shows that number |
+
+### v2 side files
+
+- `data/redirects.json`: `{"entities": [{"old", "new", "retired_on", "reason"}], "claims": [...]}`.
+  Loaded into `entity_redirect` and `claim_redirect`. Chains are followed;
+  a target nobody defines is fatal; an old key that is still live fails
+  `chk_redirect_shadows_live_key`. Every rename or merge must add one.
+- `data/relations.json`: `[{"from", "relation", "to", "claim"?, "note"?}]`:
+  edges no attr expresses, checked against `relation_rule`.
+- `data/checklists/<key>.json`: `{key, title, summary, spoiler,
+  chapter_from, chapter_to, state, updated_on, items: [{key, label?,
+  entity?, claim?, cutoff?, missable?, chapter?, spoiler?, platform?,
+  note?}]}`. Item keys are kebab case, unique in the checklist and public
+  (`<checklist>/<item>` in saved progress). Each item needs a label, an
+  entity or a claim that resolves; `cutoff` is a mission key.
+- `data/guides/<key>.json`: `{key, title, summary, spoiler, chapter_from,
+  chapter_to, audiences, state, updated_on, sections: [{key, heading,
+  blocks: [{prose} | {claim} | {entity} | {checklist}]}]}`. A claim, entity
+  or checklist block may also carry `prose` as a gloss. Prose may link
+  inline with `[[claim:<key>]]`, `[[entity:<key>]]` or
+  `[[entity:<key>|label]]`; every link must resolve to a claim or a
+  defined (not stub) entity. An unresolved block or link is **fatal in a
+  published guide** and listed under *Unresolved links in draft guides*
+  otherwise. Inline links above the guide's spoiler ceiling are listed.
+
+Unknown fields in these files are listed, not loaded.
+
+The `midgame` audience is dropped (and counted) wherever it appears.
+
+## What each check means
+
+`chk_` fails the build (unless excused above). `warn_` is listed in the
+report.
+
+| view | means | usual fix |
+| :-- | :-- | :-- |
+| `chk_status_above_evidence` | status is higher than the contract's evidence rules allow (D-009: relayed tier 3 counts to anecdotal at most) | lower the status, or add and read a better source |
+| `chk_claim_without_support` | no `supports` link (only `mentions` or `contradicts`), not debunked, and not a lead resting on a `mentions` link (that is a pointer, graded lead) | add the supporting source, or the claim is unsupported |
+| `chk_debunked_without_counterevidence` | debunked with no contradicting source and no `refuted` check | add the source that shows it false |
+| `chk_dispute_one_sided` | a dispute key on fewer than two claims | add the other side, or drop the key |
+| `chk_patched_without_patch` | `patched` with no patch effect (`changes`/`invalidates`) | add `patched_by` (v2) or a run-file `patch_effects` entry |
+| `chk_claim_without_check` | a claim with no history row | the build writes one from `last_checked`; a bug if it fires |
+| `chk_status_vs_latest_check` | current status differs from the latest check's | edit both the claim and the run file |
+| `chk_first_seen_after_sources` | `first_seen` later than the earliest supporting source's publication | set `first_seen` to that date |
+| `chk_date_sanity` | published after retrieved; retrieval or check outside its run; check before first seen; dates before 2022 or after the data horizon; a version released after the claim was last checked | fix the date |
+| `chk_missing_subtype_row` | a typed entity without its subtype row | build bug |
+| `chk_fact_attribute_misuse` | an `entity_fact` value of the wrong type or on the wrong entity type | fix vocab.json `fact_attribute` or the data |
+| `chk_checklist_cutoff_conflict` | a checklist item's cutoff contradicts its entity's cutoff edge | align them |
+| `chk_redirect_shadows_live_key` | a redirect from a key that is still live | remove the redirect or the key |
+| `warn_guide_block_above_guide` | a guide block more spoilery than its guide (allowed: the app veils blocks per reader; a guide's grade is the ceiling for its prose) | check the prose still reads with the block hidden |
+| `chk_published_guide_cites_stub` | a published guide cites an undocumented (stub) entity | define the entity |
+| `chk_spoils_until_before_window` | `spoils_until` earlier than the claim's own `chapter_from` | fix the point |
+| `warn_status_below_evidence` | an editor downgrade (allowed) | none, if deliberate |
+| `warn_first_seen_mismatch` | `first_seen` is not the earliest supporting publication | usually set it to that date |
+| `warn_dispute_without_settle_by` | an open dispute with no question or settle-by | add it to `data/disputes.json` |
+| `warn_dispute_status_drift` | an open dispute whose claims are not `disputed`, or a resolved one whose claims still are | update statuses |
+| `warn_invalidated_but_not_patched` | a patch invalidates a claim still marked live | mark it `patched` |
+| `warn_stub_entity` | an entity referenced but not defined, with counts | define it, or fix a near-miss slug |
+| `warn_unsourced_recommendation` | a setting recommendation with no claim behind it | add `recommended[].claim` |
+| `warn_recommendation_not_an_option` | a recommended value that is not literally an option ("Jog or Run") | none, or add an exact option |
+| `warn_tier_differs_from_publisher` | a source tiered differently from its publisher's default | confirm or change |
+| `warn_claim_spoiler_below_entity` | a claim card would name an entity graded more spoilery than the claim | raise the claim's grade or lower the entity's |
+| `warn_guide_cites_weak_claim` | a published guide cites a lead or debunked claim without a gloss | add prose or swap the claim |
+
+The report also lists findings that are not views: rejected rows,
+unreadable files, merge conflicts, tier conflicts, probable duplicate
+sources, unknown vocabulary and attrs, bad references, relations that
+`relation_rule` forbids, versions not tied to a patch, references to retired
+keys, vanished public keys, spoilery slugs, Reddit URL shapes, pre-release
+community posts, and the normalisations applied.

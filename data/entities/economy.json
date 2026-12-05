@@ -1,0 +1,896 @@
+[
+ {
+  "id": "app:buckme",
+  "type": "app",
+  "name": "BuckMe",
+  "summary": "The phone banking app that holds each protagonist's checking balance and the shared Family Savings pot.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Buck Me"
+  ],
+  "attrs": {
+   "functions": [
+    "checking balance",
+    "pay shop purchases from checking",
+    "ATM Finder waypoint",
+    "Buck Yourself transfer to Family Savings",
+    "pending payments",
+    "partner perks"
+   ],
+   "unlock_how": "Chapter 1 mission Buck Me at the Key Lento Fleeca bank"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
+   "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+   "https://gta.wiki/w/BuckMe",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "system:buckme-checking",
+  "type": "system",
+  "name": "BuckMe checking account tiers",
+  "summary": "Checking-account caps that rise with story progress; money paid in above the cap waits as a pending payment.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [
+   "checking limit",
+   "BuckMe limit"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Standard",
+     "threshold": "Chapter 1, mission Buck Me",
+     "effect": "Checking limit $15,000"
+    },
+    {
+     "ordinal": 2,
+     "name": "Silver (GTABase: BuckeDry)",
+     "threshold": "Chapter 2, after Coffee Break",
+     "effect": "Checking limit $100,000; 20% off RydeMe rides"
+    },
+    {
+     "ordinal": 3,
+     "name": "Gold",
+     "threshold": "Chapter 3, after Credit Check",
+     "effect": "Checking limit $500,000; 20% off garages"
+    },
+    {
+     "ordinal": 4,
+     "name": "Premium (also called Black)",
+     "threshold": "Start of Chapter 4",
+     "effect": "Checking limit $2,000,000; 10% off liveries"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-buckme-limit-in-gta-6",
+   "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+   "https://insider-gaming.com/gta-6-buckme-limits-when-increase/",
+   "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6"
+  ]
+ },
+ {
+  "id": "system:family-savings",
+  "type": "system",
+  "name": "Family Savings",
+  "summary": "A one-way savings pot in BuckMe, shared by Jason and Lucia, with stepped goals; deposits cannot be withdrawn but are never lost.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [
+   "Buck Yourself",
+   "family fund"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Buckin' Broke",
+     "threshold": "$5,000",
+     "effect": "First goal (quest Save for the Future); $2,000 interest reported on reaching it"
+    },
+    {
+     "ordinal": 2,
+     "name": "BuckeDry",
+     "threshold": "$10,000 (disputed: KeenGamer lists no $10,000 goal)",
+     "effect": "Per GTABase: checking to $100,000 and 20% off RydeMe"
+    },
+    {
+     "ordinal": 3,
+     "name": "BuckMe Gold",
+     "threshold": "$100,000",
+     "effect": "Per GTABase: checking to $500,000 and 20% off garages"
+    },
+    {
+     "ordinal": 4,
+     "name": "BuckMe Premium",
+     "threshold": "$500,000",
+     "effect": "Per GTABase: checking to $2,000,000 and 10% off liveries"
+    },
+    {
+     "ordinal": 5,
+     "name": "Rich as Buck",
+     "threshold": "$1,000,000",
+     "effect": "No perk listed"
+    },
+    {
+     "ordinal": 6,
+     "name": "Final goal",
+     "threshold": "$2,000,000",
+     "effect": "Maximum of Save for the Future"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
+   "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+   "https://www.ofzenandcomputing.com/gta-6-save-for-the-future-mission-guide/",
+   "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "mission:save-for-the-future",
+  "type": "mission",
+  "name": "Save for the Future",
+  "summary": "Optional Chapter 1 quest to put money into Family Savings; its later goals run up to $2,000,000.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "kind": "optional",
+   "order": null,
+   "protagonist": "jason",
+   "giver": null,
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": []
+  },
+  "sources": [
+   "https://www.ofzenandcomputing.com/gta-6-save-for-the-future-mission-guide/",
+   "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"
+  ]
+ },
+ {
+  "id": "term:pocket-cash",
+  "type": "term",
+  "name": "Pocket cash",
+  "summary": "Physical cash a protagonist carries, capped at $20,000 each and lost on death or arrest.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {},
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
+   "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+   "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide"
+  ]
+ },
+ {
+  "id": "term:pending-payment",
+  "type": "term",
+  "name": "Pending payment",
+  "summary": "Income that cannot enter a full BuckMe checking account and waits until there is room.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {},
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-buckme-limit-in-gta-6",
+   "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+   "https://beebom.com/gta-6-unlimited-money-glitch/"
+  ]
+ },
+ {
+  "id": "gear:stash-bag",
+  "type": "gear",
+  "name": "Stash bag",
+  "summary": "Bag that holds stolen loot (narcotics, jewellery, marked bills) until it is sold to a fence.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "category": "bag",
+   "unlock_how": null,
+   "use": "Carry loot to a fence; can be kept in a vehicle trunk"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
+   "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
+   "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  ]
+ },
+ {
+  "id": "item:floorboard-stash",
+  "type": "item",
+  "name": "Jason's floorboard stash",
+  "summary": "Cash hidden under the floor of Jason's Key Lento house in Chapter 1.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "category": "cash stash",
+   "effect": "Stores cash at home in Chapter 1",
+   "price": null,
+   "missable": {
+    "cutoff": "mission:tourist-trap",
+    "recovery": "reload-only",
+    "recover_how": "Reload a manual save from before Tourist Trap, move the cash into Family Savings, and replay the end of the chapter.",
+    "claim": "economy.ch1-transition-floorboard-stash",
+    "stakes": "reward",
+    "note": "Move the cash into Family Savings or spend it before Tourist Trap. Reloading an older save costs any later progress in that slot."
+   }
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
+   "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+   "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/"
+  ]
+ },
+ {
+  "id": "item:rainy-day-fund",
+  "type": "item",
+  "name": "Rainy Day Fund",
+  "summary": "A $5,000 envelope in a bedroom lockbox at Jason's old house that reportedly survives Chapter 1 and can be collected later.",
+  "spoiler": 2,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "category": "cash stash",
+   "effect": "$5,000 cash",
+   "price": null
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+   "https://www.gamebrief.net/gta-6/gta-6-chapter-1-ending-what-you-lose-keep",
+   "https://kami-labs.fr/en/grand-theft-auto-6/faille-argent-gta-6-grange-hamlet/"
+  ]
+ },
+ {
+  "id": "term:fence",
+  "type": "term",
+  "name": "Fence",
+  "summary": "A buyer for stolen goods or cars; better-paying fences unlock as the story advances.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {},
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-fence-locations-all-fences-what-they-buy",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "character:brian-heder",
+  "type": "character",
+  "name": "Brian Heder",
+  "summary": "Key Lento fence unlocked by Lab Fees; low rates via a drop box.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [
+   "Brian"
+  ],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 1
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-fence-locations-all-fences-what-they-buy"
+  ]
+ },
+ {
+  "id": "character:donnie",
+  "type": "character",
+  "name": "Donnie",
+  "summary": "Key Lento fence unlocked by Clean Up After Donnie; low rates via a drop box.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 1
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-fence-locations-all-fences-what-they-buy"
+  ]
+ },
+ {
+  "id": "character:dunk",
+  "type": "character",
+  "name": "Dunk",
+  "summary": "Port Gellhorn fence unlocked by Slam Dunk; low rates via a drop box.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 2
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-fence-locations-all-fences-what-they-buy"
+  ]
+ },
+ {
+  "id": "character:tyrone",
+  "type": "character",
+  "name": "Tyrone",
+  "summary": "La Perle fence unlocked by Here, Kitty Kitty; pays high for narcotics, cash on the spot.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 3
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-fence-locations-all-fences-what-they-buy"
+  ]
+ },
+ {
+  "id": "character:yasmani",
+  "type": "character",
+  "name": "Yasmani",
+  "summary": "Little Cuba fence unlocked by Boobie Time; pays high for jewellery and marked bills and runs the Jewelry Jobs.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 3
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-fence-locations-all-fences-what-they-buy"
+  ]
+ },
+ {
+  "id": "character:moses",
+  "type": "character",
+  "name": "Moses",
+  "summary": "Port Gellhorn car buyer at Watkins Auto Parts; buys untracked cars and handles vehicle registration.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 2
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-fence-locations-all-fences-what-they-buy"
+  ]
+ },
+ {
+  "id": "character:randy",
+  "type": "character",
+  "name": "Randy",
+  "summary": "Balsero buyer of high-end tracked cars from his Wish List, unlocked by Clonin' Keys, Makin' Gs.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 3
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-fence-locations-all-fences-what-they-buy"
+  ]
+ },
+ {
+  "id": "character:kenton-rees",
+  "type": "character",
+  "name": "Kenton Rees",
+  "summary": "Key Lento treasure hunter who buys sunken treasure after Island Dreams.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "role": "contact",
+   "first_chapter": 1
+  },
+  "sources": [
+   "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/"
+  ]
+ },
+ {
+  "id": "character:bret-vogel",
+  "type": "character",
+  "name": "Bret Vogel",
+  "summary": "Lummox County contact who pays for hunted animals in good condition.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "role": "contact",
+   "first_chapter": 2
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+  ]
+ },
+ {
+  "id": "activity:store-robbery",
+  "type": "activity",
+  "name": "Store stick-ups",
+  "summary": "Holding up shop clerks for the register and back-room safe; available almost from the start, small payouts.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": true,
+   "rewards": "Up to a couple of thousand dollars",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.videogameschronicle.com/guide/how-to-make-money-in-gta-6/",
+   "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "activity:illegal-operations",
+  "type": "activity",
+  "name": "Illegal Operations",
+  "summary": "Gang hideouts and compounds holding cash and drugs, marked by yellow map icons once found.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": null,
+   "rewards": "Cash and loot for fences; some five-figure",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
+   "https://www.videogameschronicle.com/guide/how-to-make-money-in-gta-6/",
+   "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/",
+   "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"
+  ]
+ },
+ {
+  "id": "activity:moses-car-sales",
+  "type": "activity",
+  "name": "Selling cars to Moses",
+  "summary": "Delivering untracked stolen cars to Moses in Port Gellhorn for cash.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "kind": "vehicle-sale",
+   "repeatable": true,
+   "rewards": "$1,000 to $5,000 per car",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6",
+   "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+   "https://www.videogameschronicle.com/guide/how-to-make-money-in-gta-6/",
+   "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/"
+  ]
+ },
+ {
+  "id": "activity:pay-n-spray-car-sales",
+  "type": "activity",
+  "name": "Selling tracked cars at Pay 'n' Spray",
+  "summary": "Selling cars with standard trackers at any Pay 'n' Spray from early Chapter 3.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "kind": "vehicle-sale",
+   "repeatable": true,
+   "rewards": "About $4,000 or more for a good car",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+   "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide"
+  ]
+ },
+ {
+  "id": "activity:randy-wish-list",
+  "type": "activity",
+  "name": "Randy's Wish List",
+  "summary": "Stealing listed high-end cars with advanced trackers for Randy using the Key Cloner.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "kind": "vehicle-sale",
+   "repeatable": null,
+   "rewards": "$30,000 or more per undamaged car",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6",
+   "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+   "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/"
+  ]
+ },
+ {
+  "id": "activity:jewelry-jobs",
+  "type": "activity",
+  "name": "Yasmani's Jewelry Jobs",
+  "summary": "Jewellery store robberies introduced by Yasmani early in Chapter 3.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": true,
+   "rewards": "$10,000 to $25,000 per store",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6",
+   "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+   "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/"
+  ]
+ },
+ {
+  "id": "activity:payday-loans",
+  "type": "activity",
+  "name": "Payday Loans jobs",
+  "summary": "Seven storefront-lender robberies paying in marked bills, opened by Credit Check.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": null,
+   "rewards": "$2,000 to $25,000 by location",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/"
+  ]
+ },
+ {
+  "id": "activity:small-bank-jobs",
+  "type": "activity",
+  "name": "Small bank jobs",
+  "summary": "Fourteen bank robberies (cash drawer and safe) opened by Credit Check.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": null,
+   "rewards": "$5,000 to $45,000 by bank",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+   "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+  ]
+ },
+ {
+  "id": "activity:large-bank-vaults",
+  "type": "activity",
+  "name": "Large bank vaults",
+  "summary": "Eight vault robberies opened at the end of Chapter 4 by That's Where The Money Is...",
+  "spoiler": 1,
+  "chapter": 4,
+  "aliases": [],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": true,
+   "rewards": "$65,000 to $205,000 per vault",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+   "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+   "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6",
+   "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/"
+  ]
+ },
+ {
+  "id": "activity:treasure-diving",
+  "type": "activity",
+  "name": "Kenton's treasure diving",
+  "summary": "Diving Key Lento wrecks for treasure to sell to Kenton, opened by Island Dreams.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "kind": "collecting",
+   "repeatable": null,
+   "rewards": "$200 to $2,600 per haul",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/",
+   "https://www.shacknews.com/article/151486/gta6-chapter-1-tips"
+  ]
+ },
+ {
+  "id": "activity:bret-vogel-hunting",
+  "type": "activity",
+  "name": "Hunting for Bret Vogel",
+  "summary": "Hunting requested animals in Lummox County for Bret Vogel.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "kind": "hunting",
+   "repeatable": true,
+   "rewards": "$500 to a few thousand per animal",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+  ]
+ },
+ {
+  "id": "activity:pilot-pete-deliveries",
+  "type": "activity",
+  "name": "Pilot Pete deliveries",
+  "summary": "Timed plane drop jobs for Pilot Pete, Jason only.",
+  "spoiler": 1,
+  "chapter": 4,
+  "aliases": [],
+  "attrs": {
+   "kind": "delivery",
+   "repeatable": null,
+   "rewards": "$10,000 to $20,000 per job",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+  ]
+ },
+ {
+  "id": "activity:demolition-derby",
+  "type": "activity",
+  "name": "Demolition Derby",
+  "summary": "Repeatable derby events at Ambrosia Raceway.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "kind": "race",
+   "repeatable": true,
+   "rewards": "About $3,800 to $6,300 per win",
+   "duo": null,
+   "trains": []
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+  ]
+ },
+ {
+  "id": "item:scooter-bros-premium",
+  "type": "item",
+  "name": "Scooter Bros Premium",
+  "summary": "Upgrade to the Scooter Bros vehicle delivery service.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "category": "service",
+   "effect": "Three free deliveries per in-game day",
+   "price": 12500
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-register-a-car-in-gta-6",
+   "https://www.dexerto.com/wikis/gta-6/best-things-to-spend-money-on/"
+  ]
+ },
+ {
+  "id": "item:yasmani-security-van-tip",
+  "type": "item",
+  "name": "Yasmani's security van tip",
+  "summary": "Paid tip from Yasmani on where security vans are heading, used for vault robberies.",
+  "spoiler": 1,
+  "chapter": 4,
+  "aliases": [],
+  "attrs": {
+   "category": "service",
+   "effect": "Points you to a security van for a vault job",
+   "price": 10000
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+   "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"
+  ]
+ },
+ {
+  "id": "term:stash-bag-duplication-glitch",
+  "type": "term",
+  "name": "Stash bag duplication glitch",
+  "summary": "An exploit in which dropping and re-collecting a loot bag in a set way raises the value of its contents.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [
+   "stash dupe",
+   "money glitch"
+  ],
+  "attrs": {},
+  "sources": [
+   "https://insider-gaming.com/how-to-gta-6-money-glitch-stash-bag-duplication/",
+   "https://insider-gaming.com/is-gta-6-money-glitch-fixed-gta-update/",
+   "https://beebom.com/gta-6-unlimited-money-glitch/",
+   "https://www.gtaboom.com/gta-6-stash-bag-duplication-glitch-58e4"
+  ]
+ },
+ {
+  "id": "term:red-barn-respawn-glitch",
+  "type": "term",
+  "name": "Red Barn respawn glitch",
+  "summary": "A save-and-reload loop that refills a drug barn near Hamlet so its loot can be taken again.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Hamlet barn glitch"
+  ],
+  "attrs": {},
+  "sources": [
+   "https://beebom.com/gta-6-unlimited-money-glitch/",
+   "https://kami-labs.fr/en/grand-theft-auto-6/faille-argent-gta-6-grange-hamlet/"
+  ]
+ },
+ {
+  "id": "patch:launch-update-01-002-002",
+  "type": "patch",
+  "name": "Update 01.002.002",
+  "summary": "First post-launch patch for GTA VI.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "version": "01.002.002",
+   "date": "2026-11-23",
+   "platform": null,
+   "highlights": [
+    "crash fixes",
+    "weather",
+    "autosave",
+    "phone"
+   ]
+  },
+  "sources": [
+   "https://comicbook.com/gaming/news/gta-6-money-infinite-glitch-bug-update/",
+   "https://support.rockstargames.com/en-US/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s"
+  ]
+ },
+ {
+  "id": "patch:title-update-930-087-001",
+  "type": "patch",
+  "name": "Title Update 930.087.001",
+  "summary": "Large fix-only patch released on 30 Nov 2026.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "version": "930.087.001",
+   "date": "2026-11-30",
+   "platform": null,
+   "highlights": [
+    "progression blockers across all chapters",
+    "BuckMe interest payments unblocked",
+    "robbed store closing times",
+    "store prices"
+   ]
+  },
+  "sources": [
+   "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
+  ]
+ },
+ {
+  "id": "item:chapter-1-checking-balance",
+  "type": "item",
+  "name": "Chapter 1 checking balance",
+  "summary": "Money in Jason's BuckMe checking account, including pending payments, during Chapter 1.",
+  "spoiler": 2,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "category": null,
+   "effect": null,
+   "price": null,
+   "missable": {
+    "cutoff": "mission:tourist-trap",
+    "recovery": "reload-only",
+    "recover_how": "Reload a manual save from before Tourist Trap, move the money into Family Savings, and replay the end of the chapter.",
+    "claim": "economy.ch1-transition-checking",
+    "stakes": "reward",
+    "note": "Only Family Savings, up to its $5,000 goal, carries into Chapter 2. Reloading an older save costs later progress in that slot. Pending payments are reported lost too (economy.ch1-transition-pending-payments, single tier 4 source)."
+   }
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
+   "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+   "https://www.shacknews.com/article/151486/gta6-chapter-1-tips"
+  ]
+ },
+ {
+  "id": "item:chapter-1-pocket-cash",
+  "type": "item",
+  "name": "Chapter 1 pocket cash",
+  "summary": "Cash Jason carries on him at the end of Chapter 1.",
+  "spoiler": 2,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "category": null,
+   "effect": null,
+   "price": null,
+   "missable": {
+    "cutoff": "mission:tourist-trap",
+    "recovery": "unknown",
+    "claim": "community.ch1-transition-wallet-a",
+    "stakes": "reward",
+    "note": "Disputed: a large relayed warning thread and the confirmed advice to bank or spend everything say it is lost; one smaller relayed post says wallet cash survived."
+   }
+  },
+  "sources": [
+   "https://www.reddit.com/r/GTA6/comments/1y0sv2n/something_you_should_know_about_the_end_of/"
+  ]
+ },
+ {
+  "id": "item:chapter-1-shop-clothing",
+  "type": "item",
+  "name": "Chapter 1 shop-bought clothing",
+  "summary": "Clothes bought in shops during Chapter 1.",
+  "spoiler": 2,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "category": null,
+   "effect": null,
+   "price": null,
+   "missable": {
+    "cutoff": "mission:tourist-trap",
+    "recovery": "unknown",
+    "claim": "economy.ch1-transition-clothes-a",
+    "stakes": "reward",
+    "note": "Disputed under two keys for the same question. Relayed reports say yard-sale and reward items survive while shop purchases do not. Avoid large clothing spends before Tourist Trap until settled."
+   }
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+   "https://www.gamebrief.net/gta-6/gta-6-chapter-1-ending-what-you-lose-keep"
+  ]
+ },
+ {
+  "id": "item:chapter-4-checking-balance",
+  "type": "item",
+  "name": "Chapter 4 checking balance",
+  "summary": "Money in BuckMe checking around the move from Chapter 4 into Chapter 5.",
+  "spoiler": 2,
+  "chapter": 4,
+  "aliases": [],
+  "attrs": {
+   "category": null,
+   "effect": null,
+   "price": null,
+   "missable": {
+    "cutoff": "mission:sunset",
+    "recovery": "unknown",
+    "claim": "story-structure.ch4-transition-checking",
+    "stakes": "reward",
+    "note": "Beebom reports the account frozen, leaving only carried cash, and gives two timings (after the Y Hotel note, or on entering Chapter 5); it does not say when access returns. Move money into Family Savings first."
+   }
+  },
+  "sources": [
+   "https://beebom.com/gta-6-chapter-4-missables-items/"
+  ]
+ }
+]

@@ -1,0 +1,667 @@
+[
+ {
+  "id": "system:wanted-level",
+  "type": "system",
+  "name": "Wanted Level",
+  "summary": "The star rating, from one to six, that sets how hard the police come after you once a crime has been reported.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "wanted stars",
+   "stars"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "1 star",
+     "threshold": "Minor theft, aiming or firing at police, stealing cash, hitting pedestrians with a vehicle",
+     "effect": "Nearby officers try to arrest you with basic force"
+    },
+    {
+     "ordinal": 2,
+     "name": "2 stars",
+     "threshold": "Resisting arrest, fleeing, stealing a car, assaulting an officer, killing a civilian",
+     "effect": "Patrol cars pursue and use lethal weapons"
+    },
+    {
+     "ordinal": 3,
+     "name": "3 stars",
+     "threshold": "Shootouts with police, killing an arresting officer, robbing stores and businesses",
+     "effect": "Officers with rifles, K9 units, helicopters and roadblocks"
+    },
+    {
+     "ordinal": 4,
+     "name": "4 stars",
+     "threshold": "Robbing a major bank, killing three-star units, stealing airport aircraft, trespassing on military bases",
+     "effect": "SWAT in armoured trucks, gunship helicopters, jets if airborne"
+    },
+    {
+     "ordinal": 5,
+     "name": "5 stars",
+     "threshold": "Killing SWAT, destroying armoured vehicles or police aircraft",
+     "effect": "More SWAT and attack helicopters, bigger roadblocks, tyre shots"
+    },
+    {
+     "ordinal": 6,
+     "name": "6 stars",
+     "threshold": "Continued killing at five stars, stealing military tanks or jets",
+     "effect": "All police and the military pursue map-wide; normal evasion no longer works"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+   "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
+   "https://www.engadget.com/2322564/gta-6-wanted-level-star-system-details/"
+  ]
+ },
+ {
+  "id": "system:heat",
+  "type": "system",
+  "name": "Heat",
+  "summary": "The police memory layer: what officers know about you (face, outfit, vehicle, weapon, partner, CCTV) and the area they keep watching after a chase ends.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "recognition",
+   "hot area",
+   "heat zone",
+   "description icons"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Appearance",
+     "threshold": "Witness or camera sees your face",
+     "effect": "Cleared by a hat, glasses, mask or a haircut"
+    },
+    {
+     "ordinal": 2,
+     "name": "Outfit",
+     "threshold": "Your clothes are described",
+     "effect": "Cleared by changing clothes"
+    },
+    {
+     "ordinal": 3,
+     "name": "Vehicle",
+     "threshold": "Your car is identified",
+     "effect": "Cleared by switching cars or a Pay 'n' Spray respray"
+    },
+    {
+     "ordinal": 4,
+     "name": "Weapon",
+     "threshold": "A visible weapon is described",
+     "effect": "Cleared by holstering, dropping or trunking the weapon"
+    },
+    {
+     "ordinal": 5,
+     "name": "Partner",
+     "threshold": "Police are looking for a couple",
+     "effect": "Cleared by splitting Jason and Lucia up"
+    },
+    {
+     "ordinal": 6,
+     "name": "CCTV",
+     "threshold": "Cameras recorded you",
+     "effect": "On-site footage can be destroyed; cloud footage cannot"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
+   "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+   "https://www.dexerto.com/wikis/gta-6/wanted-system-explained/"
+  ]
+ },
+ {
+  "id": "system:busted-and-wasted",
+  "type": "system",
+  "name": "Busted and Wasted",
+  "summary": "What arrest or death costs: carried cash, unowned weapons, carried loot and a small bank fee, with a possible vehicle impound on arrest.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "arrest",
+   "death",
+   "respawn",
+   "surrender"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://games.gg/grand-theft-auto-vi/guides/what-happens-when-you-die-or-get-arrested-in-gta-6/",
+   "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+   "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  ]
+ },
+ {
+  "id": "system:vehicle-trackers",
+  "type": "system",
+  "name": "Vehicle trackers",
+  "summary": "Security tiers on cars that decide whether a stolen vehicle can be modified, sold or registered, and whether it can report you to police.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "trackers",
+   "standard tracker",
+   "advanced tracker"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 0,
+     "name": "No tracker",
+     "threshold": "Cheaper vehicles",
+     "effect": "Can be sold to Moses or registered from Chapter 2"
+    },
+    {
+     "ordinal": 1,
+     "name": "Standard tracker",
+     "threshold": "Pricier vehicles",
+     "effect": "Blocks modification until registered; does not report your location"
+    },
+    {
+     "ordinal": 2,
+     "name": "Advanced tracker",
+     "threshold": "Rarest high-end vehicles",
+     "effect": "Sends your location to police if you drive slowly or stop"
+    }
+   ]
+  },
+  "sources": [
+   "https://shacknews.com/article/151426/stealing-cars-explained-gta6",
+   "https://www.keengamer.com/articles/guides/gta-6-how-to-steal-any-car-key-cloner-slim-jim-trackers/",
+   "https://www.gtabase.com/articles/gta-6/gta-6-car-stealing-guide-how-to-steal-sell-keep-vehicles"
+  ]
+ },
+ {
+  "id": "term:stash-bag",
+  "type": "term",
+  "name": "Stash bag",
+  "summary": "A duffel that fills with robbery loot (narcotics, jewelry, marked bills); it has no cash value until a fence buys it.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "loot bag"
+  ],
+  "attrs": {},
+  "sources": [
+   "https://www.shacknews.com/article/151417/how-stash-bags-work-gta6",
+   "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-stash-bags-where-to-sell-avoid-dye-packs/"
+  ]
+ },
+ {
+  "id": "term:marked-bills",
+  "type": "term",
+  "name": "Marked bills",
+  "summary": "Cash taken from banks and Payday Loans stores; each stack hides a dye pack and the money must be laundered through a fence.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [
+   "marked money",
+   "dye packs"
+  ],
+  "attrs": {},
+  "sources": [
+   "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-stash-bags-where-to-sell-avoid-dye-packs/",
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/"
+  ]
+ },
+ {
+  "id": "term:fence",
+  "type": "term",
+  "name": "Fence",
+  "summary": "A buyer who turns stolen goods or stolen cars into cash; each pays different rates per loot type and most unlock through story missions.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "drop-off",
+   "buyer"
+  ],
+  "attrs": {},
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+   "https://www.shacknews.com/article/151417/how-stash-bags-work-gta6"
+  ]
+ },
+ {
+  "id": "activity:store-robbery",
+  "type": "activity",
+  "name": "Store robbery",
+  "summary": "Holding up almost any shop for its register and, where there is one, its safe.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "stick up",
+   "hold up"
+  ],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": true,
+   "duo": false,
+   "trains": [],
+   "rewards": "Register cash of a few hundred dollars; small-store totals of up to a couple of thousand with the safe"
+  },
+  "sources": [
+   "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+   "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide"
+  ]
+ },
+ {
+  "id": "activity:smash-n-grab",
+  "type": "activity",
+  "name": "Smash 'n' Grab",
+  "summary": "Jewelry store and pawn shop robberies: cameras, a back-room safe and display cases, with the take shown on the map icon.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [
+   "jewelry store robbery"
+  ],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": null,
+   "duo": true,
+   "trains": [],
+   "rewards": "Jewelry worth roughly $1,000 to $25,000 per store, sold to a fence"
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+   "https://beebom.com/gta-6-jewelry-stores-robberies-guide/"
+  ]
+ },
+ {
+  "id": "activity:payday-loans-robbery",
+  "type": "activity",
+  "name": "Payday Loans robbery",
+  "summary": "Robbing one of the seven Payday Loans stores for marked bills, opened by the Chapter 3 mission Credit Check.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": null,
+   "duo": null,
+   "trains": [],
+   "rewards": "Marked bills (payout not documented)"
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+   "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-laundering-explained/"
+  ]
+ },
+ {
+  "id": "activity:bank-robbery",
+  "type": "activity",
+  "name": "Bank robbery",
+  "summary": "Robbing the 14 small banks (from Credit Check) and the 8 big bank vaults (from the optional Chapter 4 mission That's Where The Money Is...).",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [
+   "bank vault",
+   "vault robbery"
+  ],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": null,
+   "duo": true,
+   "trains": [],
+   "rewards": "Marked bills; big vaults about $65,000 to $205,000 with the Dye Pack Jammer"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-open-bank-vaults-in-gta-6",
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/"
+  ]
+ },
+ {
+  "id": "activity:illegal-operation-raid",
+  "type": "activity",
+  "name": "Illegal Operations",
+  "summary": "Gang compounds and hideouts that can be raided for cash, drugs and other valuables, found through tips, story and exploration.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "gang hideout",
+   "drug den",
+   "compound raid"
+  ],
+  "attrs": {
+   "kind": "raid",
+   "repeatable": null,
+   "duo": null,
+   "trains": [],
+   "rewards": "Cash, narcotics and valuables in stash bags"
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
+   "https://www.gtabase.com/gta-6/gangs/kolt-associates"
+  ]
+ },
+ {
+  "id": "activity:vehicle-theft",
+  "type": "activity",
+  "name": "Vehicle theft",
+  "summary": "Stealing cars to keep, sell to a vehicle fence or Pay 'n' Spray, or deliver on request, gated by tools and tracker tiers.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "car theft",
+   "carjacking"
+  ],
+  "attrs": {
+   "kind": "theft",
+   "repeatable": true,
+   "duo": true,
+   "trains": [],
+   "rewards": "Sale value depends on the car; Randy's high-end requests reportedly $30,000 or more"
+  },
+  "sources": [
+   "https://shacknews.com/article/151426/stealing-cars-explained-gta6",
+   "https://www.gtabase.com/articles/gta-6/gta-6-car-stealing-guide-how-to-steal-sell-keep-vehicles"
+  ]
+ },
+ {
+  "id": "activity:randys-wish-list",
+  "type": "activity",
+  "name": "Randy's Wish List",
+  "summary": "A list of 18 high-end cars Randy wants stolen and delivered, opened in mid Chapter 3.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "kind": "theft",
+   "repeatable": false,
+   "duo": null,
+   "trains": [],
+   "rewards": "Cash per car, more for perfect condition"
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/gta-6-how-to-steal-any-car-key-cloner-slim-jim-trackers/",
+   "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633"
+  ]
+ },
+ {
+  "id": "activity:towable-atm",
+  "type": "activity",
+  "name": "Towable ATMs",
+  "summary": "Cash machines marked on the map as robbery targets that can be pulled out and taken away.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "ATM theft"
+  ],
+  "attrs": {
+   "kind": "robbery",
+   "repeatable": null,
+   "duo": null,
+   "trains": [],
+   "rewards": null
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
+   "https://pcgamer.com/games/grand-theft-auto/gta-6-atm-winched-vehicle"
+  ]
+ },
+ {
+  "id": "character:brian-heder",
+  "type": "character",
+  "name": "Brian Heder",
+  "summary": "Key Lento contact whose lockup is one of the first two fences, paying the lowest rates.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [
+   "Brian",
+   "Brian's Lockup"
+  ],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 1
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/"
+  ]
+ },
+ {
+  "id": "character:donnie",
+  "type": "character",
+  "name": "Donnie",
+  "summary": "Key Lento fence (Donnie's Trailer) unlocked in Chapter 1, paying the lowest rates.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [
+   "Donnie's Trailer"
+  ],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 1
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/"
+  ]
+ },
+ {
+  "id": "character:dunk",
+  "type": "character",
+  "name": "Dunk",
+  "summary": "Port Gellhorn fence (Dunk's Trailer) unlocked in Chapter 2, low prices overall.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "Dunk's Trailer"
+  ],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 2
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/"
+  ]
+ },
+ {
+  "id": "character:tyrone",
+  "type": "character",
+  "name": "Tyrone",
+  "summary": "La Perle fence unlocked in Chapter 3, best rate for narcotics.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 3
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/"
+  ]
+ },
+ {
+  "id": "character:yasmani",
+  "type": "character",
+  "name": "Yasmani",
+  "summary": "Little Cuba fence unlocked in Chapter 3, best rates for jewelry and marked bills, and a seller of armoured-van tips.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [
+   "Yasmani's Fence"
+  ],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 3
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+   "https://beebom.com/gta-6-jewelry-stores-robberies-guide/"
+  ]
+ },
+ {
+  "id": "character:moses",
+  "type": "character",
+  "name": "Moses",
+  "summary": "Port Gellhorn vehicle fence from Chapter 2 who buys and registers cars without trackers and hands over the Slim Jim.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 2
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+   "https://shacknews.com/article/151426/stealing-cars-explained-gta6"
+  ]
+ },
+ {
+  "id": "character:randy",
+  "type": "character",
+  "name": "Randy",
+  "summary": "Balsero high-end car fence from Chapter 3 who takes advanced-tracker vehicles and runs the Wish List.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 3
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+   "https://shacknews.com/article/151426/stealing-cars-explained-gta6"
+  ]
+ },
+ {
+  "id": "faction:kingfishers",
+  "type": "faction",
+  "name": "Kingfishers",
+  "summary": "Swamp smugglers moving drugs and contraband inland from the coast; mainly met in Chapter 1.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "territory": "Grassrivers, South Leonida"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/gangs/kingfishers",
+   "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide"
+  ]
+ },
+ {
+  "id": "faction:kolt-and-associates",
+  "type": "faction",
+  "name": "Kolt & Associates",
+  "summary": "Port Gellhorn crew behind most of the Gulf Coast's illegal painkiller trade.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [
+   "Kolt"
+  ],
+  "attrs": {
+   "territory": "Port Gellhorn, Kelly County"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/gangs/kolt-associates",
+   "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide"
+  ]
+ },
+ {
+  "id": "faction:m7",
+  "type": "faction",
+  "name": "M7",
+  "summary": "Salvadoran street gang living off meth and extortion, tied to Mia's side quest.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "territory": "Hamlet, South Leonida"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/gangs/m7",
+   "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide"
+  ]
+ },
+ {
+  "id": "faction:la-polilla-negra",
+  "type": "faction",
+  "name": "La Polilla Negra",
+  "summary": "Colombian cartel using Leonida as a gateway for large-scale drug distribution.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "territory": "Watson Bay, Mariana County"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/gangs/la-polilla-negra",
+   "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide"
+  ]
+ },
+ {
+  "id": "faction:final-chapter-mc",
+  "type": "faction",
+  "name": "Final Chapter MC",
+  "summary": "Outlaw motorcycle club with a charity front and a meth, extortion and racketeering business.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [
+   "Final Chapter"
+  ],
+  "attrs": {
+   "territory": "Ambrosia County"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/gangs/",
+   "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide"
+  ]
+ },
+ {
+  "id": "faction:san4san",
+  "type": "faction",
+  "name": "San4San",
+  "summary": "Long-established Haitian street gang woven into Vice City's music scene and drug trade.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "territory": "La Perle, Vice City"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/gangs/",
+   "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide"
+  ]
+ },
+ {
+  "id": "faction:ptt-youngins",
+  "type": "faction",
+  "name": "PTT Youngin$",
+  "summary": "Reckless young street gang known for unpredictable violence and viral social media content.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [
+   "PTT Youngins"
+  ],
+  "attrs": {
+   "territory": "Southside, Vice City"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/gangs/",
+   "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide"
+  ]
+ },
+ {
+  "id": "faction:the-guardia-brothers",
+  "type": "faction",
+  "name": "The Guardia Brothers",
+  "summary": "Multigenerational Cuban mob family with a hand in drugs, robbery, hijacking, extortion and politics.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [
+   "Guardia Brothers"
+  ],
+  "attrs": {
+   "territory": "Little Cuba, Vice City"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/gangs/the-guardia-brothers",
+   "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide"
+  ]
+ }
+]

@@ -1,0 +1,65 @@
+{
+  "key": "before-the-finale",
+  "title": "Before the finale",
+  "summary": "What to settle before Unfinished Business, the last point of no return. The relationship, the Criminal Profile and Family Savings all feed into the ending. Whether the finale can be replayed after the credits is contested, so treat this as your last chance.",
+  "spoiler": 1,
+  "chapter_from": 5,
+  "chapter_to": 5,
+  "state": "published",
+  "updated_on": "2026-12-06",
+  "items": [
+    {
+      "key": "save-before-unfinished-business",
+      "label": "Make a manual save in a new slot before Unfinished Business",
+      "claim": "story-structure.ch5-ponr-unfinished-business",
+      "missable": false,
+      "chapter": 5,
+      "spoiler": 1
+    },
+    {
+      "key": "abes-fee",
+      "label": "Have $150,000 in BuckMe ready for Unfinished Business",
+      "claim": "story-structure.ch5-abe-150k",
+      "missable": false,
+      "chapter": 5,
+      "spoiler": 1
+    },
+    {
+      "key": "relationship",
+      "label": "Raise the relationship as high as you want it before Unfinished Business",
+      "claim": "progression.rel-late-game-input",
+      "missable": true,
+      "chapter": 5,
+      "spoiler": 1,
+      "note": "Players report it locks once the story ends.",
+      "cutoff": "mission:unfinished-business"
+    },
+    {
+      "key": "criminal-profile",
+      "label": "Set each character's Criminal Profile where you want it before Unfinished Business",
+      "claim": "progression.cp-late-game-input",
+      "missable": true,
+      "chapter": 5,
+      "spoiler": 1,
+      "cutoff": "mission:unfinished-business"
+    },
+    {
+      "key": "family-savings",
+      "label": "Top up Family Savings before Unfinished Business",
+      "claim": "economy.savings-500k-threshold",
+      "missable": true,
+      "chapter": 5,
+      "spoiler": 1,
+      "cutoff": "mission:unfinished-business"
+    },
+    {
+      "key": "save-before-last-mission",
+      "label": "Keep a separate manual save before the last mission",
+      "claim": "community.finale-separate-save",
+      "missable": false,
+      "chapter": 5,
+      "spoiler": 1,
+      "note": "Community advice; the last mission contains a choice."
+    }
+  ]
+}

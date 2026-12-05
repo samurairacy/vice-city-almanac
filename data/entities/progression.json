@@ -1,0 +1,1145 @@
+[
+ {
+  "id": "stat:strength",
+  "type": "stat",
+  "name": "Strength",
+  "summary": "Per-character fitness stat shown with a pink heart that sets maximum health; trained with weights and gym strength equipment.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Health"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Level 1",
+     "threshold": null,
+     "effect": "Base maximum health. Exact value not published."
+    },
+    {
+     "ordinal": 2,
+     "name": "Level 2",
+     "threshold": null,
+     "effect": "Larger maximum health. Exact value not published."
+    },
+    {
+     "ordinal": 3,
+     "name": "Level 3",
+     "threshold": null,
+     "effect": "Larger maximum health. Exact value not published."
+    },
+    {
+     "ordinal": 4,
+     "name": "Level 4",
+     "threshold": null,
+     "effect": "Normal maximum. Lucia can exceed it (5/5) only via the steroid choice in Making Gainz."
+    }
+   ],
+   "trained_by": [
+    "activity:strength-workout",
+    "activity:punching-bag"
+   ]
+  },
+  "sources": [
+   "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "stat:cardio",
+  "type": "stat",
+  "name": "Cardio",
+  "summary": "Per-character fitness stat shown with a green lightning bolt that sets maximum stamina; trained by gym cardio, the punching bag and outdoor exercise.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Stamina"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Level 1",
+     "threshold": null,
+     "effect": "Base maximum stamina. Exact value not published."
+    },
+    {
+     "ordinal": 2,
+     "name": "Level 2",
+     "threshold": null,
+     "effect": "Larger maximum stamina. Exact value not published."
+    },
+    {
+     "ordinal": 3,
+     "name": "Level 3",
+     "threshold": null,
+     "effect": "Larger maximum stamina. Exact value not published."
+    },
+    {
+     "ordinal": 4,
+     "name": "Level 4",
+     "threshold": null,
+     "effect": "Maximum trainable stamina."
+    }
+   ],
+   "trained_by": [
+    "activity:cardio-workout",
+    "activity:punching-bag",
+    "activity:outdoor-cardio"
+   ]
+  },
+  "sources": [
+   "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "https://www.keengamer.com/articles/guides/gta-6-stamina-guide-how-to-work-out-and-increase-cardio/"
+  ]
+ },
+ {
+  "id": "stat:focus",
+  "type": "stat",
+  "name": "Focus",
+  "summary": "Per-character stat shown with a purple eye that sets how long Combat Focus slow motion lasts; also the meter behind the L3+R3 awareness mode. Trained by concentration activities, not the gym.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Combat Focus",
+   "Focus mode"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Level 1",
+     "threshold": null,
+     "effect": "Shortest Combat Focus. Duration not published."
+    },
+    {
+     "ordinal": 2,
+     "name": "Level 2",
+     "threshold": null,
+     "effect": "Longer Combat Focus."
+    },
+    {
+     "ordinal": 3,
+     "name": "Level 3",
+     "threshold": null,
+     "effect": "Longer Combat Focus."
+    },
+    {
+     "ordinal": 4,
+     "name": "Level 4",
+     "threshold": null,
+     "effect": "Longest trainable Combat Focus."
+    }
+   ],
+   "trained_by": [
+    "activity:shooting-range-challenge",
+    "activity:meditation",
+    "activity:golf-putting",
+    "activity:pool",
+    "activity:fishing",
+    "activity:basketball",
+    "activity:feed-dolores",
+    "activity:pet-animals"
+   ]
+  },
+  "sources": [
+   "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
+   "https://www.gtabase.com/articles/gta-6/gta-6-focus-ability-explained-how-it-works-what-it-does",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "system:criminal-profile",
+  "type": "system",
+  "name": "Criminal Profile",
+  "summary": "Per-character rating of how each protagonist commits crime, from Professional to the permanent Irredeemable state; it changes what refills Focus and how police respond.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "honor system"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Professional",
+     "threshold": null,
+     "effect": "Best tier. Non-lethal takedowns and considerate acts refill Focus."
+    },
+    {
+     "ordinal": 2,
+     "name": "Hardened",
+     "threshold": null,
+     "effect": "Non-lethal takedowns and considerate acts refill Focus. Pre-release previews called this tier Aggressive."
+    },
+    {
+     "ordinal": 3,
+     "name": "Violent",
+     "threshold": null,
+     "effect": "Headshots refill Focus. One wiki says surrender is already unavailable here (disputed)."
+    },
+    {
+     "ordinal": 4,
+     "name": "Psycho",
+     "threshold": null,
+     "effect": "Headshots refill Focus; no surrender to police; police shoot on sight. Icon cracks as a warning near Irredeemable."
+    },
+    {
+     "ordinal": 5,
+     "name": "Irredeemable",
+     "threshold": null,
+     "effect": "Permanent for the playthrough. No Focus bonus, no surrender."
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-criminal-profile-explained-professional-to-psycho",
+   "https://www.videogameschronicle.com/guide/gta-6-criminal-profiles-explained/",
+   "https://www.dexerto.com/wikis/gta-6/criminal-profile-system/",
+   "https://gta.wiki/w/Criminal_Profile"
+  ]
+ },
+ {
+  "id": "system:relationship-status",
+  "type": "system",
+  "name": "Relationship Status",
+  "summary": "Four-level measure of Jason and Lucia's bond, raised by time and affection together and lowered by neglect; it changes dialogue and intimacy.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Jason & Lucia relationship",
+   "bond"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Running on Empty",
+     "threshold": null,
+     "effect": "Lowest. Tense, unique cutscenes; the pair still work together."
+    },
+    {
+     "ordinal": 2,
+     "name": "Partners in Crime / Not So Hot",
+     "threshold": null,
+     "effect": "Name disputed between sources."
+    },
+    {
+     "ordinal": 3,
+     "name": "Crazy in Love",
+     "threshold": null,
+     "effect": "Strong romantic bond."
+    },
+    {
+     "ordinal": 4,
+     "name": "Hot Together",
+     "threshold": null,
+     "effect": "Top level: kissing, compliments, invitations home and intimate scenes."
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-jason-and-lucia-s-relationship-system-explained",
+   "https://www.videogameschronicle.com/guide/gta-6-jason-lucia-relationship-levels-explained-how-to-improve-jason-and-lucias-relationship/",
+   "https://insider-gaming.com/jason-lucia-relationship-max-gta-6/",
+   "https://gta.wiki/w/Relationship_Status"
+  ]
+ },
+ {
+  "id": "term:workout-window",
+  "type": "term",
+  "name": "Workout Window",
+  "summary": "The timed period, separate for Strength and Cardio and shown in the Fitness app, in which a completed workout counts; it reopens roughly one in-game day after the last workout.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {},
+  "sources": [
+   "https://www.dexerto.com/wikis/gta-6/workout-guide/",
+   "https://www.gtabase.com/gta-6/articles/how-to-work-out-in-gta-6"
+  ]
+ },
+ {
+  "id": "term:partner-menu",
+  "type": "term",
+  "name": "Partner Menu",
+  "summary": "Overlay opened by holding D-pad Right that shows both characters, their relationship and profiles, and holds the switch input and commands for the AI partner.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [
+   "Jason & Lucia quick menu"
+  ],
+  "attrs": {},
+  "sources": [
+   "https://www.keengamer.com/articles/guides/how-to-switch-between-jason-and-lucia-in-gta-6/",
+   "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching"
+  ]
+ },
+ {
+  "id": "app:fitness",
+  "type": "app",
+  "name": "Fitness",
+  "summary": "Phone app that shows each character's stat levels, workout window timers, body composition and calorie intake, and sends workout reminders.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Fitness app",
+   "fitness tracker"
+  ],
+  "attrs": {
+   "functions": [
+    "stat levels",
+    "workout window timers",
+    "body composition",
+    "calorie intake",
+    "workout reminders"
+   ],
+   "unlock_how": null
+  },
+  "sources": [
+   "https://www.dexerto.com/wikis/gta-6/workout-guide/",
+   "https://www.gtabase.com/side-missions/gta-6/gym-working-out",
+   "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/"
+  ]
+ },
+ {
+  "id": "activity:strength-workout",
+  "type": "activity",
+  "name": "Strength workout",
+  "summary": "Three-exercise weights session (bench, squats, deadlifts, chest flys, pull-ups, kettlebells and machines) at Jason's house or a gym that builds Strength.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "weightlifting"
+  ],
+  "attrs": {
+   "kind": "fitness",
+   "repeatable": true,
+   "duo": true,
+   "trains": [
+    "stat:strength"
+   ],
+   "rewards": "Strength progress, muscle, temporary health boost"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-work-out-in-gta-6",
+   "https://gta.wiki/w/Weightlifting"
+  ]
+ },
+ {
+  "id": "activity:cardio-workout",
+  "type": "activity",
+  "name": "Cardio workout",
+  "summary": "Treadmill or exercise-bike session at a gym, played as a timing minigame that needs a score of 90, that builds Cardio.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "kind": "fitness",
+   "repeatable": true,
+   "duo": true,
+   "trains": [
+    "stat:cardio"
+   ],
+   "rewards": "Cardio progress, burns calories"
+  },
+  "sources": [
+   "https://gta.wiki/w/Weightlifting",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "activity:punching-bag",
+  "type": "activity",
+  "name": "Punching bag",
+  "summary": "Heavy-bag boxing round; free at Jason's house once the bag from the shed is hung, and found in most gyms.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "heavy bag",
+   "boxing"
+  ],
+  "attrs": {
+   "kind": "fitness",
+   "repeatable": true,
+   "duo": null,
+   "trains": [
+    "stat:cardio",
+    "stat:strength"
+   ],
+   "rewards": null
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-work-out-in-gta-6",
+   "https://www.shacknews.com/article/151398/working-out-gta6"
+  ]
+ },
+ {
+  "id": "activity:outdoor-cardio",
+  "type": "activity",
+  "name": "Outdoor cardio",
+  "summary": "Running, cycling, swimming or kayaking in the open world, which adds Cardio more slowly than gym equipment.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "kind": "fitness",
+   "repeatable": true,
+   "duo": null,
+   "trains": [
+    "stat:cardio"
+   ],
+   "rewards": null
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "https://www.keengamer.com/articles/guides/gta-6-stamina-guide-how-to-work-out-and-increase-cardio/"
+  ]
+ },
+ {
+  "id": "activity:shooting-range-challenge",
+  "type": "activity",
+  "name": "Shooting range challenge",
+  "summary": "Timed range challenges; the Market Range Beginner challenge at Rodgers Ranch & Shooting Range is the fastest repeatable Focus trainer.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Market Range"
+  ],
+  "attrs": {
+   "kind": "minigame",
+   "repeatable": true,
+   "duo": null,
+   "trains": [
+    "stat:focus"
+   ],
+   "rewards": "Focus progress (about 4% per attempt per Beebom)"
+  },
+  "sources": [
+   "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "activity:meditation",
+  "type": "activity",
+  "name": "Meditation",
+  "summary": "Breathing minigame at ten purple-marked spots (18 sessions in all, done separately by each character) that raises Focus.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Meditation spots"
+  ],
+  "attrs": {
+   "kind": "minigame",
+   "repeatable": false,
+   "duo": false,
+   "trains": [
+    "stat:focus"
+   ],
+   "rewards": "Focus; trophy Positive Mental Attitude for all spots"
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/gta-6-meditation-spots-all-18-locations-and-rewards/"
+  ]
+ },
+ {
+  "id": "activity:golf-putting",
+  "type": "activity",
+  "name": "Golf putting / mini-golf",
+  "summary": "Putting and mini-golf, a Focus-training activity that also counts as a couple's date.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "mini-golf"
+  ],
+  "attrs": {
+   "kind": "minigame",
+   "repeatable": true,
+   "duo": true,
+   "trains": [
+    "stat:focus"
+   ],
+   "rewards": "Focus (about 10% per Beebom)"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "activity:pool",
+  "type": "activity",
+  "name": "Pool",
+  "summary": "Bar pool minigame that trains Focus and raises the relationship when played as a pair.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "kind": "minigame",
+   "repeatable": true,
+   "duo": true,
+   "trains": [
+    "stat:focus"
+   ],
+   "rewards": "Focus (about 8% per Beebom)"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "https://www.videogameschronicle.com/guide/gta-6-jason-lucia-relationship-levels-explained-how-to-improve-jason-and-lucias-relationship/"
+  ]
+ },
+ {
+  "id": "activity:fishing",
+  "type": "activity",
+  "name": "Fishing",
+  "summary": "Catching fish trains Focus; available after the story reaches Cal's fishing invitation.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "kind": "minigame",
+   "repeatable": true,
+   "duo": null,
+   "trains": [
+    "stat:focus"
+   ],
+   "rewards": "Focus (about 5% per Beebom)"
+  },
+  "sources": [
+   "https://beebom.com/how-to-increase-stats-in-gta-6/",
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6"
+  ]
+ },
+ {
+  "id": "activity:basketball",
+  "type": "activity",
+  "name": "Basketball",
+  "summary": "Shooting hoops, a small Focus trainer and a couple's activity.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "kind": "minigame",
+   "repeatable": true,
+   "duo": true,
+   "trains": [
+    "stat:focus"
+   ],
+   "rewards": "Focus (about 3% per Beebom)"
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "activity:feed-dolores",
+  "type": "activity",
+  "name": "Feed Dolores",
+  "summary": "Feeding a mouse to Jason's pet corn snake at his Key Lento house, for a small Focus gain about once a day.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "kind": "interaction",
+   "repeatable": true,
+   "duo": false,
+   "trains": [
+    "stat:focus"
+   ],
+   "rewards": "Small Focus gain"
+  },
+  "sources": [
+   "https://gta.wiki/w/Dolores",
+   "https://gameriv.com/gta-6-how-to-get-a-free-focus-boost-by-feeding-dolores-the-snake/"
+  ]
+ },
+ {
+  "id": "activity:pet-animals",
+  "type": "activity",
+  "name": "Pet animals",
+  "summary": "Petting dogs and cats in the world, a small Focus gain that also counts as a good deed for the Criminal Profile.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "kind": "interaction",
+   "repeatable": true,
+   "duo": null,
+   "trains": [
+    "stat:focus"
+   ],
+   "rewards": "Small Focus gain; good deed"
+  },
+  "sources": [
+   "https://gta.wiki/w/Focus",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "location:rodgers-ranch-shooting-range",
+  "type": "location",
+  "name": "Rodgers Ranch & Shooting Range",
+  "summary": "Shooting range in Kelly County on the north-east edge of Port Gellhorn; a $5 waiver opens its challenges.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "range",
+   "services": [
+    "shooting range challenges",
+    "$5 waiver pass"
+   ]
+  },
+  "sources": [
+   "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "location:muscle-sands",
+  "type": "location",
+  "name": "Muscle Sands",
+  "summary": "Free outdoor gym on Ocean Beach, Vice City.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: free"
+   ]
+  },
+  "sources": [
+   "https://gta.wiki/w/Weightlifting",
+   "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide"
+  ]
+ },
+ {
+  "id": "location:grand-majestic-gym",
+  "type": "location",
+  "name": "Grand Majestic Gym",
+  "summary": "Hotel gym, the cheapest paid membership at $250 and about three miles' drive from Jason's house per GTABase.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: $250"
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "https://gta.wiki/w/Weightlifting"
+  ]
+ },
+ {
+  "id": "location:vice-seven-condominiums-gym",
+  "type": "location",
+  "name": "Vice Seven Condominiums Gym",
+  "summary": "Condo gym with a $450 membership.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: $450"
+   ]
+  },
+  "sources": [
+   "https://gta.wiki/w/Weightlifting",
+   "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide"
+  ]
+ },
+ {
+  "id": "location:dynamix-fitness",
+  "type": "location",
+  "name": "Dynamix Fitness",
+  "summary": "Vice City gym; $600 membership per one tier 4 list.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: $600 (unverified)"
+   ]
+  },
+  "sources": [
+   "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide"
+  ]
+ },
+ {
+  "id": "location:venus-fitness",
+  "type": "location",
+  "name": "Venus Fitness",
+  "summary": "Women-focused gym with a $600 membership and no punching bag.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [
+   "Venus"
+  ],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: $600"
+   ]
+  },
+  "sources": [
+   "https://gta.wiki/w/Weightlifting",
+   "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide"
+  ]
+ },
+ {
+  "id": "location:zenith",
+  "type": "location",
+  "name": "Zenith",
+  "summary": "Trendy Vice City gym; membership price disputed ($750 or $900).",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: $750 or $900 (disputed)"
+   ]
+  },
+  "sources": [
+   "https://gta.wiki/w/Weightlifting",
+   "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide"
+  ]
+ },
+ {
+  "id": "location:aichi-condominiums-outdoor-gym",
+  "type": "location",
+  "name": "Aichi Condominiums Outdoor Gym",
+  "summary": "Outdoor condo gym; $950 membership per one tier 4 list.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: $950 (unverified)"
+   ]
+  },
+  "sources": [
+   "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide"
+  ]
+ },
+ {
+  "id": "location:y-hotel-fitness-club",
+  "type": "location",
+  "name": "Y Hotel Fitness Club",
+  "summary": "Hotel gym; $1,200 membership per one tier 4 list.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: $1,200 (unverified)"
+   ]
+  },
+  "sources": [
+   "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide"
+  ]
+ },
+ {
+  "id": "location:ajax-gym",
+  "type": "location",
+  "name": "Ajax Gym",
+  "summary": "Multi-level premium gym, the most expensive at $1,800, with exclusive equipment; setting of the Chapter 4 mission Making Gainz.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: $1,800",
+    "pool",
+    "smoothie bar"
+   ]
+  },
+  "sources": [
+   "https://gta.wiki/w/Weightlifting",
+   "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide"
+  ]
+ },
+ {
+  "id": "location:starlet-motel-outdoor-gym",
+  "type": "location",
+  "name": "Starlet Motel outdoor gym",
+  "summary": "Free outdoor gym at the Starlet Motel in Port Gellhorn.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "gym",
+   "services": [
+    "membership: free"
+   ]
+  },
+  "sources": [
+   "https://gta.wiki/w/Weightlifting"
+  ]
+ },
+ {
+  "id": "item:protein-shake",
+  "type": "item",
+  "name": "Protein shake",
+  "summary": "Drink from the safehouse fridge; taken after a workout it shortens the wait for the next workout window.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "category": "consumable",
+   "effect": "Speeds recovery; shortens time to next workout window",
+   "price": null
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-work-out-in-gta-6",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "item:protein-bar",
+  "type": "item",
+  "name": "Protein bar",
+  "summary": "Snack from Jason's cupboards or gym counters and vending machines (Fuel Tank and Throb, $3 each per gta.wiki); aids recovery and briefly boosts stamina.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Fuel Tank",
+   "Throb"
+  ],
+  "attrs": {
+   "category": "consumable",
+   "effect": "Aids recovery; temporary stamina boost",
+   "price": "$3"
+  },
+  "sources": [
+   "https://gta.wiki/w/Weightlifting",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "item:blitz-smoothie",
+  "type": "item",
+  "name": "Blitz smoothie",
+  "summary": "Smoothie (berry and green variants) sold at gyms and kept in safehouse fridges; restores Focus and stamina.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Blitz berry smoothie"
+  ],
+  "attrs": {
+   "category": "consumable",
+   "effect": "Restores Focus and stamina",
+   "price": "$5"
+  },
+  "sources": [
+   "https://gta.wiki/w/Weightlifting",
+   "https://gta.wiki/w/Focus"
+  ]
+ },
+ {
+  "id": "item:adrenaline",
+  "type": "item",
+  "name": "Adrenaline",
+  "summary": "Strongest consumable buff: refills health, stamina and Focus and slows their drain for a short time; L1+Triangle on PS5, LB+Y on Xbox.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "category": "consumable",
+   "effect": "Refills and slows drain of health, stamina and Focus",
+   "price": null
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-tips-tricks/",
+   "https://www.gtabase.com/articles/gta-6/gta-6-focus-ability-explained-how-it-works-what-it-does"
+  ]
+ },
+ {
+  "id": "item:zombix",
+  "type": "item",
+  "name": "Zombix",
+  "summary": "Fast healing item sold in grocery stores and used from the item wheel (L1+Square / LB+X); restores only up to half health per PowerPyx.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "category": "consumable",
+   "effect": "Heals, to half health at most",
+   "price": null
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-tips-tricks/",
+   "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/"
+  ]
+ },
+ {
+  "id": "item:coffee",
+  "type": "item",
+  "name": "Coffee",
+  "summary": "Coffee or tea speeds Focus meter recovery and gives a temporary Focus or stamina boost.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "tea"
+  ],
+  "attrs": {
+   "category": "consumable",
+   "effect": "Faster Focus refill; temporary boost",
+   "price": null
+  },
+  "sources": [
+   "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/",
+   "https://beebom.com/how-to-increase-stats-in-gta-6/"
+  ]
+ },
+ {
+  "id": "item:cigarettes",
+  "type": "item",
+  "name": "Cigarettes",
+  "summary": "Smokes give a temporary Focus boost at the cost of some health.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "cigars"
+  ],
+  "attrs": {
+   "category": "consumable",
+   "effect": "Temporary Focus boost; drains some health",
+   "price": null
+  },
+  "sources": [
+   "https://beebom.com/how-to-increase-stats-in-gta-6/",
+   "https://gta.wiki/w/Focus"
+  ]
+ },
+ {
+  "id": "mission:the-final-flush",
+  "type": "mission",
+  "name": "The Final Flush",
+  "summary": "Hidden Chapter 1 side quest for Dr. Merle, started by scanning a #NOFLUSHERS restroom poster with WAiNK, that ends in a permanent stamina boost.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [
+   "Help Dr. Merle"
+  ],
+  "attrs": {
+   "kind": "side",
+   "order": null,
+   "protagonist": null,
+   "giver": "Dr. Merle",
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": []
+  },
+  "sources": [
+   "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
+   "https://www.videogameschronicle.com/guide/gta-6-permanent-stat-boosts-all-missions-and-activities-to-increase-health-stamina-and-focus/"
+  ]
+ },
+ {
+  "id": "mission:mushroom-trip",
+  "type": "mission",
+  "name": "Mushroom Trip",
+  "summary": "Secret hallucination obstacle course started from a '???' package at a Lake Tallaloko work site; gives a permanent stamina boost to whoever eats it.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [
+   "Mushroom maze"
+  ],
+  "attrs": {
+   "kind": "side",
+   "order": null,
+   "protagonist": null,
+   "giver": null,
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": []
+  },
+  "sources": [
+   "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
+   "https://www.videogameschronicle.com/guide/gta-6-permanent-stat-boosts-all-missions-and-activities-to-increase-health-stamina-and-focus/"
+  ]
+ },
+ {
+  "id": "mission:circles-of-hell",
+  "type": "mission",
+  "name": "Circles of Hell",
+  "summary": "Night-time side quest with metalheads in North Port Gellhorn ending in a fight with 'Satan'; gives permanent health and a unique shotgun.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "Defeat Satan",
+   "Hell"
+  ],
+  "attrs": {
+   "kind": "side",
+   "order": null,
+   "protagonist": null,
+   "giver": null,
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": [
+    "weapon:hellspawn-comshot-12"
+   ]
+  },
+  "sources": [
+   "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
+   "https://www.videogameschronicle.com/guide/gta-6-permanent-stat-boosts-all-missions-and-activities-to-increase-health-stamina-and-focus/"
+  ]
+ },
+ {
+  "id": "mission:ufo-abduction",
+  "type": "mission",
+  "name": "UFO Abduction",
+  "summary": "Alien Easter-egg questline starting at a flashing car near the Starlet Motel at night; the only reward that raises health, stamina and Focus together.",
+  "spoiler": 2,
+  "chapter": 2,
+  "aliases": [
+   "Alien rescue",
+   "The Roadside Car"
+  ],
+  "attrs": {
+   "kind": "side",
+   "order": null,
+   "protagonist": null,
+   "giver": null,
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": []
+  },
+  "sources": [
+   "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
+   "https://www.videogameschronicle.com/guide/gta-6-permanent-stat-boosts-all-missions-and-activities-to-increase-health-stamina-and-focus/"
+  ]
+ },
+ {
+  "id": "mission:hazardous-materials",
+  "type": "mission",
+  "name": "Hazardous Materials",
+  "summary": "Kyle's farm quest at McKittrick Farm, Kelly County, ending with an offer to eat a mutated strawberry for permanent stamina.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "Kyle's mutated strawberry"
+  ],
+  "attrs": {
+   "kind": "side",
+   "order": null,
+   "protagonist": null,
+   "giver": "Kyle",
+   "point_of_no_return": false,
+   "missable": {
+    "cutoff": "mission:checking-out",
+    "recovery": "unknown",
+    "claim": "progression.kyle-strawberry",
+    "stakes": "reward",
+    "note": "Gives permanent stamina. Beebom warns that missing Kyle's first job can make it missable; no deadline is given, so Checking Out (the end of Chapter 2) is only the outer bound. Kyle's strand counts for Strangers & Freaks; see the trophy's entry."
+   },
+   "unlocks": []
+  },
+  "sources": [
+   "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
+   "https://www.dexerto.com/wikis/gta-6/permanent-stat-upgrades/"
+  ]
+ },
+ {
+  "id": "mission:the-ecologists",
+  "type": "mission",
+  "name": "The Ecologists",
+  "summary": "Iguana shooting wager in the woods east of Port Gellhorn; winning the $250 bet gives permanent Focus.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "Iguana Shooting Challenge"
+  ],
+  "attrs": {
+   "kind": "side",
+   "order": null,
+   "protagonist": null,
+   "giver": null,
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": []
+  },
+  "sources": [
+   "https://beebom.com/all-gta-6-permanent-stat-boost-missions/"
+  ]
+ },
+ {
+  "id": "mission:project-rumba",
+  "type": "mission",
+  "name": "Project Rumba",
+  "summary": "Brainwashing puzzle sequence at the IAA Black Site in North Mariana County that gives permanent Focus and a unique pistol.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [
+   "Brainwashing",
+   "President's Bunker"
+  ],
+  "attrs": {
+   "kind": "side",
+   "order": null,
+   "protagonist": null,
+   "giver": null,
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": []
+  },
+  "sources": [
+   "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
+   "https://www.videogameschronicle.com/guide/gta-6-permanent-stat-boosts-all-missions-and-activities-to-increase-health-stamina-and-focus/"
+  ]
+ },
+ {
+  "id": "activity:jasons-house-repairs",
+  "type": "activity",
+  "name": "Jason's house repairs",
+  "summary": "Repairing Jason's house (drywall, paint, chairs, deck fence, roof) and stocking groceries in Chapter 1.",
+  "spoiler": 1,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "kind": "interaction",
+   "repeatable": false,
+   "duo": false,
+   "trains": [],
+   "rewards": "Early relationship boost",
+   "missable": {
+    "cutoff": "mission:coming-home",
+    "recovery": "never",
+    "claim": "progression.rel-house-repairs",
+    "stakes": "none",
+    "replaceable_by": "The relationship can be raised at any time through shared activities, gifts, texts and calls.",
+    "note": "GTABase calls the repairs missable; the window is before Lucia returns, and a relayed community report names Coming Home as the deadline. What they give is an early relationship boost."
+   }
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-jason-and-lucia-s-relationship-system-explained",
+   "https://www.dexerto.com/wikis/gta-6/lucia-and-jason-relationship-how-to-improve-their-bond/"
+  ]
+ }
+]

@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Vice City Almanac: the gate.
+
+Run from the repository root before every push:
+
+    python tools/check.py
+
+It runs, in order:
+
+  1. the database build in check mode (schema integrity, every chk_ view,
+     generated files up to date with data/);
+  2. a syntax check of every script, then the route smoke test and spoiler
+     leak hunt (tools/smoke.js). These two need Node; without it they are
+     skipped and the gate says so;
+  3. house-rule lints over the tracked source: no third-party requests, no
+     inline handlers, no storage wipes, nothing personal, scripts loaded in
+     the contract's order.
+
+Exit code 0 only if everything that ran passed. Standard library only.
+"""
+
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+SCRIPT_ORDER = [
+    "js/kb.js", "js/store.js", "js/profile.js", "js/ui.js", "js/views-home.js",
+    "js/views-play.js", "js/views-ref.js", "js/views-know.js", "js/lab.js", "js/app.js",
+]
+
+# External addresses the source may mention, and where.
+ALLOWED_URLS = [
+    (re.compile(r"^https://github\.com/samurairacy/vice-city-almanac"), None),
+    (re.compile(r"^https://samurairacy\.github\.io/vice-city-almanac"), None),
+    (re.compile(r"^http://www\.w3\.org/"), None),                      # XML namespaces
+    (re.compile(r"^https://cdnjs\.cloudflare\.com/ajax/libs/sql\.js/"), "js/lab.js"),
+    (re.compile(r"^https?://(localhost|127\.0\.0\.1)"), None),
+]
+
+problems: list[str] = []
+notices: list[str] = []
+
+
+def problem(msg: str) -> None:
+    problems.append(msg)
+
+
+def tracked_files() -> list[Path]:
+    """Files git knows about, or would if added (untracked but not ignored)."""
+    try:
+        out = subprocess.run(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout
+        return [ROOT / line for line in out.splitlines() if line.strip()]
+    except (OSError, subprocess.CalledProcessError):
+        notices.append("git not available: linting every file outside docs/")
+        return [p for p in ROOT.rglob("*") if p.is_file() and "docs" not in p.relative_to(ROOT).parts
+                and ".git" not in p.relative_to(ROOT).parts]
+
+
+def rel(p: Path) -> str:
+    return p.relative_to(ROOT).as_posix()
+
+
+def read(p: Path) -> str:
+    try:
+        return p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return ""
+
+
+# --------------------------------------------------------------------------
+# 1. The build
+# --------------------------------------------------------------------------
+
+def check_build() -> None:
+    build = ROOT / "tools" / "build.py"
+    if not build.exists():
+        problem("tools/build.py is missing")
+        return
+    r = subprocess.run([sys.executable, str(build), "--check"], cwd=ROOT, capture_output=True, text=True)
+    tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-25:])
+    if r.returncode != 0:
+        problem("build --check failed:\n" + tail)
+    else:
+        print("build: ok")
+        for line in (r.stdout or "").splitlines():
+            if re.search(r"\b(warn|stub|claims|entities|sources)\b", line, re.I) and len(line) < 160:
+                print("  " + line.strip())
+
+
+# --------------------------------------------------------------------------
+# 2. Scripts: syntax, routes, spoiler leaks
+# --------------------------------------------------------------------------
+
+def check_scripts() -> None:
+    node = shutil.which("node")
+    if not node:
+        notices.append("Node is not installed: script syntax, route smoke test and spoiler leak hunt were SKIPPED")
+        return
+    for p in sorted((ROOT / "js").glob("*.js")) + [ROOT / "tools" / "smoke.js"]:
+        r = subprocess.run([node, "--check", str(p)], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0:
+            problem("syntax error in " + rel(p) + ":\n" + (r.stderr or r.stdout).strip()[:600])
+    r = subprocess.run([node, str(ROOT / "tools" / "smoke.js")], cwd=ROOT, capture_output=True, text=True)
+    out = (r.stdout + r.stderr).strip()
+    if r.returncode != 0:
+        problem("smoke test failed:\n" + "\n".join(out.splitlines()[-40:]))
+    else:
+        print(out.splitlines()[0] if out else "smoke: ok")
+        print("smoke: ok")
+
+
+# --------------------------------------------------------------------------
+# 3. House rules
+# --------------------------------------------------------------------------
+
+URL_RE = re.compile(r"""https?://[^\s"'<>)\\`]+""")
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+LOCAL_PATH_RE = re.compile(r"(?i)\b[a-z]:\\users\\|/users/[a-z0-9._-]+/|/home/[a-z0-9._-]+/")
+
+
+def url_allowed(url: str, where: str) -> bool:
+    for pattern, only_in in ALLOWED_URLS:
+        if pattern.match(url) and (only_in is None or only_in == where):
+            return True
+    return False
+
+
+def check_house_rules() -> None:
+    files = tracked_files()
+    site = [p for p in files if rel(p) == "index.html" or rel(p).startswith(("css/", "js/"))]
+    generated = {"js/kb.js", "js/kb-schema.js"}
+
+    # The site itself makes no third-party requests.
+    for p in site:
+        name = rel(p)
+        if name in generated:
+            continue  # data: source URLs are content, not requests
+        text = read(p)
+        for m in URL_RE.finditer(text):
+            url = m.group(0).rstrip(".,;")
+            if not url_allowed(url, name):
+                line = text.count("\n", 0, m.start()) + 1
+                problem(f"{name}:{line}: external address in site code: {url}")
+        for needle, why in [
+            ("localStorage.clear(", "never clear storage: the host is shared with other projects"),
+            ("sessionStorage.clear(", "never clear storage"),
+            ("document.write(", "document.write is not used"),
+            ("fonts.googleapis", "no third-party fonts (decision D-031)"),
+            ("fonts.gstatic", "no third-party fonts (decision D-031)"),
+            ("google-analytics", "no analytics"),
+            ("googletagmanager", "no analytics"),
+        ]:
+            if needle in text:
+                line = text.count("\n", 0, text.index(needle)) + 1
+                problem(f"{name}:{line}: {needle} — {why}")
+
+    index = ROOT / "index.html"
+    if index.exists():
+        html = read(index)
+        # Inline handlers. Ignore the contents of <script> blocks and of the SVG sprite's text.
+        body = re.sub(r"<script\b[^>]*>.*?</script>", "", html, flags=re.S | re.I)
+        for m in re.finditer(r"<[^>]+\son[a-z]+\s*=", body, flags=re.I):
+            line = html.count("\n", 0, html.find(m.group(0))) + 1
+            problem(f"index.html:{line}: inline event handler")
+        srcs = [s.split("?")[0] for s in re.findall(r'<script\b[^>]*\bsrc="([^"]+)"', html)]
+        if srcs != SCRIPT_ORDER:
+            problem("index.html: scripts are not the contract's list in the contract's order.\n"
+                    f"  expected {SCRIPT_ORDER}\n  found    {srcs}")
+        for s in srcs:
+            if not (ROOT / s).exists():
+                problem(f"index.html: script does not exist: {s}")
+        for href in re.findall(r'<link\b[^>]*\bhref="([^"]+)"', html):
+            if href.startswith(("http:", "https:", "//")):
+                problem(f"index.html: external stylesheet or link: {href}")
+        if 'name="viewport"' not in html:
+            problem("index.html: no viewport meta tag")
+    else:
+        problem("index.html is missing")
+
+    # Views do not filter by spoiler on their own: the rule lives in profile.js.
+    for p in site:
+        name = rel(p)
+        if not re.match(r"js/(views-.*|lab)\.js$", name):
+            continue
+        text = read(p)
+        for m in re.finditer(r"\.spoiler\s*(?:<=?|>=?)\s*[\w.()]*ceiling|ceiling\s*(?:<=?|>=?)\s*[\w.]*\.spoiler", text):
+            line = text.count("\n", 0, m.start()) + 1
+            problem(f"{name}:{line}: compares a spoiler grade to the ceiling (use VCA.vis)")
+        for m in re.finditer(r"\.innerHTML\s*=", text):
+            line = text.count("\n", 0, m.start()) + 1
+            notices.append(f"{name}:{line}: sets innerHTML directly (allowed in after() hooks; make sure the string came from VCA.ui)")
+
+    # Nothing personal in tracked files.
+    text_ext = {".html", ".css", ".js", ".py", ".md", ".json", ".sql", ".yml", ".yaml", ".txt", ""}
+    for p in files:
+        name = rel(p)
+        if p.suffix.lower() not in text_ext or name in generated:
+            continue
+        text = read(p)
+        if name.startswith("data/"):
+            # Authoring data holds source URLs and author handles; only local paths matter here.
+            m = LOCAL_PATH_RE.search(text)
+            if m:
+                problem(f"{name}: local filesystem path: {m.group(0)}")
+            continue
+        m = LOCAL_PATH_RE.search(text)
+        if m and name != "tools/check.py":
+            line = text.count("\n", 0, m.start()) + 1
+            problem(f"{name}:{line}: local filesystem path: {m.group(0)}")
+        for m in EMAIL_RE.finditer(text):
+            addr = m.group(0)
+            if addr.endswith(("users.noreply.github.com", "noreply.github.com", "example.com", "example.org")):
+                continue
+            if "@" in addr and re.search(r"@(media|font-face|import|keyframes|supports|charset|page|layer)\b", "@" + addr.split("@", 1)[1]):
+                continue
+            line = text.count("\n", 0, m.start()) + 1
+            problem(f"{name}:{line}: an email address in a tracked file: {addr}")
+
+    # Generated files say they are generated.
+    for g in sorted(generated):
+        p = ROOT / g
+        if p.exists():
+            head = p.read_text(encoding="utf-8", errors="replace")[:200]
+            if "GENERATED" not in head:
+                problem(f"{g}: missing the GENERATED header (was it edited by hand?)")
+        else:
+            problem(f"{g} is missing: run python tools/build.py")
+
+    for required in ["README.md", "CLAUDE.md", "DECISIONS.md", ".nojekyll", "css/app.css", "db/schema.sql"]:
+        if not (ROOT / required).exists():
+            problem(f"{required} is missing")
+
+
+def main() -> int:
+    print("Vice City Almanac: gate")
+    check_build()
+    check_scripts()
+    check_house_rules()
+    for n in notices:
+        print("note: " + n)
+    if problems:
+        print()
+        for p in problems:
+            print("FAIL " + p)
+        print(f"\ngate: {len(problems)} problem(s)")
+        return 1
+    print("gate: ok")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

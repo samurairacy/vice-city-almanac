@@ -1,0 +1,1631 @@
+[
+ {
+  "id": "system:vehicle-registration",
+  "type": "system",
+  "name": "Vehicle registration",
+  "summary": "Turning a stolen car or motorcycle into a personal vehicle by paying a fee at a registration vendor, which needs a free garage slot.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "personal vehicle registration"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Moses (untracked)",
+     "threshold": "Chapter 2, mission Moses",
+     "effect": "Register cars with no tracker; first registration free"
+    },
+    {
+     "ordinal": 2,
+     "name": "Pay 'n' Spray (standard tracker)",
+     "threshold": "Chapter 3",
+     "effect": "Register or sell cars with a standard tracker"
+    },
+    {
+     "ordinal": 3,
+     "name": "Pay 'n' Spray (advanced tracker)",
+     "threshold": "After Randy's Mamba GT delivery",
+     "effect": "Register or sell cars with an advanced tracker"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/can-you-buy-cars-in-gta-6-how-to-acquire-vehicles",
+   "https://www.slashgear.com/2323394/how-to-register-car-gta-6/"
+  ]
+ },
+ {
+  "id": "system:vehicle-trackers",
+  "type": "system",
+  "name": "Vehicle trackers",
+  "summary": "Anti-theft devices on some cars: standard trackers block modification until registration, advanced trackers report the car's position to police when it moves slowly.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [
+   "standard tracker",
+   "advanced tracker",
+   "GPS tracker"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "None",
+     "threshold": null,
+     "effect": "Moses can register or buy it from Chapter 2"
+    },
+    {
+     "ordinal": 2,
+     "name": "Standard (yellow icon)",
+     "threshold": null,
+     "effect": "No mods until registered; Pay 'n' Spray from Chapter 3"
+    },
+    {
+     "ordinal": 3,
+     "name": "Advanced (red icon)",
+     "threshold": null,
+     "effect": "Reports location to police when slow; needs Randy's unlock"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.shacknews.com/article/151427/disable-vehicle-trackers-gta6",
+   "https://beebom.com/gta-6-vehicle-trackers/"
+  ]
+ },
+ {
+  "id": "system:fuel",
+  "type": "system",
+  "name": "Fuel and charging",
+  "summary": "Every vehicle burns fuel or charge while driven; gas vehicles refill at gas stations and electric ones at charging stations.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "refuelling",
+   "gas"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-fuel-system-explained-how-vehicle-refuelling-works"
+  ]
+ },
+ {
+  "id": "system:vehicle-damage",
+  "type": "system",
+  "name": "Vehicle damage and repair",
+  "summary": "Engine condition runs Good, Moderate, Critical, Destroyed; repairs happen at gas stations (minor), Pay 'n' Sprays and mod shops (full).",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "engine condition",
+   "repairs"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Good",
+     "threshold": null,
+     "effect": null
+    },
+    {
+     "ordinal": 2,
+     "name": "Moderate",
+     "threshold": null,
+     "effect": null
+    },
+    {
+     "ordinal": 3,
+     "name": "Critical",
+     "threshold": null,
+     "effect": null
+    },
+    {
+     "ordinal": 4,
+     "name": "Destroyed",
+     "threshold": null,
+     "effect": null
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-mod-shops-repairs-guide"
+  ]
+ },
+ {
+  "id": "system:vehicle-impound",
+  "type": "system",
+  "name": "Vehicle impound",
+  "summary": "Police tow a personal vehicle to the nearest impound lot when you are busted or wasted in it or abandon it near a search area.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "impound lot"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://beebom.com/gta-6-get-car-back-from-impound/"
+  ]
+ },
+ {
+  "id": "system:auto-drive",
+  "type": "system",
+  "name": "Auto Drive",
+  "summary": "Hands-off driving to a map waypoint, entered from the cinematic camera, with three speed steps and obedience to traffic laws.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "autopilot",
+   "cinematic mode driving"
+  ],
+  "attrs": {
+   "levels": [
+    {
+     "ordinal": 1,
+     "name": "Speed 1",
+     "threshold": null,
+     "effect": "Slowest"
+    },
+    {
+     "ordinal": 2,
+     "name": "Speed 2",
+     "threshold": null,
+     "effect": "Default"
+    },
+    {
+     "ordinal": 3,
+     "name": "Speed 3",
+     "threshold": null,
+     "effect": "Fastest, still slower than manual driving"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+   "https://www.videogameschronicle.com/guide/how-to-auto-drive-in-gta-6/"
+  ]
+ },
+ {
+  "id": "system:fast-travel",
+  "type": "system",
+  "name": "Fast travel",
+  "summary": "No map teleport: you ride a taxi, RydeMe car, bus or train and pay or choose to skip the journey.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "skip journey"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://engadget.com/2323486/gta-6-fast-travel-trick-price",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "system:paradise-taxi",
+  "type": "system",
+  "name": "Paradise Taxi",
+  "summary": "Cab service called from Contacts or hailed on the street; distance fare plus optional speed-up and skip payments, paid in carried cash.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "taxi"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://engadget.com/2323486/gta-6-fast-travel-trick-price"
+  ]
+ },
+ {
+  "id": "system:public-transport",
+  "type": "system",
+  "name": "Public transport",
+  "summary": "Buses and trains that run between fixed stops and stations, can be ridden or skipped, and cost a fraction of a taxi.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "bus",
+   "train",
+   "Leonida metro",
+   "Vice City Metro"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://engadget.com/2323486/gta-6-fast-travel-trick-price",
+   "https://insider-gaming.com/gta-6-features-a-fully-functional-public-transport-system/"
+  ]
+ },
+ {
+  "id": "system:standout-vehicles",
+  "type": "system",
+  "name": "Standout vehicles",
+  "summary": "Rare named variants of base models with unique parts, liveries or stats, logged in the in-game vehicle log.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "standouts"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://www.dexerto.com/wikis/gta-6/fastest-standout-vehicles/",
+   "https://www.gtabase.com/gta-6/articles/gta-6-mod-shops-repairs-guide"
+  ]
+ },
+ {
+  "id": "system:vehicle-trunk",
+  "type": "system",
+  "name": "Vehicle trunk storage",
+  "summary": "Trunks carry items; a personal vehicle's trunk also opens the loadout menu and keeps its contents, an unowned car's does not.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "trunk"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-store-weapons-in-your-vehicle-in-gta-6"
+  ]
+ },
+ {
+  "id": "system:vehicle-selling",
+  "type": "system",
+  "name": "Vehicle selling",
+  "summary": "Stolen cars and bikes sold for cash to Moses, Pay 'n' Sprays, Randy or fences, with a daily sale limit; aircraft and boats cannot be sold.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "car selling",
+   "vehicle export"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/how-to-sell-cars-and-other-vehicles-in-gta-6"
+  ]
+ },
+ {
+  "id": "system:vehicle-menu",
+  "type": "system",
+  "name": "Vehicle Menu",
+  "summary": "In-vehicle menu opened by holding D-pad Left, with radio and vehicle tabs (engine, anchor and other toggles) and a vehicle info card.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "extended vehicle menu"
+  ],
+  "attrs": {
+   "levels": null
+  },
+  "sources": [
+   "https://allthings.how/?p=365131"
+  ]
+ },
+ {
+  "id": "app:scooter-bros",
+  "type": "app",
+  "name": "Scooter Bros",
+  "summary": "Phone app that delivers your registered personal vehicles to a roadside near you and retrieves them from impound, for a fee.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "Scooter Brothers"
+  ],
+  "attrs": {
+   "functions": [
+    "deliver personal vehicle",
+    "impound retrieval",
+    "manage personal vehicles",
+    "Premium upgrade with free daily deliveries"
+   ],
+   "unlock_how": "Reward of the Chapter 2 mission Moses"
+  },
+  "sources": [
+   "https://www.videogameschronicle.com/guide/gta-6-moses-mission-walkthrough/",
+   "https://beebom.com/gta-6-get-car-back-from-impound/"
+  ]
+ },
+ {
+  "id": "app:rydeme",
+  "type": "app",
+  "name": "RydeMe",
+  "summary": "Rideshare app with standard and premium rides; fares come out of the BuckMe account and a journey can be skipped for a fee.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "Ryde Me"
+  ],
+  "attrs": {
+   "functions": [
+    "book ride",
+    "skip journey"
+   ],
+   "unlock_how": "Disputed: mission Buck Me (Chapter 1) or after Chapter 2"
+  },
+  "sources": [
+   "https://engadget.com/2323486/gta-6-fast-travel-trick-price",
+   "https://www.powerpyx.com/gta-6-tips-tricks/"
+  ]
+ },
+ {
+  "id": "app:waink",
+  "type": "app",
+  "name": "WAiNK",
+  "summary": "Phone scanner app; pointed at a car it shows stats, condition, security (lock, alarm, keyless, tracker) and estimated value.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "WainkIt",
+   "Waink"
+  ],
+  "attrs": {
+   "functions": [
+    "scan vehicle security",
+    "scan vehicle value",
+    "add vehicle to database"
+   ],
+   "unlock_how": null
+  },
+  "sources": [
+   "https://www.slashgear.com/2323394/how-to-register-car-gta-6/",
+   "https://www.gtabase.com/articles/gta-6/gta-6-car-stealing-guide-how-to-steal-sell-keep-vehicles"
+  ]
+ },
+ {
+  "id": "app:vice-city-real-estate",
+  "type": "app",
+  "name": "Vice City Real Estate",
+  "summary": "Phone app for buying garages.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "functions": [
+    "buy garages"
+   ],
+   "unlock_how": "Complete the Chapter 2 mission Daily Driver"
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/",
+   "https://www.gtabase.com/gta-6/articles/can-you-buy-cars-in-gta-6-how-to-acquire-vehicles"
+  ]
+ },
+ {
+  "id": "character:moses",
+  "type": "character",
+  "name": "Moses",
+  "summary": "Port Gellhorn mechanic who registers, repairs and buys untracked stolen cars from Chapter 2.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "Moses Watkins"
+  ],
+  "attrs": {
+   "role": "vendor",
+   "first_chapter": 2
+  },
+  "sources": [
+   "https://www.videogameschronicle.com/guide/gta-6-moses-mission-walkthrough/"
+  ]
+ },
+ {
+  "id": "character:randy",
+  "type": "character",
+  "name": "Randy",
+  "summary": "Chapter 3 contact who buys key-cloned cars through his Wish List and whose Mamba GT job unlocks advanced-tracker cars at Pay 'n' Sprays.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "role": "contact",
+   "first_chapter": 3
+  },
+  "sources": [
+   "https://www.slashgear.com/2323394/how-to-register-car-gta-6/",
+   "https://www.vice.com/en/article/gta-6-advanced-tracker-removal/"
+  ]
+ },
+ {
+  "id": "character:joey",
+  "type": "character",
+  "name": "Joey",
+  "summary": "Mechanic at Coastal Auto Care in Key Lento who can be called to recover or repair the personal vehicle.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "role": "contact",
+   "first_chapter": 1
+  },
+  "sources": [
+   "https://www.slashgear.com/2323394/how-to-register-car-gta-6/",
+   "https://www.gtabase.com/gta-6/articles/gta-6-mod-shops-repairs-guide"
+  ]
+ },
+ {
+  "id": "location:moses-garage",
+  "type": "location",
+  "name": "Moses' garage",
+  "summary": "Moses Watkins' auto shop on the edge of Port Gellhorn, where Chapter 2 registration and selling happen.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "Watkins Auto Parts"
+  ],
+  "attrs": {
+   "region": "region:port-gellhorn",
+   "kind": "service",
+   "services": [
+    "register",
+    "sell",
+    "repair",
+    "respray"
+   ]
+  },
+  "sources": [
+   "https://www.slashgear.com/2323394/how-to-register-car-gta-6/",
+   "https://www.videogameschronicle.com/guide/gta-6-moses-mission-walkthrough/"
+  ]
+ },
+ {
+  "id": "location:pay-n-spray",
+  "type": "location",
+  "name": "Pay 'n' Spray",
+  "summary": "Chain of body shops that repair and respray cars and, from Chapter 3, register or buy tracked stolen vehicles.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Pay N Spray"
+  ],
+  "attrs": {
+   "region": null,
+   "kind": "service",
+   "services": [
+    "repair",
+    "respray",
+    "register",
+    "sell"
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/gta-6-mod-shops-repairs-guide",
+   "https://www.gtabase.com/gta-6/articles/how-to-sell-cars-and-other-vehicles-in-gta-6"
+  ]
+ },
+ {
+  "id": "location:leonida-auto-world",
+  "type": "location",
+  "name": "Leonida Auto World",
+  "summary": "Randy's base, where Wish List cars such as the Mamba GT are delivered.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "service",
+   "services": [
+    "sell"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-advanced-tracker-removal/"
+  ]
+ },
+ {
+  "id": "location:coastal-auto-care",
+  "type": "location",
+  "name": "Coastal Auto Care",
+  "summary": "Key Lento mod shop specialising in retro builds; Joey's workshop.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "region": "region:key-lento",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "repair",
+    "retro parts"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/",
+   "https://www.slashgear.com/2323394/how-to-register-car-gta-6/"
+  ]
+ },
+ {
+  "id": "location:capri-classic",
+  "type": "location",
+  "name": "Capri Classic",
+  "summary": "Mod shop specialising in American muscle cars.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "shop",
+   "services": [
+    "mods",
+    "muscle"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/"
+  ]
+ },
+ {
+  "id": "location:two-wheel-fury-motorsport",
+  "type": "location",
+  "name": "Two Wheel Fury Motorsport",
+  "summary": "Vice-Dale County mod shop specialising in sports bikes.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-dale-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "sports bikes"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/"
+  ]
+ },
+ {
+  "id": "location:euroform-automotive",
+  "type": "location",
+  "name": "Euroform Automotive",
+  "summary": "Little Cuba mod shop specialising in luxury cars.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-dale-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "luxury"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/",
+   "https://www.gfinityesports.com/article/gta-6-mod-shops-guide-all-locations-upgrades-and-specialties"
+  ]
+ },
+ {
+  "id": "location:vice-auto-customs",
+  "type": "location",
+  "name": "Vice Auto Customs",
+  "summary": "Salton mod shop specialising in tuner and street-racing builds.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "Vice City Auto Customs"
+  ],
+  "attrs": {
+   "region": "region:vice-dale-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "tuner"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/",
+   "https://www.gfinityesports.com/article/gta-6-mod-shops-guide-all-locations-upgrades-and-specialties"
+  ]
+ },
+ {
+  "id": "location:lowballers-customs",
+  "type": "location",
+  "name": "Lowballers Customs",
+  "summary": "Salton mod shop specialising in lowriders: rims and interiors for classic sedans.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-dale-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "lowrider"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/"
+  ]
+ },
+ {
+  "id": "location:rideout-customs",
+  "type": "location",
+  "name": "Rideout Customs",
+  "summary": "Crosstown mod shop specialising in donks (rims and interiors); Ultimate Edition only.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-dale-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "donk"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/",
+   "https://www.shacknews.com/article/149779/what-are-the-grand-theft-auto-6-exclusive-single-player-shops"
+  ]
+ },
+ {
+  "id": "location:vice-vinyl",
+  "type": "location",
+  "name": "Vice Vinyl",
+  "summary": "Stockyard shop for custom vinyl wraps and liveries.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-dale-county",
+   "kind": "shop",
+   "services": [
+    "wraps",
+    "liveries"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/"
+  ]
+ },
+ {
+  "id": "location:stockyard-speedshop",
+  "type": "location",
+  "name": "Stockyard Speedshop",
+  "summary": "Stockyard mod shop specialising in hot rods.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-dale-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "hot rod"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/"
+  ]
+ },
+ {
+  "id": "location:whisler-motorsport",
+  "type": "location",
+  "name": "Whisler Motorsport",
+  "summary": "Port Gellhorn area mod shop specialising in racing cars.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:kelly-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "racing"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/"
+  ]
+ },
+ {
+  "id": "location:dirt-merchants",
+  "type": "location",
+  "name": "Dirt Merchants",
+  "summary": "Kelly County mod shop specialising in dirt bikes.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:kelly-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "dirt bikes"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/"
+  ]
+ },
+ {
+  "id": "location:wasteland-off-road",
+  "type": "location",
+  "name": "Wasteland Off-Road",
+  "summary": "Kelly County mod shop specialising in off-road cars.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:kelly-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "off-road"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/"
+  ]
+ },
+ {
+  "id": "location:one-eyed-willies-auto-shop",
+  "type": "location",
+  "name": "One-Eyed Willie's Auto Shop",
+  "summary": "Lake Leonida off-road shop known for hand-painted liveries; Ultimate Edition only.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "One-Eyed Willie's"
+  ],
+  "attrs": {
+   "region": null,
+   "kind": "shop",
+   "services": [
+    "mods",
+    "off-road",
+    "liveries"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/",
+   "https://www.shacknews.com/article/149779/what-are-the-grand-theft-auto-6-exclusive-single-player-shops"
+  ]
+ },
+ {
+  "id": "location:ledford-motorcycle-workshop",
+  "type": "location",
+  "name": "Ledford Motorcycle Workshop",
+  "summary": "Lummox County shop for choppers and classic American motorcycles.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:lummox-county",
+   "kind": "shop",
+   "services": [
+    "mods",
+    "repair",
+    "choppers"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-all-mod-shops-locations/"
+  ]
+ },
+ {
+  "id": "location:port-gellhorn-station-garage",
+  "type": "location",
+  "name": "Port Gellhorn Station Garage",
+  "summary": "Free one-car garage given for completing Daily Driver in Chapter 2.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": "region:port-gellhorn",
+   "kind": "garage",
+   "services": [
+    "1 slot"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:thompson-court-garage",
+  "type": "location",
+  "name": "Thompson Court Garage",
+  "summary": "Free two-car Ocean Beach garage from the Chapter 4 mission Company Cars.",
+  "spoiler": 1,
+  "chapter": 4,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "garage",
+   "services": [
+    "2 slots"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:ne-15th-street-garage",
+  "type": "location",
+  "name": "NE 15th Street Garage",
+  "summary": "Free two-car Stockyard garage from the Chapter 5 mission Operation Savage Glory.",
+  "spoiler": 1,
+  "chapter": 5,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "garage",
+   "services": [
+    "2 slots"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:pegassi-residences-garage",
+  "type": "location",
+  "name": "Pegassi Residences Garage",
+  "summary": "Free three-car Tequesta Retreat garage from the Chapter 5 mission Operation Savage Glory.",
+  "spoiler": 1,
+  "chapter": 5,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "garage",
+   "services": [
+    "3 slots"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:mitchell-auto-center",
+  "type": "location",
+  "name": "Mitchell Auto Center",
+  "summary": "Cheapest purchasable garage: one slot in Kelly County for $4,000.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": "region:kelly-county",
+   "kind": "garage",
+   "services": [
+    "1 slot",
+    "$4,000"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:persistence-road-garage",
+  "type": "location",
+  "name": "Persistence Road Garage",
+  "summary": "Purchasable one-slot garage in Belville for $7,600.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "garage",
+   "services": [
+    "1 slot",
+    "$7,600"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:7th-avenue-garage",
+  "type": "location",
+  "name": "7th Avenue Garage",
+  "summary": "Purchasable one-slot garage in Salton, Vice City, for $12,000.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "garage",
+   "services": [
+    "1 slot",
+    "$12,000"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:store-n-bolt",
+  "type": "location",
+  "name": "Store n' Bolt",
+  "summary": "Purchasable one-slot garage in Ambrosia for $16,800.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": "region:ambrosia",
+   "kind": "garage",
+   "services": [
+    "1 slot",
+    "$16,800"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:wyatt-motors",
+  "type": "location",
+  "name": "Wyatt Motors",
+  "summary": "Purchasable one-slot garage in Allied Crystal, Ambrosia, for $21,600.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": "region:ambrosia",
+   "kind": "garage",
+   "services": [
+    "1 slot",
+    "$21,600"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:vela-rota-driver-garage",
+  "type": "location",
+  "name": "Vela Rota Driver Garage",
+  "summary": "Purchasable one-slot garage in Capri for $24,000.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "garage",
+   "services": [
+    "1 slot",
+    "$24,000"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:bonita-court-garage",
+  "type": "location",
+  "name": "Bonita Court Garage",
+  "summary": "Purchasable one-slot garage in Vice Beach for $34,000.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "garage",
+   "services": [
+    "1 slot",
+    "$34,000"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:atlantic-court-garage",
+  "type": "location",
+  "name": "Atlantic Court Garage",
+  "summary": "Most expensive purchasable garage: one slot in Ocean Beach for $40,000.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "garage",
+   "services": [
+    "1 slot",
+    "$40,000"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:southside-storage",
+  "type": "location",
+  "name": "Southside Storage",
+  "summary": "One-slot bonus garage unlocked by finding all five 1010 Murals; holds a unique 1010 Cheetah.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "garage",
+   "services": [
+    "1 slot"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:shore-court-garage",
+  "type": "location",
+  "name": "Shore Court Garage",
+  "summary": "Ocean Beach garage given as a pre-order bonus.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "garage",
+   "services": []
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:paradise-garage",
+  "type": "location",
+  "name": "Paradise Garage",
+  "summary": "Watson Bay garage included with the Ultimate Edition.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "garage",
+   "services": []
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:crosstown-garage",
+  "type": "location",
+  "name": "GTA+ Crosstown Garage",
+  "summary": "Crosstown District garage for GTA+ members, available from Chapter 3.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "garage",
+   "services": []
+  },
+  "sources": [
+   "https://www.rockstargames.com/VI/gta-plus",
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "location:key-lento-police-impound",
+  "type": "location",
+  "name": "Key Lento Police Station impound",
+  "summary": "Impound lot in central Key Lento.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "region": "region:key-lento",
+   "kind": "service",
+   "services": [
+    "impound"
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-get-car-back-from-impound/"
+  ]
+ },
+ {
+  "id": "location:hamlet-police-impound",
+  "type": "location",
+  "name": "Hamlet Police Impound",
+  "summary": "Impound lot on Penny Bun Street near Hamlet Police Station.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": null,
+   "kind": "service",
+   "services": [
+    "impound"
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-get-car-back-from-impound/"
+  ]
+ },
+ {
+  "id": "location:port-gellhorn-police-impound",
+  "type": "location",
+  "name": "Port Gellhorn Police Department impound",
+  "summary": "Impound lot near the Port Gellhorn police station on Butternut Road.",
+  "spoiler": 0,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "region": "region:port-gellhorn",
+   "kind": "service",
+   "services": [
+    "impound"
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-get-car-back-from-impound/"
+  ]
+ },
+ {
+  "id": "location:vice-city-parking-department",
+  "type": "location",
+  "name": "Vice City Parking Department",
+  "summary": "Impound lot in Ocean Beach near Vice Beach Police Department.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "service",
+   "services": [
+    "impound"
+   ]
+  },
+  "sources": [
+   "https://beebom.com/gta-6-get-car-back-from-impound/"
+  ]
+ },
+ {
+  "id": "location:vice-city-international-airport",
+  "type": "location",
+  "name": "Vice City International Airport",
+  "summary": "Main source of airliners and private jets; stealing a tracked jet there brings police and fighter jets.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "VCIA"
+  ],
+  "attrs": {
+   "region": "region:vice-city",
+   "kind": "poi",
+   "services": [
+    "aircraft"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-helicopter-plane-locations/"
+  ]
+ },
+ {
+  "id": "location:key-lento-airstrip",
+  "type": "location",
+  "name": "Key Lento airstrip",
+  "summary": "Airstrip near Jason's house with a plane PowerPyx recommends for unfogging the map.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "region": "region:key-lento",
+   "kind": "poi",
+   "services": [
+    "aircraft"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-helicopter-plane-locations/"
+  ]
+ },
+ {
+  "id": "vehicle:vapid-ganado",
+  "type": "vehicle",
+  "name": "'70 Vapid Ganado",
+  "summary": "Jason's starting personal pickup in Key Lento, with a tow hitch.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [
+   "Ganado",
+   "Jason's truck"
+  ],
+  "attrs": {
+   "class": "car",
+   "acquisition": "Jason's personal vehicle at the start",
+   "missable": {
+    "cutoff": "mission:tourist-trap",
+    "recovery": "never",
+    "claim": "vehicles-travel.ch1-transition-cars",
+    "stakes": "none",
+    "replaceable_by": "You build up new personal vehicles and garages from Chapter 2.",
+    "note": "Lost at the end of Chapter 1 whatever you do, with any mods; nothing to collect, so do not spend on it."
+   }
+  },
+  "sources": [
+   "https://www.slashgear.com/2323394/how-to-register-car-gta-6/"
+  ]
+ },
+ {
+  "id": "vehicle:declasse-mamba-gt",
+  "type": "vehicle",
+  "name": "'64 Declasse Mamba GT",
+  "summary": "Car Randy asks you to steal from Leaf Links; delivering it unlocks advanced-tracker cars at Pay 'n' Sprays.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [
+   "Mamba GT"
+  ],
+  "attrs": {
+   "class": "car",
+   "acquisition": "Randy's mission ¡Dale Mamba!"
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-advanced-tracker-removal/",
+   "https://www.shacknews.com/article/151427/disable-vehicle-trackers-gta6"
+  ]
+ },
+ {
+  "id": "vehicle:moses-sultan",
+  "type": "vehicle",
+  "name": "Moses' Sultan",
+  "summary": "Unique Street Racer gifted by Moses after all his requested deliveries; can be registered or sold.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [
+   "Emperor Sultan (per some guides)"
+  ],
+  "attrs": {
+   "class": "car",
+   "acquisition": "Collect Moses' Gift side mission"
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/"
+  ]
+ },
+ {
+  "id": "vehicle:canis-crawler",
+  "type": "vehicle",
+  "name": "'82 Canis Crawler",
+  "summary": "Car Moses has Lucia steal in Daily Driver, which earns the first garage.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "class": "car",
+   "acquisition": "Mission Daily Driver"
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "vehicle:annis-venturas-blvd-elegy",
+  "type": "vehicle",
+  "name": "'90 Annis Venturas BLVD Elegy",
+  "summary": "Widebody sports car given to GTA+ members from Chapter 3, with a Crosstown garage.",
+  "spoiler": 0,
+  "chapter": 3,
+  "aliases": [
+   "GTA+ Elegy"
+  ],
+  "attrs": {
+   "class": "car",
+   "acquisition": "GTA+ membership"
+  },
+  "sources": [
+   "https://www.rockstargames.com/VI/gta-plus"
+  ]
+ },
+ {
+  "id": "vehicle:shitzu-squalo",
+  "type": "vehicle",
+  "name": "Shitzu Squalo",
+  "summary": "Ultimate Edition speedboat that spawns at Washington Beach from Chapter 4.",
+  "spoiler": 0,
+  "chapter": 4,
+  "aliases": [],
+  "attrs": {
+   "class": "boat",
+   "acquisition": "Ultimate Edition fixed spawn",
+   "missable": {
+    "cutoff": "mission:sunset",
+    "recovery": "unknown",
+    "claim": "community.ch4-missables-list",
+    "stakes": "unknown",
+    "note": "A relayed community list calls it missable; GTABase describes it as a fixed spawn from Chapter 4, and boats cannot be owned. Ultimate Edition only."
+   }
+  },
+  "sources": [
+   "https://www.gtabase.com/gta-6/articles/can-you-buy-cars-in-gta-6-how-to-acquire-vehicles"
+  ]
+ },
+ {
+  "id": "vehicle:1010-cheetah",
+  "type": "vehicle",
+  "name": "1010 Cheetah",
+  "summary": "Unique Cheetah kept in Southside Storage, unlocked by finding all five 1010 Murals.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "class": "car",
+   "acquisition": "1010 Murals collectible reward"
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
+  ]
+ },
+ {
+  "id": "vehicle:andrew-nodes-thrax",
+  "type": "vehicle",
+  "name": "Andrew Node's Thrax",
+  "summary": "Standout variant of the Thrax with the highest vehicle-log Speed rating Dexerto lists (9.2/10).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "class": "car",
+   "acquisition": null
+  },
+  "sources": [
+   "https://www.dexerto.com/wikis/gta-6/fastest-standout-vehicles/"
+  ]
+ },
+ {
+  "id": "vehicle:black-widow-emerus",
+  "type": "vehicle",
+  "name": "Black Widow Emerus",
+  "summary": "Standout variant of the Emerus rated 8.9/10 Speed in the vehicle log.",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [],
+  "attrs": {
+   "class": "car",
+   "acquisition": null
+  },
+  "sources": [
+   "https://www.dexerto.com/wikis/gta-6/fastest-standout-vehicles/"
+  ]
+ },
+ {
+  "id": "vehicle:montagne-xl",
+  "type": "vehicle",
+  "name": "Montagne XL",
+  "summary": "Car Lucia breaks into with the Slim Jim during the Moses mission tutorial.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "class": "car",
+   "acquisition": "Mission Moses"
+  },
+  "sources": [
+   "https://www.videogameschronicle.com/guide/gta-6-moses-mission-walkthrough/"
+  ]
+ },
+ {
+  "id": "vehicle:jasons-jet-ski",
+  "type": "vehicle",
+  "name": "Jason's jet ski",
+  "summary": "Jet ski on a trailer beside Jason's Key Lento house that has to be towed into the water.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "class": "boat",
+   "acquisition": "At Jason's house in Chapter 1"
+  },
+  "sources": [
+   "https://www.playnews.gg/en/guides/jet-ski-at-jason-s-house-in-gta-6-how-to-launch-it-and-use-it"
+  ]
+ },
+ {
+  "id": "vehicle:bottcher-duster",
+  "type": "vehicle",
+  "name": "Bottcher Duster",
+  "summary": "Crop-duster plane reported as the earliest reachable aircraft, at Boundary Road airstrip in Mariana County.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "class": "aircraft",
+   "acquisition": "Fixed spawn, no key needed"
+  },
+  "sources": [
+   "https://finalboss.io/gta-6-helicopter-plane-locations"
+  ]
+ },
+ {
+  "id": "mission:steal-vehicles-for-moses",
+  "type": "mission",
+  "name": "Steal Vehicles for Moses",
+  "summary": "Optional repeatable delivery job in which Moses requests specific stolen vehicles one at a time.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "kind": "side",
+   "order": null,
+   "protagonist": "both",
+   "giver": "character:moses",
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": [
+    "mission:collect-moses-gift"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/"
+  ]
+ },
+ {
+  "id": "mission:collect-moses-gift",
+  "type": "mission",
+  "name": "Collect Moses' Gift",
+  "summary": "Optional mission to pick up Moses' Sultan from the small garage beside his shop after all deliveries.",
+  "spoiler": 1,
+  "chapter": 2,
+  "aliases": [],
+  "attrs": {
+   "kind": "optional",
+   "order": null,
+   "protagonist": "both",
+   "giver": "character:moses",
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": [
+    "vehicle:moses-sultan"
+   ]
+  },
+  "sources": [
+   "https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/"
+  ]
+ },
+ {
+  "id": "mission:dale-mamba",
+  "type": "mission",
+  "name": "¡Dale Mamba!",
+  "summary": "Randy's job to steal the '64 Mamba GT at Leaf Links and deliver it to Leonida Auto World.",
+  "spoiler": 1,
+  "chapter": null,
+  "aliases": [
+   "Mamba GT mission"
+  ],
+  "attrs": {
+   "kind": "side",
+   "order": null,
+   "protagonist": null,
+   "giver": "character:randy",
+   "point_of_no_return": false,
+   "missable": null,
+   "unlocks": [
+    "system:vehicle-trackers"
+   ]
+  },
+  "sources": [
+   "https://www.vice.com/en/article/gta-6-advanced-tracker-removal/"
+  ]
+ },
+ {
+  "id": "vehicle:vanessas-pink-growler",
+  "type": "vehicle",
+  "name": "Vanessa's pink Growler",
+  "summary": "Pink Growler unlocked, with a free garage, by solving a laptop puzzle in the Bayside apartment in Chapter 3.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "class": "car",
+   "acquisition": "Laptop puzzle in the Bayside apartment, Chapter 3",
+   "missable": {
+    "cutoff": "mission:the-cartel-heist",
+    "recovery": "never",
+    "claim": "story-structure.ch3-vanessas-growler",
+    "stakes": "reward",
+    "note": "Beebom says access ends with Chapter 3. Relayed community advice: find the laptop clues in Chapter 3 even if you know the password; the car itself can then be collected later."
+   }
+  },
+  "sources": [
+   "https://beebom.com/gta-6-chapter-3-missables-items/"
+  ]
+ },
+ {
+  "id": "vehicle:y-hotel-driveway-cars",
+  "type": "vehicle",
+  "name": "Y Hotel driveway cars",
+  "summary": "High-value cars parked in the Y Hotel driveway in Chapter 3.",
+  "spoiler": 1,
+  "chapter": 3,
+  "aliases": [],
+  "attrs": {
+   "class": "car",
+   "acquisition": "Take them from the Y Hotel driveway",
+   "missable": {
+    "cutoff": "mission:the-cartel-heist",
+    "recovery": "never",
+    "claim": "story-structure.ch3-y-hotel-cars",
+    "stakes": "reward",
+    "note": "Beebom is inconsistent on whether the deadline is the end of Chapter 3 or the start of Chapter 4; the earlier point is used."
+   }
+  },
+  "sources": [
+   "https://beebom.com/gta-6-chapter-3-missables-items/"
+  ]
+ },
+ {
+  "id": "vehicle:jasons-dinka-enduro",
+  "type": "vehicle",
+  "name": "Dinka Enduro (Ultimate Edition)",
+  "summary": "Ultimate Edition motorbike kept at Jason's Key Lento house in Chapter 1.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "class": "bike",
+   "acquisition": "Ultimate Edition safehouse vehicle",
+   "missable": {
+    "cutoff": "mission:tourist-trap",
+    "recovery": "unknown",
+    "claim": "economy.ch1-transition-vehicles",
+    "stakes": "unknown",
+    "note": "Confirmed lost at the end of Chapter 1 whatever you do; whether it comes back later is not settled. Ultimate Edition only."
+   }
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+   "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
+   "https://www.dexerto.com/wikis/gta-6/best-things-to-spend-money-on/",
+   "https://www.gamebrief.net/gta-6/gta-6-chapter-1-ending-what-you-lose-keep"
+  ]
+ },
+ {
+  "id": "vehicle:jasons-crest-kayak",
+  "type": "vehicle",
+  "name": "Crest Kayak (Ultimate Edition)",
+  "summary": "Ultimate Edition kayak kept at Jason's Key Lento house in Chapter 1.",
+  "spoiler": 0,
+  "chapter": 1,
+  "aliases": [],
+  "attrs": {
+   "class": "boat",
+   "acquisition": "Ultimate Edition safehouse vehicle",
+   "missable": {
+    "cutoff": "mission:tourist-trap",
+    "recovery": "unknown",
+    "claim": "economy.ch1-transition-vehicles",
+    "stakes": "unknown",
+    "note": "Confirmed lost at the end of Chapter 1 whatever you do; whether it comes back later is not settled. Ultimate Edition only."
+   }
+  },
+  "sources": [
+   "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+   "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
+   "https://www.dexerto.com/wikis/gta-6/best-things-to-spend-money-on/",
+   "https://www.gamebrief.net/gta-6/gta-6-chapter-1-ending-what-you-lose-keep"
+  ]
+ }
+]

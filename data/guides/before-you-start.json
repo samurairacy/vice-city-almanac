@@ -1,0 +1,89 @@
+{
+  "key": "before-you-start",
+  "title": "Before you start",
+  "summary": "The settings, controls and habits worth sorting out in your first hour, with no story spoilers.",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "audiences": ["beginner", "casual"],
+  "state": "published",
+  "updated_on": "2026-12-06",
+  "sections": [
+    {
+      "key": "settings-first",
+      "heading": "Change these settings first",
+      "blocks": [
+        {"prose": "For your first session, whether or not you have played a GTA before. A few minutes here saves hours of fighting the controls, and covers the lesson most players learn the hard way: keep manual saves in more than one slot."},
+        {"prose": "Open the pause menu, then Settings. If you change only one thing, make it movement speed."},
+        {"claim": "settings-controls.movement-speed-fast-walk"},
+        {"claim": "settings-controls.vehicle-camera-high"},
+        {"claim": "settings-controls.notifications-on"},
+        {"claim": "settings-controls.speed-limiter-default-on"}
+      ]
+    },
+    {
+      "key": "controls",
+      "heading": "Controls that catch everyone out",
+      "blocks": [
+        {"prose": "The default layout breaks a few habits from older GTA games. Learn these before your first chase. If you would rather keep the old layout, the Classic scheme is close to it: [[claim:settings-controls.classic-scheme-changes]]"},
+        {"claim": "settings-controls.default-run-on-l3"},
+        {"claim": "settings-controls.shoot-r1-in-vehicles"},
+        {"claim": "world-activities.phone-open-d-pad-up"},
+        {"claim": "arsenal.armor-manual-equip"},
+        {"prose": "Players point out that the pause menu's Help section explains much of what the game never prompts. The hidden controls guide collects the rest."},
+        {"claim": "community.help-menu-documents-hidden-mechanics"}
+      ]
+    },
+    {
+      "key": "if-it-feels-hard",
+      "heading": "If fights feel too hard",
+      "blocks": [
+        {"prose": "There is no difficulty to pick. Try the lighter fix first, a change of targeting mode, before reaching for the assists. The assists do not cost you trophies; cheats do."},
+        {"claim": "settings-controls.no-difficulty-setting"},
+        {"claim": "settings-controls.targeting-lock-on-for-beginners"},
+        {"claim": "settings-controls.assists-do-not-block-trophies"},
+        {"claim": "completion.cheats-block-trophies-saving"}
+      ]
+    },
+    {
+      "key": "save-habits",
+      "heading": "Save like it matters",
+      "blocks": [
+        {"prose": "Build this habit from the first hour. Save by hand, rotate through several slots instead of overwriting one, and never let the autosave be your only copy."},
+        {"claim": "story-structure.no-mission-replay"},
+        {"claim": "story-structure.save-menu-path"},
+        {"claim": "story-structure.loading-old-save-overwrites-autosave"},
+        {"claim": "story-structure.save-at-chapter-boundaries"}
+      ]
+    },
+    {
+      "key": "bank-your-cash",
+      "heading": "Bank your cash",
+      "blocks": [
+        {"prose": "The second habit: cash in your pocket is the money you can lose. Pay it in at an ATM after each job. Think before moving money into Family Savings, because it never comes back out."},
+        {"claim": "economy.death-arrest-cost"},
+        {"claim": "economy.cash-deposits-only-at-atms"},
+        {"claim": "economy.family-savings-irreversible"}
+      ]
+    },
+    {
+      "key": "dont-worry",
+      "heading": "What not to worry about",
+      "blocks": [
+        {"prose": "Some worries are not worth carrying into the first session."},
+        {"claim": "story-structure.nothing-missable-for-100"},
+        {"claim": "completion.one-playthrough"},
+        {"claim": "world-activities.fog-does-not-lock-areas"},
+        {"claim": "world-activities.shops-open-24-7"}
+      ]
+    },
+    {
+      "key": "tick-it-off",
+      "heading": "Tick it off",
+      "blocks": [
+        {"prose": "The same steps as a checklist, so you can mark them done as you go."},
+        {"checklist": "before-you-start"}
+      ]
+    }
+  ]
+}

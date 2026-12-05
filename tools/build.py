@@ -1,0 +1,2083 @@
+#!/usr/bin/env python3
+"""Build the Vice City Almanac knowledge base.
+
+    python tools/build.py                      build, gate, write js/kb.js, js/kb-schema.js
+                                               and docs/build-report.md
+    python tools/build.py --check              build and compare with the committed generated
+                                               files; writes nothing; exit 1 on any difference
+                                               or fatal failure
+    python tools/build.py --sqlite db/kb.sqlite   also write the database file (never commit it)
+    python tools/build.py --report PATH        write the markdown report somewhere else
+
+Stdlib only (Python 3.14). Reads data/ (authoring JSON, natural keys) and
+db/schema.sql, loads everything into an in-memory SQLite database in one
+transaction with deferred foreign keys, runs foreign_key_check,
+integrity_check, every chk_ view (failures) and every warn_ view (report),
+then exports the tables. Same input gives byte-identical output: no clocks,
+sorted inputs, integers assigned in sorted natural-key order.
+
+How it works, how to add a domain, how to record a re-check run, and what
+each check means: tools/README.md.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import re
+import sqlite3
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+SCHEMA = ROOT / "db" / "schema.sql"
+KB_JS = ROOT / "js" / "kb.js"
+SCHEMA_JS = ROOT / "js" / "kb-schema.js"
+DEFAULT_REPORT = ROOT / "docs" / "build-report.md"
+
+# ---------------------------------------------------------------------------
+# Gate switches. Every chk_ view fails the build unless it is excused here.
+# The first run (2026-12-06) excused three views and made two findings
+# non-fatal; tools/migrate_v2.py cleaned that data, so since round 3 every
+# chk_ view and every rejected row fails the build again. Add an entry here
+# only with a reason, and remove it as soon as the data is clean.
+# ---------------------------------------------------------------------------
+FATAL_STATUS_ABOVE_EVIDENCE = True      # status above what v_claim_evidence allows
+FATAL_REJECTED_ROWS = True              # rows SQLite or the loader refuses (a malformed key)
+FIRST_RUN_EXCUSED = {}                  # chk_ view -> reason; reported, not fatal
+NONFATAL_CHK_VIEWS = set(FIRST_RUN_EXCUSED) | (set() if FATAL_STATUS_ABOVE_EVIDENCE else {"chk_status_above_evidence"})
+
+FORMAT = 1
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ENTITY_KEY_RE = re.compile(r"^([a-z][a-z-]*):([a-z0-9]+(?:-[a-z0-9]+)*)$")
+CLAIM_KEY_RE = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*)\.([a-z0-9]+(?:-[a-z0-9]+)*)$")
+DISPUTE_KEY_RE = re.compile(r"^dispute\.[a-z0-9]+(?:-[a-z0-9]+)*$")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+ACCESS_RANK = {"read": 0, "snippet": 1, "relay": 2}
+ID_LIST_ATTRS = {"unlocks", "trains", "trained_by"}      # merged by union across files
+TEXT_LIST_ATTRS = {"services", "functions"}               # free-text lists, also merged by union
+GAME_RELEASE = "2026-11-19"                               # community posts before this are pre-release
+OUTCOME_WORDS = {"ending", "endings", "dies", "die", "died", "death", "dead", "betray", "betrays", "betrayed",
+                 "betrayal", "kill", "kills", "killed", "final", "finale", "twist", "survives", "survive",
+                 "survived", "arrest", "arrested", "murder", "murdered", "fate", "reveal", "revealed", "traitor",
+                 "captured", "jailed", "prison", "funeral", "sacrifice", "escape", "escapes", "fall", "falls"}
+FATAL_VANISHED_KEYS = False             # public keys gone from js/kb.js without a redirect: report now, fail later
+RECOVERY_SYNONYMS = {"no": "never", "later": "later-chapter", "reload": "reload-only"}
+
+
+# ---------------------------------------------------------------------------
+# Report: every finding, grouped, deterministic order
+# ---------------------------------------------------------------------------
+class Report:
+    def __init__(self):
+        self.sections = defaultdict(list)   # section -> [line]
+        self.counts = Counter()             # normalisation counters
+
+    def add(self, section, line):
+        self.sections[section].append(line)
+
+    def count(self, what, n=1):
+        self.counts[what] += n
+
+
+R = Report()
+
+
+def slugify(text):
+    text = unicodedata.normalize("NFKD", str(text))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def fold(text):
+    """Lower-case and strip diacritics, for search documents."""
+    if text is None:
+        return None
+    text = unicodedata.normalize("NFKD", str(text))
+    return "".join(ch for ch in text if not unicodedata.combining(ch)).lower()
+
+
+def norm_url(url):
+    return url.strip().rstrip("/") if isinstance(url, str) else url
+
+
+def is_date(v):
+    if not isinstance(v, str) or not DATE_RE.match(v):
+        return False
+    y, m, d = (int(x) for x in v.split("-"))
+    try:
+        datetime.date(y, m, d)
+        return True
+    except ValueError:
+        return False
+
+
+def read_json(path, rel):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        R.add("Unreadable files", f"`{rel}`: {e}. The file was skipped.")
+        return None
+
+
+def text_or_none(v):
+    if v is None:
+        return None
+    if isinstance(v, str):
+        v = v.strip()
+        return v or None
+    if isinstance(v, bool):
+        return "yes" if v else "no"
+    if isinstance(v, (int, float)):
+        return str(v)
+    return json.dumps(v, ensure_ascii=False)
+
+
+def as_list(v):
+    if v is None:
+        return []
+    return v if isinstance(v, list) else [v]
+
+
+def as_bool(v, where):
+    if v is None or isinstance(v, bool):
+        return None if v is None else int(v)
+    R.add("Values not understood", f"{where}: expected true/false/null, got {v!r}; stored as unknown")
+    return None
+
+
+def as_int(v, where, lo=None):
+    if v is None:
+        return None
+    if isinstance(v, bool) or not isinstance(v, int):
+        R.add("Values not understood", f"{where}: expected an integer, got {v!r}; stored as unknown")
+        return None
+    if lo is not None and v < lo:
+        R.add("Values not understood", f"{where}: {v} is below {lo}; stored as unknown")
+        return None
+    return v
+
+
+# ---------------------------------------------------------------------------
+# Loading authoring files
+# ---------------------------------------------------------------------------
+def load_domain_files():
+    out = {"sources": {}, "entities": {}, "claims": {}}
+    for kind in out:
+        for path in sorted((DATA / kind).glob("*.json")):
+            rows = read_json(path, f"data/{kind}/{path.name}")
+            if rows is None:
+                continue
+            if not isinstance(rows, list):
+                R.add("Unreadable files", f"`data/{kind}/{path.name}`: top level is not an array. Skipped.")
+                continue
+            out[kind][path.stem] = [r for r in rows if isinstance(r, dict)]
+    return out
+
+
+def input_files():
+    files = [SCHEMA] + sorted(p for p in DATA.rglob("*.json") if p.is_file())
+    return files
+
+
+def input_digest():
+    h = hashlib.sha256()
+    for p in input_files():
+        rel = p.relative_to(ROOT).as_posix()
+        text = p.read_text(encoding="utf-8").replace("\r\n", "\n")
+        h.update(rel.encode() + b"\0" + text.encode("utf-8") + b"\0")
+    return h.hexdigest()
+
+
+# ---------------------------------------------------------------------------
+# The model the build assembles before touching SQLite
+# ---------------------------------------------------------------------------
+class Model:
+    def __init__(self, vocab, lookups):
+        self.vocab = vocab
+        self.lookups = lookups               # table -> set(codes) after vocab seeding
+        self.domains = []
+        self.runs = {}                       # key -> dict
+        self.run_domains = defaultdict(set)
+        self.publishers = {}                 # name -> dict
+        self.communities = {}                # key -> dict
+        self.sources = {}                    # url -> dict
+        self.retrievals = {}                 # (url, run) -> dict
+        self.metrics = {}                    # (url, observed_on) -> dict
+        self.entities = {}                   # key -> merged dict
+        self.subtype = {}                    # key -> (table, {col: val})
+        self.children = defaultdict(list)    # table -> [dict with *_key fields]
+        self.relations = {}                  # (from, rel, to) -> claim_key
+        self.missable = {}                   # key -> dict
+        self.facts = {}                      # (key, attr) -> dict
+        self.refs = Counter()                # entity key -> references
+        self.ref_where = defaultdict(set)
+        self.versions = {}                   # version key -> dict
+        self.version_by_label = {}           # (label, platform or None) -> version key
+        self.disputes = {}                   # key -> dict
+        self.claims = {}                     # key -> dict
+        self.claim_sources = []
+        self.claim_entities = []
+        self.tags = set()
+        self.claim_tags = []
+        self.claim_audiences = []
+        self.checks = {}                     # (claim, run) -> dict
+        self.patch_effects = {}              # (claim, patch) -> dict
+        self.claim_relations = []
+        self.chapter_numbers = {}            # chapter entity key -> number
+        self.relation_rules = []
+        self.entity_types = {}               # code -> subtype table
+        self.entity_redirects = {}           # old key -> {"new", "retired_on", "reason"}
+        self.claim_redirects = {}
+        self.patch_versions = {}             # patch key -> {"labels", "released_on", "aliases"}
+        self.guides = {}                     # key -> dict (sections, blocks)
+        self.checklists = {}                 # key -> dict (items)
+
+    # -- lookups -------------------------------------------------------------
+    def code(self, table, value, where, slug=True):
+        if value is None:
+            return None
+        code = slugify(value) if slug else value
+        if slug and code != value:
+            R.count(f"{table} values normalised to kebab case ('{value}' to '{code}')")
+        if code in self.lookups[table]:
+            return code
+        R.add("Unknown vocabulary", f"{where}: `{value}` is not in `{table}`; stored as unknown. Add it to data/vocab.json if it is real.")
+        return None
+
+    # -- entity references -----------------------------------------------------
+    def ref(self, key, where, expect=None):
+        """Validate an entity reference; count it; return the key or None.
+        A retired key (data/redirects.json) is followed to its live key."""
+        if not isinstance(key, str):
+            R.add("Bad entity references", f"{where}: {key!r} is not an entity id")
+            return None
+        key = key.strip()
+        if key in self.entity_redirects:
+            R.add("References to retired keys", f"{where}: `{key}` is retired; followed the redirect to `{self.entity_redirects[key]['new']}`")
+            key = self.entity_redirects[key]["new"]
+        m = ENTITY_KEY_RE.match(key)
+        if not m or m.group(1) not in self.entity_types:
+            R.add("Bad entity references", f"{where}: `{key}` is not a valid `<type>:<slug>` id")
+            return None
+        if expect and m.group(1) not in (expect if isinstance(expect, (set, tuple, list)) else {expect}):
+            R.add("Bad entity references", f"{where}: `{key}` should be a {expect}")
+            return None
+        self.refs[key] += 1
+        self.ref_where[key].add(where.split(" ")[0])
+        return key
+
+    def claim_ref(self, key, where):
+        """A claim key used outside its own file: follow a redirect, require it to exist."""
+        if key is None:
+            return None
+        if not isinstance(key, str):
+            R.add("Bad claim references", f"{where}: {key!r} is not a claim key")
+            return None
+        key = key.strip()
+        if key in self.claim_redirects:
+            R.add("References to retired keys", f"{where}: claim `{key}` is retired; followed the redirect to `{self.claim_redirects[key]['new']}`")
+            key = self.claim_redirects[key]["new"]
+        if key not in self.claims:
+            R.add("Bad claim references", f"{where}: claim `{key}` does not exist")
+            return None
+        return key
+
+    def relate(self, frm, rel, to, where, claim=None, note=None):
+        if frm is None or to is None:
+            return
+        if frm == to:
+            R.add("Bad entity references", f"{where}: `{frm}` {rel} itself; dropped")
+            return
+        cur = self.relations.setdefault((frm, rel, to), {"claim": claim, "note": note})
+        if cur["claim"] is None and claim is not None:
+            cur["claim"] = claim
+        if cur["note"] is None and note is not None:
+            cur["note"] = note
+
+
+# ---------------------------------------------------------------------------
+# Runs
+# ---------------------------------------------------------------------------
+def load_runs(model):
+    runs = read_json(DATA / "runs.json", "data/runs.json") if (DATA / "runs.json").exists() else None
+    if not runs:
+        R.add("Fatal", "data/runs.json is missing or empty: every row must belong to a research run.")
+        return
+    extra = []
+    for path in sorted((DATA / "runs").glob("*.json")) if (DATA / "runs").exists() else []:
+        doc = read_json(path, f"data/runs/{path.name}")
+        if isinstance(doc, dict) and isinstance(doc.get("run"), dict):
+            extra.append((doc["run"], doc))
+    for run, doc in [(r, None) for r in runs] + extra:
+        key = run.get("key")
+        if key in model.runs:
+            if doc is None:
+                R.add("Fatal", f"run `{key}` is defined twice in data/runs.json")
+            else:
+                model.runs[key]["doc"] = doc
+            continue
+        if not (isinstance(key, str) and re.match(r"^run-\d{4}-\d{2}-\d{2}[a-z0-9-]*$", key)):
+            R.add("Fatal", f"run key {key!r} must look like run-YYYY-MM-DD-<slug>")
+            continue
+        if not (is_date(run.get("started_on")) and is_date(run.get("ended_on"))):
+            R.add("Fatal", f"run `{key}` needs started_on and ended_on dates")
+            continue
+        model.runs[key] = {"key": key, "kind": run.get("kind"), "started_on": run["started_on"],
+                           "ended_on": run["ended_on"], "model": run.get("model"),
+                           "note": run.get("note"), "doc": doc}
+        for d in as_list(run.get("domains")):
+            model.run_domains[key].add(d)
+
+
+def run_for(model, domain, date, where):
+    """The run a v1 row belongs to: lists the domain and covers the date."""
+    cands = sorted(k for k, ds in model.run_domains.items() if domain in ds)
+    if not cands:
+        R.add("Fatal", f"no run in data/runs.json lists domain `{domain}` ({where})")
+        return None
+    if date:
+        cover = [k for k in cands if model.runs[k]["started_on"] <= date <= model.runs[k]["ended_on"]]
+        if len(cover) == 1:
+            return cover[0]
+        if len(cover) > 1:
+            R.add("Run attribution", f"{where}: date {date} falls in several runs {cover}; used the last")
+            return cover[-1]
+        R.add("Run attribution", f"{where}: date {date} is outside every run listing `{domain}`; attributed to {cands[-1]}")
+    return cands[-1]
+
+
+# ---------------------------------------------------------------------------
+# Sources
+# ---------------------------------------------------------------------------
+def canonical_publisher(model, name):
+    if not isinstance(name, str) or not name.strip():
+        return None
+    name = name.strip()
+    alias = model.vocab.get("publisher_alias", {})
+    if name in alias:
+        R.count("publisher names mapped by publisher_alias")
+        return alias[name]
+    for prefix, canon in model.vocab.get("publisher_alias_prefix", {}).items():
+        if name.startswith(prefix):
+            R.count("publisher names mapped by publisher_alias_prefix")
+            return canon
+    return name
+
+
+def site_label(host):
+    host = (host or "").lower()
+    host = re.sub(r"^(www\d?|old|m|en|amp)\.", "", host)
+    parts = host.split(".")
+    if len(parts) >= 3 and parts[-2] in ("co", "com", "org", "net", "gov", "ac") and len(parts[-1]) == 2:
+        return parts[-3]
+    return parts[-2] if len(parts) >= 2 else (parts[0] or "source")
+
+
+GENERIC_SEGMENTS = {"comments", "r", "u", "wiki", "wikis", "article", "articles", "news", "guide", "guides",
+                    "en", "en-us", "en-gb", "us", "gaming", "games", "game", "post", "posts", "p", "watch",
+                    "video", "videos", "status", "threads", "thread", "topic", "index", "amp", "s", "t"}
+
+
+def source_key_base(url):
+    parts = urlsplit(url)
+    label = site_label(parts.hostname)
+    segs = [s for s in parts.path.split("/") if s]
+    q = parse_qs(parts.query)
+    slug = ""
+    if "v" in q and q["v"]:
+        slug = slugify(q["v"][0])
+    for seg in reversed(segs):
+        if slug:
+            break
+        seg = re.sub(r"\.(html?|php|aspx?)$", "", seg, flags=re.I)
+        cand = slugify(seg)
+        if not cand or cand.isdigit() or cand in GENERIC_SEGMENTS:
+            continue
+        if re.fullmatch(r"[a-z0-9]{5,8}", cand) and re.search(r"\d", cand) and "/comments/" in parts.path:
+            continue     # reddit post id
+        if len(cand) > 24 and re.fullmatch(r"[a-z0-9]+", cand) and re.search(r"\d", cand):
+            continue     # opaque article id
+        slug = cand
+    if len(slug) > 40:
+        cut = slug[:40]
+        slug = cut[:cut.rfind("-")] if "-" in cut[20:] else cut
+        slug = slug.strip("-")
+    return f"{label}-{slug}" if slug and slug != label else label
+
+
+def load_sources(model, files):
+    rows = defaultdict(list)       # url -> [(domain, row)]
+    for domain in sorted(files):
+        for i, s in enumerate(files[domain]):
+            url = norm_url(s.get("url"))
+            where = f"sources/{domain}.json[{i}]"
+            if not isinstance(url, str) or not re.match(r"^https?://\S+$", url):
+                R.add("Rejected rows", f"{where}: url {s.get('url')!r} is missing or not http(s)")
+                continue
+            rows[url].append((domain, s))
+    tier_seen = defaultdict(lambda: defaultdict(set))
+    vocab_tier = model.vocab.get("publisher_tier", {})
+    for url in sorted(rows):
+        group = rows[url]
+        pref_domain, pref = sorted(group, key=lambda ds: (ACCESS_RANK.get(ds[1].get("access"), 9), ds[0]))[0]
+        where = f"source <{url}>"
+
+        def pick(field, group=group, pref=pref, where=where):
+            norm = (lambda v: canonical_publisher(model, v)) if field == "publisher" else (lambda v: v)
+            val = pref.get(field)
+            others = {json.dumps(norm(r.get(field)), ensure_ascii=False) for d, r in group if r.get(field) is not None}
+            if val is None:
+                val = next((r.get(field) for d, r in group if r.get(field) is not None), None)
+            if len(others) > 1:
+                if field in ("title", "note"):
+                    R.count(f"same URL with a differently worded {field} in another file (preferred row's kept)")
+                else:
+                    R.add("Source merge conflicts", f"{where}: `{field}` differs across files "
+                          + "; ".join(f"{d}: {json.dumps(r.get(field), ensure_ascii=False)}" for d, r in group)
+                          + f". Kept {json.dumps(val, ensure_ascii=False)}.")
+            return val
+
+        publisher = canonical_publisher(model, pick("publisher"))
+        if publisher is None:
+            R.add("Rejected rows", f"{where}: no publisher")
+            continue
+        tiers = {r.get("tier") for d, r in group if r.get("tier") in (1, 2, 3, 4, 5)}
+        if not tiers:
+            R.add("Rejected rows", f"{where}: no valid tier")
+            continue
+        for d, r in group:
+            if r.get("tier") in (1, 2, 3, 4, 5):
+                tier_seen[publisher][r["tier"]].add(d)
+        if len(tiers) == 1:
+            tier = tiers.pop()
+        else:
+            tier = vocab_tier.get(publisher, max(tiers))
+            R.add("Source tier conflicts", f"{where}: tiers "
+                  + ", ".join(f"{r.get('tier')} ({d})" for d, r in group) + f"; resolved to {tier}")
+        kind = pick("kind")
+        if kind not in model.lookups["source_kind"]:
+            R.add("Rejected rows", f"{where}: kind {kind!r} not in vocabulary")
+            continue
+        if (kind == "llm-report") != (tier == 5):
+            R.add("Rejected rows", f"{where}: kind {kind} with tier {tier} (an llm-report is tier 5, and only it)")
+            continue
+        published = pick("published")
+        if published is not None and not is_date(published):
+            R.add("Values not understood", f"{where}: published {published!r} is not a date; stored as unknown")
+            published = None
+        comm = pref.get("community") or next((r.get("community") for d, r in group if r.get("community")), None)
+        community_key = None
+        score = comments = None
+        if comm or (tier == 3 and "reddit.com/r/" in url):
+            platform = (comm or {}).get("platform") or ("reddit" if "reddit.com" in url else None)
+            sub = (comm or {}).get("sub")
+            if not sub and "reddit.com/r/" in url:
+                sub = "r/" + url.split("reddit.com/r/")[1].split("/")[0]
+                R.count("reddit communities derived from the URL")
+            if comm:
+                score, comments = comm.get("score"), comm.get("comments")
+            if tier != 3:
+                R.add("Values not understood", f"{where}: community given on a tier {tier} source; dropped")
+            elif platform and sub:
+                platform = slugify(platform)
+                if platform not in model.lookups["community_platform"]:
+                    R.add("Unknown vocabulary", f"{where}: community platform `{platform}` unknown; community dropped")
+                else:
+                    community_key = f"{platform}:{slugify(sub)}"
+                    model.communities.setdefault(community_key, {"key": community_key, "platform": platform, "name": sub})
+        best_access = pref.get("access") if pref.get("access") in ACCESS_RANK else None
+        if best_access is None:
+            R.add("Rejected rows", f"{where}: access {pref.get('access')!r} not in vocabulary")
+            continue
+        retrieved = sorted(r.get("retrieved") for d, r in group if is_date(r.get("retrieved")))
+        if not retrieved:
+            R.add("Rejected rows", f"{where}: no valid `retrieved` date")
+            continue
+        run = run_for(model, pref_domain, retrieved[0], where)
+        if run is None:
+            continue
+        model.publishers.setdefault(publisher, {"name": publisher, "hosts": Counter()})
+        model.publishers[publisher]["hosts"][urlsplit(url).hostname or ""] += 1
+        model.sources[url] = {
+            "url": url, "title": text_or_none(pick("title")) or url, "publisher": publisher, "kind": kind,
+            "tier": tier, "author": text_or_none(pick("author")), "published_on": published,
+            "community_key": community_key, "copy_of": norm_url(pick("copy_of")), "note": text_or_none(pick("note")),
+        }
+        model.retrievals[(url, run)] = {"retrieved_on": retrieved[0], "access": best_access, "outcome": "ok"}
+        if (isinstance(score, int) or isinstance(comments, int)) and community_key:
+            model.metrics[(url, retrieved[0])] = {"run": run, "score": score if isinstance(score, int) else None,
+                                                   "comment_count": comments if isinstance(comments, int) else None}
+    # publisher tiers seen in data, for the report
+    for pub in sorted(tier_seen, key=str.lower):
+        seen = tier_seen[pub]
+        if len(seen) > 1:
+            R.add("Publisher tier conflicts", f"{pub}: " + "; ".join(
+                f"tier {t} in {', '.join(sorted(ds))}" for t, ds in sorted(seen.items()))
+                + f". vocab.json says {vocab_tier.get(pub, 'nothing')}.")
+    for pub in sorted(model.publishers, key=str.lower):
+        if pub not in vocab_tier:
+            R.add("Publishers missing from vocab.json", f"{pub}: add a default tier to data/vocab.json publisher_tier")
+    # The same page under two spellings of its URL (www or not, http or https):
+    # reported, not merged, because the contract says one canonical URL.
+    twins = defaultdict(list)
+    for url in model.sources:
+        twins[re.sub(r"^https?://(www\.)?", "", url).lower()].append(url)
+    for k in sorted(twins):
+        if len(twins[k]) > 1:
+            R.add("Probable duplicate sources", " and ".join(f"<{u}>" for u in sorted(twins[k]))
+                  + ": one page under two URLs; pick one canonical URL in the sources files")
+    # copy_of must point at a known source
+    for url, s in model.sources.items():
+        if s["copy_of"] and s["copy_of"] not in model.sources:
+            R.add("Bad source references", f"source <{url}>: copy_of <{s['copy_of']}> is not a known source; dropped")
+            s["copy_of"] = None
+    # route keys
+    bases = defaultdict(list)
+    for url in sorted(model.sources):
+        bases[source_key_base(url)].append(url)
+    for base, urls in bases.items():
+        for url in urls:
+            model.sources[url]["key"] = base if len(urls) == 1 else f"{base}-{hashlib.sha1(url.encode()).hexdigest()[:6]}"
+
+
+# ---------------------------------------------------------------------------
+# Entities
+# ---------------------------------------------------------------------------
+def merge_entities(model, files):
+    defs = defaultdict(list)    # key -> [(domain, row, where)]
+    for domain in sorted(files):
+        for i, e in enumerate(files[domain]):
+            key = e.get("id")
+            where = f"entities/{domain}.json[{i}] {key}"
+            m = ENTITY_KEY_RE.match(key) if isinstance(key, str) else None
+            if not m:
+                R.add("Rejected rows", f"{where}: id must be `<type>:<kebab-slug>`")
+                continue
+            if m.group(1) not in model.entity_types:
+                R.add("Rejected rows", f"{where}: type `{m.group(1)}` is not an entity type")
+                continue
+            if e.get("type") not in (None, m.group(1)):
+                R.add("Rejected rows", f"{where}: type `{e.get('type')}` does not match the id prefix")
+                continue
+            if not isinstance(e.get("attrs", {}) or {}, dict):
+                R.add("Rejected rows", f"{where}: attrs is not an object")
+                continue
+            defs[key].append((domain, e, where))
+    owners = model.vocab.get("entity_owner", {})
+    for key in sorted(defs):
+        group = defs[key]
+        etype = key.split(":")[0]
+        domains = [d for d, _, _ in group]
+        owner = owners.get(etype)
+        owner = owner if owner in domains else domains[0]
+        group.sort(key=lambda g: (g[0] != owner, g[0]))
+        od, base, where = group[0]
+        merged = {"key": key, "type": etype, "domain": od, "files": domains,
+                  "name": text_or_none(base.get("name")), "summary": text_or_none(base.get("summary")),
+                  "spoiler": base.get("spoiler"), "chapter": base.get("chapter"),
+                  "aliases": [], "sources": [], "attrs": dict(base.get("attrs") or {})}
+        for d, e, w in group[1:]:
+            for f in ("name", "summary", "spoiler", "chapter"):
+                v = e.get(f) if f in ("spoiler", "chapter") else text_or_none(e.get(f))
+                if merged[f] is None and v is not None:
+                    merged[f] = v
+                elif v is not None and v != merged[f] and f in ("spoiler", "chapter"):
+                    R.add("Entity merge conflicts", f"`{key}`: {f} {merged[f]!r} ({od}) vs {v!r} ({d}); kept {od}'s")
+            for a, v in (e.get("attrs") or {}).items():
+                cur = merged["attrs"].get(a)
+                if cur in (None, [], {}, ""):
+                    if v not in (None, [], {}, ""):
+                        merged["attrs"][a] = v
+                elif v not in (None, [], {}, "") and v != cur:
+                    if a in ID_LIST_ATTRS | TEXT_LIST_ATTRS and isinstance(cur, list) and isinstance(v, list):
+                        merged["attrs"][a] = cur + [x for x in v if x not in cur]
+                        if a in TEXT_LIST_ATTRS:
+                            R.count(f"`{a}` lists merged by union across domain files")
+                    else:
+                        R.add("Entity merge conflicts", f"`{key}`.{a}: {json.dumps(cur, ensure_ascii=False)[:120]} ({od}) vs "
+                              f"{json.dumps(v, ensure_ascii=False)[:120]} ({d}); kept {od}'s")
+        for d, e, w in group:
+            for a in as_list(e.get("aliases")):
+                a = text_or_none(a)
+                if a and a not in merged["aliases"] and a != merged["name"]:
+                    merged["aliases"].append(a)
+            for u in as_list(e.get("sources")):
+                u = norm_url(u)
+                if u not in merged["sources"]:
+                    merged["sources"].append(u)
+        if len(group) > 1:
+            R.count("entities defined in more than one domain file (merged)")
+        if merged["name"] is None:
+            R.add("Rejected rows", f"{where}: name missing")
+            continue
+        if merged["summary"] is None:
+            R.add("Values not understood", f"`{key}`: summary missing; stored empty")
+            merged["summary"] = ""
+        if merged["spoiler"] not in (0, 1, 2, 3):
+            R.add("Values not understood", f"`{key}`: spoiler {merged['spoiler']!r} invalid; stored as 0")
+            merged["spoiler"] = 0
+        model.entities[key] = merged
+
+
+def map_entity(model, e):
+    """Turn a merged entity's attrs into subtype columns, child rows, edges, facts."""
+    key, t, attrs = e["key"], e["type"], dict(e["attrs"])
+    w = f"`{key}`"
+    cols = {}
+    used = set()
+
+    def take(name):
+        used.add(name)
+        return attrs.get(name)
+
+    def child(table, **row):
+        model.children[table].append(row)
+
+    def missable(spec):
+        if spec in (None, False):
+            return
+        if spec is True:
+            model.missable[key] = {"recovery": "unknown", "recover_how": None, "claim": None,
+                                   "stakes": "unknown", "replaceable_by": None, "note": None}
+            return
+        if not isinstance(spec, dict):
+            R.add("Values not understood", f"{w}.missable: {spec!r} is not true/false or an object")
+            return
+        rec = spec.get("recovery") or spec.get("recoverable") or "unknown"
+        rec = RECOVERY_SYNONYMS.get(rec, rec)
+        if rec not in model.lookups["miss_recovery"]:
+            R.add("Unknown vocabulary", f"{w}.missable.recovery `{rec}` unknown; stored as unknown")
+            rec = "unknown"
+        stakes = spec.get("stakes") or "unknown"
+        if stakes not in model.lookups["miss_stakes"]:
+            R.add("Unknown vocabulary", f"{w}.missable.stakes `{stakes}` unknown; stored as unknown")
+            stakes = "unknown"
+        extra = sorted(set(spec) - {"recovery", "recoverable", "recover_how", "claim", "cutoff", "closes_at",
+                                    "available_after", "opens_at", "stakes", "replaceable_by", "note"})
+        if extra:
+            R.add("Unknown attrs (not loaded)", f"missable fields {extra} on {w}")
+        model.missable[key] = {"recovery": rec, "recover_how": text_or_none(spec.get("recover_how")),
+                               "claim": spec.get("claim"), "stakes": stakes,
+                               "replaceable_by": text_or_none(spec.get("replaceable_by")),
+                               "note": text_or_none(spec.get("note"))}
+        for c in as_list(spec.get("cutoff") or spec.get("closes_at")):
+            model.relate(key, "cutoff-before", model.ref(c, f"{w}.missable.cutoff", ("mission", "chapter")), w)
+        for c in as_list(spec.get("available_after") or spec.get("opens_at")):
+            model.relate(key, "available-after", model.ref(c, f"{w}.missable.available_after", ("mission", "chapter")), w)
+
+    missable(take("missable"))
+
+    if t == "chapter":
+        num = as_int(take("number"), f"{w}.number", 0)
+        if num is None:
+            m = re.search(r"(\d+)$", key)
+            num = int(m.group(1)) if m else None
+        cols["number"] = num
+        cols["ends_with_mission_id"] = model.ref(take("ends_with"), f"{w}.ends_with", "mission") if attrs.get("ends_with") else None
+    elif t == "mission":
+        cols["kind"] = model.code("mission_kind", take("kind"), f"{w}.kind")
+        cols["story_order"] = as_int(take("order"), f"{w}.order", 1)
+        giver = take("giver")
+        if isinstance(giver, str) and ENTITY_KEY_RE.match(giver.strip()):
+            cols["giver_id"] = model.ref(giver, f"{w}.giver", "character")
+        elif giver is not None:
+            model.facts[(key, "giver_name")] = {"value_text": text_or_none(giver)}
+            R.add("Values kept in the escape hatch", f"{w}.giver is a name ({giver!r}), not a character id; kept as entity_fact giver_name")
+        cols["is_point_of_no_return"] = as_bool(take("point_of_no_return"), f"{w}.point_of_no_return")
+        prot = take("protagonist")
+        pmap = model.vocab.get("protagonist_map", {})
+        for p in as_list(prot):
+            targets = pmap.get(p, [p]) if isinstance(p, str) else [p]
+            for c in targets:
+                model.relate(key, "played-as", model.ref(c, f"{w}.protagonist", "character"), w)
+        for u in as_list(take("unlocks")):
+            model.relate(key, "unlocks", model.ref(u, f"{w}.unlocks"), w)
+    elif t == "character":
+        cols["role"] = model.code("character_role", take("role"), f"{w}.role")
+        fc = take("first_chapter")
+        if fc is not None:
+            if e["chapter"] is None:
+                e["chapter"] = fc
+            elif fc != e["chapter"]:
+                R.add("Entity merge conflicts", f"{w}: chapter {e['chapter']} but first_chapter {fc}; kept chapter")
+    elif t == "region":
+        cols["parent_region_id"] = model.ref(take("parent"), f"{w}.parent", "region") if attrs.get("parent") else None
+    elif t == "location":
+        cols["region_id"] = model.ref(take("region"), f"{w}.region", "region") if attrs.get("region") else None
+        cols["kind"] = model.code("location_kind", take("kind"), f"{w}.kind")
+        for i, s in enumerate([x for x in (text_or_none(v) for v in as_list(take("services"))) if x], 1):
+            child("location_service", location=key, ordinal=i, service=s)
+    elif t == "weapon":
+        cols["weapon_class"] = model.code("weapon_class", take("class"), f"{w}.class")
+        cols["is_unique"] = as_bool(take("unique"), f"{w}.unique")
+        cols["base_weapon_id"] = model.ref(take("base_weapon"), f"{w}.base_weapon", "weapon") if attrs.get("base_weapon") else None
+        cols["acquisition"] = text_or_none(take("acquisition"))
+        cols["preinstalled"] = text_or_none(take("preinstalled"))
+        cols["is_carried_over"] = as_bool(take("carries_over"), f"{w}.carries_over")
+    elif t == "gear":
+        cols["category"] = model.code("gear_category", take("category"), f"{w}.category")
+        cols["unlock_how"] = text_or_none(take("unlock_how"))
+        cols["usage"] = text_or_none(take("use"))
+    elif t == "vehicle":
+        cols["vehicle_class"] = model.code("vehicle_class", take("class"), f"{w}.class")
+        cols["acquisition"] = text_or_none(take("acquisition"))
+    elif t == "app":
+        cols["unlock_how"] = text_or_none(take("unlock_how"))
+        for i, f in enumerate([x for x in (text_or_none(v) for v in as_list(take("functions"))) if x], 1):
+            child("app_function", app=key, ordinal=i, description=f)
+    elif t in ("system", "stat"):
+        if t == "system":
+            cols["is_per_character"] = as_bool(take("per_character"), f"{w}.per_character")
+        else:
+            cols["governs"] = text_or_none(take("governs"))
+            for a in as_list(take("trained_by")):
+                model.relate(model.ref(a, f"{w}.trained_by", "activity"), "trains", key, w)
+        seen = set()
+        for i, lv in enumerate(as_list(take("levels")), 1):
+            if not isinstance(lv, dict):
+                R.add("Values not understood", f"{w}.levels[{i}]: not an object")
+                continue
+            o = lv.get("ordinal", i)
+            if not isinstance(o, int) or o in seen:
+                R.add("Values not understood", f"{w}.levels[{i}]: ordinal {o!r} missing or repeated; used position {i}")
+                o = i
+            seen.add(o)
+            th = lv.get("threshold")
+            num = th if isinstance(th, (int, float)) and not isinstance(th, bool) else None
+            if isinstance(th, str) and re.fullmatch(r"\$?[\d,]+(\.\d+)?", th.strip()):
+                num = float(th.strip().lstrip("$").replace(",", ""))
+            child("entity_level", entity=key, entity_type=t, ordinal=o, name=text_or_none(lv.get("name")),
+                  threshold_text=text_or_none(th), threshold_value=float(num) if num is not None else None,
+                  effect=text_or_none(lv.get("effect")))
+    elif t == "activity":
+        cols["kind"] = model.code("activity_kind", take("kind"), f"{w}.kind")
+        cols["is_repeatable"] = as_bool(take("repeatable"), f"{w}.repeatable")
+        cols["is_duo"] = as_bool(take("duo"), f"{w}.duo")
+        for s in as_list(take("trains")):
+            model.relate(key, "trains", model.ref(s, f"{w}.trains", "stat"), w)
+        for i, r in enumerate([x for x in (text_or_none(v) for v in as_list(take("rewards"))) if x], 1):
+            child("activity_reward", activity=key, ordinal=i, reward=r)
+    elif t == "setting":
+        cols["menu_path"] = text_or_none(take("menu_path"))
+        cols["default_value"] = text_or_none(take("default"))
+        opts = take("options")
+        cols["value_range"] = None
+        if isinstance(opts, list):
+            seen = set()
+            for o in opts:
+                o = text_or_none(o)
+                if o and o not in seen:
+                    seen.add(o)
+                    child("setting_option", setting=key, ordinal=len(seen), value=o)
+        elif opts is not None:
+            cols["value_range"] = text_or_none(opts)
+        seen_aud = set()
+        for r in as_list(take("recommended")):
+            if not isinstance(r, dict):
+                continue
+            aud = r.get("audience")
+            if aud == "midgame":
+                R.count("audience `midgame` dropped from setting recommendations")
+                continue
+            if aud not in model.lookups["audience"]:
+                R.add("Unknown vocabulary", f"{w}.recommended: audience {aud!r} unknown; dropped")
+                continue
+            if aud in seen_aud:
+                R.add("Values not understood", f"{w}.recommended: two recommendations for `{aud}`; kept the first")
+                continue
+            seen_aud.add(aud)
+            child("setting_recommendation", setting=key, audience=aud, value=text_or_none(r.get("value")) or "",
+                  why=text_or_none(r.get("why")), claim=r.get("claim"))
+    elif t == "control":
+        cols["context"] = model.code("control_context", take("context"), f"{w}.context")
+        cols["action"] = text_or_none(take("action"))
+        bindings = take("bindings")
+        if bindings is None:
+            bindings = [{"platform": take("platform"), "input": take("input")}] if attrs.get("input") is not None else []
+        else:
+            take("platform"), take("input")
+        seen = set()
+        for b in as_list(bindings):
+            if not isinstance(b, dict) or not text_or_none(b.get("input")):
+                continue
+            p = b.get("platform")
+            if p not in (None, "ps5", "xbox"):
+                R.add("Unknown vocabulary", f"{w}.platform {p!r} unknown; binding dropped")
+                continue
+            if p in seen:
+                R.add("Values not understood", f"{w}: two bindings for platform {p!r}; kept the first")
+                continue
+            seen.add(p)
+            child("control_binding", control=key, platform=p, input=text_or_none(b.get("input")),
+                  note=text_or_none(b.get("note")))
+    elif t == "collectible-set":
+        cols["total_count"] = as_int(take("count"), f"{w}.count", 1)
+        cols["reward"] = text_or_none(take("reward"))
+    elif t == "collectible":
+        cols["set_id"] = model.ref(take("set"), f"{w}.set", "collectible-set") if attrs.get("set") else None
+        cols["set_ordinal"] = as_int(take("order"), f"{w}.order", 1)
+        cols["where_text"] = text_or_none(take("where"))
+        cols["location_id"] = model.ref(take("location"), f"{w}.location", "location") if attrs.get("location") else None
+    elif t == "trophy":
+        cols["grade"] = model.code("trophy_grade", take("grade"), f"{w}.grade")
+        cols["gamerscore"] = as_int(take("gamerscore"), f"{w}.gamerscore", 0)
+        cols["is_hidden"] = as_bool(take("hidden"), f"{w}.hidden")
+        cols["requirement"] = text_or_none(take("requirement"))
+    elif t == "item":
+        cols["category"] = model.code("item_category", take("category"), f"{w}.category")
+        cols["effect"] = text_or_none(take("effect"))
+        price = take("price")
+        if isinstance(price, str) and re.fullmatch(r"\$?\s*[\d,]+", price.strip()):
+            R.count("item prices written as text ('$3') parsed to whole dollars")
+            price = int(price.strip().lstrip("$").replace(",", ""))
+        cols["price_dollars"] = as_int(price, f"{w}.price", 0)
+    elif t == "cheat":
+        cols["effect"] = text_or_none(take("effect"))
+        cols["unlock_requirement"] = text_or_none(take("unlock_requirement"))
+        cols["is_trophy_blocking"] = as_bool(take("blocks_trophies"), f"{w}.blocks_trophies")
+        inp = take("input")
+        if isinstance(inp, dict):
+            items = [(p, v) for p, v in inp.items()]
+        elif isinstance(inp, list):
+            items = [(i.get("platform"), i.get("input")) for i in inp if isinstance(i, dict)]
+        else:
+            items = [(None, inp)]
+        seen = set()
+        for p, v in items:
+            if text_or_none(v) and p in (None, "ps5", "xbox") and p not in seen:
+                seen.add(p)
+                child("cheat_input", cheat=key, platform=p, input=text_or_none(v))
+    elif t == "patch":
+        date = take("date")
+        cols["released_on"] = date if is_date(date) else None
+        plats = [p.strip() for p in (take("platform") or "").replace("/", ",").split(",") if p.strip()]
+        plats = [p for p in plats if p in ("ps5", "xbox")]
+        plat = plats[0] if len(plats) == 1 else None
+        version = text_or_none(take("version"))
+        labels = []
+        if version:
+            labels.append((version, plat))
+        # v2: every number the update shows as, per platform (null: the same everywhere)
+        for i, v in enumerate(as_list(take("versions"))):
+            label = text_or_none(v.get("label")) if isinstance(v, dict) else None
+            vp = v.get("platform") if isinstance(v, dict) else None
+            if not label or vp not in (None, "ps5", "xbox"):
+                R.add("Values not understood", f"{w}.versions[{i}]: needs a label and platform ps5, xbox or null")
+                continue
+            if (label, vp) not in labels:
+                labels.append((label, vp))
+        for i, h in enumerate([x for x in (text_or_none(v) for v in as_list(take("highlights"))) if x], 1):
+            child("patch_highlight", patch=key, ordinal=i, text=h)
+        given = {lb for lb, _ in labels}
+        model.patch_versions[key] = {"labels": labels, "released_on": cols["released_on"],
+                                     "aliases": [a for a in e["aliases"] if re.fullmatch(r"\d+(\.\d+)+", a) and a not in given]}
+    elif t == "faction":
+        terr = take("territory")
+        if isinstance(terr, str) and ENTITY_KEY_RE.match(terr.strip()):
+            model.relate(key, "operates-in", model.ref(terr, f"{w}.territory", ("region", "location")), w)
+        elif terr is not None:
+            model.facts[(key, "territory")] = {"value_text": text_or_none(terr)}
+            R.count("faction territories kept as text (entity_fact territory)")
+    elif t == "media":
+        cols["kind"] = model.code("media_kind", take("kind"), f"{w}.kind")
+    elif t == "resource":
+        cols["kind"] = model.code("resource_kind", take("kind"), f"{w}.kind")
+        url = text_or_none(take("url"))
+        cols["url"] = url if url and re.match(r"^https?://\S+$", url) else None
+    # term: nothing
+    for a in sorted(set(attrs) - used):
+        if attrs[a] not in (None, [], {}, ""):
+            R.add("Unknown attrs (not loaded)", f"{t}.{a} on {w}: {json.dumps(attrs[a], ensure_ascii=False)[:100]}")
+    table = model.entity_types[t]
+    if table:
+        model.subtype[key] = (table, cols)
+
+
+def make_stubs(model):
+    for key in sorted(model.refs):
+        if key in model.entities:
+            continue
+        etype, slug = key.split(":", 1)
+        stub = {"key": key, "type": etype, "domain": None, "name": slug.replace("-", " ").capitalize(),
+                "summary": None, "spoiler": 0, "chapter": None, "aliases": [], "sources": [], "attrs": {}, "stub": True}
+        model.entities[key] = stub
+        table = model.entity_types[etype]
+        if etype == "chapter":
+            m = re.search(r"(\d+)$", slug)
+            if not m:
+                R.add("Bad entity references", f"`{key}` is referenced but undefined, and a chapter stub needs a number; refs dropped")
+                del model.entities[key]
+                continue
+            model.subtype[key] = (table, {"number": int(m.group(1))})
+        elif table:
+            model.subtype[key] = (table, {})
+
+
+# ---------------------------------------------------------------------------
+# Claims
+# ---------------------------------------------------------------------------
+def version_key(model, label, platform, where):
+    if label is None:
+        return None
+    label = str(label).strip()
+    for k in ((label, platform), (label, None)):
+        if k in model.version_by_label:
+            return model.version_by_label[k]
+    # a platform-specific number cited without a platform: only one platform shows it
+    same = [v for (lb, p), v in model.version_by_label.items() if lb == label]
+    if platform is None and len(same) == 1:
+        return same[0]
+    vkey = slugify(label).replace("-", ".") if platform is None else f"{platform}:{label}"
+    vkey = re.sub(r"[^a-z0-9.:-]", "", vkey) or "unknown"
+    model.versions[vkey] = {"key": vkey, "label": label, "platform": platform, "released_on": None, "patch": None}
+    model.version_by_label[(label, platform)] = vkey
+    R.add("Versions not tied to a patch", f"{where}: version `{label}` matches no patch entity version or alias")
+    return vkey
+
+
+def build_versions(model):
+    for pkey in sorted(model.patch_versions):
+        if pkey not in model.entities:
+            continue
+        pv = model.patch_versions[pkey]
+        labels = list(pv["labels"]) + [(a, None) for a in pv["aliases"]]
+        for label, plat in labels:
+            if (label, plat) in model.version_by_label:
+                continue
+            vkey = (f"{plat}:" if plat else "") + label
+            model.versions[vkey] = {"key": vkey, "label": label, "platform": plat,
+                                    "released_on": pv["released_on"], "patch": pkey}
+            model.version_by_label[(label, plat)] = vkey
+
+
+def load_claims(model, files):
+    for domain in sorted(files):
+        for i, c in enumerate(files[domain]):
+            key = c.get("id")
+            where = f"claims/{domain}.json[{i}] {key}"
+            m = CLAIM_KEY_RE.match(key) if isinstance(key, str) else None
+            if not m:
+                R.add("Rejected rows", f"{where}: id must be `<domain>.<kebab-slug>` in lower case")
+                continue
+            if m.group(1) != domain:
+                R.add("Rejected rows", f"{where}: id prefix is not the file's domain `{domain}`")
+                continue
+            if key in model.claims:
+                R.add("Rejected rows", f"{where}: duplicate claim id")
+                continue
+            text = c.get("text")
+            if not isinstance(text, str) or not text.strip() or len(text.strip()) > 240:
+                R.add("Rejected rows", f"{where}: text missing or over 240 characters")
+                continue
+            bad = [f for f, ok in (("kind", c.get("kind") in model.lookups["claim_kind"]),
+                                   ("status", c.get("status") in model.lookups["claim_status"]),
+                                   ("spoiler", c.get("spoiler") in (0, 1, 2, 3)),
+                                   ("impact", c.get("impact") in (1, 2, 3))) if not ok]
+            if bad:
+                R.add("Rejected rows", f"{where}: invalid {', '.join(f'{f}={c.get(f)!r}' for f in bad)}")
+                continue
+            chapters = set(model.chapter_numbers.values())
+            ch = {}
+            for f in ("chapter_from", "chapter_to"):
+                v = c.get(f)
+                if v is not None and v not in chapters:
+                    R.add("Values not understood", f"{where}: {f} {v!r} is not a known chapter; stored as unknown")
+                    v = None
+                ch[f] = v
+            if ch["chapter_from"] and ch["chapter_to"] and ch["chapter_from"] > ch["chapter_to"]:
+                R.add("Rejected rows", f"{where}: chapter_from is after chapter_to")
+                continue
+            platform = c.get("platform")
+            if platform not in (None, "ps5", "xbox"):
+                R.add("Values not understood", f"{where}: platform {platform!r}; stored as both")
+                platform = None
+            run = run_for(model, domain, c.get("last_checked"), where)
+            if run is None:
+                continue
+            dispute = c.get("dispute")
+            if dispute is not None and not (isinstance(dispute, str) and DISPUTE_KEY_RE.match(dispute)):
+                R.add("Values not understood", f"{where}: dispute key {dispute!r} malformed; dropped")
+                dispute = None
+            if c.get("status") == "disputed" and not dispute:
+                R.add("Rejected rows", f"{where}: disputed without a dispute key")
+                continue
+            if dispute:
+                model.disputes.setdefault(dispute, {"key": dispute})
+            first_seen = c.get("first_seen")
+            if first_seen is not None and not is_date(first_seen):
+                R.add("Values not understood", f"{where}: first_seen {first_seen!r} is not a date")
+                first_seen = None
+            vlabel, vplat = c.get("version"), platform
+            if isinstance(vlabel, dict):
+                vlabel, vplat = vlabel.get("label"), vlabel.get("platform") or platform
+            elif isinstance(vlabel, str) and " " in vlabel.strip() and vlabel.split()[0] in ("ps5", "xbox"):
+                vplat, vlabel = vlabel.split(None, 1)
+            version = version_key(model, vlabel, vplat, where)
+            action = text_or_none(c.get("action"))
+            action_spoiler = c.get("action_spoiler")
+            if action_spoiler is not None and (action is None or action_spoiler not in (0, 1, 2, 3)
+                                               or action_spoiler > c["spoiler"]):
+                R.add("Values not understood", f"{where}: action_spoiler {action_spoiler!r} needs an action and must not exceed spoiler; dropped")
+                action_spoiler = None
+            su_ch = su_m = None
+            su = c.get("spoils_until")
+            if isinstance(su, int) and su in chapters:
+                su_ch = su
+            elif isinstance(su, str) and su.startswith("chapter:"):
+                ref = model.ref(su, f"{where}.spoils_until", "chapter")
+                su_ch = model.chapter_numbers.get(ref)
+            elif isinstance(su, str) and su.startswith("mission:"):
+                su_m = model.ref(su, f"{where}.spoils_until", "mission")
+            elif su is not None:
+                R.add("Values not understood", f"{where}: spoils_until {su!r} is not a chapter or mission")
+            model.claims[key] = {
+                "key": key, "domain": domain, "text": text.strip(), "detail": text_or_none(c.get("detail")),
+                "kind": c["kind"], "status": c["status"], "spoiler": c["spoiler"],
+                "chapter_from": ch["chapter_from"], "chapter_to": ch["chapter_to"], "platform": platform,
+                "impact": c["impact"], "first_seen_on": first_seen, "version": version, "dispute": dispute,
+                "run": run, "action": action, "action_spoiler": action_spoiler,
+                "spoils_until_chapter": su_ch, "spoils_until_mission": su_m,
+            }
+            seen = set()
+            for link in as_list(c.get("sources")):
+                if not isinstance(link, dict):
+                    continue
+                u = norm_url(link.get("url"))
+                if u not in model.sources:
+                    R.add("Bad source references", f"{where}: cites <{u}>, which no sources file defines; link dropped")
+                    continue
+                if u in seen:
+                    R.add("Values not understood", f"{where}: cites <{u}> twice; kept the first")
+                    continue
+                stance, access = link.get("stance"), link.get("access")
+                if stance not in model.lookups["stance"] or access not in model.lookups["access_mode"]:
+                    R.add("Bad source references", f"{where}: link <{u}> stance {stance!r} / access {access!r} invalid; dropped")
+                    continue
+                basis = link.get("basis")
+                if basis is not None and basis not in model.lookups["evidence_basis"]:
+                    R.add("Unknown vocabulary", f"{where}: link <{u}> basis {basis!r} unknown; stored as not recorded")
+                    basis = None
+                seen.add(u)
+                model.claim_sources.append({"claim": key, "url": u, "stance": stance, "access": access,
+                                            "basis": basis, "note": text_or_none(link.get("note")), "run": run})
+            ordinal = 0
+            seen_e = set()
+            for ref in as_list(c.get("entities")):
+                ek = model.ref(ref, where)
+                if ek and ek not in seen_e:
+                    seen_e.add(ek)
+                    ordinal += 1
+                    model.claim_entities.append({"claim": key, "entity": ek, "ordinal": ordinal})
+            for t in as_list(c.get("tags")):
+                if isinstance(t, str) and SLUG_RE.match(t):
+                    model.tags.add(t)
+                    model.claim_tags.append({"claim": key, "tag": t})
+                else:
+                    R.add("Values not understood", f"{where}: tag {t!r} is not kebab case; dropped")
+            seen_a = set()
+            for a in as_list(c.get("audience")):
+                if a == "midgame":
+                    R.count("audience `midgame` dropped from claims")
+                    continue
+                if a not in model.lookups["audience"]:
+                    R.add("Unknown vocabulary", f"{where}: audience {a!r}; dropped")
+                    continue
+                if a not in seen_a:
+                    seen_a.add(a)
+                    model.claim_audiences.append({"claim": key, "audience": a})
+            checked = c.get("last_checked") if is_date(c.get("last_checked")) else model.runs[run]["ended_on"]
+            model.checks[(key, run)] = {"checked_on": checked, "outcome": "initial", "status": c["status"],
+                                        "version": version, "note": None}
+            for pb in as_list(c.get("patched_by")):
+                if isinstance(pb, str):
+                    pb = {"patch": pb, "effect": "invalidates"}
+                if not isinstance(pb, dict):
+                    continue
+                pk = model.ref(pb.get("patch"), f"{where}.patched_by", "patch")
+                eff = pb.get("effect", "invalidates")
+                if pk and eff in model.lookups["patch_effect_kind"]:
+                    model.patch_effects[(key, pk)] = {"effect": eff, "run": run, "note": text_or_none(pb.get("note"))}
+    load_disputes(model)
+
+
+DISPUTE_FIELDS = ("key", "question", "settle_by", "opened_on", "resolved_on", "resolution", "resolved_run")
+
+
+def load_disputes(model):
+    """data/disputes.json (v2): an array of disputes, or {"disputes": [...]}, or an
+    object keyed by dispute key. Claims name their dispute; this file says what it is."""
+    path = DATA / "disputes.json"
+    if not path.exists():
+        return
+    doc = read_json(path, "data/disputes.json")
+    if isinstance(doc, dict) and isinstance(doc.get("disputes"), list):
+        doc = doc["disputes"]
+    elif isinstance(doc, dict):
+        doc = [dict(v, key=v.get("key", k)) for k, v in doc.items() if isinstance(v, dict)]
+    for i, d in enumerate(as_list(doc)):
+        where = f"disputes.json[{i}]"
+        if not isinstance(d, dict) or not isinstance(d.get("key"), str) or not DISPUTE_KEY_RE.match(d["key"]):
+            R.add("Rejected rows", f"{where}: needs a key `dispute.<kebab-slug>`")
+            continue
+        key = d["key"]
+        where += f" {key}"
+        extra = sorted(set(d) - set(DISPUTE_FIELDS))
+        if extra:
+            R.add("Values not understood", f"{where}: unknown fields {extra}; ignored")
+        row = {k: text_or_none(d.get(k)) for k in ("question", "settle_by", "resolution")}
+        for f in ("opened_on", "resolved_on"):
+            v = d.get(f)
+            if v is not None and not is_date(v):
+                R.add("Values not understood", f"{where}: {f} {v!r} is not a date; stored as unknown")
+                v = None
+            row[f] = v
+        rr = d.get("resolved_run")
+        if rr is not None and rr not in model.runs:
+            R.add("Values not understood", f"{where}: resolved_run {rr!r} is not a run; dropped")
+            rr = None
+        row["resolved_run"] = rr
+        if (row["resolved_on"] is None) != (row["resolution"] is None):
+            R.add("Rejected rows", f"{where}: resolved_on and resolution go together (both or neither)")
+            continue
+        if key not in model.disputes:
+            R.add("Values not understood", f"{where}: no claim names this dispute")
+        model.disputes.setdefault(key, {"key": key}).update(row)
+
+
+# ---------------------------------------------------------------------------
+# v2 side files: redirects, relations, guides, checklists
+# ---------------------------------------------------------------------------
+def load_redirects(model):
+    """data/redirects.json: {"entities": [{old, new, retired_on, reason}], "claims": [...]}.
+    Loaded before anything resolves a reference, so retired keys keep working."""
+    path = DATA / "redirects.json"
+    if not path.exists():
+        return
+    doc = read_json(path, "data/redirects.json") or {}
+    for kind, target, pattern in (("entities", model.entity_redirects, ENTITY_KEY_RE),
+                                  ("claims", model.claim_redirects, CLAIM_KEY_RE)):
+        for i, r in enumerate(as_list(doc.get(kind))):
+            where = f"redirects.json {kind}[{i}]"
+            if not isinstance(r, dict) or not all(isinstance(r.get(f), str) for f in ("old", "new")):
+                R.add("Rejected rows", f"{where}: needs old and new keys")
+                continue
+            if not pattern.match(r["new"]) or not is_date(r.get("retired_on")):
+                R.add("Rejected rows", f"{where}: `{r['new']}` is not a valid key or retired_on is not a date")
+                continue
+            if r["old"] in target:
+                R.add("Rejected rows", f"{where}: `{r['old']}` is redirected twice")
+                continue
+            target[r["old"]] = {"new": r["new"], "retired_on": r["retired_on"], "reason": text_or_none(r.get("reason"))}
+    # follow chains (a -> b -> c) so every redirect points at a live key
+    for target in (model.entity_redirects, model.claim_redirects):
+        for old in sorted(target):
+            seen, new = {old}, target[old]["new"]
+            while new in target and new not in seen:
+                seen.add(new)
+                new = target[new]["new"]
+            target[old]["new"] = new
+
+
+def check_redirect_targets(model):
+    for old, r in sorted(model.entity_redirects.items()):
+        if r["new"] not in model.entities or model.entities[r["new"]].get("stub"):
+            R.add("Fatal", f"redirect `{old}` points at `{r['new']}`, which no entities file defines")
+    for old, r in sorted(model.claim_redirects.items()):
+        if r["new"] not in model.claims:
+            R.add("Fatal", f"redirect `{old}` points at claim `{r['new']}`, which does not exist")
+
+
+def load_relations(model):
+    """data/relations.json: [{from, relation, to, claim?, note?}]: edges no attr expresses."""
+    path = DATA / "relations.json"
+    if not path.exists():
+        return
+    for i, r in enumerate(as_list(read_json(path, "data/relations.json"))):
+        where = f"relations.json[{i}]"
+        if not isinstance(r, dict):
+            R.add("Rejected rows", f"{where}: not an object")
+            continue
+        extra = sorted(set(r) - {"from", "relation", "to", "claim", "note"})
+        if extra:
+            R.add("Values not understood", f"{where}: unknown fields {extra}; ignored")
+        rel = r.get("relation")
+        if rel not in model.lookups["relation_type"]:
+            R.add("Rejected rows", f"{where}: relation {rel!r} is not a relation type")
+            continue
+        frm = model.ref(r.get("from"), f"{where}.from")
+        to = model.ref(r.get("to"), f"{where}.to")
+        claim = model.claim_ref(r.get("claim"), f"{where}.claim") if r.get("claim") is not None else None
+        model.relate(frm, rel, to, where, claim=claim, note=text_or_none(r.get("note")))
+
+
+INLINE_RE = re.compile(r"\[\[([a-z]+):([^\]|]*)(?:\|([^\]]*))?\]\]")
+GUIDE_FIELDS = {"key", "title", "summary", "spoiler", "chapter_from", "chapter_to", "audiences", "state",
+                "updated_on", "sections"}
+CHECKLIST_FIELDS = {"key", "title", "summary", "spoiler", "chapter_from", "chapter_to", "state", "updated_on", "items"}
+ITEM_FIELDS = {"key", "label", "entity", "claim", "cutoff", "missable", "chapter", "spoiler", "platform", "note", "group"}
+
+
+def curated_header(model, doc, where, fields, kind):
+    """Shared validation of a guide or checklist header; returns a row dict or None."""
+    extra = sorted(set(doc) - fields)
+    if extra:
+        R.add("Values not understood", f"{where}: unknown fields {extra}; ignored")
+    key = doc.get("key")
+    if not (isinstance(key, str) and SLUG_RE.match(key)):
+        R.add("Fatal", f"{where}: key {key!r} must be kebab case")
+        return None
+    if not text_or_none(doc.get("title")):
+        R.add("Fatal", f"{where}: title missing")
+        return None
+    if doc.get("spoiler") not in (0, 1, 2, 3):
+        R.add("Fatal", f"{where}: spoiler must be 0 to 3")
+        return None
+    state = doc.get("state", "draft")
+    if state not in ("draft", "published"):
+        R.add("Fatal", f"{where}: state {state!r} must be draft or published")
+        return None
+    if not is_date(doc.get("updated_on")):
+        R.add("Fatal", f"{where}: updated_on must be a YYYY-MM-DD date")
+        return None
+    chapters = set(model.chapter_numbers.values())
+    ch = {}
+    for f in ("chapter_from", "chapter_to"):
+        v = doc.get(f)
+        if v is not None and v not in chapters:
+            R.add("Values not understood", f"{where}: {f} {v!r} is not a known chapter; stored as unknown")
+            v = None
+        ch[f] = v
+    if ch["chapter_from"] and ch["chapter_to"] and ch["chapter_from"] > ch["chapter_to"]:
+        R.add("Fatal", f"{where}: chapter_from is after chapter_to")
+        return None
+    return {"key": key, "title": text_or_none(doc["title"]), "summary": text_or_none(doc.get("summary")),
+            "spoiler": doc["spoiler"], "chapter_from": ch["chapter_from"], "chapter_to": ch["chapter_to"],
+            "state": state, "updated_on": doc["updated_on"]}
+
+
+def check_inline_links(model, text, where, guide):
+    """[[claim:<key>]], [[entity:<key>]] and [[entity:<key>|label]] in prose must resolve.
+    Unresolved is fatal in a published guide and reported in a draft."""
+    sec = "Fatal" if guide["state"] == "published" else "Unresolved links in draft guides"
+    for m in INLINE_RE.finditer(text):
+        kind, key = m.group(1), m.group(2).strip()
+        if kind == "claim":
+            if key in model.claim_redirects:
+                R.add("References to retired keys", f"{where}: [[claim:{key}]] is retired; link to `{model.claim_redirects[key]['new']}`")
+                key = model.claim_redirects[key]["new"]
+            if key not in model.claims:
+                R.add(sec, f"{where}: [[claim:{key}]] does not resolve")
+            elif model.claims[key]["spoiler"] > guide["spoiler"]:
+                R.add("Guide links above the spoiler ceiling", f"{where}: [[claim:{key}]] is spoiler {model.claims[key]['spoiler']}, guide ceiling {guide['spoiler']}")
+        elif kind == "entity":
+            if key in model.entity_redirects:
+                R.add("References to retired keys", f"{where}: [[entity:{key}]] is retired; link to `{model.entity_redirects[key]['new']}`")
+                key = model.entity_redirects[key]["new"]
+            e = model.entities.get(key)
+            if e is None or e.get("stub"):
+                R.add(sec, f"{where}: [[entity:{key}]] " + ("is only a stub" if e else "does not resolve"))
+            elif e["spoiler"] > guide["spoiler"]:
+                R.add("Guide links above the spoiler ceiling", f"{where}: [[entity:{key}]] is spoiler {e['spoiler']}, guide ceiling {guide['spoiler']}")
+        else:
+            R.add(sec, f"{where}: [[{kind}:…]] is not a link kind (claim or entity)")
+    stray = INLINE_RE.sub("", text)
+    if "[[" in stray or "]]" in stray:
+        R.add(sec, f"{where}: unbalanced or malformed [[…]] link")
+
+
+def load_checklists(model):
+    for path in sorted((DATA / "checklists").glob("*.json")) if (DATA / "checklists").exists() else []:
+        rel = f"checklists/{path.name}"
+        doc = read_json(path, f"data/{rel}")
+        if not isinstance(doc, dict):
+            R.add("Fatal", f"{rel}: top level must be an object")
+            continue
+        row = curated_header(model, doc, rel, CHECKLIST_FIELDS, "checklist")
+        if row is None:
+            continue
+        if row["key"] != path.stem:
+            R.add("Values not understood", f"{rel}: key `{row['key']}` differs from the file name")
+        if row["key"] in model.checklists:
+            R.add("Fatal", f"{rel}: checklist `{row['key']}` defined twice")
+            continue
+        items, seen = [], set()
+        for i, it in enumerate(as_list(doc.get("items"))):
+            w = f"{rel} items[{i}]"
+            if not isinstance(it, dict):
+                R.add("Fatal", f"{w}: not an object")
+                continue
+            extra = sorted(set(it) - ITEM_FIELDS)
+            if extra:
+                R.add("Values not understood", f"{w}: unknown fields {extra}; ignored")
+            ik = it.get("key")
+            if not (isinstance(ik, str) and SLUG_RE.match(ik)):
+                R.add("Fatal", f"{w}: item key {ik!r} must be kebab case (it is public identity: {row['key']}/<item>)")
+                continue
+            if ik in seen:
+                R.add("Fatal", f"{w}: item key `{ik}` repeats in this checklist")
+                continue
+            seen.add(ik)
+            w = f"{rel} {row['key']}/{ik}"
+            ent = model.ref(it["entity"], f"{w}.entity") if it.get("entity") is not None else None
+            claim = model.claim_ref(it["claim"], f"{w}.claim") if it.get("claim") is not None else None
+            label = text_or_none(it.get("label"))
+            if not (label or ent or claim):
+                R.add("Fatal", f"{w}: needs at least one of label, entity or claim (that resolves)")
+                continue
+            cutoff = model.ref(it["cutoff"], f"{w}.cutoff", "mission") if it.get("cutoff") is not None else None
+            chapter = it.get("chapter")
+            if chapter is not None and chapter not in set(model.chapter_numbers.values()):
+                R.add("Values not understood", f"{w}: chapter {chapter!r} unknown; stored as unknown")
+                chapter = None
+            sp = it.get("spoiler")
+            if sp is not None and sp not in (0, 1, 2, 3):
+                R.add("Values not understood", f"{w}: spoiler {sp!r} invalid; stored as unknown")
+                sp = None
+            plat = it.get("platform")
+            if plat not in (None, "ps5", "xbox"):
+                R.add("Values not understood", f"{w}: platform {plat!r}; stored as both")
+                plat = None
+            items.append({"key": ik, "label": label, "entity": ent, "claim": claim, "cutoff": cutoff,
+                          "missable": as_bool(it.get("missable"), f"{w}.missable"), "chapter": chapter,
+                          "spoiler": sp, "platform": plat, "note": text_or_none(it.get("note")),
+                          "group": text_or_none(it.get("group"))})
+        row["items"] = items
+        model.checklists[row["key"]] = row
+
+
+def load_guides(model):
+    for path in sorted((DATA / "guides").glob("*.json")) if (DATA / "guides").exists() else []:
+        rel = f"guides/{path.name}"
+        doc = read_json(path, f"data/{rel}")
+        if not isinstance(doc, dict):
+            R.add("Fatal", f"{rel}: top level must be an object")
+            continue
+        g = curated_header(model, doc, rel, GUIDE_FIELDS, "guide")
+        if g is None:
+            continue
+        if g["key"] != path.stem:
+            R.add("Values not understood", f"{rel}: key `{g['key']}` differs from the file name")
+        if g["key"] in model.guides:
+            R.add("Fatal", f"{rel}: guide `{g['key']}` defined twice")
+            continue
+        published = g["state"] == "published"
+        miss = "Fatal" if published else "Unresolved links in draft guides"
+        g["audiences"] = []
+        for a in as_list(doc.get("audiences")):
+            if a in model.lookups["audience"] and a not in g["audiences"]:
+                g["audiences"].append(a)
+            elif a not in model.lookups["audience"]:
+                R.add("Unknown vocabulary", f"{rel}: audience {a!r}; dropped")
+        sections, seen = [], set()
+        for si, s in enumerate(as_list(doc.get("sections"))):
+            w = f"{rel} sections[{si}]"
+            if not isinstance(s, dict) or not (isinstance(s.get("key"), str) and SLUG_RE.match(s["key"])):
+                R.add("Fatal", f"{w}: needs a kebab-case key")
+                continue
+            if s["key"] in seen:
+                R.add("Fatal", f"{w}: section key `{s['key']}` repeats")
+                continue
+            seen.add(s["key"])
+            w = f"{rel}#{s['key']}"
+            heading = text_or_none(s.get("heading"))
+            if not heading:
+                R.add("Fatal", f"{w}: heading missing")
+                continue
+            blocks = []
+            for bi, b in enumerate(as_list(s.get("blocks"))):
+                bw = f"{w} block {bi + 1}"
+                if not isinstance(b, dict):
+                    R.add("Fatal", f"{bw}: not an object")
+                    continue
+                kinds = [k for k in ("claim", "entity", "checklist") if b.get(k) is not None]
+                prose = text_or_none(b.get("prose"))
+                extra = sorted(set(b) - {"prose", "claim", "entity", "checklist"})
+                if extra:
+                    R.add("Values not understood", f"{bw}: unknown fields {extra}; ignored")
+                if len(kinds) > 1 or (not kinds and not prose):
+                    R.add("Fatal", f"{bw}: a block is prose, or one claim, entity or checklist (with optional prose)")
+                    continue
+                if prose:
+                    check_inline_links(model, prose, bw, g)
+                blk = {"kind": kinds[0] if kinds else "prose", "prose": prose, "claim": None, "entity": None, "checklist": None}
+                if blk["kind"] == "claim":
+                    blk["claim"] = model.claim_ref(b["claim"], bw)
+                    if blk["claim"] is None:
+                        R.add(miss, f"{bw}: claim {b['claim']!r} does not resolve")
+                        continue
+                elif blk["kind"] == "entity":
+                    blk["entity"] = model.ref(b["entity"], bw)
+                    if blk["entity"] is None:
+                        R.add(miss, f"{bw}: entity {b['entity']!r} is not a valid key")
+                        continue
+                elif blk["kind"] == "checklist":
+                    if b["checklist"] not in model.checklists:
+                        R.add(miss, f"{bw}: checklist {b['checklist']!r} does not exist")
+                        continue
+                    blk["checklist"] = b["checklist"]
+                blocks.append(blk)
+            sections.append({"key": s["key"], "heading": heading, "blocks": blocks})
+        g["sections"] = sections
+        model.guides[g["key"]] = g
+
+
+# ---------------------------------------------------------------------------
+# Editor review lists (warnings): shapes and dates, slugs, vanished keys
+# ---------------------------------------------------------------------------
+REDDIT_POST_RES = [
+    re.compile(r"^https://(www\.|old\.|new\.)?reddit\.com/r/[A-Za-z0-9_]{2,21}/comments/[a-z0-9]{4,9}(/[^/?#\s]+(/[a-z0-9]{4,9})?)?$"),
+    re.compile(r"^https://(www\.)?reddit\.com/comments/[a-z0-9]{4,9}(/[^/?#\s]+)?$"),
+    re.compile(r"^https://redd\.it/[a-z0-9]{4,9}$"),
+    re.compile(r"^https://(www\.)?reddit\.com/r/[A-Za-z0-9_]{2,21}/s/[A-Za-z0-9]{6,16}$"),
+]
+
+
+def check_sources(model):
+    """Reddit URL shapes (D-009 relays are copied by hand, so typos happen) and
+    community posts dated before the game existed. Listed, never changed."""
+    for url in sorted(model.sources):
+        s = model.sources[url]
+        host = (urlsplit(url).hostname or "").lower()
+        if host == "redd.it" or host.endswith("reddit.com"):
+            if not any(r.match(url) for r in REDDIT_POST_RES):
+                why = ("a subreddit, not a post" if re.match(r"^https://(www\.)?reddit\.com/r/[^/]+$", url)
+                       else "has a query string or fragment" if ("?" in url or "#" in url)
+                       else "not /r/<sub>/comments/<id>/<slug> or a short form")
+                R.add("Reddit URLs to check", f"<{url}>: {why}")
+        if s["community_key"] and s["published_on"] and s["published_on"] < GAME_RELEASE:
+            R.add("Community posts dated before release", f"<{url}> ({s['community_key']}): published {s['published_on']}, "
+                  f"before the game's release on {GAME_RELEASE}; check the date or the page")
+
+
+def outcome_words(key):
+    return sorted(set(re.split(r"[.:-]", key)) & OUTCOME_WORDS)
+
+
+def check_slugs(model):
+    """Keys are public and printed in URLs; a spoilery one gives the plot away
+    in a link preview. Re-slug with a redirect; never renamed by the build."""
+    for k in sorted(model.claims):
+        c = model.claims[k]
+        words = outcome_words(k.split(".", 1)[1])
+        if c["spoiler"] >= 2 and words:
+            R.add("Spoilery slugs to review", f"claim `{k}` (spoiler {c['spoiler']}): {', '.join(words)}")
+    for k in sorted(model.entities):
+        e = model.entities[k]
+        words = outcome_words(k.split(":", 1)[1])
+        if e["spoiler"] >= 3 and words:
+            R.add("Spoilery slugs to review", f"entity `{k}` (spoiler {e['spoiler']}): {', '.join(words)}")
+
+
+def read_previous_keys():
+    """Public keys in the js/kb.js about to be replaced: {kind: set(keys)}."""
+    if not KB_JS.exists():
+        return None
+    text = KB_JS.read_text(encoding="utf-8")
+    start, end = text.find("window.VCA_KB = "), text.rstrip().rfind(";")
+    try:
+        kb = json.loads(text[start + len("window.VCA_KB = "):end])
+    except (ValueError, json.JSONDecodeError):
+        R.add("Public keys that vanished without a redirect", "js/kb.js could not be read; vanished keys not checked")
+        return None
+    tables = kb.get("tables", {})
+
+    def col(table, name):
+        t = tables.get(table)
+        if not t or name not in t["cols"]:
+            return []
+        i = t["cols"].index(name)
+        return [r[i] for r in t["rows"]]
+
+    out = {"claim": set(col("claim", "key")), "entity": set(col("entity", "key")),
+           "guide": set(col("guide", "key")), "checklist": set(col("checklist", "key")),
+           "source": set(col("source", "key"))}
+    cl = dict(zip(col("checklist", "checklist_id"), col("checklist", "key")))
+    out["checklist item"] = {f"{cl.get(c)}/{k}" for c, k in zip(col("checklist_item", "checklist_id"), col("checklist_item", "key"))}
+    return out
+
+
+def check_vanished_keys(prev, db):
+    if prev is None:
+        return 0
+    now = {"claim": {r[0] for r in db.execute("SELECT key FROM claim")},
+           "entity": {r[0] for r in db.execute("SELECT key FROM entity")},
+           "guide": {r[0] for r in db.execute("SELECT key FROM guide")},
+           "checklist": {r[0] for r in db.execute("SELECT key FROM checklist")},
+           "source": {r[0] for r in db.execute("SELECT key FROM source")},
+           "checklist item": {r[0] for r in db.execute("SELECT cl.key || '/' || ci.key FROM checklist_item AS ci "
+                                                       "JOIN checklist AS cl ON cl.checklist_id = ci.checklist_id")}}
+    redirected = {"entity": {r[0] for r in db.execute("SELECT old_key FROM entity_redirect")},
+                  "claim": {r[0] for r in db.execute("SELECT old_key FROM claim_redirect")}}
+    n = 0
+    for kind in ("claim", "entity", "guide", "checklist", "checklist item", "source"):
+        for k in sorted(prev[kind] - now[kind] - redirected.get(kind, set())):
+            n += kind != "source"
+            R.add("Public keys that vanished without a redirect", f"{kind} `{k}`"
+                  + (" (sources have no redirects yet)" if kind == "source" else ""))
+    return n
+
+
+def load_run_files(model):
+    """data/runs/<key>.json: re-check ledgers (tools/README.md, section 'Re-check runs')."""
+    for rkey in sorted(model.runs):
+        doc = model.runs[rkey].get("doc")
+        if not doc:
+            continue
+        w = f"runs/{rkey}.json"
+        for i, ch in enumerate(as_list(doc.get("checks"))):
+            ck = ch.get("claim") if isinstance(ch, dict) else None
+            if ck not in model.claims:
+                R.add("Bad run records", f"{w} checks[{i}]: unknown claim {ck!r}")
+                continue
+            if ch.get("outcome") not in model.lookups["check_outcome"] or ch.get("status") not in model.lookups["claim_status"]:
+                R.add("Bad run records", f"{w} checks[{i}]: outcome/status invalid")
+                continue
+            vk = version_key(model, ch.get("version"), model.claims[ck]["platform"], f"{w} checks[{i}]") if ch.get("version") else None
+            model.checks[(ck, rkey)] = {"checked_on": ch.get("checked_on") if is_date(ch.get("checked_on")) else model.runs[rkey]["ended_on"],
+                                        "outcome": ch["outcome"], "status": ch["status"], "version": vk,
+                                        "note": text_or_none(ch.get("note"))}
+        for i, r in enumerate(as_list(doc.get("retrievals"))):
+            u = norm_url(r.get("url")) if isinstance(r, dict) else None
+            if u not in model.sources:
+                R.add("Bad run records", f"{w} retrievals[{i}]: unknown source {u!r}")
+                continue
+            on = r.get("retrieved_on") if is_date(r.get("retrieved_on")) else model.runs[rkey]["ended_on"]
+            model.retrievals[(u, rkey)] = {"retrieved_on": on, "access": r.get("access", "read"),
+                                           "outcome": r.get("outcome", "ok"), "note": text_or_none(r.get("note"))}
+            if isinstance(r.get("score"), int) or isinstance(r.get("comments"), int):
+                model.metrics[(u, on)] = {"run": rkey, "score": r.get("score"), "comment_count": r.get("comments")}
+        for i, pe in enumerate(as_list(doc.get("patch_effects"))):
+            ck = pe.get("claim") if isinstance(pe, dict) else None
+            pk = model.ref(pe.get("patch"), f"{w} patch_effects[{i}]", "patch") if ck in model.claims else None
+            if pk and pe.get("effect") in model.lookups["patch_effect_kind"]:
+                model.patch_effects[(ck, pk)] = {"effect": pe["effect"], "run": rkey, "note": text_or_none(pe.get("note"))}
+            else:
+                R.add("Bad run records", f"{w} patch_effects[{i}]: unknown claim, patch or effect")
+
+
+# ---------------------------------------------------------------------------
+# Writing the database
+# ---------------------------------------------------------------------------
+class Writer:
+    def __init__(self, db):
+        self.db = db
+        self.rejected = 0
+
+    def ins(self, table, row, what):
+        cols = list(row)
+        try:
+            self.db.execute(f'INSERT INTO "{table}" ({", ".join(cols)}) VALUES ({", ".join("?" * len(cols))})',
+                            [row[c] for c in cols])
+            return True
+        except sqlite3.Error as e:
+            self.rejected += 1
+            R.add("Rejected rows", f"{table} {what}: {e}")
+            return False
+
+
+def seed_vocab(db, vocab):
+    for table, values in (vocab.get("lookups") or {}).items():
+        existing = {r[0] for r in db.execute(f'SELECT code FROM "{table}"')}
+        nxt = (db.execute(f'SELECT COALESCE(MAX(sort_order), 0) FROM "{table}"').fetchone()[0]) + 1
+        for code, label in values.items():
+            if code in existing:
+                continue
+            db.execute(f'INSERT INTO "{table}" (code, label, sort_order) VALUES (?, ?, ?)', (code, label, nxt))
+            nxt += 1
+    for i, fa in enumerate(vocab.get("fact_attribute") or [], 1):
+        db.execute("INSERT INTO fact_attribute (code, label, sort_order, note, entity_type, value_type, unit) "
+                   "VALUES (?, ?, ?, ?, ?, ?, ?)", (fa["code"], fa["label"], i, fa.get("note"),
+                                                    fa.get("entity_type"), fa["value_type"], fa.get("unit")))
+
+
+def write_db(model, db):
+    W = Writer(db)
+    ids = {}
+
+    def assign(name, keys):
+        ids[name] = {k: i for i, k in enumerate(sorted(keys), 1)}
+        return ids[name]
+
+    for i, d in enumerate(sorted(model.domains), 1):
+        W.ins("domain", {"code": d, "label": model.vocab.get("domains", {}).get(d, d.replace("-", " ").capitalize()),
+                         "sort_order": i}, d)
+    run_id = assign("run", model.runs)
+    for k, r in model.runs.items():
+        W.ins("research_run", {"run_id": run_id[k], "key": k, "kind": r["kind"], "started_on": r["started_on"],
+                               "ended_on": r["ended_on"], "model": r["model"], "note": r["note"]}, k)
+        for d in sorted(model.run_domains[k]):
+            if d in model.domains:
+                W.ins("run_domain", {"run_id": run_id[k], "domain": d}, f"{k}/{d}")
+    tiers = model.vocab.get("publisher_tier", {})
+    pub_keys = {}
+    for name in model.publishers:
+        k = slugify(name) or "publisher"
+        while k in pub_keys.values():
+            k += "-x"
+        pub_keys[name] = k
+    pub_id = {name: i for i, name in enumerate(sorted(model.publishers, key=lambda n: pub_keys[n]), 1)}
+    for name in model.publishers:
+        site = sorted(model.publishers[name]["hosts"].items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        W.ins("publisher", {"publisher_id": pub_id[name], "key": pub_keys[name], "name": name,
+                            "default_tier": tiers.get(name), "site": site or None}, name)
+    com_id = assign("community", model.communities)
+    for k, c in model.communities.items():
+        W.ins("community", {"community_id": com_id[k], "key": k, "platform": c["platform"], "name": c["name"]}, k)
+    src_id = assign("source", model.sources)
+    for u, s in model.sources.items():
+        W.ins("source", {"source_id": src_id[u], "url": u, "key": s["key"], "title": s["title"],
+                         "publisher_id": pub_id[s["publisher"]], "kind": s["kind"], "tier": s["tier"],
+                         "author": s["author"], "published_on": s["published_on"],
+                         "community_id": com_id.get(s["community_key"]), "copy_of_source_id": src_id.get(s["copy_of"]),
+                         "note": s["note"]}, u)
+    for (u, rk), r in model.retrievals.items():
+        W.ins("source_retrieval", {"source_id": src_id[u], "run_id": run_id[rk], "retrieved_on": r["retrieved_on"],
+                                   "access": r["access"], "outcome": r["outcome"], "note": r.get("note")}, u)
+    for (u, on), m in model.metrics.items():
+        if m["score"] is None and m["comment_count"] is None:
+            continue
+        W.ins("source_metric", {"source_id": src_id[u], "observed_on": on, "run_id": run_id[m["run"]],
+                                "score": m["score"], "comment_count": m["comment_count"]}, u)
+    # entities
+    ent_id = assign("entity", model.entities)
+    for k, e in model.entities.items():
+        stub = e.get("stub", False)
+        ch = e["chapter"] if e["chapter"] in set(model.chapter_numbers.values()) else None
+        if e["chapter"] is not None and ch is None:
+            R.add("Values not understood", f"`{k}`: chapter {e['chapter']!r} is not a known chapter; stored as unknown")
+        W.ins("entity", {"entity_id": ent_id[k], "key": k, "entity_type": e["type"], "name": e["name"],
+                         "summary": e["summary"], "spoiler": e["spoiler"], "chapter_number": ch,
+                         "domain": e["domain"], "is_stub": int(stub)}, k)
+        for a in e["aliases"]:
+            W.ins("entity_alias", {"entity_id": ent_id[k], "alias": a, "kind": "alternate"}, f"{k} alias {a!r}")
+        for u in e["sources"]:
+            if u in src_id:
+                W.ins("entity_source", {"entity_id": ent_id[k], "source_id": src_id[u]}, f"{k} <{u}>")
+            else:
+                R.add("Bad source references", f"`{k}` cites <{u}>, which no sources file defines; dropped")
+    ref_cols = {"ends_with_mission_id", "giver_id", "parent_region_id", "region_id", "base_weapon_id", "set_id",
+                "location_id"}
+    for k, (table, cols) in model.subtype.items():
+        row = {"entity_id": ent_id[k]}
+        for c, v in cols.items():
+            row[c] = ent_id.get(v) if c in ref_cols and v is not None else v
+        W.ins(table, row, k)
+    child_keys = {"location_service": ("location", "location_id"), "app_function": ("app", "app_id"),
+                  "entity_level": ("entity", "entity_id"), "activity_reward": ("activity", "activity_id"),
+                  "setting_option": ("setting", "setting_id"), "setting_recommendation": ("setting", "setting_id"),
+                  "control_binding": ("control", "control_id"), "cheat_input": ("cheat", "cheat_id"),
+                  "patch_highlight": ("patch", "patch_id")}
+    claim_id = assign("claim", model.claims)
+    for table in sorted(model.children):
+        rows = model.children[table]
+        fk, col = child_keys[table]
+        if table in ("control_binding", "cheat_input"):
+            rows = sorted(rows, key=lambda r: (r[fk], r["platform"] or ""))
+            for i, r in enumerate(rows, 1):
+                r[f"{table}_id"] = i
+        for r in rows:
+            row = {col: ent_id[r[fk]]}
+            row.update({c: v for c, v in r.items() if c not in (fk, "claim")})
+            if table == "setting_recommendation":
+                ck = model.claim_ref(r.get("claim"), f"setting recommendation on `{r[fk]}`")
+                row["claim_id"] = claim_id.get(ck)
+            W.ins(table, row, r[fk])
+    for (frm, rel, to), ed in model.relations.items():
+        if frm not in ent_id or to not in ent_id:
+            continue
+        ft, tt = model.entities[frm]["type"], model.entities[to]["type"]
+        if not any(r == rel and f in (None, ft) and t in (None, tt) for r, f, t in model.relation_rules):
+            R.add("Relations not allowed", f"`{frm}` {rel} `{to}` ({ft} to {tt}) is not in relation_rule; dropped")
+            continue
+        W.ins("entity_relation", {"from_entity_id": ent_id[frm], "relation_type": rel, "to_entity_id": ent_id[to],
+                                  "claim_id": claim_id.get(ed["claim"]), "note": ed["note"]}, f"{frm} {rel} {to}")
+    for k, m in model.missable.items():
+        ck = model.claim_ref(m["claim"], f"`{k}`.missable.claim")
+        W.ins("missable", {"entity_id": ent_id[k], "recovery": m["recovery"], "recover_how": m["recover_how"],
+                           "stakes": m["stakes"], "replaceable_by": m["replaceable_by"],
+                           "claim_id": claim_id.get(ck), "note": m.get("note")}, k)
+    for (k, a), f in model.facts.items():
+        W.ins("entity_fact", {"entity_id": ent_id[k], "attribute": a, "value_text": f.get("value_text"),
+                              "value_number": f.get("value_number")}, f"{k}.{a}")
+    # versions (sequence: by release date, unknown dates last, then label)
+    vers = sorted(model.versions.values(), key=lambda v: (v["released_on"] is None, v["released_on"] or "", v["label"], v["key"]))
+    ver_id = assign("version", model.versions)
+    for seq, v in enumerate(vers, 1):
+        W.ins("game_version", {"version_id": ver_id[v["key"]], "key": v["key"], "label": v["label"],
+                               "platform": v["platform"], "released_on": v["released_on"], "sequence": seq,
+                               "patch_id": ent_id.get(v["patch"])}, v["key"])
+    # disputes, claims and their links
+    dis_id = assign("dispute", model.disputes)
+    for k, d in model.disputes.items():
+        W.ins("dispute", {"dispute_id": dis_id[k], "key": k, "question": d.get("question"), "settle_by": d.get("settle_by"),
+                          "opened_on": d.get("opened_on"), "resolved_on": d.get("resolved_on"),
+                          "resolution": d.get("resolution"), "resolved_run_id": run_id.get(d.get("resolved_run"))}, k)
+    ok_claims = set()
+    for k, c in model.claims.items():
+        if W.ins("claim", {"claim_id": claim_id[k], "key": k, "domain": c["domain"], "text": c["text"], "detail": c["detail"],
+                           "kind": c["kind"], "status": c["status"], "spoiler": c["spoiler"],
+                           "chapter_from": c["chapter_from"], "chapter_to": c["chapter_to"], "platform": c["platform"],
+                           "impact": c["impact"], "first_seen_on": c["first_seen_on"],
+                           "observed_version_id": ver_id.get(c["version"]), "dispute_id": dis_id.get(c["dispute"]),
+                           "origin_run_id": run_id[c["run"]], "action": c["action"], "action_spoiler": c["action_spoiler"],
+                           "spoils_until_chapter": c["spoils_until_chapter"],
+                           "spoils_until_mission_id": ent_id.get(c["spoils_until_mission"])}, k):
+            ok_claims.add(k)
+    for cs in model.claim_sources:
+        if cs["claim"] in ok_claims:
+            W.ins("claim_source", {"claim_id": claim_id[cs["claim"]], "source_id": src_id[cs["url"]], "stance": cs["stance"],
+                                   "access": cs["access"], "basis": cs["basis"], "note": cs["note"],
+                                   "run_id": run_id[cs["run"]]}, cs["claim"])
+    for ce in model.claim_entities:
+        if ce["claim"] in ok_claims and ce["entity"] in ent_id:
+            W.ins("claim_entity", {"claim_id": claim_id[ce["claim"]], "entity_id": ent_id[ce["entity"]],
+                                   "ordinal": ce["ordinal"]}, ce["claim"])
+    tag_id = assign("tag", model.tags)
+    for t in model.tags:
+        W.ins("tag", {"tag_id": tag_id[t], "key": t, "label": t.replace("-", " ")}, t)
+    seen = set()
+    for ct in model.claim_tags:
+        if ct["claim"] in ok_claims and (ct["claim"], ct["tag"]) not in seen:
+            seen.add((ct["claim"], ct["tag"]))
+            W.ins("claim_tag", {"claim_id": claim_id[ct["claim"]], "tag_id": tag_id[ct["tag"]]}, ct["claim"])
+    for ca in model.claim_audiences:
+        if ca["claim"] in ok_claims:
+            W.ins("claim_audience", {"claim_id": claim_id[ca["claim"]], "audience": ca["audience"]}, ca["claim"])
+    for (ck, rk), ch in model.checks.items():
+        if ck in ok_claims:
+            W.ins("claim_check", {"claim_id": claim_id[ck], "run_id": run_id[rk], "checked_on": ch["checked_on"],
+                                  "outcome": ch["outcome"], "status": ch["status"], "version_id": ver_id.get(ch["version"]),
+                                  "note": ch["note"]}, f"{ck} @ {rk}")
+    for (ck, pk), pe in model.patch_effects.items():
+        if ck in ok_claims and pk in ent_id:
+            W.ins("claim_patch_effect", {"claim_id": claim_id[ck], "patch_id": ent_id[pk], "effect": pe["effect"],
+                                         "run_id": run_id[pe["run"]], "note": pe["note"]}, f"{ck} {pk}")
+    # redirects
+    for old, r in sorted(model.entity_redirects.items()):
+        if r["new"] in ent_id:
+            W.ins("entity_redirect", {"old_key": old, "entity_id": ent_id[r["new"]], "retired_on": r["retired_on"],
+                                      "reason": r["reason"]}, old)
+    for old, r in sorted(model.claim_redirects.items()):
+        if r["new"] in claim_id:
+            W.ins("claim_redirect", {"old_key": old, "claim_id": claim_id[r["new"]], "retired_on": r["retired_on"],
+                                     "reason": r["reason"]}, old)
+    # checklists, then guides (a guide block can embed a checklist)
+    cl_id = assign("checklist", model.checklists)
+    item_keys = sorted((ck, it["key"]) for ck, cl in model.checklists.items() for it in cl["items"])
+    item_id = {k: i for i, k in enumerate(item_keys, 1)}
+    for ck in sorted(model.checklists):
+        cl = model.checklists[ck]
+        W.ins("checklist", {"checklist_id": cl_id[ck], **{c: cl[c] for c in ("key", "title", "summary", "spoiler",
+              "chapter_from", "chapter_to", "state", "updated_on")}}, ck)
+        for n, it in enumerate(cl["items"], 1):
+            W.ins("checklist_item", {"item_id": item_id[(ck, it["key"])], "checklist_id": cl_id[ck], "key": it["key"],
+                                     "ordinal": n, "label": it["label"], "entity_id": ent_id.get(it["entity"]),
+                                     "claim_id": claim_id.get(it["claim"]), "cutoff_mission_id": ent_id.get(it["cutoff"]),
+                                     "is_missable": it["missable"], "chapter_number": it["chapter"],
+                                     "spoiler": it["spoiler"], "platform": it["platform"], "note": it["note"],
+                                     "group_label": it["group"]},
+                  f"{ck}/{it['key']}")
+    g_id = assign("guide", model.guides)
+    sec_keys = sorted((gk, s["key"]) for gk, g in model.guides.items() for s in g["sections"])
+    sec_id = {k: i for i, k in enumerate(sec_keys, 1)}
+    block_no = 0
+    for gk in sorted(model.guides):
+        g = model.guides[gk]
+        W.ins("guide", {"guide_id": g_id[gk], **{c: g[c] for c in ("key", "title", "summary", "spoiler",
+              "chapter_from", "chapter_to", "state", "updated_on")}}, gk)
+        for a in g["audiences"]:
+            W.ins("guide_audience", {"guide_id": g_id[gk], "audience": a}, gk)
+        for n, s in enumerate(g["sections"], 1):
+            sid = sec_id[(gk, s["key"])]
+            W.ins("guide_section", {"section_id": sid, "guide_id": g_id[gk], "key": s["key"], "ordinal": n,
+                                    "heading": s["heading"]}, f"{gk}#{s['key']}")
+            for bn, b in enumerate(s["blocks"], 1):
+                block_no += 1
+                W.ins("guide_block", {"block_id": block_no, "section_id": sid, "ordinal": bn, "block_kind": b["kind"],
+                                      "prose": b["prose"], "claim_id": claim_id.get(b["claim"]),
+                                      "entity_id": ent_id.get(b["entity"]), "checklist_id": cl_id.get(b["checklist"])},
+                      f"{gk}#{s['key']} block {bn}")
+    # Foreign-key safety net: deferred violations are removed and reported.
+    for table, rowid, parent, _ in db.execute("PRAGMA foreign_key_check").fetchall():
+        R.add("Rejected rows", f"{table} rowid {rowid}: foreign key to {parent} does not resolve; row removed")
+        db.execute(f'DELETE FROM "{table}" WHERE rowid = ?', (rowid,))
+        W.rejected += 1
+    return W.rejected
+
+
+# ---------------------------------------------------------------------------
+# Export
+# ---------------------------------------------------------------------------
+def pk_order(db, table):
+    info = db.execute(f'PRAGMA table_info("{table}")').fetchall()
+    pk = [r[1] for r in sorted(info, key=lambda r: r[5]) if r[5] > 0]
+    return ", ".join(f'"{c}"' for c in (pk or [info[0][1]]))
+
+
+def dump_rows(cur):
+    cols = [d[0] for d in cur.description]
+    rows = cur.fetchall()
+    head = "{\"cols\":" + json.dumps(cols, separators=(",", ":")) + ",\"rows\":["
+    if not rows:
+        return head + "]}"
+    body = ",\n".join(json.dumps(list(r), ensure_ascii=False, separators=(",", ":")) for r in rows)
+    return head + "\n" + body + "\n]}"
+
+
+def export_kb(db, meta):
+    tables = [r[0] for r in db.execute("SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY rowid")]
+    parts = ["// GENERATED by tools/build.py from data/ and db/schema.sql. Do not edit by hand.\n",
+             "window.VCA_KB = {\"format\":" + json.dumps(meta["format"]) + ",\"schema_version\":" + json.dumps(meta["schema_version"])
+             + ",\"data_as_of\":" + json.dumps(meta["data_as_of"]) + ",\"input_digest\":" + json.dumps(meta["input_digest"])
+             + ",\"tables\":{\n"]
+    # Base tables only. The derived d_claim_summary and d_search tables of the
+    # first build were dropped in round 3: nothing read them, the app derives
+    # from base tables (js/store.js) and the SQL lab has the v_ views.
+    chunks = []
+    for t in tables:
+        chunks.append(json.dumps(t) + ":" + dump_rows(db.execute(f'SELECT * FROM "{t}" ORDER BY {pk_order(db, t)}')))
+    parts.append(",\n".join(chunks))
+    parts.append("\n}};\n")
+    return "".join(parts)
+
+
+def export_schema(ddl):
+    lines = ddl.replace("\r\n", "\n").rstrip("\n").split("\n")
+    body = ",\n".join(json.dumps(line, ensure_ascii=False) for line in lines)
+    return ("// GENERATED by tools/build.py from db/schema.sql. Do not edit by hand.\n"
+            "// The DDL as one string, so the SQL lab can rebuild the database without fetch().\n"
+            "window.VCA_SCHEMA = [\n" + body + "\n].join(\"\\n\");\n")
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+def build():
+    ddl = SCHEMA.read_text(encoding="utf-8")
+    vocab = read_json(DATA / "vocab.json", "data/vocab.json") or {}
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    db.execute("PRAGMA foreign_keys = ON")
+    db.executescript(ddl)
+    db.execute("BEGIN")
+    db.execute("PRAGMA defer_foreign_keys = ON")
+    seed_vocab(db, vocab)
+    lookup_tables = [r[0] for r in db.execute("SELECT name FROM sqlite_schema WHERE type = 'table'")
+                     if [c[1] for c in db.execute(f'PRAGMA table_info("{r[0]}")')][:2] == ["code", "label"]]
+    lookups = {t: {r[0] for r in db.execute(f'SELECT code FROM "{t}"')} for t in lookup_tables}
+    model = Model(vocab, lookups)
+    model.entity_types = dict(db.execute("SELECT code, subtype_table FROM entity_type"))
+    model.relation_rules = db.execute("SELECT relation_type, from_type, to_type FROM relation_rule").fetchall()
+
+    files = load_domain_files()
+    model.domains = sorted(set(files["sources"]) | set(files["entities"]) | set(files["claims"]))
+    for d in model.domains:
+        if not SLUG_RE.match(d):
+            R.add("Fatal", f"domain file stem `{d}` is not kebab case")
+    load_runs(model)
+    if R.sections.get("Fatal"):
+        return None, model, db
+    load_sources(model, files["sources"])
+    load_redirects(model)
+    merge_entities(model, files["entities"])
+    for k, e in model.entities.items():
+        if e["type"] == "chapter":
+            n = e["attrs"].get("number")
+            if isinstance(n, int):
+                model.chapter_numbers[k] = n
+    for k in sorted(model.entities):
+        map_entity(model, model.entities[k])
+    build_versions(model)
+    load_claims(model, files["claims"])
+    load_run_files(model)
+    load_relations(model)
+    load_checklists(model)
+    load_guides(model)
+    check_redirect_targets(model)
+    check_sources(model)
+    check_slugs(model)
+    make_stubs(model)
+    rejected = write_db(model, db)
+    runs = sorted(model.runs.values(), key=lambda r: r["ended_on"])
+    meta = {"format": FORMAT, "schema_version": db.execute("PRAGMA user_version").fetchone()[0],
+            "data_as_of": runs[-1]["ended_on"] if runs else None, "input_digest": input_digest(), "rejected": rejected}
+    db.execute("INSERT OR REPLACE INTO schema_info (key, value) VALUES ('data_as_of', ?), ('input_digest', ?)",
+               (meta["data_as_of"], meta["input_digest"]))
+    db.execute("COMMIT")
+    return meta, model, db
+
+
+def run_checks(db):
+    out = {"fk": db.execute("PRAGMA foreign_key_check").fetchall(),
+           "integrity": db.execute("PRAGMA integrity_check").fetchone()[0], "chk": {}, "warn": {}}
+    for (name,) in db.execute("SELECT name FROM sqlite_schema WHERE type = 'view' AND (name LIKE 'chk\\_%' ESCAPE '\\' "
+                              "OR name LIKE 'warn\\_%' ESCAPE '\\') ORDER BY name").fetchall():
+        cur = db.execute(f'SELECT * FROM "{name}"')
+        cols = [d[0] for d in cur.description]
+        rows = cur.fetchall()
+        out["chk" if name.startswith("chk_") else "warn"][name] = (cols, rows)
+    return out
+
+
+def md_table(cols, rows, limit=None):
+    shown = rows if limit is None else rows[:limit]
+    esc = lambda v: "" if v is None else str(v).replace("|", "\\|").replace("\n", " ")
+    lines = ["| " + " | ".join(cols) + " |", "|" + " :-- |" * len(cols)]
+    lines += ["| " + " | ".join(esc(v) for v in r) + " |" for r in shown]
+    if limit is not None and len(rows) > limit:
+        lines.append(f"\n… and {len(rows) - limit} more.")
+    return "\n".join(lines)
+
+
+def write_report(path, meta, model, db, checks, fatal):
+    L = ["# Build report", "",
+         "Generated by `tools/build.py`. Git-ignored. Regenerate rather than edit.", "",
+         f"- data as of: {meta['data_as_of']}", f"- input digest: `{meta['input_digest'][:16]}…`",
+         f"- result: **{'FAIL' if fatal else 'OK'}**" + (f" ({'; '.join(fatal)})" if fatal else ""), ""]
+    L += ["## Row counts", "", md_table(["table", "rows"], table_counts(db)), ""]
+    # status above evidence, by domain, in full
+    cols, rows = checks["chk"].get("chk_status_above_evidence", ([], []))
+    if rows:
+        detail = db.execute("""
+            SELECT c.domain, c.key, c.status, ev.evidence_grade,
+                   (SELECT group_concat(s.tier || ':' || cs.stance || ':' || cs.access, ' ')
+                      FROM claim_source AS cs JOIN source AS s ON s.source_id = cs.source_id
+                     WHERE cs.claim_id = c.claim_id) AS links
+            FROM chk_status_above_evidence AS x JOIN claim AS c ON c.key = x.key
+            JOIN v_claim_evidence AS ev ON ev.claim_id = c.claim_id ORDER BY c.domain, c.key""").fetchall()
+        by = Counter(r[0] for r in detail)
+        L += ["## Status above evidence" + ("" if FATAL_STATUS_ABOVE_EVIDENCE else " (reported, not fatal: FATAL_STATUS_ABOVE_EVIDENCE is off)"), "",
+              "Links are `tier:stance:access`.", "", md_table(["domain", "count"], sorted(by.items())), "",
+              md_table(["domain", "claim", "status", "derived", "links"], detail), ""]
+    for name, (cols, rows) in checks["chk"].items():
+        if rows and name != "chk_status_above_evidence":
+            why = f" (excused: {FIRST_RUN_EXCUSED[name]})" if name in FIRST_RUN_EXCUSED else " (fatal)"
+            L += [f"## {name} ({len(rows)}){why}", "", md_table(cols, rows), ""]
+    stubs = sorted(((model.refs[k], k) for k, e in model.entities.items() if e.get("stub")), key=lambda x: (-x[0], x[1]))
+    if stubs:
+        L += [f"## Stub entities ({len(stubs)})", "", "Referenced but defined in no entities file. Counted over claims, "
+              "attrs and relations.", "",
+              md_table(["refs", "entity", "referenced from"],
+                       [(n, k, ", ".join(sorted(model.ref_where[k]))[:120]) for n, k in stubs]), ""]
+    for name, (cols, rows) in checks["warn"].items():
+        if rows and name != "warn_stub_entity":
+            L += [f"## {name} ({len(rows)})", "", md_table(cols, rows, 300), ""]
+    order = ["Fatal", "Unreadable files", "Rejected rows", "Public keys that vanished without a redirect",
+             "Unresolved links in draft guides", "Guide links above the spoiler ceiling", "References to retired keys",
+             "Bad claim references", "Spoilery slugs to review", "Reddit URLs to check", "Community posts dated before release",
+             "Probable duplicate sources", "Publisher tier conflicts", "Source tier conflicts",
+             "Publishers missing from vocab.json", "Source merge conflicts", "Entity merge conflicts",
+             "Unknown vocabulary", "Unknown attrs (not loaded)", "Values not understood", "Values kept in the escape hatch",
+             "Bad entity references", "Bad source references", "Relations not allowed", "Versions not tied to a patch",
+             "Run attribution", "Bad run records"]
+    for sec in order + sorted(set(R.sections) - set(order)):
+        lines = R.sections.get(sec)
+        if lines:
+            L += [f"## {sec} ({len(lines)})", ""] + [f"- {x}" for x in lines] + [""]
+    if R.counts:
+        L += ["## Normalisations applied", ""] + [f"- {n} × {what}" for what, n in sorted(R.counts.items())] + [""]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(L), encoding="utf-8", newline="\n")
+
+
+def table_counts(db):
+    out = []
+    for (t,) in db.execute("SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY rowid").fetchall():
+        out.append((t, db.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0]))
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--check", action="store_true", help="compare with committed generated files; write nothing")
+    ap.add_argument("--sqlite", metavar="PATH", help="also write the database to PATH (never commit it)")
+    ap.add_argument("--report", metavar="PATH", help=f"markdown report path (default {DEFAULT_REPORT.relative_to(ROOT).as_posix()})")
+    args = ap.parse_args(argv)
+
+    prev_keys = read_previous_keys()        # before anything can overwrite js/kb.js
+    meta, model, db = build()
+    if meta is None:
+        for line in R.sections["Fatal"]:
+            print("FATAL", line)
+        return 1
+    checks = run_checks(db)
+    vanished = check_vanished_keys(prev_keys, db)
+    fatal = []
+    if vanished and FATAL_VANISHED_KEYS:
+        fatal.append(f"public keys vanished without a redirect: {vanished}")
+    if R.sections.get("Fatal"):
+        fatal.append(f"{len(R.sections['Fatal'])} fatal input problem(s)")
+    if checks["fk"]:
+        fatal.append(f"foreign_key_check: {len(checks['fk'])}")
+    if checks["integrity"] != "ok":
+        fatal.append(f"integrity_check: {checks['integrity']}")
+    for name, (cols, rows) in checks["chk"].items():
+        if rows and name not in NONFATAL_CHK_VIEWS:
+            fatal.append(f"{name}: {len(rows)}")
+    if meta["rejected"] or R.sections.get("Rejected rows"):
+        n = len(R.sections.get("Rejected rows", []))
+        if FATAL_REJECTED_ROWS:
+            fatal.append(f"rejected rows: {n}")
+
+    # stdout summary
+    counts = dict(table_counts(db))
+    show = ["source", "publisher", "entity", "claim", "claim_source", "claim_entity", "claim_check", "dispute",
+            "entity_relation", "missable", "game_version", "tag", "guide", "checklist", "checklist_item",
+            "entity_redirect", "claim_redirect"]
+    print("rows: " + ", ".join(f"{t} {counts[t]}" for t in show))
+    print(f"stubs: {sum(1 for e in model.entities.values() if e.get('stub'))}; "
+          f"rejected rows: {len(R.sections.get('Rejected rows', []))}"
+          + ("" if FATAL_REJECTED_ROWS else " (not fatal: FATAL_REJECTED_ROWS is off)"))
+    above = checks["chk"].get("chk_status_above_evidence", ([], []))[1]
+    if above:
+        by = Counter(k.split(".")[0] for k, *_ in above)
+        print(f"status above evidence: {len(above)}" + ("" if FATAL_STATUS_ABOVE_EVIDENCE else " (not fatal)")
+              + ": " + ", ".join(f"{d} {n}" for d, n in sorted(by.items())))
+    for name, (cols, rows) in checks["chk"].items():
+        if rows and name != "chk_status_above_evidence":
+            print(f"CHK {name}: {len(rows)}" + (f" (excused: {FIRST_RUN_EXCUSED[name]})"
+                                                 if name in FIRST_RUN_EXCUSED else " FATAL"))
+    print("warn: " + ", ".join(f"{n[5:]} {len(r)}" for n, (c, r) in checks["warn"].items() if r))
+    other = {s: len(v) for s, v in R.sections.items() if s not in ("Rejected rows",)}
+    if other:
+        print("findings: " + ", ".join(f"{s} {n}" for s, n in sorted(other.items())))
+
+    kb = export_kb(db, meta)
+    schema_js = export_schema(SCHEMA.read_text(encoding="utf-8"))
+    report_path = Path(args.report) if args.report else (None if args.check else DEFAULT_REPORT)
+    if report_path:
+        write_report(report_path, meta, model, db, checks, fatal)
+    if args.sqlite:
+        out = Path(args.sqlite)
+        if out.exists():
+            out.unlink()
+        db.execute("VACUUM INTO ?", (str(out),))
+
+    if args.check:
+        stale = [p.relative_to(ROOT).as_posix() for p, text in ((KB_JS, kb), (SCHEMA_JS, schema_js))
+                 if not p.exists() or p.read_bytes() != text.encode("utf-8")]
+        for s in stale:
+            print(f"STALE {s}: differs from what the build produces; run python tools/build.py")
+        if fatal or stale:
+            print("FAIL" + (": " + "; ".join(fatal) if fatal else ""))
+            return 1
+        print("OK: generated files are current")
+        return 0
+    if fatal:
+        print("FAIL: " + "; ".join(fatal) + ". Generated files not written."
+              + (f" See {report_path.relative_to(ROOT).as_posix() if report_path.is_relative_to(ROOT) else report_path}." if report_path else ""))
+        return 1
+    for p, text in ((KB_JS, kb), (SCHEMA_JS, schema_js)):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if not p.exists() or p.read_bytes() != text.encode("utf-8"):
+            p.write_bytes(text.encode("utf-8"))
+    print(f"OK: wrote js/kb.js ({len(kb.encode('utf-8')) / 1e6:.2f} MB), js/kb-schema.js"
+          + (f"; report {report_path.relative_to(ROOT).as_posix() if report_path.is_relative_to(ROOT) else report_path}" if report_path else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

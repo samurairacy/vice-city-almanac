@@ -1,0 +1,111 @@
+{
+  "key": "mid-playthrough-catch-up",
+  "title": "Catching up mid-playthrough",
+  "summary": "For a reader arriving many hours in: what is about to close, the systems that slip while you are not looking, what is most often missed, and whether a miss matters.",
+  "spoiler": 1,
+  "chapter_from": null,
+  "chapter_to": null,
+  "audiences": ["completionist", "casual", "beginner"],
+  "state": "published",
+  "updated_on": "2026-12-06",
+  "sections": [
+    {
+      "key": "first",
+      "heading": "First: save, and find your next cutoff",
+      "blocks": [
+        {"prose": "For players who find the Almanac many hours in. Check things in the order of this page: what is about to close, then what slips with neglect, then what you may have missed. Start by making a manual save in a fresh slot, then find your chapter's last mission below."},
+        {"claim": "story-structure.save-at-chapter-boundaries"},
+        {"claim": "story-structure.ch1-ponr-tourist-trap"},
+        {"claim": "story-structure.ch2-ponr-checking-out"},
+        {"claim": "story-structure.ch3-no-explicit-ponr"},
+        {"claim": "story-structure.ch4-ponr-sunset"},
+        {"claim": "story-structure.hourglass-time-sensitive"}
+      ]
+    },
+    {
+      "key": "slipping",
+      "heading": "Then: what slips while you are not looking",
+      "blocks": [
+        {"prose": "Three systems need watching: fitness and the relationship slip with neglect, and the Criminal Profile moves with how you play. Check each in the pause menu now. The profile is the urgent one, because its lowest tier cannot be undone."},
+        {"claim": "progression.cp-cracked-icon-warning"},
+        {"claim": "progression.cp-irredeemable-permanent"},
+        {"claim": "progression.missed-windows-lose-levels"},
+        {"claim": "progression.rel-lowering-actions"},
+        {"prose": "Players report the relationship dropping after a single day apart. The rate has not been measured."},
+        {"claim": "community.relationship-drops-within-a-day"},
+        {"claim": "economy.pending-payments-when-full"}
+      ]
+    },
+    {
+      "key": "missed-chapter-1",
+      "heading": "Most often missed: Chapter 1",
+      "blocks": [
+        {"prose": "If you are past Chapter 1, these are settled one way or the other. The rum errand is the one that hurts, since it is a permanent Focus boost."},
+        {"claim": "progression.shirleys-rum-focus"},
+        {"claim": "arsenal.donnies-revolver-missable"},
+        {"claim": "story-structure.ch1-meditate-with-lucia-missable"},
+        {"checklist": "missables-chapter-1"}
+      ]
+    },
+    {
+      "key": "missed-chapter-2",
+      "heading": "Most often missed: Chapter 2",
+      "blocks": [
+        {"prose": "Most Chapter 2 losses are tied to the motel. Grab what is there before the chapter's last mission."},
+        {"claim": "story-structure.ch2-checking-out-shotgun"},
+        {"claim": "story-structure.ch2-wyman-dominator"},
+        {"claim": "story-structure.ch2-delights-pool-game"},
+        {"checklist": "missables-chapter-2"}
+      ]
+    },
+    {
+      "key": "missed-chapter-3",
+      "heading": "Most often missed: Chapter 3",
+      "blocks": [
+        {"prose": "Chapter 3 has no warning before its cutoff, so treat the heist as the line. Sources disagree on whether missing the Yago race can cost a trophy; do it as soon as it appears and the question does not arise."},
+        {"claim": "completion.1010-murals-missable"},
+        {"claim": "story-structure.ch3-vanessas-growler"},
+        {"claim": "story-structure.ch3-monty-pistol"},
+        {"claim": "completion.race-against-yago-missable"},
+        {"claim": "community.race-against-yago-not-trophy-lock"},
+        {"checklist": "missables-chapter-3"}
+      ]
+    },
+    {
+      "key": "missed-chapter-4",
+      "heading": "Most often missed: Chapter 4",
+      "blocks": [
+        {"prose": "Chapter 4's one-offs close at its last mission. The before the finale guide covers them in full."},
+        {"claim": "story-structure.ch4-free-call-shayna-expires"},
+        {"claim": "story-structure.ch4-francisco-lmg"},
+        {"checklist": "missables-chapter-4"}
+      ]
+    },
+    {
+      "key": "does-it-matter",
+      "heading": "Missed something? Whether it matters",
+      "blocks": [
+        {"prose": "For trophies and the 100% checklist, almost certainly not. For the items themselves, often yes. Some things you think you missed also turn up again later."},
+        {"claim": "story-structure.nothing-missable-for-100"},
+        {"claim": "completion.no-missable-trophies-ppx"},
+        {"claim": "completion.readables-not-permanently-missable"},
+        {"claim": "story-structure.quest-givers-return-later"},
+        {"claim": "community.platinum-forgiving-not-game"}
+      ]
+    },
+    {
+      "key": "stuck",
+      "heading": "If the story has stalled",
+      "blocks": [
+        {"prose": "Most stalls from launch week were fixed by the two updates, so update before anything else. Then check Reminders on the phone and spend some time in the world; sleeping alone rarely moves things on."},
+        {"claim": "meta-tech.patch-timeline-two-updates"},
+        {"claim": "meta-tech.bug-missions-unavailable"},
+        {"claim": "meta-tech.bug-story-calls-not-arriving"},
+        {"claim": "community.check-phone-reminders-when-stuck"},
+        {"claim": "world-activities.quests-need-activity-not-sleep"},
+        {"claim": "completion.missing-persons-softlock"},
+        {"claim": "community.raul-call-making-gainz-softlock"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "key": "missables-chapter-4",
+  "title": "Chapter 4 missables",
+  "summary": "What closes during Chapter 4. Sunset is the point of no return: collecting the note at the Y Hotel front desk starts it and ends free roam.",
+  "spoiler": 1,
+  "chapter_from": 4,
+  "chapter_to": 4,
+  "state": "published",
+  "updated_on": "2026-12-06",
+  "items": [
+    {
+      "key": "status-auto-cars",
+      "label": "Claim a free car for each of Jason and Lucia at Status Auto Imports",
+      "entity": "activity:status-auto-free-cars",
+      "cutoff": "mission:sunset",
+      "missable": true,
+      "claim": "story-structure.ch4-free-cars-status-auto",
+      "chapter": 4,
+      "spoiler": 1
+    },
+    {
+      "key": "bad-driver",
+      "entity": "mission:bad-driver",
+      "cutoff": "mission:power-play",
+      "missable": true,
+      "claim": "story-structure.ch4-bad-driver-choice",
+      "chapter": 4,
+      "spoiler": 1,
+      "note": "Pays $20,000 or a free vehicle, depending on your choice."
+    },
+    {
+      "key": "vcia-lmg",
+      "label": "Francisco's LMG: take it before boarding the getaway van in VCIA Takedown",
+      "entity": "weapon:franciscos-lmg",
+      "cutoff": "mission:vcia-takedown",
+      "missable": true,
+      "claim": "story-structure.ch4-francisco-lmg",
+      "chapter": 4,
+      "spoiler": 1
+    },
+    {
+      "key": "free-call",
+      "label": "Answer Shayna's time-limited call (Lucia)",
+      "entity": "mission:pick-up-shayna",
+      "cutoff": "mission:sunset",
+      "missable": true,
+      "claim": "story-structure.ch4-free-call-shayna-expires",
+      "chapter": 4,
+      "spoiler": 1,
+      "note": "Guides place it in Chapter 3 or in Chapter 4 after Lawyer Up; it expires if ignored."
+    },
+    {
+      "key": "pilot-pete",
+      "label": "Finish Pilot Pete's strand, including Passing the Torch",
+      "entity": "mission:passing-the-torch",
+      "cutoff": "mission:sunset",
+      "missable": true,
+      "claim": "story-structure.ch4-pilot-pete-deadline",
+      "chapter": 4,
+      "spoiler": 1,
+      "note": "Pete's strand counts for Strangers & Freaks. Guides disagree on whether it survives into Chapter 5."
+    },
+    {
+      "key": "pete-hangar-rifle",
+      "label": "Pete's KZ-59: search the hangar back room during Passing the Torch",
+      "entity": "weapon:petes-kz-59",
+      "cutoff": "mission:sunset",
+      "missable": true,
+      "claim": "story-structure.ch4-pilot-pete-deadline",
+      "chapter": 4,
+      "spoiler": 1
+    },
+    {
+      "key": "pool-day",
+      "entity": "mission:pool-day",
+      "cutoff": "mission:sunset",
+      "missable": true,
+      "claim": "story-structure.gtabase-flags-missable-optionals",
+      "chapter": 4,
+      "spoiler": 1,
+      "note": "Only GTABase tags it missable; no deadline given."
+    },
+    {
+      "key": "eddies-party",
+      "entity": "mission:attend-eddie-acostas-party",
+      "cutoff": "mission:sunset",
+      "missable": true,
+      "claim": "story-structure.gtabase-flags-missable-optionals",
+      "chapter": 4,
+      "spoiler": 1,
+      "note": "Only GTABase tags it missable; no deadline given."
+    },
+    {
+      "key": "squalo",
+      "entity": "vehicle:shitzu-squalo",
+      "cutoff": "mission:sunset",
+      "missable": true,
+      "claim": "community.ch4-missables-list",
+      "chapter": 4,
+      "spoiler": 1,
+      "note": "Ultimate Edition only. Sources disagree on whether it is missable."
+    },
+    {
+      "key": "move-checking",
+      "label": "Move checking money into Family Savings before the Y Hotel note",
+      "entity": "item:chapter-4-checking-balance",
+      "cutoff": "mission:sunset",
+      "missable": true,
+      "claim": "story-structure.ch4-transition-checking",
+      "chapter": 4,
+      "spoiler": 2
+    },
+    {
+      "key": "save-before-sunset",
+      "label": "Stock up and make a manual save before collecting the note at the Y Hotel front desk",
+      "claim": "story-structure.ch4-y-hotel-note-trigger",
+      "missable": false,
+      "chapter": 4,
+      "spoiler": 1
+    }
+  ]
+}

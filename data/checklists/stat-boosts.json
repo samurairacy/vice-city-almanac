@@ -1,0 +1,93 @@
+{
+  "key": "stat-boosts",
+  "title": "Permanent stat boosts",
+  "summary": "One-off side quests that raise health, stamina or Focus for the rest of the playthrough and never decay. Most stay available; two can be missed. Players report other boosts that no guide has documented yet.",
+  "spoiler": 1,
+  "chapter_from": 1,
+  "chapter_to": 3,
+  "state": "published",
+  "updated_on": "2026-12-06",
+  "items": [
+    {
+      "key": "shirleys-rum",
+      "entity": "mission:get-shirleys-rum",
+      "claim": "progression.shirleys-rum-focus",
+      "cutoff": "mission:tourist-trap",
+      "missable": true,
+      "chapter": 1,
+      "spoiler": 1,
+      "note": "Focus. Gone once Tourist Trap starts."
+    },
+    {
+      "key": "final-flush",
+      "entity": "mission:the-final-flush",
+      "claim": "progression.final-flush",
+      "missable": false,
+      "chapter": 1,
+      "spoiler": 1,
+      "note": "Stamina. Step into the chamber yourself before leaving."
+    },
+    {
+      "key": "mushroom-trip",
+      "entity": "mission:mushroom-trip",
+      "claim": "progression.mushroom-trip",
+      "missable": false,
+      "spoiler": 1,
+      "note": "Stamina, for whoever eats it only. Guides disagree on the chapter."
+    },
+    {
+      "key": "circles-of-hell",
+      "entity": "mission:circles-of-hell",
+      "claim": "progression.circles-of-hell",
+      "missable": false,
+      "chapter": 2,
+      "spoiler": 1,
+      "note": "Health, plus a unique shotgun. Go alone, at night."
+    },
+    {
+      "key": "the-ecologists",
+      "entity": "mission:the-ecologists",
+      "claim": "progression.iguana-wager-focus",
+      "missable": false,
+      "chapter": 2,
+      "spoiler": 1,
+      "note": "Focus. Accept and win the $250 wager; practice alone gives nothing."
+    },
+    {
+      "key": "kyles-strawberry",
+      "entity": "mission:hazardous-materials",
+      "claim": "progression.kyle-strawberry",
+      "cutoff": "mission:checking-out",
+      "missable": true,
+      "chapter": 2,
+      "spoiler": 1,
+      "note": "Stamina. Choose to eat it at once."
+    },
+    {
+      "key": "ufo",
+      "entity": "mission:ufo-abduction",
+      "claim": "progression.ufo-all-three-stats",
+      "missable": false,
+      "chapter": 2,
+      "spoiler": 1,
+      "note": "Health, stamina and Focus for both characters."
+    },
+    {
+      "key": "project-rumba",
+      "entity": "mission:project-rumba",
+      "claim": "progression.project-rumba-focus",
+      "missable": false,
+      "chapter": 3,
+      "spoiler": 1,
+      "note": "Focus. Save before sitting in the chair."
+    },
+    {
+      "key": "hunters-laird",
+      "entity": "weapon:hunters-laird-350",
+      "claim": "arsenal.hunters-laird-location",
+      "missable": false,
+      "spoiler": 1,
+      "note": "A small Focus boost with the rifle; single tier 4 source."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "key": "heat-and-profile",
+  "title": "Wanted levels, Heat and your Criminal Profile",
+  "summary": "How police find you, what each star level sends, how to shake a description, and what each Criminal Profile tier changes.",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "audiences": ["beginner", "casual", "optimiser"],
+  "state": "published",
+  "updated_on": "2026-12-06",
+  "sections": [
+    {
+      "key": "three-layers",
+      "heading": "Three layers of trouble",
+      "blocks": [
+        {"prose": "For anyone who keeps getting caught, or wonders why the police shoot first. Police pressure comes in three layers: the stars, Heat, and your Criminal Profile. This guide takes them in that order. Everything starts with being seen."},
+        {"claim": "law-crime.three-layers-of-police-pressure"},
+        {"claim": "law-crime.crimes-need-witness-alarm-or-camera"}
+      ]
+    },
+    {
+      "key": "reading-stars",
+      "heading": "Read the stars",
+      "blocks": [
+        {"prose": "The colour of the stars tells you what the police know. Hollow stars are your cue to leave at once."},
+        {"claim": "law-crime.hollow-stars-unknown-suspect"},
+        {"claim": "law-crime.gray-stars-description-known"},
+        {"claim": "law-crime.white-stars-active-pursuit"},
+        {"claim": "law-crime.flashing-stars-line-of-sight-lost"},
+        {"claim": "law-crime.red-stars-heat-remains"}
+      ]
+    },
+    {
+      "key": "star-levels",
+      "heading": "What each level sends",
+      "blocks": [
+        {"prose": "Each star adds heavier units. The top level cannot be escaped at all, so stop escalating before you reach it. Sources disagree on how many stars a shop robbery gives."},
+        {"claim": "law-crime.one-and-two-star-responses"},
+        {"claim": "law-crime.three-star-response"},
+        {"claim": "law-crime.six-stars-cannot-be-evaded"},
+        {"claim": "law-crime.store-robbery-one-or-two-stars"},
+        {"claim": "law-crime.store-robbery-three-stars"},
+        {"entity": "system:wanted-level"}
+      ]
+    },
+    {
+      "key": "escaping",
+      "heading": "Getting away",
+      "blocks": [
+        {"prose": "Police do not appear on the minimap, so use Focus to see them. Break line of sight, hide, and avoid killing officers: it only makes things worse."},
+        {"claim": "law-crime.police-not-on-minimap"},
+        {"claim": "law-crime.hidden-indicator-and-hiding-spots"},
+        {"claim": "settings-controls.duck-hide-police"},
+        {"claim": "law-crime.killing-cops-escalates"},
+        {"claim": "vehicles-travel.train-tracks-escape"}
+      ]
+    },
+    {
+      "key": "heat",
+      "heading": "Heat: shaking the description",
+      "blocks": [
+        {"prose": "After the chase, the red icons under the stars show what police still know. Clear each one. The cheapest habit is a spare outfit in your car's trunk."},
+        {"claim": "law-crime.heat-identifier-icons"},
+        {"claim": "law-crime.clear-appearance-icon"},
+        {"claim": "law-crime.spare-outfit-in-trunk"},
+        {"claim": "law-crime.clear-vehicle-icon"},
+        {"claim": "law-crime.split-up-to-clear-couple-icon"},
+        {"claim": "law-crime.heat-zone-persists"},
+        {"entity": "system:heat"}
+      ]
+    },
+    {
+      "key": "caught",
+      "heading": "If you are caught",
+      "blocks": [
+        {"prose": "Getting caught costs mostly what you carry; what you own can be recovered. Surrendering is the clean way out. Sources disagree on where you wake up afterwards."},
+        {"claim": "law-crime.busted-wasted-losses"},
+        {"claim": "law-crime.owned-weapons-recoverable"},
+        {"claim": "law-crime.surrender-button"},
+        {"claim": "law-crime.respawn-nearest-safe-location"},
+        {"claim": "law-crime.respawn-hospital-or-station"}
+      ]
+    },
+    {
+      "key": "profile",
+      "heading": "The Criminal Profile",
+      "blocks": [
+        {"prose": "Your profile is a running judgement of how you work, kept for each character. Quiet, non-lethal, tidy jobs push it up. Needless killing pushes it down. Mission kills and self-defence do not count."},
+        {"claim": "progression.cp-five-tiers"},
+        {"claim": "progression.cp-professional-actions"},
+        {"claim": "progression.cp-good-deeds"},
+        {"claim": "progression.cp-violent-actions"},
+        {"claim": "progression.cp-self-defence-neutral"},
+        {"claim": "progression.cp-view"}
+      ]
+    },
+    {
+      "key": "tiers",
+      "heading": "What each tier changes",
+      "blocks": [
+        {"prose": "The tier changes how police treat you and what refills your Focus. The bottom tier is permanent, and the game warns you before you reach it: when the icon cracks, stop and save. Sources disagree on the tier at which surrender stops being offered."},
+        {"claim": "progression.cp-police-aggression"},
+        {"claim": "progression.cp-focus-refill-by-tier"},
+        {"claim": "progression.cp-cracked-icon-warning"},
+        {"claim": "progression.cp-irredeemable-permanent"},
+        {"claim": "progression.cp-first-four-reversible"},
+        {"claim": "progression.cp-surrender-lost-at-psycho"},
+        {"claim": "progression.cp-surrender-lost-at-violent"}
+      ]
+    },
+    {
+      "key": "stakes",
+      "heading": "Why it matters later",
+      "blocks": [
+        {"prose": "The profile has a longer reach than police behaviour. The card below is held back if you hide moderate story spoilers."},
+        {"claim": "progression.cp-late-game-input"}
+      ]
+    },
+    {
+      "key": "argued",
+      "heading": "Still argued over",
+      "blocks": [
+        {"prose": "Two things players repeat that are not settled: a secret tier above Professional, and cameras that read number plates. The first runs against every tier list the outlets print; the second rests on one source."},
+        {"claim": "community.cp-saint-rank-claim"},
+        {"claim": "community.cp-professional-is-top"},
+        {"claim": "law-crime.plate-reading-cameras-rumour"}
+      ]
+    }
+  ]
+}
