@@ -30,6 +30,8 @@ data/                   AUTHORING files: sources, entities, claims per domain;
 db/schema.sql           the database schema, with its own integrity views
 tools/build.py          data/ + schema → SQLite → js/kb.js (stdlib Python)
 tools/check.py          the gate. Must pass before any push
+tools/apply_patch.py    applies an editor's patch file to data/ (checks first)
+tools/rename_keys.py    renames natural keys everywhere; --redirect once published
 blueprint/              design documents (tracked)
 docs/                   working notes, raw research, transcripts (git-ignored)
 ```
@@ -60,7 +62,8 @@ The page works from `file://` except the SQL console.
   screenshots or audio, anywhere.
 - Natural keys (`mission:tourist-trap`, `economy.family-savings-cap`) are
   public identity: addresses and saved progress use them. Do not rename one
-  without a redirect in `data/redirects.json`. Integer ids are reassigned on
+  without a redirect in `data/redirects.json`
+  (`python tools/rename_keys.py map.json --redirect`). Integer ids are reassigned on
   every build and mean nothing outside it.
 - Keys appear in addresses. A key must not state a story outcome.
 - Edit authoring files under `data/`, then build. Never edit `js/kb.js`.
@@ -113,8 +116,12 @@ The Almanac goes stale unless it is re-checked. A run is dated and recorded.
    URLs and dates. Record how each source was reached (read, snippet, relay).
 4. Write `data/runs/<run-key>.json`: one check per claim looked at, including
    the ones that held, with an outcome (held, strengthened, weakened,
-   revised, patched, refuted, unverifiable). Update the claim's status in its
-   domain file when it changed. Add new claims and sources.
+   revised, patched, refuted, unverifiable). When the status changed, give
+   `was` (the status before), so the history shows the earlier belief. A
+   claim first recorded by this run gets a row with outcome `initial`.
+   Update the claim's status in its domain file when it changed. Add new
+   claims and sources. A sub-agent writes a patch file instead of editing
+   `data/`; the overseer applies it with `tools/apply_patch.py`.
 5. Build. Read the Changes page as the run's report. Fix what the build
    flags. Commit the data and the regenerated export together.
 
