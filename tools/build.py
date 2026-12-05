@@ -344,8 +344,11 @@ def run_for(model, domain, date, where):
         if len(cover) == 1:
             return cover[0]
         if len(cover) > 1:
-            R.add("Run attribution", f"{where}: date {date} falls in several runs {cover}; used the last")
-            return cover[-1]
+            # Two runs on one day (a first round, then a second pass): a row with no
+            # ledger entry belongs to the earliest; a later run claims its rows
+            # explicitly through data/runs/<run>.json.
+            cover.sort(key=lambda k: (model.runs[k]["started_on"], model.runs[k].get("kind") != "initial", k))
+            return cover[0]
         R.add("Run attribution", f"{where}: date {date} is outside every run listing `{domain}`; attributed to {cands[-1]}")
     return cands[-1]
 
@@ -1540,6 +1543,19 @@ def load_run_files(model):
             model.checks[(ck, rkey)] = {"checked_on": ch.get("checked_on") if is_date(ch.get("checked_on")) else model.runs[rkey]["ended_on"],
                                         "outcome": ch["outcome"], "status": ch["status"], "version": vk,
                                         "note": text_or_none(ch.get("note"))}
+            others = [k for k in model.checks if k[0] == ck and k[1] != rkey and model.checks[k]["outcome"] == "initial"]
+            if ch["outcome"] == "initial":
+                # The ledger says this run is where the claim was first recorded: the
+                # generated first-record row in another run gives way to it.
+                for k in others:
+                    del model.checks[k]
+                model.claims[ck]["run"] = rkey
+            elif ch.get("was") in model.lookups["claim_status"]:
+                # `was` is the status before this check. The generated first-record row
+                # was written from today's status, so it is put back to what it was.
+                for k in others:
+                    if model.runs[k[1]]["started_on"] <= model.runs[rkey]["started_on"]:
+                        model.checks[k]["status"] = ch["was"]
         for i, r in enumerate(as_list(doc.get("retrievals"))):
             u = norm_url(r.get("url")) if isinstance(r, dict) else None
             if u not in model.sources:

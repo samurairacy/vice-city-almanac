@@ -30,11 +30,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 from migrate_v2 import CLAIM_ORDER, ENTITY_ORDER, LINK_ORDER, SOURCE_ORDER, dump, ordered  # noqa: E402
 from build import CLAIM_KEY_RE, DISPUTE_KEY_RE, ENTITY_KEY_RE, SLUG_RE, is_date, norm_url  # noqa: E402
 
-TOP_FIELDS = {"claims", "entities", "new_entities", "new_claims", "new_sources", "relations", "notes"}
+TOP_FIELDS = {"claims", "entities", "sources", "claim_sources", "new_entities", "new_claims", "new_sources",
+              "relations", "notes"}
 CLAIM_EDIT_FIELDS = {"set", "audiences_add", "audiences_remove", "tags_add", "tags_remove",
                      "entities_add", "entities_remove", "why"}
 CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
-                    "status", "dispute", "text", "detail", "kind"}
+                    "status", "dispute", "text", "detail", "kind", "first_seen", "last_checked", "patched_by", "version"}
+SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher"}
+CLAIM_SOURCE_FIELDS = {"claim", "url", "stance", "access", "basis", "note"}
 NEEDS_WHY = {"text", "status", "spoiler"}
 ENTITY_EDIT_FIELDS = {"set", "attrs", "aliases_add", "why"}
 ENTITY_SET_FIELDS = {"spoiler", "chapter", "summary", "name"}
@@ -164,6 +167,11 @@ class Patcher:
             "text": lambda: isinstance(v, str) and 0 < len(v.strip()) <= 240,
             "detail": lambda: v is None or isinstance(v, str), "action": lambda: v is None or isinstance(v, str),
             "summary": lambda: isinstance(v, str) and v.strip(), "name": lambda: isinstance(v, str) and v.strip(),
+            "first_seen": lambda: v is None or is_date(v), "last_checked": lambda: is_date(v),
+            "version": lambda: v is None or isinstance(v, str),
+            "patched_by": lambda: v is None or (isinstance(v, list) and all(
+                isinstance(x, dict) and set(x) <= {"patch", "effect", "note"}
+                and self.entity_exists(x.get("patch"), where, {"patch"}) for x in v)),
             "spoils_until": lambda: v is None or v in chapters or (isinstance(v, str) and v.startswith(("mission:", "chapter:"))
                                                                      and self.entity_exists(v, where, {"mission", "chapter"})),
         }[field]()
@@ -286,6 +294,71 @@ class Patcher:
             self.d.files[("claims", m.group(1))].append(dict(c))
             self.mark("claims", m.group(1))
 
+    def source_edits(self, edits, w):
+        """sources: {url: {set: {...}, why}}. A URL filed under several domains is edited in each."""
+        for url, ed in sorted(edits.items()):
+            wi = f"{w} sources[{url}]"
+            if not isinstance(ed, dict) or not self.unknown(wi, ed, {"set", "why"}):
+                continue
+            sets = ed.get("set") or {}
+            if not self.unknown(wi + ".set", sets, SOURCE_SET_FIELDS):
+                continue
+            if "access" in sets and sets["access"] not in self.v["access"]:
+                self.err(wi, f"access {sets['access']!r} not in the vocabulary")
+                continue
+            if "tier" in sets and sets["tier"] not in (1, 2, 3, 4, 5):
+                self.err(wi, f"tier {sets['tier']!r} is not 1 to 5")
+                continue
+            bad = [f for f in ("retrieved", "published") if sets.get(f) is not None and not is_date(sets[f])]
+            if bad:
+                self.err(wi, f"{bad} must be ISO dates")
+                continue
+            want, hit = norm_url(url), False
+            for (kind, stem), rows in self.d.files.items():
+                if kind != "sources":
+                    continue
+                for row in rows:
+                    if norm_url(row.get("url")) != want:
+                        continue
+                    hit = True
+                    before = json.dumps(row, sort_keys=True)
+                    row.update(sets)
+                    if json.dumps(row, sort_keys=True) != before:
+                        self.mark("sources", stem)
+            if not hit:
+                self.err(wi, "is in no sources file (add it under new_sources)")
+
+    def claim_source_links(self, rows, w):
+        """claim_sources: add a source link to a claim, or update the stance, access, basis or note of one it has."""
+        for i, ln in enumerate(rows):
+            wi = f"{w} claim_sources[{i}]"
+            if not isinstance(ln, dict) or not self.unknown(wi, ln, CLAIM_SOURCE_FIELDS):
+                continue
+            key, url = ln.get("claim"), ln.get("url")
+            if not self.claim_exists(key, wi):
+                continue
+            if norm_url(url) not in self.d.urls():
+                self.err(wi, f"<{url}> is in no sources file (add it under new_sources)")
+                continue
+            if ln.get("stance") not in self.v["stance"] or ln.get("access") not in self.v["access"]:
+                self.err(wi, "stance or access not in the vocabulary")
+                continue
+            if ln.get("basis") is not None and ln["basis"] not in self.v["basis"]:
+                self.err(wi, f"basis {ln['basis']!r} not in the vocabulary")
+                continue
+            stem, c = self.d.claims()[key]
+            links = c.setdefault("sources", [])
+            new = {k: ln.get(k) for k in ("url", "stance", "access", "basis", "note") if k in ln}
+            new.setdefault("note", None)
+            cur = next((x for x in links if norm_url(x.get("url")) == norm_url(url)), None)
+            before = json.dumps(links, sort_keys=True)
+            if cur is None:
+                links.append(new)
+            else:
+                cur.update({k: v for k, v in new.items() if k != "url"})
+            if json.dumps(links, sort_keys=True) != before:
+                self.mark("claims", stem)
+
     def claim_edits(self, edits, w):
         for key, ed in sorted(edits.items()):
             wi = f"{w} claims[{key}]"
@@ -399,7 +472,9 @@ class Patcher:
         self.new_sources(patch.get("new_sources") or [], w)
         self.new_entities(patch.get("new_entities") or [], w)
         self.new_claims(patch.get("new_claims") or [], w)
+        self.source_edits(patch.get("sources") or {}, w)
         self.claim_edits(patch.get("claims") or {}, w)
+        self.claim_source_links(patch.get("claim_sources") or [], w)
         self.entity_edits(patch.get("entities") or {}, w)
         self.relations(patch.get("relations") or [], w)
         for n in patch.get("notes") or []:

@@ -591,3 +591,30 @@ done.
 
 **Why.** "A key must not state a story outcome" is a rule in the working
 notes, and the cheapest moment to honour it is before anyone has a link.
+
+## D-038 · 2026-12-06 · The second pass: reading in full what the first round only glimpsed
+
+**Decision.** A second run on the same day (`run-2026-12-06-second-pass`)
+read 37 pages in full: 12 from Rockstar (Support and Newswire) and 25 from
+established outlets, pages the first round held only as search summaries or
+had not opened. It is recorded as a re-check with its own ledger: 136 claims
+looked at, 25 strengthened, 3 revised, 3 weakened, 1 refuted, 80 held, and 24
+new claims taken from Rockstar's own pages. Rulings on what it found:
+
+| Finding | Ruling |
+| :-- | :-- |
+| Three Rockstar pages give 10 November for pre-load; 12 November was the boxed-copy date | `dispute.pre-load-date` is settled. The 10 November claim is confirmed, the 12 November claim is debunked and kept as a myth with the correction beside it |
+| The duplicated mission in update 930's notes is "Fully Catered"; "Catering Truck" came from one outlet's copy | Claims corrected. The phantom entry `mission:catering-truck` is retired with a redirect. Its patch effect is "changes", not "invalidates": Rockstar says a reboot clears it |
+| Three first-round citations rested on search summaries the full pages do not bear out | Stances corrected to "mentions"; one claim falls back to anecdotal. This is the research contract working as intended: a snippet is not a read |
+| One tier 2 source each on the Saint rank, the name of relationship level 2, and console stability | Recorded as evidence on the open disputes. One outlet does not settle a dispute |
+| Pages stored under two addresses; patch entries defined in two domains; two duplicate claims | Left for the next run's housekeeping |
+
+Three changes to the tooling came with it. The patch tool now applies source
+upgrades and source links. A run ledger can say what a claim's status was
+before a check (`was`), so the history shows the earlier belief instead of
+today's twice. A claim first recorded by a later run is credited to that run.
+When two runs share a day, a row with no ledger entry belongs to the earlier.
+
+**Why.** The owner asked for knowledge runs whose history shows what held
+and what changed. The second pass is the first real one, and it found the
+gaps in how the history was recorded as well as in the knowledge.

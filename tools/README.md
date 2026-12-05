@@ -178,7 +178,7 @@ and is append-only.
                    "model": "…", "domains": ["economy"] },
           "checks": [
             { "claim": "economy.stash-bag-duplication", "checked_on": "2026-12-20",
-              "outcome": "patched", "status": "patched", "version": "930.087.001",
+              "outcome": "patched", "status": "patched", "was": "reported", "version": "930.087.001",
               "note": "One line on what was found." }
           ],
           "retrievals": [
@@ -194,6 +194,10 @@ and is append-only.
    Record **every claim looked at**, including those that held (`outcome:
    held`). A claim with no row keeps its older last-checked date, so its
    staleness shows.
+
+   `was` is the claim's status before this check; give it whenever the status
+   changed, so the history shows what was believed before. A claim first
+   recorded by this run gets a row with `outcome: initial`.
 
    - outcomes: `initial held strengthened weakened revised patched refuted
      unverifiable`;
