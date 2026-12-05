@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local working documents: raw research dumps, LLM transcripts, concept drafts.
+# This repository is public; docs/ is where anything not meant for publication lives.
+docs/
+
+# Python bytecode embeds local paths.
+__pycache__/
+
+# Local build scratch.
+*.sqlite
+*.sqlite-journal
