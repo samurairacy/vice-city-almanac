@@ -1,0 +1,267 @@
+# 03 · Front-end contract
+
+The interface between the files in `js/`. Several people build these files at
+the same time, so the names and shapes here are fixed. If something here is
+wrong or missing, raise it with the overseer; do not work around it locally.
+
+Read [`02-blueprint.md`](02-blueprint.md) first.
+
+## Ground rules
+
+- Plain scripts, loaded in this order by `index.html`, each an IIFE that adds
+  to one global, `window.VCA`:
+  `kb.js`, `store.js`, `profile.js`, `ui.js`, `views-home.js`,
+  `views-play.js`, `views-ref.js`, `views-know.js`, `lab.js`, `app.js`.
+- No framework, no modules, no build step, no dependencies. ES2020 is fine.
+- Views return **HTML strings**. Every piece of data that reaches HTML goes
+  through `VCA.ui.esc()`. Component functions escape their own inputs, so a
+  view passes raw values to components and escapes only what it writes itself.
+- No inline event handlers. Interactive elements carry `data-act="name"` and
+  optional `data-*` arguments; handlers are registered with `VCA.act()`.
+- Links are ordinary `<a href="#/...">`. Never build a route by hand: use
+  `VCA.ui.href`.
+- No view filters by spoiler grade, horizon or status. Lists of claims and
+  entities go through `VCA.vis` (or the list components, which call it), and
+  the veil line that comes back must be rendered.
+- Dates in data are ISO `YYYY-MM-DD` strings. Format only with `VCA.ui.date`.
+- Nothing may scroll sideways at 320px wide.
+- **Withheld content is never in the page.** A veil renders a count and a
+  reason, nothing else: no hidden element, no `<details>` holding the text,
+  no title attribute. Peeking redraws with the content. A veiled entity is
+  never a link: its address would name it.
+- Other event hooks: `data-change="name"` (change), `data-input="name"`
+  (input) and `<form data-submit="name">` dispatch to the same `VCA.act`
+  registry. Facet chips write their state to the address query
+  (`VCA.setQuery`), and a view reads it from the handler's `query`.
+- Built-in acts (app.js): `peek`, `tick`, `star`, `facet`, `theme`, `back`,
+  `copy`, `sheet-close`, `toast-undo`. A view may register `sheet-redraw`
+  to redraw the open sheet after a tick or peek inside it.
+- Shell bindings: any element with `data-bind="you-chapter | you-ceiling |
+  edition | data-as-of"` gets its text from app.js; `data-bind-label="you-label"`
+  gets an aria-label.
+
+## Keys
+
+Public identity is the natural key, never the integer id.
+
+| Thing | Key | Example |
+| :-- | :-- | :-- |
+| claim | `<domain>.<slug>` | `economy.family-savings-cap` |
+| entity | `<type>:<slug>` | `mission:tourist-trap` |
+| source | short slug | `powerpyx-missables` |
+| dispute | `dispute.<slug>` | `dispute.wardrobe-carryover` |
+| guide, checklist | slug | `before-you-start` |
+| checklist item | `<checklist>/<item>` | `ch1-missables/shirleys-rum` |
+| run | slug | `run-2026-12-06-r1` |
+
+## `VCA.store` (js/store.js)
+
+Reads `window.VCA_KB` once and exposes objects. Objects are plain, frozen in
+spirit (do not mutate), and cross-reference each other **by key**.
+
+```
+store.meta                → { dataAsOf, schemaVersion, digest, counts:{claims,entities,sources,...} }
+store.label(table, code)  → display label from a lookup table ('claim_status','confirmed') → 'Confirmed'
+store.lookup(table)       → rows of a lookup table in sort order [{code,label,note,...}]
+
+store.claim(key)          → Claim | null        (follows redirects)
+store.claims(filter?)     → Claim[]              filter: {domain, kind, status, tag, entity, audience, dispute}
+store.entity(key)         → Entity | null        (follows redirects)
+store.entities(type?)     → Entity[]             sorted by name; missions by story order
+store.source(key)         → Source | null
+store.sources()           → Source[]
+store.dispute(key)        → Dispute | null
+store.disputes()          → Dispute[]
+store.guide(key) / store.guides()
+store.checklist(key) / store.checklists()
+store.run(key) / store.runs()                    newest first
+store.patches()           → Entity[] of type patch, newest first
+store.latestPatch()       → Entity | null
+store.chapters()          → Entity[] (5), in order
+store.missions(chapterNumber?) → Entity[] main missions in story order
+store.cutoffs()           → Entity[] missions that are points of no return, in story order
+store.tags()              → [{key,label,count}]
+store.domains()           → [{code,label,count}]
+store.types()             → [{code,label,count}]   entity types that have entries
+store.search(q, {limit})  → [{kind:'claim'|'entity'|'guide'|'source'|'dispute', key, score}]
+store.why(claim)          → one sentence: why the claim has the status it has, from its evidence
+store.evidence(claim)     → { t1, t2, t3, t4, t5, read, relayed, against }   independent voices per tier
+
+VCA.href(kind, key, query?) → the address of a thing. kind: claim | entity | source | dispute | guide |
+                              checklist | run | chapter | type | topic | before | tag | search | page
+```
+
+**Claim**
+
+```
+{ key, domain, text, detail, kind, status, spoiler, chapterFrom, chapterTo,
+  platform, impact, firstSeen, lastChecked, version,
+  action, actionSpoiler, spoilsUntilChapter, spoilsUntilMission,
+  dispute,                       // dispute key or null
+  tags: [key], audiences: [code], entities: [entityKey],
+  sources: [{ source: sourceKey, stance: 'supports'|'contradicts'|'mentions', access, note }],
+  checks:  [{ run, on, outcome, status, note }],          // oldest first
+  patchEffects: [{ patch: entityKey, effect, note }],
+  related: [{ type, claim: claimKey }],
+  bestTier,                      // lowest tier number among supporting sources
+  supportCount, contradictCount,
+  community,                     // true when its support is tier 3 only
+  heat }                         // largest community score among its sources, or 0
+```
+
+**Entity**
+
+```
+{ key, type, slug, name, summary, spoiler, chapter, domain, isStub,
+  aliases: [string],
+  sub: { ...columns of its subtype table, with ids turned into keys },
+  facts: [{ attribute, label, value, unit, claim }],
+  levels: [{ ordinal, name, threshold, effect }],
+  missable: { recovery, recoverHow, cutoff: missionKey|null, claim, note } | null,
+  out: [{ relation, label, to: entityKey, claim }],
+  in:  [{ relation, label, from: entityKey, claim }],
+  claims: [claimKey],            // claims that mention it, strongest first
+  sources: [sourceKey] }
+```
+
+Type-specific extras live in `sub`, for example a mission has
+`sub.storyOrder`, `sub.kind`, `sub.isPointOfNoReturn`; a control has
+`sub.bindings: [{platform, input, note}]`; a setting has `sub.menuPath`,
+`sub.defaultValue`, `sub.options: []`, `sub.recommendations: [{audience,
+value, why, claim}]`; a cheat has `sub.inputs: [{platform, input}]`; a patch
+has `sub.releasedOn`, `sub.highlights: []`.
+
+**Source**
+
+```
+{ key, url, title, publisher, kind, tier, author, published,
+  community: { platform, name } | null,
+  access,                        // best access mode achieved: read | snippet | relay
+  retrieved,                     // newest retrieval date
+  score, comments,               // community metrics, or null
+  copyOf: sourceKey|null, note,
+  claims: [{ claim: claimKey, stance }] }
+```
+
+**Dispute** `{ key, question, settleBy, openedOn, resolvedOn, resolution, claims: [claimKey] }`
+
+**Guide** `{ key, title, summary, spoiler, chapterFrom, chapterTo, audiences,
+updatedOn, sections: [{ key, heading, blocks: [{ kind:'prose'|'claim'|'entity'|'checklist', prose, claim, entity, checklist }] }] }`
+
+**Checklist** `{ key, title, summary, spoiler, chapterFrom, chapterTo,
+items: [{ key, label, entity, claim, cutoff: missionKey|null, isMissable, chapter, spoiler, platform, note }] }`
+
+**Run** `{ key, kind, startedOn, endedOn, model, note, domains: [code],
+stats: { added, checked, changed }, changes: [{ claim, from, to, outcome, note }] }`
+
+## `VCA.profile`, `VCA.vis`, `VCA.fresh`, `VCA.track` (js/profile.js)
+
+```
+profile.get()                 → the profile object (see blueprint §2); never null
+profile.set(patch)            → merges, saves, notifies
+profile.isSet()               → false until the reader has chosen a position
+profile.reset()
+profile.exportText() / profile.importText(str) → {ok, error}
+profile.onChange(fn)
+profile.bookmarkOrder()       → story order of the last completed main mission, or 0
+profile.nextMission()         → Entity | null   the next main mission
+profile.nextCutoff()          → Entity | null   the next point of no return at or after nextMission
+profile.advance()             → moves the bookmark one mission on; returns { crossed: missionKey|null, chapterChanged }
+profile.undoAdvance()
+
+vis.claim(c, opts?)           → { open, reason: null|'spoiler'|'horizon'|'floor', action: bool }
+vis.entity(e, opts?)          → { open, reason }
+vis.item(checklistItem, opts?)→ { open, reason }      a checklist row's label can name a story beat
+vis.source(s)                 → { open, reason }      when closed, name the publisher but not the headline
+vis.split(items, opts?)       → { shown: [], held: { total, spoiler, horizon, floor, items: [] } }
+                                 opts: { peek: bool, ignoreHorizon: bool, ignoreFloor: bool }
+vis.name(e)                   → the entity's name, or a neutral stand-in ("A later mission") when it is veiled
+vis.peek(scopeId) / vis.isPeeked(scopeId)      open a veil for this visit only
+
+fresh.of(c)                   → { level: 'fresh'|'ageing'|'stale', days, sincePatch: bool, label }
+
+rank.now(claims, opts?)       → the claims worth showing now, best first: this chapter's before chapterless,
+                                 closed windows and dismissed claims dropped. opts: { keepDismissed }
+
+track.state(itemKey)          → 'open'|'done'|'missed'|'unsure'
+track.set(itemKey, state)
+track.progress(checklist)     → { done, missed, unsure, open, total, closed: n }   closed = unticked items whose cutoff has passed
+track.isClosed(item)          → true when the item's cutoff mission is at or before the bookmark
+track.star(claimKey, on?) / track.isStarred(claimKey) / track.starred()
+track.dismiss(claimKey, on?) / track.isDismissed(claimKey)       "Got it": drop a claim from Today
+track.closingAt(missionKey)   → checklist items that close when that mission starts
+profile.placeAt({stage} | {chapter} | {mission})                 set the position outright
+profile.canUndo() / profile.isPersisted() / profile.chapterNow() / profile.markRunSeen(key)
+```
+
+## `VCA.ui` (js/ui.js)
+
+Pure functions that return HTML strings. They own every class name used for
+components; views do not invent component markup.
+
+```
+ui.esc(s)                         ui.href(kind, key)  → '#/c/…', '#/e/…', '#/sources/…' etc.
+ui.icon(name, {label})            ui.date(iso, 'short'|'long'|'rel')
+ui.statusMark(status)             ui.statusChip(status)
+ui.tierStamp(tier)                ui.sourceMark(source)          ui.spoilerTag(grade)
+ui.freshGauge(freshResult)        ui.chapterTag(from, to)        ui.kindTag(kind)
+ui.keys(inputString)              → keycap glyphs for a binding string such as "hold L2"
+ui.binding(controlEntity)         → glyphs for the reader's platform
+
+ui.claimCard(claim, {compact, showEntities, context})   one claim, in the treatment its status calls for
+ui.claimList(claims, {scope, sort, limit, empty, compact})   applies vis.split, renders cards then the veil line
+ui.claimFull(claim)               the claim page body: evidence, check history, patch effects, related
+ui.veil(held, scope)              the "N held back" line with a Peek control
+ui.disputeBlock(dispute, {full})
+ui.entityChip(entity)             inline link with type glyph; respects vis.name
+ui.entityCard(entity)             list row / card
+ui.entityHeader(entity)           page header for an entry
+ui.entityList(entities, {scope, empty})   applies vis.split
+ui.factTable(entity)              ui.levels(entity)              ui.relations(entity)
+ui.sourceRow(source, {stance, access, note})                    ui.sourceCard(source)
+ui.checkItem(item, {checklist})   one tickable row: Done · Missed · Not sure
+ui.progress({done,total,missed})  segmented bar with a text equivalent
+ui.ponrPanel(mission, {compact})  the point of no return panel
+ui.figure(number, label, {href, accent})   one of the "day's figures"
+ui.sectionHead(title, {kicker, href, linkLabel, count})
+ui.pageHead(title, {kicker, lede, crumbs:[{label,href}]})
+ui.facets(groups, active)         chip filters; emit data-act="facet"
+ui.tabs(items, active)
+ui.table(columns, rows, {caption})   a data table that reflows to stacked rows on narrow screens
+ui.empty(kind, message, {action})    kind: 'none'|'gap'|'held'
+ui.note(kind, html)               an aside: 'info'|'warn'|'method'
+ui.btn(label, {act, href, kind:'primary'|'quiet'|'ghost', icon, data})
+ui.prose(text)                    paragraphs from plain text; supports `code` and [[entity:key]] / [[claim:key]] links
+```
+
+Layout classes views may use directly: `page`, `stack` (vertical rhythm),
+`cluster` (wrapping row), `grid` (auto-fit cards), `split` (main + margin
+column on wide screens), `band` (full-bleed strip), `lede`, `muted`, `mono`,
+`sr-only`. Anything else belongs in a component.
+
+## `VCA` core (js/app.js)
+
+```
+VCA.route(pattern, handler)     pattern like '/e/:type/:slug' or '/disputes/:key?'
+                                handler(params, query) → { title, html, crumb?, after?(root) }
+VCA.go(hash, {replace})         navigate
+VCA.rerender({keepScroll})      render the current route again
+VCA.act(name, fn)               fn(el, event, data)   data = el.dataset
+VCA.sheet.open({title, html, onClose}) / VCA.sheet.close()
+VCA.toast(message, {undo: fn, ms})
+VCA.today()                     → 'YYYY-MM-DD' in the reader's time zone
+```
+
+A handler that cannot find its subject returns `VCA.ui.empty(...)` inside a
+normal page, never a blank screen. Titles become `document.title` as
+"<title> · Vice City Almanac"; a veiled subject's title uses `vis.name`.
+
+## Who owns what
+
+| File | Owner |
+| :-- | :-- |
+| `js/store.js`, `js/profile.js`, `js/app.js` | overseer |
+| `index.html`, `css/app.css`, `js/ui.js` | experience design |
+| `js/views-home.js` (`/`, `/start`, `/me`), `js/views-play.js` (`/before`, `/catch-up`, `/chapter`, `/track`) | product |
+| `js/views-ref.js` (`/browse`, `/e`, `/c`, `/topic`, `/glossary`, `/search`) | reference build |
+| `js/views-know.js` (`/guides`, `/pulse`, `/disputes`, `/changes`, `/patches`, `/sources`, `/about`), `js/lab.js` (`/lab`) | knowledge build |

@@ -62,17 +62,28 @@ Lenses reorder and highlight. They never remove anything.
 A claim or entry is shown open when all three hold:
 
 - its spoiler grade is at or below the ceiling, **or** the story has passed
-  the point where it stops being a spoiler (`spoils_until`);
+  the point where it stops being a spoiler: an editor has said when
+  (`spoils_until`), or every story mission the claim is about is already
+  behind the reader. A chapter window alone does not expire a spoiler;
 - it falls inside the horizon. Grade 0 content ignores the horizon: pure
   mechanics are never "too far ahead";
 - its status is at or above the evidence floor. Disputed, patched and
   debunked claims always pass the floor, because hiding a correction is
   worse than showing a weak claim.
 
+Names are graded as well as statements. A mission or chapter that belongs to
+a later chapter than the reader's counts as grade 2 whatever it was given,
+and a later chapter is printed as its number without its title. The one
+exception is a point of no return in the reader's own chapter, which is
+always named: the reader has to recognise it to act. Checklist rows and
+source headlines are graded by the same rule.
+
 Anything that fails is replaced by a **veil line** that says how many items
 are withheld and why ("3 held back: story spoilers", "5 leads below your
-evidence floor"). A veil can be opened in place for that visit. Links shared
-between people never carry a spoiler level.
+evidence floor"). A veil can be opened in place for that visit. What a veil
+withholds is not in the page in any form until then, and a veiled entry is
+never a link, because its address would name it. Links shared between
+people never carry a spoiler level.
 
 **Instruction before reason.** Many warnings are safe to act on long before
 their reason is safe to read ("make a manual save before this mission"
@@ -124,9 +135,19 @@ fresh from the community, changed since you last looked, guides for this
 stage. A reader who has not set a position gets a plain front page with a
 "Set your place" prompt and the spoiler-free essentials.
 
+**Setting a position.** The chapter is the position. Setup then asks one
+question per point of no return in that chapter ("Have you started Tourist
+Trap?"). A mission-by-mission stepper is there for readers who want to be
+exact; mission names ahead are revealed one at a time.
+
 **Mark done.** The reader advances the bookmark one main mission at a time
-from Today or the chapter page. Mission names ahead of the bookmark are
-revealed one at a time, so setting a position does not spoil the list.
+from Today or the chapter page. The move can be undone, and not only for a
+few seconds.
+
+**Relevant now.** Today does not list everything that may be shown. It ranks
+by the reader's position: claims about this chapter first, claims with no
+chapter after, claims whose window has closed not at all. "Got it" dismisses
+a claim so the list refills.
 
 **Closing bell.** When the bookmark crosses a cutoff, a sheet lists the
 tracked items that just closed and asks of each: Done · Missed · Not sure.
@@ -162,8 +183,9 @@ accessed (read, snippet, relay), and the check history. Per status:
 
 **Freshness.** Each claim kind has a shelf life: exploits, bugs and
 strategies 10 days; tips, mechanics, recommendations and sentiment 30;
-facts and the rest 90. A claim last checked before the newest game update is
-marked "not re-checked since the last patch" whatever its age. Age is
+facts and the rest 90. A claim of a kind that patches plausibly change, last
+checked before the newest game update, is marked "not re-checked since the
+last patch" whatever its age. A fresh claim shows only its date. Age is
 measured against the reader's real date, so the Almanac shows its own
 staleness if nobody refreshes it.
 
@@ -217,10 +239,12 @@ No game art, no logos, no console brand colours.
 - **Source tiers are ink stamps**: solid for tier 1 down to dotted for tier 5.
 - **The veil** is diagonal hatching. **Freshness** is a three-bar gauge.
 - **Protagonists** are monograms, J and L.
-- **Type.** Fraunces for headings and figures; Atkinson Hyperlegible Next for
-  reading (17px body, claims a size up); Atkinson Hyperlegible Mono for dates
-  and data; Big Shoulders for small signage plates. Every family has a system
-  fallback and the page is fully usable before fonts arrive.
+- **Type.** Four roles: a display serif for headings and figures, a
+  hyperlegible sans for reading (17px body, claims a size up), a mono for
+  dates and data, a condensed face for small signage plates. Version 1 uses
+  system font stacks for all four, so the page makes no third-party request.
+  The chosen families (Fraunces, Atkinson Hyperlegible Next and Mono, Big
+  Shoulders) lead each stack and switch on when their files are self-hosted.
 - **Themes.** Dark by default, light, or match the system. Tokens are in
   `css/app.css`; both themes meet WCAG AA for text.
 - **Motion** is short (160–220ms), never loops, and is off under
@@ -268,8 +292,11 @@ Rules:
 - Routes resolve natural keys through redirect tables, so renamed entries
   keep working.
 - The page works from `file://` except the SQL console, which says why.
-- Third-party requests: the font stylesheet, and the WebAssembly engine on
-  the lab page only. Both are named on the About page. Nothing else.
+- Third-party requests: none by default. The WebAssembly SQL engine is
+  fetched from a public CDN only when the reader presses the button on the
+  lab page that says so.
+- A page is linked from navigation only once it has content. A count of
+  zero reads "none documented yet".
 
 ## 8. Scope
 
@@ -279,9 +306,17 @@ audit; checklists with progress; guides; pulse; disputes; changes; patches;
 search; sources; the SQL lab; export and import of the profile as a file or
 text; issue templates for corrections.
 
+**Content that version 1 depends on.** Missables with a cutoff and a recovery
+value; checklists (missables per chapter, trophies, unique weapons,
+collectible sets, completion); eight guides (before you start, leaving
+chapter 1, money, hidden controls, stat training, heat and Criminal Profile,
+before the finale, after the credits); a stated question and "what would
+settle it" for every dispute; safe-to-show actions on the warnings that
+matter most. Without these the position-aware pages are empty frames.
+
 **Next.** Installable offline copy. Share-a-position links. Left-handed dock.
 Personal "you are here" marks on weapon and vehicle ladders. Self-hosted
-fonts. An interactive map layer (needs original cartography; no game art).
+fonts (awaiting the owner's go-ahead to download the files). An interactive map layer (needs original cartography; no game art).
 
 **Later.** Online mode and PC, when they exist. Languages other than English.
 

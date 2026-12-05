@@ -360,3 +360,125 @@ publisher are one voice, not two.
 
 **Why.** Research agents asked. A claim is `confirmed` on tier 1, or on two
 independent tier 2 sources; counting one outlet twice would inflate that.
+
+## D-025 · 2026-12-06 · Round 2: an adversarial review of the blueprint, and what it changed
+
+**Decision.** A reviewer with no stake in the design was asked to attack the
+blueprint against the real data. It returned 41 findings. The rulings on the
+ones that matter are D-026 to D-033 below; the full list is in the working
+notes (`docs/concept/round2/critique.md`, not tracked).
+
+**Why.** Three concept agents and the overseer had all agreed with each
+other. The review's main point was one none of them had made: the features
+that set the Almanac apart (what is about to close, what you missed,
+instructions that are safe before their reasons) had **no data behind them**.
+Ten entities were marked missable with no cutoff; no claim had an action;
+no dispute had a stated question; there were no guides or checklists. The
+build was reordered as a result: an editorial pass (missables and
+checklists, actions and spoiler grades, guides, disputes) now runs alongside
+the page build and is a condition of release, not a follow-up.
+
+## D-026 · 2026-12-06 · Spoilers expire only on evidence
+
+**Decision.** A claim stops being a spoiler when an editor has said when
+(`spoils_until`), or when every story mission it is about is already behind
+the reader. A chapter window alone no longer expires anything. This amends
+D-019.
+
+**Why.** The first rule opened anything from chapter 2 to a reader in
+chapter 3. That is right for "the chapter ends with X" and wrong for an
+optional secret the reader has not found yet.
+
+## D-027 · 2026-12-06 · Names of story beats ahead are spoilers, whatever their grade
+
+**Decision.** A mission or chapter from a later chapter than the reader's is
+treated as grade 2 however it was graded. Later chapters show as "Chapter 4",
+without the title. One exception: a point of no return in the reader's own
+chapter is always named, because the reader has to recognise it to act.
+Story trophies get a chapter and a grade. A checklist row and a source
+headline are graded too (`vis.item`, `vis.source`).
+
+**Why.** Every mission in the data is grade 1, so the default reader could
+see the whole game's mission list, and a trophy named after the next
+chapter's title. The visibility rule covered claims and entries but not the
+text around them.
+
+## D-028 · 2026-12-06 · What is withheld is not in the page, and is never a link
+
+**Decision.** A veil renders a count and a reason and nothing else. The
+withheld text is not in the document in any form until the reader peeks. A
+veiled entry is never a link, because its address would name it. Hashed
+route keys were considered and rejected; instead, claim and entry slugs are
+written to be spoiler-safe, and the build lists high-grade keys that state an
+outcome so an editor can rename them with a redirect.
+
+**Options.** (a) Opaque hashed route keys for anything grade 2 or higher.
+(b) Neutral slugs plus never linking to a veiled thing.
+
+**Why.** (a) breaks readable addresses for everyone to protect against a
+leak that (b) already closes: a reader only reaches a veiled claim's address
+by choosing to open it. Hiding text with markup alone would still expose it
+to find-in-page, screen readers and page translation.
+
+## D-029 · 2026-12-06 · "May be shown" and "worth showing now" are different
+
+**Decision.** Today ranks by relevance to the reader's position: claims
+about this chapter first, chapterless claims after, claims whose window has
+closed not at all. A reader can dismiss a claim from Today ("Got it") so the
+list refills. The "new-player essential" tag is cut back from 477 claims to
+the sixty or so that earn it.
+
+**Why.** Two thirds of claims have no chapter. Without ranking, Today would
+look the same in chapter 1 and chapter 4.
+
+## D-030 · 2026-12-06 · Position is the chapter; the mission is a refinement
+
+**Decision.** Setup asks for the chapter, then one question per point of no
+return in that chapter ("Have you started Tourist Trap?"). The
+mission-by-mission stepper stays as an optional "be more exact".
+
+**Why.** A reader arriving in chapter 3 should not have to walk thirty
+missions to tell the Almanac where they are, and what the Almanac most needs
+to know is which side of each cutoff they are on.
+
+## D-031 · 2026-12-06 · No third-party requests by default; system fonts until fonts can be self-hosted
+
+**Decision.** This replaces D-023. The site loads no web fonts in version 1.
+Each type role is a system font stack, with the chosen families listed first
+so that self-hosted files switch them on later with no other change. The SQL
+engine on the lab page is fetched from a public CDN only when the reader
+presses a button that says so.
+
+**Why.** A font stylesheet from Google sends every reader's address to
+Google. The README promises no tracking, and the review was right that a
+disclosure does not square the two. Self-hosting needs font files downloaded
+into the repository; the overseer asks the owner before downloading files,
+and the owner is away. So the honest default ships now and the better
+typography is one approved download away. **Open question for the owner.**
+
+## D-032 · 2026-12-06 · Freshness: the patch flag is for volatile claims only, and fresh is silent
+
+**Decision.** Amends D-020. "Not re-checked since the last patch" applies
+only to the kinds a patch plausibly changes (exploits, bugs, strategies,
+tips, mechanics, hidden features, recommendations). A fresh claim shows only
+its checked date; the gauge appears when a claim is ageing or stale.
+
+**Why.** As first written, the next game update would have flagged every
+claim in the Almanac at once, including "the game has five chapters". A
+warning on everything is a warning on nothing.
+
+## D-033 · 2026-12-06 · Trust: say that AI wrote it, and show the working
+
+**Decision.** The About pages state plainly that AI models research,
+paraphrase and grade the claims under human direction and can be wrong.
+Every claim shows a generated "why this status" sentence computed from its
+sources (how many independent voices at which tier, read or relayed).
+Relayed community numbers (upvotes) are labelled approximate. Saved progress
+is described honestly: it lives in one browser, the last backup date is
+shown, and the app never clears storage it shares with other projects on the
+same host. The single-key "/" shortcut was removed (it fails keyboard
+accessibility guidance); Back closes an open sheet.
+
+**Why.** A reader deciding whether to trust the Almanac deserves to know how
+it was made, and to check any single claim without taking the whole on
+faith.
