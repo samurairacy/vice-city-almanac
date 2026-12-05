@@ -72,7 +72,8 @@ especially welcome.
 
 A static site on GitHub Pages: an HTML shell, a stylesheet and plain scripts.
 No framework, no bundler, no tracking, no analytics, no accounts, and no
-requests to any other site: fonts are your device's own. The one exception is
+requests to any other site: the fonts are open-licence files served from
+this repository (`assets/fonts/`, licences beside them). The one exception is
 the SQL console, which fetches its database engine only when you press the
 button that says so. Your progress is stored in your own browser and nowhere
 else; the You page can export it as text to move it between devices.

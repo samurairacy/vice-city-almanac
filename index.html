@@ -38,9 +38,13 @@
 })();
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23110F1C'/%3E%3Cg transform='translate(2.5 1.6) scale(.84)'%3E%3Cpath d='M19.5 3.5A8.5 8.5 0 0 0 19.5 20.5A5.2 8.5 0 0 1 19.5 3.5Z' fill='%23FF6AD5'/%3E%3Cg fill='none' stroke='%23FF6AD5' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M3 24h26M8 27.8h16M12.5 31.5h7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<!-- No web fonts and no third-party requests of any kind: a font CDN would
-     tell a third party who reads the Almanac. Type comes from system stacks
-     in css/app.css; self-hosted files under assets/fonts/ switch on there. -->
+<!-- No third-party requests of any kind: a font CDN would tell a third
+     party who reads the Almanac, so the four type families are served from
+     assets/fonts/ on this site (css/app.css, section 0). The two faces every
+     page sets most of its text in are fetched early; the rest follow the
+     stylesheet. These addresses must match the stylesheet's exactly. -->
+<link rel="preload" href="assets/fonts/AtkinsonHyperlegibleNext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>

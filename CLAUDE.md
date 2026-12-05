@@ -17,6 +17,7 @@ Read these before changing anything of substance:
 ```
 index.html              the shell: nameplate, dock, outlet, icon sprite
 css/app.css             tokens, base, components, pages
+assets/fonts/           the four open-licence type families, self-hosted, with licences
 js/kb.js                GENERATED database export. Never edit by hand
 js/kb-schema.js         GENERATED table definitions. Never edit by hand
 js/store.js             export → objects and indexes; routes; registries
@@ -86,7 +87,8 @@ The page works from `file://` except the SQL console.
 - Nothing scrolls sideways at 320px. Check in a browser, in both themes,
   before calling a visual change done.
 - No third-party requests. The one exception is the SQL engine, fetched only
-  when the reader presses the button that says so.
+  when the reader presses the button that says so. Fonts are files under
+  `assets/fonts/`, never a font service.
 - Never call `localStorage.clear()`: the host is shared with other projects.
   The app owns one key, `vca-profile`.
 - Never hide silently. A zero is "none documented yet", an empty page says

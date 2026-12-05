@@ -14,7 +14,7 @@ It runs, in order:
      skipped and the gate says so;
   3. house-rule lints over the tracked source: no third-party requests, no
      inline handlers, no storage wipes, nothing personal, scripts loaded in
-     the contract's order.
+     the contract's order, font files present, used and licensed.
 
 Exit code 0 only if everything that ran passed. Standard library only.
 """
@@ -154,8 +154,8 @@ def check_house_rules() -> None:
             ("localStorage.clear(", "never clear storage: the host is shared with other projects"),
             ("sessionStorage.clear(", "never clear storage"),
             ("document.write(", "document.write is not used"),
-            ("fonts.googleapis", "no third-party fonts (decision D-031)"),
-            ("fonts.gstatic", "no third-party fonts (decision D-031)"),
+            ("fonts.googleapis", "no third-party fonts (decisions D-031, D-039)"),
+            ("fonts.gstatic", "no third-party fonts (decisions D-031, D-039)"),
             ("google-analytics", "no analytics"),
             ("googletagmanager", "no analytics"),
         ]:
@@ -185,6 +185,43 @@ def check_house_rules() -> None:
             problem("index.html: no viewport meta tag")
     else:
         problem("index.html is missing")
+
+    # Self-hosted fonts (decision D-039): every file the stylesheet or the
+    # page head names exists, every font file is used, every family has its
+    # licence text beside it, and a preloaded file is one the stylesheet uses.
+    css = read(ROOT / "css" / "app.css")
+    css_code = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css_fonts = set()
+    for m in re.finditer(r"""url\(\s*["']?([^"')]+)["']?\s*\)""", css_code):
+        target = m.group(1).strip()
+        if target.startswith(("data:", "#")):
+            continue
+        resolved = (ROOT / "css" / target.split("?")[0].split("#")[0]).resolve()
+        if not resolved.is_file():
+            problem(f"css/app.css: url() names a file that does not exist: {target}")
+        elif resolved.suffix == ".woff2":
+            css_fonts.add(resolved.name)
+    fonts_dir = ROOT / "assets" / "fonts"
+    on_disk = {p.name for p in fonts_dir.glob("*.woff2")} if fonts_dir.is_dir() else set()
+    for name in sorted(on_disk - css_fonts):
+        problem(f"assets/fonts/{name}: a font file no @font-face rule uses")
+    for name in sorted(on_disk):
+        family = re.sub(r"(-Italic)?-(latin|latin-ext)$", "", name[:-len(".woff2")])
+        if not (fonts_dir / f"OFL-{family}.txt").is_file():
+            problem(f"assets/fonts/{name}: no licence text beside it (expected OFL-{family}.txt)")
+    if index.exists():
+        for tag in re.findall(r"<link\b[^>]*\brel=\"preload\"[^>]*>", read(index)):
+            href = re.search(r'\bhref="([^"]+)"', tag)
+            if not href:
+                continue
+            name = href.group(1)
+            if not (ROOT / name).is_file():
+                problem(f"index.html: preloads a file that does not exist: {name}")
+            elif name.endswith(".woff2"):
+                if Path(name).name not in css_fonts:
+                    problem(f"index.html: preloads a font the stylesheet does not use: {name}")
+                if "crossorigin" not in tag:
+                    problem(f"index.html: a font preload needs the crossorigin attribute: {name}")
 
     # Views do not filter by spoiler on their own: the rule lives in profile.js.
     for p in site:

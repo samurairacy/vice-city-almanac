@@ -241,10 +241,11 @@ No game art, no logos, no console brand colours.
 - **Protagonists** are monograms, J and L.
 - **Type.** Four roles: a display serif for headings and figures, a
   hyperlegible sans for reading (17px body, claims a size up), a mono for
-  dates and data, a condensed face for small signage plates. Version 1 uses
-  system font stacks for all four, so the page makes no third-party request.
-  The chosen families (Fraunces, Atkinson Hyperlegible Next and Mono, Big
-  Shoulders) lead each stack and switch on when their files are self-hosted.
+  dates and data, a condensed face for small signage plates. The families
+  are Fraunces, Atkinson Hyperlegible Next and Mono, and Big Shoulders, all
+  under the SIL Open Font License and served from `assets/fonts/` (D-039),
+  so the page makes no third-party request. A system font stack stands
+  behind each one and shows if a file does not arrive.
 - **Themes.** Dark by default, light, or match the system. Tokens are in
   `css/app.css`; both themes meet WCAG AA for text.
 - **Motion** is short (160–220ms), never loops, and is off under
@@ -315,8 +316,7 @@ settle it" for every dispute; safe-to-show actions on the warnings that
 matter most. Without these the position-aware pages are empty frames.
 
 **Next.** Installable offline copy. Share-a-position links. Left-handed dock.
-Personal "you are here" marks on weapon and vehicle ladders. Self-hosted
-fonts (awaiting the owner's go-ahead to download the files). An interactive map layer (needs original cartography; no game art).
+Personal "you are here" marks on weapon and vehicle ladders. An interactive map layer (needs original cartography; no game art).
 
 **Later.** Online mode and PC, when they exist. Languages other than English.
 

@@ -1244,7 +1244,7 @@
       'On the same page, Reset erases it: it rewrites the Almanac’s own key and touches nothing else. Clearing this site’s data in your browser settings erases it too.'
     ])) +
     section(u.sectionHead('Requests to other sites', { level: 2 }) + '<ul>' +
-      '<li><b>The site itself</b> is served by GitHub Pages. Like any web host, GitHub receives the usual request details (your IP address and browser) when you load it. Everything the pages need comes from there: the Almanac loads no third-party fonts, scripts or trackers.</li>' +
+      '<li><b>The site itself</b> is served by GitHub Pages. Like any web host, GitHub receives the usual request details (your IP address and browser) when you load it. Everything the pages need comes from there: the Almanac’s fonts are files on this site, and it loads no third-party scripts or trackers.</li>' +
       '<li><b>The SQL engine</b> is the only request to another site, and only if you press “Load the SQL engine” on the <a href="' + esc(page('lab')) + '">lab</a> page: your browser fetches sql.js from <code>cdnjs.cloudflare.com</code>. The database is then built inside your browser. No query and nothing about you is sent anywhere.</li>' +
       '<li><b>Sources</b> open the original sites in a new tab when you follow them. Those sites have their own policies.</li>' +
       '</ul>' + ps(['Nothing else. Unless you press that button, the Almanac makes no request to any other site.'])) +
@@ -1350,7 +1350,8 @@
         'Input digest: <code>' + esc(m.digest || 'not recorded') + '</code>. It is a SHA-256 hash of the schema and every data file, so two copies with the same digest hold exactly the same data.'
       ])) +
     section(u.sectionHead('Type and marks', { level: 2 }) + ps([
-      'The text is set in the fonts already on your device, so no font is fetched from anywhere. The status marks, tier stamps, controller glyphs and icons are drawn for the Almanac and ship inside the page.'
+      'Headings and figures are set in Fraunces, reading text in Atkinson Hyperlegible Next, dates and data in Atkinson Hyperlegible Mono, and the small signage plates in Big Shoulders. All four are open-licence typefaces (SIL Open Font License) and are served from this site, so no font is fetched from anyone else. If a font file does not arrive, the text falls back to the fonts already on your device.',
+      'The status marks, tier stamps, controller glyphs and icons are drawn for the Almanac and ship inside the page.'
     ])) +
     section(u.sectionHead('Who made it', { level: 2 }) + ps([
       'Designed, researched and built by AI models working under the direction of the project’s owner. Every decision of consequence is written down in the repository, with the options that were considered and why one was chosen.',

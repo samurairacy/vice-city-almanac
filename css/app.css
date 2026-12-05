@@ -5,7 +5,7 @@
  * (your place, your progress, your next cutoff) and nothing else.
  *
  * Contents
- *   0. Type: family stacks and the dormant @font-face block
+ *   0. Type: the self-hosted faces and the family stacks
  *   1. Tokens: scale, space, the dark theme (default) and the light theme
  *   2. Base
  *   3. Layout classes views may use: page stack cluster grid split band
@@ -39,28 +39,79 @@
    0. Type
    ================================================================ */
 
-/* No web fonts in version 1: a font CDN would see every reader. Each role
- * lists its intended family first, then system faces chosen to keep the
- * almanac feel on each platform (Windows: Palatino Linotype, Segoe UI,
- * Cascadia/Consolas, Bahnschrift; Apple: Iowan Old Style, SF, Avenir Next
- * Condensed; Android: serif, Roboto, sans-serif-condensed).
+/* The four families are served from this site's own assets/fonts/ folder
+ * (decision D-039), so setting the type asks no third party for anything.
+ * All four are under the SIL Open Font License; each licence text sits
+ * beside the files, and assets/fonts/README.md says where they came from.
  *
- * To switch the intended faces on later, put the files in assets/fonts/ and
- * uncomment this block. Nothing else needs to change.
- *
- * @font-face { font-family: "Fraunces"; src: url("../assets/fonts/Fraunces-Variable.woff2") format("woff2");
- *   font-weight: 500 800; font-style: normal; font-display: swap; }
- * @font-face { font-family: "Fraunces"; src: url("../assets/fonts/Fraunces-Italic-Variable.woff2") format("woff2");
- *   font-weight: 500 700; font-style: italic; font-display: swap; }
- * @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../assets/fonts/AtkinsonHyperlegibleNext-Variable.woff2") format("woff2");
- *   font-weight: 400 700; font-style: normal; font-display: swap; }
- * @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../assets/fonts/AtkinsonHyperlegibleNext-Italic.woff2") format("woff2");
- *   font-weight: 400; font-style: italic; font-display: swap; }
- * @font-face { font-family: "Atkinson Hyperlegible Mono"; src: url("../assets/fonts/AtkinsonHyperlegibleMono-Variable.woff2") format("woff2");
- *   font-weight: 400 600; font-style: normal; font-display: swap; }
- * @font-face { font-family: "Big Shoulders"; src: url("../assets/fonts/BigShoulders-Variable.woff2") format("woff2");
- *   font-weight: 700 800; font-style: normal; font-display: swap; }
+ * Every face is a variable font cut to the weights the page uses, in two
+ * files: Latin, and extended Latin, which a browser fetches only when a
+ * page holds a character from that range. font-display: swap shows the
+ * system stack below until a file arrives, and for good if it never does
+ * (Windows: Palatino Linotype, Segoe UI, Cascadia/Consolas, Bahnschrift;
+ * Apple: Iowan Old Style, SF, Avenir Next Condensed; Android: serif,
+ * Roboto, sans-serif-condensed).
  */
+@font-face {
+  font-family: "Fraunces"; font-style: normal; font-weight: 500 800; font-display: swap;
+  src: url("../assets/fonts/Fraunces-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Fraunces"; font-style: normal; font-weight: 500 800; font-display: swap;
+  src: url("../assets/fonts/Fraunces-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fraunces"; font-style: italic; font-weight: 500 700; font-display: swap;
+  src: url("../assets/fonts/Fraunces-Italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Fraunces"; font-style: italic; font-weight: 500 700; font-display: swap;
+  src: url("../assets/fonts/Fraunces-Italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../assets/fonts/AtkinsonHyperlegibleNext-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../assets/fonts/AtkinsonHyperlegibleNext-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url("../assets/fonts/AtkinsonHyperlegibleNext-Italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url("../assets/fonts/AtkinsonHyperlegibleNext-Italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("../assets/fonts/AtkinsonHyperlegibleMono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("../assets/fonts/AtkinsonHyperlegibleMono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Big Shoulders"; font-style: normal; font-weight: 700 800; font-display: swap;
+  src: url("../assets/fonts/BigShoulders-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Big Shoulders"; font-style: normal; font-weight: 700 800; font-display: swap;
+  src: url("../assets/fonts/BigShoulders-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, "Noto Serif", serif;

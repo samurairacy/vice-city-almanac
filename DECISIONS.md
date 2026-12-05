@@ -455,6 +455,7 @@ disclosure does not square the two. Self-hosting needs font files downloaded
 into the repository; the overseer asks the owner before downloading files,
 and the owner is away. So the honest default ships now and the better
 typography is one approved download away. **Open question for the owner.**
+Answered on 2026-12-06: yes. See D-039.
 
 ## D-032 · 2026-12-06 · Freshness: the patch flag is for volatile claims only, and fresh is silent
 
@@ -618,3 +619,28 @@ When two runs share a day, a row with no ledger entry belongs to the earlier.
 **Why.** The owner asked for knowledge runs whose history shows what held
 and what changed. The second pass is the first real one, and it found the
 gaps in how the history was recorded as well as in the knowledge.
+
+## D-039 · 2026-12-06 · The fonts are self-hosted
+
+**Decision.** The owner answered D-031's question: download the fonts and
+self-host them. The four families the design chose (Fraunces, Atkinson
+Hyperlegible Next, Atkinson Hyperlegible Mono, Big Shoulders) are now files
+under `assets/fonts/`, each with its licence text, and `css/app.css` declares
+them. The system font stacks stay behind each family as the fallback.
+
+| Question | Ruling |
+| :-- | :-- |
+| Where to get the files | Google Fonts, fetched once on 2026-12-06. It is the families' primary distributor and serves variable files already cut to a weight range and a script. Nothing on the site points back at it |
+| Which weights | Only the ranges the stylesheet uses: display 500–800 (italic 500–700), reading 400–700 in both styles, mono 400–600, signage 700–800. Italic reading text gets the full range, not the single weight first pencilled in, so bold italic is drawn and not faked |
+| Which scripts | Latin and extended Latin, as separate files with `unicode-range`. Today's text needs only Latin; the extended file costs a reader nothing until a page holds such a character, and saves a silent fallback when a name with one arrives |
+| Loading | `font-display: swap`: text shows at once in the system stack and re-sets when the file arrives. Two files (reading roman, display roman) are preloaded from the page head. A page opened from `file://` may keep the system fonts in some browsers; that is the fallback working, not a fault |
+| Keeping it honest | The gate fails if the stylesheet names a missing file, if a font file is unused, if a family lacks its licence, or if anything names a font service |
+
+**Options.** (a) Stay on system fonts. (b) Self-host all four families.
+(c) Self-host only the reading face. (b) is what the owner approved and what
+the design was drawn for.
+
+**Why.** The design's almanac feel rests on its type, and on a Windows or
+Android device the system stand-ins were the weakest part of it. The cost is
+twelve files (about 520 KB in the repository); a first visit fetches the six
+Latin ones (about 300 KB), once, from the same host as everything else.
