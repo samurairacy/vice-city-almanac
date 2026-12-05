@@ -638,6 +638,9 @@ code { background: var(--surface-2); padding: .05em .35em; border-radius: var(--
 
 .figs { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); background: var(--rule); border: 1px solid var(--rule); border-radius: var(--r-3); overflow: hidden; }
 .figs > * { min-width: 0; }
+/* An odd one out at the end of a two-column grid takes the whole row, so no cell is left blank. */
+.figs > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 34em) { .figs > :last-child:nth-child(odd) { grid-column: auto; } }
 .fig { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-3) var(--s-4); background: var(--surface); text-decoration: none; min-width: 0; }
 a.fig:hover { background: var(--surface-2); }
 .fig-n { font-family: var(--font-display); font-size: var(--t-2xl); font-weight: 800; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
