@@ -1,0 +1,33 @@
+name: Something is wrong
+description: A claim, entry or guide says something that is not true.
+title: "Wrong: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. A source beats an assertion: if you can link to where you saw otherwise, the fix is much faster.
+        Please keep story spoilers out of the title.
+  - type: input
+    id: key
+    attributes:
+      label: Which claim or page?
+      description: The claim key (shown on the claim's page, like `economy.family-savings-cap`) or the page address.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what is right instead?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where did you see otherwise?
+      description: A link, or "I tested it myself" with your console and game version.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Console
+      options: ["PS5", "Xbox Series X", "Xbox Series S", "Not relevant"]

@@ -511,3 +511,83 @@ are about the first point of no return and about controls the game never
 explains. It also listed competing checklist apps, which is why the README
 does not claim the idea is new. What it cannot be is a source: everything it
 relayed is recorded as a lead until read first-hand.
+
+## D-035 · 2026-12-06 · Disputes: what earns the name, and what the first editorial pass left open
+
+**Decision.** The disputes editor reduced 46 agent-keyed disputes to 36 and
+asked for rulings. They are:
+
+| Question | Ruling |
+| :-- | :-- |
+| Six disputes where one side rested only on a tier 4 page, or on one tier 3 page against several tier 2 outlets (aim-assist range, stick deadzone default, motion blur default, the 930 fix count, the Criminal Profile surrender tier, the Zenith membership price) | Dissolved. A dispute needs credible evidence on both sides. The weaker page stays on each claim as a contradicting source, so nothing is hidden |
+| Respawn location and store-robbery star level, where neither side is strong | Kept. Weak against weak is an open question, which is what a dispute is |
+| Series X against PS5 stability; the "visual downgrade" after update 930 | Kept. The first names the read that settles it (the frame-rate analysis itself); the second is worded as perception, not fact |
+| Four community splits where confirmed tier 2 claims outside the dispute lean one way | Kept open as community disputes. The confirmed claims stay confirmed and are listed as related evidence; a single relayed post does not demote them |
+| Two well-supported claims that became `disputed` by joining a dispute | The rule stands: both sides of an open dispute are marked disputed, and the dispute block shows the count on each side, so a lopsided dispute looks lopsided |
+| Disputes about counts that depend on a counting rule (missions, endings, weapons, hours) | Kept: players ask the plain question |
+| 135 duplicate pairs and two "supersedes" pairs | Recorded in the editor's notes only. There is no loader for claim-to-claim relations yet; it is first on the list for the next build round |
+| Conflicts with no key yet (the Strangers and Freaks lockout, whether the finale can be replayed after the credits, and five smaller ones) | Not opened in this pass. They go to the next knowledge run with the relay questions that would settle them |
+
+**Why.** The research contract says a status is a rule applied to evidence.
+Calling a tier 4 outlier a "dispute" would let the weakest page on the web
+demote any fact; refusing to call weak-against-weak a dispute would hide
+real uncertainty. The line is credibility on both sides, not the number of
+voices.
+
+## D-036 · 2026-12-06 · Missables: conventions
+
+**Decision.**
+
+1. A thing picked up inside a mission has that mission as its cutoff, read
+   as "closes when the mission ends". Recovery is `reload-only`.
+2. `never` and `reload-only`: reload-only where a source names reloading as
+   the remedy; never where sources say gone for good. (Anything can be
+   reloaded in principle; the field records what the sources say.)
+3. Where a source says only "before the chapter ends", the cutoff is the
+   mission that closes that chapter's free roam (Tourist Trap, Checking
+   Out, The Cartel Heist, Sunset) and the note says it is an outer bound.
+   Where the community gives an earlier deadline, the earlier one is used.
+4. Losses at a chapter change that are replaced by an equivalent are
+   recorded with stakes `none` and a "replaced by" sentence, and are
+   grouped as "Often called missable, but not". Checklist items gain an
+   optional `group` heading (`checklist_item.group_label`).
+5. Inputs to the ending are claim-only items on the finale list; the
+   systems behind them are not marked missable.
+6. A missable's note is reader-facing prose. It never cites a claim key.
+7. The build check on `spoils_until` allows a claim that expires at the end
+   of chapter N while its window opens in chapter N+1: that is the normal
+   shape of a chapter-transition claim.
+
+**Why.** Recorded so the next editor makes the same calls. Convention 1
+matters to the interface: the point-of-no-return panel lists the pickup
+before its mission, and the tracker closes it when the mission is marked
+done.
+
+## D-037 · 2026-12-06 · Spoiler audit: rulings, and neutral keys before first publication
+
+**Decision.**
+
+1. The audit's regrades, expiries and the cut of the beginner tag from 482
+   claims to 64 are applied as written, with these changes.
+2. Three money claims (the barn loop, treasure diving, better fences later)
+   keep their low grade. The one sentence in each that gave away the
+   chapter change is removed instead; the instruction survives as the
+   claim's action. Raising them would have hidden useful first-chapter
+   advice to protect a sentence that did not need to be there.
+3. The recoverable lockbox claim expires after Chapter 1. Every reader in
+   Chapter 2 has seen the event, and that is exactly when the money matters.
+4. Claims about endings never expire by position. A reader who has finished
+   has seen one ending, not all of them; the ceiling stays their choice.
+5. Mission and trophy names that only hint at a beat stay at grade 1: the
+   names-ahead rule (D-027) already keeps them from readers who are not
+   there yet. The UFO cluster stays at grade 2 (the cautious reading).
+6. Three grade 2 claims stay on the beginner list because their grade 0 to
+   1 actions are the most important first-hour instructions in the base.
+7. Sixty-one claim keys and one entity key that stated an outcome ("best
+   ending", "lost at chapter 2") were renamed to neutral ones, with no
+   redirects, because no key had been published yet. Three duplicate
+   entities were folded together the same way. From first publication on, a
+   rename needs a redirect (`tools/rename_keys.py --redirect`).
+
+**Why.** "A key must not state a story outcome" is a rule in the working
+notes, and the cheapest moment to honour it is before anyone has a link.

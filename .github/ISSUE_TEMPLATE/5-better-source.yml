@@ -1,0 +1,24 @@
+name: A better source
+description: You know a stronger or more direct source for something the Almanac says.
+title: "Source: "
+labels: ["source"]
+body:
+  - type: input
+    id: key
+    attributes:
+      label: Which claim?
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link to the source
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it show?
+      description: In your own words. Does it support the claim, contradict it, or add a condition?
+    validations:
+      required: true

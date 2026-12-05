@@ -1,0 +1,47 @@
+name: First-hand report
+description: You tested something yourself, such as an open dispute or an unverified lead.
+title: "Report: "
+labels: ["field-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First-hand reports are what move a claim from "anecdotal" to something stronger, and what settle disputes.
+        The more exact, the more useful. Please keep story spoilers out of the title.
+  - type: input
+    id: key
+    attributes:
+      label: Which claim or dispute?
+      description: The key from its page (like `dispute.chapter-1-wallet-cash`), or the address.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: What did you do, and what happened?
+      description: Starting state, the steps, the result. Numbers if there are any.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Game version
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Console
+      options: ["PS5", "Xbox Series X", "Xbox Series S"]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the story were you?
+      description: Chapter is enough. Avoid naming story events.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A clip or screenshots you host elsewhere, if you have them. Optional.

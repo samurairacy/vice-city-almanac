@@ -44,6 +44,14 @@ Reddit threads reach the Almanac by relay (a model that can query Reddit
 reports them, with the thread's URL). Claims that rest only on relayed threads
 are capped at `anecdotal` and say so.
 
+**Who did the reading.** The research and the writing were done by AI
+models working under human direction: one reading the sources and writing
+the claims, another relaying what Reddit threads say. Nobody on the project
+tested these claims in the game. That is why every claim shows its sources
+and its status, why "sources checked" never means "tested", and why
+corrections from people who play are the most valuable thing the Almanac
+can receive.
+
 The knowledge base is refreshed in dated **research runs**. A re-check is
 recorded as history, so you can see what was believed when, and what changed.
 
@@ -63,14 +71,22 @@ especially welcome.
 ## Technical
 
 A static site on GitHub Pages: an HTML shell, a stylesheet and plain scripts.
-No framework, no bundler, no tracking, no analytics, no accounts. Your
-progress is stored in your own browser and nowhere else.
+No framework, no bundler, no tracking, no analytics, no accounts, and no
+requests to any other site: fonts are your device's own. The one exception is
+the SQL console, which fetches its database engine only when you press the
+button that says so. Your progress is stored in your own browser and nowhere
+else; the You page can export it as text to move it between devices.
 
 The knowledge base is a normalised relational database. Authoring files under
 [`data/`](data/) are compiled by a standard-library Python build into SQLite
 using [`db/schema.sql`](db/schema.sql), checked for integrity, and exported to
 the script the site loads. The same tables can be rebuilt as a real SQLite
 database in your browser, for anyone who wants to query the Almanac in SQL.
+
+```
+python tools/build.py     # data/ + db/schema.sql -> js/kb.js
+python tools/check.py     # the gate: integrity, every route, spoiler leaks, house rules
+```
 
 How it was designed, and every decision along the way, is in
 [`blueprint/`](blueprint/) and [`DECISIONS.md`](DECISIONS.md).

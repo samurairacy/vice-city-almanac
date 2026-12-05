@@ -1,0 +1,33 @@
+name: This stopped working
+description: A tip, exploit or mechanic no longer works after a game update.
+title: "Patched: "
+labels: ["patched"]
+body:
+  - type: input
+    id: key
+    attributes:
+      label: Which claim?
+      description: The claim key, or the page address.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Game version you are on
+      description: Shown in the pause menu. For example 01.003.000 on PS5.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Console
+      options: ["PS5", "Xbox Series X", "Xbox Series S"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens now?
+      description: What you tried, what you expected, what happened instead. When did it last work for you?
+    validations:
+      required: true

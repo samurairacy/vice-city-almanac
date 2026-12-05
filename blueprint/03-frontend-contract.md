@@ -180,6 +180,11 @@ vis.split(items, opts?)       → { shown: [], held: { total, spoiler, horizon, 
 vis.name(e, opts?)            → the entity's name, or a neutral stand-in ("A later mission") when it is veiled.
                                  Pass {scope} inside a list so a peeked list names its entries
 vis.peek(scopeId) / vis.isPeeked(scopeId)      open a veil for this visit only
+vis.redact(text)              → the text with names of veiled entries swapped for stand-ins. ui.esc calls
+                                 this on every string, so components and views get it for free
+vis.reveal(fn)                → run fn with redaction off: wrap the rendering of content the reader has
+                                 chosen to see (a peeked list, a peeked entry)
+vis.claimGrade(c)             → the claim's effective grade (its own, or that of a story beat it names)
 
 fresh.of(c)                   → { level: 'fresh'|'ageing'|'stale', days, sincePatch: bool, label }
 

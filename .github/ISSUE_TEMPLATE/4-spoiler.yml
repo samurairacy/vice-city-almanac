@@ -1,0 +1,41 @@
+name: This spoiled something
+description: The Almanac showed you story information above your spoiler setting, or a grade looks wrong.
+title: "Spoiler grade: "
+labels: ["spoiler"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sorry. This is the kind of mistake the Almanac most wants to hear about.
+        **Do not repeat the spoiler in the title or in plain text.** Point at where it is instead.
+  - type: input
+    id: where
+    attributes:
+      label: Which page, and which claim or entry on it?
+    validations:
+      required: true
+  - type: input
+    id: setting
+    attributes:
+      label: Your chapter and spoiler setting at the time
+      description: For example "Chapter 2, spoilers up to 1".
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What gave it away?
+      options:
+        - The text of a claim
+        - A name (mission, character, place, chapter title)
+        - A page address or link
+        - A source headline
+        - A search result
+        - A checklist or guide
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
