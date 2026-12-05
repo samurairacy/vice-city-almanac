@@ -117,7 +117,9 @@ VCA.href(kind, key, query?) → the address of a thing. kind: claim | entity | s
   sub: { ...columns of its subtype table, with ids turned into keys },
   facts: [{ attribute, label, value, unit, claim }],
   levels: [{ ordinal, name, threshold, effect }],
-  missable: { recovery, recoverHow, cutoff: missionKey|null, claim, note } | null,
+  missable: { recovery, recoverHow, stakes, replaceableBy, cutoff: missionKey|null, cutoffChapter, claim, note } | null,
+      // recovery: never | later-chapter | post-story | reload-only | unknown
+      // stakes:   trophy | completion | reward | story | none | unknown   (what is lost if missed)
   out: [{ relation, label, to: entityKey, claim }],
   in:  [{ relation, label, from: entityKey, claim }],
   claims: [claimKey],            // claims that mention it, strongest first
@@ -175,7 +177,8 @@ vis.item(checklistItem, opts?)→ { open, reason }      a checklist row's label 
 vis.source(s)                 → { open, reason }      when closed, name the publisher but not the headline
 vis.split(items, opts?)       → { shown: [], held: { total, spoiler, horizon, floor, items: [] } }
                                  opts: { peek: bool, ignoreHorizon: bool, ignoreFloor: bool }
-vis.name(e)                   → the entity's name, or a neutral stand-in ("A later mission") when it is veiled
+vis.name(e, opts?)            → the entity's name, or a neutral stand-in ("A later mission") when it is veiled.
+                                 Pass {scope} inside a list so a peeked list names its entries
 vis.peek(scopeId) / vis.isPeeked(scopeId)      open a veil for this visit only
 
 fresh.of(c)                   → { level: 'fresh'|'ageing'|'stale', days, sincePatch: bool, label }
@@ -183,7 +186,8 @@ fresh.of(c)                   → { level: 'fresh'|'ageing'|'stale', days, since
 rank.now(claims, opts?)       → the claims worth showing now, best first: this chapter's before chapterless,
                                  closed windows and dismissed claims dropped. opts: { keepDismissed }
 
-track.state(itemKey)          → 'open'|'done'|'missed'|'unsure'
+track.state(key)              → 'open'|'done'|'missed'|'unsure'. key is a checklist item key or an entity key:
+                                 a row that points at an entry is ticked under the entry, so one thing has one tick
 track.set(itemKey, state)
 track.progress(checklist)     → { done, missed, unsure, open, total, closed: n }   closed = unticked items whose cutoff has passed
 track.isClosed(item)          → true when the item's cutoff mission is at or before the bookmark
@@ -230,7 +234,11 @@ ui.tabs(items, active)
 ui.table(columns, rows, {caption})   a data table that reflows to stacked rows on narrow screens
 ui.empty(kind, message, {action})    kind: 'none'|'gap'|'held'
 ui.note(kind, html)               an aside: 'info'|'warn'|'method'
-ui.btn(label, {act, href, kind:'primary'|'quiet'|'ghost', icon, data})
+ui.btn(label, {act, href, kind:'primary'|'quiet'|'ghost', icon, data, pressed})
+ui.choice(options, {act, value, label, data})   segmented buttons: options [{value, label, hint}], one pressed
+ui.field({label, hint, name, value, type:'text'|'select'|'textarea', options, change, input, rows})
+ui.fold(summary, html, {open, count})           a disclosure for content the reader MAY see (never for veiled text)
+ui.guideRow(guide)                ui.checklistRow(checklist)     list rows with audience tags / progress
 ui.prose(text)                    paragraphs from plain text; supports `code` and [[entity:key]] / [[claim:key]] links
 ```
 
@@ -242,12 +250,14 @@ column on wide screens), `band` (full-bleed strip), `lede`, `muted`, `mono`,
 ## `VCA` core (js/app.js)
 
 ```
-VCA.route(pattern, handler)     pattern like '/e/:type/:slug' or '/disputes/:key?'
+VCA.route(pattern, handler)     (defined in store.js so views can register while loading)
+                                pattern like '/e/:type/:slug' or '/disputes/:key?'
                                 handler(params, query) → { title, html, crumb?, after?(root) }
 VCA.go(hash, {replace})         navigate
 VCA.rerender({keepScroll})      render the current route again
 VCA.act(name, fn)               fn(el, event, data)   data = el.dataset
-VCA.sheet.open({title, html, onClose}) / VCA.sheet.close()
+VCA.sheet.open({title, html, onClose, redraw}) / VCA.sheet.close()
+                                redraw(bodyEl): called after a tick, star or peek inside the open sheet
 VCA.toast(message, {undo: fn, ms})
 VCA.today()                     → 'YYYY-MM-DD' in the reader's time zone
 ```

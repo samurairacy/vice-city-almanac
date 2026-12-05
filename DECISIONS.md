@@ -482,3 +482,32 @@ accessibility guidance); Back closes an open sheet.
 **Why.** A reader deciding whether to trust the Almanac deserves to know how
 it was made, and to check any single claim without taking the whole on
 faith.
+
+## D-034 · 2026-12-06 · An outside review by ChatGPT, and what it changed
+
+**Decision.** ChatGPT was asked to review the design as a blunt product
+critic and to search Reddit for what players say they needed. Rulings:
+
+| Its point | Ruling |
+| :-- | :-- |
+| The home page should answer five player questions, and research machinery should stay off it | Adopted. Today leads with the next cutoff and a quick-reference row; community, changes and method sit lower or elsewhere |
+| The controls reference is a first-class, repeat-use page | Adopted. Controls and settings get their own designed pages, not a generic list |
+| "Missable" is not binary; needless panic is a harm too | Adopted. A missable records what is at stake (`trophy`, `completion`, `reward`, `story`, `none`) and what replaces it, next to whether it can be recovered. Checklists separate "often called missable, but not" |
+| Source reputation is not evidence quality | Adopted for the model: each source link can record how the source knows (`tested`, `observed`, `testimony`, `inference`, `assertion`, `official`). Empty for the first run; later runs fill it |
+| "Last checked" is not "last tested" | Adopted in wording: the Almanac says "sources checked", and the method page says what that does and does not mean |
+| A queue of tests that would settle open questions | Adopted as part of Disputes ("what we would test first"), ranked by what rides on each |
+| Split the status into several dimensions | Not adopted. Platform, game version, patch effects, dispute membership and check history are already separate columns; the single status is the reader-facing summary of them (D-004 stands) |
+| Spoiler preferences by kind (story, mechanics, secrets, names) | Deferred. Version 1 keeps one ceiling plus the horizon; names of story beats ahead are already handled separately (D-027). A "hide secrets until I ask" switch is the first candidate after release |
+| Cut the SQL console from the first release | Not adopted. The owner asked for the relational database to be part of the app. It stays, off the main paths, loaded only on request, with a spoiler warning |
+| Demote Pulse, Disputes and Changes | Partly adopted: none is a dock place (D-021), and disputes appear inline wherever their claims do. They keep their pages because the owner asked for the grassroots layer to be first class |
+| A position-aware interactive map | Deferred: it needs original cartography, and the project uses no game art |
+| An unlock and prerequisite navigator ("why can't I do this yet") | Adopted as a second editorial wave: it needs "available after" relations the first research run did not record |
+
+**Why.** The owner asked for ChatGPT to be a close collaborator, not only a
+route to Reddit. Its review agreed with the adversarial review on the main
+point (the product must be about the player's next decision, not about the
+knowledge base) and added evidence for it: the most-upvoted advice threads
+are about the first point of no return and about controls the game never
+explains. It also listed competing checklist apps, which is why the README
+does not claim the idea is new. What it cannot be is a source: everything it
+relayed is recorded as a lead until read first-hand.
