@@ -1031,3 +1031,86 @@ the topics where batch 1 found nothing (missions 13, vehicles 11, activities
 9, wanted and police 7, shops 7, world secrets 7, and the rest); `asks` on
 all notes; search results that are pages (a guide, a checklist, the Stuck
 page) and not only notes; then batch 2.
+
+## D-046 · 2026-12-07 · Round six: every note says how readers ask; from single gaps to whole areas
+
+**Where it stands.** Nothing is pushed. Local commits `1e38bc6` and `a9a299e`.
+3,804 notes, 1,536 entries, 99 disputes; every note carries `asks` (about
+11,000 phrasings). The gate passes: seed bank 96.6% main, 89.3% variants;
+the packages bank (now 855 questions from 29 researcher banks) 78.3% and
+72.4%; no leak in 6,490 renders. The 728-question development bank read
+75.9% main on today's data (72.3% before the round), 0 shown ahead. That is
+a development figure, flattered by asks written beside it; only a fresh
+blind batch counts toward the targets. Batch 2 (240 questions) was written
+by both judges before any ask existed and has not been run.
+
+**What the first blind batch taught, in one line.** Fresh questions miss
+about twice as often as the questions notes were written for (50% against
+22%), in every topic. Closing gaps one question at a time fits the notes to
+yesterday's questions.
+
+**Options for the next research round.**
+1. Close the remaining batch 1 gaps question by question. Cheap, measurable
+   on batch 1, and the coverage mapper showed it will barely move batch 2.
+2. Cover whole areas from the reader's side: each researcher writes 30 or
+   more questions for an area before reading the data, then researches and
+   writes notes that answer a kind of question (one note per fault, a list
+   note for "every X", a comparison note), with an open-question note where
+   two sources were read and neither answers.
+3. Stop adding notes and work on search alone.
+
+**Chosen: 2, with search in parallel.** The areas, ranked by expected misses
+in a batch: after the story; faults ("why can't I"); vehicles to keep, find
+and compare; missions while playing; police rules; activities; buying and
+starting; shops and outfits; world secrets and GTA V comparisons; after an
+update; phone and apps; controls; characters. Three things predict a miss
+better than topic: the reader has finished the story, the question is about
+a fault, the question compares or lists or asks what changed. The brief is
+`docs/qa/briefs/round-7-areas.md`.
+
+**Rulings made on the way in.**
+- *Packages floors* are 72% main and 64% variants for the merged bank
+  (was 80 and 70 for 143 questions). A floor is a tripwire against
+  regression, not a target.
+- *Asks that equal a bank phrasing.* About 4% of asks equal a phrasing in a
+  development bank; most are the plain way to say it. They stay. The
+  consequence is the one above: development figures no longer count.
+- *Search weighs an ask as a whole phrasing.* A note whose single ask says
+  what the reader typed should outrank an entry or a note that shares
+  scattered words. Asked of the search engineer, to be measured on
+  questions they did not tune on.
+- *Honest empty.* When no result covers the question's head noun or its
+  fault verb, the page says nothing held answers it, above the near misses.
+- *A lead or anecdotal.* A relayed note whose main point rests on one voice
+  is a lead, however many votes the post has.
+- *Fact attributes.* `price_gold` is the purchase price for BuckMe Gold
+  members; `membership_gold` is a gym's higher tier. A `$` fact of 0 prints
+  "Free".
+- *The spoiler rule.* Later side and stranger mission names show at limit
+  1 (67 missions; none has a place in the story order); 19 `optional`
+  missions stay held until typed. A missable entry counts as passed once
+  its cutoff is passed. A checklist's horizon is read at its first chapter
+  and its limit at its last; rows hold themselves.
+- *World secrets* (the UFO questline: nine notes, four entries) are grade 1
+  after two texts were reworded to drop the questline's own event.
+- *Corrections from contradictions.* Cash and checking are per character
+  and Family Savings is shared (two tier-2 guides over one tier-4 and one
+  observation); the key is now `progression.cash-per-character`, with a
+  redirect. The cheat notes lost a sentence no source supports (how long
+  saving stays off) on all 61 notes.
+- *New disputes accepted:* the Griffin range stranger's trigger; whether a
+  standout comes back after registering or selling; the large saltwater
+  lure's chapter; a stuck Actions Speak Louder; a lower place in Yago's
+  timed race; the aim-assist slider's range; helicopters under bridges;
+  whether the two full-size golf courses can be played.
+- *Fact-check 3* (Judge B, 60 notes weighted toward the relay folds): none
+  wrong, seven add detail not on the page checked, one sentence too close
+  to its source (reworded).
+- *A published source address* that would have changed when a second
+  thread with a similar address arrived is pinned in `source_key_pin`.
+- Publishers added: PlayStation Store at tier 1; SmartWorld, gta6bugs,
+  BoostBase, gta6heists, IGGM, Hold to Reset, Thumb Wars at tier 4.
+
+**When batch 2 runs.** After the search engineer's round seven is in the
+tree and the gate passes on it. Research on areas carries on meanwhile and
+is measured by batch 3.
