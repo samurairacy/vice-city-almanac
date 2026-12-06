@@ -23412,5 +23412,118 @@
     "version": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "law-crime.police-keep-finding-you",
+    "text": "Police keep finding you after you lost them? The stars are gone but Heat stays: they still know your clothes, car and look. Change clothes, swap or respray the car, holster your gun, leave the area and lie low.",
+    "detail": "Heat icons show what police know: your outfit, vehicle, weapon, partner or camera footage, each with its own fix: change clothes, switch or respray the car, put the gun away, split up, keep out of cameras or wear a mask (The Droid Guy).\nHeat cools while you stay out of the area and do not match the description.\nIf police keep coming with no icon showing, update the game and reload a save (The Droid Guy).",
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "police",
+      "faults"
+    ],
+    "asks": [
+      "cops find me again after escaping",
+      "police recognise me later",
+      "how to get rid of heat",
+      "chase starts again by itself",
+      "stop police spotting my car"
+    ],
+    "entities": [
+      "system:heat",
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-wanted-system-explained",
+        "stance": "supports",
+        "access": "read",
+        "note": "Police remember your outfit and car and resume the chase; change both, and a mask helps."
+      },
+      {
+        "url": "https://thedroidguy.com/gta-6-lose-wanted-level-clear-heat-1293221",
+        "stance": "supports",
+        "access": "read",
+        "note": "Heat is separate from stars; each heat icon names what police know and how to clear it; leave the zone and lie low."
+      }
+    ],
+    "first_seen": "2026-08-27",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "law-crime.heat-zone-persists"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.shop-door-locked-open",
+    "text": "A shop shuts for a while after it or a store nearby is robbed (GAMES.GG says a couple of in-game days), and the stores around it shut too. No guide read gives any other reason a shop door stays locked.",
+    "detail": "The 30 November update fixed robbed stores staying closed far too long, so update first (Shacknews).\nRead 7 Dec 2026: Insider Gaming's and GAMES.GG's guides to repeating robberies; neither mentions doors or any other cause.\nNo player thread was found on 7 December either.",
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "faults"
+    ],
+    "asks": [
+      "shop locked during the day",
+      "store shut for no reason",
+      "door won't open at the shop",
+      "closed sign on a store"
+    ],
+    "entities": [
+      "activity:store-robbery"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/can-you-repeat-robberies-in-gta-6-make-more-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A robbed store and those near it close for a time to recover."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Closed for a couple of in-game days; nearby stores too."
+      },
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Its fixes include robbed stores staying closed too long."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "law-crime.stick-up-store-closes"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
   }
 ]

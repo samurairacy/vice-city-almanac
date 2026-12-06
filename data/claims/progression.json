@@ -8051,7 +8051,7 @@
  {
   "id": "progression.switch-greyed-out-why",
   "text": "Other character greyed out in the switch menu? Switching opens partway through Chapter 2; a mission for one lead locks it until it ends; and just after a swap the other may be leaving in a RydeMe, so wait and reopen the menu.",
-  "detail": "Hold D-pad Right to open the Partner Menu, then press R1 (RB); a quick tap of Right sets off placed explosives instead (KeenGamer).\nIf one character stays greyed out after a Chapter 3 mission, update the game: the 30 November update fixed a switching lock there.",
+  "detail": "Hold D-pad Right to open the Partner Menu, then press R1 (RB); a quick tap of Right sets off placed explosives instead (KeenGamer).\nIf one character stays greyed out after a Chapter 3 mission, update the game: the 30 November update fixed a switching lock there.\nOne player could not switch inside a shared safehouse with both leads idle; a reply says it depends on what the partner is doing (one comment, relayed; a lead only).",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 0,
@@ -8087,6 +8087,13 @@
     "stance": "supports",
     "access": "read",
     "note": "Not unlocked yet, a character-locked mission, or the partner busy; hold rather than tap."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1ybgfol/what_should_rockstar_fix_in_the_next_patch/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "One comment: switching blocked in a shared safehouse."
    }
   ],
   "first_seen": "2026-11-18",
@@ -8103,8 +8110,8 @@
  },
  {
   "id": "progression.cant-sleep-open",
-  "text": "You can sleep only in a bed at one of your safehouses, choosing a wake-up time; nowhere else has a bed you can use. No guide read says what stops you sleeping in your own bed.",
-  "detail": "Read 7 Dec 2026: KeenGamer's sleep guide and players' threads on having nowhere to sleep away from home. A relay question is filed.",
+  "text": "You can sleep only in a bed at one of your safehouses, choosing a wake-up time. No guide read says what stops you using your own bed; players report beds stop working later in the story.",
+  "detail": "Players' workarounds: switching character helped for a while, and a bed in another room worked; saving and reloading did not (one thread with several players, relayed).\nRead 7 Dec 2026: KeenGamer's sleep guide and players' threads on having nowhere to sleep away from home.\nNo guide or thread says whether an update fixed it.",
   "kind": "open-question",
   "status": "reported",
   "spoiler": 0,
@@ -8130,6 +8137,19 @@
     "stance": "supports",
     "access": "read",
     "note": "Safehouse beds only; pick morning, evening or night; full Health and Stamina."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5v9h4/cant_sleep_on_bed_anyone_knows_how_to_fix_it/",
+    "stance": "supports",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "Several players unable to use a bed later in the story; workarounds tried."
+   },
+   {
+    "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+    "stance": "mentions",
+    "access": "read",
+    "note": "ChatGPT relay that surfaced the thread."
    }
   ],
   "first_seen": "2026-11-19",
@@ -8141,6 +8161,68 @@
     "claim": "community.no-sleep-away-from-home"
    }
   ],
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "progression.sudden-deaths-open",
+  "text": "Health refills by itself only to the line on its bar; Zombix, Adrenaline, food or sleep restore the rest. Air runs out underwater, and sharks and alligators attack swimmers. No guide read lists other causes of a sudden death.",
+  "detail": "Quick-use Zombix with L1 and Square (LB and X on Xbox), Adrenaline with L1 and Triangle (AltChar).\nPlayers report alligators killing them while they swam for shore or just after reaching an island; swimming away does not reliably work (two threads, relayed).\nRead 7 Dec 2026: AltChar's healing guide and GAMES.GG's swimming guide; neither covers dying with no clear cause.\nNo player thread was found on 7 December either.",
+  "kind": "open-question",
+  "status": "anecdotal",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "health",
+   "faults"
+  ],
+  "asks": [
+   "died out of nowhere",
+   "health keeps going down",
+   "what killed me",
+   "how does health come back",
+   "killed while swimming"
+  ],
+  "entities": [
+   "item:zombix",
+   "item:adrenaline"
+  ],
+  "sources": [
+   {
+    "url": "https://www.altchar.com/guides/grand-theft-auto-6-how-to-heal-and-restore-health-aFU2n7t3B5R1",
+    "stance": "supports",
+    "access": "read",
+    "note": "Health regenerates only to the dividing line; Zombix, Adrenaline, food with a heart, sleep."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-swim-faster/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Lung capacity underwater; sharks around shipwrecks."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1yco5sx/this_really_how_it_be_like/",
+    "stance": "supports",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "Players attacked while swimming for shore, some killed."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1ybgj0y/grassrivers_is_no_joke/",
+    "stance": "supports",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "A player killed by an alligator after swimming to an island."
+   }
+  ],
+  "first_seen": "2026-11-19",
+  "last_checked": "2026-12-07",
+  "version": null,
   "dispute": null,
   "impact": 1
  }

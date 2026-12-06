@@ -19659,5 +19659,117 @@
     ],
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "vehicles-travel.car-wont-start-reasons",
+    "text": "Car won't start? A keyless car (most supercars) cannot be hotwired: the prompt says so and no hotwire circles appear, so it needs the Key Cloner, which the story gives later. Otherwise hotwire it, or check the engine icon.",
+    "detail": "Hotwire by pushing the left stick right and the right stick left until the headlights come on (AllThingsHow).\nCars parked in your own neighbourhood cannot be stolen (AllThingsHow).\nTap D-pad Down for the engine icon: grey means the engine is destroyed, and only a Pay 'n' Spray or mod shop repairs it fully (KeenGamer).",
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "faults"
+    ],
+    "asks": [
+      "car refuses to start",
+      "can't hotwire this car",
+      "supercar won't turn on",
+      "ignition not working",
+      "stolen car won't go"
+    ],
+    "entities": [
+      "gear:key-cloner",
+      "activity:vehicle-theft"
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/gta-6-how-to-hotwire-car/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Keyless cars: clone prompt greyed out, no hotwire circles, a message that keyless cars cannot be started; the hotwire inputs."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-to-steal-vehicles",
+        "stance": "supports",
+        "access": "read",
+        "note": "Keyless cars need the Key Cloner; the hotwire minigame and the Slim Jim for locked doors."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-vi-car-damage-explained-and-how-to-fix-cars/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The engine icon (D-pad Down): grey means destroyed; full repair at a Pay 'n' Spray or mod shop."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "vehicles-travel.car-wont-go-engine-icon"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.cant-board-boat-open",
+    "text": "Boats cannot be bought: use Jason's own or take one, from a jetty or by pulling alongside in another boat and throwing the driver off. No guide read says why you cannot get aboard a boat.",
+    "detail": "A docked boat must be cast off first, and some parked boats need hotwiring (see the docking note).\nRead 7 Dec 2026: GAMES.GG's boat guide and Nerds Chalk's boat-hijacking guide; neither covers failing to board.\nNo player thread was found on 7 December either.",
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "boats",
+      "faults"
+    ],
+    "asks": [
+      "unable to board a boat",
+      "how to get into a boat",
+      "boat prompt not showing",
+      "steal a boat from the water"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-get-a-boat-and-drive/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Jason's free boat; others can be taken but not bought or registered; R2 to go, L2 to brake, Triangle (Y) to get out."
+      },
+      {
+        "url": "https://nerdschalk.com/hijack-boat-grand-theft-auto-vi",
+        "stance": "supports",
+        "access": "read",
+        "note": "Board a moving boat from your own alongside, then throw the driver off."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "vehicles-travel.boat-dock-undock"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
   }
 ]

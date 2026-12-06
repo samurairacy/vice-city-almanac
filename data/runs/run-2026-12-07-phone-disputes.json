@@ -1,0 +1,38 @@
+{
+ "run": {
+  "key": "run-2026-12-07-phone-disputes",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "world-activities.no-911-or-keypad",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "anecdotal",
+   "note": "Contradicted by another note's source on whether a number can be dialled; dispute opened."
+  },
+  {
+   "claim": "world-activities.billboard-numbers-and-qr",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "reported",
+   "note": "Contradicted by another note's source on whether a number can be dialled; dispute opened."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://kotaku.com/rockstar-even-gta-6s-universe-phone-numbers-and-qr-codes-2001002067",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

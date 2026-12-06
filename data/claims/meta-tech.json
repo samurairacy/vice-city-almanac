@@ -6288,7 +6288,7 @@
   {
     "id": "meta-tech.no-music-changes-listed",
     "text": "Neither update lists a radio or music change, and no source read reports a song removed or replaced since launch. In older GTA games licensed songs were cut when their licences ran out.",
-    "detail": "The 34 songs written for the game are less exposed than licensed tracks (GTA BOOM, 15 Nov).\nRead 7 Dec 2026: both updates' notes as given by Shacknews and Push Square, and GTA BOOM; Rockstar's own pages timed out.",
+    "detail": "The 34 songs written for the game are less exposed than licensed tracks (GTA BOOM, 15 Nov).\nRead 7 Dec 2026: both updates' notes as given by Shacknews and Push Square, and GTA BOOM; Rockstar's own pages timed out.\nNo player thread was found on 7 December about a song removed. One player says the same song kept repeating in their own cars after the 30 November update (relayed; a lead only).",
     "kind": "open-question",
     "status": "confirmed",
     "spoiler": 0,
@@ -6330,6 +6330,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Licensed tracks leave older games when deals lapse; 34 original songs were made for this game."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9dhrm/new_update_didnt_fix_any_of_my_issues/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The same song repeating in owned cars after the update."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that found no thread on removed songs."
       }
     ],
     "first_seen": "2026-11-15",
@@ -6341,7 +6354,7 @@
   {
     "id": "meta-tech.phone-wont-open-or-close",
     "text": "If the phone would not come out, or would not go away, Title Update 930.087.001 fixed both, so update first; the phone also cannot be used in cutscenes, scripted scenes or with the map open.",
-    "detail": "Still stuck after updating: press D-pad Up once in free roam, check the phone button under Settings > Controls, then restart the game (The Droid Guy).",
+    "detail": "Still stuck after updating: press D-pad Up once in free roam, check the phone button under Settings > Controls, then restart the game (The Droid Guy).\nOne PS5 player, after an update, was left with a white phone screen that would not close; jumping into water freed control (one thread, relayed; a lead only).",
     "kind": "bug",
     "status": "confirmed",
     "spoiler": 0,
@@ -6383,6 +6396,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Not available in cutscenes, scripted scenes, with a menu or the map open, or in some mission moments."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1yby3zs/anyone_else_having_this_phone_bug/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "One player: white phone screen that would not close; water freed control."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread."
       }
     ],
     "first_seen": "2026-11-30",
@@ -6866,7 +6892,7 @@
   {
     "id": "meta-tech.loading-screen-stuck",
     "text": "Stuck on a loading screen: wait a few minutes after an update, then close the game fully and restart the console (not Rest Mode). Install pending updates; on PS5 move the game to internal storage and Restore Licences; reinstall last.",
-    "detail": "Before reinstalling, try PS5 Safe Mode > Clear Cache and Rebuild Database, which keeps your data; do not choose Reset PS5 (GAMES.GG).\nA padlock on the game tile means a licence problem: Settings > Users and Accounts > Other > Restore Licences (The Droid Guy).\nIf the game closes to the home screen instead, it is a crash, not a load fault.",
+    "detail": "Before reinstalling, try PS5 Safe Mode > Clear Cache and Rebuild Database, which keeps your data; do not choose Reset PS5 (GAMES.GG).\nA padlock on the game tile means a licence problem: Settings > Users and Accounts > Other > Restore Licences (The Droid Guy).\nIf the game closes to the home screen instead, it is a crash, not a load fault.\nSome PS5 players froze on the first frame when loading a save, or at start-up, and nothing they tried helped: cloud saves, offline play and a fresh profile did not (two threads, relayed).",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -6899,6 +6925,26 @@
         "stance": "supports",
         "access": "read",
         "note": "System update, restart, storage, Restore Licences, Safe Mode Clear Cache and Rebuild Database, reinstall after backing up saves."
+      },
+      {
+        "url": "https://www.reddit.com/r/PS5HelpSupport/comments/1y2r30m/anyone_else_stuck_after_loading_last_save_game_in/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Froze on the first frame after loading a save; no fix found."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y3rqvp/gta_6_gets_stuck_on_opening_scenes_after_launching/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Froze at start-up despite cloud saves, offline play and a fresh profile."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the threads."
       }
     ],
     "first_seen": "2026-11-12",
@@ -6965,8 +7011,8 @@
   },
   {
     "id": "meta-tech.crashes-ps5-vs-xbox-open",
-    "text": "Crashes were reported on both PS5 and Xbox Series X at launch, and the PS5 error CE-108255-1 is the one most written about. No guide read says which console crashes more, before or after the 30 November update.",
-    "detail": "Read 7 Dec 2026: Dexerto's and Kotaku's crash reports and the GAMES.GG and Beebom bug lists; none compares the consoles.",
+    "text": "Crashes were reported on both PS5 and Xbox Series X at launch, and the PS5 error CE-108255-1 is the one most written about. No guide read or player thread says which console crashes more, before or after the 30 November update.",
+    "detail": "Read 7 Dec 2026: Dexerto's and Kotaku's crash reports and the GAMES.GG and Beebom bug lists; none compares the consoles.\nAfter the 30 November update players still report crashes on both: on Xbox Series X about five a day for one, every few minutes after 60 stable hours for another; on PS5 a crash at one point in a mission, and odd car physics on a PS5 Pro. Others report fewer crashes (four threads, relayed).",
     "kind": "open-question",
     "status": "confirmed",
     "spoiler": 0,
@@ -6998,6 +7044,40 @@
         "stance": "supports",
         "access": "read",
         "note": "PS5 only; Xbox not discussed."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9xhi9/the_crashing_is_fucking_awful_it_was_not_fixed/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Xbox Series X, about five crashes a day; a PS5 player in the replies."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ya10dn/gta_6_was_running_perfectly_until_yesterday_what/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "PS5 Pro: physics and traffic oddities after the update."
+      },
+      {
+        "url": "https://www.reddit.com/r/XboxSupport/comments/1ydw1bl/60h_gameplay_no_crashes_now_crashes_every_2min/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Xbox Series X: crashes every two to five minutes after 60 stable hours."
+      },
+      {
+        "url": "https://www.reddit.com/r/XboxSupport/comments/1y9ety7/any_luck_with_new_gta_6_update_11302026/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Mixed results on Xbox and PS5 Pro; no representative data."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the threads."
       }
     ],
     "first_seen": "2026-11-20",
@@ -7151,6 +7231,134 @@
       {
         "type": "refines",
         "claim": "meta-tech.fell-through-map-steps"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.sound-dropping-after-update",
+    "text": "Players still report sound dropping out after the 30 November update: background sound gone after a mission while voices play on, or audio cutting in and out. No fix is known.",
+    "detail": "That update listed fixes for missing or out-of-sync audio, so these reports come after it (see the update's bug note).\nOne commenter heard an odd echo that went away; another lost nearly all sound. No one reports a fix (two threads, 30 Nov to 2 Dec, relayed).",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "audio",
+      "faults",
+      "bugs"
+    ],
+    "asks": [
+      "audio keeps dropping",
+      "background sound missing",
+      "game went silent",
+      "sound cuts in and out",
+      "no ambient noise"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yakqoa/audio_issues/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Ambient sound gone after a mission, voices still working; commenters with sound cutting in and out, one with almost none."
+      },
+      {
+        "url": "https://www.reddit.com/r/XboxSupport/comments/1y9ety7/any_luck_with_new_gta_6_update_11302026/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A PS5 Pro player with newly missing audio after the update."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the threads."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.bug-black-screens-and-crashes"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.save-greyed-out-free-roam",
+    "text": "Some players find Save Game greyed out in free roam with no mission, police or fight: while driving, early in the story, or with the weapon wheel misbehaving too. No cause or fix is known.",
+    "detail": "Check the autosave's date under Load Game before playing on, so you know what you would lose.\nOne reply says saving early in the story is meant to be off; no evidence is given. Being in a car may matter in one report; it is not shown to be the cause.\nThree threads, 28 November to 5 December, relayed; none reports a fix.",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "saves",
+      "faults",
+      "bugs"
+    ],
+    "asks": [
+      "cannot save with nothing going on",
+      "save disabled outside a mission",
+      "manual save unavailable",
+      "save locked while driving"
+    ],
+    "entities": [
+      "system:save-game"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7vzmt/cant_save_the_game/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Greyed out in free roam while driving, no mission or chase."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yd5err/manual_save_option_is_greyed_out/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Early in the story, after the first rent jobs; a reply says it is intended, without evidence."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yb3caq/soooo_could_sum1_tell_me_how_to_save_my_game/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Weapon and radio wheels misbehaving and save unavailable; last autosave hours old."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the threads, after a follow-up search."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.save-greyed-out-why"
       }
     ],
     "dispute": null,
