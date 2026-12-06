@@ -1114,3 +1114,74 @@ a fault, the question compares or lists or asks what changed. The brief is
 **When batch 2 runs.** After the search engineer's round seven is in the
 tree and the gate passes on it. Research on areas carries on meanwhile and
 is measured by batch 3.
+
+
+## D-047 · 2026-12-07 · Test batch 2: better, and still short on every target but one
+
+**What was run.** 240 questions the two judges wrote blind (120 each),
+before any note carried reader phrasings. Run once, at each question's own
+position, on a frozen copy of commit `9695379`, then labelled by both
+judges separately against that copy. Expected notes are those either judge
+accepts; where verdicts differ (28 questions) the stricter stands. Counted
+strictly: a page that lists a note under a page result does not count.
+
+| Measure | Target | Batch 1 | Batch 2 |
+| :-- | --: | --: | --: |
+| Findable in the first three, main phrasing | 95% | 55.6% | 71.9% (143 of 199) |
+| Findable, variants | 85% | 49.8% | 58.3% (348 of 597) |
+| Wrongly withheld | 0 | 2 and 1 by the judges' own labels | 3 questions, two notes (Judge A) |
+| Shown ahead of the reader | 0 | 0 | 0 (816 pages hunted) |
+| Answerable, strict (answered, or answered that nobody knows) | 80% | 52.1% | 61.7% (148 of 240) |
+| Answerable, counting partial answers | | 81.7% | 82.9% |
+
+Both columns are on the merged labels (D-045 for batch 1). Counting page
+results the first two rows of batch 2 read 72.4% and 59.0%. Each judge's own
+labels give 68.2% and 66.4% on the main phrasing (45.3% and 55.1% on batch
+1); the merged figure is higher because either judge's accepted note counts.
+
+**The ruling.** Batch 2 does not hold. Nothing is published. The count of
+consecutive batches that hold stays at none. The batch is released to
+development (`docs/qa/questions/batch2-*.json`, labels joined to
+`docs/qa/judges/labels-dev.json`) and is never a test again.
+
+**Where the 56 main-phrasing misses sit** (of 199 answerable questions):
+31 for wording (no result shares the reader's words), 24 for ranking (the
+answer is on the page, below third), 1 held from the reader. A further 41
+questions have no answer in the data and 51 have part of one. Of the 164
+pages for questions with no answer, 20 say so plainly; the rest offer near
+misses, 36 of them under a heading that says "Best match".
+
+**Rulings that follow.**
+
+- *A wrongly-withheld count stands when either judge codes it and the
+  cause is real.* Judge A coded three; Judge B none. The cause is real:
+  two notes graded 1 with no chapter (`story-structure.prologue-start`,
+  `world-activities.marinas-what-to-do`) say nothing a reader at limit 0
+  should be kept from, and an entry at grade 0 states the same. Both are
+  regraded, and every grade-1 note without a chapter (125) is reviewed by
+  the same test: does it tell anything of how the story goes, or name
+  something from a later chapter? If not, it is grade 0.
+- *"Best match" is not printed over a near miss.* When nothing found
+  covers the question, the page says so first; near misses sit under
+  "Closest" and never under a heading that claims an answer.
+- *The search engineer now has batch 2 by question.* Ranking and wording
+  are measured on batch 1 and batch 2 together, held out by halves, so a
+  rule that only fits one batch shows.
+- *Research goes where the batch found nothing:* vehicles (7 with no
+  answer, 6 partial), world secrets (6 and 5), the game itself and its
+  platforms (9), activities, faults after an update, missions while
+  playing. The mid-playthrough reader finds the answer on 38% of main
+  phrasings and is the weakest; the finished and exploring readers have
+  the fewest answers held.
+- *Batch 3 stands as written.* Both judges wrote it before they labelled
+  batch 2. From batch 4 on, a writer who has never read the data writes
+  the questions from the personas alone.
+
+**The open question, for the owner.** Matching on words went from 56% to
+72% in two rounds, by adding reader phrasings to every note and by area
+research. The misses that remain are mostly readers using everyday words
+for things the game names otherwise. Ranking by meaning (a small language
+model shipped with the site, run in the browser, no outside request) is
+the known remedy; it needs a download the owner has not approved and adds
+tens of megabytes to the repository. Until the owner rules, work continues
+on words: phrasings, groups of words that mean the same, and ranking.
