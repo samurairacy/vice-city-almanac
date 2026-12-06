@@ -8995,8 +8995,8 @@
   },
   {
     "id": "economy.small-theft-pay",
-    "text": "Mugging and trunk looting pay little: trunks turn up cash, guns, drugs or clothes, but no guide read gives a dollar figure, and Red Bull says muggings draw the police for little cash. No guide read mentions purse snatching.",
-    "detail": "Trunks open quietly with the Slim Jim, from Chapter 2. One strategy site gives $10 to $20 a mugging; it is held back until its publisher has a tier. Read on 7 Dec: Red Bull's money guide, Gfinity's robbery guide, Of Zen And Computing's early-money guide. Asked of the relay (MM19).",
+    "text": "Mugging and trunk looting pay little. One guide puts a hold-up at about $10 to $20; trunks turn up cash, guns, drugs or clothes, but no guide read prices them. Red Bull says muggings draw the police for little cash.",
+    "detail": "Trunks open quietly with the Slim Jim, from Chapter 2. No guide read mentions purse snatching. The hold-up figure has its own note. Read on 7 Dec: Red Bull's money guide, Gfinity's robbery guide, Of Zen And Computing's early-money guide, GameWith's robbery guide. Asked of the relay (MM19).",
     "action": null,
     "kind": "open-question",
     "status": "reported",
@@ -9041,6 +9041,13 @@
         "access": "read",
         "basis": "assertion",
         "note": "One roadside encounter gives a bag of product worth about $1,280; no trunk figure."
+      },
+      {
+        "url": "https://gamewith.jp/gta6/588476",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About $10 to $20 per hold-up; no word on trunks."
       }
     ],
     "first_seen": "2026-11-29",
@@ -9223,5 +9230,104 @@
     "version": null,
     "dispute": null,
     "impact": 2
+  },
+  {
+    "id": "economy.mugging-pay",
+    "text": "Holding up a passer-by at gunpoint pays about $10 to $20, varying with who it is, by one guide (GameWith). No other guide read gives a figure.",
+    "detail": "Muggings also draw the police (Red Bull). For trunks and other small theft, the open question on small theft has what is known.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "money",
+      "robbery"
+    ],
+    "asks": [
+      "is robbing people worth it",
+      "stick up pedestrians money",
+      "rob random people cash",
+      "how much do npcs carry",
+      "point a gun at someone for money",
+      "street robbery payout",
+      "hold up strangers",
+      "mugging worth the stars",
+      "cash from civilians"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://gamewith.jp/gta6/588476",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About $10 to $20 per hold-up, varying by person."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.no-transfer-between-leads-open",
+    "text": "No guide read shows a way to send money from Jason's checking account to Lucia's or back. BuckMe payments go to other people in the story; the only shared money is Family Savings.",
+    "detail": "Read 7 Dec 2026: The Click's app guide and KeenGamer's contacts guide. GamesRadar's and PC Gamer's banking pages could not be read in full.",
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "give money to my partner",
+      "move cash between jason and lucia",
+      "share money between characters",
+      "lucia has no money",
+      "pay the other protagonist",
+      "split cash between them",
+      "both characters money",
+      "how to send cash to jason"
+    ],
+    "entities": [
+      "app:buckme"
+    ],
+    "sources": [
+      {
+        "url": "https://www.theclick.gg/gta-6-phone-apps-explained/",
+        "stance": "supports",
+        "access": "read",
+        "note": "BuckMe described as checking, shared Family Savings and ATMs; no transfer between the leads."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
+        "stance": "supports",
+        "access": "read",
+        "note": "BuckMe payments named are to story characters; nothing on paying the other lead."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "economy.family-savings-is-shared"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
   }
 ]

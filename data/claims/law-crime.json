@@ -6323,7 +6323,9 @@
       "gang camps like red dead",
       "raiding compounds for valuables",
       "drug den robbery",
-      "loot from gang raids"
+      "loot from gang raids",
+      "hit a drug house",
+      "stash house locations map"
     ],
     "entities": [
       "activity:illegal-operation-raid"
@@ -6806,7 +6808,9 @@
       "missed valuables go back",
       "gang regroup",
       "kingpin bowling back",
-      "hideout payout grows"
+      "hideout payout grows",
+      "drug houses reset after raiding",
+      "hideout reset timer"
     ],
     "entities": [
       "activity:illegal-operation-raid",
@@ -26636,6 +26640,214 @@
       {
         "type": "refines",
         "claim": "law-crime.stick-up-store-closes"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.register-threaten-punch-shoot",
+    "text": "Clerk stalling over the register? Use the Threaten prompt (Square or X). You can also punch the clerk or shoot the register open and take the cash yourself; a register holds a few hundred dollars.",
+    "detail": "Knocking the clerk out, rather than shooting, is said to stop a call to the police (Output Lag). Shooting people pushes your Criminal Profile toward the violent end.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "cashier frozen",
+      "make the clerk give me the money",
+      "shoot the till",
+      "break open the cash drawer",
+      "clerk not moving during robbery",
+      "punch the shopkeeper",
+      "force the register",
+      "intimidate the cashier",
+      "till won't open"
+    ],
+    "entities": [
+      "activity:store-robbery"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-how-to-rob-stores-heists/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Clerks usually empty the register; you can also punch them or shoot it open; $100 to $300 in a register."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Some cashiers empty it themselves; if one stalls, use Threaten (Square or X)."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "law-crime.store-robbery-how-to"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.robbery-prep",
+    "text": "Before a robbery: put a mask on before going in (one in the car does not count), park a fast car or bike outside, keep a spare outfit in its trunk, and scan the getaway car for a tracker or alarm first.",
+    "detail": "GAMES.GG adds: a registered car left at the scene can be impounded, so do not bring your own. Output Lag: explosives open a safe without the code but destroy some cash and bring the police sooner. Ammu-Nation sells a neck gaiter; later tools have their own notes.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "robbery checklist",
+      "prepare for a heist",
+      "getaway vehicle tips",
+      "what do i need before robbing",
+      "plan a robbery",
+      "which car to escape in",
+      "robbery gear",
+      "first robbery tips",
+      "escape plan after robbing"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-how-to-rob-stores-heists/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Mask, bandana, hat or glasses; a fast car or bike outside; a spare outfit in the trunk."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-robberies-before-your-first-robbery/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Mask on before entering; a full change of clothes in the car; an older car, scanned for lock, alarm and tracker, with fuel."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "law-crime.spare-outfit-in-trunk"
+      },
+      {
+        "type": "refines",
+        "claim": "law-crime.unlocked-car-better-getaway"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.stay-unseen-guards",
+    "text": "To stay unseen: crouch and move slowly through shadow and cover, lure guards with a whistle or a thrown bottle, shoot cameras with a suppressed pistol, pick locks rather than kick doors, and keep clear of front windows.",
+    "detail": "Power Up Gaming: crimes are reported only through witnesses, alarms or cameras. Non-lethal options include melee knockouts and shooting a weapon out of a hand. One guide, so held at anecdotal.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "sneak past guards",
+      "enemies notice me instantly",
+      "how stealth works",
+      "avoid being detected",
+      "distract a guard",
+      "get past security quietly",
+      "lure enemies away",
+      "stealthy robbery",
+      "cameras spotting me"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://powerupgaming.co.uk/2026/12/06/gta-6-stealth-robberies-non-lethal-crime-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Crouch, shadows and cover; whistle or throw a bottle to lure; suppressed shots at cameras; lockpick, not a kick; avoid windows; witnesses, alarms and cameras report crimes."
+      }
+    ],
+    "first_seen": "2026-12-06",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "arsenal.stealth-crouch"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.gangs-strike-back-open",
+    "text": "No guide read describes a gang hunting you after you raid its site, or a way to take over its operation: the site greys out, the gang retakes it later, and a violent raid can bring more police nearby for a while.",
+    "detail": "Read 7 Dec 2026: Insider Gaming's and GAMES.GG's guides to repeating robberies. Neither gives a time for the gang's return.",
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "gang revenge",
+      "will they come after me",
+      "own a gang hideout",
+      "control territory",
+      "gang war",
+      "gangs hunting me",
+      "claim a drug operation",
+      "rival gang ambush",
+      "become the boss of a hideout"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/can-you-repeat-robberies-in-gta-6-make-more-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Cleared sites grey out and the gang later retakes them; heavier police after an aggressive takeover; nothing on retaliation or taking over."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same: the gang returns eventually; nothing on retaliation or taking over."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "law-crime.illegal-ops-respawn"
       }
     ],
     "dispute": null,

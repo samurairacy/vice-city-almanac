@@ -891,11 +891,10 @@
   "ended_on": "2026-12-07",
   "model": "Opus 5.5 (high), overseen by Fable 5.2",
   "domains": [
-   "arsenal",
-   "economy",
+   "vehicles-travel",
    "world-activities"
   ],
-  "note": "Round seven, area 8 (shops, outfits, services): when shops open, mission outfits, prices and limits, refusals while wanted. Pages read on the open web; no Reddit."
+  "note": "Shops and services, not money: paint finishes, performance parts, plates, mod shop refusals, locked clothes, previewing clothes."
  },
  {
   "key": "run-2026-12-07-area-police",
@@ -974,10 +973,11 @@
   "ended_on": "2026-12-07",
   "model": "Opus 5.5 (high), overseen by Fable 5.2",
   "domains": [
-   "settings-controls",
+   "economy",
+   "meta-tech",
    "world-activities"
   ],
-  "note": "Phone and apps: how calls work, what the phone cannot do (no keypad, 911 or browser), numbers and QR codes in the world, texts from unknown numbers; asks on the app notes."
+  "note": "Phone and apps: replying to texts, what the phone lacks, photo freezes and crashes, keeping photos, money between the two leads."
  },
  {
   "key": "run-2026-12-07-robberies-relay-29",
@@ -1152,5 +1152,51 @@
    "vehicles-travel"
   ],
   "note": "Vehicles and weapons, community layer: Reddit threads relayed by ChatGPT (none opened by us) on police vehicles, car armour, cars vanishing from garages, traffic variety, Moses's requests, a private jet and a gun-store bug; no thread for eight open questions."
+ },
+ {
+  "key": "run-2026-12-07-area-missions-mid-2",
+  "kind": "sweep",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "economy",
+   "story-structure"
+  ],
+  "note": "Round eight follow-up: the senator parody claim and the mugging figure, now that their publishers have tiers, and a grade-1 note on who gives Chapter 4's missions."
+ },
+ {
+  "key": "run-2026-12-07-area-finished-chars",
+  "kind": "sweep",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "progression",
+   "story-structure"
+  ],
+  "note": "Round nine: the finished reader's story questions that do not need the ending, and characters: who is who, who voices whom, who can be met again."
+ },
+ {
+  "key": "run-2026-12-07-area-venues",
+  "kind": "sweep",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "law-crime"
+  ],
+  "note": "Robbery venues and illegal operations: the register, what to bring, staying unseen, whether gangs strike back."
+ },
+ {
+  "key": "run-2026-12-07-area-collector",
+  "kind": "sweep",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "completion"
+  ],
+  "note": "Collectibles: which sets open only as the story goes on, gathered from held PowerPyx guides."
  }
 ]

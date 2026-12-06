@@ -9268,5 +9268,66 @@
     "patched_by": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "meta-tech.photo-freeze-and-crash",
+    "text": "Photo Studio can freeze on the shot on a base PS5, leaving only a restart; on Xbox one player says phone photos crash the game to the dashboard. Neither is confirmed or named as fixed, as of 5 Dec.",
+    "detail": "Save before opening Photo Studio, use the console's own screenshot button instead, make sure the phone gallery is not full, and report it to Rockstar Support with your console model. The fan tracker says Rockstar has not said whether the 30 November update touches either fault.",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "game freezes taking a picture",
+      "photo studio stuck",
+      "crash when using camera",
+      "screenshot mode froze",
+      "phone camera crash xbox",
+      "couldn't save screenshot error",
+      "picture mode bug",
+      "freeze after taking photo ps5",
+      "camera crashes to dashboard",
+      "selfie crash"
+    ],
+    "entities": [
+      "system:photo-studio"
+    ],
+    "sources": [
+      {
+        "url": "https://gta6bugs.com/bugs/gta-6-photo-studio-freezes-ps5",
+        "stance": "supports",
+        "access": "read",
+        "note": "Base-PS5 freeze on the captured shot; restart is the only way out; unconfirmed, no fix named as of 25 Nov."
+      },
+      {
+        "url": "https://gta6bugs.com/bugs/gta-6-crashes-when-you-take-a-photo-with-the-phone-xbox-518",
+        "stance": "supports",
+        "access": "read",
+        "note": "One Xbox Series report: phone photos crash to the dashboard most of the time; unconfirmed, no fix as of 5 Dec."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-photo-mode-snapmatic/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Base-PS5 freeze needing a restart; a 'Couldn't Save' error with the console screenshot as the way round."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.bug-camera-gallery-full"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
   }
 ]

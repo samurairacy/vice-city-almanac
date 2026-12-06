@@ -25958,7 +25958,9 @@
       "phone numbers on billboards",
       "can i call anyone",
       "emergency services call",
-      "web pages on the cellphone"
+      "web pages on the cellphone",
+      "phone the fire brigade",
+      "ring for an ambulance"
     ],
     "entities": [
       "app:contacts"
@@ -26350,6 +26352,327 @@
       {
         "type": "refines",
         "claim": "progression.rel-house-repairs"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.whatup-reply-choices",
+    "text": "To answer a text, open WhatUp on the phone, pick the conversation and, where reply choices show, highlight one and press Triangle (Y). Replies come from a short preset list, and not every message offers one.",
+    "detail": "Back leaves a conversation; a sent reply shows as your own bubble. The Click adds that WhatUp can set a route from an address in a message. No guide read mentions typing your own words.",
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "answer messages on my phone",
+      "respond to whatup",
+      "send a text back",
+      "type a reply",
+      "pick a response to a message",
+      "message has no answer option",
+      "how texts work",
+      "write back to lucia",
+      "reply button for texts",
+      "chat app replies"
+    ],
+    "entities": [
+      "app:whatup"
+    ],
+    "sources": [
+      {
+        "url": "https://nerdschalk.com/reply-whatup-messages-grand-theft-auto-vi/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Open WhatUp, open the conversation; where choices appear, highlight one and press Triangle (Y)."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-phone-apps-explained/",
+        "stance": "supports",
+        "access": "read",
+        "note": "WhatUp reads and answers texts and can route you to an address in one."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.reminders-view"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.text-first-or-block-open",
+    "text": "No guide read shows a way to start a text conversation yourself or to block or mute a contact: WhatUp replies appear only as choices inside conversations others start.",
+    "detail": "Read 7 Dec 2026: Nerds Chalk's WhatUp guide and BoostBase's and Of Zen And Computing's phone guides. Turning down a call is in its own note.",
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "message someone first",
+      "start a conversation on whatup",
+      "stop someone texting me",
+      "mute a contact",
+      "ignore texts from someone",
+      "send a message to anyone",
+      "spam texts from a contact",
+      "block a number",
+      "turn off messages from one person"
+    ],
+    "entities": [
+      "app:whatup"
+    ],
+    "sources": [
+      {
+        "url": "https://nerdschalk.com/reply-whatup-messages-grand-theft-auto-vi/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Replies only where a conversation offers them; nothing on texting first, blocking or muting."
+      },
+      {
+        "url": "https://www.boostbasegg.com/gta-6/guides/phone",
+        "stance": "supports",
+        "access": "read",
+        "note": "Nothing on texting first or blocking."
+      },
+      {
+        "url": "https://www.ofzenandcomputing.com/how-to-use-the-phone-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Nothing on texting first, blocking or muting."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.reminders-view"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.phone-lacks-browser-silent-torch",
+    "text": "No guide read lists a web browser, silent mode or flashlight on the phone: The Click's 15 apps include none, Settings changes only wallpaper, ringtone and plugins, and the camera's Light is just a flash.",
+    "detail": "Read 7 Dec 2026: The Click's app guide, BoostBase's and Of Zen And Computing's phone guides, and Output Lag's camera guide. The phone has no keypad either (its own note) and no music app: music plays on the radio and headphones.",
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "internet on the phone",
+      "websites in game",
+      "mute my phone",
+      "turn the ringer off",
+      "torch on phone",
+      "light up dark places",
+      "phone notifications off",
+      "web pages like gta 4",
+      "do not disturb mode",
+      "search engine in game"
+    ],
+    "entities": [
+      "app:settings"
+    ],
+    "sources": [
+      {
+        "url": "https://www.theclick.gg/gta-6-phone-apps-explained/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists fifteen apps; no browser, no music app."
+      },
+      {
+        "url": "https://www.boostbasegg.com/gta-6/guides/phone",
+        "stance": "supports",
+        "access": "read",
+        "note": "Settings covers ringtone and wallpaper; nothing on silent mode, a flashlight or a browser."
+      },
+      {
+        "url": "https://www.ofzenandcomputing.com/how-to-use-the-phone-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Settings covers the ringtone; nothing on silent mode or a flashlight."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-photo-mode-snapmatic/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "The camera's Light toggles the phone's flash for photos."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.app-settings-plugins"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.keep-phone-photos",
+    "text": "Phone photos stay in the in-game Gallery with no export button: open one full screen and press the console's screenshot button to keep a copy. Photo Studio's Save Photo goes straight to the console's captures.",
+    "detail": "Snapmatic cannot post your photos. On PS5, Photo Studio shots can upload to the PlayStation App if that option is on. One guide, so held at anecdotal.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "export pictures",
+      "share my photos",
+      "get photos off the game",
+      "ps5 media gallery",
+      "where are screenshots saved",
+      "post pics to snapmatic",
+      "download in game photos",
+      "send photos to my real phone",
+      "capture gallery xbox"
+    ],
+    "entities": [
+      "app:gallery"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-photo-mode-snapmatic/",
+        "stance": "supports",
+        "access": "read",
+        "note": "No export from Gallery; use the console screenshot button; Photo Studio's Save Photo writes to the console's capture gallery."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.app-gallery"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.locked-clothes",
+    "text": "Clothes you can't buy are usually Ultimate Edition stock: Stock 305 and the Goodtime Gear clothes at The Wonder Whale need it, and its Vice City Style outfits open later in the story. Most clothes need no unlock.",
+    "detail": "KeenGamer: the separate Vintage Vice City Pack's outfits come once you collect a '55 Vapid Stanier at the Ocean View Hotel. Some clothes are won rather than bought (their own note).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "outfit greyed out in shop",
+      "clothes say locked",
+      "can't purchase this shirt",
+      "unlock clothing items",
+      "ultimate edition clothes",
+      "exclusive outfits",
+      "why can't i buy that jacket",
+      "padlock on clothes",
+      "vice city style outfit"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Stock 305 and Goodtime Gear need the Ultimate Edition; Vice City Style later in the story; the Vintage Vice City Pack is separate."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.ultimate-edition-shops"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.preview-before-buying",
+    "text": "In a clothing store you see an item and its colour options on your character before you pay; the changing room is for mixing clothes you already own.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "see clothes on before buying",
+      "try outfits in store",
+      "fitting room",
+      "preview outfit",
+      "check how it looks before paying",
+      "changing room use",
+      "test clothes",
+      "look in the mirror at the shop"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Preview an item and its variations before confirming; the changing room combines owned items."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.clothing-stores-67"
       }
     ],
     "dispute": null,
