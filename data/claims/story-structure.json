@@ -784,7 +784,9 @@
    "number of save files",
    "can i keep separate saves",
    "save file limit",
-   "save game slots ps5"
+   "save game slots ps5",
+   "how to make a manual save",
+   "keep two playthroughs"
   ],
   "entities": [
    "system:save-game"
@@ -4322,7 +4324,9 @@
    "is the cartel heist the chapter finale",
    "missables locked after cartel heist",
    "no warning before end of chapter",
-   "finish side stuff before the big heist"
+   "finish side stuff before the big heist",
+   "last chance before the heist",
+   "does the heist end chapter 3"
   ],
   "entities": [
    "mission:the-cartel-heist",
@@ -5554,7 +5558,10 @@
    "send cash with buckme",
    "attorney payment to continue the story",
    "can't afford the lawyer",
-   "story blocked until i pay"
+   "story blocked until i pay",
+   "story stuck chapter 4 money",
+   "lawyer fee 75000",
+   "chapter 4 map empty"
   ],
   "entities": [
    "character:abe-gonzalez",
@@ -12087,7 +12094,9 @@
    "mission failed car destroyed",
    "girls trip choice",
    "lucia girls trip",
-   "car wash defuse or fight"
+   "car wash defuse or fight",
+   "car wash fight or defuse",
+   "girls trip decision"
   ],
   "entities": [
    "mission:girls-trip"
@@ -13406,7 +13415,9 @@
    "mission needs money",
    "can't start next mission money",
    "money requirement mission",
-   "prepare for vice city requirements"
+   "prepare for vice city requirements",
+   "how much money to go to vice city",
+   "save 15k chapter 2"
   ],
   "entities": [
    "mission:prepare-for-vice-city",
@@ -13676,7 +13687,9 @@
    "checking out call",
    "chapter 2 final mission money",
    "motel room marker",
-   "how to get to chapter 3"
+   "how to get to chapter 3",
+   "checking out not starting",
+   "need 15000 to leave"
   ],
   "entities": [
    "mission:checking-out",
@@ -17112,7 +17125,8 @@
    "missions in heist planning",
    "do preps disappear after heist",
    "missing link mission",
-   "heist planning tab gone"
+   "heist planning tab gone",
+   "heist preparation jobs"
   ],
   "entities": [
    "mission:heist-planning",
@@ -40503,7 +40517,9 @@
    "what to do while waiting for raul",
    "mission not triggering chapter 3",
    "waiting for phone call mission",
-   "raul call takes forever"
+   "raul call takes forever",
+   "waiting on raul",
+   "raul not calling after credit check"
   ],
   "entities": [
    "character:raul-bautista",
@@ -44743,6 +44759,1732 @@
    }
   ],
   "first_seen": "2026-12-04",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.ch2-what-next",
+  "text": "Chapter 2, what next: around the motel do Ambulance Chaser, Overnight Charges and Just Moved In; then Girls' Trip; then the Moses, Dunk and new-look jobs until Breakfast Run and Coffee Break; then hold $15,000 to leave.",
+  "detail": "In order, from the mission notes: What's in the Bag? opens the chapter at the Starlet Motel. Ambulance Chaser (the barn east of the motel), Overnight Charges (front desk) and Just Moved In (the store across the road) appear at once; Overnight Charges then asks $900 for Behind on Payments. Girls' Trip, with Vicki in Room 10, opens when Overnight Charges and Just Moved In are done. After it come Moses, New Look, How Do I Look?, Painkiller Supplier (Dunk's calls take a few in-game days) and the optional Pick Up a Gun. Dunk's second call brings Slam Dunk; Jason calls about half a day later for Breakfast Run; Coffee Break follows and opens switching, the pawn-shop jobs and Bret's hunts. Prepare for Vice City asks you to hold $15,000, and Vicki's Afternoon Delight pays $10,000 of it. With every story job done and the money held, a call marks your room for Checking Out, the point of no return, which takes you to Vice City.",
+  "action": null,
+  "kind": "fact",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 2,
+  "chapter_to": 2,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "walkthrough"
+  ],
+  "asks": [
+   "what to do next in chapter 2",
+   "chapter 2 mission order",
+   "at the starlet motel what now",
+   "how to leave port gellhorn",
+   "moving out of the motel",
+   "what comes after coffee break",
+   "next step after the pawn shop robberies",
+   "last mission of chapter 2"
+  ],
+  "entities": [
+   "chapter:chapter-2"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-ambulance-chaser-move-the-ambulance-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Ambulance Chaser, Overnight Charges, Just Moved In appear around the motel."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Ambulance Chaser, Overnight Charges, Just Moved In appear around the motel."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-just-moved-in-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Ambulance Chaser, Overnight Charges, Just Moved In appear around the motel."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-behind-on-payments-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Behind on Payments after Overnight Charges."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Girls' Trip once Overnight Charges and Just Moved In are done."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-girls-trip-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Girls' Trip once Overnight Charges and Just Moved In are done."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses, New Look, How Do I Look?, Painkiller Supplier after Girls' Trip."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-new-look-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses, New Look, How Do I Look?, Painkiller Supplier after Girls' Trip."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-pick-up-a-gun-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses, New Look, How Do I Look?, Painkiller Supplier after Girls' Trip."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-breakfast-run-check-on-jason-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Jason's call about half a day after Slam Dunk."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-breakfast-run-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Jason's call about half a day after Slam Dunk."
+   },
+   {
+    "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Coffee Break opens the pawn jobs and Bret's hunts."
+   },
+   {
+    "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Coffee Break opens the pawn jobs and Bret's hunts."
+   },
+   {
+    "url": "https://gta.wiki/w/Smash_'n'_Grabs",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Coffee Break opens the pawn jobs and Bret's hunts."
+   },
+   {
+    "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Coffee Break opens the pawn jobs and Bret's hunts."
+   },
+   {
+    "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Coffee Break opens the pawn jobs and Bret's hunts."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Hold $15,000 to leave."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-coffee-break-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Hold $15,000 to leave."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Checking Out once every story job is done and $15,000 is held."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 3
+ },
+ {
+  "id": "story-structure.ch3-what-next",
+  "text": "Chapter 3, what next: Dre'Quan's first two jobs, then several strands at once (Brian, Mia, Tyrone, Raul). Raul's jobs lead to Credit Check, the bank job and Heist Planning; with its jobs and the rest done, Raul calls for the heist.",
+  "detail": "Welcome to Vice City and Dealer's Choice come first, for Dre'Quan. Dealer's Choice opens Dubious Provenance, Mami Knows Best, a street race and Get Your Wheels, and Brian's Meet the Heders follows. Raul texts about a day after Meet the Heders (Car Service); his jobs run through First Impressions and Crosstown Traffic to Credit Check, which opens the banks. His call brings the Tequesta bank job, and Heist Planning then lists six preparations: Sinfrontera National Bank, Security Expert, Company Property, Safe Word, The Missing Link and Hidden Charges. When those and the chapter's other story jobs are done, Raul calls you to the planning room for The Cartel Heist, which ends the chapter. The chapter's mission list gives the full order.",
+  "action": null,
+  "kind": "fact",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 3,
+  "chapter_to": 3,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "walkthrough"
+  ],
+  "asks": [
+   "arrived in the city now what",
+   "chapter 3 mission order",
+   "what to do next in chapter 3",
+   "how do i get to the heist",
+   "which missions lead to the heist",
+   "missions left before the heist",
+   "how far away is the heist"
+  ],
+  "entities": [
+   "chapter:chapter-3"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Welcome to Vice City at the Jack of Hearts."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-welcome-to-vice-city-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Welcome to Vice City at the Jack of Hearts."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Several strands open after Dealer's Choice."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-mami-knows-best-catch-up-with-mia-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Several strands open after Dealer's Choice."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Several strands open after Dealer's Choice."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-dubious-provenance-walkthrough-should-you-trust-halifax/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Several strands open after Dealer's Choice."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-meet-the-heders-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Brian's strand after Dealer's Choice."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-meet-the-heders-walkthrough-find-and-open-the-scoop-container/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Brian's strand after Dealer's Choice."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-encrypted-hard-drive-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Brian's strand after Dealer's Choice."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Raul's first job a day after Meet the Heders."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-car-service-walkthrough-how-to-steal-the-schafter-v12/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Raul's first job a day after Meet the Heders."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Credit Check after Crosstown Traffic."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-credit-check-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Credit Check after Crosstown Traffic."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-heist-planning-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Heist Planning lists the six preparations."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Raul calls for the heist once the rest is done."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 3
+ },
+ {
+  "id": "story-structure.ch4-what-next",
+  "text": "Chapter 4, what next: Ocean Beach and Another Life, then Lucia's pool invitation (Pool Day), whose closing call opens Company Cars and Lawyer Up. After those, many jobs and Raul's preparations open at once; Sunset is the point of no return.",
+  "detail": "Pool Day starts by itself after Another Life, as Jason, with Lucia on the hotel balcony; walking off only delays it. Missing it holds up the chapter, since Valentina's call at its end opens Company Cars and Lawyer Up. From there the lists' order is a guide, not a rule: check both leads, as some jobs belong to one. The story also pauses until the lawyer's $75,000 fee is paid through BuckMe. Finish side jobs and save before Sunset.",
+  "action": null,
+  "kind": "fact",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 4,
+  "chapter_to": 4,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "walkthrough"
+  ],
+  "asks": [
+   "chapter 4 what to do first",
+   "what now at the y hotel",
+   "chapter 4 mission order",
+   "what comes after lawyer up",
+   "after the heist what's next",
+   "who has jobs for us in chapter 4",
+   "chapter 4 mission givers"
+  ],
+  "entities": [
+   "chapter:chapter-4"
+  ],
+  "sources": [
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/mission-list/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Ocean Beach and Another Life open the chapter."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/news/grand-theft-auto-6-complete-walkthrough-hub/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Ocean Beach and Another Life open the chapter."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Ocean Beach and Another Life open the chapter."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-pool-day-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Pool Day starts after Another Life, with Lucia on the balcony. Company Cars and Lawyer Up open only after Pool Day."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Company Cars and Lawyer Up open only after Pool Day."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-lawyer-up-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Company Cars and Lawyer Up open only after Pool Day."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-4-mission-list-every-mission-in-order-point-of-no-return/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "After the first four, several missions and the preparations are open at once; Sunset is the point of no return."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "After the first four, several missions and the preparations are open at once; Sunset is the point of no return."
+   },
+   {
+    "url": "https://insider-gaming.com/gta-6-chapter-4-mission-list-every-mission-in-gta-6-chapter-4-in-order/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "After the first four, several missions and the preparations are open at once; Sunset is the point of no return."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 3
+ },
+ {
+  "id": "story-structure.ch2-waiting-for-a-call",
+  "text": "Waiting on a call in Chapter 2? Dunk's calls take a few in-game days (other jobs bring them sooner); Jason calls about half a day after Slam Dunk; Vicki calls after Coffee Break; the move to Vice City waits on $15,000.",
+  "detail": "Moses sends a text and photo for Daily Driver soon after his first job. Take Care of Jason has no marker and finishes by itself after Breakfast Run. If a call never comes, the stuck notes give the steps.",
+  "action": "Do the other marked jobs or sleep to pass the time; check the story list on the map for a step with no marker.",
+  "kind": "tip",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 2,
+  "chapter_to": 2,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "phone",
+   "progress-blocker"
+  ],
+  "asks": [
+   "dunk hasn't called",
+   "no call after slam dunk",
+   "vicki not calling",
+   "waiting for a phone call chapter 2",
+   "why is nobody calling me"
+  ],
+  "entities": [
+   "chapter:chapter-2"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Dunk's calls take a few in-game days; other jobs bring them sooner."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-breakfast-run-check-on-jason-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Jason's call about half a day after Slam Dunk; the motel icon lights up."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-breakfast-run-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Jason's call about half a day after Slam Dunk; the motel icon lights up."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-afternoon-delight-rob-vickis-boss-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Vicki's call after Coffee Break, once other jobs are cleared."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-afternoon-delight-walkthrough-safe-code-jasons-dance-choice-and-rewards/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Vicki's call after Coffee Break, once other jobs are cleared."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The call for Checking Out waits on $15,000 and every story job."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-daily-driver-steal-the-crawler-for-moses-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses' text and photo shortly after Moses."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-daily-driver-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses' text and photo shortly after Moses."
+   },
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/82-canis-crawler/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses' text and photo shortly after Moses."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 2
+ },
+ {
+  "id": "story-structure.ch3-waiting-for-a-call",
+  "text": "Waiting on a call in Chapter 3? Many jobs come a day or more later: Raul's text after Meet the Heders and call after Credit Check, Dre'Quan's text a day after Credit Check, Mia's note many days after Mami Knows Best. Sleep or play on.",
+  "detail": "Others: Brian gets in touch a day or two after Cal's visit; Dre'Quan calls for Cooties a couple of days after Ride or Die; Lorena's second request comes a few days after the first; Andrea texts after Company Property and the meeting follows a wait; Karim calls for Hidden Charges once Company Property and Cooties are done.",
+  "action": "Sleep or do other jobs to pass in-game days; check the story list for a step with no marker.",
+  "kind": "tip",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 3,
+  "chapter_to": 3,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "phone",
+   "progress-blocker"
+  ],
+  "asks": [
+   "dre'quan not texting",
+   "mia mission not showing",
+   "andrea hasn't texted",
+   "nobody calling in vice city",
+   "how long until the next call"
+  ],
+  "entities": [
+   "chapter:chapter-3"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Raul's text about a day after Meet the Heders."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-car-service-walkthrough-how-to-steal-the-schafter-v12/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Raul's text about a day after Meet the Heders."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-rauls-next-job-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Raul's call after Credit Check, usually within an in-game day."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-ride-or-die-meet-drequan-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Dre'Quan's text about a day after Credit Check."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-ride-or-die-walkthrough-where-to-find-the-dwnply-sneakers-and-get-them-for-free/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Dre'Quan's text about a day after Credit Check."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Dre'Quan's call a couple of days after Ride or Die."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-cooties-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Dre'Quan's call a couple of days after Ride or Die."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-south-leonida-real-estate-meet-mia-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Mia's note many in-game days after Mami Knows Best."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Lorena's second message a few days after the first."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-the-missing-link-meet-andrea-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Andrea's text after Company Property, then a wait."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-the-missing-link-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Andrea's text after Company Property, then a wait."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-meet-the-heders-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Brian makes contact a day or two after Cal's visit."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-meet-the-heders-walkthrough-find-and-open-the-scoop-container/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Brian makes contact a day or two after Cal's visit."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-encrypted-hard-drive-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Brian makes contact a day or two after Cal's visit."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 2
+ },
+ {
+  "id": "story-structure.ch4-waiting-for-a-call",
+  "text": "Waiting on a call in Chapter 4? Valentina calls after Pool Day; Raul a couple of days after Heavy Lifting; after VCIA Takedown a message brings Sunset. The story also pauses until a $75,000 legal fee is paid through BuckMe.",
+  "detail": "Nate texts Lucia after Amateur Hour and calls about a day later if you do not call back; Andrés calls some time after Making Gainz. Randy's later list cars come once about five are delivered and Chapter 4 has begun.",
+  "action": "Sleep or do other jobs to pass the time; check the story list for a step with no marker.",
+  "kind": "tip",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 4,
+  "chapter_to": 4,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "phone",
+   "progress-blocker"
+  ],
+  "asks": [
+   "story stopped in chapter 4",
+   "no call after the pool",
+   "raul not calling chapter 4",
+   "chapter 4 nothing happening",
+   "how do i pay the lawyer",
+   "waiting on valentina's call",
+   "no word from nate"
+  ],
+  "entities": [
+   "chapter:chapter-4"
+  ],
+  "sources": [
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-lawyer-up-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Valentina's call after Pool Day."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-pool-day-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Valentina's call after Pool Day."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Raul a couple of in-game days after Heavy Lifting."
+   },
+   {
+    "url": "https://www.magicgameworld.com/gta-6-making-gainz-walkthrough-meet-nate-and-reach-the-trauma-floor/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Raul a couple of in-game days after Heavy Lifting."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Nate's text after Amateur Hour; he calls a day later otherwise."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-cash-injections-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Nate's text after Amateur Hour; he calls a day later otherwise."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-call-nate-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Nate's text after Amateur Hour; he calls a day later otherwise."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Andrés calls some time after Making Gainz."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-adventures-in-babysitting-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Andrés calls some time after Making Gainz."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-tie-up-loose-ends-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "After VCIA Takedown a message brings Sunset."
+   },
+   {
+    "url": "https://beebom.com/gta-6-missions-list-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "After VCIA Takedown a message brings Sunset."
+   },
+   {
+    "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The story pauses until the $75,000 fee is paid."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The story pauses until the $75,000 fee is paid."
+   }
+  ],
+  "first_seen": "2026-11-19",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 3
+ },
+ {
+  "id": "story-structure.mission-keeps-failing",
+  "text": "Failing the same mission again and again? After several fails the fail screen may offer Skip Checkpoint to jump past the section, and the damage assists in the settings can be switched on for that one mission.",
+  "detail": null,
+  "action": "Retry from the checkpoint a few times; take Skip Checkpoint when it is offered, or turn the assists on, then off again.",
+  "kind": "tip",
+  "status": "confirmed",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "difficulty"
+  ],
+  "asks": [
+   "keep dying on the same mission",
+   "mission too hard any way to skip",
+   "can i skip a hard part",
+   "make a mission easier",
+   "stuck failing a mission"
+  ],
+  "entities": [
+   "system:mission-checkpoints"
+  ],
+  "sources": [
+   {
+    "url": "https://beebom.com/gta-6-cancel-or-restart-mission/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Skip Checkpoint can be offered after failing a section. Retry Checkpoint and Restart Mission from the pause menu."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ye20xy/trying_to_go_for_0_kill_stat_is_impossible/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Skip Checkpoint can be offered after failing a section."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ydnvqv/rockstar_cooked_with_the_accessibility_settings/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Skip Checkpoint can be offered after failing a section."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Switch the damage assists on for a mission you are stuck on."
+   },
+   {
+    "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Switch the damage assists on for a mission you are stuck on."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 2
+ },
+ {
+  "id": "story-structure.character-gifts-chapter-2",
+  "text": "Gifts from characters in Chapter 2: Moses gives the Slim Jim, and a Sultan Street Racer once every car he asks for is in; Bret hands over the Killtelligence SM-69 rifle; Kirk's last cryptid mission gives the Mister Mangrove Laird 350.",
+  "detail": "A list of the held notes, each with its own sources. Later chapters add more; the chapter notes give them.",
+  "action": null,
+  "kind": "fact",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 2,
+  "chapter_to": 2,
+  "platform": null,
+  "audience": [
+   "completionist",
+   "casual"
+  ],
+  "tags": [
+   "gifts",
+   "characters",
+   "unique-weapons"
+  ],
+  "asks": [
+   "do characters give you stuff",
+   "free gifts from contacts",
+   "what does moses give you",
+   "reward items from side characters",
+   "free weapons from characters"
+  ],
+  "entities": [
+   "character:moses"
+  ],
+  "sources": [
+   {
+    "url": "https://www.shacknews.com/article/151411/how-get-slim-jim-gta6",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses gives the Slim Jim."
+   },
+   {
+    "url": "https://www.powerpyx.com/?p=375611",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses gives the Slim Jim."
+   },
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/equipment/slim-jim/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses gives the Slim Jim."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses' Sultan Street Racer for every requested car."
+   },
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/street-racer/moses-sultan/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses' Sultan Street Racer for every requested car."
+   },
+   {
+    "url": "https://alcasthq.com/?p=87929",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses' Sultan Street Racer for every requested car."
+   },
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/killtelligence-sm-69/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret hands over the Killtelligence SM-69 when the hunts begin."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret hands over the Killtelligence SM-69 when the hunts begin."
+   },
+   {
+    "url": "https://finalboss.io/gta-6-ammu-nation-locations",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret hands over the Killtelligence SM-69 when the hunts begin."
+   },
+   {
+    "url": "https://alcasthq.com/gta-6-weapons-list/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret hands over the Killtelligence SM-69 when the hunts begin."
+   },
+   {
+    "url": "https://detonated.com/gta-6-weapon-variant-locations",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret hands over the Killtelligence SM-69 when the hunts begin."
+   },
+   {
+    "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret hands over the Killtelligence SM-69 when the hunts begin."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Kirk's last cryptid mission hands over the Mister Mangrove Laird 350."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Kirk's last cryptid mission hands over the Mister Mangrove Laird 350."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-skunk-ape-mission-guide/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Kirk's last cryptid mission hands over the Mister Mangrove Laird 350."
+   }
+  ],
+  "first_seen": "2026-11-17",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.character-gifts",
+  "text": "Gifts from characters: Moses' Slim Jim and Sultan, Bret's and Kirk's rifles (Chapter 2); Tyrone's gift after his last lab job (Chapter 3); Dre'Quan's SFB 1000 race bike a few days after Photo/Shoot (Chapter 4).",
+  "detail": "Tyrone's gift rests on one player and search summaries (they name the gold W-10, collected as Jason at his place in La Perle), so the list is held at anecdotal. Dre'Quan's bike can be kept or sold, and is gone if not collected before Chapter 4 ends.",
+  "action": null,
+  "kind": "fact",
+  "status": "anecdotal",
+  "spoiler": 2,
+  "chapter_from": 4,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "completionist"
+  ],
+  "tags": [
+   "gifts",
+   "characters"
+  ],
+  "asks": [
+   "presents from contacts",
+   "list of gifts from characters",
+   "free car from a character",
+   "gift from tyrone",
+   "dre'quan bike gift"
+  ],
+  "entities": [
+   "character:dre-quan-priest",
+   "character:tyrone"
+  ],
+  "sources": [
+   {
+    "url": "https://www.gtabase.com/gta-6/strangers/collect-tyrones-gift",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Tyrone phones to offer a gift after his last lab job."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7q0ck/how_to_upgrade_tyrones_and_yasmanis_sales_rates/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Tyrone phones to offer a gift after his last lab job."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Dre'Quan's SFB 1000 race bike after Photo/Shoot."
+   },
+   {
+    "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Dre'Quan's SFB 1000 race bike after Photo/Shoot."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses' Sultan Street Racer."
+   },
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/street-racer/moses-sultan/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses' Sultan Street Racer."
+   },
+   {
+    "url": "https://alcasthq.com/?p=87929",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Moses' Sultan Street Racer."
+   },
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/killtelligence-sm-69/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret's rifle."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret's rifle."
+   },
+   {
+    "url": "https://finalboss.io/gta-6-ammu-nation-locations",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret's rifle."
+   },
+   {
+    "url": "https://alcasthq.com/gta-6-weapons-list/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret's rifle."
+   },
+   {
+    "url": "https://detonated.com/gta-6-weapon-variant-locations",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret's rifle."
+   },
+   {
+    "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Bret's rifle."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Kirk's rifle."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Kirk's rifle."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-skunk-ape-mission-guide/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Kirk's rifle."
+   }
+  ],
+  "first_seen": "2026-11-17",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.characters-like-real-people",
+  "text": "Characters read as real people: Beebom says the livestreamer Camilo looks like the streamer N3on, a link Rockstar has not confirmed; the man behind the viral Florida Joker mugshot is credited among the game's local population.",
+  "detail": "Beebom also points out passers-by who resemble Billie Eilish and Juice WRLD. A sitting politician has said the senator character is based on her; the source for it is held back until its publisher has a tier. Asked of the relay (MM18).",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious"
+  ],
+  "tags": [
+   "characters",
+   "parody"
+  ],
+  "asks": [
+   "celebrity parodies",
+   "who is camilo based on",
+   "real people in gta 6",
+   "parody of a streamer",
+   "florida joker in the game"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://beebom.com/gta-6-cameos/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Camilo looks like N3on; other passers-by resemble Billie Eilish and Juice WRLD."
+   },
+   {
+    "url": "https://www.gtaboom.com/the-florida-joker-really-made-it-into-gta-6-as-a-background-face",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Credited under the local population; his claim to a voice role is unconfirmed."
+   }
+  ],
+  "first_seen": "2026-11-20",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.mia-later",
+  "text": "PowerPyx follows Mia, Lucia's mother, through her two Chapter 3 missions and the end of that chapter, where she offers Lucia work. No guide read says what becomes of her by the end of the story.",
+  "detail": "A fan wiki, without references, puts her in several endings; it is not cited. Asked of the relay (MM12, missions-3).",
+  "action": null,
+  "kind": "open-question",
+  "status": "reported",
+  "spoiler": 3,
+  "chapter_from": 5,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious"
+  ],
+  "tags": [
+   "characters",
+   "endings"
+  ],
+  "asks": [
+   "lucia's mother later in the story",
+   "mia caminos ending",
+   "is lucia's mother in the ending",
+   "mia after chapter 3"
+  ],
+  "entities": [
+   "character:mia-caminos"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-mia-caminos-character/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Her Chapter 3 missions and the job offer at the chapter's end."
+   },
+   {
+    "url": "https://beebom.com/gta-6-cameos/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Cast and cameo list; nothing on Mia's fate."
+   }
+  ],
+  "first_seen": "2026-11-21",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.vice-city-before-chapter-3",
+  "text": "You can go to Vice City before the story takes you there: the darkened map is not a lock, so drive, fly, sail or take a taxi once free roam opens. The story moves you to the city at the start of Chapter 3.",
+  "detail": "Kotaku's reviewer reached the city nearly a dozen hours in, because the story's jobs keep the pair in the south.",
+  "action": null,
+  "kind": "fact",
+  "status": "anecdotal",
+  "spoiler": 1,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual",
+   "curious"
+  ],
+  "tags": [
+   "map",
+   "travel"
+  ],
+  "asks": [
+   "can i go to vice city early",
+   "is vice city locked",
+   "when can i explore vice city",
+   "map dark areas locked",
+   "drive to the city in chapter 1"
+  ],
+  "entities": [
+   "region:vice-city"
+  ],
+  "sources": [
+   {
+    "url": "https://allthings.how/?p=363117",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Dark areas take a waypoint; a taxi there works."
+   },
+   {
+    "url": "https://www.gamebrief.net/gta-6/gta-6-when-do-you-get-to-vice-city",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Drive, fly, sail or take a taxi once free roam opens."
+   },
+   {
+    "url": "https://kotaku.com/grand-theft-auto-6-the-kotaku-review-2000757842",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Story jobs keep the pair in the south for many hours."
+   }
+  ],
+  "first_seen": "2026-11-24",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 2
+ },
+ {
+  "id": "story-structure.dialogue-choices",
+  "text": "There is no dialogue wheel. With people in the world you get prompts such as Greet, Taunt, Provoke and Defuse; story decisions come at set points in missions, often on a timer, and letting it run out is a choice too.",
+  "detail": "Guides count 27 to 31 decision points; some only change dialogue. No guide read states outright that story conversations offer no line choices outside them.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "curious"
+  ],
+  "tags": [
+   "choices",
+   "dialogue"
+  ],
+  "asks": [
+   "pick my replies",
+   "dialogue options in conversations",
+   "is there a dialogue wheel",
+   "choose what jason says",
+   "conversation choices"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://www.theclick.gg/?p=119117",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Context prompts with strangers: Greet, Taunt, Provoke, Defuse."
+   },
+   {
+    "url": "https://beebom.com/gta-6-choices-consequences/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Choices come tied to missions; no replay."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/all-choices-and-consequences-in-gta-6/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "27 choice points, often timed; letting the timer run out counts."
+   },
+   {
+    "url": "https://kotaku.com/grand-theft-auto-6-the-kotaku-review-2000757842",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "You can taunt or question people and the game reacts."
+   }
+  ],
+  "first_seen": "2026-11-19",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.opening-to-free-roam",
+  "text": "Free roam opens after the second story mission, Jason's first job; the Prologue before it is a tutorial of roughly 30 to 60 minutes by one guide's estimate. No guide read times the whole opening.",
+  "detail": null,
+  "action": null,
+  "kind": "fact",
+  "status": "confirmed",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner"
+  ],
+  "tags": [
+   "story",
+   "free-roam"
+  ],
+  "asks": [
+   "free roam unlock time",
+   "when can i explore freely",
+   "how long is the tutorial",
+   "is the prologue long",
+   "when does the game open up"
+  ],
+  "entities": [
+   "mission:prologue"
+  ],
+  "sources": [
+   {
+    "url": "https://www.ofzenandcomputing.com/gta-6-prologue-mission-guide/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The Prologue runs roughly 30 to 60 minutes, an estimate."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Free roam after the second story mission."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-gone-fishing-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Free roam after the second story mission."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.ch3-heist-retry",
+  "text": "In The Cartel Heist, missing cash is not a fail: the job goes on as an emergency escape. Checkpoints let you retry parts, but once it ends the result is fixed, so guides say to save in Raul's planning room first.",
+  "detail": "The mission fails outright only in the escape. There is no replay afterwards. How the run goes, and what it pays, is argued over between guides.",
+  "action": "Make a manual save in the planning room before starting, and reload it rather than finishing a run you are unhappy with.",
+  "kind": "tip",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": 3,
+  "chapter_to": 3,
+  "platform": null,
+  "audience": [
+   "casual",
+   "completionist"
+  ],
+  "tags": [
+   "heist",
+   "missions",
+   "saves"
+  ],
+  "asks": [
+   "heist do-over",
+   "heist went wrong",
+   "retry the cartel heist",
+   "missed money in the vault",
+   "save before the heist"
+  ],
+  "entities": [
+   "mission:the-cartel-heist"
+  ],
+  "sources": [
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-the-cartel-heist-walkthrough-save-nicole-perfect-ending/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Missing a bundle leads to the emergency escape, not a fail; save in the planning room and reload."
+   },
+   {
+    "url": "https://www.dtgre.com/2026/11/gta-6-cartel-heist-perfect-run-save-nicole-vault-timer.html",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Checkpoints vary through the vault; save and retry advised."
+   }
+  ],
+  "first_seen": "2026-11-28",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 3
+ },
+ {
+  "id": "story-structure.ch3-heist-prep-required",
+  "text": "All six Heist Planning jobs are needed before The Cartel Heist, and how they go shapes it: each crate kept in Company Property becomes a charge for Hidden Charges, and three charged towers give about 11 minutes before the police.",
+  "detail": "Raul calls for the heist once these and the chapter's other story jobs are done. The order among them is set by what each opens; the chapter notes give it.",
+  "action": null,
+  "kind": "fact",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 3,
+  "chapter_to": 3,
+  "platform": null,
+  "audience": [
+   "casual",
+   "optimiser"
+  ],
+  "tags": [
+   "heist",
+   "missions"
+  ],
+  "asks": [
+   "skip a heist prep job",
+   "prep jobs sequence",
+   "are all prep jobs needed",
+   "is hidden charges optional",
+   "how to prepare for the vault job"
+  ],
+  "entities": [
+   "mission:heist-planning",
+   "mission:the-cartel-heist"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/?p=369809",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Six required preparations, none optional."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Raul calls once every other story job is done."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Each charged tower adds time; three give about 11 minutes."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-hidden-charges-walkthrough-how-to-plant-all-three-explosives/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Each charged tower adds time; three give about 11 minutes."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-company-property-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Crates kept in Company Property become charges."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-company-property-walkthrough-how-to-save-the-weapons-cargo/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Crates kept in Company Property become charges."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 2
+ },
+ {
+  "id": "story-structure.before-the-ch3-heist",
+  "text": "Before The Cartel Heist, which ends Chapter 3, guides say finish the Bayside apartment's laptop puzzle (a car and a garage), Race Against Yago and Halifax's follow-ups, sell your loot, and save.",
+  "detail": "Several Chapter 3 pickups are inside missions already played by then (Monty's pistol, Gil's Kalinga and $1,500, Boobie's $3,500 bag); the Chapter 3 missables checklist has them. VGC says Chapter 4 keeps the pair from some missions for hours.",
+  "action": "Clear the list, then make a manual save before the call that starts the heist.",
+  "kind": "warning",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 3,
+  "chapter_to": 3,
+  "platform": null,
+  "audience": [
+   "completionist",
+   "casual"
+  ],
+  "tags": [
+   "missables",
+   "heist"
+  ],
+  "asks": [
+   "finish first before the heist",
+   "things to finish before chapter 4",
+   "missables before the vault job",
+   "last chance in the bayside apartment",
+   "prepare before the heist"
+  ],
+  "entities": [
+   "mission:the-cartel-heist"
+  ],
+  "sources": [
+   {
+    "url": "https://beebom.com/gta-6-chapter-3-missables-items/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "What closes with the heist: the apartment puzzle, Race Against Yago, Halifax's follow-ups and more."
+   },
+   {
+    "url": "https://gameriv.com/gta-6-chapter-3-all-missables/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The same list."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-3-mission-list/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The heist is the point of no return."
+   }
+  ],
+  "first_seen": "2026-11-23",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 3
+ },
+ {
+  "id": "story-structure.mission-door-wont-open",
+  "text": "A mission door that won't open: in Unwanted Attention, Brian's garage stays shut until the disguise registers, so swap the hat and glasses through the wheel; in the Prologue, retry the checkpoint if the guard never opens the cell.",
+  "detail": "Both fixes come from one fan site. For a mission objective that will not move on at all, the stuck notes give the steps.",
+  "action": "Retry the checkpoint; if it repeats, restart the mission. Locked doors outside missions open with the Snap Gun.",
+  "kind": "bug",
+  "status": "anecdotal",
+  "spoiler": 1,
+  "chapter_from": 1,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "progress-blocker",
+   "missions"
+  ],
+  "asks": [
+   "mission door locked",
+   "garage door stuck",
+   "guard won't open the cell",
+   "can't get through the door",
+   "interaction prompt missing"
+  ],
+  "entities": [
+   "mission:unwanted-attention",
+   "mission:prologue"
+  ],
+  "sources": [
+   {
+    "url": "https://www.dtgre.com/2026/11/gta-6-unwanted-attention-garage-door-wont-open-fix.html",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Brian's garage stays shut until the disguise registers; swap the items or restart."
+   },
+   {
+    "url": "https://www.dtgre.com/2026/11/gta-6-prison-guard-wont-open-cell-door-fix.html",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Retry the checkpoint if the guard never opens the cell."
+   },
+   {
+    "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The 30 Nov update fixed players stuck in stores, garages and lifts, and prompts lost after a switch."
+   }
+  ],
+  "first_seen": "2026-11-20",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 2
+ },
+ {
+  "id": "story-structure.best-side-missions",
+  "text": "Side stories guides rate best: FandomWire and Red Bull both pick the UFO abduction strand, the Skunk Ape hunt, Papa Audacity's stunt show and Kyle's strawberry farm; FandomWire ranks the UFO strand first.",
+  "detail": "FandomWire's full order: UFO abduction, Skunk Ape, Yago's racing, Dodos Rising, the stunt show, No Flushers, the strawberry farm. Red Bull also names Missing Tourists. Which strands stay open after the story has its own notes.",
+  "action": null,
+  "kind": "sentiment",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "completionist"
+  ],
+  "tags": [
+   "side-missions",
+   "opinion"
+  ],
+  "asks": [
+   "best side missions",
+   "top side quests",
+   "side stories to do after beating the game",
+   "best strangers and freaks",
+   "most fun side content"
+  ],
+  "entities": [
+   "activity:strangers-and-freaks"
+  ],
+  "sources": [
+   {
+    "url": "https://fandomwire.com/best-side-missions-in-gta-6-ranked/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "UFO strand first, then the Skunk Ape hunt."
+   },
+   {
+    "url": "https://www.redbull.com/gb-en/gta-6-best-side-missions",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Picks the UFO strand, the Skunk Ape, the stunt show and the strawberry farm."
+   }
+  ],
+  "first_seen": "2026-11-27",
   "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,

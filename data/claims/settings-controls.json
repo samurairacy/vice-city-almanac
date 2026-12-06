@@ -1676,7 +1676,9 @@
       "assisted aim options",
       "which aim setting is default",
       "aim lock too strong",
-      "is there aim assist on console"
+      "is there aim assist on console",
+      "aim assist feels off",
+      "auto aim stopped working"
     ],
     "entities": [
       "setting:targeting"
@@ -2479,7 +2481,9 @@
       "base ps5 vs pro",
       "better graphics on pro",
       "still 30 fps on pro",
-      "upscaling ps5 pro"
+      "upscaling ps5 pro",
+      "best console to play on",
+      "pro or series x"
     ],
     "entities": [
       "term:pssr"
@@ -6292,7 +6296,9 @@
       "how to put wheels down on a plane",
       "yaw button",
       "flying controls ps5",
-      "steer a plane"
+      "steer a plane",
+      "plane buttons",
+      "airplane controls"
     ],
     "entities": [
       "control:plane-yaw",
@@ -8235,6 +8241,241 @@
       {
         "type": "refines",
         "claim": "world-activities.phone-open-and-waink"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.motorbike-wheelie-stoppie",
+    "text": "On a motorbike, ease on R2 (RT) and pull the left stick back to wheelie; push it forward with L2 (LT) to stoppie. Square (X) kicks from any bike. Most bikes and BMXs can wheelie; heavy cruisers and e-scooters cannot.",
+    "detail": "Holding the throttle fully tips you backwards. On a BMX tap X (A) instead of the throttle. Game Rant practises on the long diagonal runway at VCIA, south of Vice City.",
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "bike controls",
+      "how to pull a wheelie",
+      "stoppie button",
+      "motorcycle tricks",
+      "ride on one wheel",
+      "bike keeps flipping backwards",
+      "dirt bike stunts",
+      "kick people off a bike",
+      "wheelie challenge help"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta-6-wheelie-025-miles-challenge-vehicle-grand-theft-auto-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Wheelie on the throttle with the stick pulled back; which bikes can; practise on the VCIA runway."
+      },
+      {
+        "url": "https://www.thegamer.com/grand-theft-auto-6-gta6-controls-combat-driving-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the bike kick, wheelie and stoppie inputs."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Gives the wheelie and stoppie stick directions, no trigger."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "completion.challenge-wheelie"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.reload-button-open",
+    "text": "No guide read names a reload button: Output Lag lists it as unconfirmed, and The Click, BoostBase, TheGamer and Beebom give none. TheGamer's quick fix is Triangle (Y) while aiming, which swaps to another gun.",
+    "detail": "Read 7 Dec 2026: Output Lag, The Click, BoostBase, TheGamer and Beebom control lists. A relay question is filed.",
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "reload my gun",
+      "change mag manually",
+      "no reload prompt",
+      "gun not reloading",
+      "refill ammo button",
+      "out of bullets mid fight",
+      "reload key ps5",
+      "manual reload xbox"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.thegamer.com/grand-theft-auto-6-gta6-controls-combat-driving-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "No reload entry; quick-swap is Triangle (Y) while aiming."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Lists reload among buttons it has not confirmed."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "No reload entry."
+      },
+      {
+        "url": "https://www.boostbasegg.com/gta-6/guides/controls",
+        "stance": "mentions",
+        "access": "read",
+        "note": "No reload entry."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "No reload entry."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "arsenal.quick-swap"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.vibration-off",
+    "text": "To stop controller rumble, set Vibration & Haptics Strength to 0 under Settings > Controller, in the controller features section. It runs 0 to 10 and starts at 10; Beebom suggests 7 or 8 to ease hand fatigue.",
+    "detail": "Adaptive trigger resistance and trigger vibration are separate PS5 settings in the same section.",
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "disable rumble",
+      "controller shaking too much",
+      "turn off haptics",
+      "stop the controller buzzing",
+      "hands hurt from vibration",
+      "less rumble",
+      "dualsense feedback settings",
+      "xbox controller vibration off"
+    ],
+    "entities": [
+      "setting:vibration-haptics-strength"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Gives the menu path, the default of 10 and a 7 to 8 suggestion."
+      },
+      {
+        "url": "https://egamers.io/gta-6-guide-how-to-switch-off-controller-vibration-and-adaptive-triggers/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Set the slider to 0 to switch vibration off."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "settings-controls.adaptive-triggers-off-competitive"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.plane-take-off",
+    "text": "To take off, hold R2 (RT) down the runway and pull the left stick back once you have speed; L2 (LT) slows you. Plane pitch ships inverted, so check Aircraft Movement in Settings if it climbs the wrong way.",
+    "detail": null,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "how to take off in a plane",
+      "plane won't lift off",
+      "flying throttle button",
+      "get a plane off the ground",
+      "pilot controls",
+      "plane goes down instead of up",
+      "runway take off",
+      "fly an aircraft"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Take-off: hold R2/RT, then pull the stick back; pitch inverted by default."
+      },
+      {
+        "url": "https://www.boostbasegg.com/gta-6/guides/controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Throttle on R2/L2, yaw on Square/Circle, gear on L3."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "settings-controls.aircraft-controls"
+      },
+      {
+        "type": "refines",
+        "claim": "settings-controls.aircraft-inversion-default-on"
       }
     ],
     "dispute": null,

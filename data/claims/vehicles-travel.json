@@ -1232,7 +1232,9 @@
       "trophy for owning garages",
       "achievement for buying property",
       "eight garage trophy",
-      "is there a reward for owning every lockup"
+      "is there a reward for owning every lockup",
+      "do garages count for completion",
+      "reason to buy every garage"
     ],
     "entities": [
       "trophy:little-boxes",
@@ -22562,6 +22564,115 @@
       {
         "type": "refines",
         "claim": "vehicles-travel.boat-dock-undock"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.moses-requests-one-at-a-time",
+    "text": "Moses' car requests come one at a time by text, with a photo and a search area, from Daily Driver on; the next car is named only once the current one is delivered. Open requests show under Robberies > Moses Drop-Offs.",
+    "detail": "Guides count six requests, or seven with the Daily Driver car; after the last Moses texts about a gift, a Sultan in his smaller garage. Selling any car to Moses has its own short wait, shown on his marker; that is not the request list.",
+    "action": "Deliver the car he has asked for, untracked, to get the next request.",
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "vehicles",
+      "phone"
+    ],
+    "asks": [
+      "moses not sending new cars",
+      "next car for moses",
+      "where are moses' requests",
+      "moses car list stopped",
+      "how many cars does moses want"
+    ],
+    "entities": [
+      "character:moses"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-moses-vehicle-drop-off-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "By text with a photo and a search area, after Daily Driver; open ones under Robberies > Moses Drop-Offs."
+      },
+      {
+        "url": "https://www.powerpyx.com/?p=373053",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "One at a time; the next is named after a delivery."
+      },
+      {
+        "url": "https://thedroidguy.com/gta-6-moses-vehicle-drop-offs-1303882",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "One at a time; tracked cars refused."
+      }
+    ],
+    "first_seen": "2026-11-17",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.no-car-display-open",
+    "text": "No guide read describes a place to show off a car collection: garages only store them, one to three cars each, and there is no showroom, display floor or car meet for your own cars.",
+    "detail": "Read 7 Dec 2026: Game Rant's and VICE's garage guides. A relay question is filed.",
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "display my cars",
+      "car showroom for my collection",
+      "car meet in story mode",
+      "garage to show cars",
+      "show friends my cars",
+      "car collection room",
+      "trophy garage",
+      "is there a car museum"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta-6-store-cars-garage-little-boxes/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Garages store cars, one slot per bought garage; nothing on displaying them."
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Garage list and capacity; nothing on displaying cars."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "vehicles-travel.bought-garage-places"
       }
     ],
     "dispute": null,

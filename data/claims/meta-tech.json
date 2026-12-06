@@ -187,7 +187,9 @@
       "edition differences story mode",
       "extra shops ultimate edition",
       "is the cheetah only in ultimate",
-      "upgrade edition what you get"
+      "upgrade edition what you get",
+      "standard or ultimate",
+      "difference between the editions"
     ],
     "entities": [
       "term:ultimate-edition",
@@ -1033,7 +1035,9 @@
       "epic games store",
       "minimum specs",
       "rockstar launcher download",
-      "when is pc coming"
+      "when is pc coming",
+      "transfer my save to a computer",
+      "pc controller support"
     ],
     "entities": [],
     "sources": [
@@ -8491,6 +8495,245 @@
       {
         "type": "refines",
         "claim": "meta-tech.save-greyed-out-why"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.screen-and-voice-languages",
+    "text": "The US PlayStation Store lists 12 menu and subtitle languages: English, French, Italian, German, Spanish, Mexican Spanish, Brazilian Portuguese, Polish, Russian, Korean and both Chinese scripts. Speech is English only.",
+    "detail": "Read on the US store page; other regions' listings may differ. Screen narration and audio description are English only.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "which languages does it support",
+      "is there a spanish dub",
+      "change the text language",
+      "voice acting in other languages",
+      "dubbed audio options",
+      "japanese text option",
+      "translation available",
+      "play it in my own language",
+      "german voices"
+    ],
+    "entities": [
+      "setting:subtitles"
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/en-us/games/grand-theft-auto-vi/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists screen languages and English as the only audio language."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "settings-controls.narration-english-only"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.story-dlc-not-announced",
+    "text": "Rockstar has announced no story DLC. Bloomberg's Jason Schreier said on a podcast that a 'sideways expansion' could bring story or map add-ons, perhaps alongside an online mode; Rockstar has not confirmed it.",
+    "detail": null,
+    "kind": "meta",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "single player expansion",
+      "more story coming",
+      "will there be an expansion",
+      "new areas added later",
+      "extra missions after launch",
+      "paid add-on story",
+      "future content plans",
+      "map getting bigger later",
+      "like gta 4 episodes"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.notebookcheck.net/Insider-hints-GTA-6-story-or-map-expansions-could-release-alongside-online-mode.1462534.0.html",
+        "stance": "supports",
+        "access": "read",
+        "note": "Reports Schreier's remarks and quotes a Rockstar developer on building 'sideways'; nothing announced."
+      }
+    ],
+    "first_seen": "2026-11-29",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.online-expected-2027"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.no-rockstar-editor-open",
+    "text": "No guide read finds a Rockstar Editor or Director Mode in GTA VI, and Rockstar has said nothing about adding one. Photo Studio takes stills; record video with the console's capture button.",
+    "detail": "Read 7 Dec 2026: Eklipse (a clip-tool vendor) and Engadget. GamingBolt's report of Rockstar's comments on mission replay names no editor either.",
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "video editor",
+      "edit my clips in game",
+      "is director mode back",
+      "make a movie in the game",
+      "record gameplay footage",
+      "replay camera",
+      "save a highlight clip",
+      "content creator tools",
+      "film cinematic videos"
+    ],
+    "entities": [
+      "system:photo-studio"
+    ],
+    "sources": [
+      {
+        "url": "https://eklipse.gg/tool/gta-6-rockstar-editor/",
+        "stance": "supports",
+        "access": "read",
+        "note": "No editor or Director Mode at launch and none announced; suggests console capture."
+      },
+      {
+        "url": "https://www.engadget.com/2321965/you-wont-find-this-fan-favorite-feature-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Lists mission replay as the missing feature and mentions no editor."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "story-structure.no-mission-replay"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.unlock-midnight-local",
+    "text": "GTA VI unlocked at midnight local time on 19 November 2026 on both PS5 and Xbox, so New Zealand played first. Pre-load opened on 10 November.",
+    "detail": "AllThingsHow notes reports that the US PlayStation Store used one countdown for midnight Eastern; Rockstar's own wording was local midnight.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "release hour",
+      "what time did it come out",
+      "launch time in my country",
+      "midnight release",
+      "when could i start playing",
+      "time zone launch",
+      "uk launch time",
+      "australia unlock time"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://allthings.how/gta-6-release-date/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Midnight local time on both consoles; a regional table puts New Zealand first."
+      }
+    ],
+    "first_seen": "2026-11-17",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.release-date-and-platforms"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.first-hours-tips",
+    "text": "First hours, per Red Bull: buy a suppressor at the Key Lento gun store after the tutorial; do Key Lento's diving, fishing and neighbour's jobs early; hide cash under Jason's bedroom floorboards until you get a bank account.",
+    "detail": "The bank account comes from an early story mission, one to two hours in. Red Bull also says: keep up sleep, food and training, and do not die carrying a full stash bag.",
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "beginner tips",
+      "advice for a new player",
+      "start of the game tips",
+      "what to do in the first hours",
+      "things i wish i knew sooner",
+      "early game mistakes to avoid",
+      "where to keep money early",
+      "what to buy first with little cash",
+      "starter guide"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-beginners-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Beginner tips: suppressor, Key Lento side jobs, hiding cash, sleep and training, stash bags."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "economy.death-arrest-cost"
       }
     ],
     "dispute": null,

@@ -188,7 +188,9 @@
       "county names",
       "map layout leonida",
       "track collectibles by county",
-      "which county is in the north"
+      "which county is in the north",
+      "towns and cities in leonida",
+      "places outside the city"
     ],
     "entities": [
       "region:leonida",
@@ -2648,7 +2650,9 @@
       "apartments for sale",
       "8 garages",
       "property like gta 5",
-      "home purchase"
+      "home purchase",
+      "where do i buy a garage",
+      "garage purchase unavailable"
     ],
     "entities": [
       "app:vice-city-real-estate",
@@ -26056,6 +26060,221 @@
       }
     ],
     "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.bret-next-hunt",
+    "text": "Waiting for Bret's next hunt? He texts the next Target Deck after you deliver the last one, one at a time and to Jason only; open it from the Activities list on the map. If none comes, save as Jason alone and reload.",
+    "detail": "GIGA also notes heavy rain can stop animals appearing; sleep to change the weather. The 15 decks count toward 100%.",
+    "action": "Deliver the current deck as Jason, then wait for the text; if it never comes, save with Jason on his own and reload.",
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "hunting",
+      "phone"
+    ],
+    "asks": [
+      "bret not texting",
+      "next hunting job",
+      "how to get more hunts",
+      "bret hunting stopped",
+      "where is the next target deck",
+      "no call from bret"
+    ],
+    "entities": [
+      "character:bret-vogel",
+      "collectible-set:brets-target-decks"
+    ],
+    "sources": [
+      {
+        "url": "https://www.giga.de/games/gta-6-alle-15-jagdsets-fuer-bret-vogel-abschliessen--01M8PD534GDH5NSGAFXH7ZBG29",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Bret texts each new set; save as Jason alone and reload if none comes."
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-all-15-target-decks-bret-vogel-locations-reward-77719",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "15 decks in order, Jason only."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Bret is Jason's contact; 15 decks."
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120925",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Bret is Jason's contact; 15 decks."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Bret is Jason's contact; 15 decks."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.no-own-music",
+    "text": "There is no Self Radio: you cannot add your own music. Output Lag counts 22 stations at the start, 20 music and 2 talk, and a 23rd, The Vault Radio, once unlocked.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "add my own songs",
+      "spotify in the car",
+      "self radio station gone",
+      "custom playlist station",
+      "listen to my mp3s",
+      "personal soundtrack",
+      "stream music while driving",
+      "import songs into the game"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-radio-stations-songs/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Says there is no custom playlist station like GTA V's Self Radio."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.radio-22-stations"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.vice-city-then-and-now",
+    "text": "The 2002 game was Vice City alone; GTA VI puts the city in Vice-Dale County, one of five in Leonida. Game Rant matched the old airport and port to Vice City International and Port Vice City, and Ocean Drive returns.",
+    "detail": "Game Rant wrote this from the trailers in December 2023; Of Zen And Computing's map, after launch, lists Port Vice City in Vice-Dale County.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "old vice city vs new vice city",
+      "places that came back from vice city",
+      "is ocean drive in it",
+      "compare to the original game",
+      "is it a remake of the old city",
+      "ps2 vice city landmarks",
+      "escobar airport",
+      "vice port",
+      "same city as 2002"
+    ],
+    "entities": [
+      "region:vice-dale-county"
+    ],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta6-vice-city-landmarks-from-original-game/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Matches 2002 landmarks to new names, from the trailers."
+      },
+      {
+        "url": "https://www.ofzenandcomputing.com/gta-6-map-full-interactive-map-all-locations-icon-meanings/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Puts Port Vice City and the city's districts in Vice-Dale County."
+      }
+    ],
+    "first_seen": "2023-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.five-counties"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.map-index-tabs",
+    "text": "The map's Index sorts places into categories with their own symbols: Exploration (magnifying glass), Activities (dumbbell), Robberies (money bag), Vehicles (car), Style (T-shirt), Food and Drink (knife and fork).",
+    "detail": "The Index lists only places you have found, and pressing Cross (A) on an entry sets a route. No guide read gives an official key to icon colours.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "what does the dumbbell icon mean",
+      "map symbol key",
+      "what is the money bag on the map",
+      "icons on the map explained",
+      "key for map markers",
+      "filter the map",
+      "what do the little pictures mean",
+      "shirt icon on map",
+      "find shops on the map"
+    ],
+    "entities": [
+      "term:map-index"
+    ],
+    "sources": [
+      {
+        "url": "https://howtovideogame.com/gta-6-map-index/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Index categories and symbols; the Index lists only places you have found."
+      }
+    ],
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
