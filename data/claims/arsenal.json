@@ -1734,7 +1734,7 @@
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
-    "chapter_from": null,
+    "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -3754,7 +3754,10 @@
       "how many gun stores are there",
       "how many ammunations",
       "number of gun shops on the map",
-      "types of gun stores"
+      "types of gun stores",
+      "why does one ammu nation sell more guns",
+      "gun store stock tiers",
+      "which gun store has everything"
     ],
     "entities": [
       "term:expanded-inventory"
@@ -3780,7 +3783,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3857,7 +3860,8 @@
       "where to buy a sniper rifle",
       "where to buy an lmg",
       "where to buy rpg or grenade launcher",
-      "gun store missing guns"
+      "gun store missing guns",
+      "store with the most guns"
     ],
     "entities": [
       "term:expanded-inventory"
@@ -3890,7 +3894,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.sniper-stock-standard-stores",
     "impact": 2
@@ -4116,7 +4120,10 @@
       "how to unlock more guns in store",
       "gun store items locked",
       "unlock attachments",
-      "why are guns greyed out in ammunation"
+      "why are guns greyed out in ammunation",
+      "gun greyed out in the store",
+      "why is a weapon locked at ammu nation",
+      "unlock more guns to buy"
     ],
     "entities": [],
     "sources": [
@@ -4147,7 +4154,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -13892,9 +13899,9 @@
     "action_spoiler": null,
     "kind": "tip",
     "status": "reported",
-    "spoiler": 0,
+    "spoiler": 1,
     "spoils_until": null,
-    "chapter_from": null,
+    "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -14005,7 +14012,9 @@
       "where to buy masks",
       "big shots masks",
       "can you buy masks at clothes shops",
-      "how many masks at big shots"
+      "how many masks at big shots",
+      "mask store",
+      "where can i get a mask"
     ],
     "entities": [
       "gear:masks",
@@ -14023,7 +14032,7 @@
       }
     ],
     "first_seen": "2026-11-29",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -14516,7 +14525,7 @@
     "detail": "Output Lag says it unlocks after the Chapter 1 mission Gear Up. Screen Rant ties it to an early optional gun pickup. Dexerto rates it damage 4.2, accuracy 5.5, handling 8.2, range 4.7, with a 15-round magazine.",
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 0,
+    "spoiler": 1,
     "spoils_until": null,
     "chapter_from": 1,
     "chapter_to": null,
@@ -20300,7 +20309,11 @@
       "how does lucia get a gun"
     ],
     "entities": [
-      "mission:gear-up"
+      "mission:gear-up",
+      "location:chucks-tackle-and-shot",
+      "location:gellhorn-outfitters",
+      "mission:pick-up-a-gun",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -20380,7 +20393,9 @@
       "do silencers work",
       "silencer stealth",
       "does a suppressor stop the cops",
-      "is a silencer worth buying"
+      "is a silencer worth buying",
+      "do silenced guns get noticed",
+      "quiet kills no wanted level"
     ],
     "entities": [
       "system:wanted-level"
@@ -20546,7 +20561,8 @@
       "weapon:iaa-sms-01",
       "weapon:internal-affairs-ff-sr",
       "region:washington-beach",
-      "region:vice-beach"
+      "region:vice-beach",
+      "weapon:fairview-ff-sr"
     ],
     "sources": [
       {

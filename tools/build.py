@@ -1851,7 +1851,9 @@ def write_db(model, db):
         W.ins("domain", {"code": d, "label": model.vocab.get("domains", {}).get(d, d.replace("-", " ").capitalize()),
                          "sort_order": i}, d)
     write_search_vocab(model, W)
-    run_id = assign("run", model.runs)
+    # Runs are numbered in the order data/runs.json records them, so on one day
+    # a later run's check is the later check (the views break ties by run_id).
+    ids["run"] = run_id = {k: i for i, k in enumerate(model.runs, 1)}
     for k, r in model.runs.items():
         W.ins("research_run", {"run_id": run_id[k], "key": k, "kind": r["kind"], "started_on": r["started_on"],
                                "ended_on": r["ended_on"], "model": r["model"], "note": r["note"]}, k)

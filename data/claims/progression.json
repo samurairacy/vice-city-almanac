@@ -4232,7 +4232,7 @@
   "kind": "tip",
   "status": "reported",
   "spoiler": 1,
-  "chapter_from": null,
+  "chapter_from": 1,
   "chapter_to": null,
   "platform": null,
   "audience": [
@@ -4875,7 +4875,9 @@
   "asks": [
    "separate karma for jason and lucia",
    "does lucia share my reputation",
-   "each character criminal profile"
+   "each character criminal profile",
+   "is lucia's wanted level different",
+   "police treat jason and lucia differently"
   ],
   "entities": [
    "system:criminal-profile"
@@ -4913,7 +4915,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -5688,7 +5690,10 @@
    "why are cops so aggressive",
    "police response karma",
    "reputation affects police",
-   "cops harsher"
+   "cops harsher",
+   "why are the police harder on me now",
+   "police tougher than before",
+   "cops more aggressive later in the game"
   ],
   "entities": [
    "system:criminal-profile"
@@ -5708,7 +5713,7 @@
    }
   ],
   "first_seen": "2026-11-26",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -7582,7 +7587,9 @@
   ],
   "entities": [
    "term:partner-menu",
-   "app:buckme"
+   "app:buckme",
+   "system:buckme-checking",
+   "system:family-savings"
   ],
   "sources": [
    {
@@ -7816,7 +7823,7 @@
  },
  {
   "id": "progression.health-regen-white-line",
-  "text": "Health refills by itself once you stop taking damage and get out of sight, but only up to the white line on the bar; food, Zombix, Adrenaline or sleep restore the rest.",
+  "text": "Health refills by itself once you stop taking damage and get out of sight, but only up to the white line on the bar, and more slowly when stamina is low; food, Zombix, first-aid kits, Adrenaline or sleep restore the rest.",
   "detail": "Low Stamina slows the refill; energy drinks restore Stamina.\nSleeping at a safehouse restores full Health and Stamina.\nStrength training raises your maximum health.",
   "kind": "mechanic",
   "status": "reported",
@@ -7850,49 +7857,6 @@
     "stance": "supports",
     "access": "read",
     "note": "Regeneration stops at the white line; low Stamina slows it; items, food and sleep heal past it."
-   }
-  ],
-  "first_seen": "2026-11-20",
-  "last_checked": "2026-12-07",
-  "version": null,
-  "dispute": null,
-  "impact": 1
- },
- {
-  "id": "progression.health-refills-to-a-line",
-  "text": "Health refills by itself only up to a white line on the bar, and more slowly when stamina is low. Above it, heal with Zombix, food, first-aid kits, Adrenaline or a night's sleep.",
-  "detail": null,
-  "action": null,
-  "kind": "mechanic",
-  "status": "reported",
-  "spoiler": 0,
-  "chapter_from": null,
-  "chapter_to": null,
-  "platform": null,
-  "audience": [
-   "beginner",
-   "casual"
-  ],
-  "tags": [
-   "health"
-  ],
-  "asks": [
-   "does health regenerate",
-   "health won't fill up",
-   "how to heal",
-   "health stops refilling"
-  ],
-  "entities": [
-   "item:zombix",
-   "item:adrenaline"
-  ],
-  "sources": [
-   {
-    "url": "https://www.keengamer.com/articles/guides/how-to-heal-in-gta-6-health-regen-zombix-and-street-food/",
-    "stance": "supports",
-    "access": "read",
-    "basis": "assertion",
-    "note": "Regen only up to the white line, slower on low stamina; the other heals."
    },
    {
     "url": "https://beebom.com/how-to-heal-in-gta-6/",
@@ -7936,7 +7900,8 @@
   "entities": [
    "stat:strength",
    "stat:cardio",
-   "activity:gym-workout"
+   "activity:gym-workout",
+   "item:zombix"
   ],
   "sources": [
    {

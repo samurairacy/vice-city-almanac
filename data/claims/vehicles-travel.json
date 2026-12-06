@@ -1431,9 +1431,9 @@
   {
     "id": "vehicles-travel.savings-garage-discount",
     "text": "Saving $100,000 in Family Savings makes garages 20% cheaper.",
-    "detail": "The discount is 20% (BuckMe Gold, after $100,000 in Family Savings): $40,000 off the full set of eight, $200,000 down to $160,000. Most garage lists print the Gold prices without saying so.",
+    "detail": "The discount is 20% (BuckMe Gold, after $100,000 in Family Savings): $40,000 off the full set of eight, $200,000 down to $160,000. Most garage lists print the Gold prices without saying so. Every guide ties the discount to BuckMe Gold, the $500,000-limit tier; KeenGamer's own BuckMe guide says Gold comes from a Chapter 3 story upgrade, not savings, which is the open question in dispute.checking-limit-trigger.",
     "kind": "mechanic",
-    "status": "confirmed",
+    "status": "disputed",
     "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
@@ -1480,12 +1480,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Gold prices come with $100,000 in Family Savings."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Gold (20% off garages) comes from a Chapter 3 story upgrade that raises the limit to $500,000; savings do not raise it."
       }
     ],
     "first_seen": "2026-11-24",
     "last_checked": "2026-12-07",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.checking-limit-trigger",
     "impact": 2
   },
   {
@@ -4680,7 +4687,9 @@
       "does respray lose the cops",
       "pay n spray remove wanted level",
       "respray car police still chasing",
-      "paint job lose police"
+      "paint job lose police",
+      "respray or hide to lose the cops",
+      "pay n spray vs breaking line of sight"
     ],
     "entities": [
       "location:pay-n-spray"
@@ -19112,7 +19121,8 @@
     ],
     "entities": [
       "system:vehicle-registration",
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "patch:launch-update-01-002-002"
     ],
     "sources": [
       {
@@ -19223,7 +19233,9 @@
       "store a cop car in my garage",
       "own a police vehicle",
       "police truck you can keep",
-      "register a sheriff car"
+      "register a sheriff car",
+      "keep a police cruiser in my garage",
+      "store a police cruiser"
     ],
     "entities": [
       "region:mariana-county",
@@ -19326,11 +19338,17 @@
       "jetski location",
       "seashark spawn",
       "rent a jet ski",
-      "water scooter where"
+      "water scooter where",
+      "seadoo"
     ],
     "entities": [
       "vehicle:jasons-jet-ski",
-      "activity:gambit-bay-jet-ski-dog"
+      "activity:gambit-bay-jet-ski-dog",
+      "location:the-rusty-anchor",
+      "region:gambit-bay",
+      "region:key-lento",
+      "region:ocean-beach",
+      "region:vice-beach"
     ],
     "sources": [
       {
@@ -19495,7 +19513,9 @@
       "respray cost more with stars",
       "pay n spray price wanted",
       "how much is a repair",
-      "why is the respray so expensive"
+      "why is the respray so expensive",
+      "pay n spray cost",
+      "how much is a paint job"
     ],
     "entities": [
       "location:pay-n-spray"

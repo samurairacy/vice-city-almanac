@@ -1,0 +1,75 @@
+{
+ "run": {
+  "key": "run-2026-12-07-garage-discount",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "economy",
+   "vehicles-travel"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "vehicles-travel.savings-garage-discount",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "confirmed",
+   "note": "Re-read: the discount is BuckMe Gold's; what earns Gold is disputed."
+  },
+  {
+   "claim": "economy.buckme-perks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer's BuckMe guide re-read: Gold's perk is 20% off garages."
+  },
+  {
+   "claim": "economy.garage-prices",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "KeenGamer's garage guide re-read: full and discounted columns. Text now leads with the full prices."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-buckme-guide-how-the-family-savings-milestones-work-2990",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-increase-buckme-limit-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "blocked"
+  }
+ ]
+}

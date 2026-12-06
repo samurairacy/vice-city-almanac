@@ -981,7 +981,7 @@
   {
     "id": "economy.buckme-perks",
     "text": "Higher BuckMe tiers give 20% off RydeMe rides ($100k tier), 20% off garages ($500k tier) and 10% off vehicle liveries ($2M tier).",
-    "detail": null,
+    "detail": "The $500k tier is BuckMe Gold. Whether Gold comes from the story or from $100,000 in Family Savings is disputed (dispute.checking-limit-trigger).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -1028,7 +1028,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3178,7 +3178,7 @@
   {
     "id": "economy.death-arrest-cost",
     "text": "Dying or getting busted costs all your pocket cash plus a small BuckMe maintenance fee; banked money is safe.",
-    "detail": null,
+    "detail": "The BuckMe fee grows with the balance. AllThingsHow's tests: $105 at about $14,000, about $650 at $130,000 (death and arrest alike), about $3,450 at $460,000. See the note comparing dying and being busted.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -3195,7 +3195,9 @@
       "what do i lose when i die",
       "lose money when busted",
       "does dying cost money",
-      "is banked money safe if i die"
+      "is banked money safe if i die",
+      "hospital fee",
+      "arrest fee amount"
     ],
     "entities": [
       "term:pocket-cash",
@@ -3225,10 +3227,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Unbanked money lost on arrest or death."
+      },
+      {
+        "url": "https://allthings.how/?p=363115",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Fee measured at several balances; the same for wasted and busted."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -4149,7 +4158,9 @@
     "asks": [
       "sell car with tracker",
       "sell stolen cars at pay n spray",
-      "where to sell tracked cars"
+      "where to sell tracked cars",
+      "best place to sell a stolen car",
+      "sell cars at pay n spray"
     ],
     "entities": [
       "activity:pay-n-spray-car-sales",
@@ -4171,7 +4182,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5547,8 +5558,8 @@
   },
   {
     "id": "economy.garage-prices",
-    "text": "The eight buyable garages cost $4,000 to $40,000 (about $160,000 in all) in the Vice City Real Estate app, unlocked by Daily Driver in Chapter 2.",
-    "detail": "GTABase's list ($4,000 to $40,000) is the BuckMe Gold price; at full price the eight cost $5,000 to $50,000, $200,000 in all (KeenGamer, FandomWire).",
+    "text": "The eight buyable garages cost $5,000 to $50,000 ($200,000 in all), or $4,000 to $40,000 ($160,000) at the BuckMe Gold price, in the Vice City Real Estate app, which Daily Driver opens in Chapter 2.",
+    "detail": "GTABase's list gives the Gold prices without saying so; KeenGamer and FandomWire give both columns, full and Gold.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -6909,7 +6920,9 @@
     "asks": [
       "where is moses",
       "watkins auto parts",
-      "sell cars after story"
+      "sell cars after story",
+      "sell a stolen car for cash",
+      "where can i sell a hot car"
     ],
     "entities": [
       "character:moses",
@@ -7536,7 +7549,8 @@
     ],
     "entities": [
       "activity:towable-atm",
-      "term:atm"
+      "term:atm",
+      "activity:illegal-operation-raid"
     ],
     "sources": [
       {
@@ -7592,7 +7606,8 @@
       "loot price goes up and down"
     ],
     "entities": [
-      "term:fence"
+      "term:fence",
+      "system:time-of-day"
     ],
     "sources": [
       {

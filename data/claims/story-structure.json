@@ -19567,7 +19567,8 @@
   "text": "Bird in the Hand starts automatically after Starting From Zero, at a penthouse in Tequesta Retreat that stays your home base for the rest of the game.",
   "kind": "fact",
   "status": "reported",
-  "spoiler": 1,
+  "spoiler": 2,
+  "spoils_until": 4,
   "chapter_from": 5,
   "chapter_to": 5,
   "platform": null,
@@ -20856,7 +20857,7 @@
   "kind": "fact",
   "status": "anecdotal",
   "spoiler": 1,
-  "chapter_from": null,
+  "chapter_from": 4,
   "chapter_to": null,
   "platform": null,
   "audience": [
@@ -36612,7 +36613,9 @@
    "play the last mission again",
    "where do i end up after the credits"
   ],
-  "entities": [],
+  "entities": [
+   "mission:the-end-of-the-road"
+  ],
   "sources": [
    {
     "url": "https://kotaku.com/yes-you-can-keep-playing-gta-6-after-the-credits-roll-and-dont-worry-thats-not-a-spoiler-2000756333",
@@ -36668,7 +36671,9 @@
    "bad ending free roam",
    "which ending is best for post game"
   ],
-  "entities": [],
+  "entities": [
+   "mission:the-end-of-the-road"
+  ],
   "sources": [
    {
     "url": "https://kotaku.com/yes-you-can-keep-playing-gta-6-after-the-credits-roll-and-dont-worry-thats-not-a-spoiler-2000756333",
@@ -36719,7 +36724,9 @@
    "what carries over after the credits",
    "garage after the ending"
   ],
-  "entities": [],
+  "entities": [
+   "mission:the-end-of-the-road"
+  ],
   "sources": [
    {
     "url": "https://kotaku.com/yes-you-can-keep-playing-gta-6-after-the-credits-roll-and-dont-worry-thats-not-a-spoiler-2000756333",
@@ -36775,7 +36782,9 @@
    "is the map different after the story",
    "what's different after the credits"
   ],
-  "entities": [],
+  "entities": [
+   "mission:the-end-of-the-road"
+  ],
   "sources": [
    {
     "url": "https://kotaku.com/yes-you-can-keep-playing-gta-6-after-the-credits-roll-and-dont-worry-thats-not-a-spoiler-2000756333",
@@ -36844,7 +36853,14 @@
    "list of missable side missions",
    "what doesn't come back after the story"
   ],
-  "entities": [],
+  "entities": [
+   "character:eddie-acosta",
+   "character:shirley",
+   "mission:meditate-with-lucia",
+   "mission:pool-day",
+   "mission:race-against-yago",
+   "mission:ring-the-bell"
+  ],
   "sources": [
    {
     "url": "https://www.gtabase.com/missions/gta-6/",
@@ -37029,7 +37045,8 @@
   ],
   "entities": [
    "system:character-switching",
-   "system:story-recap"
+   "system:story-recap",
+   "mission:coffee-break"
   ],
   "sources": [
    {
@@ -37152,7 +37169,17 @@
    "how to unlock the mod shop",
    "where to sell stuff early"
   ],
-  "entities": [],
+  "entities": [
+   "app:cop-scanner",
+   "location:ammu-nation-stores",
+   "location:brians-lockup",
+   "location:coastal-auto-care",
+   "mission:clean-up-after-donnie",
+   "mission:gear-up",
+   "mission:just-a-scratch",
+   "mission:lab-fees",
+   "mission:unwanted-attention"
+  ],
   "sources": [
    {
     "url": "https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough/",
@@ -37258,7 +37285,13 @@
    "when can i sell cars",
    "new contacts in chapter 2"
   ],
-  "entities": [],
+  "entities": [
+   "app:scooter-bros",
+   "gear:slim-jim",
+   "location:gellhorn-outfitters",
+   "mission:coffee-break",
+   "mission:pick-up-a-gun"
+  ],
   "sources": [
    {
     "url": "https://www.powerpyx.com/gta-6-coffee-break-walkthrough/",
@@ -37378,7 +37411,14 @@
    "how to unlock jewelry stores",
    "when do i get the key cloner"
   ],
-  "entities": [],
+  "entities": [
+   "activity:randy-wish-list",
+   "character:yasmani",
+   "location:pay-n-spray",
+   "mission:credit-check",
+   "mission:welcome-to-vice-city",
+   "region:bayside"
+  ],
   "sources": [
    {
     "url": "https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/",
@@ -37483,7 +37523,10 @@
    "whose missions are these",
    "missions for each character"
   ],
-  "entities": [],
+  "entities": [
+   "character:jason-duval",
+   "character:lucia-caminos"
+  ],
   "sources": [
    {
     "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/",
@@ -37531,7 +37574,10 @@
    "highest mission reward",
    "where is the most money"
   ],
-  "entities": [],
+  "entities": [
+   "character:randy",
+   "mission:thats-where-the-money-is"
+  ],
   "sources": [
    {
     "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
@@ -37680,7 +37726,8 @@
   "entities": [
    "character:jason-duval",
    "character:lucia-caminos",
-   "system:character-switching"
+   "system:character-switching",
+   "mission:prologue"
   ],
   "sources": [
    {
@@ -37890,7 +37937,8 @@
    "character:raul-bautista",
    "character:dre-quan-priest",
    "character:boobie-ike",
-   "character:mia-caminos"
+   "character:mia-caminos",
+   "region:vice-city"
   ],
   "sources": [
    {
@@ -37943,7 +37991,9 @@
    "character:valentina",
    "character:andrea",
    "character:kordell",
-   "character:andres"
+   "character:andres",
+   "character:abe-gonzalez",
+   "character:dre-quan-priest"
   ],
   "sources": [
    {
@@ -38045,7 +38095,8 @@
    "returning characters"
   ],
   "entities": [
-   "location:phils-ammu-nation"
+   "location:phils-ammu-nation",
+   "location:ammu-nation-stores"
   ],
   "sources": [
    {
@@ -38141,7 +38192,8 @@
    "how did lucia end up in jail"
   ],
   "entities": [
-   "character:lucia-caminos"
+   "character:lucia-caminos",
+   "mission:prologue"
   ],
   "sources": [
    {
@@ -38202,7 +38254,8 @@
    "character:lucia-caminos",
    "character:mia-caminos",
    "character:tomas",
-   "character:lorena"
+   "character:lorena",
+   "mission:prologue"
   ],
   "sources": [
    {

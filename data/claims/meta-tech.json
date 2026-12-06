@@ -2471,7 +2471,9 @@
     "asks": [
       "cops won't stop chasing me",
       "stars never go away",
-      "can't get rid of wanted level"
+      "can't get rid of wanted level",
+      "stars stuck on screen",
+      "wanted level won't clear bug"
     ],
     "entities": [
       "patch:launch-update-01-002-002",
@@ -6336,59 +6338,6 @@
     "impact": 1
   },
   {
-    "id": "meta-tech.saves-after-updates",
-    "text": "No patch note or guide read says you need a new save after an update. Rockstar did not say whether calls missed before the first update arrive afterwards.",
-    "detail": "Both updates fixed autosave faults: the first stopped autosaves failing, the second a false unable-to-autosave warning.\nRead 7 Dec 2026: Shacknews' and Push Square's patch notes and Player.One's launch-update report.",
-    "kind": "open-question",
-    "status": "confirmed",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "casual"
-    ],
-    "tags": [
-      "saves",
-      "patches"
-    ],
-    "asks": [
-      "do i need a new save after the patch",
-      "is my old save ok after update",
-      "start over after a patch",
-      "patch ruined my save file"
-    ],
-    "entities": [
-      "patch:title-update-930-087-001",
-      "patch:launch-update-01-002-002"
-    ],
-    "sources": [
-      {
-        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
-        "stance": "supports",
-        "access": "read",
-        "note": "No item asks for a new save; one fault with a mission clears on reboot."
-      },
-      {
-        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
-        "stance": "supports",
-        "access": "read",
-        "note": "Both updates; autosave fixes; no new save asked for."
-      },
-      {
-        "url": "https://www.player.one/gta-6s-first-post-launch-update-fixes-broken-story-phone-calls-autosaves-just-four-days-after-164566",
-        "stance": "supports",
-        "access": "read",
-        "note": "Rockstar did not say whether lost progress returns or whether missed calls arrive after the update."
-      }
-    ],
-    "first_seen": "2026-11-23",
-    "last_checked": "2026-12-07",
-    "version": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
     "id": "meta-tech.phone-wont-open-or-close",
     "text": "If the phone would not come out, or would not go away, Title Update 930.087.001 fixed both, so update first; the phone also cannot be used in cutscenes, scripted scenes or with the map open.",
     "detail": "Still stuck after updating: press D-pad Up once in free roam, check the phone button under Settings > Controls, then restart the game (The Droid Guy).",
@@ -6532,7 +6481,9 @@
       "how long before the game is playable",
       "start playing during the install"
     ],
-    "entities": [],
+    "entities": [
+      "term:pre-load"
+    ],
     "sources": [
       {
         "url": "https://digitaltrends.com/gaming/gta-6-is-finally-ready-to-download-all-212gb-of-it",
@@ -6558,8 +6509,8 @@
   },
   {
     "id": "meta-tech.saves-across-updates",
-    "text": "Neither update's notes mention old saves or ask for a new game, but since 30 November some PS5 players report saves that crash or will not load. No source read says outright that pre-patch saves are safe.",
-    "detail": "The player reports are in the community note on saves that will not load.\nRead on 7 Dec: Shacknews's copies of the Launch Update and Title Update 930.087.001 notes, and Game Informer's.",
+    "text": "No update's notes ask for a new game or say old saves stop working, and Rockstar did not say if story calls missed before the first update arrive later. Some PS5 players report saves that will not load since 30 November.",
+    "detail": "Both updates fixed autosave faults: the first stopped autosaves failing, the second a false unable-to-autosave warning.\nThe player reports are in the community note on saves that will not load.\nRead 7 Dec: Shacknews's and Game Informer's copies of the notes, Push Square's patch notes, Player.One's launch-update report.",
     "action": null,
     "action_spoiler": null,
     "kind": "open-question",
@@ -6575,18 +6526,23 @@
     "tags": [
       "saves",
       "updates",
-      "patch"
+      "patch",
+      "patches"
     ],
     "asks": [
       "will my old save work after the update",
+      "do i need a new save after the patch",
       "save not working after the update",
-      "save from before the patch",
       "do i have to start a new game after updating",
+      "patch ruined my save file",
+      "is my save compatible with the patch",
+      "missed calls after the update",
       "old save after patch"
     ],
     "entities": [
       "system:save-game",
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "patch:launch-update-01-002-002"
     ],
     "sources": [
       {
@@ -6609,6 +6565,18 @@
         "access": "read",
         "basis": null,
         "note": "The full 930.087.001 notes: nothing on old saves."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "note": "Both updates; autosave fixes; no new save asked for."
+      },
+      {
+        "url": "https://www.player.one/gta-6s-first-post-launch-update-fixes-broken-story-phone-calls-autosaves-just-four-days-after-164566",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rockstar did not say whether lost progress returns or whether missed calls arrive after the update."
       }
     ],
     "first_seen": "2026-11-23",

@@ -140,7 +140,10 @@
       "why didn't i get stars for that",
       "can you commit crimes without cops coming",
       "do cops come if nobody sees you",
-      "no witnesses no wanted level"
+      "no witnesses no wanted level",
+      "who reports crimes to the police",
+      "how police find out about a crime",
+      "crime with nobody around"
     ],
     "entities": [
       "system:wanted-level"
@@ -291,7 +294,9 @@
       "what do empty outline stars mean",
       "hollow wanted stars",
       "how to avoid getting stars after a crime",
-      "cops know a crime happened but not who"
+      "cops know a crime happened but not who",
+      "star colours explained",
+      "white outline stars meaning"
     ],
     "entities": [
       "system:wanted-level"
@@ -323,7 +328,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -550,7 +555,11 @@
     "asks": [
       "shake a one star wanted level",
       "get away from the cops at two stars",
-      "what gives you one star"
+      "what gives you one star",
+      "lose one star",
+      "how to escape 2 stars",
+      "get rid of a one star wanted level",
+      "lose a low wanted level quickly"
     ],
     "entities": [
       "system:wanted-level",
@@ -603,7 +612,10 @@
     "asks": [
       "three stars too hard to shake",
       "dogs and a helicopter after me",
-      "can't outrun the cruisers in my car"
+      "can't outrun the cruisers in my car",
+      "how to lose three stars",
+      "escape 3 star wanted level",
+      "best getaway vehicle at 3 stars"
     ],
     "entities": [
       "system:wanted-level"
@@ -659,7 +671,10 @@
     ],
     "asks": [
       "swat trucks chasing me",
-      "get away at four stars"
+      "get away at four stars",
+      "how to lose four stars",
+      "lose 4 stars",
+      "escape the swat at four stars"
     ],
     "entities": [
       "system:wanted-level"
@@ -709,7 +724,11 @@
     ],
     "asks": [
       "five stars too hard to shake",
-      "attack helicopters and swat everywhere"
+      "attack helicopters and swat everywhere",
+      "how to lose five stars",
+      "stay alive at 5 stars",
+      "escape a five star wanted level",
+      "5 star chase tips"
     ],
     "entities": [
       "system:wanted-level"
@@ -1082,7 +1101,9 @@
       "red icons under wanted stars",
       "what do the little icons under the stars mean",
       "how do i know what cops know about me",
-      "symbols next to wanted level"
+      "symbols next to wanted level",
+      "what police know about me",
+      "outfit icon under the stars"
     ],
     "entities": [
       "system:heat"
@@ -1141,7 +1162,10 @@
       "how to change my look to lose cops",
       "clear the face icon",
       "does a haircut lose the cops",
-      "put on a mask to stop being recognised"
+      "put on a mask to stop being recognised",
+      "change clothes to lose the police",
+      "does a new outfit lower stars",
+      "changing my look while wanted"
     ],
     "entities": [
       "system:heat",
@@ -1168,7 +1192,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -1621,7 +1645,9 @@
       "cops came back after i escaped",
       "going back to the crime scene",
       "robbing the same store twice cops faster",
-      "how long does a heat area last"
+      "how long does a heat area last",
+      "do the police remember me later",
+      "how long do the cops remember a crime"
     ],
     "entities": [
       "system:heat"
@@ -1676,7 +1702,9 @@
     ],
     "asks": [
       "when do the police forget me",
-      "how long until heat goes away"
+      "how long until heat goes away",
+      "how long does heat last",
+      "police forget my car"
     ],
     "entities": [
       "system:heat"
@@ -1871,7 +1899,10 @@
       "how to get rid of police helicopter",
       "shoot out cop car tires",
       "stop cops chasing without killing them",
-      "chopper keeps following me"
+      "chopper keeps following me",
+      "lose the police chopper",
+      "get away from the helicopter",
+      "helicopter spotlight keeps finding me"
     ],
     "entities": [
       "system:wanted-level"
@@ -1885,7 +1916,7 @@
       }
     ],
     "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2049,7 +2080,9 @@
       "why do cops shoot on sight",
       "police too aggressive",
       "psycho criminal profile effects",
-      "cops opening fire right away"
+      "cops opening fire right away",
+      "police harder on a violent profile",
+      "cops get tougher the more i kill"
     ],
     "entities": [
       "system:criminal-profile",
@@ -2070,7 +2103,7 @@
       }
     ],
     "first_seen": "2026-11-26",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -2096,7 +2129,8 @@
     "asks": [
       "can't surrender to police",
       "surrender option missing",
-      "psycho rating can't give up"
+      "psycho rating can't give up",
+      "why can't i surrender anymore"
     ],
     "entities": [
       "system:criminal-profile",
@@ -2111,7 +2145,7 @@
       }
     ],
     "first_seen": "2026-12-03",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2172,10 +2206,10 @@
   },
   {
     "id": "law-crime.surrender-button",
-    "text": "When an officer is close, hold R1 (RB on Xbox) to surrender; it counts as Busted but does not hurt your Criminal Profile.",
-    "detail": null,
+    "text": "When an officer closes in, a Surrender prompt appears: press R1 (RB on Xbox). It stops the level rising but costs the same as being busted, and it is gone at the Psycho profile tier.",
+    "detail": "GAMES.GG adds that surrendering does not hurt your Criminal Profile. AllThingsHow: on foot the prompt appears as an officer nears (one who runs straight at you tackles you with no prompt), in a car when he reaches your door; its surrender cost $37 from BuckMe against $36 for a tackle. In a mission, surrendering reloads the last checkpoint with the wanted level kept.",
     "kind": "hidden-feature",
-    "status": "anecdotal",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -2192,7 +2226,11 @@
       "how to surrender to police",
       "give up to cops button",
       "hands up when cops arrive",
-      "does surrendering hurt my rating"
+      "does surrendering hurt my rating",
+      "how to surrender to the police",
+      "give myself up to the cops",
+      "put my hands up when wanted",
+      "surrender prompt not showing"
     ],
     "entities": [
       "system:busted-and-wasted",
@@ -2204,10 +2242,24 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Surrender prompt (RB on Xbox); stops the level rising; costs the same as an arrest; gone at Psycho."
+      },
+      {
+        "url": "https://allthings.how/?p=367555",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "R1/RB prompt when an officer closes in; examples of what it cost."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2256,7 +2308,7 @@
   {
     "id": "law-crime.busted-wasted-losses",
     "text": "Being Busted or Wasted costs your pocket cash, any weapons you do not own, the stash bags you carry, and a small fee from your BuckMe account.",
-    "detail": "No source gives the fee amount. No jail time or bail payment is described by any post-release source.",
+    "detail": "AllThingsHow's tests put the fee at about half to three quarters of a per cent of the BuckMe balance ($650 at $130,000). No jail time or bail payment is described by any post-release source.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -2277,7 +2329,10 @@
       "what do you lose when you die",
       "what happens when you get arrested",
       "do you lose money when busted",
-      "lost my guns after dying"
+      "lost my guns after dying",
+      "hospital bill after dying",
+      "what does dying cost",
+      "die or get busted which costs more"
     ],
     "entities": [
       "system:busted-and-wasted",
@@ -2308,6 +2363,13 @@
         "stance": "supports",
         "access": "relay",
         "note": "The first research summary's lead 'cash and possibly equipment' refined."
+      },
+      {
+        "url": "https://allthings.how/?p=363115",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Fee measured at several balances."
       }
     ],
     "first_seen": "2026-11-19",
@@ -2736,7 +2798,10 @@
       "got stars with no witnesses bug",
       "wanted level not going down bug",
       "wanted level glitch fixed",
-      "stars won't drop"
+      "stars won't drop",
+      "what did the update change for the police",
+      "police fixes in the patch",
+      "wanted level after the 930 update"
     ],
     "entities": [
       "system:wanted-level",
@@ -11964,7 +12029,7 @@
     "kind": "fact",
     "status": "disputed",
     "spoiler": 1,
-    "chapter_from": null,
+    "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -19013,7 +19078,8 @@
     "asks": [
       "atm alarm cops",
       "why do i get stars stealing an atm",
-      "does pulling an atm give wanted level"
+      "does pulling an atm give wanted level",
+      "robbery alarm brings the police"
     ],
     "entities": [
       "activity:towable-atm",
@@ -19040,7 +19106,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -19102,7 +19168,7 @@
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
-    "chapter_from": null,
+    "chapter_from": 3,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -21253,7 +21319,7 @@
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
-    "chapter_from": null,
+    "chapter_from": 3,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -21780,7 +21846,11 @@
     "asks": [
       "circle on the map while wanted",
       "red zone on the map police",
-      "how big is the police search"
+      "how big is the police search",
+      "minimap circle when wanted",
+      "where are the police searching for me",
+      "search zone on the map",
+      "what is the red circle on the map"
     ],
     "entities": [
       "system:wanted-level",
@@ -21839,7 +21909,9 @@
     ],
     "asks": [
       "lucia got arrested and i got busted",
-      "partner caught by police"
+      "partner caught by police",
+      "lucia arrested but jason got away",
+      "one of the couple caught by the police"
     ],
     "entities": [
       "system:wanted-level",
@@ -21899,7 +21971,10 @@
       "location:kamar-devon-community-center",
       "location:vespucci-mansion",
       "location:ocean-beach-lab",
-      "location:leonida-carrier-warehouse"
+      "location:leonida-carrier-warehouse",
+      "location:illegal-goods-store",
+      "region:vice-city",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -21948,7 +22023,8 @@
       "experimental drug base chapter 1"
     ],
     "entities": [
-      "location:mill-station-radar-base"
+      "location:mill-station-radar-base",
+      "region:watson-bay"
     ],
     "sources": [
       {
@@ -21992,7 +22068,8 @@
     "entities": [
       "location:illegal-goods-store",
       "region:southside",
-      "character:boobie-ike"
+      "character:boobie-ike",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -22145,7 +22222,9 @@
       "ptt gang which chapter"
     ],
     "entities": [
-      "faction:ptt-youngins"
+      "faction:ptt-youngins",
+      "mission:pick-up-shayna",
+      "region:hamlet"
     ],
     "sources": [
       {
@@ -22422,7 +22501,8 @@
       "military base wanted level"
     ],
     "entities": [
-      "location:mile-zero-air-station"
+      "location:mile-zero-air-station",
+      "vehicle:hauners-rhino-tank"
     ],
     "sources": [
       {
@@ -22448,8 +22528,8 @@
   },
   {
     "id": "law-crime.police-by-area",
-    "text": "A crime in empty country may go unreported, while a small one in a crowd is phoned in at once, and repeat trouble in one area brings more police. No guide read says police differ by county, or between the Keys and Vice City.",
-    "detail": "Read on 7 Dec: Screen Rant, Notebookcheck, GTABase's wanted guide, PowerPyx's tips (few police cars near wilderness rail lines), GamesRadar+, Dexerto, Gfinity, Beebom, KeenGamer. Asked of the relay.",
+    "text": "Each county has its own police, all on the same star and Heat rules. A crime in empty country may go unreported, while one in a crowd is phoned in at once. No guide read says the country sends fewer or slower police.",
+    "detail": "Read on 7 Dec: KeenGamer's police guide (5 Dec), Screen Rant, Notebookcheck, GTABase's wanted guide, PowerPyx's tips (few police cars near wilderness rail lines), GamesRadar+, Dexerto, Gfinity, Beebom, Red Bull, SVG. The agencies are in their own note. Asked of the relay.",
     "action": null,
     "kind": "open-question",
     "status": "reported",
@@ -22496,6 +22576,13 @@
         "access": "read",
         "basis": "assertion",
         "note": "Woods and bushes are good hiding in the countryside."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Agencies by region; same rules for all; sheriffs outside town limits."
       }
     ],
     "first_seen": "2026-11-20",
@@ -22572,7 +22659,7 @@
   {
     "id": "law-crime.traffic-and-running-people-over",
     "text": "Running people over raises your wanted level. No guide read says speeding, red lights or driving on the wrong side bring police; a PC Gamer writer did all three and mentions no police reaction.",
-    "detail": "Read on 7 Dec: Dexerto, PC Gamer, GTABase's wanted guide, GamesRadar+, Gfinity, Beebom, KeenGamer, Notebookcheck. Newsweek reported leaked footage of a traffic camera reading a plate; Rockstar has not confirmed it. Asked of the relay.",
+    "detail": "Read on 7 Dec: Dexerto, PC Gamer, GTABase's wanted guide, GamesRadar+, Gfinity, Beebom, KeenGamer, Notebookcheck. Newsweek reported leaked footage of a traffic camera reading a plate; Rockstar has not confirmed it. Asked of the relay. Round seven (7 Dec): Red Bull lists hitting pedestrians as a one-star crime; KeenGamer's police guide, GAMES.GG, SVG and a dozen more name no traffic offence. The 30 November patch fixed other drivers' speeds, not police.",
     "action": null,
     "kind": "open-question",
     "status": "reported",
@@ -22593,7 +22680,9 @@
       "running red lights cops",
       "speeding gives stars",
       "traffic laws police",
-      "run over a pedestrian"
+      "run over a pedestrian",
+      "do police care about speeding",
+      "crash into a police car"
     ],
     "entities": [
       "system:wanted-level"
@@ -22612,9 +22701,16 @@
         "access": "read",
         "basis": "assertion",
         "note": "Red lights and oncoming traffic; no police reaction described."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hitting pedestrians with a vehicle is a one-star crime."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-30",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -22646,7 +22742,9 @@
     ],
     "entities": [
       "mission:unwanted-attention",
-      "system:wanted-level"
+      "system:wanted-level",
+      "system:heat",
+      "system:vehicle-impound"
     ],
     "sources": [
       {
@@ -22665,6 +22763,581 @@
       }
     ],
     "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.wanted-star-colours",
+    "text": "Wanted stars by colour: hollow, a crime is reported but police do not know who; solid white, they can see you; flashing, they have lost sight and are searching; red, the chase is over but the area is still hot.",
+    "detail": "Grey is read two ways: searching without sight of you (GAMES.GG, Red Bull) or police responding and visual lost (Gfinity, which names six states: Cops Responding, Suspect Unknown, In Pursuit, Visual Lost, Heat, Heat & Suspect Unknown). A black star with a red outline means the area is hot but police have no description that matches you. During a chase the wanted bar and minimap turn blue, and red after it (GAMES.GG, AllThingsHow). Each state has its own note.",
+    "action": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "wanted",
+      "police",
+      "hud"
+    ],
+    "asks": [
+      "what does each star colour mean",
+      "blue minimap during a chase",
+      "every wanted star state",
+      "white stars vs red stars",
+      "black stars with a red outline"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-lose-the-cops-and-clear-your-wanted-level/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hollow, solid, flashing and red states; red means leave the hot area."
+      },
+      {
+        "url": "https://www.engadget.com/2322564/gta-6-wanted-level-star-system-details/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The same four states."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Black-and-white, grey, white, solid red, and black-and-red."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-wantedheat-level-system-explained",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Six named states with their colours."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-wanted-levels-how-to-lose-the-police/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Grey is searching without sight; the bar and minimap turn blue in a chase and red after."
+      },
+      {
+        "url": "https://allthings.how/?p=363244",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Compass and minimap turn red or blue."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.how-to-lose-each-level",
+    "text": "Losing each level: at one or two stars break sight and leave the search circle; from three a normal car rarely gets away, so take a fast bike or supercar or go on foot; four and five, the same over a wider area.",
+    "detail": "No guide read gives a time for any level; GTA Boss lists it as to be confirmed. Change the car, clothes or look only once no officer can see you (KeenGamer). Six stars: ordinary escapes fail; two hidden places are reported to clear it (see the six-star note). KeenGamer's day-and-night guide alone says splitting Jason and Lucia drops the level by one star. Each level has its own note.",
+    "action": null,
+    "kind": "strategy",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "wanted",
+      "police",
+      "escape"
+    ],
+    "asks": [
+      "how to lose stars at every level",
+      "escape the police at each wanted level",
+      "how long until the stars go away",
+      "fastest way to lose the cops",
+      "lose 3 4 or 5 stars"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Non-lethal takedowns at one and two stars; from three, very hard to lose police in a normal car."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-lose-the-cops-and-clear-your-wanted-level/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "High levels: break visual contact, take a less exposed route, then change what police track."
+      },
+      {
+        "url": "https://beebom.com/gta-6-wanted-system-explained/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "From three stars ditch the car and go on foot through alleys; escape is no longer waiting for stars to fade."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stars go given time once you lie low; six stars ends only by death, arrest or a reload."
+      }
+    ],
+    "first_seen": "2026-10-29",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.lose-the-helicopter",
+    "text": "To lose a police helicopter, break its line of sight: a tunnel such as the rail tunnel north of Ambrosia, an underpass or solid cover overhead. Firing at it makes it pull back; bringing it down adds stars.",
+    "detail": "Helicopters join at three stars (KeenGamer, Red Bull). GameTyrant, whose date is unclear, says shooting works only at three or four stars before military helicopters come, and that a helicopter leaves to refuel and returns after a few minutes. No guide read says whether going inside a building loses it. The train-tracks note gives the routes.",
+    "action": null,
+    "kind": "strategy",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "wanted",
+      "police",
+      "helicopter",
+      "escape"
+    ],
+    "asks": [
+      "helicopter won't stop following me",
+      "hide from the police chopper",
+      "tunnel to lose the helicopter",
+      "shoot or hide from the police helicopter"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The rail tunnel north of Ambrosia breaks the helicopter's view; firing at one makes it pull back."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-wanted-levels-how-to-lose-the-police/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Underpasses can break a helicopter's view."
+      },
+      {
+        "url": "https://gametyrant.com/news/how-to-escape-from-police-helicopters-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A few hits spook the pilot; do not down it, which raises the level; tunnels and tree cover work."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Helicopters join at three stars and fire at you at four; downing police aircraft is a five-star act."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.die-or-get-busted",
+    "text": "Dying and being busted cost the same: your pocket cash, weapons you do not own and a small BuckMe fee. Being busted also sends the car you were in to the impound, and surrendering counts as being busted.",
+    "detail": "The fee grows with your BuckMe balance. AllThingsHow's tests: $105 at about $14,000; about $650 at $130,000, for a death and for an arrest alike; about $3,450 at $460,000 (roughly 0.5 to 0.75 per cent). No guide read says one is cheaper than the other. Banked money and owned weapons are kept either way.",
+    "action": null,
+    "kind": "mechanic",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "wanted",
+      "death",
+      "arrest",
+      "money"
+    ],
+    "asks": [
+      "dying vs getting arrested",
+      "wasted or busted which is cheaper",
+      "does surrendering cost less",
+      "how much is the busted fee",
+      "money lost when you die"
+    ],
+    "entities": [
+      "system:busted-and-wasted"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Surrender costs the same as an arrest: pocket cash, a small BuckMe fee, unowned weapons; the car is impounded."
+      },
+      {
+        "url": "https://allthings.how/?p=363115",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The in-game Help gives one penalty for wasted or busted; fees measured at several balances."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.no-bribes-or-fines",
+    "text": "Getting caught costs what being busted costs: pocket cash, unowned weapons and a BuckMe fee. No guide read describes paying a fine or bribing police to drop a wanted level.",
+    "detail": "Read on 7 Dec: KeenGamer's police and lose-the-cops guides, Red Bull, GAMES.GG, Gfinity, SVG, Notebookcheck, Beebom, Engadget. Search summaries pointed only to fan wish lists. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "wanted",
+      "police",
+      "money"
+    ],
+    "asks": [
+      "pay a fine instead of going to jail",
+      "bribe a cop",
+      "pay the police to go away",
+      "can money lower my wanted level"
+    ],
+    "entities": [
+      "system:wanted-level",
+      "system:busted-and-wasted"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Police guide: arrest and surrender costs, the agencies; no bribe or fine anywhere."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Wanted and Heat guide: what busted costs; no fine or bribe."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.police-agencies-by-area",
+    "text": "Each area has its own police: VCPD and Vice Beach PD in Vice City, Vice-Dale PD, the Leonard and Kelly County Sheriffs, town forces in Port Gellhorn, Ambrosia, Capri, Key Lento and Watson Bay, and the Mariana County Sheriff.",
+    "detail": "KeenGamer (5 Dec): sheriffs patrol roads and wilderness outside town limits, and every agency follows the same six-star and Heat rules. The Mariana County Sheriff covers Grassrivers and the Keys. AllThingsHow shows Kelly County deputies making an arrest in Port Gellhorn.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "casual"
+    ],
+    "tags": [
+      "police",
+      "world"
+    ],
+    "asks": [
+      "which police force is where",
+      "sheriffs in the countryside",
+      "vcpd vs sheriff",
+      "police departments in leonida"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Agencies by region; sheriffs patrol roads and wilderness; every agency uses the same stars and Heat."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.police-after-the-story",
+    "text": "No guide read describes any change to police after the credits: stars, Heat and the ways to lose them work as before. The end adds cheats, one that raises the wanted level and none that lowers it.",
+    "detail": "Read on 7 Dec: KeenGamer's police and cheats guides, Red Bull, GAMES.GG's six-star guide, SVG, Gfinity. The cheat that raises the level needs a three-star level lost 50 times. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "wanted",
+      "police",
+      "post-story"
+    ],
+    "asks": [
+      "cops after the ending",
+      "lose stars after finishing the story",
+      "is the wanted system different after the credits",
+      "police in the post game"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-cheat-codes-for-ps5-and-xbox-and-how-to-unlock-them/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Cheats unlock after the story; Raise Heat Level and Raise Wanted Level; none lowers it."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No cheat lowers the wanted level."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Police guide; nothing on the post-game."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.police-during-a-robbery",
+    "text": "Police come fast once a store alarm sounds, so switch off the panel first; forcing a locked door to reach it can alert them too. Hunting for a safe code gives them time, and how fast they come depends on the nearest units.",
+    "detail": "Stars for a store robbery: one or two by GAMES.GG, three by Red Bull; a big vault can bring four at once (KeenGamer). No guide read gives an arrival time. KeenGamer's day-and-night guide says police are slower at night.",
+    "action": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "robbery",
+      "wanted",
+      "police"
+    ],
+    "asks": [
+      "police arrive too fast during a robbery",
+      "stop the cops coming during a store robbery",
+      "how long until cops arrive at a robbery",
+      "robbery alarm"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Response time depends on how near the closest units are."
+      },
+      {
+        "url": "https://gamesfuze.com/guides/gta-6-best-and-safest-way-to-rob-stores/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Disabling the alarm panel helps prevent an immediate response; forcing a locked door can alert police."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Searching for the safe code gives police more time to arrive; a store robbery gives one or two stars."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A big vault robbery can bring four stars at once."
+      },
+      {
+        "url": "https://www.svg.com/2328950/how-gta-6-wanted-levels-crime-work/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Staying about five seconds at a crime scene brings at least one officer."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.police-slower-at-night",
+    "text": "Police respond more slowly at night, so night is the better time for crimes.",
+    "detail": "Only KeenGamer's day-and-night guide says so; no other guide read gives a time of day for police. It does not say whether sleeping or skipping time clears Heat.",
+    "action": null,
+    "kind": "mechanic",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "wanted",
+      "police",
+      "time"
+    ],
+    "asks": [
+      "best time of day to commit crimes",
+      "are cops slower at night",
+      "night vs day robbery"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-skip-time-and-sleep-in-gta-6-day-length-and-best-time-for-crimes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Police are slower at night; best time for crimes."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.suppressed-shots-and-witnesses",
+    "text": "A silenced pistol lets you shoot out cameras without at once alerting the people nearby. No guide read says whether suppressed shots stop witnesses calling police or keep stars off.",
+    "detail": "GameBrief (its author has not played; it compiles video creators) says people notice suppressed shots only right beside you, that the search circle stayed on your last known spot when police did not hear the shots, and that guards who find a body blow your cover. Read on 7 Dec: KeenGamer, Beebom, GAMES.GG, Red Bull, Gfinity, SVG. The arsenal note on suppressors records the same gap. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "wanted",
+      "stealth",
+      "weapons"
+    ],
+    "asks": [
+      "do suppressors stop the cops coming",
+      "silenced gun and witnesses",
+      "suppressor vs loud gun wanted level",
+      "stealth kills without stars"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A silenced pistol shoots out security cameras without immediately alerting people nearby."
+      },
+      {
+        "url": "https://www.gamebrief.net/gta-6/gta-6-stealth-guide",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Relays video creators: people notice suppressed shots only right beside you; a found body blows cover."
+      }
+    ],
+    "first_seen": "2026-11-30",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,

@@ -979,7 +979,10 @@
     "asks": [
       "are shops closed at night",
       "store opening hours",
-      "shop closed"
+      "shop closed",
+      "shop opening times",
+      "are stores open at night",
+      "is the shop closed at night"
     ],
     "entities": [
       "region:leonida"
@@ -993,7 +996,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2343,7 +2346,10 @@
     "asks": [
       "see police on map",
       "police scanner",
-      "where are the cops"
+      "where are the cops",
+      "police scanner chatter",
+      "hear the cop radio",
+      "track police units on the map"
     ],
     "entities": [
       "app:cop-scanner",
@@ -2364,7 +2370,7 @@
       }
     ],
     "first_seen": "2026-10-09",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -8837,7 +8843,9 @@
     ],
     "asks": [
       "max saved outfits",
-      "wardrobe save limit"
+      "wardrobe save limit",
+      "how many outfits can i keep",
+      "saved outfit limit"
     ],
     "entities": [],
     "sources": [
@@ -9636,7 +9644,9 @@
     "asks": [
       "where to get tattoos",
       "where are tattoo parlours",
-      "how many tattoo parlours"
+      "how many tattoo parlours",
+      "every tattoo shop location",
+      "list of tattoo parlours"
     ],
     "entities": [
       "location:the-inked-mermaid",
@@ -11167,7 +11177,9 @@
     ],
     "asks": [
       "do stores of same brand sell the same",
-      "which store has this outfit"
+      "which store has this outfit",
+      "do all clothing stores sell the same things",
+      "same clothes in every branch"
     ],
     "entities": [
       "location:slinger",
@@ -11252,7 +11264,10 @@
     "asks": [
       "bought clothes for wrong character",
       "clothes for lucia",
-      "clothes not showing in wardrobe"
+      "clothes not showing in wardrobe",
+      "does lucia share jason's clothes",
+      "wardrobe shared between characters",
+      "bought clothes for the wrong character"
     ],
     "entities": [
       "location:slinger"
@@ -20755,7 +20770,11 @@
       "what does the game make fun of"
     ],
     "entities": [
-      "region:leonida"
+      "region:leonida",
+      "app:rydeme",
+      "app:snapmatic",
+      "location:eris",
+      "location:ferruccio-tucci"
     ],
     "sources": [
       {
@@ -20800,7 +20819,15 @@
       "region:leonida-keys",
       "region:grassrivers",
       "region:ambrosia",
-      "region:lake-leonida"
+      "region:lake-leonida",
+      "region:little-cuba",
+      "region:mount-kalaga-national-park",
+      "region:ocean-beach",
+      "region:port-gellhorn",
+      "region:stockyard",
+      "region:waning-sands",
+      "weapon:little-cuba-hind",
+      "weapon:little-friend-w-10"
     ],
     "sources": [
       {
@@ -20840,7 +20867,8 @@
     ],
     "entities": [
       "region:kelly-county",
-      "region:leonida"
+      "region:leonida",
+      "region:emerald-springs"
     ],
     "sources": [
       {
@@ -21011,7 +21039,8 @@
     "entities": [
       "activity:pool",
       "activity:bar-drinking",
-      "location:kingpin-bowling"
+      "location:kingpin-bowling",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -21073,7 +21102,8 @@
     "entities": [
       "region:downtown",
       "region:port-gellhorn",
-      "collectible-set:waink-landmarks"
+      "collectible-set:waink-landmarks",
+      "app:waink"
     ],
     "sources": [
       {
@@ -21123,7 +21153,11 @@
     "entities": [
       "region:key-lento",
       "region:kelly-county",
-      "region:southwind"
+      "region:southwind",
+      "region:balsero",
+      "region:bayside",
+      "region:peacock-bay",
+      "region:vice-beach"
     ],
     "sources": [
       {
@@ -21175,7 +21209,9 @@
       "character:kyle-mckittrick",
       "character:bret-vogel",
       "character:kenton-rees",
-      "character:pete-wozniak"
+      "character:pete-wozniak",
+      "app:rydeme",
+      "system:paradise-taxi"
     ],
     "sources": [
       {
@@ -21276,7 +21312,9 @@
     ],
     "entities": [
       "activity:golf",
-      "region:vice-beach"
+      "region:vice-beach",
+      "location:leaf-links",
+      "location:mount-hailes-club"
     ],
     "sources": [
       {
@@ -21315,7 +21353,9 @@
     ],
     "entities": [
       "activity:golf",
-      "region:vice-beach"
+      "region:vice-beach",
+      "location:leaf-links",
+      "location:mount-hailes-club"
     ],
     "sources": [
       {
@@ -21361,7 +21401,8 @@
     "entities": [
       "location:shore-court-garage",
       "location:crosstown-garage",
-      "term:weapon-locker"
+      "term:weapon-locker",
+      "term:gta-plus"
     ],
     "sources": [
       {
@@ -21467,7 +21508,8 @@
     ],
     "entities": [
       "mission:afternoon-delight",
-      "location:the-vault-nightclub"
+      "location:the-vault-nightclub",
+      "location:delights-cabaret"
     ],
     "sources": [
       {
@@ -21518,7 +21560,8 @@
       "buy new outfits early"
     ],
     "entities": [
-      "location:stock-305"
+      "location:stock-305",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -21550,7 +21593,7 @@
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
-    "chapter_from": null,
+    "chapter_from": 4,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -21565,9 +21608,16 @@
       "outfits you can't buy",
       "unlock luchador mask",
       "free outfits from activities",
-      "where do i get the bank robbery masks"
+      "where do i get the bank robbery masks",
+      "clothes not sold in any store",
+      "rare clothing you can't buy",
+      "unique outfits to collect"
     ],
-    "entities": [],
+    "entities": [
+      "region:hamlet",
+      "term:ultimate-edition",
+      "term:vintage-vice-city-pack"
+    ],
     "sources": [
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-mask-locations-and-where-to-buy-masks/",
@@ -21623,7 +21673,14 @@
       "unlockable outfits story"
     ],
     "entities": [
-      "item:day-release-sunglasses"
+      "item:day-release-sunglasses",
+      "item:don-gone-aviators",
+      "location:the-rusty-anchor",
+      "mission:credit-check",
+      "mission:day-release",
+      "mission:don-gone",
+      "mission:dubious-provenance",
+      "mission:ring-the-bell"
     ],
     "sources": [
       {
@@ -21721,14 +21778,17 @@
       "where to buy hats",
       "buy sunglasses",
       "caps and glasses shop",
-      "accessories store"
+      "accessories store",
+      "buy a hat",
+      "where to buy shades"
     ],
     "entities": [
       "location:phils-ammu-nation",
       "location:iron-and-oak",
       "location:chucks-tackle-and-shot",
       "location:dr-froogal",
-      "location:bargain-world"
+      "location:bargain-world",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
