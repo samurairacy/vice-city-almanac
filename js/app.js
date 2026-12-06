@@ -559,8 +559,9 @@
     doc.documentElement.setAttribute('data-ready', 'true');
     render({});
 
-    // Build the search index while the reader is idle, so the first search
-    // does not pay for it (about a quarter of a second on a phone-class device).
+    // The store decides what an idle moment is for. Since round ten it does
+    // nothing here: the search index is fetched or built when the reader goes
+    // to search, so a reader who never searches pays for neither.
     var warm = function () { if (VCA.store && VCA.store.warmSearch) VCA.store.warmSearch(); };
     if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 4000 });
     else window.setTimeout(warm, 1500);

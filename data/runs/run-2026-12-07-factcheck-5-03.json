@@ -1,0 +1,788 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-5-03",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5",
+  "domains": [
+   "arsenal",
+   "law-crime",
+   "meta-tech",
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Source audit, shard 03: 50 area-run notes, every cited page re-read where reachable; the relayed thread against relay record 15."
+ },
+ "checks": [
+  {
+   "claim": "world-activities.whatup-reply-choices",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Nerds Chalk (read): highlight a choice and press Triangle/Y; only some conversations offer choices; Back leaves; sent reply as an outgoing bubble; it shows the choices but never calls them a preset list. The Click (read): WhatUp routes to an address. 'Short preset list' reworded."
+  },
+  {
+   "claim": "arsenal.weapon-wheel-vs-gta-v",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Timesaver (read): two handguns and two long guns, one slung and one in hand, reported from previews, Rockstar confirming a limit but no numbers; spares in trunks or lockers; R1 for Items. Melee, explosives, RB and the L1 hold are on no cited page: cut; the hedge restored. AlcastHQ (read, not cited) gives the same counts after launch."
+  },
+  {
+   "claim": "story-structure.story-length-vs-gta-v",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GameRiv (read): four reviewers 42, 65, 70 and 115 hours, average 73; GTA V 30 to 32 hours with no source named; nearly twice as long; its own 50-60, 80-110, 200+; review times, not player averages. Holds."
+  },
+  {
+   "claim": "vehicles-travel.secret-cars-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "AllThingsHow (read): each named car and spot is in its table (17 rows, not 16: source note fix proposed); both Progen Emerus versions in guarded hideouts; no tracker information. Holds."
+  },
+  {
+   "claim": "world-activities.murder-mystery-open",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "The Loadout (read): two lighthouse keepers who went mad, one seen killing the other; a GTA V conspiracy podcast about crime with Wade; no mystery to solve. Dexerto index (read, updated 2 Dec): 35 entries, none a murder mystery. 'Feuding' reworded; 36 corrected to 35 in the detail."
+  },
+  {
+   "claim": "world-activities.peyote-animals-open",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Dexerto index (read): 35 entries, jet-ski dog listed, no peyote or transformation; The Loadout (read): the jet-ski dog brings you to land; no peyote. Hunting and WAiNK study appear on neither page as written: cut."
+  },
+  {
+   "claim": "vehicles-travel.mod-shop-refusals",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Output Lag (read): repair first; a standard-tracker car may be turned away until registered; vans have no specialty but any shop serves them; specialist parts at the specialist shop. The hedge restored."
+  },
+  {
+   "claim": "vehicles-travel.paint-finishes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "NiaDB (read): ten finishes on the Emerus at Euroform from Smooth Gloss $475 to Chrome $10,000; Coastal 2, Wasteland 4, Capri Classic 6; none locked; some Ultimate Edition colours. Output Lag (read): Respray under Cosmetics, glitter at Stockyard Speedshop and Rideout Customs. Holds."
+  },
+  {
+   "claim": "vehicles-travel.performance-upgrades",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Output Lag (read): Full Engine, Intakes, Transmission, Boost; Stage 1 $900 with no car named (source note fix proposed); older cars nitrous, modern ones may take a supercharger or turbo. KeenGamer street racing (read): the Emerus build and the warning hold; upgrading can raise the road rating. 'Raise' given KeenGamer's 'can'."
+  },
+  {
+   "claim": "vehicles-travel.plates-no-custom-text",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "How To Video Game (read): no custom text; design, frame and mount under Cosmetics; Standard, School, Sport, Wildlife; Standard $60, School $85; registration unchanged. The writer used Rideout Customs (Ultimate Edition), not Coastal Auto Care: detail corrected. Text holds."
+  },
+  {
+   "claim": "world-activities.locked-clothes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "KeenGamer clothing guide (read): Stock 305 the only one of 67 clothing stores needing the Ultimate Edition; Goodtime Gear at The Wonder Whale needs it; Vice City Style outfits are Ultimate cosmetics with a story gate; Vintage pack via the '55 Stanier. It gives no general rule: 'usually' and 'most need no unlock' cut."
+  },
+  {
+   "claim": "world-activities.preview-before-buying",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer clothing guide (read): preview an item and its variations before buying; changing rooms combine owned clothes. Holds."
+  },
+  {
+   "claim": "meta-tech.first-hours-tips",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Red Bull (read): suppressor at the Key Lento Ammu-Nation right after the tutorial; diving, fishing and Shirley's requests early; floorboard cash until the BuckMe account, one to two hours in; sleep, food, training; dying with stash bags loses them. Holds."
+  },
+  {
+   "claim": "meta-tech.no-rockstar-editor-open",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Eklipse (read): no Director Mode at launch, no Rockstar Editor announced; Photo Studio, console capture. Engadget (read): mission replay missing, Rob Nelson to IGN, no editor. 'Said nothing' sharpened Eklipse; the detail credited GamingBolt for Engadget's report: both fixed."
+  },
+  {
+   "claim": "meta-tech.screen-and-voice-languages",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PlayStation Store US (read): the 12 screen languages as listed, English audio only. Text holds. Detail: the page names a basic screen reader with no language and no audio description: reworded."
+  },
+  {
+   "claim": "meta-tech.story-dlc-not-announced",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Notebookcheck (read): Schreier on Pablo Torre Finds Out; Rockstar may add to GTA VI rather than rush a new entry; story or map add-ons, possibly alongside an online mode; Phil Hooker's remark to Bloomberg; nothing announced. Wording: the text carried the source's quoted phrase; reworded."
+  },
+  {
+   "claim": "meta-tech.unlock-midnight-local",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "AllThingsHow (read): midnight local on PS5 and Xbox, New Zealand first, pre-load 10 November; reports of one US unlock at midnight Eastern. Holds."
+  },
+  {
+   "claim": "world-activities.map-index-tabs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "How To Video Game (read): names six of the Index's categories with symbols; discovered places only; Cross sets the destination, PS5 only; nothing on icon colours. The list reads as six named, not all; the Xbox button was ours: both fixed."
+  },
+  {
+   "claim": "world-activities.no-own-music",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Output Lag radio guide (read): no Self Radio-style station; 22 stations, 20 music and 2 talk; The Vault Radio unlocks as a 23rd. Holds."
+  },
+  {
+   "claim": "world-activities.vice-city-then-and-now",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "anecdotal",
+   "note": "Game Rant (read, 5 Dec 2023, from the trailer): Vice City International, Port Vice City, Ocean Drive. Of Zen (read, tier 4): five counties, Vice City and Port Vice City in Vice-Dale. No cited page says the 2002 game was Vice City alone: cut. The county clause rests on a tier 4 page only, so the status drops to anecdotal.",
+   "was": "reported"
+  },
+  {
+   "claim": "meta-tech.ps5-automatic-updates",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PlayStation Support (read): the path, Auto-Download and Auto-Install in Rest Mode, Stay Connected to the Internet, the suspended-game choice, update on start. Holds."
+  },
+  {
+   "claim": "meta-tech.update-stuck-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "The Droid Guy (read): pause and resume or restart; connection and router; PS5 Check for Update on the tile; free storage; pause other downloads; PS5 database rebuild as last resort (power button to the second beep, not called Safe Mode); Xbox: 10-second hold and clearing the queue; five causes. Order, platform and causes corrected."
+  },
+  {
+   "claim": "meta-tech.updates-last-chapter-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Shacknews's 930.087.001 notes (read): all-chapter blockers, a significant number of crashes; the notes name Chapter 2 and Chapter 3 only. 'Chapters 2 to 4' was ours: reworded. Launch Update notes (read): general crash fixes."
+  },
+  {
+   "claim": "meta-tech.updates-no-checkpoint-changes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews's 930.087.001 notes (read): all-chapter progress blockers; nothing on checkpoints or difficulty. Launch Update notes (read) and Game Informer (read) the same. Holds."
+  },
+  {
+   "claim": "meta-tech.updates-no-driver-ramming-fix",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read): traffic speeds, pop-in, clipping, bumpers, trailers, and partners crashing while driving; nothing on other drivers ramming. Launch Update notes have no traffic item; Game Informer agrees. Holds."
+  },
+  {
+   "claim": "meta-tech.updates-no-trophy-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Both Shacknews copies and both Game Informer articles (read): no trophy or achievement item. Holds."
+  },
+  {
+   "claim": "meta-tech.updates-no-vibration-fix",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Both Shacknews copies and Game Informer (read): no controller, vibration or haptics item. Text holds. The PS5 haptics setting is on no cited page: detail reduced to a pointer."
+  },
+  {
+   "claim": "meta-tech.updates-no-weapon-balance",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read): long-range damage, equip, purchase and custom-weapon fixes, no balance change; Launch Update has no weapon item; Game Informer: fixes only. Holds."
+  },
+  {
+   "claim": "arsenal.ammo-carry-limit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto ammo page (read): nine types, no capacity. AlcastHQ weapons list (WebFetch 403, read in the browser): 2 sidearms and 2 longarms, the rest in the trunk or weapon locker. PlayNews (WebFetch 403, read in the browser; machine-translated, AI-assisted): carried kit is fixed, the trunk is the reserve. Holds."
+  },
+  {
+   "claim": "arsenal.rarest-gun-unranked",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Dexerto best weapons (read): ranked by four stats summed; no rarity. AlcastHQ weapons list (WebFetch 403, read in the browser): 130 unique variants, yellow icon, not moddable, both leads once picked up; it never calls each a one-off (one is sold at a gun store). Dexerto Hawk & Little Morgan and M306 TMR (read): source notes overstate them (fix proposed). Reworded."
+  },
+  {
+   "claim": "vehicles-travel.airboat-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read): Will O' the Wisp at a dock and Kowaachobee at a viewing platform in Buckskin Swamp; Swamp Style set with other airboats. The cheat is a pointer to its own note. Holds."
+  },
+  {
+   "claim": "vehicles-travel.best-cars-to-sell",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Dexerto (read in the browser; WebFetch saw only navigation): 121 vehicles by card sell value; Black Widow Emerus $30,000 / $29,900, then a Standout Growler $20,600 / $29,450, then Vitello, Itali RSX, Status RSX, the two Tempestas and the Jubilee as given. The note skipped the second entry: specific wrong fixed. Damage lowering the price and the Black Widow's container are not on the page: cut. No update date shown."
+  },
+  {
+   "claim": "vehicles-travel.best-handling-and-acceleration",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto handling and acceleration lists (read in the browser): every figure in the text and detail matches; Progen Emerus 8.4 is the top base car. Holds."
+  },
+  {
+   "claim": "vehicles-travel.best-off-road-vehicles",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto off-road list (read in the browser): Outlaw and Caracara 8.4, Kamacho 8.3, Love Buggy Outlaw 8.2, Manchez, Sanchez and the two Cliffhangers 7.7, 335 vehicles. NoobFeed (read): raised suspension, taller deeper-tread tyres. Holds."
+  },
+  {
+   "claim": "vehicles-travel.cant-register-causes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "AlcastHQ register guide (WebFetch 403, read in the browser): chapter stages, tracker rules, free garage spot. GAMES.GG slots (read): sell or add a garage. Game8 (WebFetch 403, read in the browser): only cars and motorcycles. AlcastHQ also lists a missing respray and a hooked trailer. Holds."
+  },
+  {
+   "claim": "vehicles-travel.customisation-what-and-cost",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "anecdotal",
+   "note": "GAMES.GG mod shops (read): parts, rims, interiors, wraps, liveries, Pro Builds; Retro Build $1,535 (needs a bank account), $2,730 with a modded engine; stitching $225; register before spending. GAMES.GG plates (read): background from $55, mount from $95, random permanent number. GamesFuze plates (read): look, not number. 'No guide confirms chrome' contradicts NiaDB in the paint note: reworded as a pointer. GTABase 403. The text rests on tier 4 pages only: status to anecdotal.",
+   "was": "reported"
+  },
+  {
+   "claim": "vehicles-travel.engine-upgrade-worth-it",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "NoobFeed (read): five stats previewed in the menu; $280 exhaust on the '70 Ganado gave 0.1 Speed and Acceleration; build one or two cars; parts singly often the better deal for speed; nothing on registering. GamesFuze (read): fit every performance part. Text holds; detail's dropped 'often' restored and the registering clause pointed elsewhere."
+  },
+  {
+   "claim": "vehicles-travel.fastest-by-class",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Dexerto car list (read in the browser): 126 cars, Progen Emerus first at 8.3, no Thrax. Dexerto all-vehicle list (read, not cited): Thrax 9.2. Burnished Alvino 7.6 and the service list (18; ambulance 3, D7700 2.9, bus 2.7) hold; off-road list: watercraft and aircraft unranked. Text holds; detail now says where the 9.2 is; source note fix and link proposed."
+  },
+  {
+   "claim": "vehicles-travel.fastest-motorcycles",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto Burnished Alvino (read): Speed 7.6. Dexerto bikes (read): 17 bikes, Alvino V1 6.9 first, no SFB 1000. GAMES.GG (read): the ten and the three locations as given. Holds."
+  },
+  {
+   "claim": "vehicles-travel.fastest-plane-boat-unranked",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto off-road list (read in the browser): watercraft and aircraft unranked, no stats in the log; bike list (read) silent on them. Holds."
+  },
+  {
+   "claim": "vehicles-travel.full-upgrade-cost",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "NoobFeed (read): $280 exhaust on the '70 Ganado, no total; GAMES.GG mod shops (read): Retro Build $1,535, $2,730 with a modded engine. Holds."
+  },
+  {
+   "claim": "vehicles-travel.mod-shop-upgrades-what-they-do",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "NoobFeed (read): parts, five stats, suspension lowering and raising, exhausts and some spoilers. GamesFuze (read): four categories with levels, tyre styles, Pro Build kits, Lowballers and Wasteland parts. Gfinity (read): categories. Text holds. 'Bodywork mostly looks' and the chase refusal are on no cited page: cut."
+  },
+  {
+   "claim": "vehicles-travel.monster-truck-marshall",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Dexerto Marshall (read in the browser): monster truck, standard tracker, Key Cloner, alarmed, three Standout versions, no stats. Venomous (read): barn in Mount Kalaga National Park, three spots, 7.1. Beer Monster (read in the browser): described as promoting Patriot Beer at the Mud Club, spot only on the map, 7.1. Text and detail reworded to that strength."
+  },
+  {
+   "claim": "vehicles-travel.rare-spawns-no-odds",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "GAMES.GG (read): three finds as given; no odds, rarest car or time links; some Standouts have fixed spawns, others are story or side-mission rewards. Dexerto map (read in the browser): 284 Standout spawns. 'Base models keep to home areas' is on neither page: cut."
+  },
+  {
+   "claim": "vehicles-travel.standout-not-there-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "iTechPost (read): some Key Lento spots are not permanent; return later; one spot per car; nothing on the update or the log. Relay record 15 (T28, 3 Dec): unique vehicles not spawning or elsewhere after the update; a restart helped another commenter. 'A few players' and 'brought one back' reworded; the gold Tempesta and log points are on no cited page: cut."
+  },
+  {
+   "claim": "vehicles-travel.what-you-can-register",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Game8 (WebFetch 403, read in the browser): only cars and motorcycles; cop cars, ambulances, taxis, tanks and fighter jets (the military's), boats and jet skis, planes; boats can be docked to save them. ComicBook.com (read): police vehicles normally cannot be kept. GTABase 403. 'Drive them, then leave them' overstated boats: reworded."
+  },
+  {
+   "claim": "law-crime.gangs-strike-back-open",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Insider Gaming and GAMES.GG (read): cleared sites grey out, the gang returns with no time given, heavier police after an especially aggressive takeover; nothing on retaliation or taking over. Holds."
+  },
+  {
+   "claim": "law-crime.register-threaten-punch-shoot",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Output Lag (read): most clerks empty the register; punch or shoot it open; $100-$300; knocking out should stop the call; killing clerks or shoppers feeds the violent profile. GAMES.GG (read): some cashiers empty it; Threaten with Square or X. Text holds; detail's 'shooting' corrected to killing, hedge kept."
+  },
+  {
+   "claim": "law-crime.robbery-prep",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Output Lag (read): mask before entering, fast car or bike outside, spare outfit in the trunk; explosives on safes; a neck gaiter 'should' be sold. GAMES.GG (read): mask on, full change of clothes, scan for lock, alarm and tracker, registered car can be impounded. Text holds; the gaiter hedge restored."
+  },
+  {
+   "claim": "law-crime.stay-unseen-guards",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Power Up Gaming (read): crouch, shadow and cover, whistle or thrown bottles, suppressed pistol at cameras, lockpick not kick, avoid front windows; witnesses, alarms or cameras only; limb and weapon shots, melee knockouts. Holds."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://nerdschalk.com/reply-whatup-messages-grand-theft-auto-vi/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/gta-6-phone-apps-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://timesaver.gg/blog/gta-6-weapons-weapon-wheel-carry-limit",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameriv.com/gta-6-how-long-to-beat/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/gta-6-secret-easter-egg-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-mod-shops-car-customization/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/paint-and-plates",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-cars-for-street-racing-and-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://howtovideogame.com/gta-6-change-license-plate/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/us-en/gta-6-beginners-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://eklipse.gg/tool/gta-6-rockstar-editor/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.engadget.com/2321965/you-wont-find-this-fan-favorite-feature-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.playstation.com/en-us/games/grand-theft-auto-vi/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.notebookcheck.net/Insider-hints-GTA-6-story-or-map-expansions-could-release-alongside-online-mode.1462534.0.html",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/gta-6-release-date/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://howtovideogame.com/gta-6-map-index/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-radio-stations-songs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta6-vice-city-landmarks-from-original-game/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ofzenandcomputing.com/gta-6-map-full-interactive-map-all-locations-icon-meanings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.playstation.com/en-gb/support/hardware/automatic-updates-playstation/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-update-stuck-not-downloading-fix-1303006",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameinformer.com/2026/11/24/grand-theft-auto-vi-update-addresses-bugs-affecting-autosaving-weather-story-progression",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/ammo/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.playnews.gg/en/guides/gta-6-inventory-how-to-increase-your-weapon-and-equipment-capacity",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-weapons/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/hawk-little-morgan/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/tactical-rifles/hillinger-m306-tmr/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/swamp-style/will-o-the-wisp-airboat/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/swamp-style/kowaachobee-airboat/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-vehicles-to-sell/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-handling-vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-acceleration-vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-off-road-vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/fastest-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/fastest-service-vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/race-bikes/burnished-alvino/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/fastest-bikes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/fastest-motorcycles-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/off-road-vehicles/vapid-marshall/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/mudder/venomous-marshall/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/patriot/beer-monster-marshall/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/standout-vehicle-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/rare-car-locations-grand-theft-auto-6-three-finds/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-mod-shops-locations-specialties/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-change-car-plates-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamesfuze.com/guides/gta-6-how-to-change-license-plates/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.noobfeed.com/articles/gta-6-upgrade-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamesfuze.com/guides/gta-6-car-tuning-guide-best-upgrades/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-mod-shops-guide-all-locations-upgrades-and-specialties",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-how-to-own-more-vehicles-and-increase-slots/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://alcasthq.com/gta-6-register-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://game8.co/games/GTA-6/archives/639415",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://comicbook.com/gaming/news/gta-6-secret-lets-you-own-a-police-car/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.itechpost.com/articles/237904/20261127/where-find-all-12-standout-vehicles-grand-theft-auto-6s-key-lento.htm",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/can-you-repeat-robberies-in-gta-6-make-more-money-fast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-how-to-rob-stores-heists/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-robberies-before-your-first-robbery/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerupgaming.co.uk/2026/12/06/gta-6-stealth-robberies-non-lethal-crime-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/can-you-buy-cars-in-gta-6-how-to-acquire-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-mod-shops-repairs-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ybleze/constant_bugs_after_latest_update/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}

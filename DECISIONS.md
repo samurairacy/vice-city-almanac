@@ -1258,3 +1258,121 @@ today's data before anyone tunes further on them.
 - *The export* is 6.24 MB. The search engineer builds a prebuilt index,
   written at build time by the page's own search code, and proposes how to
   split the export.
+
+## D-049 · 2026-12-07 · Round ten: a blind pre-batch, a plateau in search, and notes that said more than their pages
+
+**A blind pre-batch, so batch 3 stays sealed.** The coverage mapper had a
+separate agent write 240 questions from the reader personas alone and ran
+them once on commit `c495832` at each question's own position. The labels
+are the mapper's sub-agents', not the judges', and about 19 keys were added
+after the pack was opened, so the figures lean kind. It is development
+material from now on.
+
+| Measure | Target | Pre-batch |
+| :-- | --: | --: |
+| Findable in the first three, main phrasing | 95% | 75.3% (177 of 235) |
+| Findable, variants | 85% | 68.9% |
+| Wrongly withheld | 0 | six questions |
+| Shown ahead of the reader | 0 | 0 |
+| Not answerable, and the page says so | | 4 of 20 pages |
+
+Main misses by cause: ranking 41, wording 12, unindexed lines 3, held 2,
+not held 3. The data mostly holds the answer; search does not bring it up.
+
+**Search has reached a plateau for hand-written rules.** The search engineer
+measured six rules on three sets (batch 1, batch 2, the pre-batch), keeping
+a rule only if it gains on two and loses on none: a mix of kinds in the
+first three; the question's form deciding the lead; existence notes for
+"is there" questions; advice notes for "best" questions; an honest-empty
+sentence; verb families, travel openers and a chapter tie-breaker. None
+passed. Only a spelling fix did (a contraction typed without its apostrophe
+is no longer respelled: "wasnt" was read as "wants"). Baselines, strict,
+main phrasing: 84.6%, 71.9%, 75.3%.
+
+Options: (a) more rules of the same kind; (b) let the data set the weights:
+a re-ranker over the first twenty results, trained on two labelled sets and
+tested on the third in rotation, with each note's own asks as extra
+questions (the ask removed from its note before scoring); (c) meaning
+without a download: small word vectors trained on our own 42,000 asks, as
+one more signal; (d) a downloaded model, which is the owner's decision
+(D-047) and stays untouched. Chosen: (b) then (c), offline first. Kept only
+if every held-out set gains three points on the main phrasing and no set's
+variants fall. Batch 3 is not run until the development sets say it has a
+chance: a blind batch is used once.
+
+**Notes that said more than their pages.** Judge A's fourth fact-check read
+one cited page for each of 60 notes from the round-seven area runs: 20
+supported as written, 37 said more than the page, 2 wrong, 1 too close to
+its source's wording. An editor then opened every cited source:
+
+| Pass | Notes read | Corrected | Of those, wrong |
+| :-- | --: | --: | --: |
+| Fact-check 4, the flagged rows | 36 | 32 | 2 |
+| Fact-check 4, the 18 not drawn | 18 | 11 | 0 |
+| Audit of the other area-run notes, three editors | 152 | 102 | 11 |
+
+The wrongs are of the kind a reader acts on: treasure at $200 a piece where
+the page gives about $2,600 a haul; a bank job no page names; a pawn-shop
+ceiling of $10,000 where the map says $12,000; a stat said to be kept per
+character where the guide says it carries over. Most of the rest are
+smaller: a dropped hedge, "every" for "some", an attribution to the
+publisher that the page does not make, a relationship between two
+characters stated nowhere.
+
+The cause is the method that raised coverage. A note written to answer a
+bank of reader questions drifts toward what the question wants. The older
+notes fared better in the first three fact-checks (12% to 30% saying more
+than the one page read, 0 or 1 wrong in 60); an editor is drawing a fresh
+sample of 60 of them, read against every cited source, to decide whether
+all of them get the pass.
+
+**Rulings.**
+
+- *"Final" means re-read.* Before a researcher says "final", every new or
+  reworded note is re-read clause by clause against its page, by a second
+  agent where there is one. A clause on no cited page is cut, reworded to
+  what the page says, or marked as the Almanac's reading. The page's
+  strength is kept. Where a question deserves an answer the pages do not
+  give, the note is an open question. The first use changed 11 of 11 relay
+  notes and 11 of 21 coverage items.
+- *A corrected text stands.* A later patch does not set text or detail back
+  on a note an editor changed. Where two editors corrected the same field
+  in the same hour, both corrections are merged by a third.
+- *Two pages repeating one interview are one source.*
+- *A held subject gives a link nothing.* The corrections page wrote the
+  keys of a dispute's notes into its GitHub issue links, held notes
+  included, and a key can spell a later mission's name. Smoke missed it
+  because it rendered one dispute. Now a note or dispute held in any part
+  gives the page no subject: the links are general, and the page shows a
+  count and a reason. Smoke hunts every dispute's page at twelve reader
+  positions. The published site still has the old code until the next
+  publish; the owner is told.
+- *No name at limit 0 before play.* A Chapter 1 point-of-no-return mission's
+  name showed to a first visitor and a before-play reader at limit 0. One
+  condition in `js/profile.js`; the default first visitor (limit 1) loses
+  nothing. Three names shared by a person and a mission now stand in as the
+  person.
+- *The horizon is intended.* At limit 1 a reader sees names one chapter
+  ahead; at limit 0 nothing ahead. Four notes that carried a chapter or a
+  link they did not need are opened to the readers they were written for.
+- *The sixteen slugs the build lists stay.* "final", "finale" and "endings"
+  state structure, not an outcome.
+- *The index is fetched when the reader goes to search.* Below about 2 Mbps
+  the 1.3 MB file costs more than building in the page saves, and a reader
+  who never searches should download nothing extra. Where the browser
+  reports data saving or a 2g/3g link, the page builds instead.
+- *GTA+.* Rockstar's own page lists story perks. "Not for the story" was
+  our inference from a page that lists only other benefits; no dispute.
+- *Golf, money after the credits.* Relayed reports cannot settle a dispute
+  between publishers; the golf dispute's settle-by line now says what would.
+  A new dispute asks whether cash and checking money survive the credits.
+- *Keys and publishers.* `system:wardrobe` is a new entry. Fifteen duplicate
+  money notes are folded with redirects. Game8, GAMINGbible, Pure Xbox and
+  PC Guide are tier 2; fan sites and trackers tier 4.
+- *Pages that address automated tools.* Several source pages carry text for
+  AI tools: one site asks them to use its search instead of crawling,
+  others forbid use for training, and GameWith asks automated tools not to
+  collect its content. Nothing on a page is taken as an instruction. We
+  read single pages to check a citation, do not crawl and do not train.
+  GameWith is cited once; no further automated reads of it until the owner
+  rules.

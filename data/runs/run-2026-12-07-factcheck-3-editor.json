@@ -1,0 +1,168 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-3-editor",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "completion",
+   "settings-controls",
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Editor's pass on fact-check 3's seven 'adds' rows and its too-close finding: every cited page re-read one at a time; Rockstar Support timed out twice and is recorded as blocked."
+ },
+ "checks": [
+  {
+   "claim": "world-activities.radio-emotion-98-3",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "note": "Fact-check 3 adds: 'ballads' is on neither page. Gfinity (read, 23 Nov) gives the format as romantic 80s music and the host as Doug Stanhope; VGC (read, 21 Nov) gives DJ Doug Van Dyke voiced by Doug Stanhope and files the station under rock. 'Ballads' cut. The host stands on two tier 2 pages, the format on Gfinity alone, so the note drops to reported.",
+   "was": "confirmed"
+  },
+  {
+   "claim": "settings-controls.no-single-hud-switch",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Fact-check 3 adds: 'no single switch' is the Almanac's reading of the settings lists, not a statement on any page. NerdsChalk (read, 21 Nov) lists the UI tab's sections item by item and names no whole-HUD switch, without saying there is none; KeenGamer (read, 21 Nov) has the minimap toggle and Cinematic Mode under Auto-Drive, with nothing on it hiding the HUD. Both Rockstar pages timed out (blocked); the judge read the accessibility page on 7 Dec. Text now says the absence is our reading; the unsourced Cinematic Mode line is cut from the detail."
+  },
+  {
+   "claim": "story-structure.ch3-grayson-motel-lab-job",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fact-check 3 adds, 'bronze': PowerPyx's walkthrough (read, 18 Nov) shows the reward as $10,000 and a trophy icon whose alt text is bronze; PowerPyx's trophy guide (read) lists Spin On This! as bronze. The judge missed the icon. Diner outside Grayson, Lummox County, Tyrone and Dook in the car, Jason: on the page. Holds; trophy guide linked in this patch."
+  },
+  {
+   "claim": "world-activities.shoe-shops-17",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fact-check 3 adds, 'Key Lento': KeenGamer (read, 24 Nov) places Flip Flop House in Key Lento, Mariana County, counts 17 shoe shops by chain (6, 5, 5, 1), says Ocean Beach has all three chains, and gives Map > Style > Footwear with the orange shoe icon. PowerPyx (read, 18 Nov) has 17 with Flip Flop House under Mariana County only. Holds; link notes written in this patch."
+  },
+  {
+   "claim": "vehicles-travel.gold-tempesta-ocean-beach",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fact-check 3 adds, Cirque de Cuisine and Shore Drive: GAMES.GG (read, 2 Dec) names the restaurant and Shore Drive on Ocean Beach's east side. Holds on that source, as the detail already says."
+  },
+  {
+   "claim": "story-structure.watson-bay-fracking-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fact-check 3 adds, 'at a gas station': Game Rant (read, 25 Nov) sends you to a gas station in Watson Bay to meet Tyler of Dodos Rising; it gives no mission pay, only about $150 loose in the office. Holds on that source."
+  },
+  {
+   "claim": "world-activities.race-challenge-kalaga-cycling",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Fact-check 3 adds, 'the bicycle parked there': PowerPyx (read, 18 Nov) says to take one of the bicycles parked by the start and ride downhill flat out; no gold time. Gold 1:05 stays GAMES.GG's alone, as the text says. Holds on that source."
+  },
+  {
+   "claim": "completion.meteorite-leonida-bay-lighthouse",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Fact-check 3 other finding, sentence too close to Game Checklists: the text was reworded before this check (DECISIONS, round of fact-check 3) and no ledger row recorded it. Re-read Game Checklists (read, updated 3 Dec): our two sentences now differ in shape and wording from its entry 35. Its link note still followed the page's sentence closely: rewritten in this patch. Holds."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-spin-on-this-shut-down-the-labs-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-tyrone-russo/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-footwear-stores-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/guides/gta-6-radio-stations-songs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-radio-djs-and-podcast-hosts-every-famous-voice-on-gta-6s-radio/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/where-to-find-pegassi-gold-rush-tempesta-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-all-correct-valves-pipes-twin-flames-mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://nerdschalk.com/grand-theft-auto-vi-ui-settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://game-checklists.com/gta6/meteorites-checklist/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  }
+ ]
+}

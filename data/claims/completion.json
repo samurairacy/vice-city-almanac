@@ -27408,7 +27408,7 @@
         "url": "https://game-checklists.com/gta6/meteorites-checklist/",
         "stance": "supports",
         "access": "read",
-        "note": "Beneath the lighthouse on a small island in western Leonida Bay, past the SOS island south of Bobcat Key; by boat."
+        "note": "Entry 35: at the lighthouse's base on an islet out in the bay's west, beyond the SOS island off Bobcat Key; boat needed."
       },
       {
         "url": "https://gta.tech4gamers.com/gta-6/collectibles/meteorite-chunks/",
@@ -28800,7 +28800,7 @@
   {
     "id": "completion.sets-open-later",
     "text": "Some collectible sets open only as the story goes on: Kenton's dive sites in stages from Chapter 1, Bret's hunting decks from Chapter 2 and the 1010 murals from Chapter 3. Nothing on the 100% list is lost for good.",
-    "detail": "Bret's legendary animals come only after he texts each clue. Most other sets, cards among them, can be collected from early on.",
+    "detail": "Bret's legendary animals come only after his Target Decks, and each needs his clue by text (PowerPyx's animal guide). The guides read give no chapter for the other sets.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -28868,7 +28868,7 @@
   {
     "id": "completion.collectibles-story-gated",
     "text": "Sets the story holds back: Kenton's dive sites open in stages from Chapter 1 to Chapter 3, Bret's target decks from Chapter 2 (Jason only), the legendary animals after the decks, the 1010 murals in Chapter 3, and cheats after the story.",
-    "detail": "The 1010 murals are missable: open their Snapmatic post when it appears. Kenton also goes quiet for a while after Chapter 1. Map fog never locks an area, and the guides read tie no other set to a chapter.",
+    "detail": "The 1010 murals are missable: open their Snapmatic post when it appears. Kenton also goes quiet for a while after Chapter 1. The guides read tie no other set to a chapter.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -28938,6 +28938,63 @@
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "completion.stuck-at-99-checks",
+    "text": "Stuck at 98 or 99%? About ten checklist rows need every item, so one miss holds a row back: often a valuable left in a gang operation, a bank or payday-loan safe left shut, a unique playlist, or gold at a shooting range.",
+    "detail": "All seven sets of underwater discoveries count, not only the sets on one contact's own list. Some goals count different items, not repeats: stick-ups at 50 different stores, 200 base-model vehicles. The third drone trial at each spot opens only after you beat par in the first two (gta6playertools). The 30 November update addresses frozen or wrong counters and stunt jumps that did not register: install it, restart the game, check the stunt-jump count again and retry any jump still not credited. The Click does not promise that missed entries come back on their own. The full checklist appears under Progress > Stats > 100% Completion once the credits have rolled.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [],
+    "asks": [
+      "last percent missing",
+      "can't reach full completion",
+      "completion stalled near the end",
+      "what am i missing for the checklist",
+      "one percent left",
+      "checklist row not finishing",
+      "finding what's left for completion",
+      "almost complete but not quite",
+      "completion tracker stuck",
+      "missing item for 100"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://gta6playertools.com/guides/100-percent-completion",
+        "stance": "supports",
+        "access": "read",
+        "note": "Ten rows need every item; the common misses named; counters and stunt jumps fixed by the 30 Nov update."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-progress-not-updating/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The 30 Nov update addresses wrong or stalled Progress entries and stunt jumps; restart, recheck, retry uncredited jumps; no promise missed entries return; distinct-item goals."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "completion.checklist-nothing-missable"
+      },
+      {
+        "type": "refines",
+        "claim": "meta-tech.bug-stunt-jumps-and-progress-menu"
+      }
+    ],
     "dispute": null,
     "impact": 1
   }

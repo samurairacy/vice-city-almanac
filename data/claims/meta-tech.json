@@ -8552,7 +8552,7 @@
   {
     "id": "meta-tech.screen-and-voice-languages",
     "text": "The US PlayStation Store lists 12 menu and subtitle languages: English, French, Italian, German, Spanish, Mexican Spanish, Brazilian Portuguese, Polish, Russian, Korean and both Chinese scripts. Speech is English only.",
-    "detail": "Read on the US store page; other regions' listings may differ. Screen narration and audio description are English only.",
+    "detail": "Read on the US store page; other regions' listings may differ. The page lists a basic screen reader without naming its language.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -8599,7 +8599,7 @@
   },
   {
     "id": "meta-tech.story-dlc-not-announced",
-    "text": "Rockstar has announced no story DLC. Bloomberg's Jason Schreier said on a podcast that a 'sideways expansion' could bring story or map add-ons, perhaps alongside an online mode; Rockstar has not confirmed it.",
+    "text": "Rockstar has announced no story DLC. On a podcast, Bloomberg's Jason Schreier said Rockstar may keep adding to GTA VI rather than hurry a sequel, possibly story or map add-ons released with an online mode; Rockstar has not confirmed it.",
     "detail": null,
     "kind": "meta",
     "status": "reported",
@@ -8645,8 +8645,8 @@
   },
   {
     "id": "meta-tech.no-rockstar-editor-open",
-    "text": "No guide read finds a Rockstar Editor or Director Mode in GTA VI, and Rockstar has said nothing about adding one. Photo Studio takes stills; record video with the console's capture button.",
-    "detail": "Read 7 Dec 2026: Eklipse (a clip-tool vendor) and Engadget. GamingBolt's report of Rockstar's comments on mission replay names no editor either.",
+    "text": "No guide read finds a Rockstar Editor or Director Mode in GTA VI, and Rockstar has announced none. Photo Studio takes stills; record video with the console's capture button.",
+    "detail": "Read 7 Dec 2026: Eklipse (a clip-tool vendor) and Engadget. Engadget's report of Rob Nelson's remarks to IGN, about the missing mission replay, names no editor either.",
     "kind": "open-question",
     "status": "anecdotal",
     "spoiler": 0,
@@ -8790,7 +8790,7 @@
   },
   {
     "id": "meta-tech.controller-disconnects",
-    "text": "Controller keeps dropping out? No update notes mention it and Rockstar has said nothing. A fan bug tracker logs an unconfirmed Xbox Series report from 30 Nov; a USB cable worked for one player.",
+    "text": "Controller keeps dropping out? A fan bug tracker logs an unconfirmed Xbox Series report from 30 Nov and says Rockstar has not said whether that day's update fixes it; a USB cable worked for one player.",
     "detail": "Also try a full charge or fresh batteries, updating the controller's firmware from the console's Accessories menu, moving other wireless devices away, and fully powering the console off (on Xbox, hold the button 10 seconds and unplug for a minute). On PS5 a DualSense can be reset with a pin in the hole by the Sony logo.",
     "kind": "bug",
     "status": "anecdotal",
@@ -8958,8 +8958,8 @@
   },
   {
     "id": "meta-tech.update-stuck-steps",
-    "text": "Update stuck or queued? Pause and resume it, cancel other downloads, free up storage, restart the console and router, then pick Check for Update on the game's tile. On PS5, rebuilding the database in Safe Mode is the last step.",
-    "detail": "On Xbox, hold the console's power button for about 10 seconds to restart it fully. The guide's causes: a weak connection, a full drive, or a stuck download queue.\nRead on 7 Dec: The Droid Guy.",
+    "text": "Update stuck? Pause and resume it, or restart the console; check the connection and restart the router; on PS5, pick Check for Update on the game's tile; free storage; pause other downloads. A PS5 database rebuild comes last.",
+    "detail": "On Xbox, hold the power button on the console for about 10 seconds to restart it fully, and cancel and restart the update in the queue. For the PS5 rebuild, turn the console off, hold the power button until the second beep and connect the controller by cable. The guide's causes: weak Wi-Fi, a full drive, a stuck queue, busy servers or out-of-date system software.\nRead on 7 Dec: The Droid Guy.",
     "action": null,
     "action_spoiler": null,
     "kind": "tip",
@@ -9065,7 +9065,7 @@
   {
     "id": "meta-tech.updates-no-vibration-fix",
     "text": "Neither update lists a controller or vibration fix: no item in either set of notes mentions vibration, haptics or controllers.",
-    "detail": "On PS5 the haptics strength is a setting under accessibility. Read on 7 Dec: Shacknews's copies of both sets of notes, Game Informer.",
+    "detail": "Turning vibration down or off has its own note. Read on 7 Dec: Shacknews's copies of both sets of notes, Game Informer.",
     "action": null,
     "action_spoiler": null,
     "kind": "meta",
@@ -9244,7 +9244,7 @@
   },
   {
     "id": "meta-tech.updates-last-chapter-fixes",
-    "text": "No update's notes name a fix in the last chapter. 930.087.001 fixes progress blockers across all chapters and many crashes, but the missions it names are in Chapters 2 to 4.",
+    "text": "No update's notes name a fix in the last chapter. 930.087.001 fixes progress blockers across all chapters and a large number of crashes, but the only chapters its notes name are 2 and 3.",
     "detail": "The crash fixes in both updates are general, not tied to a chapter. Read on 7 Dec: Shacknews's copies of both sets of notes.",
     "action": null,
     "action_spoiler": null,
@@ -9351,6 +9351,168 @@
       {
         "type": "refines",
         "claim": "meta-tech.bug-camera-gallery-full"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.check-installed-version",
+    "text": "To see which version is installed on PS5, highlight the game, press Options and choose Information. On Xbox Series X|S, Manage game and add-ons > Updates shows whether an update is still waiting.",
+    "detail": "The 30 November update is 01.003.000 on PS5 and 1.0.3.0 on Xbox (its own note). The PS5 build before it, from 23 November, was 01.002.002, so seeing that number suggests the update is not on yet (our reading). On PS5, Downloads in the control centre shows an update still in progress. No guide read says the game itself shows its version. One guide, so anecdotal.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "what patch am i on",
+      "game version number",
+      "am i on the latest update",
+      "check update installed",
+      "version on xbox",
+      "version on ps5",
+      "is my game updated",
+      "find the build number"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.theclick.gg/gta-6-update-not-showing/",
+        "stance": "supports",
+        "access": "read",
+        "note": "PS5: Options > Information shows the installed version; Xbox: My games & apps > Manage game and add-ons > Updates; 01.003.000 and 1.0.3.0."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.tu-930-console-version-numbers"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.map-icons-gone-checks",
+    "text": "Icons gone from the map? Title Update 930.087.001 (30 November) fixed a fault that removed all mission blips, so update first. If the minimap keeps disappearing, one guide advises setting it to always visible, not Dynamic.",
+    "detail": "The map's index groups the places you have found into nine categories (its own note). Many places show on the map only after exploration or the story has revealed them (NoobFeed).",
+    "kind": "bug",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "map markers vanished",
+      "blips disappeared",
+      "no icons on my map",
+      "radar keeps disappearing",
+      "map empty of markers",
+      "minimap gone",
+      "mission icons missing from map",
+      "map filters hiding things",
+      "where did the map symbols go"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "930.087.001 fixed every mission blip vanishing from the map."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Minimap set to always visible rather than Dynamic."
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-icons-and-markers",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Many places show on the map only once exploration or the story has revealed them."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.tu-930-ui-fixes"
+      },
+      {
+        "type": "refines",
+        "claim": "settings-controls.minimap-always-on"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.series-s-crashes-no-separate-fix",
+    "text": "Title Update 930.087.001's notes (30 November) do not single out Xbox Series S: the crash and black-screen fixes cover every platform, and the fix for a wrong frame rate after resuming names Series X and S together. Update first.",
+    "detail": "The notes describe the frame-rate fault as following a resume; the resume note gives Quick Resume as an example, though the notes do not name it. Series S runs at a lower resolution and frame rate than Series X (the performance notes). Only the 30 November notes were read for this note.",
+    "kind": "bug",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "series s keeps crashing",
+      "crash on the cheaper xbox",
+      "xbox series s freeze",
+      "does series s crash more",
+      "series s black screen",
+      "game closes on series s",
+      "series s patch fix",
+      "crashing to dashboard xbox"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "The 930.087.001 notes for PS5 and Xbox Series X|S: crash and black-screen fixes; the resume frame-rate fix names Series X and S."
+      },
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "Reprints the 930.087.001 notes: crash and black-screen fixes; the resume frame-rate fix for Series X and S."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.bug-black-screens-and-crashes"
+      },
+      {
+        "type": "refines",
+        "claim": "meta-tech.xbox-resume-frame-rate-bug"
       }
     ],
     "dispute": null,
