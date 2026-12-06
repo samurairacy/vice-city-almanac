@@ -194,7 +194,8 @@
     var p = paged(list, scope, n, opts.find);
     var none = opts.find && !p.matched ? u.empty('none', 'Nothing here matches “' + opts.find + '”.') : '';
     if (!p.shown.length && !p.held.total) return none || u.empty('none', opts.empty || 'None documented yet.');
-    return none + (p.shown.length ? u.entityList(p.shown, { scope: scope }) : '') +
+    // Cards print sub.kind through the mission table; hand them labelled copies.
+    return none + (p.shown.length ? u.entityList(p.shown.map(labelled), { scope: scope }) : '') +
       u.veil(p.held, scope) + moreControl(p.rest, opts.param || 'n', n + step, step, ['more entry', 'more entries']);
   }
 
@@ -290,6 +291,222 @@
   };
 
   /* ================================================================
+     Hub helpers. Local for now; each is listed in
+     docs/qa/reports/reference-pages.md as a candidate to move into
+     store.js (data shape) or ui.js (markup).
+     ================================================================ */
+
+  function ent(key) { return key ? store().entity(key) : null; }
+  function lc(v) { return String(v === null || v === undefined ? '' : v).toLowerCase(); }
+  function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // The "Something is missing" issue form, as the About page links to the
+  // issue forms. A link, not a request: nothing leaves until the reader
+  // follows it. Only an open subject's name goes into the title.
+  var ISSUE_NEW = 'https://github.com/samurairacy/vice-city-almanac/issues/new';
+  function missingHref(what) {
+    return ISSUE_NEW + '?template=6-missing.yml&title=' + encodeURIComponent('Missing: ' + (what || ''));
+  }
+  function missingLink(what, text) {
+    return '<a href="' + esc(missingHref(what)) + '" target="_blank" rel="noopener">' + esc(text || 'Tell us what is missing') + '</a>';
+  }
+
+  /* ---------- regions: the tree the store exposes through parentRegion ---------- */
+
+  var kidsCache = null;
+  function regionKids() {
+    if (kidsCache) return kidsCache;
+    kidsCache = {};
+    store().entities('region').forEach(function (r) {
+      var p = r.sub && r.sub.parentRegion;
+      if (p) (kidsCache[p] = kidsCache[p] || []).push(r.key);
+    });
+    return kidsCache;
+  }
+
+  // The region and every region inside it, at any depth: { key: true }.
+  var setCache = {};
+  function regionSet(key) {
+    if (!key) return {};
+    if (setCache[key]) return setCache[key];
+    var set = {};
+    (function walk(k, depth) {
+      if (set[k] || depth > 16) return;
+      set[k] = true;
+      (regionKids()[k] || []).forEach(function (c) { walk(c, depth + 1); });
+    })(key, 0);
+    return (setCache[key] = set);
+  }
+
+  // This region, then its parent, and so on up: [key, ...].
+  function regionChain(key) {
+    var out = [], seen = {}, k = key;
+    while (k && !seen[k]) {
+      seen[k] = true;
+      out.push(k);
+      var r = ent(k);
+      k = r && r.sub ? r.sub.parentRegion : null;
+    }
+    return out;
+  }
+
+  // The place an entry is at: itself for a place, its own location field,
+  // or the target of its "is located in" link.
+  function placeKeyOf(e) {
+    if (!e) return null;
+    if (e.type === 'location') return e.key;
+    if (e.sub && e.sub.location) return e.sub.location;
+    var r = (e.out || []).filter(function (x) { return x.relation === 'located-in'; })[0];
+    return r ? r.to : null;
+  }
+
+  // The region an entry is in: its own region field, or its place's.
+  function regionOf(e) {
+    if (!e) return null;
+    if (e.type === 'region') return e.key;
+    if (e.sub && e.sub.region) return e.sub.region;
+    var p = placeKeyOf(e);
+    if (p && p !== e.key) {
+      var pe = ent(p);
+      if (pe) return pe.type === 'region' ? pe.key : (pe.sub && pe.sub.region) || null;
+    }
+    return null;
+  }
+
+  function inRegion(e, set) { var r = regionOf(e); return !!(r && set[r]); }
+
+  /* ---------- kinds: the membership rule search's group words use ---------- */
+
+  // An entry belongs to a kind when its own kind is that kind, or one of a
+  // place's services is (case-insensitive). The same rule as groupMembers in
+  // js/store.js, so "gun shops" counts the same here as in search.
+  function kindMatch(e, want) {
+    want = lc(want);
+    if (!want) return true;
+    if (lc(e.sub && e.sub.kind) === want) return true;
+    var sv = e.sub && e.sub.services;
+    sv = Array.isArray(sv) ? sv : String(sv || '').split(/[,;]\s*/);
+    return sv.some(function (x) { return lc(x) === want; });
+  }
+
+  var KIND_TABLE = { location: 'location_kind', activity: 'activity_kind', mission: 'mission_kind', media: 'media_kind' };
+
+  // "Gun shops" for location/weapons: search's own word for the group first,
+  // then the lookup table's label, then the word itself.
+  function kindLabel(type, kind) {
+    var rows = store().rows ? store().rows('search_group') : [];
+    var g = rows.filter(function (r) { return r.entity_type === type && lc(r.kind) === lc(kind) && r.label; })[0];
+    if (g) return g.label;
+    var table = KIND_TABLE[type];
+    if (table) {
+      var row = store().lookup(table).byCode.get(String(kind));
+      if (row) return row.label;
+    }
+    return cap(kind);
+  }
+
+  // Plural label for a location kind on a region page.
+  var PLACE_GROUPS = [
+    ['hideout', 'Robbery sites'], ['weapons', 'Gun shops'], ['shop', 'Shops'], ['garage', 'Garages'],
+    ['safehouse', 'Safehouses'], ['gym', 'Gyms'], ['range', 'Shooting ranges'], ['service', 'Services'],
+    ['interior', 'Interiors'], ['poi', 'Points of interest']
+  ];
+  // Groups a region page always names, so an empty one says so.
+  var PLACE_GROUPS_ALWAYS = { hideout: 1, weapons: 1, shop: 1, garage: 1, safehouse: 1, gym: 1 };
+
+  /* ---------- one function for every list, count and chip ---------- */
+
+  // An entry passes the filters in the address. skip: one filter group to
+  // leave out (to count the options of that group against the others).
+  function passes(e, q, defs, skip) {
+    if (skip !== 'missable' && q.missable && !e.missable) return false;
+    if (skip !== 'region' && q.region && !inRegion(e, regionSet(q.region))) return false;
+    if (skip !== 'kind' && q.kind) {
+      var kd = defs.filter(function (d) { return d.group === 'kind'; })[0];
+      var ok = kd && !kd.table ? lc(kd.get(e)) === lc(q.kind) : kindMatch(e, q.kind);
+      if (!ok) return false;
+    }
+    return defs.every(function (d) {
+      return d.group === 'kind' || d.group === skip || !q[d.group] || String(d.get(e)) === String(q[d.group]);
+    });
+  }
+
+  // Everything a type list shows and counts, in order. The heading, the
+  // chips, the index card and every "N in this list" link read this.
+  function browseSet(type, query) {
+    query = query || {};
+    var all = store().entities(type);
+    var docs = all.filter(function (e) { return !e.isStub; });
+    var stubs = all.filter(function (e) { return e.isStub; });
+    var defs = FACETS[type] || [];
+    var region = query.region ? ent(query.region) : null;
+    if (region && region.type !== 'region') region = null;
+    var q = Object.assign({}, query, { region: region ? region.key : null });
+    var list = docs.filter(function (e) { return passes(e, q, defs, null); });
+    return { type: type, all: all, docs: docs, stubs: stubs, defs: defs, query: q, region: region, list: list };
+  }
+
+  function countIn(type, query) { return browseSet(type, query).list.length; }
+
+  // The address of a filtered list, built the one way.
+  function listHref(type, query) { return href('type', type, query); }
+
+  /* ---------- small renderers ---------- */
+
+  // Chips for entries through the visibility rule, with the veil when any
+  // is held. Returns { html, shown, held }.
+  function chipsVeiled(keys, scope) {
+    var list = [], seen = {};
+    (keys || []).forEach(function (k) { var e = ent(k); if (e && !seen[e.key]) { seen[e.key] = true; list.push(e); } });
+    var split = vis().split(list, { scope: scope });
+    var u = ui();
+    var html = split.shown.length ? '<span class="cluster hub-chips">' + split.shown.map(function (e) { return u.entityChip(e, { scope: scope }); }).join('') + '</span>' : '';
+    return { html: html, shown: split.shown, held: split.held };
+  }
+
+  function heldBits(held) {
+    return { total: held.total, spoiler: held.spoiler, horizon: held.horizon, floor: held.floor, items: held.items || [] };
+  }
+
+  function addHeld(into, held) {
+    into.total += held.total; into.spoiler += held.spoiler; into.horizon += held.horizon; into.floor += held.floor;
+    into.items = into.items.concat(held.items || []);
+    return into;
+  }
+
+  function noHeld() { return { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] }; }
+
+  // A [label, html] ledger in the markup ui.factTable uses, so the two read
+  // as one list. v is trusted HTML; k is escaped here.
+  function ledger(rows) {
+    rows = rows.filter(function (r) { return r && r.v; });
+    if (!rows.length) return '';
+    return '<dl class="facts">' + rows.map(function (r) {
+      return '<div class="fact"><dt>' + esc(r.k) + '</dt><dd>' + r.v + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  // The fact table and a ledger, joined into one list when they meet.
+  function joinFacts(a, b) {
+    if (/<\/dl>$/.test(a) && /^<dl class="facts">/.test(b)) return a.slice(0, -5) + b.slice('<dl class="facts">'.length);
+    return a + b;
+  }
+
+  // ui.factTable prints a few codes raw ("hideout", "assault-rifle"). Hand
+  // it a copy with the lookup labels in their place; the entry is not changed.
+  var RAW_CODES = {
+    location: [['kind', 'location_kind']], activity: [['kind', 'activity_kind']], media: [['kind', 'media_kind']], weapon: [['weaponClass', 'weapon_class']], vehicle: [['vehicleClass', 'vehicle_class']],
+    item: [['category', 'item_category']], trophy: [['grade', 'trophy_grade']], control: [['context', 'control_context']]
+  };
+  function labelled(e) {
+    var fields = RAW_CODES[e.type];
+    if (!fields) return e;
+    var sub = Object.assign({}, e.sub);
+    fields.forEach(function (f) { if (sub[f[0]] !== null && sub[f[0]] !== undefined && sub[f[0]] !== '') sub[f[0]] = label(f[1], sub[f[0]]); });
+    return Object.assign({}, e, { sub: sub });
+  }
+
+  /* ================================================================
      #/browse — the index
      ================================================================ */
 
@@ -320,6 +537,7 @@
       if (n === 0) return;
       dests.push(u.btn(text, { href: href('page', path), kind: 'ghost', icon: icon }));
     }
+    dest('Stuck? Known problems', 'stuck', 'warn', null);
     dest('Guides', 'guides', 'entry', s.guides().length);
     dest('Pulse', 'pulse', 'community', s.claims({ community: true }).length + s.disputes().length);
     dest('Disputes', 'disputes', 'unsure', s.disputes().length);
@@ -347,7 +565,8 @@
 
     var html = u.pageHead('Browse', { kicker: 'The index', lede: 'Every kind of entry and every subject the Almanac covers.' }) +
       '<nav class="cluster" aria-label="Destinations">' + dests.join('') + '</nav>' +
-      (typeHtml || u.empty('gap', 'No entries documented yet.')) + domainHtml;
+      (typeHtml || u.empty('gap', 'No entries documented yet.')) + domainHtml +
+      '<p class="muted">Looked for something and it is not here? ' + missingLink('', 'Tell us what is missing') + '.</p>';
     return { title: 'Browse', html: page(html) };
   }
 
@@ -396,26 +615,22 @@
     setting: [{ group: 'menu', label: 'Menu', get: settingSection }]
   };
 
-  function facetGroups(defs, list) {
+  // Chips counted the way the list is filtered: each option's count is what
+  // the list would hold with that option chosen and the other filters kept.
+  function facetGroups(set) {
+    var defs = set.defs, docs = set.docs, q = set.query;
     return defs.map(function (d) {
-      var counts = countBy(list, d.get);
-      var values = Object.keys(counts);
+      var base = docs.filter(function (e) { return passes(e, q, defs, d.group); });
+      var viaKind = d.group === 'kind' && !!d.table;
+      var values = Object.keys(countBy(docs, d.get));
       if (d.table) values = byLookup(d.table, values);
       else values.sort(function (a, b) { return (isFinite(a) && isFinite(b)) ? a - b : cmp(a, b); });
-      return {
-        group: d.group, label: d.label,
-        options: values.map(function (v) {
-          return { value: v, label: d.name ? d.name(v) : d.table ? label(d.table, v) : v, count: counts[v] };
-        })
-      };
-    }).filter(function (g) { return g.options.length > 1; });
-  }
-
-  function applyFacets(defs, list, query) {
-    return list.filter(function (e) {
-      if (query.missable && !e.missable) return false;
-      return defs.every(function (d) { return !query[d.group] || String(d.get(e)) === String(query[d.group]); });
-    });
+      var options = values.map(function (v) {
+        var n = base.filter(function (e) { return viaKind ? kindMatch(e, v) : String(d.get(e)) === String(v); }).length;
+        return { value: v, label: d.name ? d.name(v) : d.table ? label(d.table, v) : v, count: n };
+      }).filter(function (o) { return o.count || lc(q[d.group]) === lc(o.value); });
+      return { group: d.group, label: d.label, options: options };
+    }).filter(function (g) { return g.options.length > 1 || q[g.group]; });
   }
 
   // Group entities into ordered sections: [{key, label, items}].
@@ -576,7 +791,8 @@
   function termList(terms, scope) {
     if (!terms.length) return '';
     return '<dl class="stack">' + terms.map(function (e) {
-      return '<div><dt>' + ui().entityChip(e, { scope: scope }) + '</dt><dd>' + esc(e.summary || 'Definition not written yet.') +
+      var kind = e.type !== 'term' ? ' <span class="muted">' + esc(label('entity_type', e.type)) + '</span>' : '';
+      return '<div><dt>' + ui().entityChip(e, { scope: scope }) + kind + '</dt><dd>' + esc(e.summary || 'Definition not written yet.') +
         (e.aliases && e.aliases.length ? ' <span class="muted">Also: ' + esc(e.aliases.join(', ')) + '</span>' : '') + '</dd></div>';
     }).join('') + '</dl>';
   }
@@ -607,19 +823,56 @@
 
   // The entries of a type after the facet chips: { docs, stubs, list, groups, active }.
   function typeLists(type, query) {
-    var all = store().entities(type);
-    var docs = all.filter(function (e) { return !e.isStub; });
-    var stubs = all.filter(function (e) { return e.isStub; });
-    var defs = FACETS[type] || [];
-    var groups = facetGroups(defs, docs);
-    var missables = docs.filter(function (e) { return e.missable; }).length;
+    var set = browseSet(type, query);
+    var groups = facetGroups(set);
+    var missables = set.docs.filter(function (e) { return e.missable && passes(e, set.query, set.defs, 'missable'); }).length;
     if (missables) groups.push({ group: 'missable', label: 'Missable', options: [{ value: '1', label: 'Missable only', count: missables }] });
     var active = {};
-    groups.forEach(function (g) { if (query[g.group]) active[g.group] = query[g.group]; });
-    return { all: all, docs: docs, stubs: stubs, list: applyFacets(defs, docs, query), groups: groups, active: active };
+    groups.forEach(function (g) { if (set.query[g.group]) active[g.group] = set.query[g.group]; });
+    return Object.assign(set, { groups: groups, active: active });
+  }
+
+  // Types whose entries can be placed in a region (their own field, or a place).
+  function regionable(docs) {
+    return docs.some(function (e) { return !!regionOf(e); });
+  }
+
+  // Regions in tree order, each with how many entries of the list (other
+  // filters kept) lie in it or in the regions inside it.
+  function regionOptions(set) {
+    var base = set.docs.filter(function (e) { return passes(e, set.query, set.defs, 'region'); });
+    var out = [];
+    var roots = store().entities('region').filter(function (r) { return !r.sub.parentRegion || !ent(r.sub.parentRegion); });
+    (function walk(list, depth) {
+      list.slice().sort(function (a, b) { return cmp(a.name, b.name); }).forEach(function (r) {
+        if (!vis().entity(r).open) return;
+        var inSet = regionSet(r.key);
+        var n = base.filter(function (e) { return inRegion(e, inSet); }).length;
+        if (n || (set.region && set.region.key === r.key)) {
+          out.push({ value: r.key, label: new Array(depth + 1).join(' ') + vis().name(r) + ' (' + fmt(n) + ')' });
+        }
+        walk((regionKids()[r.key] || []).map(ent).filter(Boolean), depth + 1);
+      });
+    })(roots, 0);
+    return out;
+  }
+
+  // "Gun shops in Port Gellhorn": the filters in plain words, or ''.
+  function filterWords(set) {
+    var q = set.query, bits = [];
+    if (q.kind) bits.push(kindLabel(set.type, q.kind));
+    if (set.region) bits.push('in ' + vis().name(set.region));
+    return bits.join(' ');
+  }
+
+  function filteredEmpty(t, info) {
+    var words = filterWords(t);
+    return (words ? '“' + cap(words) + '”: none documented yet.' : 'Nothing matches these filters.') +
+      ' The Almanac has ' + plural(t.docs.length, info.one, info.many) + ' in all.';
   }
 
   function typeSwitch(type, t, scope, query, find, filtered, info) {
+    if (filtered && !t.list.length) return ui().empty('gap', filteredEmpty(t, info), { action: { label: 'Clear filters', href: listHref(type, {}) } });
     switch (type) {
       case 'control': return controlsBody(t.list, scope, find);
       case 'setting': return settingsBody(t.list, scope, find);
@@ -628,7 +881,7 @@
       case 'term': return termsBody(t.list, scope, find);
       default:
         return entitiesPaged(t.list, scope, int(query.n, 60), 60, {
-          find: find, empty: filtered ? 'Nothing matches these filters.' : 'No ' + info.many + ' documented yet.'
+          find: find, empty: filtered ? filteredEmpty(t, info) : 'No ' + info.many + ' documented yet.'
         });
     }
   }
@@ -648,8 +901,11 @@
       var open = vis().split(list, { scope: scope }).shown.filter(matcher(find)).length;
       line = (open ? plural(open, info.one, info.many) : 'None') + ' match “' + find + '”';
     } else {
-      line = filtered ? (list.length ? plural(list.length, info.one, info.many) : 'None') + ' match, of ' + fmt(docs.length) : plural(docs.length, info.one, info.many);
+      var words = filterWords(t);
+      line = filtered ? (list.length ? plural(list.length, info.one, info.many) : 'None') + (words ? ': ' + words : ' match') + ', of ' + fmt(docs.length) : plural(docs.length, info.one, info.many);
       if (type === 'control') line += ' for ' + label('platform', platform());
+      var heldN = vis().split(list, { scope: scope }).held.total;
+      if (heldN) line += ' (' + fmt(heldN) + ' held back, counted below)';
     }
     return '<p class="muted" role="status">' + esc(line) + '</p>' + body;
   }
@@ -684,9 +940,23 @@
           });
         }) + '</div>'
       : '';
+    var regionBox = '';
+    if (regionable(t.docs) && typeof u.field === 'function') {
+      var ropts = regionOptions(t);
+      if (ropts.length) {
+        regionBox = '<div class="hub-region">' + u.field({
+          type: 'select', name: 'region', label: 'Where', change: 'ref-region',
+          value: t.region ? t.region.key : '',
+          options: [{ value: '', label: 'Everywhere (' + fmt(countIn(type, withQ(query, { region: null }))) + ')' }].concat(ropts)
+        }) + '</div>';
+      }
+    }
+    var clear = (t.query.kind || t.region)
+      ? '<div class="cluster">' + u.btn('Clear filters', { href: listHref(type, {}), kind: 'ghost', icon: 'cross' }) + '</div>'
+      : '';
     var html = u.pageHead(info.title, { kicker: groupOf(type), lede: info.about || null, crumbs: [browseCrumb()] }) +
-      filterBox +
-      (t.groups.length ? u.facets(t.groups, t.active) : '') +
+      filterBox + regionBox +
+      (t.groups.length ? u.facets(t.groups, t.active) : '') + clear +
       '<div id="ref-list" class="stack">' + typeBody(type, query, find) + '</div>' +
       stubsSection(t.stubs, 'type:' + type + ':stubs');
     return { title: info.title, html: page(html) };
@@ -719,10 +989,6 @@
     function txt(v) { return v === null || v === undefined || v === '' ? '' : esc(v); }
     function chip(key) { return key ? u.entityChip(key) : ''; }
     switch (e.type) {
-      case 'mission':
-        add('Kind', txt(s.kind ? label('mission_kind', s.kind) : ''));
-        if (e.chapter) add('Chapter', link(href('chapter', e.chapter), 'Chapter ' + esc(e.chapter)));
-        break;
       case 'weapon':
         add('Comes fitted with', txt(s.preinstalled));
         add('Unique variant', yesNo(s.isUnique));
@@ -741,9 +1007,6 @@
         break;
       case 'app':
         add('How to get it', txt(s.unlockHow));
-        break;
-      case 'region':
-        add('Part of', chip(s.parentRegion));
         break;
       case 'chapter':
         add('Ends with', chip(s.endsWithMission));
@@ -769,12 +1032,6 @@
     return rows;
   }
 
-  function extrasTable(e) {
-    var rows = extraRows(e);
-    if (!rows.length) return '';
-    return ui().table([{ key: 'k', label: 'Detail' }, { key: 'v', label: 'Value', html: true }], rows);
-  }
-
   function listsFor(e) {
     var u = ui(), s = e.sub || {}, out = '';
     function block(title, items) {
@@ -792,12 +1049,6 @@
   function linkedLists(e) {
     var u = ui(), s = store(), out = '';
     var scope = sid('e', e.key);
-    if (e.type === 'region') {
-      var places = s.entities('location').filter(function (l) { return l.sub.region === e.key && !l.isStub; });
-      var parts = s.entities('region').filter(function (r) { return r.sub.parentRegion === e.key; });
-      if (parts.length) out += section(u.sectionHead('Areas within', { count: parts.length }) + openly(scope + ':areas', function () { return u.entityList(parts, { scope: scope + ':areas' }); }));
-      if (places.length) out += section(u.sectionHead('Places here', { count: places.length }) + entitiesPaged(places, scope + ':places', 24, 24, { param: 'places' }));
-    }
     if (e.type === 'character') {
       var given = s.entities('mission').filter(function (m) { return m.sub.giver === e.key; });
       if (given.length) out += section(u.sectionHead('Missions given', { count: given.length }) + openly(scope + ':given', function () { return u.entityList(given, { scope: scope + ':given' }); }));
@@ -827,7 +1078,8 @@
       (recNote ? ' (' + esc(recNote.charAt(0).toLowerCase() + recNote.slice(1)) + ')' : '') + '.' +
       (m.recoverHow ? ' How to get it back: ' + esc(m.recoverHow) : '') +
       (m.note ? ' ' + esc(m.note) : '') +
-      (m.claim ? ' <a href="' + esc(href('claim', m.claim)) + '">Evidence</a>' : '');
+      // The evidence link only when the rule shows that note; a held one is not a link.
+      (m.claim && s.claim(m.claim) && vis().claim(s.claim(m.claim)).open ? ' <a href="' + esc(href('claim', m.claim)) + '">Evidence</a>' : '');
     var out = u.note('warn', html);
 
     // Tickable when a checklist item covers this entry.
@@ -844,13 +1096,17 @@
     return section(out);
   }
 
-  var KIND_FIRST = ['warning', 'missable'];
 
   function claimsSection(e, query) {
     var u = ui(), s = store();
     var all = e.claims.map(s.claim).filter(Boolean);
     var head = u.sectionHead('What is known', { kicker: 'Notes', count: all.length || null });
-    if (!all.length) return section(head + u.empty('gap', 'No notes about this entry yet.'));
+    if (!all.length) {
+      var what = typeInfo(e.type).one;
+      return section(head + u.empty('gap', 'Not documented yet: the Almanac holds no notes about this ' + what +
+        ', only what is shown on this page. If you know something about it, tell us.',
+        { action: u.btn('Tell us what is missing', { href: missingHref(vis().name(e)), kind: 'ghost', icon: 'gap' }) }));
+    }
     var scope = sid('e', e.key);
     var facets = '', list = all;
     if (all.length > 12) {
@@ -864,23 +1120,41 @@
       if (query.status) list = all.filter(function (c) { return c.status === query.status; });
     }
     var card = { showEntities: true, context: e.key };
-    var body;
-    if (list.length > 8) {
-      var kindOf = function (c) {
-        return c.kind === 'warning' ? 'warning' : (c.tags.indexOf('missables') >= 0 ? 'missable' : c.kind);
-      };
-      var order = KIND_FIRST.concat(s.lookup('claim_kind').map(function (r) { return r.code; }));
-      var byKind = {};
-      list.forEach(function (c) { (byKind[kindOf(c)] = byKind[kindOf(c)] || []).push(c); });
-      Object.keys(byKind).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
-      body = order.filter(function (k, i) { return byKind[k] && order.indexOf(k) === i; }).map(function (k) {
-        return section(u.sectionHead(KIND_PLURAL[k] || label('claim_kind', k), { level: 3, count: byKind[k].length }) +
-          openly(scope + ':' + k, function () { return u.claimList(byKind[k], Object.assign({ scope: scope + ':' + k }, card)); }));
+    // One split for the whole list, one veil at the end: the groups below
+    // hold only what the reader may see, so a group's heading never hints
+    // at a held note. Every group uses the same scope, so one Peek opens all.
+    var body = openly(scope, function () {
+      var split = vis().split(list, { scope: scope });
+      var shown = split.shown, groups = { act: [], context: [], trouble: [] };
+      shown.forEach(function (c) { groups[noteGroup(c)].push(c); });
+      var many = shown.length > 4;
+      var out = NOTE_GROUPS.map(function (g) {
+        var items = groups[g[0]];
+        if (!items.length) return '';
+        var listHtml = u.claimList(items, Object.assign({ scope: scope }, card));
+        // A bug here is one of many: the Stuck page groups them by symptom.
+        if (g[0] === 'trouble' && items.some(function (c) { return c.kind === 'bug'; })) {
+          listHtml += '<p class="muted">' + link(href('page', 'stuck'), 'More known problems') + ', grouped by what goes wrong.</p>';
+        }
+        return many ? section(u.sectionHead(g[1], { level: 3, count: items.length }) + listHtml) : listHtml;
       }).join('');
-    } else {
-      body = openly(scope, function () { return u.claimList(list, Object.assign({ scope: scope, empty: 'No notes with this status.' }, card)); });
-    }
+      if (!shown.length && !split.held.total) out = u.empty('none', 'No notes with this status.');
+      return out + u.veil(split.held, scope);
+    });
     return section(head + facets + body);
+  }
+
+  // Notes a reader acts on come first (where, how, codes, prices, steps),
+  // then context, then what is broken or argued over. Presentation only:
+  // which notes may be seen is decided by VCA.vis before this runs.
+  var NOTE_GROUPS = [['act', 'Where, how and what to do'], ['context', 'Background'], ['trouble', 'Bugs and disputes']];
+  var ACT_KINDS = { tip: 1, strategy: 1, recommendation: 1, warning: 1, 'hidden-feature': 1, exploit: 1 };
+  var ACT_WORDS = /\$\s?\d|\b\d{3,}\b|\bcodes?\b|\bprices?\b|\bcosts?\b|\b(north|south|east|west)(-?(east|west))?\b|\blocated\b|\b(is|are|lies|sits) (in|on|at|behind|beside|near|inside|under|upstairs|downstairs)\b|\bfound (in|on|at)\b|\b(press|hold|tap)\b|\bunlock/i;
+  function noteGroup(c) {
+    if (c.kind === 'bug' || c.dispute) return 'trouble';
+    if (ACT_KINDS[c.kind] || c.action) return 'act';
+    if ((c.kind === 'fact' || c.kind === 'mechanic') && ACT_WORDS.test(c.text || '')) return 'act';
+    return 'context';
   }
 
   function heldSource(s) {
@@ -902,6 +1176,455 @@
       '<div class="stack">' + rows + '</div>' + more);
   }
 
+  /* ================================================================
+     Entry hubs: what is here, what to do with it, what links to it
+     ================================================================ */
+
+  function relKeys(e, dir, code) {
+    return (dir === 'out' ? e.out : e.in).filter(function (r) { return r.relation === code; })
+      .map(function (r) { return dir === 'out' ? r.to : r.from; });
+  }
+
+  // A hub collects chip rows and their held entries, so the page shows one
+  // veil (one Peek) for the whole block.
+  function hubCtx(e, name) {
+    var scope = sid('e', e.key) + ':' + name;
+    var held = noHeld();
+    return {
+      scope: scope, held: held, used: {},
+      chips: function (keys) {
+        var c = chipsVeiled(keys, scope);
+        addHeld(held, c.held);
+        return c;
+      },
+      row: function (k, keys, rel) {
+        if (rel) this.used[rel] = true;
+        var c = this.chips(keys);
+        if (!c.shown.length && !c.held.total) return null;
+        return { k: k, v: c.html || '<span class="muted">' + esc(heldPhrase(c.held)) + '</span>' };
+      },
+      veil: function () { return ui().veil(heldBits(held), scope); }
+    };
+  }
+
+  // "Kingpin Bowling, in Port Gellhorn, in Kelly County, in Leonida".
+  function whereRow(e, h) {
+    var r = e.type === 'region' ? (e.sub && e.sub.parentRegion) : regionOf(e);
+    var place = e.type !== 'location' && e.type !== 'region' ? placeKeyOf(e) : null;
+    var keys = (place && place !== e.key ? [place] : []).concat(r ? regionChain(r) : []);
+    if (!keys.length) return null;
+    // One place: the row says it, so Connected need not say it again.
+    if (place && relKeys(e, 'out', 'located-in').length <= 1) h.used['out:located-in'] = true;
+    var word = e.type === 'region' ? 'Part of' : e.type === 'mission' ? 'Starts at' : 'Where';
+    var c = h.chips(keys);
+    if (!c.shown.length) return c.held.total ? { k: word, v: '<span class="muted">' + esc(heldPhrase(c.held)) + '</span>' } : null;
+    var u = ui();
+    return {
+      k: word,
+      v: c.shown.map(function (x) { return u.entityChip(x, { scope: h.scope }); }).join(' <span class="muted">in</span> ')
+    };
+  }
+
+  /* ---------- robbery venue: what is there to take ---------- */
+
+  function money(n) { return '$' + fmt(n); }
+  function cashCell(v) {
+    var lo = v.valueLow, hi = v.valueHigh;
+    if (lo === null && hi === null) return '<span class="muted">Not recorded</span>';
+    if (lo !== null && hi !== null) return esc(lo === hi ? money(lo) : money(lo) + '–' + money(hi));
+    return esc('About ' + money(lo !== null ? lo : hi));
+  }
+
+  function codeCell(v) {
+    var out;
+    if (v.codeVaries) out = '<b>Changes each save</b>';
+    else if (v.code) out = '<span class="mono hub-code">' + esc(v.code) + '</span>';
+    else if (v.opensBy === 'code') out = '<span class="muted">Not recorded</span>';
+    else out = '<span class="muted">No code</span>';
+    if (v.codeClue) out += '<span class="hub-clue muted">Shown: ' + esc(v.codeClue) + '</span>';
+    // One child per cell: a stacked row is a two-column grid (label, value).
+    return '<span class="hub-cell">' + out + '</span>';
+  }
+
+  function valuablesBlock(e) {
+    var vals = (e.sub && e.sub.valuables || []).slice().sort(function (a, b) { return (a.ordinal || 0) - (b.ordinal || 0); });
+    if (!vals.length) return '';
+    var s = store(), u = ui();
+    var scope = sid('e', e.key) + ':vals';
+    return openly(scope, function () {
+      var held = noHeld(), unsourced = 0, rows = [];
+      // A row is shown only when the visibility rule shows the note it rests on.
+      vals.forEach(function (v) {
+        var c = v.claim ? s.claim(v.claim) : null;
+        if (!c) { unsourced++; return; }
+        var vv = vis().claim(c, { scope: scope });
+        if (!vv.open) { held.total++; held[vv.reason] = (held[vv.reason] || 0) + 1; held.items.push(c); return; }
+        rows.push({ v: v, c: c });
+      });
+      var keyN = rows.filter(function (r) { return r.v.isKey; }).length;
+      var cols = [
+        { key: 'w', label: 'What', html: true }, { key: 'p', label: 'Where', html: true },
+        { key: 'o', label: 'How it opens', html: true }, { key: 'k', label: 'Code', html: true },
+        { key: 'm', label: 'Cash', html: true }, { key: 'n', label: 'Note', html: true }
+      ];
+      var body = rows.length ? u.table(cols, rows.map(function (r) {
+        var v = r.v, c = r.c;
+        var what = v.item ? u.entityChip(v.item, { scope: scope }) + (v.label ? ' <span class="muted">' + esc(v.label) + '</span>' : '') : '<b>' + esc(v.label || 'Unnamed valuable') + '</b>';
+        what += v.isKey ? ' <span class="hub-key">Key valuable</span>' : ' <span class="hub-extra">Extra, not key</span>';
+        return {
+          w: what,
+          p: v.where ? esc(v.where) : '<span class="muted">Not recorded</span>',
+          o: v.opensBy ? esc(label('valuable_open_method', v.opensBy)) : '<span class="muted">Not recorded</span>',
+          k: codeCell(v),
+          m: cashCell(v),
+          n: '<a href="' + esc(href('claim', c.key)) + '">' + u.statusMark(c.status) + ' ' + esc(label('claim_status', c.status)) + '</a>'
+        };
+      })) : '';
+      var line = rows.length
+        ? plural(rows.length, 'valuable') + ' documented here, ' + fmt(keyN) + ' of them key. In the order a guide walks them.'
+        : 'None of the valuables documented here can be shown at your setting.';
+      return section(u.sectionHead('What is there to take', { kicker: 'Valuables', count: rows.length + held.total }) +
+        muted(line) + (body ? '<div class="hub-vals">' + body + '</div>' : '') + u.veil(heldBits(held), scope) +
+        (unsourced ? muted(plural(unsourced, 'row has', 'rows have') + ' no note behind it yet, so it is not shown.') : ''));
+    });
+  }
+
+  /* ---------- mission: where it sits, who, what it opens, I am here ---------- */
+
+  function seqItem(m, word, scope) {
+    if (!m) return null;
+    var u = ui();
+    var v = vis().entity(m, { scope: scope });
+    if (v.open) return openly(scope, function () { return u.entityChip(m, { scope: scope }); });
+    // Never named, never a link: the address would name it.
+    return '<span>' + esc(word) + '</span>' + u.veil({ total: 1, spoiler: v.reason === 'spoiler' ? 1 : 0, horizon: v.reason === 'horizon' ? 1 : 0, floor: v.reason === 'floor' ? 1 : 0, items: [m] }, scope);
+  }
+
+  function hereControl(e) {
+    var s = store(), u = ui(), pr = VCA.profile;
+    var order = s.storyOrder(e);
+    if (order === null || !e.chapter) {
+      return muted('Your place in the story is kept by the numbered story missions. This one is ' +
+        (e.sub && e.sub.kind ? label('mission_kind', e.sub.kind).toLowerCase() : 'not one of them') + ', so it does not move it.') +
+        (e.chapter ? '<p>' + link(href('chapter', e.chapter), 'Set your place on the Chapter ' + esc(e.chapter) + ' page') + '</p>' : '');
+    }
+    var ms = s.missions(e.chapter);
+    var idx = -1;
+    ms.forEach(function (m, i) { if (m.key === e.key) idx = i; });
+    var prevIn = idx > 0 ? ms[idx - 1] : null;
+    var state = '';
+    if (pr && pr.isSet()) {
+      var p = pr.get();
+      var next = pr.nextMission ? pr.nextMission() : null;
+      if (p.stage === 'finished') state = 'You have finished the story.';
+      else if (p.bookmark === e.key) state = 'Your place: you have finished this one.';
+      else if (next && next.key === e.key) state = 'Your place: this is your next story mission.';
+      else if (pr.bookmarkOrder() > order) state = 'You are past this mission.';
+      else state = 'This mission is ahead of your place.';
+    } else {
+      state = 'You have not set your place yet.';
+    }
+    var aboutVal = prevIn ? String(s.storyOrder(prevIn)) : '';
+    var cur = pr && pr.isSet() && pr.get().bookmark === e.key ? String(order) : aboutVal;
+    // The play pages' own picker act (pick-mission): the same form, the same
+    // storage, the same undo. Values are story numbers, never keys.
+    return '<form class="stack hub-here" data-submit="pick-mission" data-chapter="' + esc(e.chapter) + '" data-bell="1">' +
+      '<p class="muted" role="status">' + esc(state) + '</p>' +
+      u.field({
+        type: 'select', name: 'mission', label: 'I am here', value: cur,
+        options: [{ value: aboutVal, label: 'About to play this one' }, { value: String(order), label: 'Just finished this one' }]
+      }) +
+      '<div class="cluster"><button type="submit" class="btn btn-primary">' + u.icon('check') + '<span>Set my place</span></button></div></form>';
+  }
+
+  function missionHub(e, h) {
+    var s = store(), u = ui(), sub = e.sub || {};
+    var rows = [];
+    var order = s.storyOrder(e);
+    if (e.chapter) rows.push({ k: 'Chapter', v: link(href('chapter', e.chapter), 'Chapter ' + esc(e.chapter)) });
+    rows.push({ k: 'Order', v: esc(order !== null ? 'Story mission ' + order + ' of ' + s.missions().length : (sub.kind ? label('mission_kind', sub.kind) : 'Mission') + ', outside the numbered story order') });
+    rows.push(h.row('Given by', sub.giver ? [sub.giver] : []));
+    rows.push(h.row('Played as', relKeys(e, 'out', 'played-as'), 'out:played-as'));
+    rows.push(h.row('Opens after', relKeys(e, 'out', 'available-after'), 'out:available-after'));
+    rows.push(h.row('Needs', relKeys(e, 'out', 'requires'), 'out:requires'));
+    rows.push(h.row('Unlocks', relKeys(e, 'out', 'unlocks'), 'out:unlocks'));
+    rows.push(h.row('Opens up', relKeys(e, 'in', 'available-after'), 'in:available-after'));
+    rows.push({ k: 'Point of no return', v: sub.isPointOfNoReturn ? '<b>Yes.</b> ' + link(href('before', e.key), 'What closes and how to get ready') : 'No' });
+    var cut = h.row('Missable before it', relKeys(e, 'in', 'cutoff-before'), 'in:cutoff-before');
+    var closing = VCA.track && VCA.track.closingAt ? VCA.track.closingAt(e.key) : [];
+    if (cut || closing.length) {
+      var v = cut ? cut.v : '';
+      if (closing.length) v += (v ? '<br>' : '') + link(href('before', e.key), esc(plural(closing.length, 'checklist item closes', 'checklist items close') + ' when it starts'));
+      rows.push({ k: 'Missable before it', v: v });
+    }
+
+    var seq = '';
+    if (order !== null) {
+      var ms = s.missions(), i = -1;
+      ms.forEach(function (m, j) { if (m.key === e.key) i = j; });
+      var base = sid('e', e.key);
+      var prev = seqItem(ms[i - 1], 'The previous mission', base + ':prev');
+      var next = seqItem(ms[i + 1], 'The next mission', base + ':next');
+      seq = '<div class="hub-seq">' +
+        '<div class="hub-seq-item"><p class="plate">Before this</p>' + (prev || muted('Nothing: this is the first story mission.')) + '</div>' +
+        '<div class="hub-seq-item"><p class="plate">After this</p>' + (next || muted('Nothing: this is the last story mission.')) + '</div></div>';
+    }
+    return {
+      rows: rows,
+      html: section(u.sectionHead('In the story', { kicker: 'Order and place' }) + seq + hereControl(e))
+    };
+  }
+
+  /* ---------- region: everything inside it, at any depth ---------- */
+
+  function areaTree(key, scope, depth) {
+    var kids = (regionKids()[key] || []).map(ent).filter(Boolean).sort(function (a, b) { return cmp(a.name, b.name); });
+    if (!kids.length || depth > 8) return '';
+    var u = ui();
+    var split = vis().split(kids, { scope: scope });
+    var places = store().entities('location').filter(function (l) { return !l.isStub; });
+    return '<ul class="hub-tree">' + split.shown.map(function (r) {
+      var n = places.filter(function (l) { return inRegion(l, regionSet(r.key)); }).length;
+      return '<li>' + u.entityChip(r, { scope: scope }) + ' <span class="muted">' + esc(n ? plural(n, 'place') : 'no places documented yet') + '</span>' +
+        areaTree(r.key, scope, depth + 1) + '</li>';
+    }).join('') + '</ul>' + u.veil(split.held, scope);
+  }
+
+  // Entries of the given types named in a note the reader may see that also
+  // names this region or a place in it.
+  function namedWith(keys, types) {
+    var s = store(), want = {}, out = {}, order = [];
+    keys.forEach(function (k) { want[k] = true; });
+    s.claims().forEach(function (c) {
+      if (!c.entities.some(function (k) { return want[k]; })) return;
+      if (!vis().claim(c).open) return;
+      c.entities.forEach(function (k) {
+        if (want[k] || out[k]) return;
+        var x = ent(k);
+        if (x && !x.isStub && types.indexOf(x.type) >= 0) { out[k] = x; order.push(x); }
+      });
+    });
+    return order;
+  }
+
+  function regionHub(e, query) {
+    var s = store(), u = ui();
+    var base = sid('e', e.key);
+    var set = regionSet(e.key);
+    var name = vis().name(e);
+    var places = s.entities('location').filter(function (l) { return !l.isStub && inRegion(l, set); });
+    var out = '';
+    var nones = [];
+
+    var tree = areaTree(e.key, base + ':areas', 0);
+    if (tree) out += section(u.sectionHead('Areas within', { count: Object.keys(set).length - 1 }) + tree);
+
+    // Places, by kind, with the same membership rule as Browse and Search.
+    var listed = {}, groupsHtml = '', emptyKinds = [];
+    PLACE_GROUPS.forEach(function (g) {
+      var members = places.filter(function (l) { return kindMatch(l, g[0]); });
+      if (!members.length) { if (PLACE_GROUPS_ALWAYS[g[0]]) emptyKinds.push(g); return; }
+      var fresh = members.filter(function (l) { return !listed[l.key]; });
+      var again = members.length - fresh.length;
+      fresh.forEach(function (l) { listed[l.key] = true; });
+      groupsHtml += section(u.sectionHead(g[1], {
+        level: 3, count: members.length,
+        href: listHref('location', { kind: g[0], region: e.key }), linkLabel: 'As a list'
+      }) + (fresh.length ? entitiesPaged(fresh, base + ':pl-' + g[0], int(query['pl-' + g[0]], 12), 24, { param: 'pl-' + g[0] }) : '') +
+        (again ? muted(plural(again, 'of these is', 'of these are') + ' listed above.') : ''));
+    });
+    var rest = places.filter(function (l) { return !listed[l.key]; });
+    if (rest.length) {
+      groupsHtml += section(u.sectionHead('Other places', { level: 3, count: rest.length }) +
+        entitiesPaged(rest, base + ':pl-other', int(query['pl-other'], 12), 24, { param: 'pl-other' }));
+    }
+    out += section(u.sectionHead('Places here', {
+      kicker: 'Including the areas within', count: places.length,
+      href: listHref('location', { region: e.key }), linkLabel: 'All as a list'
+    }) + (places.length ? groupsHtml : u.empty('gap', 'No places documented in ' + name + ' yet.')));
+
+    // Places filed under a wider area that notes about this one name.
+    var ancestors = {};
+    regionChain(e.key).slice(1).forEach(function (k) { ancestors[k] = true; });
+    var near = namedWith([e.key], ['location']).filter(function (l) {
+      var r = regionOf(l);
+      return !inRegion(l, set) && (!r || ancestors[r]);
+    });
+    var nearKinds = [];
+    emptyKinds.forEach(function (g) {
+      var n = near.filter(function (l) { return kindMatch(l, g[0]); }).length;
+      if (n) nearKinds.push(plural(n, g[1].toLowerCase().replace(/s$/, ''), g[1].toLowerCase()));
+      else nones.push(g[1]);
+    });
+    if (near.length) {
+      out += section(u.sectionHead('Named in notes about ' + name, { level: 3, count: near.length }) +
+        muted('Filed under a wider area, so not counted above. Notes about ' + name + ' name them; whether each is inside it is not recorded yet.' +
+          (nearKinds.length ? ' Among them: ' + nearKinds.join(', ') + '.' : '')) +
+        entitiesPaged(near, base + ':near', int(query.near, 12), 24, { param: 'near' }));
+    }
+
+    var spots = Object.keys(set).concat(places.map(function (l) { return l.key; }));
+    var spotSet = {};
+    spots.forEach(function (k) { spotSet[k] = true; });
+
+    function block(title, list, param, lead) {
+      if (!list.length) { nones.push(title); return; }
+      out += section(u.sectionHead(title, { count: list.length }) + (lead ? muted(lead) : '') +
+        entitiesPaged(list, base + ':' + param, int(query[param], 12), 24, { param: param }));
+    }
+
+    var activities = namedWith(spots, ['activity']);
+    block('Activities', activities, 'act', 'Named in notes about this area or the places in it.');
+
+    var missions = s.entities('mission').filter(function (m) {
+      return !m.isStub && relKeys(m, 'out', 'located-in').some(function (k) { return spotSet[k]; });
+    });
+    namedWith(spots, ['mission']).forEach(function (m) { if (missions.indexOf(m) < 0) missions.push(m); });
+    missions.sort(function (a, b) {
+      var oa = s.storyOrder(a), ob = s.storyOrder(b);
+      return (a.chapter || 9) - (b.chapter || 9) || (oa === null ? 999 : oa) - (ob === null ? 999 : ob) || cmp(a.name, b.name);
+    });
+    block('Missions', missions, 'mis', 'Missions set here, or named in notes about this area or its places.');
+
+    var collect = s.entities('collectible').filter(function (c) { return !c.isStub && inRegion(c, set); });
+    block('Collectibles', collect, 'col');
+
+    var found = s.entities('weapon').concat(s.entities('vehicle'), s.entities('item'), s.entities('gear')).filter(function (x) {
+      return !x.isStub && relKeys(x, 'out', 'located-in').some(function (k) { return spotSet[k]; });
+    });
+    block('Weapons and vehicles found here', found, 'fnd');
+
+    var groups = s.entities('faction').filter(function (f) {
+      return relKeys(f, 'out', 'operates-in').some(function (k) { return spotSet[k]; });
+    });
+    block('Gangs and groups here', groups, 'fac');
+
+    if (nones.length) out += u.note('info', '<b>None documented yet</b> in ' + esc(name) + ': ' + esc(nones.join(', ').toLowerCase()) + '. ' +
+      missingLink(name, 'Tell us what is missing') + '.');
+    return out;
+  }
+
+  /* ---------- other types ---------- */
+
+  function weaponHub(e, h) {
+    var s = store(), u = ui();
+    var at = relKeys(e, 'out', 'located-in');
+    var rows = at.length > 1 ? [h.row('Found at', at, 'out:located-in')] : [];
+    var variants = s.entities('weapon').filter(function (w) { return w.sub && w.sub.baseWeapon === e.key; });
+    var html = variants.length
+      ? section(u.sectionHead('Variants of this weapon', { count: variants.length }) +
+          entitiesPaged(variants, sid('e', e.key) + ':variants', 24, 24, { param: 'variants' }))
+      : '';
+    return { rows: rows, html: html };
+  }
+
+  function setHub(e) {
+    var s = store(), u = ui();
+    var members = s.entities('collectible').filter(function (c) { return c.sub && c.sub.set === e.key; });
+    var total = e.sub && e.sub.totalCount;
+    var line = total
+      ? (members.length ? fmt(members.length) + ' of the ' + fmt(total) + ' documented one by one so far.' : 'The set has ' + fmt(total) + '; none is documented one by one yet.')
+      : (members.length ? plural(members.length, 'member') + ' documented; how many the set has is not recorded.' : 'No members documented one by one yet.');
+    return section(u.sectionHead('In this set', { count: members.length }) + muted(line) +
+      (members.length ? entitiesPaged(members, sid('e', e.key) + ':members', 24, 24, { param: 'members' }) : ''));
+  }
+
+  function chapterHub(e) {
+    var u = ui(), n = e.sub && e.sub.number;
+    if (!n) return '';
+    var ms = store().missions(n);
+    if (!ms.length) return '';
+    return section(u.sectionHead('Story missions', { count: ms.length, href: href('chapter', n), linkLabel: 'Chapter page' }) +
+      entitiesPaged(ms, sid('e', e.key) + ':missions', 40, 40, { param: 'missions' }));
+  }
+
+  /* ---------- connected: links both ways, and entries that share notes ---------- */
+
+  var REL_WORDS = {
+    out: {
+      unlocks: 'Unlocks', requires: 'Needs', 'located-in': 'Found at', 'cutoff-before': 'Missable before',
+      'available-after': 'Opens after', 'played-as': 'Played as', trains: 'Trains', 'sold-at': 'Sold at',
+      'member-of': 'Member of', 'operates-in': 'Operates in'
+    },
+    'in': {
+      unlocks: 'Unlocked by', requires: 'Needed by', 'located-in': 'Found here', 'cutoff-before': 'Missable before this',
+      'available-after': 'Opens up after this', 'played-as': 'Played in', trains: 'Trained by', 'sold-at': 'Sells',
+      'member-of': 'Members', 'operates-in': 'Groups operating here'
+    }
+  };
+
+  function connectedSection(e, used) {
+    var s = store(), u = ui();
+    var scope = sid('e', e.key) + ':conn';
+    return openly(scope, function () {
+      var held = noHeld(), rows = [], inRel = {};
+      var codes = s.lookup('relation_type').map(function (r) { return r.code; });
+      ['out', 'in'].forEach(function (dir) {
+        var byRel = {};
+        (dir === 'out' ? e.out : e.in).forEach(function (r) {
+          var k = dir === 'out' ? r.to : r.from;
+          inRel[k] = true;
+          if (used[dir + ':' + r.relation]) return;
+          (byRel[r.relation] = byRel[r.relation] || []).push(k);
+        });
+        Object.keys(byRel).sort(function (a, b) { return codes.indexOf(a) - codes.indexOf(b); }).forEach(function (rel) {
+          var c = chipsVeiled(byRel[rel], scope);
+          addHeld(held, c.held);
+          if (c.shown.length) rows.push({ k: REL_WORDS[dir][rel] || cap(rel), v: c.html });
+        });
+      });
+      // Entries named in the same notes, most shared first. Only notes the
+      // reader may see count, so a held note links nothing.
+      var counts = {};
+      (e.claims || []).forEach(function (k) {
+        var c = s.claim(k);
+        if (!c || !vis().claim(c).open) return;
+        c.entities.forEach(function (x) { if (x !== e.key && !inRel[x]) counts[x] = (counts[x] || 0) + 1; });
+      });
+      var shared = Object.keys(counts).filter(function (k) { var x = ent(k); return x && !x.isStub; })
+        .sort(function (a, b) { return counts[b] - counts[a] || cmp(a, b); });
+      var sharedHtml = '';
+      if (shared.length) {
+        var c = chipsVeiled(shared.slice(0, 18), scope);
+        addHeld(held, c.held);
+        if (c.shown.length) {
+          sharedHtml = '<div class="stack"><p class="plate">In the same notes</p>' + c.html +
+            (shared.length > 18 ? muted('And ' + plural(shared.length - 18, 'more entry', 'more entries') + ' named in the notes above.') : '') + '</div>';
+        }
+      }
+      if (!rows.length && !sharedHtml && !held.total) return '';
+      return section(u.sectionHead('Connected', { kicker: 'Linked entries' }) + ledger(rows) + sharedHtml + u.veil(heldBits(held), scope));
+    });
+  }
+
+  /* ---------- the list it belongs to ---------- */
+
+  function sameListSection(e) {
+    var u = ui(), info = typeInfo(e.type);
+    var defs = FACETS[e.type] || [];
+    var btns = [], q = {};
+    var all = countIn(e.type, {});
+    var d = defs[0];
+    var v = d ? d.get(e) : null;
+    if (d && v !== null && v !== undefined && v !== '') {
+      q[d.group] = v;
+      var word = d.group === 'kind' ? kindLabel(e.type, v) : (d.name ? d.name(v) : d.table ? label(d.table, v) : String(v));
+      btns.push(u.btn(word + ' · ' + fmt(countIn(e.type, q)), { href: listHref(e.type, q), kind: 'ghost' }));
+      var r = e.type === 'location' ? regionOf(e) : null;
+      var re = r ? ent(r) : null;
+      if (re && vis().entity(re).open) {
+        var qr = withQ(q, { region: r });
+        btns.push(u.btn(word + ' in ' + vis().name(re) + ' · ' + fmt(countIn(e.type, qr)), { href: listHref(e.type, qr), kind: 'ghost' }));
+      }
+    }
+    btns.push(u.btn('All ' + info.many + ' · ' + fmt(all), { href: href('type', e.type), kind: 'ghost' }));
+    var scope = sid('e', e.key) + ':same';
+    var sibs = browseSet(e.type, q).list.filter(function (x) { return x.key !== e.key; });
+    var shown = vis().split(sibs, { scope: scope }).shown.slice(0, 8);
+    var chips = shown.length ? '<p class="plate">Others in it</p><p class="cluster hub-chips">' + shown.map(function (x) { return u.entityChip(x, { scope: scope }); }).join('') + '</p>' : '';
+    return section(u.sectionHead('In the same list', { kicker: info.title }) + '<nav class="cluster" aria-label="Lists this entry is in">' + btns.join('') + '</nav>' + chips);
+  }
+
   function entityPage(params, query) {
     var u = ui(), s = store();
     query = query || {};
@@ -918,7 +1641,9 @@
 
     // A peeked entry renders without redaction: the reader chose to see it.
     function render() {
-    var parts = [u.entityHeader(e)];
+    // ui.entityHeader reads sub.kind through the mission table; a labelled
+    // copy keeps "Robbery site" from printing as "hideout".
+    var parts = [u.entityHeader(labelled(e))];
 
     if (e.type === 'mission' && e.sub.isPointOfNoReturn) {
       parts.push(u.note('warn', '<b>Point of no return.</b> Starting this mission closes things for good. ' +
@@ -928,18 +1653,37 @@
       parts.push(u.note('warn', 'This cheat is recorded as <b>blocking trophies</b>.'));
     }
 
-    var glance = u.factTable(e) + extrasTable(e);
+    // What it is: the ledger, then the type's own hub.
+    var h = hubCtx(e, 'hub');
+    var rows = [whereRow(e, h)], hubHtml = '';
+    if (e.type === 'mission') { var mh = missionHub(e, h); rows = rows.concat(mh.rows); hubHtml = mh.html; }
+    if (e.type === 'weapon') { var wh = weaponHub(e, h); rows = rows.concat(wh.rows); hubHtml = wh.html; }
+    if (e.type === 'trophy') rows.push(h.row('What it needs', relKeys(e, 'out', 'requires'), 'out:requires'));
+    if (e.type === 'collectible-set') hubHtml = setHub(e);
+    if (e.type === 'chapter') hubHtml = chapterHub(e);
+    if (e.type === 'region') hubHtml = regionHub(e, query);
+    var plain = labelled(e);
+    if (e.type === 'location' || e.type === 'collectible') {
+      // The "Where" row names the place and its regions; drop the bare chip.
+      plain = Object.assign({}, plain, { sub: Object.assign({}, plain.sub, { region: null, location: null }) });
+    }
+    // A mission's order and giver are in its own rows, in words.
+    if (e.type === 'mission') plain = Object.assign({}, plain, { sub: Object.assign({}, plain.sub, { storyOrder: null, giver: null }) });
+    var glance = openly(h.scope, function () { return joinFacts(u.factTable(plain), ledger(extraRows(e).concat(rows))) + h.veil(); });
     if (glance) parts.push(section(u.sectionHead('At a glance', { kicker: label('entity_type', e.type) }) + glance));
+    parts.push(valuablesBlock(e));
+    parts.push(hubHtml);
     parts.push(listsFor(e));
     var lv = u.levels(e);
     if (lv) parts.push(section(u.sectionHead('Levels', { count: e.levels.length }) + lv));
     parts.push(missableBlock(e));
-    var rel = u.relations(e);
-    if (rel) parts.push(section(u.sectionHead('Connections') + rel));
-    parts.push(linkedLists(e));
     parts.push(claimsSection(e, query));
+    parts.push(connectedSection(e, h.used));
+    parts.push(linkedLists(e));
+    parts.push(sameListSection(e));
     parts.push(sourcesSection(e, query));
-    parts.push('<p class="muted">' + link(href('page', 'about/corrections', { e: e.key }), 'Something wrong? Report it') + '</p>');
+    parts.push('<p class="muted">' + link(href('page', 'about/corrections', { e: e.key }), 'Something wrong? Report it') +
+      ' · Something missing? ' + missingLink(vis().name(e, { scope: scope }), 'Tell us') + '</p>');
 
     return page(parts.join(''));
     }
@@ -949,6 +1693,33 @@
   /* ================================================================
      #/c/:key — one claim
      ================================================================ */
+
+  // ui.claimFull lists the entries a note names. This adds what it does
+  // not: the regions its places are in, so a reader gets from the note to
+  // the area; and, for a note linked to nothing, a plain "not linked yet".
+  function claimAbout(c, scope) {
+    var u = ui(), sc = scope + ':where';
+    var list = (c.entities || []).map(ent).filter(Boolean);
+    if (!list.length) {
+      return section(u.sectionHead('What this note is about', { kicker: 'Entries' }) +
+        u.empty('gap', 'This note is not linked to any entry yet.', {
+          action: u.btn('Search for what it names', { href: href('search', clip(c.text, 60)), kind: 'ghost', icon: 'search' })
+        }));
+    }
+    return openly(sc, function () {
+      var named = {}, where = [];
+      vis().split(list, { scope: sc }).shown.forEach(function (e) { named[e.key] = true; });
+      list.forEach(function (e) {
+        if (!named[e.key] || e.type === 'region') return;
+        var r = regionOf(e);
+        if (r && !named[r] && where.indexOf(r) < 0) where.push(r);
+      });
+      if (!where.length) return '';
+      var wc = chipsVeiled(where, sc);
+      if (!wc.shown.length && !wc.held.total) return '';
+      return section(u.sectionHead('Where', { kicker: 'The places it names are in', level: 3 }) + wc.html + u.veil(heldBits(wc.held), sc));
+    });
+  }
 
   function claimPage(params) {
     var u = ui(), s = store();
@@ -983,7 +1754,7 @@
     }
     var report = '<p class="muted">' + link(href('page', 'about/corrections', { c: c.key }), 'Something wrong? Report this note') + '</p>';
     var full = v.peeked && vis().reveal ? vis().reveal(function () { return u.claimFull(c); }) : u.claimFull(c);
-    return { title: clip(c.text, 70), html: page(head + full + extra + report) };
+    return { title: clip(c.text, 70), html: page(head + full + claimAbout(c, scope) + extra + report) };
   }
 
   /* ================================================================
@@ -1143,9 +1914,15 @@
     return '<a href="' + esc(href('page', 'glossary')) + '" data-act="ref-jump" data-target="' + esc(target) + '">' + esc(text) + '</a>';
   }
 
+  var GLOSSARY_TYPES = ['term', 'system', 'app', 'stat'];
+
   function glossary() {
     var u = ui(), s = store();
-    var terms = s.entities('term').filter(function (e) { return !e.isStub; });
+    // The game's words, its systems, its phone apps and its stats: the plain
+    // mechanics a reader meets first, whatever their spoiler setting.
+    var terms = GLOSSARY_TYPES.reduce(function (acc, t) { return acc.concat(s.entities(t)); }, [])
+      .filter(function (e) { return !e.isStub; })
+      .sort(function (a, b) { return cmp(lc(a.name), lc(b.name)); });
     var scope = 'glossary';
     var split = vis().split(terms, { scope: scope });
     var letters = {}, order = [];
@@ -1170,352 +1947,13 @@
 
     var html = u.pageHead('Glossary', {
       kicker: 'Words and marks', crumbs: [browseCrumb()],
-      lede: 'Words the game and its players use, then the marks this Almanac uses for status, sources, spoilers and freshness.'
+      lede: 'Words the game and its players use, its systems, apps and stats, then the marks this Almanac uses for status, sources, spoilers and freshness.'
     }) + jumps +
-      section(u.sectionHead('Game terms', { kicker: 'A to Z', count: terms.length || null }) + termHtml + u.veil(split.held, scope)) +
+      '<p class="muted">' + esc('Terms, game systems, phone apps and stats, ' + fmt(terms.length) + ' in all. Each links to its entry.') + ' ' +
+        GLOSSARY_TYPES.map(function (t) { return link(href('type', t), esc(typeInfo(t).title)); }).join(' · ') + '</p>' +
+      section(u.sectionHead('Words and systems', { kicker: 'A to Z', count: terms.length || null }) + termHtml + u.veil(split.held, scope)) +
       section(u.sectionHead('The Almanac’s marks', { kicker: 'Legend', id: 'gl-marks' }) + legend());
     return { title: 'Glossary', html: page(html) };
-  }
-
-  /* ================================================================
-     #/search — answers first, then entries, notes, guides, checklists,
-     disputes and sources. store.query finds and ranks without knowing
-     the reader; everything printed here goes through the visibility
-     rule, and every remark about the search (closest matches, words
-     not found, a corrected spelling) is worked out from what the reader
-     can see, so it never confirms that something held back exists.
-     ================================================================ */
-
-  var SEARCH_KINDS = [
-    ['entity', 'Entries', 8], ['claim', 'Notes', 10], ['guide', 'Guides', 5], ['checklist', 'Checklists', 4],
-    ['dispute', 'Disputes', 3], ['source', 'Sources', 6]
-  ];
-  var PAGE = 40;
-  // Where a reader can tell us what the Almanac lacks. The query is not put
-  // in the address: it is the reader's to share or not.
-  var ASK_ISSUE = 'https://github.com/samurairacy/vice-city-almanac/issues/new/choose';
-
-  // One search per address: the live box, the status line and the results
-  // all ask for the same query, so it is answered once.
-  var lastRun = { q: null, r: null };
-  function runQuery(q) {
-    if (lastRun.q === q && lastRun.r) return lastRun.r;
-    var s = store();
-    var r = typeof s.query === 'function' ? s.query(q)
-      : { q: q, terms: [], hits: s.search(q), total: 0, mode: 'all', missing: [], corrected: [], ignored: [] };
-    lastRun = { q: q, r: r };
-    return r;
-  }
-
-  // What the reader may see of one hit: the object and whether it is open.
-  function hitView(h) {
-    var s = store(), v = vis();
-    var o, r;
-    if (h.kind === 'claim') {
-      o = s.claim(h.key); if (!o) return null;
-      r = v.claim(o);
-      return { obj: o, open: !!r.open, partial: !r.open && !!r.action };
-    }
-    if (h.kind === 'entity') { o = s.entity(h.key); return o ? { obj: o, open: !!v.entity(o).open } : null; }
-    if (h.kind === 'guide') { o = s.guide(h.key); return o ? { obj: o, open: !!v.item({ spoiler: o.spoiler || 0 }).open } : null; }
-    if (h.kind === 'checklist') {
-      o = s.checklist ? s.checklist(h.key) : null;
-      return o ? { obj: o, open: !!v.item({ spoiler: o.spoiler || 0 }).open } : null;
-    }
-    if (h.kind === 'source') { o = s.source(h.key); return o ? { obj: o, open: !!v.source(o).open } : null; }
-    if (h.kind === 'dispute') {
-      o = s.dispute(h.key); if (!o) return null;
-      return { obj: o, open: (o.claims || []).some(function (k) { var c = s.claim(k); return c && v.claim(c).open; }) };
-    }
-    return null;
-  }
-
-  // Words of names the reader is not shown, for checking a spelling fix.
-  function veiledWords() {
-    var set = Object.create(null);
-    (vis().veiledNames ? vis().veiledNames() : []).forEach(function (n) {
-      // Folded as the search folds words: accents off, apostrophes closed up.
-      var t = String(n).toLowerCase();
-      if (t.normalize) t = t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-      t.replace(/['\u2019]/g, '').split(/[^a-z0-9]+/).forEach(function (w) { if (w) set[w] = true; });
-      t.split(/[^a-z0-9]+/).forEach(function (w) { if (w) set[w] = true; });
-    });
-    return set;
-  }
-
-  function searchGroup(kind, keys, q, query, single) {
-    return openly('search:' + kind, function () { return searchGroupRaw(kind, keys, q, query, single); });
-  }
-  function searchGroupRaw(kind, keys, q, query, single) {
-    var u = ui(), s = store();
-    var meta = SEARCH_KINDS.filter(function (k) { return k[0] === kind; })[0];
-    var n = single ? int(query.n, PAGE) : meta[2];
-    var scope = 'search:' + kind;
-    var seeAll = !single && keys.length > n ? href('search', q, { kind: kind, tag: query.tag }) : null;
-    var head = u.sectionHead(meta[1], { count: keys.length, href: seeAll, linkLabel: 'See all ' + fmt(keys.length) });
-    var body = '', more = '';
-
-    if (kind === 'claim' || kind === 'entity') {
-      var objs = keys.map(kind === 'claim' ? s.claim : s.entity).filter(Boolean);
-      var p = paged(objs, scope, n);
-      if (p.shown.length) {
-        body = kind === 'claim'
-          ? u.claimList(p.shown, { scope: scope, sort: 'none', compact: true })
-          : u.entityList(p.shown, { scope: scope });
-      }
-      body += u.veil(p.held, scope);
-      if (single) more = moreControl(p.rest, 'n', n + PAGE, PAGE, kind === 'claim' ? ['more note', 'more notes'] : ['more entry', 'more entries']);
-    } else if (kind === 'source') {
-      var peeked = vis().isPeeked(scope);
-      var held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
-      var open = [];
-      keys.map(s.source).filter(Boolean).forEach(function (src) {
-        var v = vis().source(src);
-        if (v.open || peeked) open.push(src);
-        else { held.total++; held[v.reason || 'spoiler']++; held.items.push(src); }
-      });
-      body = open.slice(0, n).map(function (src) { return u.sourceCard(src); }).join('') + u.veil(held, scope);
-      if (single) more = moreControl(open.length - n, 'n', n + PAGE, PAGE, ['more source', 'more sources']);
-    } else if (kind === 'dispute') {
-      var ds = keys.map(s.dispute).filter(Boolean);
-      body = ds.slice(0, n).map(function (d) { return u.disputeBlock(d); }).join('');
-      if (single) more = moreControl(ds.length - n, 'n', n + PAGE, PAGE, ['more dispute', 'more disputes']);
-    } else if (kind === 'guide' || kind === 'checklist') {
-      // No vis rule exists for guides or checklists; each is graded as an item.
-      var gheld = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
-      var gopen = [];
-      keys.map(kind === 'guide' ? s.guide : s.checklist).filter(Boolean).forEach(function (g) {
-        var v = vis().item({ spoiler: g.spoiler || 0 }, { scope: scope });
-        if (v.open) gopen.push(g); else { gheld.total++; gheld[v.reason || 'spoiler']++; gheld.items.push(g); }
-      });
-      body = gopen.slice(0, n).map(function (g) {
-        return kind === 'guide' ? u.guideRow(g) : u.checklistRow(g);
-      }).join('') + u.veil(gheld, scope);
-      if (single) more = moreControl(gopen.length - n, 'n', n + PAGE, PAGE, kind === 'guide' ? ['more guide', 'more guides'] : ['more checklist', 'more checklists']);
-    }
-    return section(head + '<div class="stack">' + body + '</div>' + more);
-  }
-
-  // The best answer the reader can see, shown in full above the lists.
-  function bestMatch(best, shownHits, r) {
-    var u = ui(), s = store();
-    if (!best) return { html: '', used: {} };
-    var used = {};
-    used[best.h.kind + ' ' + best.h.key] = true;
-    var full = best.h.matched && r.terms.length ? best.h.matched.length === r.terms.length : true;
-    var body = '';
-    if (best.h.kind === 'claim') {
-      body = u.claimCard(best.obj, { showEntities: true, scope: 'search:best' });
-    } else if (best.h.kind === 'entity') {
-      body = u.entityCard(best.obj, { scope: 'search:best' });
-      // Notes about this entry that also answer the question, up to three.
-      var about = shownHits.filter(function (x) {
-        return x.h.kind === 'claim' && x.open && (x.obj.entities || []).indexOf(best.obj.key) >= 0;
-      }).slice(0, 3);
-      if (about.length) {
-        about.forEach(function (x) { used['claim ' + x.h.key] = true; });
-        body += u.claimList(about.map(function (x) { return x.obj; }), { scope: 'search:best', sort: 'none', compact: true });
-      }
-    } else if (best.h.kind === 'guide') {
-      body = u.guideRow(best.obj);
-    } else if (best.h.kind === 'checklist') {
-      body = u.checklistRow(best.obj);
-    } else {
-      return { html: '', used: {} };
-    }
-    var head = u.sectionHead(full ? 'Best match' : 'Closest match', { kicker: 'Answer' });
-    return { html: '<section class="stack search-best">' + head + '<div class="stack">' + body + '</div></section>', used: used };
-  }
-
-  // Remarks above the results: what was searched for, a corrected spelling,
-  // words nothing visible mentions. All from shown results only.
-  function searchRemarks(r, shownHits) {
-    var u = ui();
-    var terms = r.terms || [];
-    if (!terms.length) return '';
-    var lines = [];
-    var seenTerm = {};
-    shownHits.forEach(function (x) { (x.h.matched || []).forEach(function (ti) { seenTerm[ti] = true; }); });
-
-    // A spelling fix is named only when a shown result rests on it and the
-    // word used is not part of any name held back from this reader.
-    var hidden = null;
-    var fixes = [];
-    terms.forEach(function (t, ti) {
-      if (!t.typo) return;
-      var rests = shownHits.some(function (x) { return x.h.via && x.h.via[ti] === 'typo'; });
-      if (!rests) return;
-      hidden = hidden || veiledWords();
-      var parts = String(t.typo).toLowerCase().split(/[^a-z0-9]+/);
-      if (parts.some(function (w) { return hidden[w]; })) return;
-      fixes.push({ typed: t.word, used: t.typo });
-    });
-    if (fixes.length) {
-      lines.push('<p class="search-fix">' + typed(function () {
-        return 'Showing results for ' + fixes.map(function (f) { return '<b>' + esc(f.used) + '</b>'; }).join(', ') +
-          ' <span class="muted">(you typed ' + fixes.map(function (f) { return '“' + esc(f.typed) + '”'; }).join(', ') + ')</span>';
-      }) + '</p>');
-    }
-
-    var absent = terms.filter(function (t, ti) { return !seenTerm[ti]; }).map(function (t) { return t.word; });
-    var anyFull = shownHits.some(function (x) { return (x.h.matched || []).length === terms.length; });
-    if (shownHits.length && terms.length > 1 && !anyFull) {
-      lines.push('<p class="search-note">' + typed(function () {
-        return 'No single entry you can see matches every word, so these come closest.' +
-          (absent.length ? ' Nothing you can see mentions ' + absent.map(function (w) { return '“' + esc(w) + '”'; }).join(' or ') + '.' : '');
-      }) + '</p>');
-    }
-
-    if (r.ignored && r.ignored.length && terms.length) {
-      lines.push('<p class="search-terms muted">' + typed(function () {
-        return 'Searched for ' + terms.map(function (t) { return '<span class="search-word">' + esc(t.word) + '</span>'; }).join(' ') +
-          '<span class="sr-only">; common words were left out</span>';
-      }) + '</p>');
-    }
-    return lines.length ? '<div class="search-remarks stack">' + lines.join('') + '</div>' : '';
-  }
-
-  function searchResults(q, query) {
-    var u = ui(), s = store();
-    var tag = query.tag || null;
-    var kind = query.kind && SEARCH_KINDS.some(function (k) { return k[0] === query.kind; }) ? query.kind : null;
-    var r = runQuery(q);
-    var hits = r.hits || [];
-    if (tag) {
-      hits = hits.filter(function (h) {
-        if (h.kind !== 'claim') return false;
-        var c = s.claim(h.key); return c && c.tags.indexOf(tag) >= 0;
-      });
-    }
-
-    var out = '';
-    var tagObj = tag ? s.tag(tag) : null;
-    if (tag) {
-      out += '<p class="muted">Notes tagged #' + esc(tagObj ? tagObj.label : tag) + ' only. ' + link(href('search', q), 'Search everything') + '</p>';
-    }
-    // A query that is exactly a tag gets a way to the tag's own list.
-    var exact = !tag ? s.tag(String(q).trim().toLowerCase().replace(/\s+/g, '-')) : null;
-    if (exact) out += '<p>' + link(href('tag', exact.key), 'Every note tagged #' + esc(exact.label) + ' (' + fmt(exact.count) + ')') + '</p>';
-
-    if (!hits.length) {
-      var gone = !(r.terms || []).length;
-      return out + u.empty('gap', gone
-        ? 'Those are all very common words. Name a thing in the game: a mission, a place, a setting.'
-        : 'The Almanac has nothing documented on “' + q + '” yet' + (tag ? ' among notes with that tag' : '') + '.',
-        { action: u.btn('Browse instead', { href: href('page', 'browse'), kind: 'ghost', icon: 'browse' }) +
-          (gone ? '' : u.btn('Tell us it is missing', { href: ASK_ISSUE, kind: 'ghost', icon: 'gap' })) });
-    }
-
-    // Visibility, once per hit, in rank order.
-    var views = [];
-    hits.forEach(function (h) { var v = hitView(h); if (v) views.push({ h: h, obj: v.obj, open: v.open, partial: v.partial }); });
-    var shownHits = views.filter(function (x) { return x.open || x.partial; });
-
-    var by = {};
-    SEARCH_KINDS.forEach(function (k) { by[k[0]] = []; });
-    var total = 0;
-    views.forEach(function (x) { if (by[x.h.kind]) { by[x.h.kind].push(x.h.key); total++; } });
-
-    var tabItems = [{ key: 'all', label: 'All', count: total, href: href('search', q, { tag: tag }) }];
-    SEARCH_KINDS.forEach(function (k) {
-      if (by[k[0]].length) tabItems.push({ key: k[0], label: k[1], count: by[k[0]].length, href: href('search', q, { tag: tag, kind: k[0] }) });
-    });
-
-    out += searchRemarks(r, shownHits);
-
-    if (!shownHits.length) {
-      out += u.empty('held', 'Everything that matches is held back by your settings. Each group below says why.',
-        { action: { label: 'Change what I see', href: href('page', 'me'), kind: 'ghost' } });
-    }
-
-    out += u.tabs(tabItems, kind || 'all');
-
-    if (kind) {
-      if (!by[kind].length) return out + u.empty('none', 'None of that kind match.');
-      return out + searchGroup(kind, by[kind], q, query, true);
-    }
-
-    // Answer first: the strongest open hit, then the groups, ordered by
-    // where their first visible result ranks.
-    var lead = shownHits.filter(function (x) { return x.open && x.h.kind !== 'source' && x.h.kind !== 'dispute'; })[0] || null;
-    var best = bestMatch(lead, shownHits, r);
-    out += best.html;
-
-    var firstShown = {};
-    views.forEach(function (x, i) { if ((x.open || x.partial) && firstShown[x.h.kind] === undefined) firstShown[x.h.kind] = i; });
-    var order = SEARCH_KINDS.map(function (k) { return k[0]; }).filter(function (k) {
-      by[k] = by[k].filter(function (key) { return !best.used[k + ' ' + key]; });
-      return by[k].length;
-    });
-    order.sort(function (a, b) {
-      var fa = firstShown[a] === undefined ? 1e9 : firstShown[a];
-      var fb = firstShown[b] === undefined ? 1e9 : firstShown[b];
-      return fa - fb;
-    });
-    out += order.map(function (k) { return searchGroup(k, by[k], q, query, false); }).join('');
-    return out;
-  }
-
-  function tagListing(tag, query) {
-    var u = ui(), s = store();
-    var t = s.tag(tag);
-    var claims = s.claims({ tag: tag });
-    if (!t || !claims.length) return u.empty('none', 'No notes carry the tag #' + tag + '.', { action: { label: 'Popular tags', href: href('search') } });
-    return section(u.sectionHead('Notes tagged #' + t.label, { count: claims.length }) +
-      claimsPaged(claims, 'tag:' + tag, int(query.n, PAGE), PAGE, { card: { showEntities: true } }));
-  }
-
-  function searchLanding() {
-    var u = ui(), s = store();
-    var tags = s.tags().filter(function (t) { return t.count > 0; }).slice(0, 40);
-    var quick = [
-      ['Browse everything', 'browse', 'browse'], ['Glossary', 'glossary', 'term'], ['Disputes', 'disputes', 'unsure'],
-      ['Patches', 'patches', 'patch'], ['Sources', 'sources', 'method']
-    ].map(function (x) { return u.btn(x[0], { href: href('page', x[1]), kind: 'ghost', icon: x[2] }); }).join('');
-    return section(u.sectionHead('Popular tags', { count: tags.length || null }) +
-      (tags.length ? '<p class="cluster">' + tags.map(function (t) {
-        return '<a href="' + esc(href('tag', t.key)) + '">#' + esc(t.label) + ' <span class="muted">' + esc(fmt(t.count)) + '</span></a>';
-      }).join('') + '</p>' : u.empty('gap', 'No tags documented yet.'))) +
-      section(u.sectionHead('Or go to') + '<nav class="cluster" aria-label="Quick links">' + quick + '</nav>');
-  }
-
-  function resultsFor(q, query) {
-    if (q) return searchResults(q, query);
-    if (query.tag) return tagListing(query.tag, query);
-    return searchLanding();
-  }
-
-  function statusText(q, query) {
-    if (!q) return '';
-    var n = (runQuery(q).hits || []).length;
-    return n ? plural(n, 'result') + ' for ' + q : 'Nothing documented yet for ' + q;
-  }
-
-  function searchPage(params, query) {
-    var u = ui();
-    query = query || {};
-    var q = String(query.q || '').trim();
-    var form = '<form role="search" data-submit="search">' + typed(function () {
-      return u.field({
-        type: 'search', name: 'q', label: 'Search the Almanac', value: q,
-        placeholder: 'Missions, weapons, settings, tips…', input: 'ref-search-live'
-      });
-    }) + '</form>';
-    var title = q ? 'Search: ' + q : query.tag ? 'Tag: #' + query.tag : 'Search';
-    var html = u.pageHead('Search', { kicker: 'Find', lede: 'Ask the way you would ask a friend. Anything held back by your settings is counted, not shown.' }) +
-      form + '<p id="ref-status" class="sr-only" aria-live="polite">' + esc(statusText(q, query)) + '</p>' +
-      '<div id="ref-results" class="stack">' + resultsFor(q, query) + '</div>';
-    return {
-      title: title,
-      html: page(html),
-      after: function (root) {
-        if (q || query.tag) return;
-        var input = root && root.querySelector ? root.querySelector('form[data-submit="search"] [name="q"]') : null;
-        if (input && document.activeElement !== input) {
-          try { input.focus({ preventScroll: true }); } catch (err) { /* not focusable yet */ }
-        }
-      }
-    };
   }
 
   /* ================================================================
@@ -1544,6 +1982,11 @@
     replaceQuery(patch);
   });
 
+  // The region drop-down on a type list: the choice goes into the address.
+  act('ref-region', function (el) {
+    replaceQuery({ region: el.value || null, n: null });
+  });
+
   act('ref-jump', function (el, ev, d) {
     var t = d.target ? document.getElementById(d.target) : null;
     if (!t) return;
@@ -1568,38 +2011,6 @@
     }, 150);
   });
 
-  act('search', function (form) {
-    var input = form && form.querySelector ? form.querySelector('[name="q"]') : null;
-    var v = input ? input.value.trim() : '';
-    if (input) input.blur(); // let the phone keyboard close to show results
-    var cur = currentAddress();
-    if (cur.path === '/search') {
-      VCA.go(href('search', v, { tag: cur.query.tag, kind: cur.query.kind }), { replace: true });
-    } else {
-      VCA.go(href('search', v));
-    }
-  });
-
-  // Live results while typing: only the results region is replaced, so the
-  // field keeps focus and caret. The address follows along without a render.
-  var liveTimer = null;
-  act('ref-search-live', function (el) {
-    window.clearTimeout(liveTimer);
-    liveTimer = window.setTimeout(function () {
-      var region = document.getElementById('ref-results');
-      if (!region || !document.body.contains(el)) return;
-      var cur = currentAddress();
-      if (cur.path !== '/search') return;
-      var q = String(el.value || '').trim();
-      var query = withQ(cur.query, { q: q || null, n: null });
-      region.innerHTML = resultsFor(q, query);
-      var status = document.getElementById('ref-status');
-      if (status) status.textContent = statusText(q, query);
-      try { window.history.replaceState(null, '', href('search', q, { tag: query.tag, kind: query.kind })); } catch (err) { /* file:// quirks */ }
-      document.title = (q ? 'Search: ' + q : 'Search') + ' · Vice City Almanac';
-    }, 220);
-  });
-
   /* ================================================================
      Routes
      ================================================================ */
@@ -1610,5 +2021,4 @@
   route('/c/:key', claimPage);
   route('/topic/:domain', topicPage);
   route('/glossary', glossary);
-  route('/search', searchPage);
 })();

@@ -4,7 +4,7 @@
     "type": "system",
     "name": "Vehicle registration",
     "summary": "Turning a stolen car or motorcycle into a personal vehicle by paying a fee at a registration vendor, which needs a free garage slot.",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter": 2,
     "aliases": [
       "personal vehicle registration"
@@ -144,7 +144,8 @@
     "spoiler": 0,
     "chapter": 1,
     "aliases": [
-      "impound lot"
+      "impound lot",
+      "impound"
     ],
     "attrs": {
       "levels": null
@@ -237,7 +238,8 @@
       "bus",
       "train",
       "Leonida metro",
-      "Vice City Metro"
+      "Vice City Metro",
+      "metro"
     ],
     "attrs": {
       "levels": null
@@ -255,7 +257,8 @@
     "spoiler": 0,
     "chapter": 1,
     "aliases": [
-      "standouts"
+      "standouts",
+      "rare vehicles"
     ],
     "attrs": {
       "levels": null
@@ -287,7 +290,7 @@
     "type": "system",
     "name": "Vehicle selling",
     "summary": "Stolen cars and bikes sold for cash to Moses, Pay 'n' Sprays, Randy or fences, with a daily sale limit; aircraft and boats cannot be sold.",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter": 2,
     "aliases": [
       "car selling",
@@ -322,10 +325,11 @@
     "type": "app",
     "name": "Scooter Bros",
     "summary": "Phone app that delivers your registered personal vehicles to a roadside near you and retrieves them from impound, for a fee.",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter": 2,
     "aliases": [
-      "Scooter Brothers"
+      "Scooter Brothers",
+      "car delivery app"
     ],
     "attrs": {
       "functions": [
@@ -349,7 +353,8 @@
     "spoiler": 0,
     "chapter": null,
     "aliases": [
-      "Ryde Me"
+      "Ryde Me",
+      "taxi app"
     ],
     "attrs": {
       "functions": [
@@ -372,7 +377,8 @@
     "chapter": 1,
     "aliases": [
       "WainkIt",
-      "Waink"
+      "Waink",
+      "scanner app"
     ],
     "attrs": {
       "functions": [
@@ -392,9 +398,12 @@
     "type": "app",
     "name": "Vice City Real Estate",
     "summary": "Phone app for buying garages.",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "real estate app",
+      "garage app"
+    ],
     "attrs": {
       "functions": [
         "buy garages"
@@ -491,7 +500,9 @@
     "spoiler": 0,
     "chapter": 1,
     "aliases": [
-      "Pay N Spray"
+      "Pay N Spray",
+      "body shop",
+      "Pay and Spray"
     ],
     "attrs": {
       "region": null,
@@ -512,12 +523,14 @@
     "id": "location:leonida-auto-world",
     "type": "location",
     "name": "Leonida Auto World",
-    "summary": "Randy's base, where Wish List cars such as the Mamba GT are delivered.",
+    "summary": "Randy's car lot in Balsero, where Wish List cars such as the Mamba GT are delivered.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Randy's showroom"
+    ],
     "attrs": {
-      "region": null,
+      "region": "region:balsero",
       "kind": "service",
       "services": [
         "sell"
@@ -558,7 +571,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": null,
+      "region": "region:mariana-county",
       "kind": "shop",
       "services": [
         "mods",
@@ -598,7 +611,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:little-cuba",
       "kind": "shop",
       "services": [
         "mods",
@@ -621,7 +634,7 @@
       "Vice City Auto Customs"
     ],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:salton",
       "kind": "shop",
       "services": [
         "mods",
@@ -642,7 +655,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:salton",
       "kind": "shop",
       "services": [
         "mods",
@@ -662,7 +675,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:crosstown",
       "kind": "shop",
       "services": [
         "mods",
@@ -683,7 +696,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:stockyard",
       "kind": "shop",
       "services": [
         "wraps",
@@ -703,7 +716,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:stockyard",
       "kind": "shop",
       "services": [
         "mods",
@@ -785,7 +798,7 @@
       "One-Eyed Willie's"
     ],
     "attrs": {
-      "region": null,
+      "region": "region:leonard-county",
       "kind": "shop",
       "services": [
         "mods",
@@ -842,12 +855,12 @@
     "id": "location:thompson-court-garage",
     "type": "location",
     "name": "Thompson Court Garage",
-    "summary": "Free two-car Ocean Beach garage from the Chapter 4 mission Company Cars.",
+    "summary": "Free two-car Ocean Beach garage from Company Cars (Chapter 4).",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:ocean-beach",
       "kind": "garage",
       "services": [
         "2 slots"
@@ -861,12 +874,12 @@
     "id": "location:ne-15th-street-garage",
     "type": "location",
     "name": "NE 15th Street Garage",
-    "summary": "Free two-car Stockyard garage from the Chapter 5 mission Operation Savage Glory.",
+    "summary": "Free two-car Stockyard garage from Operation Savage Glory (Chapter 5).",
     "spoiler": 1,
     "chapter": 5,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:stockyard",
       "kind": "garage",
       "services": [
         "2 slots"
@@ -880,12 +893,12 @@
     "id": "location:pegassi-residences-garage",
     "type": "location",
     "name": "Pegassi Residences Garage",
-    "summary": "Free three-car Tequesta Retreat garage from the Chapter 5 mission Operation Savage Glory.",
+    "summary": "Free three-car Tequesta Retreat garage from Operation Savage Glory (Chapter 5).",
     "spoiler": 1,
     "chapter": 5,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:tequesta",
       "kind": "garage",
       "services": [
         "3 slots"
@@ -924,7 +937,7 @@
     "chapter": 2,
     "aliases": [],
     "attrs": {
-      "region": null,
+      "region": "region:belville",
       "kind": "garage",
       "services": [
         "1 slot",
@@ -944,7 +957,7 @@
     "chapter": 2,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:salton",
       "kind": "garage",
       "services": [
         "1 slot",
@@ -1004,7 +1017,7 @@
     "chapter": 2,
     "aliases": [],
     "attrs": {
-      "region": null,
+      "region": "region:capri",
       "kind": "garage",
       "services": [
         "1 slot",
@@ -1044,7 +1057,7 @@
     "chapter": 2,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:ocean-beach",
       "kind": "garage",
       "services": [
         "1 slot",
@@ -1060,11 +1073,11 @@
     "type": "location",
     "name": "Southside Storage",
     "summary": "One-slot bonus garage unlocked by finding all five 1010 Murals; holds a unique 1010 Cheetah.",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": null,
+      "region": "region:salton",
       "kind": "garage",
       "services": [
         "1 slot"
@@ -1083,7 +1096,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:ocean-beach",
       "kind": "garage",
       "services": []
     },
@@ -1100,7 +1113,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": null,
+      "region": "region:watson-bay",
       "kind": "garage",
       "services": []
     },
@@ -1115,9 +1128,11 @@
     "summary": "Crosstown District garage for GTA+ members, available from Chapter 3.",
     "spoiler": 0,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Crosstown Garage"
+    ],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:crosstown",
       "kind": "garage",
       "services": []
     },
@@ -1154,7 +1169,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": null,
+      "region": "region:hamlet",
       "kind": "service",
       "services": [
         "impound"
@@ -1192,7 +1207,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:ocean-beach",
       "kind": "service",
       "services": [
         "impound"
@@ -1313,7 +1328,9 @@
     "summary": "Car Moses has Lucia steal in Daily Driver, which earns the first garage.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Canis Crawler"
+    ],
     "attrs": {
       "class": "car",
       "acquisition": "Mission Daily Driver"
@@ -1509,7 +1526,7 @@
     "id": "mission:dale-mamba",
     "type": "mission",
     "name": "¡Dale Mamba!",
-    "summary": "Randy's job to steal the '64 Mamba GT at Leaf Links and deliver it to Leonida Auto World.",
+    "summary": "Job from Randy: steal the '64 Mamba GT at Leaf Links and deliver it to Leonida Auto World.",
     "spoiler": 1,
     "chapter": null,
     "aliases": [

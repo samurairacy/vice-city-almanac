@@ -123,7 +123,7 @@
     "from": "mission:home-sweet-home",
     "relation": "unlocks",
     "to": "item:andys-jacket",
-    "claim": "story-structure.ch1-andys-jacket-home-sweet-home"
+    "claim": "story-structure.ch1-unseen-pickup-jacket"
   },
   {
     "from": "mission:checking-out",
@@ -164,7 +164,8 @@
   {
     "from": "faction:kolt-and-associates",
     "relation": "operates-in",
-    "to": "location:kingpin-bowling"
+    "to": "location:kingpin-bowling",
+    "claim": "completion.kingpin-bowling-valuables"
   },
   {
     "from": "faction:kolt-and-associates",
@@ -184,7 +185,8 @@
   {
     "from": "faction:kingfishers",
     "relation": "operates-in",
-    "to": "location:fishing-shacks"
+    "to": "location:fishing-shacks",
+    "claim": "law-crime.fishing-shacks-location"
   },
   {
     "from": "faction:kingfishers",
@@ -194,7 +196,8 @@
   {
     "from": "faction:m7",
     "relation": "operates-in",
-    "to": "location:nova-auto-junkyard"
+    "to": "location:nova-auto-junkyard",
+    "claim": "law-crime.nova-auto-is-m7-compound"
   },
   {
     "from": "faction:m7",
@@ -219,7 +222,8 @@
   {
     "from": "faction:final-chapter-mc",
     "relation": "operates-in",
-    "to": "location:biker-hideout"
+    "to": "location:biker-hideout",
+    "claim": "law-crime.biker-hideout-valuables"
   },
   {
     "from": "faction:final-chapter-mc",
@@ -294,282 +298,338 @@
   {
     "from": "faction:kingfishers",
     "relation": "operates-in",
-    "to": "location:manatee-motel"
+    "to": "location:manatee-motel",
+    "claim": "arsenal.kingfishers-laird-location"
   },
   {
     "from": "location:biker-hideout",
     "relation": "located-in",
-    "to": "location:the-thirsty-wolf"
+    "to": "location:the-thirsty-wolf",
+    "claim": "law-crime.biker-hideout-unlock"
   },
   {
     "from": "weapon:kingfishers-akulus",
     "relation": "located-in",
-    "to": "location:sunrise-rv-park"
+    "to": "location:sunrise-rv-park",
+    "claim": "law-crime.sunrise-rv-park-akulus"
   },
   {
     "from": "weapon:clunker-556",
     "relation": "located-in",
-    "to": "location:brooks-boatworks"
+    "to": "location:brooks-boatworks",
+    "claim": "law-crime.brooks-boatworks-four-valuables"
   },
   {
     "from": "weapon:kolt-associates-vatra",
     "relation": "located-in",
-    "to": "location:june-warehouse"
+    "to": "location:june-warehouse",
+    "claim": "law-crime.june-warehouse-valuables"
   },
   {
     "from": "weapon:marabunta-grande-kz-59",
     "relation": "located-in",
-    "to": "location:nova-auto-junkyard"
+    "to": "location:nova-auto-junkyard",
+    "claim": "law-crime.nova-auto-junkyard-valuables"
   },
   {
     "from": "weapon:marabunta-grande-type-9",
     "relation": "located-in",
-    "to": "location:m7-weed-grow"
+    "to": "location:m7-weed-grow",
+    "claim": "law-crime.m7-weed-grow-valuables"
   },
   {
     "from": "weapon:la-polilla-negra-kz-59",
     "relation": "located-in",
-    "to": "location:palmer-fishing-warehouse"
+    "to": "location:palmer-fishing-warehouse",
+    "claim": "law-crime.palmer-fishing-valuables"
   },
   {
     "from": "weapon:la-polilla-negra-vf-g1",
     "relation": "located-in",
-    "to": "location:watson-bay-safehouse"
+    "to": "location:watson-bay-safehouse",
+    "claim": "law-crime.watson-bay-safehouse-valuables"
   },
   {
     "from": "weapon:throttler-verro",
     "relation": "located-in",
-    "to": "location:farm-fix-meth-lab"
+    "to": "location:farm-fix-meth-lab",
+    "claim": "law-crime.farm-fix-valuables"
   },
   {
     "from": "weapon:ride-free-hl-38",
     "relation": "located-in",
-    "to": "location:biker-hideout"
+    "to": "location:biker-hideout",
+    "claim": "law-crime.biker-hideout-valuables"
   },
   {
     "from": "weapon:final-chapter-shortstraw",
     "relation": "located-in",
-    "to": "location:hog-stars-garage"
+    "to": "location:hog-stars-garage",
+    "claim": "law-crime.hog-stars-valuables"
   },
   {
     "from": "weapon:final-chapter-kvga-12",
     "relation": "located-in",
-    "to": "location:irons-building-supply"
+    "to": "location:irons-building-supply",
+    "claim": "law-crime.irons-valuables"
   },
   {
     "from": "weapon:san4san-k17",
     "relation": "located-in",
-    "to": "location:sound4sound-studio"
+    "to": "location:sound4sound-studio",
+    "claim": "law-crime.sound4sound-valuables"
   },
   {
     "from": "weapon:chromium-w-10",
     "relation": "located-in",
-    "to": "location:la-perle-trap-house"
+    "to": "location:la-perle-trap-house",
+    "claim": "law-crime.la-perle-trap-house-valuables"
   },
   {
     "from": "weapon:san4san-kz-59",
     "relation": "located-in",
-    "to": "location:janjaks-garage"
+    "to": "location:janjaks-garage",
+    "claim": "law-crime.janjaks-garage-valuables"
   },
   {
     "from": "weapon:san4san-gorse-425",
     "relation": "located-in",
-    "to": "location:parlor-apartments"
+    "to": "location:parlor-apartments",
+    "claim": "law-crime.parlor-apartments-valuables"
   },
   {
     "from": "weapon:ptt-youngins-k17",
     "relation": "located-in",
-    "to": "location:kamar-devon-community-center"
+    "to": "location:kamar-devon-community-center",
+    "claim": "law-crime.kamar-devon-valuables"
   },
   {
     "from": "weapon:eris-fresh-dsg",
     "relation": "located-in",
-    "to": "location:illegal-goods-store"
+    "to": "location:illegal-goods-store",
+    "claim": "law-crime.illegal-goods-store-loot"
   },
   {
     "from": "weapon:guardia-brothers-vf5",
     "relation": "located-in",
-    "to": "location:saber-shipping-facility"
+    "to": "location:saber-shipping-facility",
+    "claim": "law-crime.saber-facility-valuables"
   },
   {
     "from": "weapon:guardian-es18",
     "relation": "located-in",
-    "to": "location:saber-shipping-yard"
+    "to": "location:saber-shipping-yard",
+    "claim": "law-crime.saber-yard-valuables"
   },
   {
     "from": "weapon:guardia-brothers-fra",
     "relation": "located-in",
-    "to": "location:casa-guardia"
+    "to": "location:casa-guardia",
+    "claim": "law-crime.casa-guardia-valuables"
   },
   {
     "from": "weapon:hostile-super400",
     "relation": "located-in",
-    "to": "location:mill-station-radar-base"
+    "to": "location:mill-station-radar-base",
+    "claim": "law-crime.mill-station-valuables"
   },
   {
     "from": "weapon:chronic-vatra",
     "relation": "located-in",
-    "to": "location:industrial-weed-grow"
+    "to": "location:industrial-weed-grow",
+    "claim": "law-crime.industrial-weed-grow-valuables"
   },
   {
     "from": "weapon:grx-556",
     "relation": "located-in",
-    "to": "location:leonida-carrier-warehouse"
+    "to": "location:leonida-carrier-warehouse",
+    "claim": "law-crime.leonida-carrier-valuables"
   },
   {
     "from": "weapon:quarter-mile-es9",
     "relation": "located-in",
-    "to": "location:chatfield-storage-logistics"
+    "to": "location:chatfield-storage-logistics",
+    "claim": "law-crime.chatfield-valuables"
   },
   {
     "from": "weapon:zodiac-nipper-38",
     "relation": "located-in",
-    "to": "location:ocean-beach-lab"
+    "to": "location:ocean-beach-lab",
+    "claim": "law-crime.ocean-beach-lab-valuables"
   },
   {
     "from": "weapon:kingpin-heathen",
     "relation": "located-in",
-    "to": "location:vespucci-mansion"
+    "to": "location:vespucci-mansion",
+    "claim": "law-crime.vespucci-mansion-valuables"
   },
   {
     "from": "vehicle:vapid-smuggler-caracara",
     "relation": "located-in",
-    "to": "location:brooks-boatworks"
+    "to": "location:brooks-boatworks",
+    "claim": "law-crime.brooks-boatworks-four-valuables"
   },
   {
     "from": "vehicle:vapid-firebug-dominator",
     "relation": "located-in",
-    "to": "location:la-cascara-motel"
+    "to": "location:la-cascara-motel",
+    "claim": "law-crime.la-cascara-valuables"
   },
   {
     "from": "vehicle:vapid-truth-and-justice-caracara",
     "relation": "located-in",
-    "to": "location:june-warehouse"
+    "to": "location:june-warehouse",
+    "claim": "law-crime.june-warehouse-valuables"
   },
   {
     "from": "vehicle:albany-teniente-manana",
     "relation": "located-in",
-    "to": "location:nova-auto-junkyard"
+    "to": "location:nova-auto-junkyard",
+    "claim": "law-crime.nova-auto-junkyard-valuables"
   },
   {
     "from": "vehicle:albany-verdant-buccaneer",
     "relation": "located-in",
-    "to": "location:m7-weed-grow"
+    "to": "location:m7-weed-grow",
+    "claim": "law-crime.m7-weed-grow-valuables"
   },
   {
     "from": "vehicle:canis-black-moth-kamacho",
     "relation": "located-in",
-    "to": "location:watson-bay-safehouse"
+    "to": "location:watson-bay-safehouse",
+    "claim": "law-crime.watson-bay-safehouse-valuables"
   },
   {
     "from": "vehicle:western-searing-zombie-bobber",
     "relation": "located-in",
-    "to": "location:farm-fix-meth-lab"
+    "to": "location:farm-fix-meth-lab",
+    "claim": "law-crime.farm-fix-valuables"
   },
   {
     "from": "vehicle:lcc-monarch-avarus",
     "relation": "located-in",
-    "to": "location:biker-hideout"
+    "to": "location:biker-hideout",
+    "claim": "law-crime.biker-hideout-valuables"
   },
   {
     "from": "vehicle:bravado-devils-rope-gauntlet",
     "relation": "located-in",
-    "to": "location:hog-stars-garage"
+    "to": "location:hog-stars-garage",
+    "claim": "law-crime.hog-stars-valuables"
   },
   {
     "from": "vehicle:buckingham-bourbon-windsor",
     "relation": "located-in",
-    "to": "location:sound4sound-studio"
+    "to": "location:sound4sound-studio",
+    "claim": "law-crime.sound4sound-valuables"
   },
   {
     "from": "vehicle:pegassi-charred-toros",
     "relation": "located-in",
-    "to": "location:la-perle-trap-house"
+    "to": "location:la-perle-trap-house",
+    "claim": "law-crime.la-perle-trap-house-valuables"
   },
   {
     "from": "vehicle:declasse-gin-tulip",
     "relation": "located-in",
-    "to": "location:janjaks-garage"
+    "to": "location:janjaks-garage",
+    "claim": "law-crime.janjaks-garage-valuables"
   },
   {
     "from": "vehicle:maibatsu-tropical-manchez",
     "relation": "located-in",
-    "to": "location:illegal-goods-store"
+    "to": "location:illegal-goods-store",
+    "claim": "law-crime.illegal-goods-store-loot"
   },
   {
     "from": "vehicle:dundreary-cherry-bomb-chino",
     "relation": "located-in",
-    "to": "location:saber-shipping-yard"
+    "to": "location:saber-shipping-yard",
+    "claim": "law-crime.saber-yard-valuables"
   },
   {
     "from": "vehicle:benefactor-nightlight-schafter",
     "relation": "located-in",
-    "to": "location:casa-guardia"
+    "to": "location:casa-guardia",
+    "claim": "law-crime.casa-guardia-valuables"
   },
   {
     "from": "vehicle:vapid-cultivator-sandking",
     "relation": "located-in",
-    "to": "location:industrial-weed-grow"
+    "to": "location:industrial-weed-grow",
+    "claim": "law-crime.industrial-weed-grow-valuables"
   },
   {
     "from": "vehicle:imponte-bloodbath-phoenix",
     "relation": "located-in",
-    "to": "location:slator-towing"
+    "to": "location:slator-towing",
+    "claim": "law-crime.slator-towing-valuables"
   },
   {
     "from": "vehicle:canis-gunrunner-kamacho",
     "relation": "located-in",
-    "to": "location:leonida-carrier-warehouse"
+    "to": "location:leonida-carrier-warehouse",
+    "claim": "law-crime.leonida-carrier-valuables"
   },
   {
     "from": "vehicle:progen-purple-drank-emerus",
     "relation": "located-in",
-    "to": "location:chatfield-storage-logistics"
+    "to": "location:chatfield-storage-logistics",
+    "claim": "law-crime.chatfield-valuables"
   },
   {
     "from": "vehicle:progen-royal-ruby-emerus",
     "relation": "located-in",
-    "to": "location:vespucci-mansion"
+    "to": "location:vespucci-mansion",
+    "claim": "law-crime.vespucci-mansion-valuables"
   },
   {
     "from": "collectible:crowex-octane-orca",
     "relation": "located-in",
-    "to": "location:kingpin-bowling"
+    "to": "location:kingpin-bowling",
+    "claim": "completion.kingpin-bowling-valuables"
   },
   {
     "from": "collectible:bg-ark-royal-quantum",
     "relation": "located-in",
-    "to": "location:watson-bay-safehouse"
+    "to": "location:watson-bay-safehouse",
+    "claim": "law-crime.watson-bay-safehouse-valuables"
   },
   {
     "from": "collectible:crowex-octane-elite",
     "relation": "located-in",
-    "to": "location:palmer-fishing-warehouse"
+    "to": "location:palmer-fishing-warehouse",
+    "claim": "law-crime.palmer-fishing-valuables"
   },
   {
     "from": "collectible:novak-laurent-argonaut",
     "relation": "located-in",
-    "to": "location:kamar-devon-community-center"
+    "to": "location:kamar-devon-community-center",
+    "claim": "law-crime.kamar-devon-valuables"
   },
   {
     "from": "collectible:bg-ark-royal-ashore",
     "relation": "located-in",
-    "to": "location:southside-trap-house"
+    "to": "location:southside-trap-house",
+    "claim": "law-crime.saber-facility-valuables"
   },
   {
     "from": "collectible:crowex-ambassador",
     "relation": "located-in",
-    "to": "location:casa-guardia"
+    "to": "location:casa-guardia",
+    "claim": "law-crime.casa-guardia-valuables"
   },
   {
     "from": "collectible:crowex-octane-midas",
     "relation": "located-in",
-    "to": "location:leonida-carrier-warehouse"
+    "to": "location:leonida-carrier-warehouse",
+    "claim": "law-crime.leonida-carrier-valuables"
   },
   {
     "from": "mission:hit-kingpin-bowling",
     "relation": "located-in",
-    "to": "location:kingpin-bowling"
+    "to": "location:kingpin-bowling",
+    "claim": "completion.kingpin-bowling-valuables"
   },
   {
     "from": "mission:hit-kingpin-bowling",
@@ -580,7 +640,8 @@
   {
     "from": "mission:hit-avery-pawn",
     "relation": "located-in",
-    "to": "location:avery-pawn"
+    "to": "location:avery-pawn",
+    "claim": "law-crime.avery-pawn-job"
   },
   {
     "from": "mission:hit-avery-pawn",
@@ -636,5 +697,1075 @@
     "to": "location:brooks-boatworks",
     "claim": "law-crime.brooks-boatworks-launcher",
     "note": "Extra loot, not a key valuable."
+  },
+  {
+    "from": "weapon:scorpio-nipper-38",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.price-nipper"
+  },
+  {
+    "from": "weapon:scorpio-nipper-38",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.price-nipper"
+  },
+  {
+    "from": "weapon:klose-k17",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.klose-k17-price"
+  },
+  {
+    "from": "weapon:klose-k17",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.klose-k17-price"
+  },
+  {
+    "from": "weapon:duke-1922",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.duke-1922-price"
+  },
+  {
+    "from": "weapon:duke-1922",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.duke-1922-price"
+  },
+  {
+    "from": "weapon:girardi-es9",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.girardi-es9-price"
+  },
+  {
+    "from": "weapon:girardi-es9",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.girardi-es9-price"
+  },
+  {
+    "from": "weapon:girardi-es18",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.girardi-es18-price"
+  },
+  {
+    "from": "weapon:klose-k17-mcd",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.klose-k17-mcd-price"
+  },
+  {
+    "from": "weapon:schlamm-drx",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.schlamm-drx-price"
+  },
+  {
+    "from": "weapon:fairview-kalinga-50",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.fairview-kalinga-50-price"
+  },
+  {
+    "from": "weapon:hawk-little-38",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.hawk-little-38-price"
+  },
+  {
+    "from": "weapon:duke-mustang-357",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.duke-mustang-357-price"
+  },
+  {
+    "from": "weapon:wortham-wcr1",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.wortham-wcr1-price"
+  },
+  {
+    "from": "weapon:scorpio-akulus",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.scorpio-akulus-price"
+  },
+  {
+    "from": "weapon:vom-feuer-vf5",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.vom-feuer-vf5-price"
+  },
+  {
+    "from": "weapon:wortham-w-10",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.wortham-w-10-price"
+  },
+  {
+    "from": "weapon:zhang-wu-type-9",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.zhang-wu-type-9-price"
+  },
+  {
+    "from": "weapon:deever-tech-dsg",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.deever-tech-dsg-price"
+  },
+  {
+    "from": "weapon:vom-feuer-vf5c",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.vom-feuer-vf5c-price"
+  },
+  {
+    "from": "weapon:schlamm-dw-9",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.schlamm-dw-9-price"
+  },
+  {
+    "from": "weapon:bzi-vatra",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.bzi-vatra-price"
+  },
+  {
+    "from": "weapon:adb-pd-90",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.adb-pd-90-price"
+  },
+  {
+    "from": "weapon:mason-keen-longshot",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.mason-keen-longshot-price"
+  },
+  {
+    "from": "weapon:fortune-son-moreland-850",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.fortune-son-moreland-850-price"
+  },
+  {
+    "from": "weapon:fortune-son-moreland-850",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.fortune-son-moreland-850-price"
+  },
+  {
+    "from": "weapon:girardi-verro",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.girardi-verro-price"
+  },
+  {
+    "from": "weapon:girardi-az1200",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.girardi-az1200-price"
+  },
+  {
+    "from": "weapon:fortune-son-gorse-425",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.fortune-son-gorse-425-price"
+  },
+  {
+    "from": "weapon:fortune-son-gorse-425",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.fortune-son-gorse-425-price"
+  },
+  {
+    "from": "weapon:shrewsbury-drifter",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.shrewsbury-drifter-price"
+  },
+  {
+    "from": "weapon:shrewsbury-drifter",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.shrewsbury-drifter-price"
+  },
+  {
+    "from": "weapon:shrewsbury-hobo",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.shrewsbury-hobo-price"
+  },
+  {
+    "from": "weapon:shrewsbury-hobo",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.shrewsbury-hobo-price"
+  },
+  {
+    "from": "weapon:mason-keen-shortstraw",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.mason-keen-shortstraw-price"
+  },
+  {
+    "from": "weapon:goodwin-comshot-12",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.goodwin-comshot-12-price"
+  },
+  {
+    "from": "weapon:girardi-super400",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.girardi-super400-price"
+  },
+  {
+    "from": "weapon:kozlov-kvga-12",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.kozlov-kvga-12-price"
+  },
+  {
+    "from": "weapon:kozlov-kz-59",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.kozlov-kz-59-price"
+  },
+  {
+    "from": "weapon:hillinger-heathen",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.hillinger-heathen-price"
+  },
+  {
+    "from": "weapon:duke-556",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.duke-556-price"
+  },
+  {
+    "from": "weapon:duke-556",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.duke-556-price"
+  },
+  {
+    "from": "weapon:kozlov-hind",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.kozlov-hind-price"
+  },
+  {
+    "from": "weapon:vom-feuer-vf-g1",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.vom-feuer-vf-g1-price"
+  },
+  {
+    "from": "weapon:adb-fra",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.adb-fra-price"
+  },
+  {
+    "from": "weapon:hillinger-m306",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.hillinger-m306-price"
+  },
+  {
+    "from": "weapon:hawk-little-mediator",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.hawk-little-mediator-price"
+  },
+  {
+    "from": "weapon:hawk-little-mediator",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.hawk-little-mediator-price"
+  },
+  {
+    "from": "weapon:wortham-w-14",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.wortham-w-14-price"
+  },
+  {
+    "from": "weapon:wortham-w-14",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.wortham-w-14-price"
+  },
+  {
+    "from": "weapon:hillinger-m306-tmr",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.hillinger-m306-tmr-price"
+  },
+  {
+    "from": "weapon:fairview-ff-sr",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.fairview-ff-sr-price"
+  },
+  {
+    "from": "weapon:shrewsbury-sm-69",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.shrewsbury-sm-69-price"
+  },
+  {
+    "from": "weapon:shrewsbury-sms-01",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.shrewsbury-sms-01-price"
+  },
+  {
+    "from": "weapon:fortune-son-laird-350",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.fortune-son-laird-350-price"
+  },
+  {
+    "from": "weapon:fortune-son-laird-350",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.fortune-son-laird-350-price"
+  },
+  {
+    "from": "weapon:fairview-ff-50",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.fairview-ff-50-price"
+  },
+  {
+    "from": "weapon:goodwin-lmg-6",
+    "relation": "sold-at",
+    "to": "location:woodhatch",
+    "claim": "arsenal.goodwin-lmg-6-price"
+  },
+  {
+    "from": "weapon:goodwin-lmg-6",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.goodwin-lmg-6-price"
+  },
+  {
+    "from": "weapon:goodwin-lmg-6",
+    "relation": "sold-at",
+    "to": "location:phils-ammu-nation",
+    "claim": "arsenal.goodwin-lmg-6-price"
+  },
+  {
+    "from": "weapon:goodwin-lmg-6",
+    "relation": "sold-at",
+    "to": "location:black-eagle",
+    "claim": "arsenal.goodwin-lmg-6-price"
+  },
+  {
+    "from": "weapon:goodwin-lmg-6",
+    "relation": "sold-at",
+    "to": "location:iron-and-oak",
+    "claim": "arsenal.goodwin-lmg-6-price"
+  },
+  {
+    "from": "weapon:goodwin-lmg-6",
+    "relation": "sold-at",
+    "to": "location:prestige-firearms",
+    "claim": "arsenal.goodwin-lmg-6-price"
+  },
+  {
+    "from": "weapon:adb-m350",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.adb-m350-price"
+  },
+  {
+    "from": "weapon:adb-m350",
+    "relation": "sold-at",
+    "to": "location:woodhatch",
+    "claim": "arsenal.adb-m350-price"
+  },
+  {
+    "from": "weapon:adb-m350",
+    "relation": "sold-at",
+    "to": "location:phils-ammu-nation",
+    "claim": "arsenal.adb-m350-price"
+  },
+  {
+    "from": "weapon:adb-m350",
+    "relation": "sold-at",
+    "to": "location:black-eagle",
+    "claim": "arsenal.adb-m350-price"
+  },
+  {
+    "from": "weapon:adb-m350",
+    "relation": "sold-at",
+    "to": "location:iron-and-oak",
+    "claim": "arsenal.adb-m350-price"
+  },
+  {
+    "from": "weapon:adb-m350",
+    "relation": "sold-at",
+    "to": "location:prestige-firearms",
+    "claim": "arsenal.adb-m350-price"
+  },
+  {
+    "from": "weapon:hillinger-boomer",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.hillinger-boomer-price"
+  },
+  {
+    "from": "weapon:hillinger-boomer",
+    "relation": "sold-at",
+    "to": "location:woodhatch",
+    "claim": "arsenal.hillinger-boomer-price"
+  },
+  {
+    "from": "weapon:hillinger-boomer",
+    "relation": "sold-at",
+    "to": "location:phils-ammu-nation",
+    "claim": "arsenal.hillinger-boomer-price"
+  },
+  {
+    "from": "weapon:hillinger-boomer",
+    "relation": "sold-at",
+    "to": "location:black-eagle",
+    "claim": "arsenal.hillinger-boomer-price"
+  },
+  {
+    "from": "weapon:hillinger-boomer",
+    "relation": "sold-at",
+    "to": "location:iron-and-oak",
+    "claim": "arsenal.hillinger-boomer-price"
+  },
+  {
+    "from": "weapon:hillinger-boomer",
+    "relation": "sold-at",
+    "to": "location:prestige-firearms",
+    "claim": "arsenal.hillinger-boomer-price"
+  },
+  {
+    "from": "weapon:deever-tech-glr40",
+    "relation": "sold-at",
+    "to": "location:woodhatch",
+    "claim": "arsenal.deever-tech-glr40-price"
+  },
+  {
+    "from": "weapon:deever-tech-glr40",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.deever-tech-glr40-price"
+  },
+  {
+    "from": "weapon:deever-tech-glr40",
+    "relation": "sold-at",
+    "to": "location:phils-ammu-nation",
+    "claim": "arsenal.deever-tech-glr40-price"
+  },
+  {
+    "from": "weapon:deever-tech-glr40",
+    "relation": "sold-at",
+    "to": "location:black-eagle",
+    "claim": "arsenal.deever-tech-glr40-price"
+  },
+  {
+    "from": "weapon:deever-tech-glr40",
+    "relation": "sold-at",
+    "to": "location:iron-and-oak",
+    "claim": "arsenal.deever-tech-glr40-price"
+  },
+  {
+    "from": "weapon:deever-tech-glr40",
+    "relation": "sold-at",
+    "to": "location:prestige-firearms",
+    "claim": "arsenal.deever-tech-glr40-price"
+  },
+  {
+    "from": "weapon:haunser-h-at",
+    "relation": "sold-at",
+    "to": "location:woodhatch",
+    "claim": "arsenal.haunser-h-at-price"
+  },
+  {
+    "from": "weapon:haunser-h-at",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.haunser-h-at-price"
+  },
+  {
+    "from": "weapon:haunser-h-at",
+    "relation": "sold-at",
+    "to": "location:phils-ammu-nation",
+    "claim": "arsenal.haunser-h-at-price"
+  },
+  {
+    "from": "weapon:haunser-h-at",
+    "relation": "sold-at",
+    "to": "location:black-eagle",
+    "claim": "arsenal.haunser-h-at-price"
+  },
+  {
+    "from": "weapon:haunser-h-at",
+    "relation": "sold-at",
+    "to": "location:iron-and-oak",
+    "claim": "arsenal.haunser-h-at-price"
+  },
+  {
+    "from": "weapon:haunser-h-at",
+    "relation": "sold-at",
+    "to": "location:prestige-firearms",
+    "claim": "arsenal.haunser-h-at-price"
+  },
+  {
+    "from": "weapon:wortham-w-22",
+    "relation": "sold-at",
+    "to": "location:guns-aplenty",
+    "claim": "arsenal.w-22-hunting-stores"
+  },
+  {
+    "from": "weapon:wortham-w-22",
+    "relation": "sold-at",
+    "to": "location:rusty-willis-jr-hunting-supplies",
+    "claim": "arsenal.w-22-hunting-stores"
+  },
+  {
+    "from": "weapon:knife",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.knives-price"
+  },
+  {
+    "from": "weapon:knife",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.knives-price"
+  },
+  {
+    "from": "weapon:brass-knuckles",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.brass-knuckles-price"
+  },
+  {
+    "from": "weapon:switchblade",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.switchblade-price"
+  },
+  {
+    "from": "weapon:frag-grenade",
+    "relation": "sold-at",
+    "to": "location:ammu-nation-stores",
+    "claim": "arsenal.grenade-prices"
+  },
+  {
+    "from": "weapon:sticky-bomb",
+    "relation": "sold-at",
+    "to": "location:ammu-nation-stores",
+    "claim": "arsenal.grenade-prices"
+  },
+  {
+    "from": "weapon:flash-grenade",
+    "relation": "sold-at",
+    "to": "location:ammu-nation-stores",
+    "claim": "arsenal.flash-molotov-stores"
+  },
+  {
+    "from": "weapon:molotov",
+    "relation": "sold-at",
+    "to": "location:ammu-nation-stores",
+    "claim": "arsenal.flash-molotov-stores"
+  },
+  {
+    "from": "gear:masks",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.first-mask-chucks"
+  },
+  {
+    "from": "gear:masks",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.masks-where-sold"
+  },
+  {
+    "from": "gear:body-armor",
+    "relation": "sold-at",
+    "to": "location:ammu-nation-stores",
+    "claim": "arsenal.armor-one-type"
+  },
+  {
+    "from": "weapon:hillinger-m306-tmr",
+    "relation": "requires",
+    "to": "activity:shooting-range-challenge",
+    "claim": "arsenal.m306-tmr-range-gold"
+  },
+  {
+    "from": "weapon:shrewsbury-sm-69",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "arsenal.free-sm-69-radio-tower",
+    "note": "A free copy on a radio tower."
+  },
+  {
+    "from": "weapon:mahi-nipper-38",
+    "relation": "sold-at",
+    "to": "location:chucks-tackle-and-shot",
+    "claim": "arsenal.mahi-nipper-38-where"
+  },
+  {
+    "from": "weapon:low-point-nipper-38",
+    "relation": "located-in",
+    "to": "region:little-cuba",
+    "claim": "arsenal.low-point-nipper-38-where"
+  },
+  {
+    "from": "weapon:black-eagle-import-kalinga-50",
+    "relation": "located-in",
+    "to": "location:black-eagle",
+    "claim": "arsenal.black-eagle-import-kalinga-50-where"
+  },
+  {
+    "from": "weapon:black-eagle-import-kalinga-50",
+    "relation": "located-in",
+    "to": "region:balsero",
+    "claim": "arsenal.black-eagle-import-kalinga-50-where"
+  },
+  {
+    "from": "weapon:convict-kalinga-50",
+    "relation": "located-in",
+    "to": "region:port-gellhorn",
+    "claim": "arsenal.convict-kalinga-50-where"
+  },
+  {
+    "from": "weapon:sand-storm-es9",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.sand-storm-es9-where"
+  },
+  {
+    "from": "weapon:ejs-k17",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "arsenal.ejs-k17-where"
+  },
+  {
+    "from": "weapon:nite-raptor-k17",
+    "relation": "sold-at",
+    "to": "location:black-eagle",
+    "claim": "arsenal.nite-raptor-k17-where"
+  },
+  {
+    "from": "weapon:stoner-k17-mcd",
+    "relation": "located-in",
+    "to": "region:ambrosia",
+    "claim": "arsenal.stoner-k17-mcd-where"
+  },
+  {
+    "from": "weapon:rogue-alpha-drx",
+    "relation": "sold-at",
+    "to": "location:quickscope",
+    "claim": "arsenal.rogue-alpha-drx-where"
+  },
+  {
+    "from": "weapon:patriarch-drx",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "arsenal.patriarch-drx-where"
+  },
+  {
+    "from": "weapon:brians-1922",
+    "relation": "located-in",
+    "to": "location:brians-lockup",
+    "claim": "arsenal.brians-1922-where"
+  },
+  {
+    "from": "weapon:brians-1922",
+    "relation": "located-in",
+    "to": "region:hamlet",
+    "claim": "arsenal.brians-1922-where"
+  },
+  {
+    "from": "weapon:deadringer-1922",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "arsenal.deadringer-1922-where"
+  },
+  {
+    "from": "weapon:marthas-1922",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "arsenal.marthas-1922-where"
+  },
+  {
+    "from": "weapon:money-bag-1922",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "arsenal.money-bag-1922-where"
+  },
+  {
+    "from": "weapon:rauls-1922",
+    "relation": "located-in",
+    "to": "region:stockyard",
+    "claim": "arsenal.rauls-1922-where"
+  },
+  {
+    "from": "weapon:silver-1922",
+    "relation": "sold-at",
+    "to": "location:big-shots",
+    "claim": "arsenal.silver-1922-where"
+  },
+  {
+    "from": "weapon:couch-potato-mustang-357",
+    "relation": "located-in",
+    "to": "region:port-gellhorn",
+    "claim": "arsenal.couch-potato-mustang-357-where"
+  },
+  {
+    "from": "weapon:honky-tonk-mustang-357",
+    "relation": "sold-at",
+    "to": "location:phils-ammu-nation",
+    "claim": "arsenal.honky-tonk-mustang-357-where"
+  },
+  {
+    "from": "weapon:cargo-hl-38",
+    "relation": "located-in",
+    "to": "region:vice-city",
+    "claim": "arsenal.cargo-hl-38-where"
+  },
+  {
+    "from": "weapon:jack-sheepe-hl-38",
+    "relation": "sold-at",
+    "to": "location:biffs-gun-supply",
+    "claim": "arsenal.jack-sheepe-hl-38-where"
+  },
+  {
+    "from": "weapon:lyles-hl-38",
+    "relation": "located-in",
+    "to": "region:bonanza",
+    "claim": "arsenal.lyles-hl-38-where"
+  },
+  {
+    "from": "weapon:iron-oak-wcr1",
+    "relation": "sold-at",
+    "to": "location:iron-and-oak",
+    "claim": "arsenal.iron-oak-wcr1-where"
+  },
+  {
+    "from": "weapon:double-cross-vatra",
+    "relation": "located-in",
+    "to": "region:bobcat-key",
+    "claim": "arsenal.double-cross-vatra-where"
+  },
+  {
+    "from": "weapon:spangled-vatra",
+    "relation": "sold-at",
+    "to": "location:jackson-firearms",
+    "claim": "arsenal.spangled-vatra-where"
+  },
+  {
+    "from": "weapon:pocketblast-dsg",
+    "relation": "sold-at",
+    "to": "location:griffin-shooting-range",
+    "claim": "arsenal.pocketblast-dsg-where"
+  },
+  {
+    "from": "weapon:dazzler-dw-9",
+    "relation": "sold-at",
+    "to": "location:iron-and-oak",
+    "claim": "arsenal.dazzler-dw-9-where"
+  },
+  {
+    "from": "weapon:furry-dw-9",
+    "relation": "located-in",
+    "to": "region:vice-city",
+    "claim": "arsenal.furry-dw-9-where"
+  },
+  {
+    "from": "weapon:midlife-crisis-vf5",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "arsenal.midlife-crisis-vf5-where"
+  },
+  {
+    "from": "weapon:bae-luxes-w-10",
+    "relation": "located-in",
+    "to": "region:tequesta",
+    "claim": "arsenal.bae-luxes-w-10-where"
+  },
+  {
+    "from": "weapon:little-friend-w-10",
+    "relation": "located-in",
+    "to": "region:ocean-beach",
+    "claim": "arsenal.little-friend-w-10-where"
+  },
+  {
+    "from": "weapon:moneymaker-w-10",
+    "relation": "sold-at",
+    "to": "location:tequesta-guns-and-ammo",
+    "claim": "arsenal.moneymaker-w-10-where"
+  },
+  {
+    "from": "weapon:roxys-w-10",
+    "relation": "located-in",
+    "to": "region:tequesta",
+    "claim": "arsenal.roxys-w-10-where"
+  },
+  {
+    "from": "weapon:neon-sunset-type-9",
+    "relation": "sold-at",
+    "to": "location:vice-city-firearms",
+    "claim": "arsenal.neon-sunset-type-9-where"
+  },
+  {
+    "from": "weapon:basher-gorse-425",
+    "relation": "sold-at",
+    "to": "location:pawn-and-gun-port-gellhorn",
+    "claim": "arsenal.basher-gorse-425-where"
+  },
+  {
+    "from": "weapon:watcher-pro-moreland-850",
+    "relation": "sold-at",
+    "to": "location:tactical-outlet-guns",
+    "claim": "arsenal.watcher-pro-moreland-850-where"
+  },
+  {
+    "from": "weapon:nitepower-az1200",
+    "relation": "sold-at",
+    "to": "location:black-eagle",
+    "claim": "arsenal.nitepower-az1200-where"
+  },
+  {
+    "from": "weapon:bruiser-super400",
+    "relation": "sold-at",
+    "to": "location:vice-city-gun-and-pawn",
+    "claim": "arsenal.bruiser-super400-where"
+  },
+  {
+    "from": "weapon:hellspawn-comshot-12",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "arsenal.hellspawn-comshot-12-campsite"
+  },
+  {
+    "from": "weapon:unpacked-comshot-12",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "arsenal.unpacked-comshot-12-where"
+  },
+  {
+    "from": "weapon:woodhatch-longshot",
+    "relation": "sold-at",
+    "to": "location:woodhatch",
+    "claim": "arsenal.woodhatch-longshot-where"
+  },
+  {
+    "from": "weapon:dirty-drifter",
+    "relation": "located-in",
+    "to": "region:bonanza",
+    "claim": "arsenal.dirty-drifter-where"
+  },
+  {
+    "from": "weapon:backdoor-hobo",
+    "relation": "sold-at",
+    "to": "location:zenons-pawn-shop",
+    "claim": "arsenal.backdoor-hobo-where"
+  },
+  {
+    "from": "weapon:cold-war-556",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "arsenal.cold-war-556-where"
+  },
+  {
+    "from": "weapon:star-spangled-556",
+    "relation": "sold-at",
+    "to": "location:phils-ammu-nation",
+    "claim": "arsenal.star-spangled-556-where"
+  },
+  {
+    "from": "weapon:vice-city-heathen",
+    "relation": "sold-at",
+    "to": "location:prestige-firearms",
+    "claim": "arsenal.vice-city-heathen-where"
+  },
+  {
+    "from": "weapon:little-cuba-hind",
+    "relation": "sold-at",
+    "to": "location:martez-empenos",
+    "claim": "arsenal.little-cuba-hind-where"
+  },
+  {
+    "from": "weapon:nightmare-kz-59",
+    "relation": "sold-at",
+    "to": "location:rodgers-ranch-shooting-range",
+    "claim": "arsenal.nightmare-kz-59-where"
+  },
+  {
+    "from": "weapon:mossy-mediator",
+    "relation": "sold-at",
+    "to": "location:barrage-gun-supply",
+    "claim": "arsenal.mossy-mediator-where"
+  },
+  {
+    "from": "weapon:black-eagle-import-m306-tmr",
+    "relation": "located-in",
+    "to": "location:black-eagle",
+    "claim": "arsenal.black-eagle-import-m306-tmr-where"
+  },
+  {
+    "from": "weapon:black-eagle-import-m306-tmr",
+    "relation": "located-in",
+    "to": "region:balsero",
+    "claim": "arsenal.black-eagle-import-m306-tmr-where"
+  },
+  {
+    "from": "weapon:copperheads-w-14",
+    "relation": "located-in",
+    "to": "region:millport",
+    "claim": "arsenal.copperheads-w-14-where"
+  },
+  {
+    "from": "weapon:shack-attack-w-14",
+    "relation": "sold-at",
+    "to": "location:richardson-hunting-supplies",
+    "claim": "arsenal.shack-attack-w-14-where"
+  },
+  {
+    "from": "weapon:internal-affairs-ff-sr",
+    "relation": "located-in",
+    "to": "region:vice-city",
+    "claim": "arsenal.internal-affairs-ff-sr-where"
+  },
+  {
+    "from": "weapon:fincredible-laird-350",
+    "relation": "sold-at",
+    "to": "location:guns-aplenty",
+    "claim": "arsenal.fincredible-laird-350-where"
+  },
+  {
+    "from": "weapon:hunters-laird-350",
+    "relation": "located-in",
+    "to": "region:grassrivers",
+    "claim": "arsenal.hunters-laird-hospital-drive"
+  },
+  {
+    "from": "weapon:twins-laird-350",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "arsenal.twins-laird-350-where"
+  },
+  {
+    "from": "weapon:fib-sm-69",
+    "relation": "located-in",
+    "to": "region:vice-beach",
+    "claim": "arsenal.fib-sm-69-where"
+  },
+  {
+    "from": "weapon:firebreak-sm-69",
+    "relation": "sold-at",
+    "to": "location:rusty-willis-jr-hunting-supplies",
+    "claim": "arsenal.firebreak-sm-69-where"
+  },
+  {
+    "from": "weapon:gun-nut-sms-01",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "arsenal.gun-nut-sms-01-where"
+  },
+  {
+    "from": "weapon:iaa-sms-01",
+    "relation": "located-in",
+    "to": "region:vice-city",
+    "claim": "arsenal.iaa-sms-01-where"
+  },
+  {
+    "from": "weapon:redneck-w-22",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "arsenal.redneck-w-22-where"
+  },
+  {
+    "from": "weapon:mercenary-lmg-6",
+    "relation": "located-in",
+    "to": "region:vice-city",
+    "claim": "arsenal.mercenary-lmg-6-where"
+  },
+  {
+    "from": "weapon:bae-luxes-bat",
+    "relation": "located-in",
+    "to": "region:crosstown",
+    "claim": "arsenal.ch3-crosstown-reward-bat"
+  },
+  {
+    "from": "weapon:buntosaurus-bat",
+    "relation": "located-in",
+    "to": "location:dino-golf-challenge",
+    "claim": "arsenal.buntosaurus-bat-where"
+  },
+  {
+    "from": "weapon:buntosaurus-bat",
+    "relation": "located-in",
+    "to": "region:frogswater",
+    "claim": "arsenal.buntosaurus-bat-where"
+  },
+  {
+    "from": "weapon:cursed-knife",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "arsenal.cursed-knife-where"
+  },
+  {
+    "from": "weapon:donnies-knife",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "arsenal.donnies-knife-where"
+  },
+  {
+    "from": "weapon:explorers-knife",
+    "relation": "located-in",
+    "to": "region:emerald-springs",
+    "claim": "arsenal.explorers-knife-where"
+  },
+  {
+    "from": "weapon:soldiers-combat-knife",
+    "relation": "located-in",
+    "to": "region:bobcat-key",
+    "claim": "arsenal.soldiers-combat-knife-where"
+  },
+  {
+    "from": "weapon:tallaloko-knife",
+    "relation": "located-in",
+    "to": "region:tallaloko",
+    "claim": "arsenal.tallaloko-knife-where"
+  },
+  {
+    "from": "activity:towable-atm",
+    "relation": "available-after",
+    "to": "mission:credit-check",
+    "claim": "law-crime.atm-jobs-unlock"
+  },
+  {
+    "from": "activity:take-out-kitty-litter",
+    "relation": "available-after",
+    "to": "mission:here-kitty-kitty",
+    "claim": "law-crime.kitty-litter-unlock"
+  },
+  {
+    "from": "collectible:bg-ark-royal-ashore",
+    "relation": "located-in",
+    "to": "location:saber-shipping-facility",
+    "claim": "law-crime.saber-facility-valuables",
+    "note": "The same watch model is also a key valuable at Southside Trap House."
   }
 ]

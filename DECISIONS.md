@@ -674,3 +674,89 @@ player. A companion is measured by answers, and nothing in the first build
 measured answers. The earlier sub-agents also ran inside the overseer's
 session, where the owner could not see or steer them; these do not.
 
+
+## D-041 · 2026-12-06 · Wave 1 rulings: what the first round of question testing changed
+
+**Decision.** Six agents reported (488 blind questions, a rebuilt search, a
+link and grade audit, a coverage map of 1,506 things a full companion holds,
+39 robbery sites researched venue by venue, a ten-reader walkthrough of 74
+tasks). Their open questions came to the overseer. These are the answers.
+
+| Area | Ruling |
+| :-- | :-- |
+| Visibility | A trophy never raises a claim's grade. A trophy's own name is still held back in prose and its chip is still veiled one by one, so nothing new is printed; what changes is that a note about a place is no longer hidden because a hidden trophy is linked to it. Ten oddball-feat trophies drop from grade 2 to 1; story trophies and side-strand finales stay at 2 |
+| Visibility | Finishing the story lifts the spoiler limit to everything, with an undo. A reader who types a name from ahead of their position is told everything that matches is held back, with counts; never a silent miss. A reader at limit 0 still gets premise-level facts and plain mechanics |
+| Names in addresses | A key or a source title can print a name the page is holding back. Both fixes: the rule holds or redacts source titles, and keys that name something ahead are renamed with redirects. The build gains a check for such keys |
+| Entities | Duplicates are merged with a redirect by a new tool (`tools/merge_entities.py`): the kept keys are `activity:randy-wish-list`, `activity:illegal-operation-raid`, `activity:payday-loans`, `gear:stash-bag`. Mini golf and golf putting are left for a researcher to tell apart |
+| Entities | An entity is made for anything a reader looks up by name (a venue, a weapon, a vehicle, a mission, a named character with a role, a unique animal). Long directories (every branch of a chain, every common species) are one claim per region or class that lists them. Missions follow the 109 main and 27 optional list; an entry another site splits out becomes an alias or a step |
+| Places | A new location kind, `hideout`, shown as "Robbery site". 22 sub-regions are created; nine parents inferred from where a venue was placed are accepted as navigation and flagged for confirmation against sources |
+| Aliases | A group word ("gym", "robbery") is never put on one member as an alias: it becomes a search group that answers with the group. Generic aliases on systems and terms stay, since those are never held back. Fence aliases move from the characters to three new fence locations |
+| Disputes | A disputed count is one dispute with one claim per figure, each with its sources. Four opened from the robbery run (safe codes fixed or per save, two venue counts, one safe's position). `system:endings` stays at grade 3 and six notes stay unlinked from it |
+| Robbery valuables | What a site holds is also stored as rows (`location_valuable`: what, where, how it opens, code, where the code is found, cash range), each resting on a claim. The row is a reading of its claim, shown only when the rule shows the claim; the build fails a row whose claim does not name the site and the item |
+| Search | The harness joins the gate with floors now (90% main, 80% variants on the seed), and with leak gating once the names-in-addresses fix lands. The vocabulary moves out of code into `data/vocab.json` and five `search_*` tables, so a researcher can add a reader's word without touching code. The index is warmed in idle time after boot |
+| "Nobody knows yet" | A question whose honest answer is that it is unknown or unpatched counts as answered when the Almanac says so with sources and a date |
+| Sources | GTABase is read one page at a time to verify a fact and is cited; its lists are never copied. Two publishers gain default tiers. The Gutterball missable record is kept and a relay question is asked instead |
+| Patch tool | Patches can now open disputes, edit checklist lines, remove an alias with a reason, and set a venue's valuables. The run ledger and redirects stay with the overseer |
+| First visit | The theme follows the device. A "missing topic" issue template gives the honest miss somewhere to go |
+| Process | Wave 2 runs as nine sessions: link auditor, robberies, search, spoiler rule, play pages, reference pages, base weapons, unique weapons, early missions. Each owns named files; no two write the same file. Nothing is published until the D-040 targets hold on two consecutive runs |
+
+**Options.** On visibility: (a) unlink trophies from the notes they hid,
+(b) regrade every hidden trophy, (c) the rule above. (c) with a narrow (b):
+unlinking loses the path from a trophy to its how-to, and a blanket regrade
+would show story trophies early. On valuables: (a) leave them in prose,
+(b) a table with its own sources, (c) rows that point at claims. (c): a
+second place to record evidence would drift from the first. On search words:
+(a) keep them in code, (b) data. (b): the people who learn what readers type
+are researchers and testers, and they do not edit scripts.
+
+**Why.** Each ruling removes a class of failure the walkthrough measured
+(retrieval 27, presentation 20, answer quality 12, coverage 11, linkage 9,
+visibility 6, wrong 2 across 74 tasks) and none is a patch to one row. After
+them the owner's question is answered from the venue's own page for a reader
+in Chapter 1, 2 or 3, with the watch, the shotgun, the safe, its code and
+where the code is found, from several sources read in full.
+
+## D-042 · 2026-12-07 · Wave 2 rulings: what nine sessions changed, and what was decided on the way in
+
+**Decision.** Nine sessions reported. Their patches were checked and applied
+in order (base weapons, unique weapons, early missions, robbery stores,
+robbery community layer, regions, links, grades, key renames), each followed
+by a build. The data went from 1,487 published notes to 2,252, from 904
+entries to 1,229, and from 715 sources to 1,228. The gate passes: build,
+5,337 page renders at nine reader positions with no held name anywhere, and
+the seed question bank at 92.9% on main phrasings and 88.3% on variants. On a
+held-out sample the search engineer measured 66.5% and 63.7%, so the D-040
+targets are **not** met and nothing is published. These are the rulings.
+
+| Area | Ruling |
+| :-- | :-- |
+| Weapons | Three weapon classes are added: machine gun, melee, throwable. The unpublished key for the BZI Vatra is corrected without a redirect; published keys still always get one |
+| Sources | A page reached only as a bare `?p=<id>` address is keyed by that id. Eight keys already published under the old rule are pinned (`vocab.json`, `source_key_pin`) so no address changes. "Published" now means what `origin/main` holds: the build compares keys against that, not against the last local build |
+| Sources | GTABase stays a verifying source read one page at a time: 58 of 130 base-weapon notes cite it, 2 rest on it alone and say so. Screen Rant joins its peers at tier 2; small single-author sites enter at tier 4 |
+| Sources | "Read" still means read in full through the fetch tool, which returns a model's reading of the page, not the raw page. This is recorded here because it is a limit of the method. Wave 3's fact-checker re-reads a sample in a browser to measure how often that reading is wrong |
+| Sources | A source whose address spells a story outcome is not cited at all when another source carries the fact; where none does, it stays on grade 3 notes only, and the rule holds its address back |
+| Runs | Six runs are recorded from the sessions' ledgers. When a first record and a re-check of one note fall on the same day, the first record comes first (schema views), so a status raised on the day it was first recorded no longer fails the build |
+| Regions | Nine parents inferred in wave 1 were checked against sources: seven confirmed, Ocean Beach moves to Vice Beach, Emerald Springs to Kelly County. Three placements where guides disagree are open disputes, each settled by the lettering on the official printable map |
+| Relations | 61 connections between entries now name the note that supports them; 22 gang-territory edges have none yet |
+| Missions | The Cartel Heist is **not** flagged as a point of no return: no source says the game warns or locks there, and the things it closes close one by one because the chapter ends. The play pages call it a closing point, which is true, and keep the stronger wording for the two missions sources do flag |
+| Visibility | The spoiler engineer's grade patch is accepted: early-hours systems, tools, prices and caps are grade 0; four action lines are reworded so a veiled note's instruction states no story event. Ten keys that spelled a held name are renamed with redirects, and two new unpublished ones without |
+| Visibility | A note that names a hidden trophy takes at least grade 1 |
+| Visibility | A link to a "hit this venue" side mission no longer hides a venue's safe code from a reader who can see the venue: the two safe-code notes are unlinked from those missions, whose pages lead to the venue anyway. The general question (should a link to an optional mission ahead ever hide a note about a place) goes to the spoiler engineer with a measure: valuables rows held on an open venue page, by reader position |
+| Kingpin Bowling timing | The guides' "returns in Chapter 3" stays confirmed and is attributed to the guide that saw it; players' relayed reports of a return within Chapter 2 after 7 to 8 hours of play are their own anecdotal note and are shown beside it. No dispute: one is an observation, the other a different observation |
+| Community leads | A single relayed voice stays a lead and stays hidden from readers by default, even when it is the only fix on offer for a bug |
+| Reference pages | Notes on an entry are grouped by a rule in the view for now (where and how; bugs and disputes; background). Service chips (gun shops, bars, ferries) get a second row on Browse. The raw-code labels are fixed once in the shared components, not per page |
+| Search vocabulary | A row must be a word readers in general use, never a patch for one question. The harness reports which rows no question exercises |
+| Gate | Search pages that print a held name now fail the gate (`ASK_LEAKS_FATAL`) |
+
+**Options.** On the bare-id source keys: (a) redirects for sources, (b) pin
+the few published keys, (c) accept changed addresses. (b): eight rows of data
+against a new table and route. On the safe code: (a) leave the row held with
+a peek button, (b) unlink the mission, (c) change the rule for every optional
+mission. (b) now, (c) asked for with numbers, because (c) can leak and needs
+the leak hunt run against it.
+
+**Why.** The reader who started this (what are the key valuables at the Port
+Gellhorn bowling alley) is the test each ruling was held to: after wave 2 a
+first-time visitor who has set nothing sees the watch, the shotgun and the
+safe with its code on the venue's own page, and the same kind of page exists
+for 104 robbery sites, 196 weapons and variants, and the 90 missions of Chapters 1 to 3.

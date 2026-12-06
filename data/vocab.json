@@ -147,7 +147,21 @@
     "Wccftech": 2,
     "Wikipedia": 3,
     "xboxplay.games": 4,
-    "Magic Game World": 4
+    "Magic Game World": 4,
+    "Screen Rant": 2,
+    "detonated.com": 4,
+    "Output Lag": 4,
+    "space4games": 4,
+    "gta6playertools": 4,
+    "Eklipse": 4,
+    "GTA Xtreme": 4,
+    "Leonida Interactive": 4,
+    "LibertyCity": 4,
+    "OP.GG": 4,
+    "Power Up Gaming": 4,
+    "The Click": 4,
+    "The Leonida": 4,
+    "dlcompare": 4
   },
   "publisher_tier_conflicts": {
     "_about": "Publishers two agents tiered differently on 2026-12-06. Settled by DECISIONS.md D-024: publisher_tier holds the ruling and tools/migrate_v2.py aligned the source rows to it.",
@@ -166,7 +180,10 @@
       "tactical-rifle": "Tactical rifle",
       "small-game-rifle": "Small-game rifle",
       "sniper-rifle": "Sniper rifle",
-      "launcher": "Launcher"
+      "launcher": "Launcher",
+      "lmg": "Machine gun",
+      "melee": "Melee",
+      "throwable": "Throwable"
     },
     "activity_kind": {
       "bar-game": "Bar game",
@@ -221,5 +238,1356 @@
       "value_type": "text",
       "note": "A giver named in text where intake gave no character id"
     }
-  ]
+  ],
+  "search": {
+    "_about": "The words readers use that the game does not. Loaded into the search_* tables. Each list is complete: once a table has rows the client uses it in place of its built-in list. See tools/README.md.",
+    "synonyms": {
+      "cop": [
+        "police",
+        "officer",
+        "wanted",
+        "heat"
+      ],
+      "cops": [
+        "police",
+        "officer",
+        "wanted",
+        "heat"
+      ],
+      "police": [
+        "cop"
+      ],
+      "officer": [
+        "police"
+      ],
+      "car": [
+        "vehicle"
+      ],
+      "vehicle": [
+        "car"
+      ],
+      "auto": [
+        "vehicle",
+        "car"
+      ],
+      "truck": [
+        "vehicle"
+      ],
+      "ride": [
+        "vehicle",
+        "car"
+      ],
+      "bike": [
+        "motorbike",
+        "motorcycle",
+        "bicycle"
+      ],
+      "motorcycle": [
+        "motorbike",
+        "bike"
+      ],
+      "motorbike": [
+        "motorcycle",
+        "bike"
+      ],
+      "gun": [
+        "weapon",
+        "firearm",
+        "ammunation"
+      ],
+      "weapon": [
+        "gun"
+      ],
+      "firearm": [
+        "gun",
+        "weapon"
+      ],
+      "rifle": [
+        "weapon"
+      ],
+      "shop": [
+        "store"
+      ],
+      "store": [
+        "shop"
+      ],
+      "heist": [
+        "robbery",
+        "rob",
+        "job",
+        "raid",
+        "vault"
+      ],
+      "rob": [
+        "robbery",
+        "robb",
+        "hold",
+        "stick"
+      ],
+      "robbery": [
+        "rob",
+        "robb",
+        "heist"
+      ],
+      "robb": [
+        "robbery",
+        "rob"
+      ],
+      "steal": [
+        "theft",
+        "stolen"
+      ],
+      "stolen": [
+        "steal",
+        "theft"
+      ],
+      "theft": [
+        "steal",
+        "stolen"
+      ],
+      "money": [
+        "cash",
+        "dollar",
+        "earn",
+        "income"
+      ],
+      "cash": [
+        "money"
+      ],
+      "dollar": [
+        "money",
+        "cash"
+      ],
+      "rich": [
+        "money"
+      ],
+      "die": [
+        "death",
+        "wasted",
+        "dead",
+        "dying"
+      ],
+      "death": [
+        "die",
+        "wasted",
+        "dead"
+      ],
+      "dead": [
+        "die",
+        "death",
+        "wasted"
+      ],
+      "dying": [
+        "die",
+        "wasted"
+      ],
+      "killed": [
+        "wasted",
+        "death"
+      ],
+      "arrest": [
+        "busted",
+        "arrested"
+      ],
+      "arrested": [
+        "busted",
+        "arrest"
+      ],
+      "busted": [
+        "arrest",
+        "arrested"
+      ],
+      "jail": [
+        "busted",
+        "arrest"
+      ],
+      "health": [
+        "strength"
+      ],
+      "hp": [
+        "health",
+        "strength"
+      ],
+      "stamina": [
+        "cardio"
+      ],
+      "run": [
+        "cardio",
+        "sprint"
+      ],
+      "sprint": [
+        "cardio",
+        "run"
+      ],
+      "price": [
+        "cost"
+      ],
+      "cost": [
+        "price"
+      ],
+      "expensive": [
+        "cost",
+        "price"
+      ],
+      "cheap": [
+        "cost",
+        "price"
+      ],
+      "buy": [
+        "purchase",
+        "bought"
+      ],
+      "purchase": [
+        "buy"
+      ],
+      "bought": [
+        "buy"
+      ],
+      "sell": [
+        "fence",
+        "sale",
+        "sold"
+      ],
+      "sale": [
+        "sell"
+      ],
+      "sold": [
+        "sell"
+      ],
+      "trophy": [
+        "achievement"
+      ],
+      "achievement": [
+        "trophy"
+      ],
+      "platinum": [
+        "trophy"
+      ],
+      "corrupt": [
+        "corrupted",
+        "corruption"
+      ],
+      "corrupted": [
+        "corrupt"
+      ],
+      "crash": [
+        "crashes",
+        "crashing",
+        "freeze"
+      ],
+      "freeze": [
+        "crash"
+      ],
+      "quest": [
+        "mission",
+        "questline",
+        "strand"
+      ],
+      "questline": [
+        "quest",
+        "mission"
+      ],
+      "mission": [
+        "quest",
+        "job"
+      ],
+      "secret": [
+        "easter",
+        "hidden"
+      ],
+      "hidden": [
+        "secret"
+      ],
+      "glitch": [
+        "bug",
+        "exploit",
+        "dupe"
+      ],
+      "bug": [
+        "glitch",
+        "issue",
+        "broken",
+        "fix"
+      ],
+      "exploit": [
+        "glitch"
+      ],
+      "dupe": [
+        "duplication",
+        "duplicate",
+        "glitch"
+      ],
+      "duplicate": [
+        "dupe",
+        "duplication"
+      ],
+      "duplication": [
+        "dupe",
+        "duplicate"
+      ],
+      "broken": [
+        "bug",
+        "fix"
+      ],
+      "fix": [
+        "bug",
+        "fixed"
+      ],
+      "fixed": [
+        "fix",
+        "bug"
+      ],
+      "patch": [
+        "update",
+        "tu"
+      ],
+      "update": [
+        "patch"
+      ],
+      "tu": [
+        "update",
+        "patch"
+      ],
+      "fps": [
+        "frame",
+        "framerate"
+      ],
+      "missable": [
+        "miss",
+        "missed",
+        "lost",
+        "cutoff"
+      ],
+      "miss": [
+        "missable",
+        "missed"
+      ],
+      "missed": [
+        "missable",
+        "miss"
+      ],
+      "teleport": [
+        "travel"
+      ],
+      "house": [
+        "safehouse",
+        "home"
+      ],
+      "home": [
+        "safehouse",
+        "house"
+      ],
+      "safehouse": [
+        "house",
+        "home"
+      ],
+      "gym": [
+        "workout"
+      ],
+      "workout": [
+        "gym",
+        "exercise",
+        "training"
+      ],
+      "exercise": [
+        "workout"
+      ],
+      "training": [
+        "workout",
+        "train"
+      ],
+      "train": [
+        "training",
+        "workout"
+      ],
+      "clothes": [
+        "outfit",
+        "clothing",
+        "wardrobe"
+      ],
+      "outfit": [
+        "clothes",
+        "clothing"
+      ],
+      "clothing": [
+        "clothes",
+        "outfit"
+      ],
+      "wardrobe": [
+        "clothes",
+        "outfit"
+      ],
+      "phone": [
+        "app"
+      ],
+      "app": [
+        "phone"
+      ],
+      "dog": [
+        "pet",
+        "animal"
+      ],
+      "cat": [
+        "pet",
+        "animal"
+      ],
+      "pet": [
+        "animal"
+      ],
+      "animal": [
+        "pet"
+      ],
+      "boat": [
+        "kayak",
+        "jetski"
+      ],
+      "plane": [
+        "aircraft",
+        "jet",
+        "biplane",
+        "airplane"
+      ],
+      "airplane": [
+        "plane",
+        "aircraft"
+      ],
+      "helicopter": [
+        "heli",
+        "aircraft"
+      ],
+      "heli": [
+        "helicopter"
+      ],
+      "subtitle": [
+        "caption"
+      ],
+      "caption": [
+        "subtitle"
+      ],
+      "captions": [
+        "subtitle"
+      ],
+      "bigger": [
+        "resize",
+        "size",
+        "larger"
+      ],
+      "larger": [
+        "resize",
+        "size",
+        "bigger"
+      ],
+      "smaller": [
+        "resize",
+        "size"
+      ],
+      "resize": [
+        "size"
+      ],
+      "size": [
+        "resize"
+      ],
+      "multiplayer": [
+        "online"
+      ],
+      "crouch": [
+        "stealth"
+      ],
+      "stealth": [
+        "crouch",
+        "sneak"
+      ],
+      "sneak": [
+        "stealth",
+        "crouch"
+      ],
+      "swim": [
+        "dive",
+        "underwater",
+        "swimming"
+      ],
+      "swimming": [
+        "swim",
+        "dive",
+        "underwater"
+      ],
+      "dive": [
+        "diving",
+        "underwater",
+        "scuba"
+      ],
+      "diving": [
+        "dive",
+        "underwater",
+        "scuba"
+      ],
+      "scuba": [
+        "dive",
+        "diving"
+      ],
+      "treasure": [
+        "doubloon",
+        "wreck"
+      ],
+      "girlfriend": [
+        "relationship",
+        "partner"
+      ],
+      "boyfriend": [
+        "relationship",
+        "partner"
+      ],
+      "partner": [
+        "relationship"
+      ],
+      "relationship": [
+        "bond"
+      ],
+      "bond": [
+        "relationship"
+      ],
+      "tow": [
+        "impound"
+      ],
+      "towed": [
+        "impound"
+      ],
+      "impounded": [
+        "impound"
+      ],
+      "fence": [
+        "buyer"
+      ],
+      "jewelry": [
+        "jewel",
+        "jeweler"
+      ],
+      "jewel": [
+        "jewelry"
+      ],
+      "eat": [
+        "food",
+        "eating"
+      ],
+      "food": [
+        "eat"
+      ],
+      "drink": [
+        "drinking"
+      ],
+      "ammo": [
+        "ammunition"
+      ],
+      "ammunition": [
+        "ammo"
+      ],
+      "ending": [
+        "endings",
+        "end"
+      ],
+      "endings": [
+        "ending"
+      ],
+      "grind": [
+        "farm",
+        "farming"
+      ],
+      "farm": [
+        "grind",
+        "farming"
+      ],
+      "fastest": [
+        "quickest",
+        "fast"
+      ],
+      "quickest": [
+        "fastest",
+        "fast"
+      ],
+      "make": [
+        "earn",
+        "income"
+      ],
+      "earn": [
+        "make",
+        "income"
+      ],
+      "income": [
+        "earn"
+      ],
+      "spot": [
+        "location",
+        "place"
+      ],
+      "place": [
+        "location",
+        "spot"
+      ],
+      "location": [
+        "spot",
+        "place"
+      ],
+      "locations": [
+        "location",
+        "spot"
+      ],
+      "completion": [
+        "100"
+      ],
+      "completionist": [
+        "completion",
+        "100"
+      ],
+      "checklist": [
+        "100"
+      ],
+      "lockout": [
+        "blocker",
+        "softlock"
+      ],
+      "softlock": [
+        "blocker",
+        "stuck"
+      ],
+      "stuck": [
+        "softlock",
+        "blocker"
+      ],
+      "disable": [
+        "block",
+        "off"
+      ],
+      "disables": [
+        "block",
+        "off"
+      ],
+      "block": [
+        "disable"
+      ],
+      "enable": [
+        "on"
+      ],
+      "escape": [
+        "evade",
+        "lose"
+      ],
+      "evade": [
+        "escape",
+        "lose"
+      ],
+      "lose": [
+        "loss",
+        "lost",
+        "escape"
+      ],
+      "loss": [
+        "lose",
+        "lost"
+      ],
+      "raise": [
+        "train",
+        "increase",
+        "boost"
+      ],
+      "increase": [
+        "raise",
+        "boost"
+      ],
+      "boost": [
+        "raise",
+        "increase"
+      ],
+      "improve": [
+        "raise",
+        "increase"
+      ],
+      "history": [
+        "timeline"
+      ],
+      "latest": [
+        "newest",
+        "recent"
+      ],
+      "newest": [
+        "latest",
+        "recent"
+      ],
+      "recent": [
+        "latest",
+        "newest"
+      ],
+      "property": [
+        "house",
+        "garage",
+        "safehouse",
+        "business"
+      ],
+      "business": [
+        "property"
+      ],
+      "refuse": [
+        "reject"
+      ],
+      "reject": [
+        "refuse"
+      ],
+      "unfog": [
+        "fog",
+        "clear"
+      ],
+      "fog": [
+        "unfog"
+      ],
+      "hairstyle": [
+        "hair",
+        "haircut",
+        "salon",
+        "barber"
+      ],
+      "hairstyles": [
+        "hair",
+        "haircut",
+        "salon",
+        "barber"
+      ],
+      "haircut": [
+        "hairstyle",
+        "salon",
+        "barber"
+      ],
+      "rare": [
+        "standout",
+        "secret",
+        "unique"
+      ],
+      "disappeared": [
+        "vanished",
+        "missing",
+        "gone",
+        "impound"
+      ],
+      "vanished": [
+        "disappeared",
+        "missing",
+        "gone",
+        "impound"
+      ]
+    },
+    "phrases": {
+      "bowling alley": [
+        "bowling"
+      ],
+      "aim assist": [
+        "targeting",
+        "aim"
+      ],
+      "easter egg": [
+        "easter",
+        "secret"
+      ],
+      "side mission": [
+        "optional",
+        "side",
+        "strand"
+      ],
+      "side missions": [
+        "optional",
+        "side",
+        "strand"
+      ],
+      "strip club": [
+        "strip",
+        "cabaret"
+      ],
+      "strip clubs": [
+        "strip",
+        "cabaret"
+      ],
+      "level up": [
+        "level",
+        "raise",
+        "train"
+      ],
+      "money glitch": [
+        "glitch",
+        "dupe",
+        "duplication"
+      ],
+      "make money": [
+        "money",
+        "earn",
+        "income"
+      ],
+      "making money": [
+        "money",
+        "earn",
+        "income"
+      ],
+      "earn money": [
+        "money",
+        "earn",
+        "income"
+      ],
+      "motion sickness": [
+        "sickness",
+        "bob",
+        "shake"
+      ],
+      "cheat code": [
+        "cheat"
+      ],
+      "cheat codes": [
+        "cheat"
+      ],
+      "jet ski": [
+        "jetski",
+        "ski"
+      ],
+      "save file": [
+        "save"
+      ],
+      "game over": [
+        "wasted",
+        "busted"
+      ],
+      "bullet time": [
+        "focus",
+        "slow"
+      ],
+      "wont start": [
+        "blocker",
+        "block",
+        "trigger",
+        "start"
+      ],
+      "doesnt start": [
+        "blocker",
+        "block",
+        "trigger",
+        "start"
+      ],
+      "not starting": [
+        "blocker",
+        "block",
+        "trigger",
+        "start"
+      ],
+      "wont take": [
+        "refuse",
+        "reject",
+        "accept"
+      ],
+      "doesnt take": [
+        "refuse",
+        "reject",
+        "accept"
+      ],
+      "wont buy": [
+        "refuse",
+        "reject",
+        "buy"
+      ],
+      "wont accept": [
+        "refuse",
+        "reject",
+        "accept"
+      ],
+      "turn off": [
+        "off",
+        "disable"
+      ],
+      "turn on": [
+        "on",
+        "enable"
+      ],
+      "cover system": [
+        "cover"
+      ],
+      "switch characters": [
+        "switch",
+        "protagonist"
+      ],
+      "switch character": [
+        "switch",
+        "protagonist"
+      ],
+      "play as": [
+        "protagonist",
+        "switch"
+      ],
+      "not showing up": [
+        "blocker",
+        "trigger",
+        "appear"
+      ],
+      "not appearing": [
+        "blocker",
+        "trigger",
+        "appear"
+      ],
+      "never came": [
+        "blocker",
+        "arrive",
+        "call"
+      ],
+      "lost progress": [
+        "progress",
+        "save",
+        "autosave"
+      ],
+      "trophy list": [
+        "trophy"
+      ],
+      "achievement list": [
+        "trophy"
+      ]
+    },
+    "rewrites": {
+      "(grand theft auto|gta)\\s*(vi|6|six)": " ",
+      "gta6": " ",
+      "ponr": "point of no return",
+      "ch\\s?([1-5])": "chapter $1",
+      "(frame rate|framerate|frames per second)": "fps",
+      "ads": "aim down sights",
+      "1st person": "first person",
+      "3rd person": "third person",
+      "(one hundred|hundred) (percent|per cent)": "100 completion",
+      "100\\s*(percent|per cent)": "100 completion",
+      "one hundred": "100",
+      "so far": " ",
+      "after (the )?ending": "post story ending",
+      "after (the )?(story|credits|main story|last mission|final mission)|after (finishing|beating|completing) the (game|story)|post ?game|end ?game": "post story",
+      "slow mo": "slow motion",
+      "(rpg|rpgs)": "rocket launcher",
+      "miami": "vice city",
+      "ammunation": "ammu nation",
+      "soft lock(ed)?": "softlock",
+      "plat": "platinum",
+      "(current|latest|newest) (version|update|patch)": "patch",
+      "early (on|game)|early in the game|(start|beginning) of the game": "chapter 1",
+      "los santos customs|lsc|mod garage|tuning shop": "mod shop",
+      "drive ?bys?|drivebys?": "drive by shoot from vehicle"
+    },
+    "stop": [
+      "a",
+      "an",
+      "the",
+      "and",
+      "or",
+      "of",
+      "in",
+      "inside",
+      "into",
+      "on",
+      "onto",
+      "at",
+      "to",
+      "from",
+      "for",
+      "with",
+      "by",
+      "about",
+      "as",
+      "is",
+      "are",
+      "was",
+      "were",
+      "be",
+      "been",
+      "being",
+      "am",
+      "do",
+      "does",
+      "did",
+      "done",
+      "doing",
+      "i",
+      "im",
+      "ive",
+      "id",
+      "me",
+      "my",
+      "mine",
+      "myself",
+      "you",
+      "your",
+      "youre",
+      "yours",
+      "we",
+      "our",
+      "us",
+      "it",
+      "its",
+      "itself",
+      "this",
+      "that",
+      "these",
+      "those",
+      "there",
+      "theres",
+      "here",
+      "what",
+      "whats",
+      "which",
+      "who",
+      "whom",
+      "whose",
+      "where",
+      "wheres",
+      "when",
+      "whens",
+      "why",
+      "how",
+      "hows",
+      "can",
+      "could",
+      "should",
+      "would",
+      "will",
+      "shall",
+      "may",
+      "might",
+      "must",
+      "have",
+      "has",
+      "had",
+      "having",
+      "get",
+      "gets",
+      "got",
+      "getting",
+      "all",
+      "any",
+      "some",
+      "every",
+      "each",
+      "just",
+      "really",
+      "please",
+      "tell",
+      "know",
+      "find",
+      "show",
+      "list",
+      "let",
+      "way",
+      "then",
+      "than",
+      "so",
+      "if",
+      "but",
+      "not",
+      "dont",
+      "doesnt",
+      "didnt",
+      "cant",
+      "cannot",
+      "wont",
+      "isnt",
+      "arent",
+      "many",
+      "much",
+      "gtavi",
+      "grand",
+      "theft",
+      "percent",
+      "per",
+      "cent",
+      "also",
+      "anyone",
+      "someone",
+      "thing",
+      "things",
+      "else",
+      "wanna",
+      "gonna",
+      "ones",
+      "ever",
+      "actually",
+      "exactly",
+      "go",
+      "going",
+      "goes",
+      "them",
+      "they",
+      "theyre",
+      "their",
+      "theirs",
+      "he",
+      "him",
+      "his",
+      "she",
+      "her",
+      "hers"
+    ],
+    "weak": [
+      "need",
+      "needs",
+      "needed",
+      "require",
+      "required",
+      "requirement",
+      "requirements",
+      "best",
+      "good",
+      "better",
+      "way",
+      "ways",
+      "use",
+      "used",
+      "using",
+      "fastest",
+      "quickest",
+      "easiest",
+      "fast",
+      "quick",
+      "easy",
+      "put",
+      "give",
+      "keep",
+      "add",
+      "try",
+      "see",
+      "look",
+      "work",
+      "works",
+      "working",
+      "happen",
+      "happens",
+      "mean",
+      "means",
+      "thing",
+      "stuff",
+      "help",
+      "tip",
+      "tips",
+      "guide",
+      "possible",
+      "want",
+      "make",
+      "like",
+      "puts",
+      "putting",
+      "gives",
+      "giving",
+      "keeps",
+      "kept",
+      "keeping",
+      "adds",
+      "adding",
+      "tries",
+      "trying",
+      "sees",
+      "seeing",
+      "looks",
+      "looking",
+      "helps",
+      "wants",
+      "wanting",
+      "makes",
+      "making"
+    ],
+    "filler": [
+      "best",
+      "good",
+      "better",
+      "fastest",
+      "quickest",
+      "easiest",
+      "fast",
+      "quick",
+      "easy",
+      "way",
+      "ways",
+      "tip",
+      "tips",
+      "guide",
+      "possible",
+      "stuff",
+      "help",
+      "like"
+    ],
+    "groups": {
+      "gun shop": {
+        "label": "Gun shops",
+        "type": "location",
+        "kind": "weapons"
+      },
+      "gun store": {
+        "label": "Gun shops",
+        "type": "location",
+        "kind": "weapons"
+      },
+      "ammu nation": {
+        "label": "Gun shops",
+        "type": "location",
+        "kind": "weapons"
+      },
+      "weapon shop": {
+        "label": "Gun shops",
+        "type": "location",
+        "kind": "weapons"
+      },
+      "gym": {
+        "label": "Gyms",
+        "type": "location",
+        "kind": "gym"
+      },
+      "garage": {
+        "label": "Garages",
+        "type": "location",
+        "kind": "garage"
+      },
+      "safehouse": {
+        "label": "Safehouses",
+        "type": "location",
+        "kind": "safehouse"
+      },
+      "shooting range": {
+        "label": "Shooting ranges",
+        "type": "location",
+        "kind": "range"
+      },
+      "robbery site": {
+        "label": "Robbery sites",
+        "type": "location",
+        "kind": "hideout"
+      },
+      "gang hideout": {
+        "label": "Robbery sites",
+        "type": "location",
+        "kind": "hideout"
+      },
+      "strip club": {
+        "label": "Strip clubs",
+        "type": "location",
+        "kind": "strip club"
+      },
+      "bar": {
+        "label": "Bars",
+        "type": "location",
+        "kind": "bar"
+      },
+      "impound lot": {
+        "label": "Impound lots",
+        "type": "location",
+        "kind": "impound"
+      },
+      "impound": {
+        "label": "Impound lots",
+        "type": "location",
+        "kind": "impound"
+      },
+      "ferry": {
+        "label": "Ferries",
+        "type": "location",
+        "kind": "ferry"
+      },
+      "mini golf": {
+        "label": "Mini golf",
+        "type": "location",
+        "kind": "mini golf"
+      },
+      "golf course": {
+        "label": "Golf",
+        "type": "location",
+        "kind": "golf"
+      },
+      "mod shop": {
+        "label": "Mod shops",
+        "type": "location",
+        "kind": "mods"
+      },
+      "radio station": {
+        "label": "Radio stations",
+        "type": "media",
+        "kind": "radio"
+      },
+      "radio": {
+        "label": "Radio stations",
+        "type": "media",
+        "kind": "radio"
+      },
+      "side mission": {
+        "label": "Side missions",
+        "type": "mission",
+        "kind": "side"
+      },
+      "stranger mission": {
+        "label": "Strangers",
+        "type": "mission",
+        "kind": "stranger"
+      },
+      "optional mission": {
+        "label": "Optional missions",
+        "type": "mission",
+        "kind": "optional"
+      },
+      "story mission": {
+        "label": "Story missions",
+        "type": "mission",
+        "kind": "main"
+      },
+      "main mission": {
+        "label": "Story missions",
+        "type": "mission",
+        "kind": "main"
+      },
+      "robbery": {
+        "label": "Robberies",
+        "type": "activity",
+        "kind": "robbery"
+      },
+      "race": {
+        "label": "Races",
+        "type": "activity",
+        "kind": "race"
+      },
+      "easter egg": {
+        "label": "Easter eggs",
+        "type": "activity",
+        "kind": "easter-egg"
+      },
+      "collectible": {
+        "label": "Collectible sets",
+        "type": "collectible-set",
+        "kind": null
+      },
+      "achievement": {
+        "label": "Trophies",
+        "type": "trophy",
+        "kind": null
+      },
+      "trophy list": {
+        "label": "Trophies",
+        "type": "trophy",
+        "kind": null
+      },
+      "missable": {
+        "label": "Missables, chapter by chapter",
+        "type": "checklist",
+        "kind": "missables-"
+      },
+      "checklist": {
+        "label": "Checklists",
+        "type": "checklist",
+        "kind": null
+      },
+      "guide": {
+        "label": "Guides",
+        "type": "guide",
+        "kind": null
+      }
+    }
+  },
+  "source_key_pin": {
+    "https://allthings.how/?p=365131": "allthings",
+    "https://alcasthq.com/?p=87929": "alcasthq",
+    "https://gamingbolt.com/?p=652305": "gamingbolt",
+    "https://techgenyz.com/?p=358288": "techgenyz",
+    "https://www.powerpyx.com/?p=370481": "powerpyx-55fe41",
+    "https://www.powerpyx.com/?p=375611": "powerpyx-224727",
+    "https://www.powerpyx.com/?p=379995": "powerpyx-e433a5",
+    "https://www.rosenberryrooms.com/?p=376039": "rosenberryrooms"
+  }
 }

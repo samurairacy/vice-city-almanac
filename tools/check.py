@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 SCRIPT_ORDER = [
     "js/kb.js", "js/store.js", "js/profile.js", "js/ui.js", "js/views-home.js",
-    "js/views-play.js", "js/views-ref.js", "js/views-know.js", "js/lab.js", "js/app.js",
+    "js/views-play.js", "js/views-ref.js", "js/views-search.js", "js/views-know.js", "js/lab.js", "js/app.js",
 ]
 
 # External addresses the source may mention, and where.
@@ -116,6 +116,48 @@ def check_scripts() -> None:
     else:
         print(out.splitlines()[0] if out else "smoke: ok")
         print("smoke: ok")
+    check_questions(node)
+
+
+# The question harness (decision D-040): the seed bank, asked the way the
+# search page asks, at four reader positions. Below a floor the gate fails.
+ASK_FLOOR_MAIN = 90        # % of main phrasings answered in the first three results
+ASK_FLOOR_VARIANTS = 80    # % of reader-worded variants
+# A search page that prints a held-back name inside an address. Known and
+# being fixed (decision D-041, names in addresses); fatal once that lands.
+ASK_LEAKS_FATAL = True
+
+
+def check_questions(node: str) -> None:
+    ask = ROOT / "tools" / "ask.js"
+    if not ask.exists():
+        problem("tools/ask.js is missing: the question bank was not asked")
+        return
+    r = subprocess.run([node, str(ask), "--seed", "--no-write", "--positions", "std",
+                        "--floor", str(ASK_FLOOR_MAIN), "--variant-floor", str(ASK_FLOOR_VARIANTS)],
+                       cwd=ROOT, capture_output=True, text=True)
+    lines = (r.stdout + r.stderr).strip().splitlines()
+    summary = [x.strip() for x in lines if x.startswith(("main phrasing", "variants"))]
+    below = [x for x in lines if "below the floor" in x]
+    leaks = [x for x in lines if "print a name the reader may not see" in x]
+    warnings = [x for x in lines if x.startswith("ask: warning")]
+    if not summary:
+        problem("question harness did not run:\n" + "\n".join(lines[-15:]))
+        return
+    for x in summary:
+        print("questions: " + " ".join(x.split()))
+    for x in below:
+        problem("question bank: " + x.replace("ask: ", ""))
+    for x in warnings:
+        problem("question bank: " + x.replace("ask: warning: ", ""))
+    if leaks:
+        msg = leaks[0].replace("ask: ", "") + " (held names inside addresses)"
+        if ASK_LEAKS_FATAL:
+            problem("question bank: " + msg + ":\n" + "\n".join(x for x in lines if x.strip().startswith("LEAK"))[:1500])
+        else:
+            notices.append("question bank: " + msg + "; not yet fatal, see ASK_LEAKS_FATAL in tools/check.py")
+    elif r.returncode != 0 and not below:
+        problem("question harness failed:\n" + "\n".join(lines[-15:]))
 
 
 # --------------------------------------------------------------------------

@@ -155,6 +155,17 @@
     });
   }
   childList('location_service', 'location_id', 'services', function (r) { return r.service; });
+  // What a robbery site holds. Each row rests on a claim: a view shows a
+  // row only when the visibility rule (js/profile.js) shows that claim.
+  childList('location_valuable', 'location_id', 'valuables', function (r) {
+    var item = r.item_entity_id ? entById.get(r.item_entity_id) : null;
+    return {
+      ordinal: r.ordinal, item: item ? item.key : null, label: r.label || null, where: r.where_text || null,
+      opensBy: r.opens_by || null, code: r.code || null, codeVaries: !!r.code_varies, codeClue: r.code_clue || null,
+      valueLow: r.value_low == null ? null : r.value_low, valueHigh: r.value_high == null ? null : r.value_high,
+      isKey: !!r.is_key, claim: claimKeyOf(r.claim_id)
+    };
+  });
   childList('app_function', 'app_id', 'functions', function (r) { return r.description; });
   childList('activity_reward', 'activity_id', 'rewards', function (r) { return r.reward; });
   childList('setting_option', 'setting_id', 'options', function (r) { return r.value; });
@@ -632,7 +643,13 @@
     [/\bone hundred\b/g, '100'],
     [/\bso far\b/g, ' '],
     [/\b(after (the )?(story|credits|ending|main story)|post ?game|end ?game)\b/g, 'post story'],
-    [/\bslow mo\b/g, 'slow motion']
+    [/\bslow mo\b/g, 'slow motion'],
+    // Real-world and run-together names for things the Almanac holds.
+    [/\b(rpg|rpgs)\b/g, 'rocket launcher'],
+    [/\bmiami\b/g, 'vice city'],
+    [/\bammunation\b/g, 'ammu nation'],
+    [/\bsoft lock(ed)?\b/g, 'softlock'],
+    [/\bplat\b/g, 'platinum']
   ];
 
   // Phrases a reader uses for one thing the data names another way. The
@@ -663,7 +680,18 @@
     ['wont buy', ['refuse', 'reject', 'buy']],
     ['wont accept', ['refuse', 'reject', 'accept']],
     ['turn off', ['off', 'disable']],
-    ['turn on', ['on', 'enable']]
+    ['turn on', ['on', 'enable']],
+    // From the walkthrough (docs/qa/reports/walkthrough.md, D1 and the tasks).
+    ['cover system', ['cover']],
+    ['switch characters', ['switch', 'protagonist']],
+    ['switch character', ['switch', 'protagonist']],
+    ['play as', ['protagonist', 'switch']],
+    ['not showing up', ['blocker', 'trigger', 'appear']],
+    ['not appearing', ['blocker', 'trigger', 'appear']],
+    ['never came', ['blocker', 'arrive', 'call']],
+    ['lost progress', ['progress', 'save', 'autosave']],
+    ['trophy list', ['trophy']],
+    ['achievement list', ['trophy']]
   ];
 
   // Plain words for what the data calls something else. Each word also
@@ -684,6 +712,7 @@
     buy: 'purchase bought', purchase: 'buy', bought: 'buy',
     sell: 'fence sale sold', sale: 'sell', sold: 'sell',
     trophy: 'achievement', achievement: 'trophy', platinum: 'trophy',
+    corrupt: 'corrupted corruption', corrupted: 'corrupt', crash: 'crashes crashing freeze', freeze: 'crash',
     quest: 'mission questline strand', questline: 'quest mission', mission: 'quest job',
     secret: 'easter hidden', hidden: 'secret',
     glitch: 'bug exploit dupe', bug: 'glitch issue broken fix', exploit: 'glitch', dupe: 'duplication duplicate glitch',
@@ -769,9 +798,92 @@
 
   var NUMBER_WORDS = setOf('two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand');
 
+  var GROUPS = [];  // group words; data only (search_group)
+
+  // The vocabulary is authored in data/vocab.json ("search") and exported as
+  // the search_* tables. Each table that has rows replaces the matching
+  // table above; an empty or missing one leaves the table above in force,
+  // so an older export still searches well. British spellings (CANON) and
+  // number words stay here: they are language, not game vocabulary.
+  var vocabLoaded = false;
+  // expands_to: a list, or words separated by spaces, commas or bars.
+  function vocabWords(v) {
+    return (Array.isArray(v) ? v.join(' ') : String(v || '')).split(/[\s,;|]+/).filter(Boolean);
+  }
+  function loadVocab() {
+    if (vocabLoaded) return;
+    vocabLoaded = true;
+    var syn = rows('search_synonym');
+    if (syn.length) {
+      var sm = {};
+      syn.forEach(function (r) {
+        var k = norm(r.term);
+        if (!k || k.indexOf(' ') >= 0) return; // a several-word term is a phrase
+        var add = vocabWords(r.expands_to).map(norm).join(' ').split(' ').filter(Boolean);
+        sm[k] = ((sm[k] ? sm[k] + ' ' : '') + add.join(' ')).trim();
+      });
+      SYNONYMS = sm;
+    }
+    var phr = rows('search_phrase');
+    if (phr.length) {
+      var pm = {}, order = [];
+      phr.forEach(function (r) {
+        var k = norm(r.phrase);
+        if (!k) return;
+        if (!pm[k]) { pm[k] = []; order.push(k); }
+        vocabWords(r.expands_to).map(norm).join(' ').split(' ').forEach(function (w) { if (w && pm[k].indexOf(w) < 0) pm[k].push(w); });
+      });
+      // Longer phrases first, so "doesnt start" is tried before "start".
+      PHRASES = order.filter(function (k) { return pm[k].length; })
+        .sort(function (x, y) { return y.split(' ').length - x.split(' ').length; })
+        .map(function (k) { return [k, pm[k]]; });
+    }
+    var rw = rows('search_rewrite');
+    if (rw.length) {
+      var list = [];
+      rw.forEach(function (r) {
+        // pattern: a regular expression over the normalised query, matched
+        // as whole words; replacement may use $1, $2.
+        try { list.push([new RegExp('\\b(?:' + String(r.pattern) + ')\\b', 'g'), String(r.replacement == null ? ' ' : r.replacement) || ' ', String(r.pattern)]); }
+        catch (err) { /* a bad pattern is skipped; tools/build.py should catch it */ }
+      });
+      if (list.length) REWRITES = list;
+    }
+    var wd = rows('search_word');
+    if (wd.length) {
+      var roles = { stop: [], weak: [], filler: [] };
+      wd.forEach(function (r) { if (roles[r.role]) roles[r.role].push(norm(r.word)); });
+      if (roles.stop.length) STOP = setOf(roles.stop.join(' '));
+      if (roles.weak.length) WEAK = setOf(roles.weak.join(' '));
+      if (roles.filler.length) FILLER = setOf(roles.filler.join(' '));
+    }
+    GROUPS = rows('search_group').map(function (r) {
+      return { term: norm(r.term), label: r.label || r.term, type: r.entity_type || null, kind: r.kind || null };
+    }).filter(function (g) { return g.term; });
+  }
+
   var IX = null;   // the index, built on the first search
 
+  // Build the index now if it is not built (the app calls this when idle
+  // after boot, so the first search does not pay for it). Returns the
+  // milliseconds the build took.
+  function warmSearch() {
+    if (!IX) IX = buildIndex();
+    return IX.ms;
+  }
+
+  // Which vocabulary rows a query uses: "rewrite\t<pattern>",
+  // "phrase\t<phrase>", "synonym\t<word>". For the harness's vocabulary
+  // report (tools/ask.js --vocab-usage); the page never calls it.
+  var TRACE = null;
+  function vocabTrace(q) {
+    if (!IX) IX = buildIndex();
+    TRACE = [];
+    try { parse(q); return TRACE; } finally { TRACE = null; }
+  }
+
   function buildIndex() {
+    loadVocab();
     var docs = [], post = new Map(), surface = new Map();
     var t0 = Date.now();
 
@@ -882,7 +994,17 @@
       field(d, g.summary, 2);
       g.sections.forEach(function (s) {
         field(d, s.heading, 1.2);
-        s.blocks.forEach(function (b) { if (b.prose) field(d, b.prose, 0.8); });
+        s.blocks.forEach(function (b) {
+          if (b.prose) field(d, b.prose, 0.8);
+          // The notes and entries a guide lists are part of what it is
+          // about, but only those no more of a spoiler than the guide
+          // itself, so a later name never leads to an earlier page.
+          if (!LINE_WEIGHT) return;
+          var bc = b.claim ? claimByKey.get(b.claim) : null;
+          if (bc && (bc.spoiler || 0) <= (g.spoiler || 0)) field(d, bc.text, LINE_WEIGHT);
+          var be = b.entity ? entByKey.get(b.entity) : null;
+          if (be && (be.spoiler || 0) <= (g.spoiler || 0)) field(d, be.name, LINE_WEIGHT);
+        });
       });
     });
 
@@ -892,6 +1014,10 @@
       field(d, cl.title, 5, { name: true });
       field(d, cl.summary, 2);
       if (cl.chapterFrom && cl.chapterFrom === cl.chapterTo) field(d, 'chapter ' + cl.chapterFrom, 1);
+      // Its lines, by the same rule as a guide's.
+      if (LINE_WEIGHT) (cl.items || []).forEach(function (it) {
+        if ((it.spoiler || 0) <= (cl.spoiler || 0)) field(d, it.label, LINE_WEIGHT);
+      });
     });
 
     disputeList.forEach(function (dp) {
@@ -925,7 +1051,27 @@
     var phrases = PHRASES.map(function (p) {
       return { words: words(p[0], true).map(function (x) { return x.w; }), alts: p[1].map(stem), text: p[0] };
     });
-    return { docs: docs, post: post, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, ms: Date.now() - t0 };
+    // Every name and alias of an entry, as stems, to the entry's other
+    // names: "gang hideouts" is also "illegal operations", so a note that
+    // says the one answers a question that says the other.
+    var aliasOf = new Map();
+    if (ALIAS_WEIGHT) entList.forEach(function (e) {
+      var names = [e.name].concat(e.aliases).map(function (n) {
+        return words(n).map(function (x) { return x.s; }).filter(function (s) { return !STOP[s]; });
+      }).filter(function (n) { return n.length; });
+      if (names.length < 2) return;
+      names.forEach(function (n, i) {
+        var k = n.join(' ');
+        var others = [];
+        names.forEach(function (m, j) { if (j !== i) m.forEach(function (s) { if (n.indexOf(s) < 0 && others.indexOf(s) < 0) others.push(s); }); });
+        if (!others.length) return;
+        var prev = aliasOf.get(k);
+        // A name shared by two entries says nothing about which one is meant.
+        aliasOf.set(k, prev && prev.key !== e.key ? { key: null, others: [] } : { key: e.key, others: others });
+      });
+    });
+
+    return { docs: docs, post: post, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, aliasOf: aliasOf, ms: Date.now() - t0 };
   }
 
   function sharedRoot(a, b) {
@@ -966,7 +1112,11 @@
   function parse(q) {
     var text = ' ' + norm(q) + ' ';
     var intent = { count: /\bhow (many|much)\b|\b(cost|costs|price|pay|pays|worth|limit|cap)\b/.test(text) };
-    REWRITES.forEach(function (r) { text = text.replace(r[0], r[1]); });
+    REWRITES.forEach(function (r) {
+      var before = text;
+      text = text.replace(r[0], r[1]);
+      if (TRACE && text !== before) TRACE.push('rewrite\t' + (r[2] || String(r[0].source).replace(/^\\b\(\?:|\)\\b$|^\\b|\\b$/g, '')));
+    });
     var raw = text.split(' ').filter(Boolean).map(function (w) { return CANON[w] || w; });
     var terms = [], ignored = [];
 
@@ -978,6 +1128,7 @@
         if (pw.length && raw.slice(i, i + pw.length).join(' ') === pw.join(' ')) ph = IX.phrases[p];
       }
       if (ph) {
+        if (TRACE) TRACE.push('phrase\t' + ph.text);
         terms.push({ surface: ph.text, stem: ph.alts[0], phrase: ph.alts });
         i += ph.words.length;
         continue;
@@ -993,6 +1144,25 @@
     }
     var seen = {};
     terms = terms.filter(function (t) { if (seen[t.stem]) return false; seen[t.stem] = true; return true; });
+
+    // A run of the reader's words that is exactly one entry's name or alias
+    // also matches the entry's other names (longest run first; a run of one
+    // word only when the word is long enough to be a name, not a common word).
+    if (IX.aliasOf && IX.aliasOf.size) {
+      for (var ai = 0; ai < terms.length; ai++) {
+        for (var len = Math.min(4, terms.length - ai); len >= 1; len--) {
+          var span = terms.slice(ai, ai + len);
+          if (span.some(function (t) { return t.phrase || t.aliasAlts; })) continue;
+          if (len === 1 && span[0].stem.length < ALIAS_SINGLE_MIN) continue;
+          var hit = IX.aliasOf.get(span.map(function (t) { return t.stem; }).join(' '));
+          if (!hit || !hit.key) continue;
+          span.forEach(function (t) { t.aliasAlts = hit.others; });
+          if (TRACE) TRACE.push('alias\t' + hit.key);
+          ai += len - 1;
+          break;
+        }
+      }
+    }
 
     terms.forEach(function (t) {
       var alts = [], have = {};
@@ -1027,6 +1197,8 @@
           add(cand, isPrefix ? Math.max(0.5, (exact ? 0.78 : 0.85) - 0.04 * (cand.length - t.stem.length)) : 0.72, 'prefix');
         });
       }
+      (t.aliasAlts || []).forEach(function (s) { add(s, ALIAS_WEIGHT, 'alias'); });
+      if (TRACE && !t.phrase && IX.synonyms.get(t.stem)) TRACE.push('synonym\t' + t.stem);
       (IX.synonyms.get(t.stem) || []).forEach(function (s) { add(s, 0.7, 'synonym'); });
       // A phrase's synonyms never bring back the words the phrase folded away
       // ("make money" does not match every "makes").
@@ -1117,15 +1289,18 @@
         if (hit) score += 1.5 * Math.min(T[pi].imp, T[pi + 1].imp);
       }
       // Exact names first; a name the question contains counts too.
-      var exactName = false, namePrec = 0;
+      var exactName = false, namePrec = 0, named = 0;
       for (var ni = 0; ni < doc.names.length; ni++) {
         var nm = doc.names[ni];
         if (!nm.s) continue;
-        if (nm.s === queryName) { exactName = true; namePrec = 1; break; }
+        if (nm.s === queryName) { exactName = true; namePrec = 1; named = nm.n; break; }
         var toks = nm.s.split(' '), got = 0;
         for (var tk = 0; tk < toks.length; tk++) if (altSet[toks[tk]]) got++;
         if (got / nm.n > namePrec) namePrec = got / nm.n;
-        if (toks.length === nm.n && (' ' + queryName + ' ').indexOf(' ' + nm.s + ' ') >= 0) score += 2.5 * toks.length;
+        if (toks.length === nm.n && (' ' + queryName + ' ').indexOf(' ' + nm.s + ' ') >= 0) {
+          score += 2.5 * toks.length;
+          if (nm.n > named) named = nm.n;
+        }
       }
       // A bare name wants the entry; a question that happens to be a name
       // ("how many trophies are there") wants the note that answers it.
@@ -1146,7 +1321,7 @@
         score *= 0.6;
       }
       if (cov > maxCov) maxCov = cov;
-      scored.push({ kind: doc.kind, key: doc.key, score: score, cov: cov, matched: matched, via: vias, exact: exactName });
+      scored.push({ kind: doc.kind, key: doc.key, score: score, cov: cov, matched: matched, via: vias, exact: exactName, named: named });
     }
 
     // Keep what covers a fair share of the best coverage reached.
@@ -1155,10 +1330,54 @@
     hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
     hits.forEach(function (h) { h.score = Math.round(h.score * 100) / 100; });
 
+    // A question about a place: the place first, what is linked to it next.
+    var place = null;
+    if (P.natural && PLACE_Q.test(norm(q))) {
+      var lead = null;
+      for (var li = 0; li < Math.min(hits.length, 6) && !lead; li++) {
+        var lh = hits[li];
+        if (lh.kind === 'entity' && /^(region|location):/.test(lh.key) && lh.cov >= 0.999) lead = lh;
+      }
+      if (lead) {
+        place = lead.key;
+        var near = placeLinks(place);
+        hits.forEach(function (h) { if (near[h.kind + ' ' + h.key]) h.score = Math.round(h.score * 160) / 100; });
+        var top = 0;
+        hits.forEach(function (h) { if (h !== lead && h.score > top) top = h.score; });
+        lead.score = Math.round((top + 1) * 100) / 100;
+        hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
+      }
+    }
+
+    // A question that names a thing (a character, an activity, a vehicle)
+    // wants what is attached to it: the notes that link it and the entries
+    // related to it rank above notes that merely share its words ("leaving
+    // early" is not about making money early).
+    var subject = null;
+    if (!place && SUBJECT_BOOST !== 1) {
+      for (var si = 0; si < Math.min(hits.length, 10) && !subject; si++) {
+        if (hits[si].kind === 'entity' && hits[si].named) subject = hits[si];
+      }
+      if (subject) {
+        var att = placeLinks(subject.key);
+        att['entity ' + subject.key] = true;
+        hits.forEach(function (h) { if (att[h.kind + ' ' + h.key]) h.score = Math.round(h.score * SUBJECT_BOOST * 100) / 100; });
+        hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
+      }
+    }
+
+    // A count question ("how many trophies") is answered by the note that
+    // counts; the group follows it.
+    var group = opts.noGroup ? null : groupFor(q);
+    if (group) group.afterBest = !!P.intent.count;
+
     var anyMatch = new Array(nT);
     scored.forEach(function (h) { h.matched.forEach(function (ti) { anyMatch[ti] = true; }); });
     return {
       q: q,
+      group: group,
+      place: place,
+      subject: subject ? subject.key : null,
       terms: T.map(function (t) { return { word: t.surface, typo: t.typo, imp: t.imp }; }),
       hits: opts.limit ? hits.slice(0, opts.limit) : hits,
       total: hits.length,
@@ -1168,6 +1387,135 @@
       ignored: P.ignored,
       indexMs: IX.ms
     };
+  }
+
+  /* ---------- group words and place questions ---------- */
+
+  // A group word names a set ("gyms", "gun shops", "radio stations"). The
+  // answer is the set itself, every member, before any single match. Data
+  // (search_group) replaces this table when it has rows. kind matches an
+  // entry's kind or one of its listed services ("weapons" finds the gun
+  // shops among the shops). type 'checklist' or 'guide' lists those pages;
+  // for a checklist, kind is a key prefix.
+  var GROUP_TABLE = [
+    ['gun shop', 'Gun shops', 'location', 'weapons'], ['gun store', 'Gun shops', 'location', 'weapons'],
+    ['ammu nation', 'Gun shops', 'location', 'weapons'], ['weapon shop', 'Gun shops', 'location', 'weapons'],
+    ['gym', 'Gyms', 'location', 'gym'], ['garage', 'Garages', 'location', 'garage'],
+    ['safehouse', 'Safehouses', 'location', 'safehouse'], ['shooting range', 'Shooting ranges', 'location', 'range'],
+    ['robbery site', 'Robbery sites', 'location', 'hideout'], ['gang hideout', 'Robbery sites', 'location', 'hideout'],
+    ['strip club', 'Strip clubs', 'location', 'strip club'], ['bar', 'Bars', 'location', 'bar'],
+    ['impound lot', 'Impound lots', 'location', 'impound'], ['impound', 'Impound lots', 'location', 'impound'],
+    ['ferry', 'Ferries', 'location', 'ferry'], ['mini golf', 'Mini golf', 'location', 'mini golf'],
+    ['golf course', 'Golf', 'location', 'golf'], ['mod shop', 'Mod shops', 'location', 'mods'],
+    ['radio station', 'Radio stations', 'media', 'radio'], ['radio', 'Radio stations', 'media', 'radio'],
+    ['side mission', 'Side missions', 'mission', 'side'], ['stranger mission', 'Strangers', 'mission', 'stranger'],
+    ['optional mission', 'Optional missions', 'mission', 'optional'], ['story mission', 'Story missions', 'mission', 'main'],
+    ['main mission', 'Story missions', 'mission', 'main'], ['robbery', 'Robberies', 'activity', 'robbery'],
+    ['race', 'Races', 'activity', 'race'], ['easter egg', 'Easter eggs', 'activity', 'easter-egg'],
+    ['collectible', 'Collectible sets', 'collectible-set', null], ['achievement', 'Trophies', 'trophy', null],
+    ['trophy list', 'Trophies', 'trophy', null], ['missable', 'Missables, chapter by chapter', 'checklist', 'missables-'],
+    ['checklist', 'Checklists', 'checklist', null], ['guide', 'Guides', 'guide', null]
+  ];
+  // Words that may stand beside a group word without changing the question.
+  var GROUP_EXTRA = setOf('all every list full whole complete nearest near closest location locations where map ' +
+    'number count many total available different types kinds which');
+
+  var groupList = null;
+  function groups() {
+    if (groupList) return groupList;
+    loadVocab();
+    var src = GROUPS.length ? GROUPS : GROUP_TABLE.map(function (g) { return { term: g[0], label: g[1], type: g[2], kind: g[3] }; });
+    var list = src.slice();
+    // Every kind of entry is a group by its plural ("trophies", "cheats",
+    // "controls"), unless a group above already claims the word.
+    rows('entity_type').forEach(function (t) {
+      var l = String(t.label || t.code).toLowerCase();
+      if (t.code === 'media' || t.code === 'resource') return;
+      list.push({ term: l, label: pluralLabel(t.label || t.code), type: t.code, kind: null });
+    });
+    var seen = Object.create(null);
+    groupList = list.map(function (g) {
+      var st = words(g.term).map(function (x) { return x.s; });
+      return { term: g.term, label: g.label, type: g.type, kind: g.kind, stems: st };
+    }).filter(function (g) {
+      var id = g.stems.join(' ');
+      if (!g.stems.length || seen[id]) return false;
+      seen[id] = true;
+      return true;
+    });
+    return groupList;
+  }
+  function pluralLabel(l) {
+    l = String(l);
+    if (/y$/.test(l) && !/[aeiou]y$/.test(l)) return l.slice(0, -1) + 'ies';
+    if (/(s|x|ch|sh)$/.test(l)) return l + 'es';
+    return l + 's';
+  }
+
+  // The group a query names, or null. Every word of the group must be in
+  // the query, and anything else in it must be a word that changes nothing.
+  function groupFor(q) {
+    var text = ' ' + norm(q) + ' ';
+    REWRITES.forEach(function (r) { text = text.replace(r[0], r[1]); });
+    var qs = words(text).map(function (x) { return x.s; });
+    if (!qs.length) return null;
+    var best = null;
+    groups().forEach(function (g) {
+      if (!g.stems.every(function (s) { return qs.indexOf(s) >= 0; })) return;
+      var rest = qs.filter(function (s) { return g.stems.indexOf(s) < 0; });
+      if (rest.length > 2) return;
+      if (!rest.every(function (s) { return GROUP_EXTRA[s]; })) return;
+      if (!best || g.stems.length > best.stems.length) best = g;
+    });
+    if (!best) return null;
+    var members = groupMembers(best);
+    if (!members.length) return null;
+    return {
+      term: best.term, label: best.label, type: best.type, kind: best.kind,
+      keys: members.map(function (m) { return m.key; }), members: members
+    };
+  }
+
+  function groupMembers(g) {
+    if (g.type === 'guide') return guideList.map(function (x) { return { kind: 'guide', key: x.key }; });
+    if (g.type === 'checklist') {
+      return checklistList.filter(function (x) { return !g.kind || x.key.indexOf(g.kind) === 0; })
+        .map(function (x) { return { kind: 'checklist', key: x.key }; });
+    }
+    var want = g.kind ? String(g.kind).toLowerCase() : null;
+    return (entsByType.get(g.type) || []).filter(function (e) {
+      if (e.isStub) return false;
+      if (!want) return true;
+      if (String(e.sub.kind || '').toLowerCase() === want) return true;
+      var sv = e.sub.services;
+      sv = Array.isArray(sv) ? sv : String(sv || '').split(/[,;]\s*/);
+      return sv.some(function (x) { return String(x).toLowerCase() === want; });
+    }).map(function (e) { return { kind: 'entity', key: e.key }; });
+  }
+
+  // "what is at Port Gellhorn", "things to do in Vice Beach": the place first,
+  // then what is linked to it.
+  // How much a named subject lifts what is attached to it (1 turns it off).
+  var SUBJECT_BOOST = 1;
+  // The weight of a guide's or checklist's lines in its own entry (0 turns it off).
+  var LINE_WEIGHT = 0;
+  // An entry's other names, when the reader uses one of them (0 turns it off),
+  // and the shortest single word that counts as a name.
+  var ALIAS_WEIGHT = 0;
+  var ALIAS_SINGLE_MIN = 5;
+  var PLACE_Q = /\b(at|in|near|around|inside|on)\b/;
+  function placeLinks(key) {
+    var set = Object.create(null);
+    claimList.forEach(function (c) { if (c.entities.indexOf(key) >= 0) set['claim ' + c.key] = true; });
+    entList.forEach(function (e) {
+      if (e.sub && (e.sub.region === key || e.sub.location === key)) set['entity ' + e.key] = true;
+    });
+    var e = entByKey.get(key);
+    if (e) {
+      e.out.forEach(function (r) { set['entity ' + r.to] = true; });
+      e.in.forEach(function (r) { set['entity ' + r.from] = true; });
+    }
+    return set;
   }
 
   function search(q, opts) {
@@ -1336,7 +1684,9 @@
     },
 
     search: search,
-    query: query
+    query: query,
+    warmSearch: warmSearch,
+    vocabTrace: vocabTrace
   };
 })();
 

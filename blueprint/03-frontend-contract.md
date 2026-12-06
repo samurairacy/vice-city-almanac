@@ -11,7 +11,8 @@ Read [`02-blueprint.md`](02-blueprint.md) first.
 - Plain scripts, loaded in this order by `index.html`, each an IIFE that adds
   to one global, `window.VCA`:
   `kb.js`, `store.js`, `profile.js`, `ui.js`, `views-home.js`,
-  `views-play.js`, `views-ref.js`, `views-know.js`, `lab.js`, `app.js`.
+  `views-play.js`, `views-ref.js`, `views-search.js`, `views-know.js`,
+  `lab.js`, `app.js`.
 - No framework, no modules, no build step, no dependencies. ES2020 is fine.
 - Views return **HTML strings**. Every piece of data that reaches HTML goes
   through `VCA.ui.esc()`. Component functions escape their own inputs, so a
@@ -278,5 +279,6 @@ normal page, never a blank screen. Titles become `document.title` as
 | `js/store.js`, `js/profile.js`, `js/app.js` | overseer |
 | `index.html`, `css/app.css`, `js/ui.js` | experience design |
 | `js/views-home.js` (`/`, `/start`, `/me`), `js/views-play.js` (`/before`, `/catch-up`, `/chapter`, `/track`) | product |
-| `js/views-ref.js` (`/browse`, `/e`, `/c`, `/topic`, `/glossary`, `/search`) | reference build |
+| `js/views-ref.js` (`/browse`, `/e`, `/c`, `/topic`, `/glossary`) | reference build |
+| `js/views-search.js` (`/search`), the search section of `js/store.js`, `tools/ask.js` | search |
 | `js/views-know.js` (`/guides`, `/pulse`, `/disputes`, `/changes`, `/patches`, `/sources`, `/about`), `js/lab.js` (`/lab`) | knowledge build |

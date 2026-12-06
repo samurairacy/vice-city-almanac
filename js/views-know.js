@@ -243,11 +243,25 @@
     return { title: 'Guides', html: wrap(head, body) };
   }
 
-  function guideBlock(b) {
+  // A dispute is shown once per guide: its block already lists every side,
+  // so a second claim from the same dispute adds a repeated heading, not news
+  // (walkthrough P5.7). `seen` lives for one rendering of one guide.
+  function guideBlock(b, seen) {
     var u = ui();
+    seen = seen || {};
     switch (b.kind) {
       case 'prose': return u.prose(b.prose);
-      case 'claim': return (b.prose ? u.prose(b.prose) : '') + u.claimCard(b.claim, { showEntities: true });
+      case 'claim': {
+        var c = b.claim ? store().claim(b.claim) : null;
+        if (c && c.status === 'disputed' && c.dispute && vis().claim(c).open) {
+          if (seen[c.dispute]) {
+            return (b.prose ? u.prose(b.prose) : '') + '<p class="muted">' + esc('Sources disagree here; every side is shown earlier in this guide. ') +
+              '<a href="' + esc(href('dispute', c.dispute)) + '">' + esc('See both sides') + '</a></p>';
+          }
+          seen[c.dispute] = true;
+        }
+        return (b.prose ? u.prose(b.prose) : '') + u.claimCard(b.claim, { showEntities: true });
+      }
       case 'entity': {
         var e = b.entity ? store().entity(b.entity) : null;
         return (b.prose ? u.prose(b.prose) : '') + (e ? u.entityCard(e) : '');
@@ -290,8 +304,9 @@
           return '<li><a href="' + esc(href('guide', g.key)) + '" data-act="know-jump" data-target="' + esc('g-' + s.key) + '">' + esc(s.heading || s.key) + '</a></li>';
         }).join('') + '</ol></nav>';
     }
+    var seenDisputes = {};
     g.sections.forEach(function (s) {
-      body += section(u.sectionHead(s.heading || '', { id: 'g-' + s.key }) + s.blocks.map(guideBlock).join(''));
+      body += section(u.sectionHead(s.heading || '', { id: 'g-' + s.key }) + s.blocks.map(function (b) { return guideBlock(b, seenDisputes); }).join(''));
     });
     if (!g.sections.length) body += u.empty('gap', 'This guide has no sections yet.');
     return { title: g.title, html: wrap(head, body) };
@@ -828,12 +843,28 @@
 
   // Version numbers recorded for each patch. game_version points at the
   // patch by integer id; the join stays inside this function.
+  // The same version can be recorded in two spellings ("01.003.000" and
+  // "1.003.000" for PS5): it is printed once, with the other spelling noted
+  // (walkthrough P8.2).
   function versionsByPatch() {
-    var s = store(), keyOf = {}, out = {};
+    var s = store(), keyOf = {}, out = {}, seen = {};
     s.rows('entity').forEach(function (r) { keyOf[r.entity_id] = r.key; });
+    function norm(v) { return String(v || '').split('.').map(function (p) { return p.replace(/^0+(?=\d)/, ''); }).join('.'); }
     s.rows('game_version').slice().sort(function (a, b) { return a.sequence - b.sequence; }).forEach(function (r) {
       var k = keyOf[r.patch_id];
-      if (k) (out[k] = out[k] || []).push(r.label + (r.platform ? ' (' + label('platform', r.platform) + ')' : ''));
+      if (!k) return;
+      var id = k + '|' + norm(r.label) + '|' + (r.platform || '');
+      if (seen[id]) {
+        if (seen[id].alts.indexOf(r.label) < 0 && seen[id].label !== r.label) seen[id].alts.push(r.label);
+        return;
+      }
+      seen[id] = { label: r.label, platform: r.platform, alts: [] };
+      (out[k] = out[k] || []).push(seen[id]);
+    });
+    Object.keys(out).forEach(function (k) {
+      out[k] = out[k].map(function (v) {
+        return v.label + (v.platform ? ' (' + label('platform', v.platform) + (v.alts.length ? ', also written ' + v.alts.join(', ') : '') + ')' : (v.alts.length ? ' (also written ' + v.alts.join(', ') + ')' : ''));
+      });
     });
     return out;
   }
@@ -850,9 +881,9 @@
     var latest = patches.filter(function (p) { return p.sub && p.sub.releasedOn; })[0] || null;
     if (latest && vis().entity(latest, { scope: 'patches' }).open) {
       var before = s.claims().filter(function (c) { return c.lastChecked && c.lastChecked < latest.sub.releasedOn; }).length;
-      var vs = versions[latest.key] || [];
-      body += u.note('info', '<b>Newest update on record:</b> ' + u.entityChip(latest, { scope: 'patches' }) + ', released ' + esc(u.date(latest.sub.releasedOn, 'long')) + '.' +
-        (vs.length ? ' Version numbers recorded for it: ' + esc(vs.join(', ')) + '.' : '') + ' ' +
+      // Its version numbers are printed once, in its own section below
+      // (walkthrough P8.2: they were printed here and there).
+      body += u.note('info', '<b>Newest update on record:</b> ' + u.entityChip(latest, { scope: 'patches' }) + ', released ' + esc(u.date(latest.sub.releasedOn, 'long')) + '.' + ' ' +
         (before ? esc(plural(before, 'note was', 'notes were')) + ' last checked before it.' : 'Every note has been checked since it came out.'));
     } else if (!patches.length) {
       body += u.empty('none', 'No game update is recorded yet.');

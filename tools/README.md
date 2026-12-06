@@ -147,6 +147,12 @@ Two editor review lists are report-only: *Spoilery slugs to review*
 outcome word such as ending, dies, betray, final; re-slug with a redirect)
 and the source checks in step 5.
 
+`tools/check.py` also asks the seed question bank (`tools/ask-seed.json`)
+through the real search and the real visibility rule at four reader
+positions (`tools/ask.js`). It fails when fewer than 90% of main phrasings
+or 80% of reader-worded variants put a held answer in the first three
+results. Every knowledge run adds questions; none may lower the rate.
+
 ## Adding a domain
 
 1. Pick a kebab-case domain key, for example `online`.
@@ -224,6 +230,7 @@ transitions.
 | `publisher_tier_conflicts` | the record of agents' disagreements, for the overseer |
 | `lookups` | rows added to open lookups: `weapon_class`, `activity_kind`, `item_category`, `control_context`, `community_platform` |
 | `fact_attribute` | attributes allowed in the `entity_fact` escape hatch |
+| `search` | the words readers use: `synonyms` (word to words), `phrases` (several words to words), `rewrites` (ordered pairs of pattern and replacement), `stop`, `weak`, `filler` (word lists), `groups` (a group word to `{label, type, kind}`). Loaded into the `search_*` tables, one word per row, folded to lower case without accents. Once a table has rows the client uses it in place of its built-in list, so each list is complete, never a delta. A rewrite pattern that is not a regular expression is dropped and listed |
 
 Intake values for open vocabularies are slugified (`cash stash` becomes
 `cash-stash`, and is counted in the report). A value that is still unknown
@@ -243,6 +250,7 @@ is stored as NULL and listed under *Unknown vocabulary*.
 | how a source knows | none | `sources[].basis`: `official tested observed testimony inference assertion` (lookup `evidence_basis`, stored on `claim_source.basis`; null means not recorded, as for the whole first run). Separate from the tier: the tier rates the publisher, the basis rates this passage's evidence |
 | disputes | key only | `data/disputes.json`: `[{key, question, settle_by, opened_on, resolved_on, resolution, resolved_run}]` (also accepted: `{"disputes": [...]}` or an object keyed by dispute key) |
 | recommendation evidence | none | `recommended[].claim`: claim key |
+| what a robbery site holds | (in claims only) | `valuables` on a location: `[{"ordinal", "item": entity key or "label": text, "where", "opens_by": "code/break-open/explosive/snap-gun/staff/none", "code": "0300" (a string of digits), "code_varies": true when the game draws it per save (then no code), "code_clue": where the game shows it, "value_low", "value_high", "is_key", "claim": key}]`. Loaded into `location_valuable`. Every row needs its claim, and the claim must name the site and the item (`chk_valuable_claim_not_linked`); a row is a reading of its claim, never a second source. A row on a lead or debunked claim fails the build |
 | patch versions | `version` + numeric aliases | `versions: [{"label": "01.003.000", "platform": "ps5"}, …]`: every number the update shows as, per platform (`null`: the same everywhere). A claim version without a platform resolves to the one platform that shows that number |
 
 ### v2 side files

@@ -153,7 +153,8 @@
       "difficulty"
     ],
     "entities": [
-      "trophy:vice-got-a-price"
+      "trophy:vice-got-a-price",
+      "setting:accessible-combat"
     ],
     "sources": [
       {
@@ -328,7 +329,10 @@
       "trophies",
       "missables"
     ],
-    "entities": [],
+    "entities": [
+      "trophy:positive-mental-attitude",
+      "activity:strangers-and-freaks"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
@@ -376,15 +380,7 @@
       "trophy:family-matters",
       "trophy:dwnfall",
       "trophy:hi-jacked",
-      "trophy:snow-storm",
-      "mission:gone-fishing",
-      "mission:breakfast-run",
-      "mission:the-cartel-heist",
-      "mission:childs-play",
-      "mission:headliners",
-      "mission:vcia-takedown",
-      "mission:operation-savage-glory",
-      "mission:the-end-of-the-road"
+      "trophy:snow-storm"
     ],
     "sources": [
       {
@@ -497,7 +493,11 @@
       "strangers-and-freaks"
     ],
     "entities": [
-      "trophy:strangers-and-freaks"
+      "trophy:strangers-and-freaks",
+      "character:andy",
+      "character:yago",
+      "character:moses",
+      "character:kyle-mckittrick"
     ],
     "sources": [
       {
@@ -535,7 +535,7 @@
       "trophy:positive-mental-attitude",
       "collectible-set:meditation-spots",
       "mission:down-to-earth",
-      "mission:coffee-break"
+      "activity:meditation"
     ],
     "sources": [
       {
@@ -579,7 +579,8 @@
       "trophy:positive-mental-attitude",
       "collectible-set:meditation-spots",
       "mission:down-to-earth",
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "activity:meditation"
     ],
     "sources": [
       {
@@ -632,7 +633,8 @@
     ],
     "entities": [
       "collectible-set:meditation-spots",
-      "trophy:positive-mental-attitude"
+      "trophy:positive-mental-attitude",
+      "activity:meditation"
     ],
     "sources": [
       {
@@ -866,7 +868,7 @@
     "text": "The 100% checklist (Story & Tasks) needs all 22 bank jobs (14 small banks, 8 vaults).",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -886,6 +888,24 @@
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist/",
         "stance": "supports",
         "access": "read"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Bank_Jobs",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://finalboss.io/gta-6-bank-jobs-vaults",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-18",
@@ -899,8 +919,8 @@
     "text": "The 100% checklist (Story & Tasks) needs all 7 Payday Loans jobs.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
-    "spoiler": 0,
+    "status": "confirmed",
+    "spoiler": 1,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -912,13 +932,32 @@
       "checklist-line"
     ],
     "entities": [
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "activity:payday-loans"
     ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist/",
         "stance": "supports",
         "access": "read"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Payday_Loans",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-18",
@@ -932,7 +971,7 @@
     "text": "The 100% checklist (Story & Tasks) needs 34 of 35 Smash 'n' Grabs.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -945,13 +984,32 @@
       "checklist-line"
     ],
     "entities": [
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "activity:smash-n-grab"
     ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist/",
         "stance": "supports",
         "access": "read"
+      },
+      {
+        "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Smash_'n'_Grabs",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-18",
@@ -965,7 +1023,7 @@
     "text": "The 100% checklist (Story & Tasks) needs 50 of 91 stick-ups.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "disputed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -978,19 +1036,44 @@
       "checklist-line"
     ],
     "entities": [
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "activity:store-robbery"
     ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist/",
         "stance": "supports",
         "access": "read"
+      },
+      {
+        "url": "https://www.theclick.gg/?p=119044",
+        "stance": "supports",
+        "access": "read",
+        "note": "50 of 91."
+      },
+      {
+        "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": "50 of 91."
+      },
+      {
+        "url": "https://meowdb.com/gta6/stick-ups",
+        "stance": "supports",
+        "access": "read",
+        "note": "50 different stores."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-robbery-types/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Says stick-ups are not needed for 100%."
       }
     ],
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-06",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.stick-ups-for-100",
     "impact": 2
   },
   {
@@ -1018,6 +1101,12 @@
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist/",
         "stance": "supports",
         "access": "read"
+      },
+      {
+        "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Jewelry $100,000 part."
       }
     ],
     "first_seen": "2026-11-18",
@@ -1031,7 +1120,7 @@
     "text": "The 100% checklist (Story & Tasks) needs all 8 vaults hit.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -1051,6 +1140,24 @@
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist/",
         "stance": "supports",
         "access": "read"
+      },
+      {
+        "url": "https://gta.wiki/w/Bank_Jobs",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://finalboss.io/gta-6-bank-jobs-vaults",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-18",
@@ -1249,7 +1356,8 @@
     ],
     "entities": [
       "system:completion-checklist",
-      "collectible-set:meditation-spots"
+      "collectible-set:meditation-spots",
+      "activity:meditation"
     ],
     "sources": [
       {
@@ -1451,7 +1559,9 @@
     ],
     "entities": [
       "system:completion-checklist",
-      "collectible-set:basketball-hoops"
+      "collectible-set:basketball-hoops",
+      "activity:golf",
+      "activity:pool"
     ],
     "sources": [
       {
@@ -1656,7 +1766,8 @@
       "time-saver"
     ],
     "entities": [
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "activity:golf"
     ],
     "sources": [
       {
@@ -1691,7 +1802,8 @@
     ],
     "entities": [
       "trophy:maximum-withdrawal",
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "activity:bank-robbery"
     ],
     "sources": [
       {
@@ -1730,7 +1842,9 @@
     ],
     "entities": [
       "system:completion-checklist",
-      "system:cheats"
+      "system:cheats",
+      "character:bret-vogel",
+      "character:kenton-rees"
     ],
     "sources": [
       {
@@ -1802,7 +1916,8 @@
       "editions"
     ],
     "entities": [
-      "collectible-set:wymans-cars"
+      "collectible-set:wymans-cars",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -1872,7 +1987,8 @@
       "1010"
     ],
     "entities": [
-      "collectible-set:1010-murals"
+      "collectible-set:1010-murals",
+      "app:snapmatic"
     ],
     "sources": [
       {
@@ -1917,7 +2033,9 @@
       "vehicles"
     ],
     "entities": [
-      "collectible-set:1010-murals"
+      "collectible-set:1010-murals",
+      "location:southside-storage",
+      "region:salton"
     ],
     "sources": [
       {
@@ -1955,7 +2073,8 @@
       "1010"
     ],
     "entities": [
-      "collectible-set:1010-murals"
+      "collectible-set:1010-murals",
+      "region:crosstown"
     ],
     "sources": [
       {
@@ -2104,7 +2223,13 @@
       "post-game"
     ],
     "entities": [
-      "system:cheats"
+      "system:cheats",
+      "cheat:unlimited-focus",
+      "cheat:250000-money",
+      "cheat:cycle-weather",
+      "system:progress-database",
+      "cheat:attack-force",
+      "system:challenges"
     ],
     "sources": [
       {
@@ -2192,7 +2317,9 @@
       "controls"
     ],
     "entities": [
-      "system:cheats"
+      "system:cheats",
+      "cheat:unlimited-focus",
+      "cheat:attack-force"
     ],
     "sources": [
       {
@@ -2288,7 +2415,9 @@
     ],
     "entities": [
       "cheat:250000-money",
-      "cheat:hauners-rhino-tank"
+      "cheat:hauners-rhino-tank",
+      "system:cheats",
+      "system:challenges"
     ],
     "sources": [
       {
@@ -2328,7 +2457,9 @@
     ],
     "entities": [
       "activity:ufo-alien-questline",
-      "trophy:the-truth-is-out-there"
+      "trophy:the-truth-is-out-there",
+      "location:starlet-motel",
+      "region:kelly-county"
     ],
     "sources": [
       {
@@ -2369,7 +2500,10 @@
       "stats"
     ],
     "entities": [
-      "activity:ufo-alien-questline"
+      "activity:ufo-alien-questline",
+      "stat:cardio",
+      "stat:focus",
+      "stat:strength"
     ],
     "sources": [
       {
@@ -2462,7 +2596,7 @@
     "impact": 1
   },
   {
-    "id": "completion.capital-offense-gta3",
+    "id": "completion.showroom-window-gta3-nod",
     "text": "Capital Offense, driving out through a showroom window, is a nod to the Banshee showroom in GTA III.",
     "detail": "PowerPyx: it must be the blue Banshee at the south Vice City showroom, which needs the Key Cloner tool.",
     "kind": "easter-egg",
@@ -2480,7 +2614,8 @@
       "series-reference"
     ],
     "entities": [
-      "trophy:capital-offense"
+      "trophy:capital-offense",
+      "gear:key-cloner"
     ],
     "sources": [
       {
@@ -2497,11 +2632,11 @@
   },
   {
     "id": "completion.easter-egg-tommy-vercetti",
-    "text": "A multi-step easter egg rewards Tommy Vercetti's outfit and motorbike from GTA Vice City.",
-    "detail": "Insider Gaming does not give the steps; Dexerto names the rewards as Tommy's teal Hawaiian shirt and the Biker Angel motorcycle.",
+    "text": "A multi-step easter egg rewards the outfit and motorbike of Tommy Vercetti from GTA Vice City.",
+    "detail": "Insider Gaming does not give the steps; Dexerto names the rewards as a teal Hawaiian shirt and the Biker Angel motorcycle.",
     "kind": "easter-egg",
     "status": "confirmed",
-    "spoiler": 0,
+    "spoiler": 1,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -2539,7 +2674,7 @@
     "detail": "A search summary of another guide ties it to Kirk's Strangers & Freaks strand; not read on a page.",
     "kind": "easter-egg",
     "status": "reported",
-    "spoiler": 0,
+    "spoiler": 1,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -2550,7 +2685,9 @@
       "easter-egg",
       "cryptid"
     ],
-    "entities": [],
+    "entities": [
+      "activity:skunk-ape"
+    ],
     "sources": [
       {
         "url": "https://insider-gaming.com/every-easter-egg-gta-6-locations/",
@@ -2581,7 +2718,9 @@
       "easter-egg",
       "pop-culture"
     ],
-    "entities": [],
+    "entities": [
+      "region:vespucci-island"
+    ],
     "sources": [
       {
         "url": "https://insider-gaming.com/every-easter-egg-gta-6-locations/",
@@ -2701,7 +2840,7 @@
   },
   {
     "id": "completion.robbery-unlocks",
-    "text": "Robbery lines on the checklist unlock through the story: pawn shops at Coffee Break, bank jobs and payday loans at Credit Check, vaults via That's Where The Money Is.",
+    "text": "Robbery lines on the checklist unlock through the story: pawn shops early in Chapter 2, bank jobs and payday loans in Chapter 3, vaults through an optional mission in Chapter 4.",
     "detail": "GTABase: Coffee Break (Chapter 2) opens pawn-shop smash and grabs; Yasmani's Jewelry Jobs (Chapter 3) opens jewelry stores; Credit Check (Chapter 3) opens bank jobs, payday loans and the Dye Pack Jammer needed to fence marked bills; the Chapter 4 optional mission opens vaults; Moses (Chapter 2) opens vehicle fencing.",
     "kind": "fact",
     "status": "reported",
@@ -2721,9 +2860,10 @@
     "entities": [
       "system:completion-checklist",
       "mission:coffee-break",
-      "mission:credit-check",
-      "mission:thats-where-the-money-is",
-      "mission:moses"
+      "mission:moses",
+      "activity:jewelry-jobs",
+      "gear:dye-pack-jammer",
+      "character:moses"
     ],
     "sources": [
       {
@@ -2759,7 +2899,8 @@
     "entities": [
       "system:challenges",
       "trophy:one-last-thing",
-      "cheat:hauners-p-996-lazer"
+      "cheat:hauners-p-996-lazer",
+      "system:cheats"
     ],
     "sources": [
       {
@@ -2806,7 +2947,8 @@
       "collectible-set:kenton-sets",
       "collectible-set:underwater-discoveries",
       "mission:island-dreams",
-      "mission:maritime-dispute"
+      "mission:maritime-dispute",
+      "character:kenton-rees"
     ],
     "sources": [
       {
@@ -2877,7 +3019,9 @@
     ],
     "entities": [
       "collectible-set:meditation-spots",
-      "mission:down-to-earth"
+      "mission:down-to-earth",
+      "location:jasons-house",
+      "activity:meditation"
     ],
     "sources": [
       {
@@ -2920,7 +3064,9 @@
       "strangers-and-freaks"
     ],
     "entities": [
-      "trophy:strangers-and-freaks"
+      "trophy:strangers-and-freaks",
+      "character:yago",
+      "character:kyle-mckittrick"
     ],
     "sources": [
       {
@@ -2996,7 +3142,9 @@
       "wanted-level"
     ],
     "entities": [
-      "trophy:hot-together"
+      "trophy:hot-together",
+      "mission:coffee-break",
+      "system:heat"
     ],
     "sources": [
       {
@@ -3029,7 +3177,9 @@
       "robberies"
     ],
     "entities": [
-      "trophy:retail-therapy"
+      "trophy:retail-therapy",
+      "region:vice-city",
+      "system:heat"
     ],
     "sources": [
       {
@@ -3063,7 +3213,9 @@
     ],
     "entities": [
       "trophy:gunslinger",
-      "location:irons-building-supply"
+      "location:irons-building-supply",
+      "stat:focus",
+      "region:ambrosia"
     ],
     "sources": [
       {
@@ -3083,7 +3235,7 @@
     "text": "Bad Luck, I Guess: after Credit Check, rob the Little Cuba Payday Loans store as Lucia alone and escape on foot; driving away does not count.",
     "detail": "The unlock is delayed until you are clear of the search area.",
     "kind": "tip",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -3097,7 +3249,9 @@
     ],
     "entities": [
       "trophy:bad-luck-i-guess",
-      "mission:credit-check"
+      "mission:credit-check",
+      "region:little-cuba",
+      "location:payday-loans-little-cuba"
     ],
     "sources": [
       {
@@ -3110,6 +3264,18 @@
         "stance": "mentions",
         "access": "read",
         "note": "Lists the exact steps as unconfirmed."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lucia alone, counter and safe, escape on foot."
+      },
+      {
+        "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-payday-loan-store-locations-aZlQO5G368xU",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lucia without Jason, escape on foot."
       }
     ],
     "first_seen": "2026-11-18",
@@ -3119,7 +3285,7 @@
     "impact": 1
   },
   {
-    "id": "completion.in-the-beginning-martini",
+    "id": "completion.rooftop-martini-trophy",
     "text": "In The Beginning… unlocks for drinking an Apple Martini while standing at the Ocean View rooftop bar on Ocean Beach.",
     "detail": null,
     "kind": "tip",
@@ -3136,7 +3302,8 @@
       "trophies"
     ],
     "entities": [
-      "trophy:in-the-beginning"
+      "trophy:in-the-beginning",
+      "region:ocean-beach"
     ],
     "sources": [
       {
@@ -3160,7 +3327,7 @@
   {
     "id": "completion.kingpin-bowling-valuables",
     "text": "Let's Go Bowling needs the three key valuables at Kingpin Bowling: the Crowex Octane Orca watch, the Gutterball Moreland 850 shotgun and the office safe (code 0300), then escape.",
-    "detail": "Marked during the Chapter 2 optional mission Hit Kingpin Bowling in Port Gellhorn. Items can be taken over several visits once the robbery icon respawns, which can take a long time.",
+    "detail": "Marked during Hit Kingpin Bowling, an optional Chapter 2 mission in Port Gellhorn. Items can be taken over several visits once the robbery icon respawns, which can take a long time.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 1,
@@ -3181,7 +3348,8 @@
       "weapon:gutterball-moreland-850",
       "collectible:crowex-octane-orca",
       "faction:kolt-and-associates",
-      "activity:illegal-operation-raid"
+      "activity:illegal-operation-raid",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -3212,6 +3380,25 @@
         "stance": "supports",
         "access": "read",
         "note": "Code 0300."
+      },
+      {
+        "url": "https://www.reddit.com/r/PatchCrazy/comments/1y1v18g/hit_kingpin_bowling_mission_guide_gta_6/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "One player took the three items over three visits and the trophy unlocked (29 Nov comment)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2i8pn/lost_kingpin_bowling_loot_can_i_rob_it_again/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Players report the watch and shotgun gone after a death or checkpoint restart."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b155b33-b848-83ec-9bdb-456cf9d8e6ed",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -3240,7 +3427,9 @@
       "money"
     ],
     "entities": [
-      "trophy:little-boxes"
+      "trophy:little-boxes",
+      "app:vice-city-real-estate",
+      "mission:daily-driver"
     ],
     "sources": [
       {
@@ -3423,7 +3612,8 @@
       "vice-city"
     ],
     "entities": [
-      "activity:tommy-vercetti-easter-egg"
+      "activity:tommy-vercetti-easter-egg",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -3463,7 +3653,9 @@
     ],
     "entities": [
       "mission:tourist-trap",
-      "trophy:positive-mental-attitude"
+      "trophy:positive-mental-attitude",
+      "character:shirley",
+      "activity:meditation"
     ],
     "sources": [
       {
@@ -3485,7 +3677,7 @@
         "url": "https://www.reddit.com/r/Trophies/comments/1y3kzz6/grand_theft_auto_vi_spoilerfree_chapter_1/",
         "stance": "mentions",
         "access": "relay",
-        "note": "Community Chapter 1 missables compilation named by the seed report; not opened."
+        "note": "Community Chapter 1 missables compilation named by the first research summary; not opened."
       },
       {
         "url": "https://chatgpt.com/",
@@ -3498,5 +3690,175 @@
     "version": null,
     "dispute": null,
     "impact": 3
+  },
+  {
+    "id": "completion.maximum-withdrawal-five-vaults",
+    "text": "Maximum Withdrawal needs five vault robberies with a clean getaway; all eight vaults are needed for 100%.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "banks",
+      "trophy"
+    ],
+    "entities": [
+      "trophy:maximum-withdrawal",
+      "activity:large-bank-vaults",
+      "system:completion-checklist"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://finalboss.io/gta-6-bank-jobs-vaults",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Bank_Jobs",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "completion.bad-luck-run-counts",
+    "text": "The Bad Luck, I Guess run at the Little Cuba Payday Loans also counts toward the seven Payday Loans jobs; the trophy can take a few moments after you lose the police.",
+    "detail": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "payday-loans",
+      "trophy"
+    ],
+    "entities": [
+      "trophy:bad-luck-i-guess",
+      "location:payday-loans-little-cuba",
+      "activity:payday-loans"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "completion.stick-ups-not-in-100-ppx",
+    "text": "PowerPyx's robbery-types guide says convenience, liquor and fast-food robberies are not needed for 100% or for any trophy.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "stick-ups",
+      "completion"
+    ],
+    "entities": [
+      "activity:store-robbery",
+      "system:completion-checklist",
+      "trophy:a-long-road"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-robbery-types/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.stick-ups-for-100",
+    "impact": 1
+  },
+  {
+    "id": "completion.kitty-litter-not-in-100",
+    "text": "FinalBoss says the Kitty Litter labs are separate from the in-game 100% checklist; another guide, citing GTABase, says they are required.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "kitty-litter",
+      "completion"
+    ],
+    "entities": [
+      "activity:take-out-kitty-litter",
+      "system:completion-checklist"
+    ],
+    "sources": [
+      {
+        "url": "https://finalboss.io/grand-theft-auto-vi-how-to-find-all-20-kitty-litter-labs",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
   }
 ]

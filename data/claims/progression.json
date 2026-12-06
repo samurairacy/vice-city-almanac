@@ -50,7 +50,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -62,7 +62,7 @@
  {
   "id": "progression.four-levels-per-stat",
   "text": "Each stat has four levels, and the normal maximum is Level 4.",
-  "detail": "No source publishes the health, stamina or Focus value added per level. The only known way past Level 4 is Lucia's optional steroids in the Chapter 4 mission Making Gainz.",
+  "detail": "No source publishes the health, stamina or Focus value added per level. The only known way past Level 4 is the optional steroids Lucia can take in Making Gainz (Chapter 4).",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 0,
@@ -103,7 +103,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -474,7 +474,8 @@
   ],
   "entities": [
    "activity:strength-workout",
-   "activity:punching-bag"
+   "activity:punching-bag",
+   "location:jasons-house"
   ],
   "sources": [
    {
@@ -896,7 +897,8 @@
   ],
   "entities": [
    "activity:strength-workout",
-   "activity:cardio-workout"
+   "activity:cardio-workout",
+   "stat:cardio"
   ],
   "sources": [
    {
@@ -1212,7 +1214,8 @@
   ],
   "entities": [
    "activity:cardio-workout",
-   "activity:punching-bag"
+   "activity:punching-bag",
+   "stat:cardio"
   ],
   "sources": [
    {
@@ -1253,14 +1256,15 @@
   ],
   "entities": [
    "activity:strength-workout",
-   "activity:cardio-workout"
+   "activity:cardio-workout",
+   "stat:cardio"
   ],
   "sources": [
    {
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    },
    {
     "url": "https://www.reddit.com/r/GTA6/comments/1y7ry9t/psa_when_your_working_out_in_a_gym_if_you_hold_o/",
@@ -1293,7 +1297,8 @@
    "fitness"
   ],
   "entities": [
-   "activity:strength-workout"
+   "activity:strength-workout",
+   "region:key-lento"
   ],
   "sources": [
    {
@@ -1318,7 +1323,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead: home gym and protein bars in Ch1."
+    "note": "Lead from the first research summary: home gym and protein bars in Ch1."
    }
   ],
   "first_seen": "2026-11-18",
@@ -1344,7 +1349,8 @@
   ],
   "entities": [
    "activity:punching-bag",
-   "stat:cardio"
+   "stat:cardio",
+   "location:jasons-house"
   ],
   "sources": [
    {
@@ -1393,7 +1399,8 @@
    "jasons-house"
   ],
   "entities": [
-   "activity:strength-workout"
+   "activity:strength-workout",
+   "region:key-lento"
   ],
   "sources": [
    {
@@ -1626,7 +1633,8 @@
    "location:zenith",
    "location:dynamix-fitness",
    "location:y-hotel-fitness-club",
-   "location:aichi-condominiums-outdoor-gym"
+   "location:aichi-condominiums-outdoor-gym",
+   "region:ocean-beach"
   ],
   "sources": [
    {
@@ -1735,7 +1743,7 @@
   "impact": 1
  },
  {
-  "id": "progression.starlet-motel-outdoor-gym",
+  "id": "progression.ch2-motel-outdoor-gym",
   "text": "The Starlet Motel in Port Gellhorn has a free outdoor gym, useful once Jason's house is gone.",
   "detail": null,
   "kind": "fact",
@@ -1753,7 +1761,9 @@
    "gym"
   ],
   "entities": [
-   "location:starlet-motel-outdoor-gym"
+   "location:starlet-motel-outdoor-gym",
+   "location:starlet-motel",
+   "region:port-gellhorn"
   ],
   "sources": [
    {
@@ -1788,7 +1798,8 @@
   ],
   "entities": [
    "activity:strength-workout",
-   "activity:cardio-workout"
+   "activity:cardio-workout",
+   "system:completion-checklist"
   ],
   "sources": [
    {
@@ -1807,10 +1818,10 @@
  {
   "id": "progression.partner-workout",
   "text": "Once both can visit a gym together, training one character makes the partner work out automatically, so both progress in one visit.",
-  "detail": "Available from Chapter 2 once both are playable together; PowerPyx's trophy guide dates it from the mission Coffee Break.",
+  "detail": "Available from Chapter 2 once both are playable together; PowerPyx's trophy guide dates it from Coffee Break.",
   "kind": "strategy",
   "status": "confirmed",
-  "spoiler": 0,
+  "spoiler": 1,
   "chapter_from": 2,
   "chapter_to": null,
   "platform": null,
@@ -1825,7 +1836,8 @@
    "activity:strength-workout",
    "activity:cardio-workout",
    "stat:strength",
-   "stat:cardio"
+   "stat:cardio",
+   "mission:coffee-break"
   ],
   "sources": [
    {
@@ -1856,7 +1868,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -1910,7 +1922,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-19",
@@ -1971,7 +1983,8 @@
   ],
   "entities": [
    "stat:strength",
-   "activity:strength-workout"
+   "activity:strength-workout",
+   "trophy:personal-best"
   ],
   "sources": [
    {
@@ -2005,7 +2018,8 @@
   ],
   "entities": [
    "stat:strength",
-   "stat:cardio"
+   "stat:cardio",
+   "system:challenges"
   ],
   "sources": [
    {
@@ -2126,7 +2140,9 @@
   ],
   "entities": [
    "activity:cardio-workout",
-   "activity:strength-workout"
+   "activity:strength-workout",
+   "stat:cardio",
+   "stat:strength"
   ],
   "sources": [
    {
@@ -2235,7 +2251,9 @@
    "combat"
   ],
   "entities": [
-   "item:adrenaline"
+   "item:adrenaline",
+   "stat:focus",
+   "stat:cardio"
   ],
   "sources": [
    {
@@ -2847,7 +2865,8 @@
   ],
   "entities": [
    "stat:focus",
-   "term:partner-menu"
+   "term:partner-menu",
+   "system:character-switching"
   ],
   "sources": [
    {
@@ -2881,7 +2900,8 @@
    "focus"
   ],
   "entities": [
-   "stat:focus"
+   "stat:focus",
+   "trophy:gunslinger"
   ],
   "sources": [
    {
@@ -2917,7 +2937,8 @@
   "entities": [
    "activity:shooting-range-challenge",
    "location:rodgers-ranch-shooting-range",
-   "stat:focus"
+   "stat:focus",
+   "region:kelly-county"
   ],
   "sources": [
    {
@@ -2948,7 +2969,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -3043,7 +3064,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead (meditation, range, fishing)."
+    "note": "Lead from the first research summary (meditation, range, fishing)."
    }
   ],
   "first_seen": "2026-11-18",
@@ -3067,7 +3088,8 @@
    "unlock"
   ],
   "entities": [
-   "activity:fishing"
+   "activity:fishing",
+   "character:cal-hampton"
   ],
   "sources": [
    {
@@ -3176,7 +3198,7 @@
   "detail": "One search summary put it at 3% Focus; not read on an opened page.",
   "kind": "hidden-feature",
   "status": "anecdotal",
-  "spoiler": 0,
+  "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": null,
   "platform": null,
@@ -3191,7 +3213,8 @@
   "entities": [
    "activity:feed-dolores",
    "stat:focus",
-   "character:dolores"
+   "character:dolores",
+   "region:key-lento"
   ],
   "sources": [
    {
@@ -3210,7 +3233,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-19",
@@ -3236,7 +3259,8 @@
    "jasons-house"
   ],
   "entities": [
-   "character:dolores"
+   "character:dolores",
+   "location:jasons-house"
   ],
   "sources": [
    {
@@ -3297,7 +3321,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -3373,7 +3397,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead: meditation does not share."
+    "note": "Lead from the first research summary: meditation does not share."
    }
   ],
   "first_seen": "2026-11-20",
@@ -3401,7 +3425,9 @@
   ],
   "entities": [
    "activity:meditation",
-   "mission:meditate-with-lucia"
+   "mission:meditate-with-lucia",
+   "location:jasons-house",
+   "mission:down-to-earth"
   ],
   "sources": [
    {
@@ -3448,7 +3474,8 @@
   ],
   "entities": [
    "mission:meditate-with-lucia",
-   "trophy:positive-mental-attitude"
+   "trophy:positive-mental-attitude",
+   "activity:meditation"
   ],
   "sources": [
    {
@@ -3495,7 +3522,8 @@
   ],
   "entities": [
    "mission:meditate-with-lucia",
-   "trophy:positive-mental-attitude"
+   "trophy:positive-mental-attitude",
+   "activity:meditation"
   ],
   "sources": [
    {
@@ -3584,7 +3612,8 @@
   ],
   "entities": [
    "mission:the-final-flush",
-   "stat:cardio"
+   "stat:cardio",
+   "app:waink"
   ],
   "sources": [
    {
@@ -3636,7 +3665,8 @@
    "permanent-boost"
   ],
   "entities": [
-   "mission:the-final-flush"
+   "mission:the-final-flush",
+   "stat:cardio"
   ],
   "sources": [
    {
@@ -3717,7 +3747,9 @@
   ],
   "entities": [
    "mission:circles-of-hell",
-   "stat:strength"
+   "stat:strength",
+   "weapon:hellspawn-comshot-12",
+   "region:port-gellhorn"
   ],
   "sources": [
    {
@@ -3768,7 +3800,9 @@
    "mission:ufo-abduction",
    "stat:strength",
    "stat:cardio",
-   "stat:focus"
+   "stat:focus",
+   "trophy:the-truth-is-out-there",
+   "location:starlet-motel"
   ],
   "sources": [
    {
@@ -3816,7 +3850,9 @@
   ],
   "entities": [
    "mission:hazardous-materials",
-   "stat:cardio"
+   "stat:cardio",
+   "location:starlet-motel",
+   "character:kyle-mckittrick"
   ],
   "sources": [
    {
@@ -3860,7 +3896,8 @@
   "entities": [
    "mission:get-shirleys-rum",
    "stat:focus",
-   "mission:tourist-trap"
+   "mission:tourist-trap",
+   "character:shirley"
   ],
   "sources": [
    {
@@ -3906,7 +3943,8 @@
   ],
   "entities": [
    "mission:the-ecologists",
-   "stat:focus"
+   "stat:focus",
+   "region:port-gellhorn"
   ],
   "sources": [
    {
@@ -3941,7 +3979,8 @@
   ],
   "entities": [
    "mission:project-rumba",
-   "stat:focus"
+   "stat:focus",
+   "location:iaa-black-site"
   ],
   "sources": [
    {
@@ -3964,7 +4003,7 @@
   "impact": 2
  },
  {
-  "id": "progression.making-gainz-steroids",
+  "id": "progression.ch4-steroids-offer",
   "text": "In the Chapter 4 mission Making Gainz, Nate offers Lucia steroids; decline is the default, and accepting lifts her Strength to 5/5 and bulks her up.",
   "detail": null,
   "action": "Make a manual save before Making Gainz in case you want to redo a choice made in it.",
@@ -4157,7 +4196,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -4213,7 +4252,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -4306,7 +4345,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -4543,7 +4582,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    },
    {
     "url": "https://www.reddit.com/r/GTA6/comments/1y3eafq/whats_the_best_way_to_bring_down_criminal_profile/",
@@ -4986,7 +5025,7 @@
   "detail": null,
   "kind": "tip",
   "status": "reported",
-  "spoiler": 0,
+  "spoiler": 1,
   "chapter_from": null,
   "chapter_to": null,
   "platform": null,
@@ -4998,7 +5037,8 @@
    "criminal-profile"
   ],
   "entities": [
-   "system:criminal-profile"
+   "system:criminal-profile",
+   "trophy:actions-speak-louder"
   ],
   "sources": [
    {
@@ -5088,7 +5128,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -5229,7 +5269,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-19",
@@ -5445,7 +5485,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-19",
@@ -5754,7 +5794,8 @@
    "missable"
   ],
   "entities": [
-   "system:relationship-status"
+   "system:relationship-status",
+   "location:the-sirens-chest"
   ],
   "sources": [
    {
@@ -6031,7 +6072,8 @@
    "endings"
   ],
   "entities": [
-   "system:relationship-status"
+   "system:relationship-status",
+   "system:endings"
   ],
   "sources": [
    {
@@ -6096,7 +6138,8 @@
   ],
   "entities": [
    "system:relationship-status",
-   "mission:protective-custody"
+   "mission:protective-custody",
+   "system:endings"
   ],
   "sources": [
    {
@@ -6143,7 +6186,8 @@
   ],
   "entities": [
    "system:relationship-status",
-   "term:partner-menu"
+   "term:partner-menu",
+   "activity:golf-putting"
   ],
   "sources": [
    {
@@ -6335,7 +6379,8 @@
    "switching"
   ],
   "entities": [
-   "term:partner-menu"
+   "term:partner-menu",
+   "system:character-switching"
   ],
   "sources": [
    {
@@ -6398,7 +6443,7 @@
  {
   "id": "progression.partner-menu-commands",
   "text": "The partner menu offers Drive or Split Up on foot, Wait In, Split Up or Split Up & Take in a car, Regroup when apart, and a distract-police option when wanted.",
-  "detail": "The seed report's follow-in-a-separate-vehicle, stay and give or take weapons commands were not found in any source read today.",
+  "detail": "The first research summary's follow-in-a-separate-vehicle, stay and give or take weapons commands were not found in any source read today.",
   "kind": "fact",
   "status": "anecdotal",
   "spoiler": 0,
@@ -6432,7 +6477,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead."
+    "note": "Lead from the first research summary."
    }
   ],
   "first_seen": "2026-11-18",
@@ -6505,7 +6550,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead only."
+    "note": "Lead from the first research summary only."
    }
   ],
   "first_seen": "2026-12-05",
@@ -6532,7 +6577,8 @@
    "money"
   ],
   "entities": [
-   "term:partner-menu"
+   "term:partner-menu",
+   "app:buckme"
   ],
   "sources": [
    {
@@ -6574,7 +6620,7 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Seed lead only."
+    "note": "Lead from the first research summary only."
    }
   ],
   "first_seen": "2026-12-05",

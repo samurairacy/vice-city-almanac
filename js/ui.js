@@ -302,6 +302,13 @@
     var src = sourceOf(source);
     if (!src) return '';
     var access = opts && opts.access !== undefined ? opts.access : src.access;
+    // A source whose key or address spells a held name is not a link
+    // (vis.source(...).address): the publisher stands in, unlinked.
+    if (visSource(src).address) {
+      return '<span class="src" data-veiled="true">' + tierStamp(src.tier) +
+        '<span class="src-name">' + esc(publisherName(src)) + '</span>' + accessFlag(access) +
+        '<span class="sr-only"> (source held back: its address names a story spoiler)</span></span>';
+    }
     return '<a class="src" href="' + esc(href('source', src.key)) + '">' + tierStamp(src.tier) +
       '<span class="src-name">' + esc(sourceName(src)) + '</span>' + accessFlag(access) + '</a>';
   }
@@ -806,6 +813,9 @@
       if (d) return disputeBlock(d, { highlight: c.key, compact: opts.compact });
     }
     var compact = !!opts.compact;
+    // Open only because the reader peeked: say so, so it is not mistaken for
+    // something the setting allows. The list's "Hide again" closes it.
+    var peeked = call(V(), 'isPeeked', scope) && !visClaim(c).open && !visClaim(c).action;
     var body = '';
     if (s === 'debunked') {
       var truth = truthOf(c);
@@ -821,8 +831,10 @@
     if (!compact && c.action && s !== 'debunked') body += '<p class="claim-action">' + icon('noreturn') + '<span><b>Do this:</b> ' + esc(c.action) + '</span></p>';
     if (opts.showEntities) body += entityChips(c.entities, opts.context, opts.scope);
     return '<article class="claim' + (compact ? ' claim--compact' : '') + '" data-s="' + s + '" data-kind="' + esc(c.kind || '') + '">' +
-      '<div class="claim-head"><span class="claim-meta">' + statusHead(c) + kindTag(c.kind) + impactPips(c.impact) + '</span>' +
-      '<span class="claim-ctl">' + (opts.dismissable ? gotItBtn(c) : '') + starBtn(c) + '</span></div>' +
+      '<div class="claim-head"><span class="claim-meta">' + (peeked ? peekedFlag() : '') + statusHead(c) + kindTag(c.kind) + impactPips(c.impact) + '</span>' +
+      '<span class="claim-ctl">' + (peeked && !opts._open
+        ? '<button type="button" class="veil-btn" data-act="peek" data-scope="' + esc(scope) + '">' + icon('veil') + '<span>Hide again</span></button>' : '') +
+      (opts.dismissable ? gotItBtn(c) : '') + starBtn(c) + '</span></div>' +
       (compact ? '' : whyLine(c)) + body + provenance(c, { compact: compact }) + '</article>';
   }
 
@@ -877,7 +889,7 @@
         '<div class="leads-body">' + leads.map(function (c) { return claimCard(c, Object.assign({ _open: true }, cardOpts, { compact: true })); }).join('') + '</div></details>';
     }
     if (!html && !split.held.total) return empty('none', opts.empty || 'Nothing recorded here yet.');
-    return '<div class="claims">' + html + veil(split.held, scope) + '</div>';
+    return '<div class="claims">' + html + veil(split.held, scope) + peekedLine(list, scope, 'note') + '</div>';
   }
 
   function sourceRowsFor(c) {
@@ -942,7 +954,9 @@
           return '<li class="hist">' + '<span class="hist-when">' + timeTag(k.on, 'long') + '</span>' +
             '<span class="hist-what">' + esc(label('check_outcome', k.outcome)) + (k.status ? ' · ' + statusChip(k.status, { quiet: true }) : '') + '</span>' +
             (k.note ? '<span class="hist-note">' + esc(k.note) + '</span>' : '') +
-            (run ? '<a class="hist-run" href="' + esc(href('run', run.key)) + '">' + esc(run.key) + '</a>' : '') + '</li>';
+            // A reader sees the run by its date and kind, never its internal key.
+            (run ? '<a class="hist-run" href="' + esc(href('run', run.key)) + '">' + esc('Research run of ' + date(run.endedOn || run.startedOn, 'long') +
+              (run.kind ? ' (' + String(label('run_kind', run.kind) || run.kind).toLowerCase() + ')' : '')) + '</a>' : '') + '</li>';
         }).join('') + '</ol></section>';
     }
 
@@ -1093,7 +1107,8 @@
     var list = (entities || []).map(entityOf).filter(Boolean);
     var split = visSplit(list, { scope: scope });
     if (!split.shown.length && !split.held.total) return empty('none', opts.empty || 'No entries here yet.');
-    return '<div class="elist">' + split.shown.map(function (e) { return entityCard(e, { scope: scope }); }).join('') + '</div>' + veil(split.held, scope);
+    return '<div class="elist">' + split.shown.map(function (e) { return entityCard(e, { scope: scope }); }).join('') + '</div>' + veil(split.held, scope) +
+      peekedLine(list, scope, 'entry');
   }
 
   function statusSummary(e) {
@@ -1131,7 +1146,9 @@
         ' · ' + esc(label('miss_recovery', e.missable.recovery)) + '</span>';
     }
     if (e.isStub) flags += '<span class="flag">' + icon('gap') + 'Named in notes, not yet described</span>';
+    if (v.peeked && !visEntity(e).open) flags += peekedFlag();
     if (flags) out += '<p class="cluster ehead-flags">' + flags + '</p>';
+    out += peekedLine([e], sid('entity', e.key), 'entry');
     out += statusSummary(e);
     return out + '</header>';
   }
@@ -1203,7 +1220,7 @@
         var same = r.value === e.sub.defaultValue;
         return '<div class="rec' + (mine ? ' is-you' : '') + '"><dt>' + esc(label('audience', r.audience)) + (mine ? '<span class="sr-only"> (your lens)</span>' : '') + '</dt>' +
           '<dd><b>' + esc(same ? 'Keep default (' + r.value + ')' : r.value) + '</b>' +
-          (c ? ' <a class="fact-claim" href="' + esc(href('claim', c.key)) + '">' + statusMark(c.status) + '<span class="sr-only">' + esc(label('claim_status', c.status)) + '</span></a>' : '') +
+          (c && visClaim(c, { scope: sid('fact', e.key) }).open ? ' <a class="fact-claim" href="' + esc(href('claim', c.key)) + '">' + statusMark(c.status) + '<span class="sr-only">' + esc(label('claim_status', c.status)) + '</span></a>' : '') +
           (r.why ? '<span class="rec-why">' + esc(r.why) + '</span>' : '') + '</dd></div>';
       }).join('') + '</dl></div>';
     }
@@ -1254,8 +1271,11 @@
     opts = opts || {};
     var src = sourceOf(source);
     if (!src) return '<div class="srow"><span class="muted">' + esc(typeof source === 'string' ? source : 'Unknown source') + ' (not in the source list)</span></div>';
-    var url = safeUrl(src.url);
-    var open = visSource(src).open;
+    var vs = visSource(src);
+    var open = vs.open;
+    // Held for its address: no link to the original and no record link,
+    // since both would spell the held name.
+    var url = vs.address ? null : safeUrl(src.url);
     var access = opts.access || src.access;
     // Closed: the publisher stands in for the headline, which can give the story away.
     var title = open ? (src.title || src.url || src.key) : publisherName(src);
@@ -1265,12 +1285,12 @@
       '<div class="srow-main">' + tierStamp(src.tier) + '<div class="srow-txt">' +
       (url ? '<a class="srow-title" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + icon('ext') + '<span class="sr-only"> (opens the original in a new tab)</span></a>'
            : '<span class="srow-title">' + esc(title) + '</span>') +
-      (open ? '' : '<span class="srow-held">' + icon('veil') + 'Headline held back: story spoiler</span>') +
+      (open ? '' : '<span class="srow-held">' + icon('veil') + (vs.address ? 'Source held back: its address names a story spoiler' : 'Headline held back: story spoiler') + '</span>') +
       (metaHtml ? '<span class="srow-meta">' + metaHtml + '</span>' : '') + '</div></div>' +
       '<div class="srow-tags">' +
       (opts.stance ? '<span class="stance" data-stance="' + esc(opts.stance) + '">' + icon(STANCE_ICON[opts.stance] || 'dot') + esc(label('stance', opts.stance)) + '</span>' : '') +
       accessLabel(access) + metrics(src, access) +
-      '<a class="srow-rec" href="' + esc(href('source', src.key)) + '">Source record</a></div>' +
+      (vs.address ? '' : '<a class="srow-rec" href="' + esc(href('source', src.key)) + '">Source record</a>') + '</div>' +
       (opts.note && open ? '<p class="srow-note">' + esc(opts.note) + '</p>' : '') + '</div>';
   }
 
@@ -1306,8 +1326,9 @@
   function sourceCard(source) {
     var src = sourceOf(source);
     if (!src) return '';
-    var url = safeUrl(src.url);
-    var open = visSource(src).open;
+    var vsc = visSource(src);
+    var open = vsc.open;
+    var url = vsc.address ? null : safeUrl(src.url);
     var title = open ? (src.title || url || src.key) : publisherName(src);
     var reach = metrics(src, src.access);
     var rows = [
@@ -1325,15 +1346,30 @@
     return '<article class="scard" data-t="' + esc(src.tier) + '"' + (open ? '' : ' data-veiled="true"') + '>' +
       '<p class="plate">' + esc(open ? sourceName(src) : publisherName(src)) + '</p>' +
       '<h3 class="scard-title">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + icon('ext') + '<span class="sr-only"> (opens the original in a new tab)</span></a>' : esc(title)) + '</h3>' +
-      (open ? '' : '<p class="srow-held">' + icon('veil') + 'Headline held back: story spoiler</p>') +
+      (open ? '' : '<p class="srow-held">' + icon('veil') + (vsc.address ? 'Source held back: its address names a story spoiler' : 'Headline held back: story spoiler') + '</p>') +
       '<dl class="facts facts--tight">' + rows.map(function (r) { return '<div class="fact"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' +
       (src.note && open ? '<p class="srow-note">' + esc(src.note) + '</p>' : '') +
-      '<p class="scard-foot"><a href="' + esc(href('source', src.key)) + '">' + (n ? esc(plural(n, 'note rests', 'notes rest')) + ' on it' : 'No note rests on it yet') + icon('chev') + '</a></p></article>';
+      '<p class="scard-foot">' + (vsc.address ? '<span class="muted">' + esc(n ? plural(n, 'note rests', 'notes rest') + ' on it' : 'No note rests on it yet') + '</span>'
+        : '<a href="' + esc(href('source', src.key)) + '">' + (n ? esc(plural(n, 'note rests', 'notes rest')) + ' on it' : 'No note rests on it yet') + icon('chev') + '</a>') + '</p></article>';
   }
 
   /* ================================================================
      11. Checklists and progress
      ================================================================ */
+
+  // A checklist item's key can spell a held name ("…/save-before-checking-out"),
+  // so the page carries a short token instead (spoiler-rule report, 6). The
+  // token is a hash of the key, the same on every render and reload, so focus
+  // can be put back; app.js turns it back into the key with itemFromToken.
+  var tokenToItem = {};
+  function itemToken(key) {
+    var h = 5381;
+    for (var i = 0; i < key.length; i++) h = ((h * 33) ^ key.charCodeAt(i)) >>> 0;
+    var t = 'i' + h.toString(36);
+    tokenToItem[t] = key;
+    return t;
+  }
+  function itemFromToken(t) { return tokenToItem[t] || null; }
 
   function itemKeyOf(item, checklist) {
     var k = item.key || '';
@@ -1341,10 +1377,41 @@
     return (typeof checklist === 'string' ? checklist : checklist.key) + '/' + k;
   }
 
+  // Rows stay where they were while the reader is ticking. A tick changes the
+  // row's look at once, but the list keeps sorting it by the state it had
+  // before this visit to the page, so the next row never slides under the
+  // thumb. app.js pins on every tick and clears the pins when the reader
+  // leaves the page.
+  var pins = Object.create(null);
+  function pin(key, prev) { if (key && !(key in pins)) pins[key] = prev || 'open'; }
+  function clearPins() { pins = Object.create(null); }
+  function placeState(key) { return key in pins ? pins[key] : (call(T(), 'state', key) || 'open'); }
+
+  // Where a cutoff mission's name is held back, say where it falls instead of
+  // printing a stand-in ("Gone after A later mission" reads as nonsense).
+  function cutoffPhrase(cut, scope) {
+    var opts = scope ? { scope: scope } : undefined;
+    if (visEntity(cut, opts).open) return visName(cut, opts);
+    var o = call(S(), 'storyOrder', cut);
+    return o ? 'story mission ' + o : 'a later story mission';
+  }
+
+  // The line under a peeked list: what is showing only because the reader
+  // peeked, with a way to hide it again. Empty when nothing was peeked open.
+  function peekedLine(items, scope, kind) {
+    if (!scope || !call(V(), 'isPeeked', scope)) return '';
+    var n = visSplit(items || [], {}).held.total;
+    if (!n) return '';
+    return '<div class="peeked" role="note"><p class="peeked-text">' + icon('eye') + '<span>' +
+      esc(plural(n, kind || 'item') + ' shown because you peeked. ' + (n === 1 ? 'It is' : 'They are') + ' marked “Peeked”.') + '</span></p>' +
+      '<button type="button" class="veil-btn" data-act="peek" data-scope="' + esc(scope) + '">' + icon('veil') + '<span>Hide again</span></button></div>';
+  }
+  function peekedFlag() { return '<span class="peeked-flag">' + icon('eye') + 'Peeked</span>'; }
+
   // checkItem(item, {checklist, next}) → one <li> of a <ul class="checks">.
   // The main box toggles done/open; once the cutoff has passed (or the reader
   // has answered), the row offers Done · Missed · Not sure.
-  // Every control: data-act="tick" data-item="<itemKey>" data-state="<state it sets>".
+  // Every control: data-act="tick" data-item="<itemToken(itemKey)>" data-state="<state it sets>".
   function checkItem(item, opts) {
     opts = opts || {};
     if (!item) return '';
@@ -1367,9 +1434,9 @@
     if (item.platform) meta.push(esc(item.platform === 'ps5' ? 'PS5 only' : 'Xbox only'));
     var tags = '';
     if (cut && state === 'open' && !closed) {
-      tags += '<span class="due' + (isNext ? ' is-next' : '') + '">' + icon('noreturn') + 'Gone after ' + esc(visName(cut, opts.scope ? { scope: opts.scope } : undefined)) + '</span>';
+      tags += '<span class="due' + (isNext ? ' is-next' : '') + '">' + icon('noreturn') + 'Gone once you start ' + esc(cutoffPhrase(cut, opts.scope)) + '</span>';
     }
-    if (closed && state === 'open') tags += '<span class="due is-closed">' + icon('warn') + 'Closed' + (cut ? ' at ' + esc(visName(cut, opts.scope ? { scope: opts.scope } : undefined)) : '') + '. What happened?</span>';
+    if (closed && state === 'open') tags += '<span class="due is-closed">' + icon('warn') + 'Closed' + (cut ? ' at ' + esc(cutoffPhrase(cut, opts.scope)) : '') + '. What happened?</span>';
     if (state === 'missed') {
       var rec = ent && ent.missable && v.open ? label('miss_recovery', ent.missable.recovery) : null;
       tags += '<span class="tag-state" data-state="missed">' + icon('cross') + 'Missed' + (rec ? ' · ' + esc(rec) : '') + '</span>';
@@ -1380,20 +1447,34 @@
     // app.js toggles: pressing the state an item already has clears it, so each
     // control always names the state it stands for (stable for focus restore).
     var done = state === 'done';
-    var box = '<button type="button" class="check-box" data-act="tick" data-item="' + esc(key) + '" data-state="done"' +
+    var box = '<button type="button" class="check-box" data-act="tick" data-item="' + esc(itemToken(key)) + '" data-state="done"' +
       ' aria-pressed="' + done + '" aria-label="' + esc('Done: ' + name) + '">' + icon('check') + '</button>';
     var tri = '';
     if (closed || state === 'missed' || state === 'unsure') {
       tri = '<div class="tri" role="group" aria-label="' + esc('What happened: ' + name) + '">' +
         [['done', 'Done'], ['missed', 'Missed'], ['unsure', 'Not sure']].map(function (o) {
           var on = state === o[0];
-          return '<button type="button" class="tri-btn" data-act="tick" data-item="' + esc(key) + '" data-state="' + o[0] + '" aria-pressed="' + on + '">' + esc(o[1]) + '</button>';
+          return '<button type="button" class="tri-btn" data-act="tick" data-item="' + esc(itemToken(key)) + '" data-state="' + o[0] + '" aria-pressed="' + on + '">' + esc(o[1]) + '</button>';
         }).join('') + '</div>';
     }
-    var mark = claim ? '<a class="check-claim" href="' + esc(href('claim', claim.key)) + '" title="' + esc(label('claim_status', claim.status)) + '">' + statusMark(claim.status) +
-      '<span class="sr-only">Evidence: ' + esc(label('claim_status', claim.status)) + '</span></a>' : '';
+    // The evidence mark links to its note only when that note is open: the
+    // note's address can spell a held name. Held, it shows the status alone.
+    var claimOpen = claim && visClaim(claim, opts.scope ? { scope: opts.scope } : undefined).open;
+    var mark = !claim ? '' : claimOpen
+      ? '<a class="check-claim" href="' + esc(href('claim', claim.key)) + '" title="' + esc(label('claim_status', claim.status)) + '">' + statusMark(claim.status) +
+        '<span class="sr-only">Evidence: ' + esc(label('claim_status', claim.status)) + '</span></a>'
+      : '<span class="check-claim" title="' + esc(label('claim_status', claim.status)) + '">' + statusMark(claim.status) +
+        '<span class="sr-only">Evidence: ' + esc(label('claim_status', claim.status)) + ' (the note itself is held back)</span></span>';
+    // A row that names an entry leads to it (a trophy row to what it needs).
+    // A veiled row is never a link, nor a row whose own label is open while
+    // the entry it points at is held (vis.item(...).link): the address would
+    // name it.
+    var labelHtml = ent && v.open && v.link !== false
+      ? '<a class="check-link" href="' + esc(href('entity', ent.key)) + '">' + esc(name) + '</a>'
+      : esc(name);
+    var peekedOpen = v.peeked && !visItem(item).open;
     return '<li class="check" data-state="' + esc(state) + '"' + (closed ? ' data-closed="true"' : '') + (v.open ? '' : ' data-veiled="true"') + '>' + box +
-      '<div class="check-body"><span class="check-label">' + esc(name) + (ent && v.open ? monogramsOf(ent) : '') + '</span>' +
+      '<div class="check-body"><span class="check-label">' + labelHtml + (ent && v.open && v.link !== false ? monogramsOf(ent) : '') + (peekedOpen ? peekedFlag() : '') + '</span>' +
       (meta.length ? '<span class="check-meta">' + meta.join(' · ') + '</span>' : '') +
       (tags ? '<span class="check-tags">' + tags + '</span>' : '') + tri + '</div>' + mark + '</li>';
   }
@@ -1407,7 +1488,7 @@
     var split = visSplit(list, { scope: scope });
     var open = [], finished = [];
     split.shown.forEach(function (it) {
-      var st = call(T(), 'state', itemKeyOf(it, opts.checklist)) || 'open';
+      var st = placeState(itemKeyOf(it, opts.checklist));
       (opts.foldDone !== false && st === 'done' ? finished : open).push(it);
     });
     var row = function (it) { return checkItem(it, { checklist: opts.checklist, next: opts.next, scope: scope }); };
@@ -1415,8 +1496,8 @@
     if (finished.length) {
       html += '<details class="done-fold"><summary>' + icon('chev', { cls: 'fold-chev' }) + 'Done (' + finished.length + ')</summary><ul class="checks">' + finished.map(row).join('') + '</ul></details>';
     }
-    if (!html && !split.held.total) return empty('none', 'Nothing to track here.');
-    return html + veil(split.held, scope);
+    if (!html && !split.held.total) return empty('none', opts.empty || 'Nothing to track here.');
+    return html + veil(split.held, scope) + peekedLine(list, scope, 'item');
   }
 
   // progress({done, total, missed}) — segmented bar (one per item up to 24)
@@ -1448,8 +1529,10 @@
     opts = opts || {};
     var m = entityOf(mission);
     if (!m) return '';
-    var name = visName(m);
-    var closing = call(T(), 'closingAt', m.key) || [];
+    var name = cutoffPhrase(m);
+    var isPonr = !!(m.sub && m.sub.isPointOfNoReturn);
+    // opts.items: the tracked rows that close here, already de-duplicated by the view.
+    var closing = opts.items || call(T(), 'closingAt', m.key) || [];
     var open = closing.filter(function (it) { return (call(T(), 'state', it.key) || 'open') === 'open'; });
     var doFirst = [];
     if (!opts.compact) {
@@ -1468,12 +1551,17 @@
     steps += doFirst.join('');
     var named = visEntity(m).open;
     var acts = '<div class="cluster ponr-acts">' +
-      (named ? btn('Open the checklist', { href: href('before', m.key), kind: 'ghost', icon: 'track' }) : '') +
-      btn('I’m past it', { act: 'advance', data: { mission: m.key }, kind: 'you', icon: 'chev' }) + '</div>';
-    return '<section class="ponr' + (opts.compact ? ' ponr--compact' : '') + '" aria-label="Point of no return: ' + esc(name) + '">' +
-      '<p class="ponr-band">' + icon('noreturn') + '<span>Point of no return</span><span class="ponr-chev" aria-hidden="true">›››</span></p>' +
-      '<h2 class="ponr-title">Before you start “' + esc(name) + '”</h2>' +
-      (opts.compact ? '<p class="ponr-lede">' + (open.length ? esc(plural(open.length, 'tracked item')) + ' close when it starts.' : 'Things close for good when it starts.') + '</p>'
+      (named ? btn('Open the checklist', { href: href('before', m.key), kind: 'ghost', icon: 'track' })
+        : opts.moreHref ? btn('Open the checklist', { href: opts.moreHref, kind: 'ghost', icon: 'track' }) : '') +
+      // A held-back mission's key stays out of the page: "closing" means "the next closing point".
+      btn('I’m past it', { act: 'advance', data: named ? { mission: m.key } : { closing: 1 }, kind: 'you', icon: 'chev' }) + '</div>';
+    var band = isPonr ? 'Point of no return' : 'Things close here';
+    var title = named ? 'Before you start “' + name + '”' : 'Before you start ' + name;
+    return '<section class="ponr' + (opts.compact ? ' ponr--compact' : '') + '" aria-label="' + esc(band + ': ' + name) + '">' +
+      '<p class="ponr-band">' + icon('noreturn') + '<span>' + esc(band) + '</span><span class="ponr-chev" aria-hidden="true">›››</span></p>' +
+      '<h2 class="ponr-title">' + esc(title) + '</h2>' +
+      (opts.when ? '<p class="ponr-lede">' + esc(opts.when) + '</p>' : '') +
+      (opts.compact ? '<p class="ponr-lede">' + (open.length ? esc(plural(open.length, 'tracked item') + ' still open ' + (open.length === 1 ? 'closes' : 'close') + ' when it starts.') : 'Things close for good when it starts.') + '</p>'
                     : '<p class="ponr-lede">Starting this mission closes things for good. There is no mission replay, so what you leave behind stays missed.</p><ol class="todo">' + steps + '</ol>') +
       acts + '</section>';
   }
@@ -1687,6 +1775,8 @@
     factTable: factTable, levels: levels, relations: relations,
     sourceRow: sourceRow, sourceCard: sourceCard,
     checkItem: checkItem, checkList: checkList, progress: progress,
+    pin: pin, clearPins: clearPins, placeState: placeState, cutoffPhrase: cutoffPhrase, peekedLine: peekedLine,
+    itemToken: itemToken, itemFromToken: itemFromToken,
     ponrPanel: ponrPanel, figure: figure, figures: figures,
     sectionHead: sectionHead, pageHead: pageHead,
     facets: facets, tabs: tabs, table: table,

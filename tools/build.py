@@ -123,6 +123,10 @@ def read_json(path, rel):
         return None
 
 
+VALUABLE_FIELDS = {"ordinal", "item", "label", "where", "opens_by", "code", "code_varies", "code_clue",
+                   "value_low", "value_high", "is_key", "claim"}
+
+
 def text_or_none(v):
     if v is None:
         return None
@@ -393,6 +397,8 @@ def source_key_base(url):
     slug = ""
     if "v" in q and q["v"]:
         slug = slugify(q["v"][0])
+    elif not segs and q.get("p") and q["p"][0].isdigit():
+        slug = "p" + q["p"][0]      # a bare ?p=<post id> address: the id is the only stable name it has
     for seg in reversed(segs):
         if slug:
             break
@@ -542,9 +548,22 @@ def load_sources(model, files):
     bases = defaultdict(list)
     for url in sorted(model.sources):
         bases[source_key_base(url)].append(url)
+    # A route key that was published under an older rule is kept by pinning it (vocab.json, source_key_pin).
+    pins = {norm_url(u): k for u, k in (model.vocab.get("source_key_pin") or {}).items()}
+    taken = set()
+    for url, key in sorted(pins.items()):
+        if url not in model.sources:
+            R.add("Bad source references", f"source_key_pin: <{url}> is not a known source")
+        elif not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", key or "") or key in taken:
+            R.add("Bad source references", f"source_key_pin: key {key!r} for <{url}> is malformed or pinned twice")
+        else:
+            model.sources[url]["key"] = key
+            taken.add(key)
     for base, urls in bases.items():
-        for url in urls:
-            model.sources[url]["key"] = base if len(urls) == 1 else f"{base}-{hashlib.sha1(url.encode()).hexdigest()[:6]}"
+        free = [u for u in urls if not model.sources[u].get("key")]
+        for url in free:
+            alone = len(free) == 1 and base not in taken
+            model.sources[url]["key"] = base if alone else f"{base}-{hashlib.sha1(url.encode()).hexdigest()[:6]}"
 
 
 # ---------------------------------------------------------------------------
@@ -714,6 +733,37 @@ def map_entity(model, e):
         cols["kind"] = model.code("location_kind", take("kind"), f"{w}.kind")
         for i, s in enumerate([x for x in (text_or_none(v) for v in as_list(take("services"))) if x], 1):
             child("location_service", location=key, ordinal=i, service=s)
+        seen_ord = set()
+        for i, v in enumerate(as_list(take("valuables")), 1):
+            wv = f"{w}.valuables[{i}]"
+            if not isinstance(v, dict):
+                R.add("Values not understood", f"{wv}: {v!r} is not an object; dropped")
+                continue
+            extra = set(v) - VALUABLE_FIELDS
+            if extra:
+                R.add("Values not understood", f"{wv}: unknown fields {sorted(extra)}; ignored")
+            ordinal = as_int(v.get("ordinal", i), f"{wv}.ordinal", lo=1)
+            if ordinal is None or ordinal in seen_ord:
+                R.add("Rejected rows", f"{wv}: ordinal {v.get('ordinal')!r} is missing or used twice")
+                continue
+            seen_ord.add(ordinal)
+            if not v.get("claim"):
+                R.add("Rejected rows", f"{wv}: a valuable needs the claim it rests on")
+                continue
+            code = text_or_none(v.get("code"))
+            varies = as_bool(v.get("code_varies"), f"{wv}.code_varies") or 0
+            if code is not None and varies:
+                R.add("Values not understood", f"{wv}: a code that varies per save cannot also be given; code dropped")
+                code = None
+            child("location_valuable", location=key, ordinal=ordinal,
+                  item=model.ref(v.get("item"), f"{wv}.item") if v.get("item") else None,
+                  label=text_or_none(v.get("label")), where_text=text_or_none(v.get("where")),
+                  opens_by=model.code("valuable_open_method", v.get("opens_by"), f"{wv}.opens_by"),
+                  code=code, code_varies=varies, code_clue=text_or_none(v.get("code_clue")),
+                  value_low=as_int(v.get("value_low"), f"{wv}.value_low", lo=0),
+                  value_high=as_int(v.get("value_high"), f"{wv}.value_high", lo=0),
+                  is_key=1 if v.get("is_key") is None else as_bool(v.get("is_key"), f"{wv}.is_key"),
+                  claim=v.get("claim"))
     elif t == "weapon":
         cols["weapon_class"] = model.code("weapon_class", take("class"), f"{w}.class")
         cols["is_unique"] = as_bool(take("unique"), f"{w}.unique")
@@ -1476,10 +1526,24 @@ def check_slugs(model):
 
 
 def read_previous_keys():
-    """Public keys in the js/kb.js about to be replaced: {kind: set(keys)}."""
-    if not KB_JS.exists():
-        return None
-    text = KB_JS.read_text(encoding="utf-8")
+    """Public keys last published: {kind: set(keys)}.
+
+    The published export is js/kb.js as origin/main has it. Where git or that ref is not
+    available (a fresh copy, an agent's scratch folder), the js/kb.js about to be replaced
+    stands in, which also counts keys that were only ever built locally.
+    """
+    text = None
+    try:
+        import subprocess
+        got = subprocess.run(["git", "show", "origin/main:js/kb.js"], cwd=str(ROOT), capture_output=True, timeout=60)
+        if got.returncode == 0 and got.stdout:
+            text = got.stdout.decode("utf-8")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        text = None
+    if text is None:
+        if not KB_JS.exists():
+            return None
+        text = KB_JS.read_text(encoding="utf-8")
     start, end = text.find("window.VCA_KB = "), text.rstrip().rfind(";")
     try:
         kb = json.loads(text[start + len("window.VCA_KB = "):end])
@@ -1610,6 +1674,59 @@ def seed_vocab(db, vocab):
                                                     fa.get("entity_type"), fa["value_type"], fa.get("unit")))
 
 
+def search_words(v):
+    """A vocabulary value as single folded words: a list, or words separated by spaces, commas or bars."""
+    text = " ".join(str(x) for x in v) if isinstance(v, list) else str(v or "")
+    return [x for x in re.split(r"[\s,;|]+", fold(text)) if x]
+
+
+def write_search_vocab(model, W):
+    """data/vocab.json "search" -> the search_* tables. One word per row."""
+    sv = model.vocab.get("search") or {}
+    known = {"_about", "synonyms", "phrases", "rewrites", "stop", "weak", "filler", "groups"}
+    for k in sorted(set(sv) - known):
+        R.add("Values not understood", f"vocab.json search.{k}: not a search table; ignored")
+    for term, exp in (sv.get("synonyms") or {}).items():
+        t = " ".join(search_words(term))
+        if not t or " " in t:
+            R.add("Values not understood", f"vocab.json search.synonyms `{term}`: a synonym is one word; put several words under phrases")
+            continue
+        for x in dict.fromkeys(search_words(exp)):
+            if x != t:
+                W.ins("search_synonym", {"term": t, "expands_to": x}, f"{t} -> {x}")
+    for phrase, exp in (sv.get("phrases") or {}).items():
+        ph = " ".join(search_words(phrase))
+        if " " not in ph:
+            R.add("Values not understood", f"vocab.json search.phrases `{phrase}`: a phrase is several words; put one word under synonyms")
+            continue
+        for x in dict.fromkeys(search_words(exp)):
+            W.ins("search_phrase", {"phrase": ph, "expands_to": x}, f"{ph} -> {x}")
+    rewrites = sv.get("rewrites") or []
+    pairs = list(rewrites.items()) if isinstance(rewrites, dict) else [tuple(x) for x in rewrites]
+    n = 0
+    for pattern, repl in pairs:
+        try:
+            # Patterns run in the browser. Python reads the same syntax for
+            # everything the vocabulary uses; a pattern that fails here is not shipped.
+            re.compile(pattern)
+        except (re.error, TypeError) as err:
+            R.add("Values not understood", f"vocab.json search.rewrites `{pattern}`: not a regular expression ({err}); dropped")
+            continue
+        n += 1
+        W.ins("search_rewrite", {"ordinal": n, "pattern": pattern, "replacement": "" if repl is None else str(repl)}, pattern)
+    for role in ("stop", "weak", "filler"):
+        for x in dict.fromkeys(search_words(sv.get(role) or [])):
+            W.ins("search_word", {"word": x, "role": role}, f"{role} {x}")
+    groups = sv.get("groups") or model.vocab.get("group_terms") or {}
+    for term, g in groups.items():
+        t = " ".join(search_words(term))
+        if not isinstance(g, dict) or (g.get("type") not in model.entity_types and g.get("type") not in ("checklist", "guide")):
+            R.add("Values not understood", f"vocab.json search.groups `{term}`: type must be an entity type, `checklist` or `guide`; dropped")
+            continue
+        W.ins("search_group", {"term": t, "label": text_or_none(g.get("label")) or term,
+                               "entity_type": g["type"], "kind": text_or_none(g.get("kind"))}, t)
+
+
 def write_db(model, db):
     W = Writer(db)
     ids = {}
@@ -1621,6 +1738,7 @@ def write_db(model, db):
     for i, d in enumerate(sorted(model.domains), 1):
         W.ins("domain", {"code": d, "label": model.vocab.get("domains", {}).get(d, d.replace("-", " ").capitalize()),
                          "sort_order": i}, d)
+    write_search_vocab(model, W)
     run_id = assign("run", model.runs)
     for k, r in model.runs.items():
         W.ins("research_run", {"run_id": run_id[k], "key": k, "kind": r["kind"], "started_on": r["started_on"],
@@ -1682,7 +1800,8 @@ def write_db(model, db):
         for c, v in cols.items():
             row[c] = ent_id.get(v) if c in ref_cols and v is not None else v
         W.ins(table, row, k)
-    child_keys = {"location_service": ("location", "location_id"), "app_function": ("app", "app_id"),
+    child_keys = {"location_service": ("location", "location_id"), "location_valuable": ("location", "location_id"),
+                  "app_function": ("app", "app_id"),
                   "entity_level": ("entity", "entity_id"), "activity_reward": ("activity", "activity_id"),
                   "setting_option": ("setting", "setting_id"), "setting_recommendation": ("setting", "setting_id"),
                   "control_binding": ("control", "control_id"), "cheat_input": ("cheat", "cheat_id"),
@@ -1697,10 +1816,14 @@ def write_db(model, db):
                 r[f"{table}_id"] = i
         for r in rows:
             row = {col: ent_id[r[fk]]}
-            row.update({c: v for c, v in r.items() if c not in (fk, "claim")})
+            row.update({c: v for c, v in r.items() if c not in (fk, "claim", "item")})
             if table == "setting_recommendation":
                 ck = model.claim_ref(r.get("claim"), f"setting recommendation on `{r[fk]}`")
                 row["claim_id"] = claim_id.get(ck)
+            elif table == "location_valuable":
+                ck = model.claim_ref(r.get("claim"), f"valuable {r['ordinal']} at `{r[fk]}`")
+                row["claim_id"] = claim_id.get(ck)
+                row["item_entity_id"] = ent_id.get(r.get("item")) if r.get("item") else None
             W.ins(table, row, r[fk])
     for (frm, rel, to), ed in model.relations.items():
         if frm not in ent_id or to not in ent_id:

@@ -72,7 +72,7 @@
     ['search', ['/search']],
     ['track', ['/track', '/before', '/catch-up', '/chapter']],
     ['you', ['/me']],
-    ['browse', ['/browse', '/e', '/c', '/topic', '/glossary', '/guides', '/pulse', '/disputes', '/changes', '/patches', '/sources', '/lab', '/about']]
+    ['browse', ['/browse', '/stuck', '/e', '/c', '/topic', '/glossary', '/guides', '/pulse', '/disputes', '/changes', '/patches', '/sources', '/lab', '/about']]
   ];
 
   function navPlace(path) {
@@ -134,6 +134,9 @@
       focusSel = focusSelector(doc.activeElement);
     }
     var y = window.scrollY;
+
+    // Leaving a page settles its ticks: rows ticked there may move next time.
+    if (parsed.path !== current.path && VCA.ui && VCA.ui.clearPins) VCA.ui.clearPins();
 
     var page = resolve(parsed.path, parsed.query);
     current = { path: parsed.path, query: parsed.query, hash: window.location.hash };
@@ -254,11 +257,13 @@
     });
   }
 
-  var systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  // "system" follows the device: light only when the device asks for light,
+  // dark when it asks for dark or states no preference (overseer ruling).
+  var systemLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
   function applyTheme() {
     var t = VCA.profile.get().theme;
-    if (t === 'system') t = systemDark && !systemDark.matches ? 'light' : 'dark';
+    if (t === 'system') t = systemLight && systemLight.matches ? 'light' : 'dark';
     doc.documentElement.setAttribute('data-theme', t);
     doc.documentElement.setAttribute('data-platform', VCA.profile.get().platform);
   }
@@ -366,12 +371,29 @@
   });
 
   // Tick a checklist item. Pressing the state it already has clears it.
+  // The row stays where it is until the reader leaves the page (ui.pin), so a
+  // second quick tap lands on the same row, not the one that moved up. Focus
+  // stays on the control (render restores it), and the toast offers an undo.
+  var TICK_WORDS = { done: 'Ticked as done', missed: 'Marked missed', unsure: 'Marked not sure', open: 'Tick cleared' };
   VCA.act('tick', function (el, ev, d) {
-    if (!d.item) return;
-    var now = VCA.track.state(d.item);
+    var key = d.item && VCA.ui.itemFromToken ? VCA.ui.itemFromToken(d.item) : null;
+    if (!key) return;
+    var now = VCA.track.state(key);
     var want = d.state || 'done';
-    VCA.track.set(d.item, now === want ? 'open' : want);
+    var next = now === want ? 'open' : want;
+    var sel = focusSelector(el);
+    if (VCA.ui.pin) VCA.ui.pin(key, now);
+    VCA.track.set(key, next);
     redrawAfter(el, ev, d);
+    VCA.toast(TICK_WORDS[next] || 'Ticked', {
+      undo: function () {
+        VCA.track.set(key, now);
+        if (VCA.sheet.isOpen() && acts['sheet-redraw']) acts['sheet-redraw'](el, ev, d);
+        else render({ keepScroll: true });
+        var again = sel ? doc.querySelector(sel) : null;
+        if (again) again.focus({ preventScroll: true });
+      }
+    });
   });
 
   VCA.act('star', function (el, ev, d) {
@@ -407,7 +429,13 @@
   VCA.act('copy', function (el, ev, d) {
     var text = d.text || '';
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { VCA.toast('Copied'); }, function () { VCA.toast('Could not copy'); });
+      navigator.clipboard.writeText(text).then(function () {
+        // A backup counts as made only once it is copied (walkthrough D12).
+        if (d.backup) {
+          VCA.profile.markExported();
+        }
+        VCA.toast(d.backup ? 'Copied. Keep it somewhere safe.' : 'Copied');
+      }, function () { VCA.toast('Could not copy. Select the text and copy it by hand.'); });
     } else {
       VCA.toast('Copying is not available here');
     }
@@ -486,10 +514,10 @@
       if (VCA.sheet.isOpen()) VCA.sheet.close(true);
     });
 
-    if (systemDark) {
+    if (systemLight) {
       var onScheme = function () { applyTheme(); };
-      if (systemDark.addEventListener) systemDark.addEventListener('change', onScheme);
-      else if (systemDark.addListener) systemDark.addListener(onScheme);
+      if (systemLight.addEventListener) systemLight.addEventListener('change', onScheme);
+      else if (systemLight.addListener) systemLight.addListener(onScheme);
     }
 
     VCA.profile.onChange(function (state, what) {
@@ -501,6 +529,12 @@
     applyTheme();
     doc.documentElement.setAttribute('data-ready', 'true');
     render({});
+
+    // Build the search index while the reader is idle, so the first search
+    // does not pay for it (about a quarter of a second on a phone-class device).
+    var warm = function () { if (VCA.store && VCA.store.warmSearch) VCA.store.warmSearch(); };
+    if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 4000 });
+    else window.setTimeout(warm, 1500);
   }
 
   VCA.parseHash = parseHash;

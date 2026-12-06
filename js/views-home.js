@@ -52,20 +52,147 @@
     return 'Chapter ' + n;
   }
 
+  // One thing, one row: a row that points at an entry is ticked under the
+  // entry, so the same thing listed in two checklists (Francisco's LMG in the
+  // Chapter 4 list and in Unique weapons) is one tracked item, not two.
+  function tickKeyOf(it) {
+    var ci = store().checklistItem ? store().checklistItem(it.key) : null;
+    return (ci && ci.tickKey) || it.tickKey || it.key;
+  }
+
   // Everything trackable as a missable: checklist items, plus missable
   // entries that no checklist covers yet (ticked under their own key).
+  // De-duplicated by tick identity; the chapter missables lists win, so a
+  // row keeps the wording of the list a reader is most likely to tick.
   function trackedItems() {
-    var out = [], covered = {};
-    store().checklists().forEach(function (cl) {
-      cl.items.forEach(function (it) {
+    var out = [], covered = {}, seen = {};
+    var lists = store().checklists().map(function (cl, i) { return { cl: cl, i: i }; }).sort(function (a, b) {
+      var am = /^missables-/.test(a.cl.key) ? 0 : 1, bm = /^missables-/.test(b.cl.key) ? 0 : 1;
+      return am - bm || a.i - b.i;
+    });
+    lists.forEach(function (x) {
+      x.cl.items.forEach(function (it) {
         if (it.entity) covered[it.entity] = true;
-        if (track().forPlatform(it)) out.push(it);
+        if (!track().forPlatform(it)) return;
+        var k = tickKeyOf(it);
+        if (seen[k]) return;
+        seen[k] = true;
+        out.push(it);
       });
     });
     store().entities().forEach(function (e) {
-      if (e.missable && !covered[e.key]) out.push(entityItem(e));
+      if (e.missable && !covered[e.key] && !seen[e.key]) { seen[e.key] = true; out.push(entityItem(e)); }
     });
     return out;
+  }
+
+  /* ---------- closing points: where tracked things close ---------- */
+
+  // A closing point is a story mission at which tracked things close for
+  // good: every documented point of no return, plus every mission named as an
+  // item's cutoff (the Chapter 3 finale closes most of that chapter's
+  // missables without being flagged a point of no return). In story order.
+  function closingPoints() {
+    var s = store(), by = {}, list = [];
+    function add(m) {
+      if (!m || by[m.key] || orderOf(m) === null) return;
+      by[m.key] = { mission: m, order: orderOf(m), ponr: !!(m.sub && m.sub.isPointOfNoReturn), items: [] };
+      list.push(by[m.key]);
+    }
+    s.cutoffs().forEach(add);
+    trackedItems().forEach(function (it) {
+      if (!it.cutoff) return;
+      var m = s.entity(it.cutoff);
+      add(m);
+      if (m && by[m.key]) by[m.key].items.push(it);
+    });
+    return list.sort(function (a, b) { return a.order - b.order; });
+  }
+
+  function openAt(point) {
+    return point.items.filter(function (it) { return track().state(it.key) === 'open'; });
+  }
+
+  // The closing points still ahead of the reader that matter: a point of no
+  // return always, any other only while something tracked there is open.
+  function closingAhead() {
+    var pr = profile();
+    if (!pr.isSet() || pr.get().stage === 'finished') return [];
+    var at = pr.bookmarkOrder();
+    return closingPoints().filter(function (p) { return p.order > at && (p.ponr || openAt(p).length); });
+  }
+  function nextClosing() { return closingAhead()[0] || null; }
+
+  // How far a closing point is, in story missions, counting it.
+  function missionsUntil(point) {
+    var at = profile().bookmarkOrder();
+    return store().missions().filter(function (m) { var o = orderOf(m); return o > at && o <= point.order; }).length;
+  }
+  function whenPhrase(point) {
+    var k = missionsUntil(point);
+    if (k <= 1) return 'It is your next story mission.';
+    return 'It is ' + k + ' story missions away, counting it' + (point.mission.chapter ? ', in ' + chapterLabel(point.mission.chapter) : '') + '.';
+  }
+
+  // A title that reads whether or not the mission may be named.
+  function closingTitle(point) {
+    var m = point.mission;
+    if (vis().entity(m).open) return 'Before ' + vis().name(m);
+    var ch = m.chapter ? store().missions(m.chapter) : [];
+    var last = ch.length && ch[ch.length - 1].key === m.key;
+    return last ? 'Before the last story mission of Chapter ' + m.chapter : 'Before story mission ' + point.order;
+  }
+
+  /* ---------- the fast way to say where you are ---------- */
+
+  // A move made outside setup can be undone from the page; a move made in
+  // setup is the reader's starting point, not a move (walkthrough P1.2).
+  var lastMove = null;
+  var stepping = false; // the one-at-a-time stepper is in use: keep its fold open
+  function noteMove(text) { lastMove = text || 'Your last move'; }
+  function forgetMove() { lastMove = null; }
+
+  // The missions of one chapter in a single drop-down: "the last story
+  // mission I finished". Options carry story numbers, never keys: a held-back
+  // mission's key would name it. Names come from vis.name; a held-back one is
+  // listed by number.
+  function missionPicker(n, opts) {
+    opts = opts || {};
+    var u = ui(), pr = profile(), p = pr.get();
+    var missions = store().missions(n);
+    if (!missions.length) return u.empty('gap', 'The story missions of this chapter are not documented yet, so your chapter is as exact as it gets.');
+    var at = pr.isSet() ? pr.bookmarkOrder() : 0;
+    var held = 0, chosen = '';
+    var options = missions.map(function (m, i) {
+      var open = vis().entity(m).open;
+      if (!open) held++;
+      var o = orderOf(m);
+      if (pr.isSet() && p.bookmark === m.key) chosen = String(o);
+      var text = (i + 1) + '. ' + (open ? vis().name(m) : 'Story mission ' + o + ' (name held back)');
+      return '<option value="' + esc(o) + '"' + (pr.isSet() && p.bookmark === m.key ? ' selected' : '') + '>' + esc(text) + '</option>';
+    });
+    var id = 'pick-' + n + (opts.id ? '-' + opts.id : '');
+    var startOpt = '<option value=""' + (chosen ? '' : ' selected') + '>' + esc('None yet: I am at the start of Chapter ' + n) + '</option>';
+    var done = missions.filter(function (m) { return orderOf(m) <= at; }).length;
+    return '<form class="stack picker" data-submit="pick-mission" data-chapter="' + esc(n) + '"' + (opts.doneHref ? ' data-done="' + esc(opts.doneHref) + '"' : '') + (opts.bell ? ' data-bell="1"' : '') + '>' +
+      '<label class="stack" for="' + esc(id) + '"><span><b>' + esc('Last story mission you finished in Chapter ' + n) + '</b></span>' +
+      '<span class="muted">' + esc(missions.length + ' story missions, in order. The pause menu’s story list shows the last one you finished.') + '</span></label>' +
+      '<select id="' + esc(id) + '" name="mission">' + startOpt + options.join('') + '</select>' +
+      (held ? '<p class="muted">' + esc(plural(held, 'name is', 'names are') + ' held back by your spoiler setting and listed by number.') + '</p>' : '') +
+      '<div class="cluster"><button type="submit" class="btn btn-primary">' + u.icon('check') + '<span>' + esc(opts.submit || 'Set my place') + '</span></button>' +
+      (opts.extra || '') + '</div>' +
+      (pr.isSet() && p.stage === 'playing' && p.chapter === n ? '<p class="muted">' + esc(done ? plural(done, 'story mission') + ' of this chapter behind you now.' : 'You are at the start of this chapter now.') + '</p>' : '') +
+      '</form>';
+  }
+
+  // Finishing the story lifts the spoiler limit to everything, with an undo
+  // (overseer ruling).
+  function finishStory() {
+    // profile.finish() places the reader at finished and lifts the limit;
+    // undoAdvance() puts back both the place and the limit.
+    var pr = profile();
+    pr.finish();
+    return function undo() { pr.undoAdvance(); };
   }
 
   function entityItem(e) {
@@ -136,10 +263,21 @@
     out += '<div class="cluster">' +
       (open ? u.btn('Yes, done', { act: 'step-yes', data: { mission: current.key }, kind: 'primary', icon: 'check' }) : '') +
       u.btn('Not yet: I am here', { href: opts.doneHref || href('page', ''), kind: 'quiet' }) +
-      (p.canUndo() && done.length ? u.btn('Undo last', { act: 'undo-move', kind: 'ghost' }) : '') +
+      (p.canUndo() && lastMove && done.length ? u.btn('Undo last', { act: 'undo-move', kind: 'ghost' }) : '') +
       '</div>';
     return out;
   }
+
+  // "Be more exact": the picker first (one choice, one tap to save), the
+  // one-at-a-time stepper second for a reader who does not know the name.
+  function exactPlace(n, opts) {
+    opts = opts || {};
+    var u = ui();
+    return missionPicker(n, { doneHref: opts.doneHref, bell: opts.bell, id: opts.id }) +
+      u.fold('Not sure which it was? Go one mission at a time', '<div class="stack">' + missionStepper(n, opts) + '</div>', { open: !!opts.stepOpen || stepping });
+  }
+  VCA.views = VCA.views || {};
+  VCA.views.exactPlace = exactPlace;
 
   VCA.views = VCA.views || {};
   VCA.views.missionStepper = missionStepper;
@@ -147,6 +285,16 @@
   VCA.views.closeChapter = closeChapter;
   VCA.views.chapterLabel = chapterLabel;
   VCA.views.topVisible = topVisible;
+  VCA.views.tickKeyOf = tickKeyOf;
+  VCA.views.closingPoints = closingPoints;
+  VCA.views.closingAhead = closingAhead;
+  VCA.views.nextClosing = nextClosing;
+  VCA.views.openAt = openAt;
+  VCA.views.whenPhrase = whenPhrase;
+  VCA.views.closingTitle = closingTitle;
+  VCA.views.missionPicker = missionPicker;
+  VCA.views.noteMove = noteMove;
+  VCA.views.finishStory = finishStory;
 
   /* ================================================================
      Today (#/)
@@ -169,24 +317,26 @@
     guide('stat-training', 'Stats', 'stat');
     guide('heat-and-profile', 'Wanted', 'warn');
     if (s.checklists().length) links.push(u.btn('Missables', { href: href('page', 'track'), kind: 'ghost', icon: 'track' }));
+    links.push(u.btn('Stuck?', { href: href('page', 'stuck'), kind: 'ghost', icon: 'gap' }));
     return '<nav class="cluster" aria-label="Quick reference">' + links.join('') + '</nav>';
   }
 
+  // Shown only after a move the reader made here (not their setup answers).
   function undoControl() {
-    if (!profile().canUndo()) return '';
-    return '<div class="cluster">' + ui().btn('Undo last move', { act: 'undo-move', kind: 'ghost', icon: 'undo' }) + '</div>';
+    if (!lastMove || !profile().canUndo()) return '';
+    return '<div class="cluster">' + ui().btn('Undo: ' + lastMove, { act: 'undo-move', kind: 'ghost', icon: 'undo' }) + '</div>';
   }
 
-  // The before-you-start guide inline, when it exists.
+  // The before-you-start guide inline, when it exists. The first section is
+  // open; the rest fold, so Today stays short (walkthrough P1.1: 10,040 px).
   function guideInline(g) {
     var u = ui(), out = '';
     var split = vis().split([g], { scope: 'today-guide' });
     if (!split.shown.length) return u.veil(split.held, 'today-guide');
     out += u.sectionHead(g.title, { kicker: 'Before you press start', href: href('guide', g.key), linkLabel: 'Open the guide' });
     if (g.summary) out += '<p class="lede">' + esc(g.summary) + '</p>';
-    g.sections.forEach(function (sec) {
+    g.sections.forEach(function (sec, i) {
       var body = '';
-      if (sec.heading) body += '<h3>' + esc(sec.heading) + '</h3>';
       sec.blocks.forEach(function (b) {
         if (b.kind === 'prose' && b.prose) body += u.prose(b.prose);
         else if (b.kind === 'claim' && b.claim) body += u.claimCard(b.claim, { scope: 'today-guide:' + b.claim });
@@ -196,7 +346,9 @@
           if (cl) body += '<p><a href="' + esc(href('checklist', cl.key)) + '">' + esc(cl.title) + '</a></p>' + u.progress(track().progress(cl));
         }
       });
-      out += section(body);
+      out += i === 0
+        ? section((sec.heading ? '<h3>' + esc(sec.heading) + '</h3>' : '') + body)
+        : u.fold(sec.heading || 'More', '<div class="stack">' + body + '</div>');
     });
     return section(out, 'Before you press start');
   }
@@ -248,92 +400,83 @@
     });
   }
 
+  function spoilerWords(p) {
+    if (p.stage === 'finished' && p.ceiling >= 3) return 'Nothing is held back.';
+    return 'Spoilers up to grade ' + p.ceiling + '.';
+  }
+
   function positionLine(p) {
-    var u = ui(), s;
+    var u = ui(), s, exact = '';
     if (p.stage === 'before') s = esc('You have not started yet.');
     else if (p.stage === 'finished') s = esc('You have finished the story.');
     else {
       var bm = p.bookmark ? store().entity(p.bookmark) : null;
-      s = esc(chapterLabel(p.chapter)) + (bm ? esc(', after ') + u.entityChip(bm) : esc(', at its start')) + '.';
+      if (bm) s = esc(chapterLabel(p.chapter)) + esc(', after ') + u.entityChip(bm) + '.';
+      else {
+        // Choosing a chapter is not the same as being at its start (P3.1).
+        s = esc(chapterLabel(p.chapter) + '. Your last mission is not set, so you count as at the chapter’s start.');
+        exact = ' <a href="' + esc(href('chapter', p.chapter, { exact: 1 })) + '">Set your last mission</a>.';
+      }
     }
-    return '<p class="lede">' + s + ' <span class="muted">' + esc('Spoilers up to grade ' + p.ceiling + '.') + '</span> ' +
+    return '<p class="lede">' + s + exact + ' <span class="muted">' + esc(spoilerWords(p)) + '</span> ' +
       '<a href="' + esc(href('page', 'me')) + '">Change</a></p>';
   }
 
-  function today() {
-    var u = ui(), s = store(), pr = profile(), p = pr.get();
-    if (!pr.isSet()) return frontPage();
-    var ch = pr.chapterNow();
-    if (!(ch >= 1 && ch <= 5)) ch = null; // finished: past every chapter
-    var out = u.pageHead('Today');
-    out += positionLine(p);
-    out += undoControl();
-
-    // The day's figures.
-    var items = trackedItems();
-    var here = items.filter(function (it) {
-      var cc = closeChapter(it);
-      return cc ? cc === ch : it.chapter === ch;
+  function listOpen(cl) {
+    var n = 0, total = 0;
+    cl.items.forEach(function (it) {
+      if (!track().forPlatform(it)) return;
+      total++;
+      if (track().state(it.key) === 'open' && !track().isClosed(it)) n++;
     });
-    var openHere = here.filter(function (it) { return track().state(it.key) === 'open' && !track().isClosed(it); });
-    var at = pr.bookmarkOrder();
-    var cutsAhead = s.cutoffs().filter(function (m) { return orderOf(m) > at; }).length;
+    return { open: n, total: total };
+  }
+
+  function soonWords(point) {
+    var k = missionsUntil(point);
+    return k <= 1 ? 'when your next story mission starts' : 'in ' + k + ' story missions';
+  }
+
+  // Claims about the next few story missions and the next closing point come
+  // first, so Today moves when the reader moves (walkthrough P3.9).
+  function rankedForPosition(claims) {
+    var at = profile().bookmarkOrder(), keys = {};
+    store().missions().filter(function (m) { return orderOf(m) > at; }).slice(0, 3).forEach(function (m) { keys[m.key] = true; });
+    var nc = nextClosing();
+    if (nc) keys[nc.mission.key] = true;
+    var ranked = VCA.rank.now(claims);
+    var ahead = [], rest = [];
+    ranked.forEach(function (c) { (c.entities.some(function (k) { return keys[k]; }) ? ahead : rest).push(c); });
+    return ahead.concat(rest);
+  }
+
+  function editionFigure(p) {
     var changed = changedSince(p);
-    var figs = [];
-    if (p.stage !== 'finished') {
-      figs.push({ number: openHere.length, label: 'missables still open in this chapter', href: href('page', 'track'), accent: true,
-        none: here.length ? 'None left' : 'None documented yet' });
-      figs.push({ number: cutsAhead, label: 'points of no return ahead', href: href('before'), none: 'None ahead' });
-    }
-    if (changed) figs.push({ number: changed.length, label: 'notes changed since your last visit', href: href('page', 'changes'), none: 'Nothing new' });
-    else figs.push({ number: s.meta.counts.claims, label: 'notes in this edition', href: href('page', 'changes') });
-    out += '<div class="figs">' + figs.map(function (f) { return u.figure(f.number, f.label, f); }).join('') + '</div>';
+    if (changed) return { number: changed.length, label: 'notes changed since your last visit', href: href('page', 'changes'), none: 'Nothing new' };
+    return { number: store().meta.counts.claims, label: 'notes in this edition', href: href('page', 'changes') };
+  }
 
-    out += firstRow();
+  function figs(list) {
+    return '<div class="figs">' + list.map(function (f) { return ui().figure(f.number, f.label, f); }).join('') + '</div>';
+  }
 
-    if (p.stage === 'before') out += beforeYouStart('today-essentials');
-
-    // Point of no return in this chapter.
-    var cut = pr.nextCutoff();
-    if (cut && cut.chapter === ch) out += u.ponrPanel(cut, { compact: p.stage === 'before' });
-
-    // Mark done.
-    var next = pr.nextMission();
-    if (next) {
-      out += section(u.sectionHead(p.stage === 'before' ? 'Started playing?' : 'Next story mission', { href: ch ? href('chapter', ch) : null, linkLabel: 'Whole chapter' }) +
-        '<p>' + u.entityChip(next) + '</p>' +
-        '<div class="cluster">' + u.btn(p.stage === 'before' ? 'I finished it' : 'Mark done', { act: 'advance', kind: 'you', icon: 'check' }) + '</div>', 'Next story mission');
-    }
-
-    // What matters where you are.
-    var ranked = VCA.rank.now(s.claims());
-    out += section(u.sectionHead('What matters where you are', { kicker: p.stage === 'finished' ? 'After the story' : chapterLabel(ch || 1),
-        href: ch ? href('chapter', ch) : null, linkLabel: 'Everything in this chapter' }) +
-      u.claimList(topVisible(ranked, 6, 'today-now'), { scope: 'today-now', sort: 'none', limit: 6, dismissable: true,
-        empty: 'Nothing left to flag here. Notes you marked “Got it” can be brought back on You.' }), 'What matters where you are');
-
-    // From the community.
+  // The tail every Today shares: community, changes, guides, saved notes.
+  function todayTail(p, ch, guideFilter) {
+    var u = ui(), s = store(), out = '';
     var comm = s.claims({ community: true }).filter(function (c) { return c.status !== 'debunked'; })
       .sort(function (a, b) { return (b.firstSeen || '').localeCompare(a.firstSeen || '') || (b.heat - a.heat); });
     comm = VCA.rank.now(comm.slice(0, 60), { keepDismissed: true });
     if (comm.length) {
       out += section(u.sectionHead('From the community', { href: href('page', 'pulse'), linkLabel: 'Pulse' }) +
-        u.claimList(topVisible(comm, 3, 'today-community'), { scope: 'today-community', sort: 'none', limit: 3, compact: true }), 'From the community');
+        u.claimList(topVisible(comm, 2, 'today-community'), { scope: 'today-community', sort: 'none', limit: 2, compact: true }), 'From the community');
     }
-
-    // Changed since you last looked.
+    var changed = changedSince(p);
     if (changed && changed.length) {
       var recent = changed.slice().sort(function (a, b) { return (b.lastChecked || '').localeCompare(a.lastChecked || ''); });
       out += section(u.sectionHead('Changed since you last looked', { count: changed.length, href: href('page', 'changes'), linkLabel: 'All changes' }) +
-        u.claimList(topVisible(recent, 4, 'today-changed'), { scope: 'today-changed', sort: 'none', limit: 4, compact: true }), 'Changed since you last looked');
+        u.claimList(topVisible(recent, 3, 'today-changed'), { scope: 'today-changed', sort: 'none', limit: 3, compact: true }), 'Changed since you last looked');
     }
-
-    // Guides for this stage.
-    var guides = s.guides().filter(function (g) {
-      if (p.stage === 'finished') return !g.chapterTo || g.chapterTo >= 5;
-      var c = ch || 1;
-      return (g.chapterFrom || 1) <= c && (g.chapterTo || 5) >= c && g.key !== (p.stage === 'before' ? 'before-you-start' : '');
-    });
+    var guides = s.guides().filter(guideFilter);
     if (guides.length) {
       var gs = vis().split(guides, { scope: 'today-guides' });
       out += section(u.sectionHead('Guides for where you are', { href: href('page', 'guides'), linkLabel: 'All guides' }) +
@@ -341,14 +484,150 @@
           return '<li><a href="' + esc(href('guide', g.key)) + '">' + esc(g.title) + '</a>' + (g.summary ? ' <span class="muted">' + esc(g.summary) + '</span>' : '') + '</li>';
         }).join('') + '</ul>' : '') + u.veil(gs.held, 'today-guides'), 'Guides');
     }
-
-    // Saved notes.
     var stars = track().starred();
     if (stars.length) {
       out += section(u.sectionHead('Saved', { count: stars.length, href: href('page', 'me'), linkLabel: 'Manage' }) +
         u.claimList(stars, { scope: 'today-saved', sort: 'none', limit: 5, compact: true, moreHref: href('page', 'me') }), 'Saved notes');
     }
+    return out;
+  }
 
+  /* ---------- Today for someone who has not started: setup ---------- */
+
+  function todayBefore(p) {
+    var u = ui(), s = store(), pr = profile(), out = '';
+    var bys = s.checklist('before-you-start');
+    var list = [];
+    if (bys) {
+      var r = listOpen(bys);
+      list.push({ number: r.open, label: 'of the ' + r.total + ' things to sort out before you start, still open', href: href('checklist', bys.key), accent: true, none: 'None' });
+    }
+    list.push(editionFigure(p));
+    out += figs(list);
+    out += firstRow();
+    out += beforeYouStart('today-essentials');
+    var next = pr.nextMission();
+    if (next) {
+      out += section(u.sectionHead('Started playing?') +
+        '<p>' + esc('Tell the Almanac once you have played the first story mission, and Today turns to what matters where you are.') + '</p>' +
+        '<p>' + u.entityChip(next) + '</p>' +
+        '<div class="cluster">' + u.btn('I finished it', { act: 'advance', kind: 'you', icon: 'check' }) +
+        u.btn('I am further on', { href: href('page', 'start', { step: 2 }), kind: 'ghost' }) + '</div>', 'Started playing?');
+    }
+    out += todayTail(p, 1, function (g) { return !g.chapterFrom && g.key !== 'before-you-start' && g.audiences.indexOf('beginner') >= 0; });
+    return out;
+  }
+
+  /* ---------- Today for someone playing ---------- */
+
+  function todayPlaying(p, ch) {
+    var u = ui(), s = store(), pr = profile(), out = '';
+    var cl = s.checklist('missables-chapter-' + ch);
+    var nc = nextClosing();
+    var list = [];
+    if (cl) {
+      var r = listOpen(cl);
+      list.push({ number: r.open, label: 'of the ' + r.total + ' on the Chapter ' + ch + ' missables list still open', href: href('checklist', cl.key), accent: true, none: 'None' });
+    } else {
+      list.push({ number: 0, label: 'Chapter ' + ch + ' missables list', none: 'No list yet', href: href('page', 'track') });
+    }
+    if (nc) {
+      var oa = openAt(nc).length;
+      list.push({ number: oa, label: (oa === 1 ? 'thing you have not ticked closes ' : 'things you have not ticked close ') + soonWords(nc), href: href('before'), none: 'Nothing open' });
+    } else {
+      list.push({ number: 0, label: 'closing points ahead of you', href: href('before'), none: 'None documented' });
+    }
+    list.push(editionFigure(p));
+    out += figs(list);
+    out += firstRow();
+
+    if (nc) out += u.ponrPanel(nc.mission, { compact: true, items: nc.items, when: whenPhrase(nc), moreHref: href('before') });
+
+    var next = pr.nextMission();
+    if (next) {
+      out += section(u.sectionHead('Next story mission', { href: href('chapter', ch), linkLabel: 'Whole chapter' }) +
+        '<p>' + u.entityChip(next) + '</p>' +
+        '<div class="cluster">' + u.btn('Mark done', { act: 'advance', kind: 'you', icon: 'check' }) +
+        u.btn('I am further on', { href: href('chapter', ch, { exact: 1 }), kind: 'ghost' }) + '</div>', 'Next story mission');
+    }
+
+    var ranked = rankedForPosition(s.claims());
+    out += section(u.sectionHead('What matters where you are', { kicker: chapterLabel(ch), href: href('chapter', ch), linkLabel: 'Everything in this chapter' }) +
+      u.claimList(topVisible(ranked, 5, 'today-now'), { scope: 'today-now', sort: 'none', limit: 5, dismissable: true,
+        empty: 'Nothing left to flag here. Notes you marked “Got it” can be brought back on You.' }), 'What matters where you are');
+
+    out += todayTail(p, ch, function (g) {
+      return (g.chapterFrom || 1) <= ch && (g.chapterTo || 5) >= ch && g.key !== 'before-you-start';
+    });
+    return out;
+  }
+
+  /* ---------- Today for someone who has finished: what is left ---------- */
+
+  var RECOVERABLE = { 'later-chapter': 1, 'post-story': 1, 'reload-only': 1 };
+
+  function recoveryOf(it) {
+    var e = it.entity ? store().entity(it.entity) : null;
+    return e && e.missable ? e.missable.recovery || 'unknown' : 'unknown';
+  }
+
+  function todayFinished(p) {
+    var u = ui(), s = store(), out = '';
+    var lists = ['hundred-percent', 'trophies', 'collectible-sets', 'unique-weapons'].map(function (k) { return s.checklist(k); }).filter(Boolean);
+    var recover = [], unanswered = 0;
+    trackedItems().forEach(function (it) {
+      var st = track().state(it.key);
+      if (st === 'missed' && RECOVERABLE[recoveryOf(it)]) recover.push(it);
+      else if (st === 'unsure' || (st === 'open' && it.cutoff)) unanswered++;
+    });
+    var list = lists.slice(0, 2).map(function (cl, i) {
+      var r = track().progress(cl);
+      return { number: r.total - r.done, label: 'left of ' + r.total + ' on ' + cl.title, href: href('checklist', cl.key), accent: i === 0, none: 'None left' };
+    });
+    list.push({ number: recover.length, label: 'missed, still recoverable', href: href('page', 'catch-up'), none: 'None marked' });
+    list.push({ number: unanswered, label: 'closed and not answered yet', href: href('page', 'catch-up'), none: 'None' });
+    out += figs(list);
+    out += firstRow();
+
+    out += section(u.sectionHead('What is left', { href: href('page', 'track'), linkLabel: 'All checklists' }) +
+      (lists.length ? lists.map(function (cl) { return u.checklistRow(cl); }).join('') : u.empty('gap', 'The completion checklists are not compiled yet.')), 'What is left');
+
+    out += section(u.sectionHead('Missed, but you can still get it', { count: recover.length || null, href: href('page', 'catch-up'), linkLabel: 'Catch up' }) +
+      (recover.length ? u.checkList(recover, { scope: 'today-recover', foldDone: false })
+        : u.empty('none', unanswered
+          ? 'Nothing is marked missed and recoverable yet. ' + plural(unanswered, 'thing') + ' closed during the story and ' + (unanswered === 1 ? 'is' : 'are') + ' not answered: Catch up lets you answer them in a few taps.'
+          : 'Nothing you marked missed can be recovered.', { action: unanswered ? { label: 'Catch up', href: href('page', 'catch-up'), kind: 'quiet' } : null })), 'Recoverable');
+
+    var credits = s.guide('after-the-credits');
+    if (credits) {
+      var gs = vis().split([credits], { scope: 'today-credits' });
+      if (gs.shown.length) out += section(u.sectionHead('After the credits', { kicker: 'Guide', href: href('guide', credits.key), linkLabel: 'Read' }) +
+        (credits.summary ? '<p>' + esc(credits.summary) + '</p>' : ''), 'After the credits');
+    }
+
+    var post = s.claims().filter(function (c) {
+      return c.domain === 'completion' || c.chapterFrom === 5 || c.audiences.indexOf('completionist') >= 0;
+    });
+    out += section(u.sectionHead('Worth knowing for the clean-up', { kicker: 'After the story' }) +
+      u.claimList(topVisible(VCA.rank.now(post), 4, 'today-post'), { scope: 'today-post', sort: 'none', limit: 4, dismissable: true,
+        empty: 'Nothing left to flag. Notes you marked “Got it” can be brought back on You.' }), 'Worth knowing');
+
+    out += todayTail(p, 5, function (g) { return g.key !== 'after-the-credits' && (g.chapterTo === null || g.chapterTo === undefined || g.chapterTo >= 5) && g.audiences.indexOf('completionist') >= 0; });
+    return out;
+  }
+
+  function today() {
+    var u = ui(), pr = profile(), p = pr.get();
+    if (!pr.isSet()) return frontPage();
+    var out = u.pageHead('Today');
+    out += positionLine(p);
+    out += undoControl();
+    if (p.stage === 'before') out += todayBefore(p);
+    else if (p.stage === 'finished') out += todayFinished(p);
+    else {
+      var ch = pr.chapterNow();
+      out += todayPlaying(p, ch >= 1 && ch <= 5 ? ch : 1);
+    }
     return { title: 'Today', html: page(out) };
   }
 
@@ -356,13 +635,27 @@
      Setup (#/start?step=1..5)
      ================================================================ */
 
-  var STEPS = 5;
+  // Two paths: playing (where, chapter, last mission, spoilers, console) and
+  // the short one for not started, finished or skipped (where, spoilers,
+  // console). Step numbers follow the path the reader is on (P1.2).
+  var SHORT = { 1: 1, 4: 2, 5: 3 };
+
+  function onLongPath() {
+    var pr = profile();
+    return pr.isSet() && pr.get().stage === 'playing';
+  }
+
+  function stepKicker(step) {
+    if (step === 1 && !profile().isSet()) return 'Set your place · step 1';
+    if (onLongPath()) return 'Set your place · step ' + step + ' of 5';
+    return 'Set your place · step ' + (SHORT[step] || step) + ' of 3';
+  }
 
   function stepHref(n, extra) { return href('page', 'start', Object.assign({ step: n }, extra || {})); }
 
   function setupChrome(step, title, lede, body, nav) {
     var u = ui();
-    var head = u.pageHead(title, { kicker: 'Set your place · step ' + step + ' of ' + STEPS, lede: lede });
+    var head = u.pageHead(title, { kicker: stepKicker(step), lede: lede });
     var foot = '<div class="cluster">' +
       (step > 1 ? u.btn('Back', { act: 'back', kind: 'ghost' }) : u.btn('Back to Today', { href: href('page', ''), kind: 'ghost' })) +
       (nav || '') + '</div>';
@@ -379,10 +672,10 @@
     var p = profile().get(), set = profile().isSet();
     var body = '<div class="stack">' +
       choice('I have not started yet', 'setup-stage', { value: 'before' }, set && p.stage === 'before', 'You get the spoiler-free essentials and settings first.') +
-      choice('I am playing', 'setup-stage', { value: 'playing' }, set && p.stage === 'playing', 'Next you pick your chapter.') +
-      choice('I have finished the story', 'setup-stage', { value: 'finished' }, set && p.stage === 'finished', 'Story spoilers stop mattering; what is left to collect comes first.') +
+      choice('I am playing', 'setup-stage', { value: 'playing' }, set && p.stage === 'playing', 'Next you pick your chapter, then the last story mission you finished.') +
+      choice('I have finished the story', 'setup-stage', { value: 'finished' }, set && p.stage === 'finished', 'Nothing is held back any more, and what is left to collect comes first. You can undo it.') +
       '</div>';
-    return setupChrome(1, 'Where are you?', 'Nothing is saved until you choose. Every step can be skipped.', body,
+    return setupChrome(1, 'Where are you?', 'Each answer is kept in this browser as soon as you tap it, and You can change any of it later. Every step can be skipped.', body,
       ui().btn('Skip', { href: stepHref(4), kind: 'ghost' }));
   }
 
@@ -396,7 +689,7 @@
       body += choice(text, 'setup-chapter', { value: n }, chosen === n);
     }
     body += choice('Not sure: start from Chapter 1', 'setup-chapter', { value: 1, unsure: 1 }, false,
-      'The next step asks about each point of no return, so you can find your place.');
+      'The next step lets you pick the last story mission you finished, or go one mission at a time.');
     body += '</div>';
     return setupChrome(2, 'Which chapter are you in?', 'The pause menu shows your chapter. Titles of later chapters stay hidden.', body,
       ui().btn('Skip', { href: stepHref(4), kind: 'ghost' }));
@@ -406,40 +699,19 @@
     var u = ui(), pr = profile(), p = pr.get();
     var ch = +query.ch || (pr.isSet() && p.stage === 'playing' ? p.chapter : 1);
     if (!(ch >= 1 && ch <= 5)) ch = 1;
-    var next = u.btn('Next', { href: stepHref(4), kind: 'primary' });
-
-    if (query.exact) {
-      return setupChrome(3, 'Your last story mission', 'One mission at a time, so nothing ahead of you is named.',
-        missionStepper(ch, { doneHref: stepHref(4) }), next);
-    }
-
-    var cuts = store().cutoffs().filter(function (m) { return m.chapter === ch; });
-    var exact = u.btn('Be more exact', { href: stepHref(3, { ch: ch, exact: 1 }), kind: 'ghost' });
-    if (!cuts.length) {
-      return setupChrome(3, 'Your place in ' + chapterLabel(ch),
-        'This chapter has no recorded point of no return, so the start of the chapter is a good enough place.',
-        '', next + exact);
-    }
-    var at = pr.isSet() ? pr.bookmarkOrder() : 0;
-    var current = null, answered = 0;
-    cuts.forEach(function (m) { if (orderOf(m) <= at) answered++; else if (!current) current = m; });
+    var next = u.btn('Skip: my chapter is enough', { href: stepHref(4), kind: 'ghost' });
     var body = '';
-    if (answered) body += '<p>' + esc('You are past ' + plural(answered, 'point of no return') + ' in this chapter.') + '</p>';
-    if (current && !vis().entity(current).open) {
+    if (pr.isSet() && p.stage === 'playing' && p.chapter !== ch) {
       // Only reachable by a typed address whose chapter differs from the saved
-      // one: ask for the chapter rather than name (or embed) a later mission.
-      body += u.note('info', esc('Choose this chapter first, so its point of no return can be named.')) +
+      // one: ask for the chapter rather than list a chapter the reader is not in.
+      body = u.note('info', esc('Choose this chapter first, so its missions can be listed.')) +
         '<div class="cluster">' + u.btn('Choose your chapter', { href: stepHref(2), kind: 'primary' }) + '</div>';
-    } else if (current) {
-      body += '<h2>' + esc('Have you started ' + vis().name(current) + '?') + '</h2>' +
-        '<p class="muted">' + esc('It is a point of no return: things close for good once it starts.') + '</p>' +
-        '<div class="cluster">' +
-        u.btn('Yes, I have', { act: 'setup-cutoff', data: { mission: current.key }, kind: 'primary', icon: 'check' }) +
-        u.btn('Not yet', { href: stepHref(4), kind: 'quiet' }) + '</div>';
-    } else {
-      body += u.note('info', esc('You are past every point of no return in this chapter.'));
+      return setupChrome(3, 'Your last story mission', null, body, next);
     }
-    return setupChrome(3, 'Your place in ' + chapterLabel(ch), 'Your chapter is enough for most pages. These questions place you more exactly.', body, next + exact);
+    body = exactPlace(ch, { doneHref: stepHref(4), id: 'setup', stepOpen: !!query.exact });
+    return setupChrome(3, 'Your last story mission in ' + chapterLabel(ch),
+      'Pick the last story mission you finished: one choice, saved when you press the button. Points of no return and what closes there follow from it.',
+      body, next);
   }
 
   var GRADES = [
@@ -523,19 +795,11 @@
       return '<option value="' + esc(o[0]) + '"' + (o[0] === stageVal ? ' selected' : '') + (o[0] === '' ? ' disabled' : '') + '>' + esc(o[1]) + '</option>';
     }).join('') + '</select></label>';
     if (pr.isSet() && p.stage === 'playing') {
-      // Only missions already behind the reader, plus the next, are offered by
-      // name; later ones are reached with "Mark done" or "Be more exact".
-      var at = pr.bookmarkOrder(), next = pr.nextMission();
-      var mopts = [['', 'Start of the chapter']];
-      store().missions(p.chapter).forEach(function (m) {
-        if (orderOf(m) <= at) mopts.push([m.key, vis().name(m)]);
-      });
-      out += '<label class="stack"><span>Last story mission finished</span><select data-change="me-mission">' + mopts.map(function (o) {
-        return '<option value="' + esc(o[0]) + '"' + ((o[0] || null) === p.bookmark ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
-      }).join('') + '</select></label>';
-      out += '<div class="cluster">' +
-        (next && next.chapter === p.chapter ? ui().btn('Mark the next one done', { act: 'advance', kind: 'quiet', icon: 'check' }) : '') +
-        ui().btn('Be more exact', { href: href('chapter', p.chapter, { exact: 1 }), kind: 'ghost' }) + '</div>';
+      // Every story mission of the chapter, named as vis allows; a held-back
+      // one is listed by number (walkthrough P3.8: one choice, not 23 taps).
+      var next = pr.nextMission();
+      out += missionPicker(p.chapter, { id: 'me', bell: true,
+        extra: next && next.chapter === p.chapter ? ui().btn('Mark the next one done', { act: 'advance', kind: 'quiet', icon: 'check' }) : '' });
     }
     return out;
   }
@@ -618,7 +882,7 @@
     var nudge = ticks > 10 && (age === null || age > 14);
     out += section(u.sectionHead('Back up and restore') +
       '<p>' + esc('Your progress lives in this browser only' + (pr.isPersisted() ? '' : ', and right now it is not being saved') + '. Clearing site data or switching device loses it.') + '</p>' +
-      '<p>' + esc('Last backup: ' + (p.lastExport ? u.date(p.lastExport, 'long') : 'never') + '.') + '</p>' +
+      '<p>' + esc('Last backup copied: ' + (p.lastExport ? u.date(p.lastExport, 'long') : 'never') + '.') + '</p>' +
       (nudge ? u.note('warn', esc('You have ' + ticks + ' ticks and no recent backup. Making one takes a few seconds.')) : '') +
       '<div class="cluster">' + u.btn('Back up as text', { act: 'me-export', kind: nudge ? 'primary' : 'quiet', icon: 'save' }) + '</div>' +
       '<label class="stack"><span>Restore from text</span><textarea id="me-import-text" rows="3" spellcheck="false" autocomplete="off" placeholder="vca1.…"></textarea></label>' +
@@ -638,33 +902,65 @@
   function rerender() { VCA.rerender({ keepScroll: true }); }
 
   act('setup-stage', function (el, ev, d) {
+    forgetMove();
     if (d.value === 'before') { profile().placeAt({ stage: 'before' }); VCA.go(stepHref(4)); }
-    else if (d.value === 'finished') { profile().placeAt({ stage: 'finished' }); VCA.go(stepHref(4)); }
+    else if (d.value === 'finished') {
+      var undo = finishStory();
+      VCA.toast('Story finished: nothing is held back now', { undo: function () { undo(); rerender(); } });
+      VCA.go(stepHref(4));
+    }
     else VCA.go(stepHref(2));
   });
 
   act('setup-chapter', function (el, ev, d) {
     var n = +d.value;
     if (!(n >= 1 && n <= 5)) return;
+    forgetMove();
     profile().placeAt({ chapter: n });
-    var hasCuts = store().cutoffs().some(function (m) { return m.chapter === n; });
-    VCA.go(hasCuts || d.unsure ? stepHref(3, { ch: n }) : stepHref(4));
+    // Step 3 is always offered: the last mission finished places the reader
+    // far better than the chapter alone, and it can be skipped.
+    VCA.go(stepHref(3, { ch: n }));
   });
 
-  act('setup-cutoff', function (el, ev, d) {
-    if (!d.mission) return;
-    profile().placeAt({ mission: d.mission });
+  // The picker's form: one choice of the last story mission finished.
+  act('pick-mission', function (form) {
+    var sel = form.querySelector('select');
+    var n = +form.getAttribute('data-chapter');
+    if (!sel || !(n >= 1 && n <= 5)) return;
+    var pr = profile(), from = pr.bookmarkOrder(), v = sel.value, target = null;
+    if (v) {
+      target = store().missions(n).filter(function (m) { return String(orderOf(m)) === v; })[0] || null;
+      if (!target) return;
+      pr.placeAt({ mission: target.key });
+    } else {
+      pr.placeAt({ chapter: n });
+    }
+    stepping = false;
+    var done = form.getAttribute('data-done');
+    var text = target ? 'Placed after ' + vis().name(target) : 'Placed at the start of Chapter ' + n;
+    if (done) forgetMove(); else noteMove(text);
+    VCA.toast(text, { undo: function () { pr.undoAdvance(); forgetMove(); rerender(); } });
+    if (done) { VCA.go(done); return; }
     rerender();
+    // Moving forward past places where things close: ask about them.
+    if (form.getAttribute('data-bell') && target && VCA.views.ringBell) {
+      var to = orderOf(target), crossed = [];
+      store().missions().forEach(function (m) { var o = orderOf(m); if (o > from && o <= to) crossed.push(m.key); });
+      if (crossed.length) VCA.views.ringBell(crossed);
+    }
   });
 
   act('step-yes', function (el, ev, d) {
     if (!d.mission) return;
+    stepping = true;
     profile().placeAt({ mission: d.mission });
+    if (VCA.current().path !== '/start') noteMove('Marked done: ' + vis().name(store().entity(d.mission)));
     rerender();
   });
 
   act('undo-move', function () {
     if (profile().undoAdvance()) VCA.toast('Moved back');
+    forgetMove();
     rerender();
   });
 
@@ -696,19 +992,19 @@
   });
 
   act('me-chapter', function (el) {
-    var v = el.value;
-    if (v === 'before' || v === 'finished') profile().placeAt({ stage: v });
-    else if (+v >= 1 && +v <= 5) profile().placeAt({ chapter: +v });
+    var v = el.value, pr = profile();
+    if (v === 'finished') {
+      var undo = finishStory();
+      noteMove('Story finished');
+      VCA.toast('Story finished: nothing is held back now', { undo: function () { undo(); forgetMove(); rerender(); } });
+      rerender();
+      return;
+    }
+    if (v === 'before') pr.placeAt({ stage: v });
+    else if (+v >= 1 && +v <= 5) pr.placeAt({ chapter: +v });
     else return;
-    VCA.toast('Position changed', { undo: function () { profile().undoAdvance(); rerender(); } });
-    rerender();
-  });
-
-  act('me-mission', function (el) {
-    var p = profile().get();
-    if (el.value) profile().placeAt({ mission: el.value });
-    else profile().placeAt({ chapter: p.chapter });
-    VCA.toast('Position changed', { undo: function () { profile().undoAdvance(); rerender(); } });
+    noteMove('Position changed');
+    VCA.toast('Position changed', { undo: function () { pr.undoAdvance(); forgetMove(); rerender(); } });
     rerender();
   });
 
@@ -729,12 +1025,15 @@
 
   act('me-export', function () {
     var u = ui();
-    var text = profile().exportText();
+    // "Last backup" is recorded only when Copy succeeds (app.js "copy" with
+    // data-backup calls profile.markExported()).
+    var pr = profile();
+    var text = pr.exportText();
     VCA.sheet.open({
       title: 'Your backup',
       html: '<div class="stack"><p>' + esc('Copy this text somewhere safe, such as a note or an email to yourself. Paste it into “Restore from text” to get everything back.') + '</p>' +
         '<label class="stack"><span class="sr-only">Backup text</span><textarea readonly rows="5" spellcheck="false">' + esc(text) + '</textarea></label>' +
-        '<div class="cluster">' + u.btn('Copy', { act: 'copy', data: { text: text }, kind: 'primary', icon: 'save' }) +
+        '<div class="cluster">' + u.btn('Copy', { act: 'copy', data: { text: text, backup: 1 }, kind: 'primary', icon: 'save' }) +
         u.btn('Close', { act: 'sheet-close', kind: 'ghost' }) + '</div></div>',
       onClose: rerender
     });
@@ -761,6 +1060,7 @@
 
   act('me-reset-confirm', function () {
     profile().reset();
+    forgetMove();
     VCA.sheet.close();
     VCA.toast('Everything reset');
     VCA.go(href('page', ''));

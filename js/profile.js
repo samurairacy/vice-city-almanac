@@ -27,7 +27,7 @@
     return {
       v: VERSION, set: false, stage: 'playing', chapter: 1, bookmark: null,
       ceiling: 1, horizon: 'next', floor: 'anecdotal', platform: 'ps5',
-      lenses: [], theme: 'dark', ticks: {}, stars: [], dismissed: [],
+      lenses: [], theme: 'system', ticks: {}, stars: [], dismissed: [],
       seenRun: null, lastVisit: null, thisVisit: null, lastExport: null
     };
   }
@@ -162,7 +162,15 @@
   }
 
   function snapshot() {
-    return { stage: state.stage, chapter: state.chapter, bookmark: state.bookmark, set: state.set };
+    return { stage: state.stage, chapter: state.chapter, bookmark: state.bookmark, set: state.set, ceiling: state.ceiling, horizon: state.horizon };
+  }
+
+  // Finishing the story lifts the spoiler limit to everything (overseer
+  // ruling, matching what onboarding promises). The snapshot taken before
+  // the move keeps the old limit, so undoAdvance() puts it back.
+  function liftForFinish() {
+    state.ceiling = 3;
+    state.horizon = 'all';
   }
 
   function placeAfter(mission) {
@@ -180,6 +188,7 @@
     undo = snapshot();
     var before = state.chapter;
     placeAfter(m);
+    if (state.stage === 'finished') liftForFinish();
     save();
     var closes = closingAt(m.key).length > 0 || !!m.sub.isPointOfNoReturn;
     notify({ position: true });
@@ -189,6 +198,7 @@
   function undoAdvance() {
     if (!undo) return false;
     state.stage = undo.stage; state.chapter = undo.chapter; state.bookmark = undo.bookmark; state.set = undo.set;
+    if (undo.ceiling !== undefined) { state.ceiling = undo.ceiling; state.horizon = undo.horizon; }
     undo = null;
     save();
     notify({ position: true });
@@ -202,8 +212,10 @@
       state.set = true; state.stage = 'before'; state.chapter = 1; state.bookmark = null;
     } else if (opts.stage === 'finished') {
       state.set = true; state.stage = 'finished'; state.chapter = 5; state.bookmark = null;
+      liftForFinish();
     } else if (opts.mission) {
       placeAfter(store.entity(opts.mission));
+      if (state.stage === 'finished') liftForFinish();
     } else if (opts.chapter) {
       state.set = true; state.stage = 'playing'; state.chapter = opts.chapter; state.bookmark = null;
     }
@@ -307,8 +319,22 @@
     if (!reason) return { open: true, reason: null, action: false };
     // Instruction before reason: the action may be safe when the claim is not.
     var action = reason === 'spoiler' && !!c.action && (c.actionSpoiler || 0) <= state.ceiling &&
-      (!FLOOR_RANK[c.status] || FLOOR_RANK[c.status] >= FLOOR_RANK[state.floor]);
+      (!FLOOR_RANK[c.status] || FLOOR_RANK[c.status] >= FLOOR_RANK[state.floor]) && actionReadable(c);
     return { open: false, reason: reason, action: action };
+  }
+
+  // An action line that names two things still ahead of the reader would
+  // print as a held line ("One sentence held back…"); a lone stand-in with
+  // nothing else is no instruction either. Such an action is not offered:
+  // the claim is held and counted like any other.
+  var actionCache = { stamp: -1, map: null };
+  function actionReadable(c) {
+    if (actionCache.stamp !== stamp) actionCache = { stamp: stamp, map: Object.create(null) };
+    if (!(c.key in actionCache.map)) {
+      var r = redactInfo(c.action);
+      actionCache.map[c.key] = !r.held && !r.onlyStandIns;
+    }
+    return actionCache.map[c.key];
   }
 
   function visEntity(e, opts) {
@@ -327,19 +353,10 @@
     var e = item.entity ? store.entity(item.entity) : null;
     if (e && !item.labelIsOwn) return visEntity(e, opts);
     if ((item.spoiler || 0) > state.ceiling && !(e && entityPassed(e)) && state.stage !== 'finished') return { open: false, reason: 'spoiler' };
-    return { open: true, reason: null };
-  }
-
-  // A source's headline can give the story away ("How to get the best
-  // ending"). It is shown when the source backs at least one claim the
-  // reader may see; otherwise only the publisher is named.
-  function visSource(s) {
-    if (state.stage === 'finished') return { open: true, reason: null };
-    for (var i = 0; i < s.claims.length; i++) {
-      var c = store.claim(s.claims[i].claim);
-      if (c && (claimGrade(c) <= state.ceiling || claimPassed(c))) return { open: true, reason: null };
-    }
-    return s.claims.length ? { open: false, reason: 'spoiler' } : { open: true, reason: null };
+    // A row with its own label can be shown while the entry it points at is
+    // still held. `link` says whether the row may link to that entry: its
+    // address spells the held name.
+    return { open: true, reason: null, link: !e || visEntity(e, opts).open };
   }
 
   function isClaim(x) { return x && typeof x.text === 'string' && typeof x.status === 'string'; }
@@ -357,18 +374,104 @@
     return { shown: shown, held: held };
   }
 
-  var STAND_INS = {
-    mission: 'A later mission', character: 'A character you have not met', chapter: 'A later chapter',
-    location: 'A place you have not reached', region: 'A region you have not reached',
-    weapon: 'A weapon from later on', vehicle: 'A vehicle from later on', trophy: 'A hidden trophy',
-    collectible: 'A collectible from later on', activity: 'An activity that opens later',
-    faction: 'A group you have not met'
-  };
+  /* ---------- stand-ins: what a held name becomes ---------- */
 
+  // A stand-in says what kind of thing is held and roughly when, and no more
+  // than the reader's own position implies: "a Chapter 4 mission", "the
+  // Chapter 4 point of no return", "a weapon from later in the story". A
+  // chapter number is never a spoiler; a chapter's title is. Each stand-in
+  // carries the forms grammar needs: with its own article (full), after the
+  // writer's own article (bare), possessive, and plural ("X and Y").
+  var KIND = {
+    character: ['character', 'characters', ' you have not met', 'an unmet character\'s', 'character'],
+    faction: ['group', 'groups', ' you have not met', 'an unmet group\'s', 'group|gang|faction|crew'],
+    location: ['place', 'places', ' you have not reached', 'an unreached place\'s', 'place|location'],
+    region: ['region', 'regions', ' you have not reached', 'an unreached region\'s', 'region|area|district'],
+    weapon: ['weapon', 'weapons', null, null, 'weapon|gun'],
+    vehicle: ['vehicle', 'vehicles', null, null, 'vehicle|car'],
+    collectible: ['collectible', 'collectibles', null, null, 'collectible'],
+    item: ['item', 'items', null, null, 'item'],
+    gear: ['tool', 'tools', null, null, 'tool|gear'],
+    activity: ['activity', 'activities', null, null, 'activity'],
+    media: ['title', 'titles', null, null, 'station|show|song|title']
+  };
+  var COUNT_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+
+  function articleFor(phrase) {
+    return /^(?:[aeio]|u(?!ni|s[eu]))/i.test(phrase) && !/^one\b/i.test(phrase) ? 'an' : 'a';
+  }
+
+  // Is this mission the only point of no return in its chapter?
+  function onlyCutoffIn(ch) {
+    return store.missions().filter(function (m) { return m.sub.isPointOfNoReturn && m.chapter === ch; }).length === 1;
+  }
+
+  function makeStandIn(e) {
+    var now = chapterNow();
+    var c = e.type === 'chapter' ? (e.sub.number || e.chapter) : e.chapter;
+    var sameChapter = c && c === now && state.stage === 'playing';
+    var si = { key: e.key, type: e.type, chapter: c || null, proper: false, definite: false };
+    if (e.type === 'chapter') {
+      si.proper = true;
+      si.bare = si.full = 'Chapter ' + c;
+      si.poss = 'Chapter ' + c + '\'s';
+      si.noun = 'chapter'; si.nouns = 'chapters'; si.pre = 'Chapter ' + c; si.post = '';
+      si.heads = 'chapter';
+      si.plural = null;
+      return si;
+    }
+    if (e.type === 'mission') {
+      var when = c ? (sameChapter ? 'later Chapter ' + c : 'Chapter ' + c) : 'later';
+      if (e.sub.isPointOfNoReturn && c) {
+        si.noun = 'point of no return'; si.nouns = 'points of no return';
+        si.definite = onlyCutoffIn(c);
+      } else if (/^(optional|side|stranger)$/.test(e.sub.kind || '')) {
+        si.noun = 'side mission'; si.nouns = 'side missions';
+      } else {
+        si.noun = 'mission'; si.nouns = 'missions';
+      }
+      si.pre = when; si.post = '';
+      si.heads = 'mission|missions|job|heist|side mission|story mission|main mission|point of no return';
+    } else if (e.type === 'trophy') {
+      si.pre = 'hidden'; si.noun = 'trophy'; si.nouns = 'trophies'; si.post = '';
+      si.heads = 'trophy';
+    } else {
+      var k = KIND[e.type] || ['thing', 'things', null, null, 'thing'];
+      si.noun = k[0]; si.nouns = k[1]; si.pre = ''; si.heads = k[4];
+      if (k[2]) { si.post = k[2]; si.possForm = k[3]; }
+      // A chapter behind the reader is named too: the thing is held for its
+      // grade, and "later" would be untrue.
+      else if (c && !sameChapter) si.post = ' from Chapter ' + c;
+      else if (sameChapter) si.post = ' from later in Chapter ' + c;
+      else si.post = ' from later in the story';
+      if (!k[2]) si.possForm = c && !sameChapter ? 'a Chapter ' + c + ' ' + k[0] + '\'s' : 'a later ' + k[0] + '\'s';
+    }
+    si.bare = (si.pre ? si.pre + ' ' : '') + si.noun + si.post;
+    si.full = (si.definite ? 'the' : articleFor(si.bare)) + ' ' + si.bare;
+    si.poss = si.possForm || (si.full + '\'s');
+    si.plural = function (n, either) {
+      var count = COUNT_WORDS[n] || String(n);
+      return (either ? (n === 2 ? 'either of two ' : 'one of ' + count + ' ') : count + ' ') +
+        (si.pre ? si.pre + ' ' : '') + si.nouns + si.post;
+    };
+    return si;
+  }
+
+  function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // The name of a thing, or a stand-in that reads as a name: "A Chapter 4
+  // mission", "The Chapter 4 point of no return", "A hidden trophy".
+  // redact() knows these labels, so "Gone after " + vis.name(m) reads
+  // "Gone after a Chapter 4 mission" once ui.esc has seen the whole string.
+  var nameStandIns = Object.create(null), nameStamp = -1;
   function visName(e, opts) {
     if (!e) return '';
     if (visEntity(e, opts).open) return e.name;
-    return STAND_INS[e.type] || 'Something from later in the story';
+    if (nameStamp !== stamp) { nameStandIns = Object.create(null); nameStamp = stamp; }
+    var si = makeStandIn(e);
+    var label = capFirst(si.full);
+    if (!si.proper && !nameStandIns[label]) { nameStandIns[label] = si; redactor.stamp = -1; }
+    return label;
   }
 
   /* ---------- redaction: names inside prose ---------- */
@@ -376,19 +479,38 @@
   // Veiling a claim or an entry is not enough: the name of a later mission
   // can sit inside the text of something the reader IS allowed to see (a
   // stat's summary, a source's headline, a guide's prose). Every string the
-  // components print goes through redact(), which swaps the names of veiled
-  // entries for neutral stand-ins. One choke point: ui.esc calls this.
-  var INLINE_STAND_INS = {
-    mission: 'a later mission', chapter: 'a later chapter', character: 'someone you have not met',
-    location: 'a place you have not reached', region: 'a region you have not reached',
-    weapon: 'a later weapon', vehicle: 'a later vehicle', trophy: 'a hidden trophy',
-    collectible: 'a later collectible', activity: 'a later activity', faction: 'a group you have not met'
-  };
+  // components print goes through redact(); ui.esc calls it. It swaps each
+  // held name for a stand-in and keeps the sentence readable:
+  //
+  //  - a name is matched whole, never inside a longer word, with or without
+  //    its leading article ("Cartel Heist" for "The Cartel Heist"), in any
+  //    case for names of two words or more ("That's Where The Money Is");
+  //  - a one-word alias is not matched when it is the first half of a longer
+  //    name ("Tommy" in "Tommy Vercetti"), and nothing is matched inside the
+  //    name of something the reader may see ("Ocean Beach Lab");
+  //  - "the Chapter 2 mission X", "the mission 'X'" and "X trophy" become one
+  //    stand-in, not a type word followed by a stand-in;
+  //  - after the writer's own article the stand-in drops its own
+  //    ("a $5,000 item from Chapter 2"), and "a"/"an" is put right;
+  //  - "X's" becomes a possessive stand-in; "X (Chapter 4)" loses the
+  //    repeated chapter; a stand-in that opens a sentence is capitalised;
+  //  - "X and Y" of the same kind becomes "two Chapter 4 missions"; the same
+  //    thing named twice becomes "that mission" the second time;
+  //  - a sentence that would still hold two stand-ins is held back whole and
+  //    replaced by HELD_LINE, so no sentence is left as a row of stand-ins.
+  //
+  // redactInfo(text) says what happened, so a view can show a veil line
+  // instead of a sentence made of stand-ins.
   var REDACT_TYPES = {
     mission: 1, chapter: 1, character: 1, faction: 1, location: 1, region: 1, trophy: 1,
     collectible: 1, weapon: 1, vehicle: 1, activity: 1, media: 1, item: 1, gear: 1
   };
-  var redactor = { stamp: -1, re: null, map: null, names: [] };
+  var HELD_LINE = '(One sentence held back: it names more than one thing still ahead of you.)';
+  var MODIFIERS = '(?:Chapter\\s+\\d+|side|story|main|optional|stranger|final|first|last|next|later|hidden|unique|early|late|free|missable)';
+  var DETERMINER = /(^|[^A-Za-z0-9$])(the|a|an|this|that|its|his|her|their|your|our|my)(\s+(?:\$[\d,.]+[kKmM]?|\d[\d,.]*|[A-Za-z]+-[A-Za-z]+)\s+|\s+)$/i;
+  var ADJUNCT_TYPES = { character: 1, faction: 1, location: 1, region: 1 };
+  var ADJUNCT = /^\s+(?:garage|garages|strand|job|jobs|missions?|side missions?|race|races|house|safehouse|apartment|crew|boat|boatyard|yard|car|trailer|lockup|fence|store|shop|warehouse|bar|club|hideouts?|calls?|requests?|outfit|questline|easter egg|errands?|favou?rs?|safes?|safe codes?|codes?|members?|boss|base|turf|territory|compound|ranch|farm|marina|docks?|headquarters|operations?|stash(?: house)?|deals?|jobs? board)\b/i;
+  var redactor = { stamp: -1, re: null, forms: null, names: [], held: [], protect: null, slugRe: null, openSlugs: [], siCache: null, nameRe: null };
   var revealDepth = 0;
 
   function namesOf(e) {
@@ -396,42 +518,286 @@
     if (e.type === 'chapter') out.push(e.name.replace(/^Chapter\s+\d+\s*[:.\-–—]\s*/i, ''));
     return out.concat(e.aliases || []);
   }
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function wordsOf(n) { return n.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean); }
+  function bareOf(n) { return n.replace(/^(the|a|an)\s+/i, ''); }
 
   function buildRedactor() {
-    var openNames = Object.create(null), veiled = Object.create(null);
+    var openNames = Object.create(null), veiled = Object.create(null), held = [];
     store.entities().forEach(function (e) {
       if (e.isStub) return;
       var isOpen = visEntity(e).open;
       // Concept names ("Cheats", "Switching") are ordinary words; only the
       // names of people, places, story beats and things are redacted in prose.
-      if (!isOpen && !REDACT_TYPES[e.type]) return;
-      namesOf(e).forEach(function (n) {
+      if (!REDACT_TYPES[e.type]) { if (isOpen) namesOf(e).forEach(function (n) { if (n && n.length >= 4) openNames[n.toLowerCase()] = n; }); return; }
+      namesOf(e).forEach(function (n, i) {
         n = (n || '').trim();
         if (n.length < 4) return;
-        if (isOpen) openNames[n] = true;
-        else if (!veiled[n]) veiled[n] = INLINE_STAND_INS[e.type] || 'something from later in the story';
+        if (isOpen) { openNames[n.toLowerCase()] = n; return; }
+        if (!veiled[n.toLowerCase()]) veiled[n.toLowerCase()] = { name: n, entity: e, alias: i > 0 && !(e.type === 'chapter' && i === 1) };
       });
     });
     // A name shared with something the reader may see (a district and a
     // mission with the same name) cannot be told apart in prose: leave it.
-    var names = Object.keys(veiled).filter(function (n) { return !openNames[n] && !/^Chapter\s+\d+$/i.test(n); });
-    names.sort(function (a, b) { return b.length - a.length; });
+    // Chapter numbers alone are not spoilers.
+    Object.keys(veiled).forEach(function (lc) {
+      if (openNames[lc] || /^chapter\s+\d+$/.test(lc)) return;
+      held.push(veiled[lc]);
+    });
+    var forms = Object.create(null);
+    held.forEach(function (h) {
+      var nWords = h.name.split(/\s+/).length;
+      var info = { held: h, multi: nWords >= 2, single: nWords === 1, words: wordsOf(h.name) };
+      forms[h.name.toLowerCase()] = forms[h.name.toLowerCase()] || info;
+      var bare = bareOf(h.name);
+      if (bare !== h.name && bare.split(/\s+/).length >= 2 && !openNames[bare.toLowerCase()] && !forms[bare.toLowerCase()]) {
+        forms[bare.toLowerCase()] = { held: h, multi: true, single: false, words: info.words, bare: true };
+      }
+    });
+    var list = Object.keys(forms).sort(function (a, b) { return b.length - a.length; });
+    // Names the reader may see that contain a held name ("Ocean Beach Lab"
+    // holds "Ocean Beach"): their spans are left alone.
+    var protect = Object.keys(openNames).filter(function (lc) {
+      return list.some(function (f) { return f !== lc && lc.indexOf(f) >= 0; });
+    }).sort(function (a, b) { return b.length - a.length; });
+    var slugs = [];
+    held.forEach(function (h) {
+      var w = wordsOf(bareOf(h.name));
+      if (w.length >= 2) slugs.push(w.map(reEsc).join('(?:[-_+ ]|%20)'));
+    });
+    var labels = Object.keys(nameStandIns);
     redactor.stamp = stamp;
-    redactor.names = names;
-    redactor.map = veiled;
-    redactor.re = names.length
-      ? new RegExp('(^|[^A-Za-z0-9])(' + names.map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ")(?:'s|’s|s)?(?![A-Za-z0-9])", 'g')
-      : null;
+    redactor.held = held;
+    redactor.names = held.map(function (h) { return h.name; });
+    redactor.forms = forms;
+    redactor.siCache = Object.create(null);
+    redactor.re = list.length ? new RegExp('(^|[^A-Za-z0-9])(' + list.map(reEsc).join('|') + ')(?![A-Za-z0-9])', 'gi') : null;
+    redactor.nameRe = labels.length ? new RegExp('(^|[^A-Za-z0-9])(' + labels.map(reEsc).join('|') + ')(?![A-Za-z0-9])', 'g') : null;
+    redactor.protect = protect.length ? new RegExp(protect.map(reEsc).join('|'), 'gi') : null;
+    redactor.slugRe = slugs.length ? new RegExp('(^|[^a-z0-9])(' + slugs.join('|') + ')(?![a-z0-9])', 'i') : null;
+    redactor.openSlugs = protect.map(function (lc) { return wordsOf(lc).join('-'); });
+  }
+
+  function ensure() { if (redactor.stamp !== stamp) buildRedactor(); }
+
+  function standInOf(e) {
+    if (!redactor.siCache[e.key]) redactor.siCache[e.key] = makeStandIn(e);
+    return redactor.siCache[e.key];
+  }
+
+  // Does this match count as the name? (Case and "longer name" rules.)
+  function accepts(text, m, form) {
+    var hit = m[2], start = m.index + m[1].length, end = start + hit.length;
+    // A one-word alias at the front of a longer name ("Tommy Vercetti") is
+    // not this thing. Its own other names ("Tommy Caminos") still count.
+    if (form.single && form.held.alias) {
+      var next = /^\s+([A-Z][A-Za-z]+)/.exec(text.slice(end));
+      if (next && wordsOf(form.held.entity.name).indexOf(next[1].toLowerCase()) < 0 &&
+          !(form.held.entity.aliases || []).some(function (a) { return wordsOf(a).indexOf(next[1].toLowerCase()) >= 0; })) return false;
+    }
+    if (hit === form.held.name || hit === bareOf(form.held.name)) return true;
+    if (form.single) return /^[A-Z]/.test(hit); // "pipework" is a word, not a mission
+    // Two words or more, in any case, as long as it reads as a name: a
+    // capital that is not only there because a sentence starts here.
+    var caps = (hit.match(/[A-Z]/g) || []).length;
+    var atStart = /(^|[.!?:\n]\s*|^\W*)$/.test(text.slice(0, start));
+    return !(caps === 0 || (caps === 1 && atStart && /^[A-Z]/.test(hit)));
+  }
+
+  function sentenceBounds(text) {
+    var out = [], re = /[.!?]["”’')\]]?\s+(?=["“'‘(\[]?[A-Z0-9$])/g, at = 0, m;
+    while ((m = re.exec(text))) { out.push([at, m.index + m[0].length]); at = m.index + m[0].length; }
+    out.push([at, text.length]);
+    return out;
+  }
+
+  function isSentenceStart(out) {
+    return /^[\s"“'‘(\[]*$/.test(out) || /[.!?]["”’')\]]?\s+["“'‘(\[]?$/.test(out) || /\n\s*$/.test(out);
+  }
+
+  // Find every held name in the text, with the span it will replace.
+  function findUnits(text) {
+    var units = [], m, guard = [];
+    if (redactor.protect) {
+      redactor.protect.lastIndex = 0;
+      while ((m = redactor.protect.exec(text))) guard.push([m.index, m.index + m[0].length]);
+    }
+    var inGuard = function (s, e) { return guard.some(function (g) { return s < g[1] && e > g[0]; }); };
+    if (redactor.re) {
+      redactor.re.lastIndex = 0;
+      while ((m = redactor.re.exec(text))) {
+        var form = redactor.forms[m[2].toLowerCase()];
+        var s = m.index + m[1].length, e = s + m[2].length;
+        if (!form || inGuard(s, e) || !accepts(text, m, form)) { redactor.re.lastIndex = s + 1; continue; }
+        units.push({ s: s, e: e, form: form, entity: form.held.entity, si: standInOf(form.held.entity) });
+        redactor.re.lastIndex = e;
+      }
+    }
+    if (redactor.nameRe) {
+      redactor.nameRe.lastIndex = 0;
+      while ((m = redactor.nameRe.exec(text))) {
+        var s2 = m.index + m[1].length, e2 = s2 + m[2].length;
+        if (units.some(function (u) { return s2 < u.e && e2 > u.s; })) continue;
+        var si = nameStandIns[m[2]];
+        units.push({ s: s2, e: e2, si: si, entity: store.entity(si.key), fixed: true, label: m[2] });
+      }
+    }
+    units.sort(function (a, b) { return a.s - b.s; });
+    // Widen each span to take in the words around the name that the stand-in replaces.
+    units.forEach(function (u) {
+      var si = u.si, before = text.slice(0, u.s), after = text.slice(u.e), q;
+      // A stand-in that names its chapter swallows the same chapter said again
+      // after it: "a Chapter 4 side mission in Chapter 4".
+      var sameCh = si.chapter && si.full.indexOf('Chapter ' + si.chapter) >= 0 ?
+        new RegExp('^\\s+(?:in|during)\\s+Chapter\\s+' + si.chapter + '(?![0-9])(?=\\s*[,.;:!?)]|\\s*$)') : null;
+      if (u.fixed) {
+        // A label from vis.name that a view put after a type word: "the mission A Chapter 4 mission".
+        var kindF = new RegExp('(^|[^A-Za-z0-9])((?:(?:the|a|an|this|that)\\s+)?(?:' + MODIFIERS + '\\s+)*(?:' + si.heads + ')\\s+)$', 'i').exec(before);
+        if (kindF) u.s -= kindF[2].length;
+        if (sameCh && (q = sameCh.exec(after))) u.e += q[0].length;
+        u.mode = 'full';
+        return;
+      }
+      // Quotation marks around the name.
+      if (/['"‘“]$/.test(before) && /^['"’”]/.test(after)) { u.s--; u.e++; before = text.slice(0, u.s); after = text.slice(u.e); }
+      // Possessive.
+      if ((q = /^['’]s\b/.exec(after))) { u.poss = true; u.e += q[0].length; after = text.slice(u.e); }
+      // A person, group or place used to name what belongs to it: "X garage",
+      // "X strand" read as "an unmet group's garage".
+      else if (ADJUNCT_TYPES[si.type] && ADJUNCT.test(after)) u.poss = true;
+      // The thing's own kind after the name: "X trophy", "X mission".
+      if (!u.poss && (q = new RegExp('^\\s+(?:' + si.heads + ')\\b', 'i').exec(after)) && !si.proper) { u.e += q[0].length; after = text.slice(u.e); }
+      // A repeated chapter: "X (Chapter 4)".
+      if (si.chapter && (q = new RegExp('^\\s*\\(\\s*Chapter\\s+' + si.chapter + '\\s*\\)').exec(after))) { u.e += q[0].length; }
+      else if (sameCh && (q = sameCh.exec(after))) { u.e += q[0].length; }
+      // "X is the point of no return": the stand-in must not say it twice.
+      if (si.noun === 'point of no return' && /^\s+(?:is|was|marks|acts as)\s+(?:the|its|this chapter's|the chapter's)\s+point of no return\b/i.test(text.slice(u.e))) u.plain = true;
+      // The kind named before it: "the Chapter 2 mission X", "the optional job X".
+      var kind = new RegExp('(^|[^A-Za-z0-9])((?:(?:the|a|an|this|that)\\s+)?(?:' + MODIFIERS + '\\s+)*(?:' + si.heads + ')\\s+)$', 'i').exec(before);
+      if (kind) { u.s -= kind[2].length; u.mode = 'full'; return; }
+      var det = DETERMINER.exec(before);
+      if (det && !si.proper) {
+        u.mode = 'bare';
+        // "a"/"an" directly before: put it right for the stand-in.
+        if (/^an?$/i.test(det[2]) && /^\s+$/.test(det[3])) { u.s -= det[2].length + det[3].length; u.reArticle = det[2]; }
+        return;
+      }
+      if (det && si.proper) { u.s -= det[2].length + det[3].length; }
+      u.mode = 'full';
+    });
+    // Spans that now overlap: keep the first.
+    var kept = [];
+    units.forEach(function (u) { if (!kept.length || u.s >= kept[kept.length - 1].e) kept.push(u); });
+    return kept;
+  }
+
+  function phraseOf(u, repeat) {
+    var si = u.si;
+    if (u.fixed) return si.full;
+    if (u.plain && !repeat && !u.poss) {
+      var pm = si.pre + ' mission';
+      return u.mode === 'bare' ? pm : articleFor(pm) + ' ' + pm;
+    }
+    if (repeat) return (u.mode === 'bare' ? '' : 'that ') + si.noun + (u.poss ? '\'s' : '');
+    if (u.mode === 'bare') {
+      var b = u.poss ? (si.possForm ? si.possForm.replace(/^an? /, '') : si.bare + '\'s') : si.bare;
+      if (u.reArticle) { var a = articleFor(b); return (/^A/.test(u.reArticle) ? capFirst(a) : a) + ' ' + b; }
+      return b;
+    }
+    return u.poss ? si.poss : si.full;
+  }
+
+  function unitKey(u) { return u.fixed ? 'label:' + u.label : u.entity.key; }
+
+  function redactInfo(text) {
+    var info = { text: text, changed: false, standIns: 0, held: 0, sentences: 0, onlyStandIns: false, spans: [] };
+    if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 4) return info;
+    ensure();
+    if (!redactor.re && !redactor.nameRe) return info;
+    var units = findUnits(text);
+    if (!units.length) return info;
+    // A boundary inside a held name ("Spin On This! (Tyrone)") is not one.
+    var bounds = [];
+    sentenceBounds(text).forEach(function (b) {
+      var prev = bounds[bounds.length - 1];
+      if (prev && units.some(function (u) { return u.s < b[0] && u.e >= b[0] - 1; })) prev[1] = b[1];
+      else bounds.push(b.slice());
+    });
+    info.sentences = bounds.length;
+    var out = '', at = 0, firstSeen = Object.create(null);
+    bounds.forEach(function (b) {
+      var inS = units.filter(function (u) { return u.s >= b[0] && u.s < b[1]; });
+      if (!inS.length) return;
+      // Same kind, side by side: "X and Y" → "two Chapter 4 missions".
+      var groups = [];
+      inS.forEach(function (u) {
+        var g = groups[groups.length - 1];
+        var gap = g ? text.slice(g.units[g.units.length - 1].e, u.s) : null;
+        if (g && !u.poss && !u.fixed && !g.units[0].fixed && !u.si.proper && !g.units[0].poss && g.units[0].si.bare === u.si.bare && g.units[0].entity !== u.entity &&
+            /^\s*(?:,\s*(?:and\s+|or\s+)?|,?\s+(?:and|or)\s+)$/.test(gap)) {
+          g.units.push(u);
+          if (/\bor\b/.test(gap)) g.either = true;
+        } else {
+          groups.push({ units: [u], either: false });
+        }
+      });
+      var distinct = Object.create(null), count = 0;
+      groups.forEach(function (g) {
+        if (g.units[0].si.proper) return; // "Chapter 4" reads as ordinary text
+        var k = g.units.map(unitKey).join('+');
+        if (!distinct[k]) { distinct[k] = true; count++; }
+      });
+      if (count >= 2) {
+        // Still two things held in one sentence: hold the sentence.
+        out += text.slice(at, b[0]) + HELD_LINE + (/\s$/.test(text.slice(b[0], b[1])) ? ' ' : '');
+        at = b[1];
+        info.held++;
+        return;
+      }
+      groups.forEach(function (g) {
+        var first = g.units[0], last = g.units[g.units.length - 1], repeat = false;
+        var key = g.units.map(unitKey).join('+');
+        var phrase;
+        if (g.units.length > 1) {
+          phrase = first.si.plural(g.units.length, g.either);
+        } else {
+          var repeat = !!firstSeen[key] && !first.si.proper;
+          phrase = phraseOf(first, repeat);
+        }
+        firstSeen[key] = true;
+        out += text.slice(at, first.s);
+        // "three that group's safe codes" → "three of that group's safe codes"
+        if (repeat && first.poss && /\b(?:\d+|two|three|four|five|six|several|some|all|both|many)\s+$/i.test(out)) phrase = 'of ' + phrase;
+        if (isSentenceStart(out)) phrase = capFirst(phrase);
+        else if (first.fixed && /^(A|An|The) /.test(phrase)) phrase = phrase.charAt(0).toLowerCase() + phrase.slice(1);
+        // `ref` marks a back-reference ("that mission"), not a second stand-in.
+        info.spans.push({ start: out.length, end: out.length + phrase.length, key: key, ref: g.units.length === 1 && !!repeat });
+        out += phrase;
+        at = last.e;
+        info.standIns++;
+      });
+    });
+    out += text.slice(at);
+    // A capitalised stand-in from vis.name that now sits mid-sentence was handled
+    // above; the only thing left to say is whether anything else is left.
+    var rest = out;
+    info.spans.slice().reverse().forEach(function (sp) { rest = rest.slice(0, sp.start) + ' ' + rest.slice(sp.end); });
+    rest = rest.split(HELD_LINE).join(' ');
+    info.onlyStandIns = !/[A-Za-z]{3,}/.test(rest.replace(/\b(the|and|or|of|in|at|to|by|from|after|before|with|for|on|its|this|that|then|gone|done)\b/gi, ' '));
+    info.changed = out !== text;
+    info.text = out;
+    return info;
   }
 
   function redact(text) {
     if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 4) return text;
-    if (redactor.stamp !== stamp) buildRedactor();
-    if (!redactor.re) return text;
-    redactor.re.lastIndex = 0;
-    if (!redactor.re.test(text)) return text;
-    redactor.re.lastIndex = 0;
-    return text.replace(redactor.re, function (_, lead, name) { return lead + redactor.map[name]; });
+    ensure();
+    if (!redactor.re && !redactor.nameRe) return text;
+    redactor.re && (redactor.re.lastIndex = 0);
+    var hit = (redactor.re && redactor.re.test(text));
+    if (!hit && redactor.nameRe) { redactor.nameRe.lastIndex = 0; hit = redactor.nameRe.test(text); }
+    if (!hit) return text;
+    return redactInfo(text).text;
   }
 
   // Render something the reader has chosen to see (a peeked list, an opened
@@ -444,9 +810,63 @@
 
   function veiledNames() {
     if (state.stage === 'finished') return [];
-    if (redactor.stamp !== stamp) buildRedactor();
+    ensure();
     return redactor.names.slice();
   }
+
+  // The held names with what they belong to, for leak hunts.
+  function heldNames() {
+    if (state.stage === 'finished') return [];
+    ensure();
+    return redactor.held.map(function (h) {
+      return { name: h.name, key: h.entity.key, type: h.entity.type, alias: !!h.alias, standIn: standInOf(h.entity).full };
+    });
+  }
+
+  // Names the reader may see that contain a held name ("Ocean Beach Lab").
+  function protectedNames() {
+    if (state.stage === 'finished') return [];
+    ensure();
+    return redactor.protect ? redactor.protect.source.split('|').map(function (s) { return s.replace(/\\(.)/g, '$1'); }) : [];
+  }
+
+  // Does this address or key spell a held name ("cartel-heist")?
+  function spellsHeld(s) {
+    if (state.stage === 'finished' || !s) return false;
+    ensure();
+    if (!redactor.slugRe) return false;
+    var lc = String(s).toLowerCase(), m = redactor.slugRe.exec(lc);
+    if (!m) return false;
+    // Not when the name only appears inside the name of something open.
+    var found = m[2].replace(/(?:[-_+ ]|%20)/g, '-');
+    return !redactor.openSlugs.some(function (o) { return o.indexOf(found) >= 0 && lc.replace(/(?:[-_+ ]|%20)/g, '-').indexOf(o) >= 0; });
+  }
+
+  // A source's headline can give the story away ("How to get the best
+  // ending"). It is shown when the source backs at least one claim the
+  // reader may see; otherwise only the publisher is named. A source whose
+  // address or key spells a held name is held whatever it backs: its link
+  // and its record address would print the name. A headline that names a
+  // held thing is shown with the name redacted (ui.esc does it); `redacted`
+  // says so.
+  function visSource(s) {
+    if (!s) return { open: false, reason: 'spoiler' };
+    if (state.stage === 'finished') return { open: true, reason: null };
+    if (spellsHeld(s.key) || spellsHeld(s.url)) return { open: false, reason: 'spoiler', address: true };
+    var redacted = !!(s.title && redactInfo(s.title).changed);
+    for (var i = 0; i < s.claims.length; i++) {
+      var c = store.claim(s.claims[i].claim);
+      if (c && (claimGrade(c) <= state.ceiling || claimPassed(c))) return { open: true, reason: null, redacted: redacted };
+    }
+    return s.claims.length ? { open: false, reason: 'spoiler' } : { open: true, reason: null, redacted: redacted };
+  }
+
+  // A pattern that finds the stand-ins this file writes, for checks.
+  var STAND_IN_PATTERN = '(?:(?:an?|the|that|two|three|four|five|either of two|one of (?:three|four|five))\\s+)?' +
+    '(?:(?:later\\s+)?Chapter\\s+\\d\\s+(?:side\\s+)?(?:missions?|points? of no return)|later\\s+(?:side\\s+)?missions?|hidden\\s+troph(?:y|ies)|' +
+    '(?:characters?|groups?)\\s+you\\s+have\\s+not\\s+met|(?:places?|regions?)\\s+you\\s+have\\s+not\\s+reached|unmet\\s+(?:character|group)\'s|unreached\\s+(?:place|region)\'s|' +
+    '(?:weapons?|vehicles?|collectibles?|items?|tools?|activit(?:y|ies)|titles?)\\s+from\\s+(?:later\\s+in\\s+the\\s+story|later\\s+in\\s+Chapter\\s+\\d|Chapter\\s+\\d)|' +
+    'later\\s+(?:weapon|vehicle|collectible|item|tool|activity|title)\'s)';
 
   /* ---------- freshness ---------- */
 
@@ -599,9 +1019,9 @@
 
   /* ---------- export and import ---------- */
 
+  // Building the text records nothing: the page calls markExported() once
+  // the copy has actually succeeded.
   function exportText() {
-    state.lastExport = today();
-    save();
     var json = JSON.stringify(state);
     return 'vca' + VERSION + '.' + window.btoa(unescape(encodeURIComponent(json)));
   }
@@ -653,6 +1073,7 @@
     // address is shared with other projects on the same host.
     reset: function () { state = defaults(); state.thisVisit = today(); undo = null; save(); notify({ position: true, reset: true }); },
     exportText: exportText,
+    markExported: function () { state.lastExport = today(); save(); notify({ exported: true }); },
     importText: importText,
     onChange: function (fn) { listeners.push(fn); },
     bookmarkOrder: bookmarkOrder,
@@ -663,12 +1084,25 @@
     undoAdvance: undoAdvance,
     canUndo: function () { return !!undo; },
     placeAt: placeAt,
+    // The reader has finished the story: position and spoiler limit in one
+    // step, undone together by undoAdvance(). Returns the limit it replaced.
+    finish: function () {
+      var was = { ceiling: state.ceiling, horizon: state.horizon };
+      placeAt({ stage: 'finished' });
+      return was;
+    },
     markRunSeen: function (key) { if (state.seenRun !== key) { state.seenRun = key; save(); } },
     options: { stages: STAGES, horizons: HORIZONS, floors: FLOORS, platforms: PLATFORMS, themes: THEMES, lenses: LENSES }
   };
 
   VCA.vis = {
     claim: visClaim,
+    // A row that carries only a claim key (a venue's valuables row): is that
+    // claim shown to this reader? A key that does not resolve is not shown.
+    claimShown: function (key, opts) {
+      var c = key && store.claim(key);
+      return !!c && visClaim(c, opts).open;
+    },
     claimGrade: claimGrade,
     entity: visEntity,
     item: visItem,
@@ -677,6 +1111,12 @@
     name: visName,
     redact: redact,
     reveal: reveal,
+    redactInfo: redactInfo,
+    heldNames: heldNames,
+    protectedNames: protectedNames,
+    spellsHeld: spellsHeld,
+    standInPattern: STAND_IN_PATTERN,
+    heldLine: HELD_LINE,
     veiledNames: veiledNames,
     peek: function (scope) { peeked[scope] = true; },
     unpeek: function (scope) { delete peeked[scope]; },

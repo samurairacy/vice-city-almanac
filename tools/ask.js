@@ -26,6 +26,34 @@
  *   --verbose           list every phrasing that did not pass
  *   --store <file>      load this file in place of js/store.js (to measure
  *                       an earlier search engine against the same questions)
+ *   --judge-pack        also write docs/qa/results/judge-pack-<label>.json:
+ *                       each question at its own position, the page a reader
+ *                       sees for every phrasing (first eight visible results
+ *                       with their full text, what was held and why, and the
+ *                       page's remarks), for judges who do not run anything
+ *   --labels <file>     the judges' labels ({ id, expect, verdict, code }):
+ *                       expect replaces the question's own; a verdict of
+ *                       not-documented passes when the page honestly says so;
+ *                       pass rates are also given by failure code
+ *   --agree <a> <b>     ask nothing: compare two judges' label files (same
+ *                       verdict, an expected key in common, same codes) and
+ *                       list the questions to settle
+ *   --build             run python tools/build.py first, so the export (and
+ *                       a judges' pack) is of data/ as it is now:
+ *                         node tools/ask.js --build --judge-pack --label judges-<date>
+ *   --why               give each page that missed a cause: 1 ranking (found,
+ *                       visible, below third), 2 wording (held, words do not
+ *                       match), 3 unindexed (the words are only in a guide's
+ *                       or checklist's lines), 4 held from this reader,
+ *                       5 not held and the page is noisy; counted in the
+ *                       summary (byCause) and on each result (cause)
+ *   --vocab-usage       ask nothing: for every rewrite, phrase and synonym
+ *                       row in data/vocab.json ("search"), count the bank
+ *                       phrasings and questions it fires on, write
+ *                       docs/qa/results/vocab-usage.json, and list for review
+ *                       the rewrite and phrase rows that fire on one phrasing
+ *                       or fewer (a row should serve readers in general, not
+ *                       rescue one question)
  *
  * A question may carry `expect`: keys (a `*` in a key matches any run of
  * characters, so `location:*-garage` names a family) (claim, entity, guide, dispute or
@@ -59,6 +87,14 @@ function arg(name, dflt) {
   return i >= 0 && i + 1 < argv.length ? argv[i + 1] : dflt;
 }
 const has = (name) => argv.includes(name);
+
+// --build: rebuild the database and js/kb.js from data/ first, so a judges'
+// pack is of the data as it is now (python tools/build.py; stops on failure).
+if (has('--build')) {
+  const py = process.platform === 'win32' ? 'python' : 'python3';
+  const b = require('child_process').spawnSync(py, [path.join(ROOT, 'tools', 'build.py')], { cwd: ROOT, stdio: 'inherit' });
+  if (b.status !== 0) { console.error('ask: tools/build.py failed; nothing asked'); process.exit(1); }
+}
 
 /* ---------- a window without a DOM (as tools/smoke.js) ---------- */
 
@@ -100,7 +136,7 @@ const ctx = vm.createContext(win);
 
 function scriptOrder() {
   const fallback = ['js/kb.js', 'js/store.js', 'js/profile.js', 'js/ui.js', 'js/views-home.js',
-    'js/views-play.js', 'js/views-ref.js', 'js/views-know.js', 'js/lab.js', 'js/app.js'];
+    'js/views-play.js', 'js/views-ref.js', 'js/views-search.js', 'js/views-know.js', 'js/lab.js', 'js/app.js'];
   const index = path.join(ROOT, 'index.html');
   if (!fs.existsSync(index)) return fallback;
   const html = fs.readFileSync(index, 'utf8');
@@ -108,13 +144,26 @@ function scriptOrder() {
   const re = /<script\b[^>]*\bsrc="([^"]+)"/g;
   let m;
   while ((m = re.exec(html))) found.push(m[1].replace(/\?.*$/, ''));
-  return found.length ? found.filter((f) => !/^https?:/.test(f)) : fallback;
+  const list = found.length ? found.filter((f) => !/^https?:/.test(f)) : fallback;
+  // The search page lives in its own script; load it after the views even
+  // before index.html lists it.
+  if (fs.existsSync(path.join(ROOT, 'js', 'views-search.js')) && list.indexOf('js/views-search.js') < 0) {
+    const at = list.indexOf('js/views-ref.js');
+    list.splice(at >= 0 ? at + 1 : Math.max(0, list.length - 2), 0, 'js/views-search.js');
+  }
+  return list;
 }
 
 const storeOverride = arg('--store', null);
 for (const rel of scriptOrder()) {
   const file = rel === 'js/store.js' && storeOverride ? path.resolve(storeOverride) : path.join(ROOT, rel);
-  vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: rel });
+  try {
+    vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: rel });
+  } catch (err) {
+    // Another page's script failing does not stop a search measurement, but
+    // it is said out loud: the gate (tools/smoke.js) is where it must pass.
+    console.error('ask: warning: ' + rel + ' failed to load: ' + err.message);
+  }
 }
 const VCA = win.VCA;
 if (!VCA || !VCA.store || !VCA.store.ready) {
@@ -123,6 +172,38 @@ if (!VCA || !VCA.store || !VCA.store.ready) {
 }
 const { store, profile, vis } = VCA;
 const searchRoute = (VCA._routes || []).find((r) => r.pattern === '/search');
+
+/* ---------- the vocabulary read from data takes effect ---------- */
+
+// Once a search_rewrite table has rows it replaces the rewrites in code, so a
+// loader that misreads it (a '\b' that became a backspace) silently turns
+// every rewrite off. Ask the search, for each rewrite whose pattern is plain
+// words, the pattern itself: its words must not survive as terms. A failure
+// is a warning, which the gate (tools/check.py) counts as a problem.
+function vocabCheck() {
+  if (typeof store.query !== 'function') return { checked: 0, failed: [] }; // an older engine (--store)
+  const kbT = (win.VCA_KB && win.VCA_KB.tables) || {};
+  const t = kbT.search_rewrite;
+  if (!t || !t.rows || !t.rows.length) return { checked: 0, failed: [] };
+  const ci = t.cols.indexOf('pattern'), ri = t.cols.indexOf('replacement');
+  const failed = [];
+  let checked = 0;
+  t.rows.forEach((row) => {
+    const pat = String(row[ci] || ''), rep = String(row[ri] == null ? ' ' : row[ri]);
+    if (!/^[a-z0-9]+( [a-z0-9]+)*$/.test(pat)) return; // only plain words can be asked as they are
+    const pw = pat.split(' '), rw = rep.toLowerCase().split(/\s+/).filter(Boolean);
+    if (pw.some((w) => rw.indexOf(w) >= 0)) return;    // the replacement keeps a word: nothing to tell apart
+    checked++;
+    const terms = store.query(pat).terms.map((x) => x.word).join(' ').split(' ');
+    if (pw.some((w) => terms.indexOf(w) >= 0)) failed.push(pat + ' → ' + rep.trim());
+  });
+  if (!checked) failed.push('(no rewrite in the table is plain words, so none could be tested)');
+  return { checked, failed };
+}
+{
+  const vc = vocabCheck();
+  vc.failed.forEach((f) => console.error('ask: warning: vocabulary rewrite from data/vocab.json did not fire: ' + f));
+}
 
 /* ---------- questions ---------- */
 
@@ -150,6 +231,104 @@ function loadBank() {
     list.forEach((q) => { if (q && q.question) out.push(Object.assign({ _file: path.relative(ROOT, f).replace(/\\/g, '/') }, q)); });
   });
   return { source: path.relative(ROOT, target).replace(/\\/g, '/'), questions: out };
+}
+
+/* ---------- judges' labels, read back ---------- */
+
+// A labels file: an array, or { questions: [...] } / { labels: [...] }, of
+//   { id, expect: [keys], verdict, code, note }
+// expect replaces the question's own. verdict is the judges' word for the
+// answer the Almanac should give; 'not-documented' (or 'nothing-held',
+// 'unknown') means the honest answer is "nothing documented yet", which
+// passes when the page shows nothing or says plainly that nothing it can
+// show mentions the question's words. code is the failure code the judges
+// gave (R L V C Q P X), used to group pass rates.
+const HONEST_EMPTY = new Set(['not-documented', 'nothing-held', 'unknown', 'not-known', 'none']);
+
+function applyLabels(questions, file) {
+  const data = JSON.parse(fs.readFileSync(path.resolve(ROOT, file), 'utf8'));
+  const list = Array.isArray(data) ? data : (data.questions || data.labels || []);
+  const byId = new Map(list.filter((l) => l && l.id).map((l) => [l.id, l]));
+  let used = 0;
+  questions.forEach((q) => {
+    const l = byId.get(q.id);
+    if (!l) return;
+    used++;
+    // The judges' expect replaces the question's own, even when it is empty
+    // (an empty one says nothing in the data answers it).
+    if (Array.isArray(l.expect)) q.expect = l.expect.length ? l.expect : null;
+    else if (typeof l.expect === 'string') q.expect = l.expect ? [l.expect] : null;
+    q.labelled = true;
+    q.verdict = l.verdict || null;
+    q.code = l.code || (Array.isArray(l.codes) ? l.codes.join('') : null);
+    q.wantsEmpty = !!(l.verdict && HONEST_EMPTY.has(String(l.verdict).toLowerCase()) && !(q.expect && q.expect.length));
+  });
+  return { labelled: used, unknown: list.length - used };
+}
+
+/* ---------- the page as a reader sees it (for judges) ---------- */
+
+function plainText(html) {
+  return decode(String(html || '').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+// What the page says about the search itself: corrections, closest-match
+// notes, the words searched for, empty and held messages, the answer block.
+function pageRemarks(html) {
+  const out = [];
+  const re = /<p class="search-(fix|note|terms)[^"]*">([\s\S]*?)<\/p>/g;
+  let m;
+  while ((m = re.exec(html))) out.push(plainText(m[2]));
+  const em = /<div class="empty"[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>/g;
+  while ((m = em.exec(html))) out.push(plainText(m[1]));
+  if (/Best match/.test(html)) out.push('[answer block: Best match]');
+  else if (/Closest match/.test(html)) out.push('[answer block: Closest match]');
+  return out;
+}
+
+// The full text a result shows, through the same redaction as the page.
+function fullText(hit) {
+  const red = (s) => (vis.redact ? vis.redact(String(s || '')) : String(s || ''));
+  const s = seen(hit);
+  if (!s.shown) return null;
+  if (hit.kind === 'claim') {
+    const c = store.claim(hit.key);
+    if (s.partial) return { text: s.text, status: c.status };
+    return { text: red(c.text), detail: c.detail ? red(c.detail) : undefined, action: c.action ? red(c.action) : undefined, status: c.status, claimKind: c.kind };
+  }
+  if (hit.kind === 'entity') {
+    const e = store.entity(hit.key);
+    return { text: e.name + (e.summary ? ' — ' + red(e.summary) : ''), type: e.type };
+  }
+  if (hit.kind === 'guide' || hit.kind === 'checklist') {
+    const g = hit.kind === 'guide' ? store.guide(hit.key) : store.checklist(hit.key);
+    return { text: red(g.title) + (g.summary ? ' — ' + red(g.summary) : '') };
+  }
+  if (hit.kind === 'source') {
+    const src = store.source(hit.key);
+    return { text: red(src.title) + (src.publisher ? ' (' + src.publisher + ')' : '') };
+  }
+  return { text: s.text };
+}
+
+function judgePage(hits, meta, html) {
+  const results = [], held = { total: 0, byReason: {}, first: [] };
+  let rank = 0;
+  hits.forEach((h, i) => {
+    const s = seen(h);
+    if (s.shown) {
+      rank++;
+      if (rank <= 8) results.push(Object.assign({ rank, kind: h.kind, key: h.key, inGroup: h.group ? true : undefined }, fullText(h)));
+    } else {
+      held.total++;
+      held.byReason[s.reason || 'unknown'] = (held.byReason[s.reason || 'unknown'] || 0) + 1;
+      if (i < 20 && held.first.length < 10) held.first.push({ kind: h.kind, key: h.key, reason: s.reason || null });
+    }
+  });
+  return {
+    group: meta && meta.group ? meta.group : undefined, place: meta && meta.place ? meta.place : undefined,
+    remarks: html ? pageRemarks(html) : [], results, held, total: hits.length
+  };
 }
 
 /* ---------- reader positions ---------- */
@@ -239,35 +418,140 @@ function decode(html) {
 }
 function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
-function leaksIn(html, typed) {
-  if (!vis.veiledNames) return [];
-  const names = vis.veiledNames();
-  // The reader's own words go back into the field and the headline as typed;
-  // a name the reader typed is not a leak. Strip every occurrence of the
-  // typed text before hunting.
-  let hay = decode(html);
-  if (typed) hay = hay.split(typed).join(' ');
-  const typedLc = String(typed || '').toLowerCase();
+/* The leak hunt below is a copy of the one in tools/smoke.js; keep them in step.
+ *
+ * What the visibility rule holds from this reader must not reach the page in
+ * any form. For every reader position the hunt fails on:
+ *   - a held name in the page's text or attributes: names of two words or
+ *     more in any case (as long as a capital shows it is a name), with or
+ *     without a leading article ("Cartel Heist" for "The Cartel Heist");
+ *     one-word names with their capital;
+ *   - a held name spelled into any address or key in an attribute
+ *     ("#/c/economy.rainy-day-fund", "…/cartel-heist-vault…");
+ * and, in every string the redactor rewrote:
+ *   - a sentence that begins with a lower-case stand-in;
+ *   - a sentence holding two stand-ins;
+ *   - a stand-in directly after a type word ("mission a later mission").
+ * Names inside the name of something the reader may see ("Ocean Beach" in
+ * "Ocean Beach Lab") and a one-word alias at the front of a longer name
+ * ("Tommy" in "Tommy Vercetti") are not the held thing.
+ */
+function huntSetup(VCA) {
+  const vis = VCA.vis, store = VCA.store;
+  const held = vis.heldNames ? vis.heldNames() : vis.veiledNames().map((n) => ({ name: n, key: n, alias: false }));
+  const prot = (vis.protectedNames ? vis.protectedNames() : []).map((p) => p.toLowerCase());
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const words = (n) => n.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const hunters = held.map((h) => {
+    const bare = h.name.replace(/^(the|a|an)\s+/i, '');
+    const multi = bare.split(/\s+/).length >= 2;
+    const alts = [reEsc(h.name)];
+    if (bare !== h.name && multi) alts.push(reEsc(bare));
+    const w = words(bare);
+    const e = store.entity(h.key);
+    const own = e ? [e.name].concat(e.aliases || []).map(words).reduce((a, b) => a.concat(b), []) : w;
+    return {
+      h, multi: h.name.split(/\s+/).length >= 2, exact: [h.name, bare],
+      re: new RegExp('(^|[^A-Za-z0-9])(' + alts.join('|') + ')(?![A-Za-z0-9])', 'gi'),
+      slug: w.length >= 2 ? new RegExp('(^|[^a-z0-9])' + w.map(reEsc).join('(?:[-_+ ]|%20)') + '(?![a-z0-9])') : null,
+      slugText: w.join('-'), own
+    };
+  });
+  const protRe = prot.length ? new RegExp(prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|'), 'gi') : null;
+  const protSlugs = prot.map((p) => words(p).join('-'));
+  return { hunters, protRe, protSlugs };
+}
+
+function huntDecode(html) {
+  return html.replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
+
+// → [{ kind: 'text'|'address', name, key, at }]
+function huntPage(hs, html, title, typed) {
   const out = [];
-  const lcHay = hay.toLowerCase();
-  names.forEach((n) => {
-    if (typedLc && typedLc.indexOf(n.toLowerCase()) >= 0) return;
-    if (hay.indexOf(n) >= 0 && new RegExp('(^|[^A-Za-z0-9])' + escapeRe(n) + '(?![A-Za-z0-9])').test(hay)) { out.push(n); return; }
-    // The name without its article ("Cartel Heist" for "The Cartel Heist"),
-    // when what is left is two words or more.
-    const bare = n.replace(/^(the|a|an)\s+/i, '');
-    if (bare !== n && bare.split(/\s+/).length >= 2 && (!typedLc || typedLc.indexOf(bare.toLowerCase()) < 0) &&
-        new RegExp('(^|[^A-Za-z0-9])' + escapeRe(bare) + '(?![A-Za-z0-9])').test(hay)) { out.push(n + ' (as "' + bare + '")'); return; }
-    // The name spelled as an address ("cartel_heist", "cartel-heist") in a
-    // link: two words or more, so single common words are not flagged.
-    const words = bare.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
-    if (words.length >= 2 && (!typedLc || typedLc.indexOf(words.join(' ')) < 0)) {
-      const slug = new RegExp('(^|[^a-z0-9])' + words.map(escapeRe).join('[-_]') + '(?![a-z0-9])');
-      const hrefs = lcHay.match(/href="[^"]*"/g) || [];
-      if (hrefs.some((h) => slug.test(h))) out.push(n + ' (in an address)');
+  const typedLc = String(typed || '').toLowerCase();
+  let hay = huntDecode(String(html || '')) + '\n' + String(title || '');
+  if (typed) hay = hay.split(typed).join(' ');
+  if (hs.protRe) hay = hay.replace(hs.protRe, ' ');
+  const addrs = [];
+  String(html || '').replace(/\s(?:href|src|action|id|data-[a-z-]+)="([^"]*)"/gi, (m, v) => { addrs.push(huntDecode(v).toLowerCase()); return m; });
+  hs.hunters.forEach((x) => {
+    if (typedLc && x.exact.some((n) => typedLc.indexOf(n.toLowerCase()) >= 0)) return;
+    x.re.lastIndex = 0;
+    let m;
+    while ((m = x.re.exec(hay))) {
+      const hit = m[2], start = m.index + m[1].length, after = hay.slice(start + hit.length);
+      let isName;
+      if (x.exact.indexOf(hit) >= 0) isName = true;
+      else if (!x.multi) isName = /^[A-Z]/.test(hit);
+      else {
+        const caps = (hit.match(/[A-Z]/g) || []).length;
+        const atStart = /(^|[.!?:\n>"]\s*)$/.test(hay.slice(0, start));
+        isName = !(caps === 0 || (caps === 1 && atStart && /^[A-Z]/.test(hit)));
+      }
+      if (isName && !x.multi && x.h.alias) {
+        const next = /^\s+([A-Z][A-Za-z]+)/.exec(after);
+        if (next && x.own.indexOf(next[1].toLowerCase()) < 0) isName = false;
+      }
+      if (isName) {
+        out.push({ kind: 'text', name: x.h.name, key: x.h.key, at: '…' + hay.slice(Math.max(0, start - 50), start + hit.length + 30).replace(/\s+/g, ' ') + '…' });
+        break;
+      }
+    }
+    if (x.slug && !(typedLc && typedLc.indexOf(x.slugText.replace(/-/g, ' ')) >= 0)) {
+      const a = addrs.find((v) => x.slug.test(v) && !hs.protSlugs.some((p) => p.indexOf(x.slugText) >= 0 && v.indexOf(p) >= 0));
+      if (a) out.push({ kind: 'address', name: x.h.name, key: x.h.key, at: a });
     }
   });
   return out;
+}
+
+// Checks one string the redactor rewrote. → [{ kind, at }]
+const HUNT_TYPE_WORD = /\b(missions?|troph(?:y|ies)|weapons?|vehicles?|characters?|chapters?|places?|activit(?:y|ies)|items?|tools?|collectibles?|groups?|regions?|jobs?|heists?|strands?)\s+['"‘“]?$/i;
+function huntRedacted(info) {
+  const out = [];
+  if (!info || !info.spans || !info.spans.length) return out;
+  const text = info.text;
+  const bounds = [0];
+  const re = /[.!?]["”’')\]]?\s+(?=["“'‘(\[]?[A-Z0-9$])/g;
+  let m;
+  while ((m = re.exec(text))) bounds.push(m.index + m[0].length);
+  const sentenceOf = (i) => { let s = 0; bounds.forEach((b, k) => { if (b <= i) s = k; }); return s; };
+  const per = {};
+  info.spans.forEach((sp) => {
+    if (sp.ref) return; // "that mission": a back-reference, not a stand-in
+    const s = sentenceOf(sp.start);
+    per[s] = (per[s] || 0) + 1;
+    const lead = text.slice(bounds[s], sp.start);
+    const word = text.slice(sp.start, sp.end);
+    if (/^[\s"“'‘(\[]*$/.test(lead) && /^[a-z]/.test(word)) out.push({ kind: 'lower-case stand-in opens a sentence', at: text });
+    if (HUNT_TYPE_WORD.test(text.slice(0, sp.start))) out.push({ kind: 'stand-in after a type word', at: text });
+  });
+  Object.keys(per).forEach((s) => { if (per[s] >= 2) out.push({ kind: 'two stand-ins in one sentence', at: text }); });
+  return out;
+}
+
+// Every string the search page prints passes through vis.redact (ui.esc
+// calls it); while a page is hunted, what the redactor rewrote is checked.
+let wordingSink = null;
+const realRedact = vis.redact;
+vis.redact = function (text) {
+  const out = realRedact(text);
+  if (wordingSink && out !== text && vis.redactInfo) {
+    huntRedacted(vis.redactInfo(text)).forEach((f) => {
+      const s = 'wording: ' + f.kind + ': "' + f.at.slice(0, 120) + '"';
+      if (wordingSink.indexOf(s) < 0) wordingSink.push(s);
+    });
+  }
+  return out;
+};
+
+let huntCache = { key: null, hs: null };
+function leaksIn(html, typed) {
+  const p = profile.get();
+  const key = [p.stage, p.chapter, p.bookmark, p.ceiling, p.horizon, p.floor].join('|');
+  if (huntCache.key !== key) huntCache = { key, hs: huntSetup(VCA) };
+  return huntPage(huntCache.hs, html, '', typed).map((f) => f.kind === 'address' ? f.name + ' (in an address: ' + f.at + ')' : f.name);
 }
 
 /* ---------- run ---------- */
@@ -279,12 +563,38 @@ function runSearch(q) {
   let hits, meta = null;
   if (typeof store.query === 'function') {
     const r = store.query(q);
-    hits = r.hits;
-    meta = { mode: r.mode || null, missing: r.missing || [], corrected: r.corrected || [], expanded: r.expanded || [], ignored: r.ignored || [] };
-  } else {
-    hits = store.search(q);
+    const ms = now() - t0;
+    hits = pageOrder(r);
+    meta = {
+      mode: r.mode || null, missing: r.missing || [], corrected: r.corrected || [], expanded: r.expanded || [], ignored: r.ignored || [],
+      group: r.group ? { term: r.group.term, label: r.group.label, members: r.group.keys.length } : null, place: r.place || null
+    };
+    return { hits, meta, ms };
   }
+  hits = store.search(q);
   return { hits, meta, ms: now() - t0 };
+}
+
+// The order a reader meets results on the page: a named group's members
+// first (the first twelve the reader can see, the held ones counted), then
+// the other results without repeating a member.
+const GROUP_SHOWN = 12;
+function pageOrder(r) {
+  if (!r.group || !r.group.members) return r.hits;
+  const out = [], inGroup = new Set();
+  r.group.members.forEach((m) => inGroup.add(m.kind + ' ' + m.key));
+  // A count question shows its best match above the group.
+  if (r.group.afterBest) {
+    const lead = r.hits.find((h) => !inGroup.has(h.kind + ' ' + h.key) && h.kind !== 'source' && h.kind !== 'dispute' && seen(h).shown);
+    if (lead) out.push(lead);
+  }
+  let shown = 0;
+  r.group.members.forEach((m) => {
+    inGroup.add(m.kind + ' ' + m.key);
+    const h = { kind: m.kind, key: m.key, score: 0, group: String(r.group.label).toLowerCase() };
+    if (seen(h).shown) { if (shown < GROUP_SHOWN) { out.push(h); shown++; } } else out.push(h);
+  });
+  return out.concat(r.hits.filter((h) => !inGroup.has(h.kind + ' ' + h.key) && out.indexOf(h) < 0));
 }
 
 function classify(q, hits) {
@@ -295,7 +605,8 @@ function classify(q, hits) {
   hits.forEach((h, i) => {
     const s = seen(h);
     if (s.shown) { visibleRank++; anyShown = true; }
-    const isExpected = expect.some((k) => k === h.key ||
+    // 'group:<label>' accepts any member of that group shown as the list.
+    const isExpected = expect.some((k) => k === h.key || (h.group && k === 'group:' + h.group) ||
       (k.indexOf('*') >= 0 && new RegExp('^' + k.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$').test(h.key)));
     if (isExpected && s.shown && firstVisible === null) firstVisible = visibleRank;
     if (isExpected && !s.shown) anyVeiledExpected = true;
@@ -321,23 +632,257 @@ function classify(q, hits) {
   return { outcome, rows, total: hits.length, visible: visibleRank, answerRank: firstVisible };
 }
 
+/* ---------- the D-040 numbers, from the judges' labels ---------- */
+
+// The targets of decision D-040 (docs/qa/README.md), measured on labelled
+// questions at the positions asked (the judges' numbers are at each
+// question's own position: run with --positions own, the default):
+//   findable     an answer the judges list is in the first three results the
+//                reader sees: main phrasing (target 95%), variants (85%), and
+//                the share of questions whose every variant finds it
+//   withheld     pages where every listed answer is held back from the reader
+//                (the judges' code V says which of those are wrong)
+//   shownAhead   search pages that print a name the reader may not see
+//   answerable   questions the judges say the data answers, wholly or in part,
+//                or records as unknown (target 80%)
+//   honestEmpty  for the rest, pages that say "nothing documented" rather than
+//                showing near misses
+const ANSWERABLE = new Set(['answered', 'partial', 'answered-nobody-knows', 'nobody-knows']);
+function codesOf(q) {
+  const c = q.code;
+  if (!c || c === '-') return [];
+  return Array.from(new Set((Array.isArray(c) ? c.join('') : String(c)).toUpperCase().replace(/[^RLVCQPX]/g, '').split('')));
+}
+function d040(results, questions, leaks, posArg) {
+  const labelled = questions.filter((q) => q.labelled);
+  const qById = new Map(labelled.map((q) => [q.id, q]));
+  const rows = results.filter((r) => qById.has(r.id));
+  const pct = (a, b) => (b ? Math.round(1000 * a / b) / 10 : null);
+  function block(list, qs) {
+    const withAns = list.filter((r) => r.expect && r.expect.length);
+    const main = withAns.filter((r) => !r.variant), vars = withAns.filter((r) => r.variant);
+    const groups = new Map();
+    vars.forEach((r) => { const k = r.id + '|' + r.position; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+    const every = Array.from(groups.values()).filter((g) => g.every((r) => r.outcome === 'top3')).length;
+    const empties = list.filter((r) => r.wantsEmpty);
+    const ans = qs.filter((q) => ANSWERABLE.has(String(q.verdict || '').toLowerCase()));
+    return {
+      questions: qs.length,
+      findableMain: { pass: main.filter((r) => r.outcome === 'top3').length, of: main.length, pct: pct(main.filter((r) => r.outcome === 'top3').length, main.length), target: 95 },
+      findableVariants: { pass: vars.filter((r) => r.outcome === 'top3').length, of: vars.length, pct: pct(vars.filter((r) => r.outcome === 'top3').length, vars.length), target: 85 },
+      everyVariant: { pass: every, of: groups.size, pct: pct(every, groups.size) },
+      withheld: { pages: withAns.filter((r) => r.outcome === 'veiled').length, mainPages: main.filter((r) => r.outcome === 'veiled').length,
+        judgedWrong: qs.filter((q) => codesOf(q).indexOf('V') >= 0).map((q) => q.id), target: 0 },
+      answerable: { yes: ans.length, of: qs.length, pct: pct(ans.length, qs.length), target: 80,
+        verdicts: qs.reduce((m, q) => { const v = String(q.verdict || '-'); m[v] = (m[v] || 0) + 1; return m; }, {}) },
+      honestEmpty: { honest: empties.filter((r) => r.outcome === 'honest').length, of: empties.length }
+    };
+  }
+  const out = Object.assign({ positions: posArg }, block(rows, labelled));
+  out.shownAhead = { pages: leaks.length, target: 0 };
+  out.byPersona = {};
+  Array.from(new Set(labelled.map((q) => q.persona || '-'))).sort().forEach((p) => {
+    out.byPersona[p] = block(rows.filter((r) => (r.persona || '-') === p), labelled.filter((q) => (q.persona || '-') === p));
+  });
+  out.byCode = {};
+  'RLVCQPX'.split('').forEach((c) => {
+    const qs = labelled.filter((q) => codesOf(q).indexOf(c) >= 0);
+    if (qs.length) out.byCode[c] = block(rows.filter((r) => codesOf(qById.get(r.id)).indexOf(c) >= 0), qs);
+  });
+  return out;
+}
+
+function printD040(d) {
+  const f = (x) => (x.pct === null ? '  -  ' : String(x.pct).padStart(5) + '%') + ' (' + x.pass + '/' + x.of + ')';
+  console.log('D-040, from the judges\' labels (' + d.questions + ' questions, positions: ' + d.positions + '):');
+  console.log('  findable, main phrasing     ' + f(d.findableMain) + '   target 95%');
+  console.log('  findable, variants          ' + f(d.findableVariants) + '   target 85%');
+  console.log('  every variant findable      ' + f(d.everyVariant));
+  console.log('  withheld from the reader    ' + d.withheld.pages + ' pages (' + d.withheld.mainPages + ' main); judged wrongly withheld (V): ' +
+    (d.withheld.judgedWrong.length ? d.withheld.judgedWrong.join(' ') : 'none') + '   target 0');
+  console.log('  shown ahead of the reader   ' + d.shownAhead.pages + ' pages   target 0');
+  console.log('  answerable at all           ' + String(d.answerable.pct).padStart(5) + '% (' + d.answerable.yes + '/' + d.answerable.of + ')   target 80%   ' +
+    Object.keys(d.answerable.verdicts).map((k) => k + ' ' + d.answerable.verdicts[k]).join(', '));
+  console.log('  not answerable, page honest ' + d.honestEmpty.honest + '/' + d.honestEmpty.of + ' pages');
+  const row = (name, b) => '  ' + name.padEnd(20) + String(b.questions).padStart(4) + ' q   main ' + f(b.findableMain).padEnd(18) +
+    ' variants ' + f(b.findableVariants).padEnd(20) + ' withheld ' + String(b.withheld.pages).padStart(3) + '   answerable ' + (b.answerable.pct === null ? '-' : b.answerable.pct + '%');
+  console.log(' by persona:');
+  Object.keys(d.byPersona).forEach((k) => console.log(row(k, d.byPersona[k])));
+  console.log(' by failure code (a question may carry several):');
+  Object.keys(d.byCode).forEach((k) => console.log(row(k, d.byCode[k])));
+}
+
+/* ---------- why a page missed (--why) ---------- */
+
+// The cause of a page that did not put a held answer in the first three:
+//   1 ranking     an expected item is found and the reader may see it, but
+//                 it ranks below third
+//   2 wording     held, but the reader's words are not the item's words
+//                 (vocabulary, or the claim's own wording)
+//   3 unindexed   held, and the words are there, but only inside a guide's
+//                 or checklist's lines (claims it points to), which the
+//                 guide or checklist is not found by
+//   4 visibility  found, but held back from this reader
+//   5 coverage    the judges say nothing answers it, and the page shows
+//                 something anyway (a noisy empty)
+const stem5 = (w) => String(w).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5);
+function itemText(kind, key) {
+  // [indexed text, text inside its lines that is not indexed under it]
+  const c = store.claim && store.claim(key);
+  if (c) return [[c.text, c.detail, c.action].concat(c.entities.map((k) => { const e = store.entity(k); return e ? e.name + ' ' + e.aliases.join(' ') : ''; })).join(' '), ''];
+  const e = store.entity(key);
+  if (e) return [[e.name, e.aliases.join(' '), e.summary, JSON.stringify(e.sub || {})].join(' '), ''];
+  const g = store.guide && store.guide(key);
+  if (g) {
+    const idx = [g.title, g.summary], un = [];
+    g.sections.forEach((s) => {
+      idx.push(s.heading);
+      s.blocks.forEach((b) => {
+        if (b.prose) idx.push(b.prose);
+        const cc = b.claim && store.claim(b.claim); if (cc) un.push(cc.text);
+        const ee = b.entity && store.entity(b.entity); if (ee) un.push(ee.name + ' ' + (ee.summary || ''));
+      });
+    });
+    return [idx.join(' '), un.join(' ')];
+  }
+  const cl = store.checklist && store.checklist(key);
+  if (cl) {
+    const un = [];
+    (cl.items || []).forEach((it) => {
+      un.push(it.label || '');
+      const cc = it.claim && store.claim(it.claim); if (cc) un.push(cc.text);
+      const ee = it.entity && store.entity(it.entity); if (ee) un.push(ee.name);
+    });
+    return [[cl.title, cl.summary].join(' '), un.join(' ')];
+  }
+  return ['', ''];
+}
+function whyMissed(q, text, outcome) {
+  if (outcome === 'noisy') return 5;
+  if (outcome === 'veiled') return 4;
+  if (outcome === 'lower') return 1;
+  if (outcome !== 'missed' && outcome !== 'none') return null;
+  if (typeof store.query !== 'function') return 2; // an engine without query(): no terms to compare
+  const terms = store.query(text).terms.map((t) => t.word).join(' ').split(' ').map(stem5).filter((s) => s.length >= 3);
+  if (!terms.length) return 2;
+  const has = (txt) => { const ws = new Set(String(txt).toLowerCase().split(/[^a-z0-9]+/).map(stem5)); return terms.filter((t) => ws.has(t)).length; };
+  let best = 2;
+  (q.expect || []).forEach((k) => {
+    if (k.indexOf('*') >= 0 || k.indexOf('group:') === 0) return;
+    const [idx, un] = itemText(null, k);
+    if (un && has(idx + ' ' + un) > has(idx)) best = 3;
+  });
+  return best;
+}
+
+/* ---------- which vocabulary rows the bank uses ---------- */
+
+function vocabUsage(bank) {
+  const kbT = (win.VCA_KB && win.VCA_KB.tables) || {};
+  const col = (t, name) => (kbT[t] ? kbT[t].cols.indexOf(name) : -1);
+  const rowsOf = (t, name) => (kbT[t] ? Array.from(new Set(kbT[t].rows.map((r) => String(r[col(t, name)])))) : []);
+  const fold = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['’]/g, '').trim();
+  const rows = []
+    .concat(rowsOf('search_rewrite', 'pattern').map((p) => ({ kind: 'rewrite', row: p })))
+    .concat(rowsOf('search_phrase', 'phrase').map((p) => ({ kind: 'phrase', row: fold(p) })))
+    .concat(rowsOf('search_synonym', 'term').map((p) => ({ kind: 'synonym', row: fold(p) })));
+  const at = new Map(rows.map((r) => [r.kind + '\t' + r.row, Object.assign(r, { phrasings: 0, questions: new Set(), examples: [] })]));
+  let phrasings = 0;
+  const unlisted = new Map();
+  bank.questions.forEach((q) => {
+    [q.question].concat(q.variants || []).forEach((text) => {
+      phrasings++;
+      new Set(store.vocabTrace(text)).forEach((t) => {
+        const r = at.get(t);
+        if (!r) { unlisted.set(t, (unlisted.get(t) || 0) + 1); return; }
+        r.phrasings++;
+        r.questions.add(q.id);
+        if (r.examples.length < 3) r.examples.push(text);
+      });
+    });
+  });
+  const out = rows.map((r) => ({ kind: r.kind, row: r.row, phrasings: r.phrasings, questions: r.questions.size, examples: r.examples }));
+  const review = out.filter((r) => r.kind !== 'synonym' && r.phrasings <= 1);
+  const byKind = {};
+  out.forEach((r) => {
+    const k = byKind[r.kind] || (byKind[r.kind] = { rows: 0, unused: 0, once: 0 });
+    k.rows++; if (!r.phrasings) k.unused++; else if (r.phrasings === 1) k.once++;
+  });
+  console.log('ask: vocabulary usage over ' + phrasings + ' phrasings of ' + bank.questions.length + ' questions (' + bank.source + ')');
+  Object.keys(byKind).forEach((k) => console.log('  ' + (k + ' rows').padEnd(16) + String(byKind[k].rows).padStart(5) +
+    '   fire on none ' + String(byKind[k].unused).padStart(4) + '   on one phrasing ' + String(byKind[k].once).padStart(4)));
+  if (!kbT.search_rewrite || !kbT.search_rewrite.rows.length) console.log('  (no search_* rows in the export: the code tables are in use, and are not counted)');
+  console.log('for review (rewrite and phrase rows firing on one phrasing or none):');
+  review.forEach((r) => console.log('  ' + r.kind.padEnd(8) + String(r.phrasings).padStart(3) + '  ' + r.row + (r.examples.length ? '   e.g. "' + r.examples[0] + '"' : '')));
+  if (!has('--no-write')) {
+    const dir = path.join(ROOT, 'docs', 'qa', 'results');
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, 'vocab-usage.json');
+    fs.writeFileSync(file, JSON.stringify({
+      made: new Date().toISOString().slice(0, 10), bank: bank.source, phrasings, questions: bank.questions.length,
+      byKind, review, rows: out.sort((a, b) => a.phrasings - b.phrasings)
+    }, null, 1) + '\n');
+    console.log('ask: wrote ' + path.relative(ROOT, file).replace(/\\/g, '/'));
+  }
+}
+
+/* ---------- two judges' labels side by side (--agree a b) ---------- */
+
+function agreement(fileA, fileB) {
+  const read = (f) => { const d = JSON.parse(fs.readFileSync(path.resolve(ROOT, f), 'utf8')); return new Map((Array.isArray(d) ? d : (d.labels || [])).map((l) => [l.id, l])); };
+  const A = read(fileA), B = read(fileB);
+  const ids = Array.from(A.keys()).filter((id) => B.has(id)).sort();
+  let verdictSame = 0, shareKey = 0, bothEmpty = 0, codeSame = 0;
+  const differ = [];
+  ids.forEach((id) => {
+    const a = A.get(id), b = B.get(id);
+    const ea = new Set(a.expect || []), eb = new Set(b.expect || []);
+    const vs = String(a.verdict || '') === String(b.verdict || '');
+    const common = Array.from(ea).filter((k) => eb.has(k)).length;
+    if (vs) verdictSame++;
+    if (!ea.size && !eb.size) bothEmpty++; else if (common) shareKey++;
+    if (codesOf(a).join('') === codesOf(b).join('')) codeSame++;
+    if (!vs || ((ea.size || eb.size) && !common)) differ.push(id + ': ' + (a.verdict || '-') + ' / ' + (b.verdict || '-') + (common || (!ea.size && !eb.size) ? '' : ', no key in common'));
+  });
+  const p = (n) => (ids.length ? Math.round(1000 * n / ids.length) / 10 + '%' : '-');
+  console.log('ask: ' + ids.length + ' questions labelled by both (' + A.size + ' and ' + B.size + ' labels)');
+  console.log('  same verdict              ' + verdictSame + ' (' + p(verdictSame) + ')');
+  console.log('  share an expected key     ' + shareKey + ' (' + p(shareKey) + '), both empty ' + bothEmpty);
+  console.log('  same failure codes        ' + codeSame + ' (' + p(codeSame) + ')');
+  console.log('to settle (' + differ.length + '):');
+  differ.forEach((d) => console.log('  ' + d));
+}
+
 function main() {
+  if (has('--agree')) { const i = argv.indexOf('--agree'); agreement(argv[i + 1], argv[i + 2]); return; }
   const bank = loadBank();
+  if (has('--vocab-usage')) { vocabUsage(bank); return; }
   const label = arg('--label', 'run');
   const posArg = arg('--positions', 'own');
   const questions = bank.questions;
   if (!questions.length) { console.error('ask: no questions in ' + bank.source); process.exit(1); }
+  const labelsFile = arg('--labels', null);
+  if (labelsFile) {
+    const l = applyLabels(questions, labelsFile);
+    console.log('ask: labels from ' + labelsFile + ': ' + l.labelled + ' questions labelled' + (l.unknown ? ', ' + l.unknown + ' labels match no question' : ''));
+  }
+  // The judges' pack: each question at its own position, the page as the
+  // reader would see it, for main phrasing and every variant.
+  const judging = has('--judge-pack');
+  const pack = [];
+  const packById = new Map();
 
-  // Cold start: the first query builds the index.
   profile.reset();
-  const cold = runSearch('bowling alley').ms;
+  // Cold start: the index build (the vocabulary check above may already
+  // have built it; warmSearch reports the build time either way).
+  const cold = typeof store.warmSearch === 'function' ? store.warmSearch() : runSearch('bowling alley').ms;
 
   const results = [];
   const leaks = [];
   const times = [];
   let pagesRendered = 0;
   questions.forEach((q) => {
-    const positions = posArg === 'own' ? [positionOf(q)]
+    const positions = posArg === 'own' || judging ? [positionOf(q)]
       : posArg === 'std' ? Object.values(STD)
         : posArg.split(',').map((n) => STD[n.trim()]).filter(Boolean);
     const phrasings = [{ variant: false, text: q.question }].concat((q.variants || []).map((v) => ({ variant: true, text: v })));
@@ -347,12 +892,37 @@ function main() {
         const r = runSearch(ph.text);
         times.push(r.ms);
         const c = classify(q, r.hits);
+        let pageHtml = null;
+        if ((judging || q.wantsEmpty) && searchRoute) {
+          try { pageHtml = String(searchRoute.handler({}, { q: ph.text }).html || ''); } catch (err) { pageHtml = ''; }
+        }
+        if (q.wantsEmpty) {
+          // The honest answer is "nothing documented yet".
+          const said = pageRemarks(pageHtml || '').some((t) => /nothing documented|Nothing you can see mentions|held back by your settings/i.test(t));
+          c.outcome = !c.visible || said ? 'honest' : 'noisy';
+        }
+        if (judging) {
+          let entry = packById.get(q.id);
+          if (!entry) {
+            entry = {
+              id: q.id, persona: q.persona || null, topic: q.topic || null, type: q.type || null,
+              position: q.position || null, anchor: q.anchor === undefined ? undefined : q.anchor,
+              good_answer: q.good_answer || null, spoiler_sensitive: q.spoiler_sensitive === undefined ? undefined : q.spoiler_sensitive,
+              pages: []
+            };
+            packById.set(q.id, entry);
+            pack.push(entry);
+          }
+          entry.pages.push(Object.assign({ phrasing: ph.text, variant: ph.variant }, judgePage(r.hits, r.meta, pageHtml)));
+        }
         let leak = [];
         if (searchRoute && pos.stage !== 'finished') {
           try {
+            wordingSink = [];
             const out = searchRoute.handler({}, { q: ph.text });
             pagesRendered++;
-            leak = leaksIn(String(out.html || '') + ' ' + String(out.title || ''), ph.text);
+            leak = leaksIn(String(out.html || '') + ' ' + String(out.title || ''), ph.text).concat(wordingSink);
+            wordingSink = null;
           } catch (err) {
             leak = ['(page threw: ' + err.message + ')'];
           }
@@ -361,8 +931,10 @@ function main() {
         results.push({
           id: q.id, persona: q.persona || null, topic: q.topic || null, type: q.type || null,
           position: pos.name, variant: ph.variant, phrasing: ph.text, expect: q.expect || null,
+          verdict: q.verdict || undefined, code: q.code || undefined, wantsEmpty: q.wantsEmpty || undefined,
           outcome: c.outcome, answerRank: c.answerRank, total: c.total, visible: c.visible,
-          ms: Math.round(r.ms * 100) / 100, search: r.meta, leaks: leak, top: c.rows
+          ms: Math.round(r.ms * 100) / 100, search: r.meta, leaks: leak, top: c.rows,
+          cause: has('--why') ? (whyMissed(q, ph.text, c.outcome) || undefined) : undefined
         });
       });
     });
@@ -371,9 +943,9 @@ function main() {
   /* ---------- summary ---------- */
 
   function tally(list) {
-    const t = { n: list.length, top3: 0, lower: 0, veiled: 0, missed: 0, none: 0, some: 0, withExpect: 0 };
-    list.forEach((r) => { t[r.outcome]++; if (r.expect) t.withExpect++; });
-    t.pass = t.withExpect ? Math.round(1000 * t.top3 / t.withExpect) / 10 : null;
+    const t = { n: list.length, top3: 0, lower: 0, veiled: 0, missed: 0, none: 0, some: 0, honest: 0, noisy: 0, withExpect: 0 };
+    list.forEach((r) => { t[r.outcome]++; if (r.expect || r.wantsEmpty) t.withExpect++; });
+    t.pass = t.withExpect ? Math.round(1000 * (t.top3 + t.honest) / t.withExpect) / 10 : null;
     return t;
   }
   const main = results.filter((r) => !r.variant);
@@ -393,9 +965,38 @@ function main() {
     main: tally(main), variants: tally(variants),
     byPosition: (() => { const m = {}; results.forEach((r) => { (m[r.position] = m[r.position] || []).push(r); }); const o = {}; Object.keys(m).forEach((k) => { o[k] = { main: tally(m[k].filter((r) => !r.variant)), variants: tally(m[k].filter((r) => r.variant)) }; }); return o; })(),
     byPersona: byKey('persona'), byTopic: byKey('topic'),
+    byCode: labelsFile ? byKey('code') : undefined,
+    byCause: has('--why') ? (() => {
+      const o = {};
+      [['main', main], ['variants', variants]].forEach(([k, list]) => {
+        const c = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        const qs = { 1: new Set(), 2: new Set(), 3: new Set(), 4: new Set(), 5: new Set() };
+        list.forEach((r) => { if (r.cause) { c[r.cause]++; qs[r.cause].add(r.id); } });
+        o[k] = { pages: c, questions: Object.fromEntries(Object.keys(qs).map((x) => [x, Array.from(qs[x]).sort()])) };
+      });
+      return o;
+    })() : undefined,
     timing: { coldMs: Math.round(cold * 100) / 100, p50: pct(0.5), p95: pct(0.95), max: pct(1) },
     leaks: leaks.length
   };
+  if (labelsFile) summary.d040 = d040(results, questions, leaks, posArg);
+
+  if (judging) {
+    const dir = path.join(ROOT, 'docs', 'qa', 'results');
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, 'judge-pack-' + label.replace(/[^a-z0-9._-]+/gi, '-') + '.json');
+    const about = 'The search page each reader would see, per question at its own position, for the main phrasing and every variant. ' +
+      'results: the first eight results the reader can see, in page order (a named group\'s members first), with the full text shown. ' +
+      'held: what the search found but the reader is not shown, counted by reason (spoiler, horizon, floor), with the first few keys. ' +
+      'remarks: what the page says about the search (spelling fix, closest matches, words not found, empty or held messages, the answer block). ' +
+      'Label back with: node tools/ask.js --labels <file>, where each label is { id, expect: [keys], verdict, code, note }.';
+    // One line per page keeps the file readable and diffable.
+    const body = pack.map((q) => JSON.stringify(q)).join(',\n');
+    fs.writeFileSync(file, '{"_about":' + JSON.stringify(about) + ',\n"made":' + JSON.stringify(new Date().toISOString().slice(0, 10)) +
+      ',\n"bank":' + JSON.stringify(bank.source) + ',\n"questions":[\n' + body + '\n]}\n');
+    console.log('ask: wrote ' + path.relative(ROOT, file).replace(/\\/g, '/') + ' (' + pack.length + ' questions, ' +
+      pack.reduce((n, q) => n + q.pages.length, 0) + ' pages)');
+  }
 
   if (!has('--no-write')) {
     const dir = path.join(ROOT, 'docs', 'qa', 'results');
@@ -408,6 +1009,7 @@ function main() {
   const line = (name, t) => name.padEnd(26) + String(t.n).padStart(5) + '  top3 ' + String(t.top3).padStart(4) +
     '  lower ' + String(t.lower).padStart(3) + '  veiled ' + String(t.veiled).padStart(3) + '  missed ' + String(t.missed).padStart(3) +
     '  none ' + String(t.none).padStart(3) + (t.some ? '  some shown ' + String(t.some).padStart(4) : '') +
+    (t.honest || t.noisy ? '  honest empty ' + String(t.honest).padStart(3) + '  noisy ' + String(t.noisy).padStart(3) : '') +
     (t.withExpect ? '  pass ' + String(t.pass).padStart(5) + '%' : '');
   console.log('ask: ' + questions.length + ' questions from ' + bank.source + ', positions: ' + posArg + ', engine: ' + summary.engine);
   console.log(line('main phrasing', summary.main));
@@ -420,6 +1022,18 @@ function main() {
   Object.keys(summary.byPersona).forEach((k) => console.log(line('  ' + k, summary.byPersona[k])));
   console.log('by topic (main phrasing):');
   Object.keys(summary.byTopic).forEach((k) => console.log(line('  ' + k, summary.byTopic[k])));
+  if (summary.byCode) {
+    console.log('by failure code from the labels (main phrasing):');
+    Object.keys(summary.byCode).forEach((k) => console.log(line('  ' + k, summary.byCode[k])));
+  }
+  if (summary.d040) printD040(summary.d040);
+  if (summary.byCause) {
+    const names = { 1: 'ranking', 2: 'wording', 3: 'unindexed lines', 4: 'held from reader', 5: 'not held, page noisy' };
+    console.log('why the misses missed (pages; questions):');
+    [1, 2, 3, 4, 5].forEach((n) => console.log('  ' + (n + ' ' + names[n]).padEnd(24) +
+      'main ' + String(summary.byCause.main.pages[n]).padStart(4) + ' (' + summary.byCause.main.questions[n].length + ' q)' +
+      '   variants ' + String(summary.byCause.variants.pages[n]).padStart(4) + ' (' + summary.byCause.variants.questions[n].length + ' q)'));
+  }
   console.log('timing: first query (builds the index) ' + summary.timing.coldMs + ' ms; per query p50 ' + summary.timing.p50 + ' ms, p95 ' + summary.timing.p95 + ' ms, max ' + summary.timing.max + ' ms');
   if (has('--verbose')) {
     results.filter((r) => r.expect && r.outcome !== 'top3').forEach((r) => {

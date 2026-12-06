@@ -43,7 +43,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead: dark blue enterable, light blue not."
+        "note": "Lead from the first research summary: dark blue enterable, light blue not."
       }
     ],
     "first_seen": "2026-11-26",
@@ -72,7 +72,8 @@
     "entities": [
       "term:enterable-building",
       "region:vice-city",
-      "region:ambrosia"
+      "region:ambrosia",
+      "location:vice-city-international-airport"
     ],
     "sources": [
       {
@@ -237,7 +238,8 @@
     "entities": [
       "region:mount-kalaga-national-park",
       "activity:hunting",
-      "activity:fishing"
+      "activity:fishing",
+      "region:lummox-county"
     ],
     "sources": [
       {
@@ -265,7 +267,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": 1,
     "platform": null,
@@ -370,7 +372,9 @@
       "fog"
     ],
     "entities": [
-      "term:map-fog"
+      "term:map-fog",
+      "location:delights-cabaret",
+      "location:jack-of-hearts"
     ],
     "sources": [
       {
@@ -462,7 +466,8 @@
     "entities": [
       "activity:map-exploration",
       "trophy:the-goodtime-state",
-      "location:key-lento-airstrip"
+      "location:key-lento-airstrip",
+      "system:fuel"
     ],
     "sources": [
       {
@@ -573,7 +578,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead, same colours."
+        "note": "Lead from the first research summary, same colours."
       }
     ],
     "first_seen": "2026-11-18",
@@ -600,14 +605,15 @@
       "icons"
     ],
     "entities": [
-      "term:map-index"
+      "term:map-index",
+      "term:unique-variant"
     ],
     "sources": [
       {
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead only; not found in any source read."
+        "note": "Lead from the first research summary only; not found in any source read."
       }
     ],
     "first_seen": "2026-12-05",
@@ -665,7 +671,12 @@
       "shops"
     ],
     "entities": [
-      "term:map-index"
+      "term:map-index",
+      "location:pay-n-spray",
+      "item:zombix",
+      "gear:headphones",
+      "location:ammu-nation-stores",
+      "term:atm"
     ],
     "sources": [
       {
@@ -730,7 +741,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead: map index lists activities."
+        "note": "Lead from the first research summary: map index lists activities."
       }
     ],
     "first_seen": "2026-11-18",
@@ -791,7 +802,9 @@
       "shops"
     ],
     "entities": [
-      "term:map-index"
+      "term:map-index",
+      "term:expanded-inventory",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -899,14 +912,15 @@
       "hours"
     ],
     "entities": [
-      "region:leonida"
+      "region:leonida",
+      "location:delights-cabaret"
     ],
     "sources": [
       {
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead claimed shops have opening hours."
+        "note": "The first research summary claimed shops have opening hours."
       },
       {
         "url": "https://kotaku.com/heres-why-you-can-get-a-haircut-at-3-am-in-gta-6-2000757815",
@@ -939,7 +953,10 @@
       "shops"
     ],
     "entities": [
-      "region:leonida"
+      "region:leonida",
+      "location:pay-n-spray",
+      "location:ammu-nation-stores",
+      "location:gas-station"
     ],
     "sources": [
       {
@@ -980,7 +997,10 @@
     "entities": [
       "location:nine1nine",
       "location:jack-of-hearts",
-      "location:delights-cabaret"
+      "location:delights-cabaret",
+      "region:port-gellhorn",
+      "region:vice-city",
+      "region:crosstown"
     ],
     "sources": [
       {
@@ -1097,7 +1117,9 @@
     ],
     "entities": [
       "system:public-transport",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:draper-island",
+      "region:waning-sands"
     ],
     "sources": [
       {
@@ -1137,7 +1159,10 @@
     ],
     "entities": [
       "location:waxman-island-ferry",
-      "location:dalton-island-ferry"
+      "location:dalton-island-ferry",
+      "region:vice-city",
+      "region:waxman-island",
+      "region:dalton-island"
     ],
     "sources": [
       {
@@ -1283,7 +1308,9 @@
       "app:rydeme",
       "app:scooter-bros",
       "app:vice-city-real-estate",
-      "app:settings"
+      "app:settings",
+      "app:cop-scanner",
+      "gear:key-cloner"
     ],
     "sources": [
       {
@@ -1371,7 +1398,11 @@
     "entities": [
       "app:waink",
       "activity:waink-scanning",
-      "collectible-set:waink-scans"
+      "collectible-set:waink-scans",
+      "collectible-set:peewees-billboards",
+      "collectible-set:no-flusher-tags",
+      "trophy:you-wainker",
+      "collectible-set:1010-murals"
     ],
     "sources": [
       {
@@ -1432,7 +1463,7 @@
   {
     "id": "world-activities.waink-scan-posters-flyers",
     "text": "WAiNK also reads posters and flyers: poster scans unlock hidden radio playlists and some flyers start side jobs.",
-    "detail": "The seed lead's further claim that scans unlock cosmetics is not supported by anything read. Magazines are a separate collectible picked up by hand, not WAiNK scans.",
+    "detail": "The first research summary's further claim that scans unlock cosmetics is not supported by anything read. Magazines are a separate collectible picked up by hand, not WAiNK scans.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 1,
@@ -1474,7 +1505,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead: WAiNK scans ads, magazines and QR codes."
+        "note": "Lead from the first research summary: WAiNK scans ads, magazines and QR codes."
       }
     ],
     "first_seen": "2026-11-26",
@@ -1507,7 +1538,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead only."
+        "note": "Lead from the first research summary only."
       }
     ],
     "first_seen": "2026-12-05",
@@ -1519,7 +1550,7 @@
   {
     "id": "world-activities.snapmatic-news-mark-map",
     "text": "Browsing Snapmatic and the News app can add points of interest to your map.",
-    "detail": "The seed lead's specific button (Square to Set Destination) was not confirmed. Push Square documents Square as the button for the Reminders view, which collects news items and NPCs awaiting replies.",
+    "detail": "The first research summary's specific button (Square to Set Destination) was not confirmed. Push Square documents Square as the button for the Reminders view, which collects news items and NPCs awaiting replies.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 0,
@@ -1549,7 +1580,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead: posts reveal real locations, Square to set destination."
+        "note": "Lead from the first research summary: posts reveal real locations, Square to set destination."
       }
     ],
     "first_seen": "2026-11-18",
@@ -1667,7 +1698,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead: phone reminders."
+        "note": "Lead from the first research summary: phone reminders."
       }
     ],
     "first_seen": "2026-11-20",
@@ -1876,7 +1907,7 @@
     "detail": "Money rules (checking limits, Family Savings, losses on death) are owned by the economy domain.",
     "kind": "tip",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
@@ -1886,7 +1917,8 @@
       "money"
     ],
     "entities": [
-      "app:buckme"
+      "app:buckme",
+      "term:atm"
     ],
     "sources": [
       {
@@ -2327,7 +2359,9 @@
     ],
     "entities": [
       "collectible-set:unique-playlists",
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "media:the-sniper-of-la-perle",
+      "location:the-vault-nightclub"
     ],
     "sources": [
       {
@@ -2392,7 +2426,8 @@
       "controls"
     ],
     "entities": [
-      "activity:fishing"
+      "activity:fishing",
+      "stat:focus"
     ],
     "sources": [
       {
@@ -2427,7 +2462,9 @@
     ],
     "entities": [
       "activity:fishing",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "region:key-lento",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -2588,7 +2625,8 @@
       "trophy:baited-my-tackle",
       "mission:feng-shui",
       "mission:catch-a-bigger-fish",
-      "character:cal-hampton"
+      "character:cal-hampton",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -2678,7 +2716,6 @@
     ],
     "entities": [
       "activity:hunting",
-      "activity:bret-vogel-hunting",
       "stat:focus"
     ],
     "sources": [
@@ -2803,7 +2840,8 @@
     ],
     "entities": [
       "activity:bret-vogel-hunting",
-      "app:camera"
+      "app:camera",
+      "character:bret-vogel"
     ],
     "sources": [
       {
@@ -2873,7 +2911,7 @@
     "detail": null,
     "kind": "tip",
     "status": "reported",
-    "spoiler": 0,
+    "spoiler": 1,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -2884,7 +2922,8 @@
       "hunting"
     ],
     "entities": [
-      "activity:bret-vogel-hunting"
+      "activity:bret-vogel-hunting",
+      "character:bret-vogel"
     ],
     "sources": [
       {
@@ -2921,7 +2960,9 @@
     "entities": [
       "activity:legendary-snapmatic-animals",
       "collectible-set:unique-snapmatic-animals",
-      "character:bret-vogel"
+      "character:bret-vogel",
+      "collectible-set:brets-target-decks",
+      "trophy:fair-game"
     ],
     "sources": [
       {
@@ -2957,7 +2998,8 @@
     "entities": [
       "activity:animal-study",
       "gear:binoculars",
-      "collectible-set:animal-studies"
+      "collectible-set:animal-studies",
+      "system:loadout"
     ],
     "sources": [
       {
@@ -3053,7 +3095,7 @@
     "detail": "Only seen in search-result summaries of games.gg and Gfinity pages that were not opened.",
     "kind": "fact",
     "status": "lead",
-    "spoiler": 0,
+    "spoiler": 1,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -3066,14 +3108,15 @@
       "pets"
     ],
     "entities": [
-      "activity:pet-animals"
+      "activity:pet-animals",
+      "character:dolores"
     ],
     "sources": [
       {
         "url": "https://chatgpt.com/",
         "stance": "mentions",
         "access": "relay",
-        "note": "Seed lead mentions feeding Dolores, Jason's snake."
+        "note": "The first research summary mentions feeding Dolores, Jason's snake."
       }
     ],
     "first_seen": "2026-12-05",
@@ -3102,7 +3145,9 @@
     ],
     "entities": [
       "activity:strangers-and-freaks",
-      "region:key-lento"
+      "region:key-lento",
+      "activity:skunk-ape",
+      "region:pelican-valley"
     ],
     "sources": [
       {
@@ -3316,7 +3361,8 @@
     "entities": [
       "activity:treasure-diving",
       "trophy:this-was-no-boat-accident",
-      "character:kenton-rees"
+      "character:kenton-rees",
+      "mission:maritime-dispute"
     ],
     "sources": [
       {
@@ -3369,7 +3415,9 @@
       "location:mount-hailes-club",
       "location:king-gator-adventure-golf",
       "location:frontier-adventure-golf",
-      "location:dino-golf-challenge"
+      "location:dino-golf-challenge",
+      "region:vice-beach",
+      "region:waning-sands"
     ],
     "sources": [
       {
@@ -3493,7 +3541,8 @@
     ],
     "entities": [
       "activity:basketball",
-      "collectible-set:basketball-hoops"
+      "collectible-set:basketball-hoops",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -3534,7 +3583,9 @@
     ],
     "entities": [
       "activity:video-games",
-      "location:jasons-house"
+      "location:jasons-house",
+      "region:port-gellhorn",
+      "location:bargain-world"
     ],
     "sources": [
       {
@@ -3700,7 +3751,9 @@
     ],
     "entities": [
       "activity:unique-races",
-      "mission:join-a-street-race"
+      "mission:join-a-street-race",
+      "character:dre-quan-priest",
+      "character:yago"
     ],
     "sources": [
       {
@@ -4009,7 +4062,7 @@
     "detail": "The trophy Positive Mental Attitude needs every spot. The final spot on the Mount Kalaga summit is only marked after all others are done.",
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -4047,7 +4100,7 @@
   {
     "id": "world-activities.meditation-chapter-1-optional",
     "text": "Skipping the Chapter 1 meditation at Jason's house costs nothing: a Learn to Meditate Together spot appears once both characters are playable and unlocks the rest.",
-    "detail": "This answers the seed-lead worry about the Chapter 1 meditation being missable: for meditation progress and the trophy it is not.",
+    "detail": "This answers the first research summary's worry about the Chapter 1 meditation being missable: for meditation progress and the trophy it is not.",
     "kind": "tip",
     "status": "disputed",
     "spoiler": 1,
@@ -4062,8 +4115,7 @@
     ],
     "entities": [
       "activity:meditation",
-      "location:jasons-house",
-      "mission:coffee-break"
+      "location:jasons-house"
     ],
     "sources": [
       {
@@ -4076,7 +4128,7 @@
         "url": "https://chatgpt.com/",
         "stance": "mentions",
         "access": "relay",
-        "note": "Seed lists the Chapter 1 meditation as missable."
+        "note": "The first research summary lists the Chapter 1 meditation as missable."
       }
     ],
     "first_seen": "2026-11-18",
@@ -4106,7 +4158,8 @@
       "activity:shooting-range-challenge",
       "location:griffin-shooting-range",
       "location:rodgers-ranch-shooting-range",
-      "trophy:the-shootist"
+      "trophy:the-shootist",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -4201,7 +4254,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead: Rodgers Ranch Market Beginner fastest, no cooldown."
+        "note": "Lead from the first research summary: Rodgers Ranch Market Beginner fastest, no cooldown."
       }
     ],
     "first_seen": "2026-11-18",
@@ -4298,7 +4351,14 @@
       "activity:gym-workout",
       "location:muscle-sands",
       "location:ajax-gym",
-      "location:grand-majestic-gym"
+      "location:grand-majestic-gym",
+      "region:vice-city",
+      "location:zenith",
+      "location:venus-fitness",
+      "location:vice-seven-condominiums-gym",
+      "location:dynamix-fitness",
+      "location:aichi-condominiums-outdoor-gym",
+      "location:y-hotel-fitness-club"
     ],
     "sources": [
       {
@@ -4326,7 +4386,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": 1,
     "platform": null,
@@ -4336,7 +4396,8 @@
     ],
     "entities": [
       "location:jasons-house",
-      "activity:gym-workout"
+      "activity:gym-workout",
+      "stat:cardio"
     ],
     "sources": [
       {
@@ -4415,7 +4476,9 @@
       "nightlife"
     ],
     "entities": [
-      "activity:bar-drinking"
+      "activity:bar-drinking",
+      "region:vice-dale-county",
+      "region:ocean-beach"
     ],
     "sources": [
       {
@@ -4475,7 +4538,7 @@
   {
     "id": "world-activities.random-events-audio-cues",
     "text": "Listen for random events: many announce themselves by sound first, such as roars, crying, voices, explosions, barking or gunshots.",
-    "detail": "The settings-controls seed lead suggests turning on all NPC subtitles to spot events; that setting is owned by another domain and was not verified here.",
+    "detail": "The first research summary suggests turning on all NPC subtitles to spot events; that setting is owned by another domain and was not verified here.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -4524,7 +4587,13 @@
       "money"
     ],
     "entities": [
-      "activity:random-events"
+      "activity:random-events",
+      "region:key-lento",
+      "region:vice-city",
+      "region:ambrosia",
+      "location:hog-stars-garage",
+      "region:watson-bay",
+      "weapon:hunters-laird-350"
     ],
     "sources": [
       {
@@ -4560,7 +4629,8 @@
     ],
     "entities": [
       "activity:random-events",
-      "region:capri"
+      "region:capri",
+      "mission:by-invitation-only"
     ],
     "sources": [
       {
@@ -4599,7 +4669,12 @@
       "random-events"
     ],
     "entities": [
-      "activity:random-events"
+      "activity:random-events",
+      "region:ambrosia",
+      "region:hamlet",
+      "region:millport",
+      "region:emerald-springs",
+      "region:draper-island"
     ],
     "sources": [
       {
@@ -4636,7 +4711,9 @@
     "entities": [
       "trophy:the-truth-is-out-there",
       "activity:ufo-alien-questline",
-      "activity:random-events"
+      "activity:random-events",
+      "location:starlet-motel",
+      "region:kelly-county"
     ],
     "sources": [
       {
@@ -4755,7 +4832,9 @@
     ],
     "entities": [
       "trophy:strangers-and-freaks",
-      "activity:strangers-and-freaks"
+      "activity:strangers-and-freaks",
+      "character:yago",
+      "character:kyle-mckittrick"
     ],
     "sources": [
       {
@@ -4796,7 +4875,9 @@
     ],
     "entities": [
       "activity:strangers-and-freaks",
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "activity:fishing",
+      "character:cal-hampton"
     ],
     "sources": [
       {
@@ -4873,7 +4954,8 @@
     ],
     "entities": [
       "activity:strangers-and-freaks",
-      "activity:stunt-jumps"
+      "activity:stunt-jumps",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -4907,7 +4989,8 @@
       "wildlife"
     ],
     "entities": [
-      "activity:strangers-and-freaks"
+      "activity:strangers-and-freaks",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -4976,7 +5059,7 @@
     "impact": 2
   },
   {
-    "id": "world-activities.seed-chapter3-free-roam",
+    "id": "world-activities.chapter3-free-roam",
     "text": "Chapter 3 is the best point to start free-roam activities, once the full toolkit is unlocked.",
     "detail": "Recorded because it shapes activity planning. Supporting signals only: several activities (Kenton's finale, Hit 'N Run races, the Jack of Hearts poster) open in Chapter 3.",
     "kind": "recommendation",
@@ -4993,14 +5076,15 @@
       "strategy"
     ],
     "entities": [
-      "region:vice-city"
+      "region:vice-city",
+      "location:jack-of-hearts"
     ],
     "sources": [
       {
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead from the story-structure section."
+        "note": "Lead from the first research summary."
       }
     ],
     "first_seen": "2026-12-05",
@@ -5008,5 +5092,1660 @@
     "version": null,
     "dispute": null,
     "impact": 2
+  },
+  {
+    "id": "world-activities.la-perle-where",
+    "text": "La Perle is a district of Vice City, in Vice-Dale County.",
+    "detail": "AllThingsHow puts it in the north of the city, next to Stockyard and Bayside.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:la-perle",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.little-cuba-where",
+    "text": "Little Cuba is a district of Vice City, in Vice-Dale County.",
+    "detail": "AllThingsHow puts it in the centre of the city, just west of Downtown.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:little-cuba",
+      "region:vice-city",
+      "region:downtown"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://leonidainteractive.com/wiki/locations/vice-city-districts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.tequesta-where",
+    "text": "Tequesta is a district of Vice City, in Vice-Dale County.",
+    "detail": "PowerPyx lists Tequesta Retreat as a separate area next to it.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:tequesta",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://leonidainteractive.com/wiki/locations/vice-city-districts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.rockridge-where",
+    "text": "Rockridge is a district of Vice City, in Vice-Dale County.",
+    "detail": "dlcompare puts it on the mainland, near Downtown and Little Cuba.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:rockridge",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.southside-where",
+    "text": "Southside is a district of Vice City, in Vice-Dale County.",
+    "detail": "Leonida Interactive puts it south of Downtown.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:southside",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://leonidainteractive.com/wiki/locations/vice-city-districts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.downtown-where",
+    "text": "Downtown is a district of Vice City, in Vice-Dale County.",
+    "detail": "AllThingsHow: Little Cuba lies just west of it, and Crosstown between it and La Perle.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:downtown",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://leonidainteractive.com/wiki/locations/vice-city-districts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.bayside-where",
+    "text": "Bayside is a district of Vice City, in Vice-Dale County.",
+    "detail": "AllThingsHow puts it next to La Perle and Stockyard, in the north of the city.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:bayside",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.ocean-beach-where",
+    "text": "Ocean Beach is part of Vice Beach, across the water from Vice City, in Vice-Dale County.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:ocean-beach",
+      "region:vice-beach",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://leonidainteractive.com/wiki/locations/vice-city-districts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "counts it among 14 'Vice City districts' but says some of them are in Vice Beach"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.washington-beach-where",
+    "text": "Washington Beach is part of Vice Beach, alongside Ocean Beach, in Vice-Dale County.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:washington-beach",
+      "region:vice-beach"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://leonidainteractive.com/wiki/locations/vice-city-districts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.bobcat-key-where",
+    "text": "Bobcat Key is in Mariana County.",
+    "detail": "PowerPyx files it with Watson Bay; OP.GG puts Henry J Edwards Airport about a kilometre to its south-east.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:bobcat-key",
+      "region:mariana-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "files it under Watson Bay"
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://op.gg/gta6/map/places/bobcat-key-l1068",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://eklipse.gg/tool/gta-6-map/bobcat-key/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.pelican-valley-where",
+    "text": "Pelican Valley is an area of Mariana County.",
+    "detail": "PowerPyx files Gullet Marsh and Cottonmouth Lake under it.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:pelican-valley",
+      "region:mariana-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it with Hamlet, Grassrivers and Watson Bay near the county label"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.cottonmouth-lake-where",
+    "text": "Cottonmouth Lake is in Mariana County, among the Pelican Valley swamps.",
+    "detail": "Eklipse puts Wetman Bay to its west and the Grassrivers Visitor Center to its east.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:cottonmouth-lake",
+      "region:pelican-valley",
+      "region:mariana-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      },
+      {
+        "url": "https://eklipse.gg/tool/gta-6-map/cottonmouth-lake/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "gives the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.permit-keys-where",
+    "text": "The Permit Keys are islands in the Mariana County keys.",
+    "detail": "PowerPyx files them under Southwind, in the far south-west near Mile Zero Air Station.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:permit-keys",
+      "region:leonida-keys",
+      "region:mariana-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "files them under Southwind"
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.mile-zero-air-station-where",
+    "text": "Mile Zero Air Station is in the Mariana County keys, at their far south-western end.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "location:mile-zero-air-station",
+      "region:leonida-keys",
+      "region:mariana-county"
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it in Mariana with the southern keys"
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      },
+      {
+        "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "gives the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.frogswater-where",
+    "text": "Frogswater is in Kelly County.",
+    "detail": "PowerPyx files it under North Kelly County, with Manifest Canyon.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:frogswater",
+      "region:kelly-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "files it under North Kelly County"
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.emerald-springs-where",
+    "text": "Emerald Springs is in Kelly County.",
+    "detail": "The Leonida reads Rockstar's map as putting it beside the Emerald River, north of Buckskin Swamp.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:emerald-springs",
+      "region:kelly-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "spells it Emerland Springs, under South Kelly County"
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.draper-island-where",
+    "text": "Draper Island is in Kelly County.",
+    "detail": "AllThingsHow lists it on the west coast with Port Gellhorn.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:draper-island",
+      "region:kelly-county",
+      "region:port-gellhorn"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it on the west coast with Port Gellhorn; no county"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.waning-sands-where",
+    "text": "Waning Sands is in Leonard County.",
+    "detail": "AllThingsHow lists it on the north-east coast.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:waning-sands",
+      "region:leonard-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "via the Evergreen Mall of Waning Sands"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.okchiloha-bay-where",
+    "text": "Okchiloha Bay is in Lummox County, on Bonanza's waterfront.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:okchiloha-bay",
+      "region:bonanza",
+      "region:lummox-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "spells it Okchioha Bay, under Bonanza"
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "lists it under the county only"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.hamlet-county-vice-dale",
+    "text": "PowerPyx, gta.wiki and dlcompare list Hamlet as part of Vice-Dale County.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:hamlet",
+      "region:vice-dale-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.hamlet-county",
+    "impact": 1
+  },
+  {
+    "id": "world-activities.hamlet-county-mariana",
+    "text": "Insider Gaming's county list puts Hamlet, Boone Speedway and the T.H. Power Station in Mariana County.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:hamlet",
+      "region:mariana-county",
+      "location:boone-speedway",
+      "location:turtle-head-power-station"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "says the Mariana label sits nearest Hamlet, Grassrivers, Watson Bay and Pelican Valley"
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.hamlet-county",
+    "impact": 1
+  },
+  {
+    "id": "world-activities.capri-county-mariana",
+    "text": "PowerPyx, gta.wiki and dlcompare list Capri as part of Mariana County.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:capri",
+      "region:mariana-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.capri-county",
+    "impact": 1
+  },
+  {
+    "id": "world-activities.capri-county-kelly",
+    "text": "Insider Gaming's county list puts Capri in Kelly County, with Port Gellhorn.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:capri",
+      "region:kelly-county"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "places Capri south of Port Gellhorn on the west coast, with no county"
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.capri-county",
+    "impact": 1
+  },
+  {
+    "id": "world-activities.bay-islands-vice-city",
+    "text": "PowerPyx lists Waxman Island and Dalton Island among Vice City's areas, and puts their ferry terminals in the city.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:waxman-island",
+      "region:dalton-island",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-ferry-terminals-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "same publisher as the map list: not independent"
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.bay-islands-parent",
+    "impact": 1
+  },
+  {
+    "id": "world-activities.bay-islands-vice-beach",
+    "text": "AllThingsHow and gta.wiki group the bay islands, Vespucci, Waxman and Dalton among them, with Vice Beach rather than Vice City.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:vespucci-island",
+      "region:waxman-island",
+      "region:dalton-island",
+      "region:vice-beach"
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "spells Waxman as Maxman"
+      },
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.bay-islands-parent",
+    "impact": 1
+  },
+  {
+    "id": "world-activities.leonida-auto-world-where",
+    "text": "Leonida Auto World, the car lot Randy works from, is in Balsero in north-west Vice City.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "location:leonida-auto-world",
+      "character:randy",
+      "region:balsero"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gta-xtreme.com/en/gta-6-randy-location",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-leonida-carrier-warehouse-all-key-valuables",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "places the Balsero warehouse south-east of Randy's showroom"
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-advanced-tracker-removal",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Randy takes the Wish List car at Leonida Auto World; no district"
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.illegal-goods-store-where",
+    "text": "The Ultimate Edition Illegal Goods Store is in south Vice City.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "location:illegal-goods-store",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.capri-classic-where",
+    "text": "Capri Classic, the muscle-car mod shop, is in Mariana County.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "location:capri-classic",
+      "region:mariana-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-mod-shops-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.one-eyed-willies-where",
+    "text": "One-Eyed Willie's Auto Shop is at Lake Leonida, in Leonard County.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "location:one-eyed-willies-auto-shop",
+      "region:leonard-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.shacknews.com/article/149779/what-are-the-grand-theft-auto-6-exclusive-single-player-shops",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "gives Lake Leonida"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-mod-shops-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "gives Leonard County"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "files Lake Leonida under North Leonard County"
+      }
+    ],
+    "first_seen": "2026-06-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.bayside-apartment-where",
+    "text": "The Chapter 3 apartment safehouse is in Bayside, Vice City, where Catalan Boulevard meets Delphino Circle.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "location:bayside-apartment",
+      "region:bayside"
+    ],
+    "sources": [
+      {
+        "url": "https://gta.wiki/w/Bayside_Apartments",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-safehouses/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "gives Bayside only"
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.turtle-head-power-station-where",
+    "text": "The T.H. (Turtle Head) Power Station stands on an island just east of Hamlet.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "location:turtle-head-power-station",
+      "region:hamlet"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-vice-city-retro-easter-egg-walkthrough-rewards/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "lists T.H. Power Station under Mariana County"
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.vela-rota-garage-where",
+    "text": "The Vela Rota Driver Garage is in Capri.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "location:vela-rota-driver-garage",
+      "region:capri"
+    ],
+    "sources": [
+      {
+        "url": "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
   }
 ]

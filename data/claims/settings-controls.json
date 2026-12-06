@@ -16,7 +16,8 @@
       "menus"
     ],
     "entities": [
-      "setting:restore-defaults"
+      "setting:restore-defaults",
+      "setting:control-scheme"
     ],
     "sources": [
       {
@@ -251,7 +252,10 @@
     ],
     "entities": [
       "setting:accessible-combat",
-      "setting:reduced-vehicle-damage"
+      "setting:reduced-vehicle-damage",
+      "setting:simplified-mini-games",
+      "setting:auto-drive",
+      "system:cheats"
     ],
     "sources": [
       {
@@ -299,7 +303,8 @@
     "entities": [
       "setting:simplified-mini-games",
       "setting:auto-drive",
-      "setting:targeting"
+      "setting:targeting",
+      "system:auto-drive"
     ],
     "sources": [
       {
@@ -312,7 +317,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed report says assists do not disable trophies."
+        "note": "The first research summary says assists do not disable trophies."
       }
     ],
     "first_seen": "2026-11-20",
@@ -338,7 +343,9 @@
       "trophies",
       "cheats"
     ],
-    "entities": [],
+    "entities": [
+      "system:cheats"
+    ],
     "sources": [
       {
         "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
@@ -463,14 +470,17 @@
       "minigames"
     ],
     "entities": [
-      "setting:simplified-mini-games"
+      "setting:simplified-mini-games",
+      "gear:slim-jim",
+      "gear:snap-gun",
+      "activity:pool"
     ],
     "sources": [
       {
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed list includes these."
+        "note": "The first research summary's list includes these."
       }
     ],
     "first_seen": "2026-12-05",
@@ -501,7 +511,8 @@
       "setting:hold-assist",
       "setting:action-input-modes",
       "setting:fishing-input",
-      "setting:auto-equip-helmet"
+      "setting:auto-equip-helmet",
+      "activity:fishing"
     ],
     "sources": [
       {
@@ -554,7 +565,8 @@
       "fishing"
     ],
     "entities": [
-      "setting:fishing-input"
+      "setting:fishing-input",
+      "activity:fishing"
     ],
     "sources": [
       {
@@ -841,7 +853,8 @@
       "control-scheme"
     ],
     "entities": [
-      "setting:control-scheme"
+      "setting:control-scheme",
+      "control:crouch"
     ],
     "sources": [
       {
@@ -1347,7 +1360,8 @@
       "aiming"
     ],
     "entities": [
-      "setting:targeting"
+      "setting:targeting",
+      "setting:accessible-combat"
     ],
     "sources": [
       {
@@ -1603,7 +1617,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed report, attributed to the r/GTA6 preset thread."
+        "note": "First research summary, attributed to the r/GTA6 preset thread."
       },
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y1do7i/everything_i_did_to_make_gta_6_more_responsive_on/",
@@ -1710,7 +1724,8 @@
     ],
     "entities": [
       "setting:adaptive-speed-limiter",
-      "control:accelerate"
+      "control:accelerate",
+      "setting:adaptive-triggers-resistance"
     ],
     "sources": [
       {
@@ -1922,7 +1937,9 @@
       "platform",
       "ps5-pro"
     ],
-    "entities": [],
+    "entities": [
+      "term:pssr"
+    ],
     "sources": [
       {
         "url": "https://wccftech.com/rockstar-grand-theft-auto-vi-30-fps-ps5-pro-no-performance-mode/",
@@ -2057,7 +2074,9 @@
       "platform",
       "cloud"
     ],
-    "entities": [],
+    "entities": [
+      "term:xbox-cloud-gaming"
+    ],
     "sources": [
       {
         "url": "https://wccftech.com/rockstar-grand-theft-auto-vi-30-fps-ps5-pro-no-performance-mode/",
@@ -2329,7 +2348,7 @@
   {
     "id": "settings-controls.gore-toggles",
     "text": "Display > Visual Effects has a Dismemberment toggle (default Off) and a Blood & Gore level (default High).",
-    "detail": "Corrects the seed's placement of Dismemberment under Gameplay. Tier 4 only.",
+    "detail": "Corrects the first research summary's placement of Dismemberment under Gameplay. Tier 4 only.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -2357,7 +2376,7 @@
         "url": "https://chatgpt.com/",
         "stance": "mentions",
         "access": "relay",
-        "note": "Seed placed Dismemberment under Gameplay."
+        "note": "The first research summary placed Dismemberment under Gameplay."
       }
     ],
     "first_seen": "2026-11-18",
@@ -2667,7 +2686,8 @@
     ],
     "entities": [
       "setting:hud-notifications",
-      "setting:progress-notifications"
+      "setting:progress-notifications",
+      "system:criminal-profile"
     ],
     "sources": [
       {
@@ -2800,7 +2820,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed claim."
+        "note": "Claim from the first research summary."
       },
       {
         "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
@@ -2973,7 +2993,8 @@
       "auto-drive"
     ],
     "entities": [
-      "setting:auto-drive"
+      "setting:auto-drive",
+      "system:auto-drive"
     ],
     "sources": [
       {
@@ -3681,7 +3702,7 @@
   {
     "id": "settings-controls.radio-double-tap",
     "text": "Double-tap D-pad Left to switch the radio on or off; it also works on foot with earbuds in, and holding Left opens the full radio menu.",
-    "detail": "The seed's 'headphones allow radio on foot' is supported: Push Square names earbuds, GTABase lists a radio menu on foot, swimming and parachuting.",
+    "detail": "The first research summary's 'headphones allow radio on foot' is supported: Push Square names earbuds, GTABase lists a radio menu on foot, swimming and parachuting.",
     "kind": "hidden-feature",
     "status": "confirmed",
     "spoiler": 0,
@@ -3696,7 +3717,8 @@
       "radio"
     ],
     "entities": [
-      "control:radio-toggle"
+      "control:radio-toggle",
+      "gear:headphones"
     ],
     "sources": [
       {
@@ -3795,7 +3817,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed list."
+        "note": "The first research summary's list."
       },
       {
         "url": "https://beebom.com/gta-6-secret-controls/",
@@ -4030,7 +4052,7 @@
   {
     "id": "settings-controls.push-jet-ski-r1",
     "text": "Hold R1 (RB) behind a beached jet ski to push it back into the water.",
-    "detail": "Corrects the seed report, which gave L1.",
+    "detail": "Corrects the first research summary, which gave L1.",
     "kind": "hidden-feature",
     "status": "confirmed",
     "spoiler": 0,
@@ -4064,7 +4086,7 @@
         "url": "https://chatgpt.com/",
         "stance": "contradicts",
         "access": "relay",
-        "note": "Seed says hold L1."
+        "note": "The first research summary says hold L1."
       }
     ],
     "first_seen": "2026-11-25",
@@ -4115,7 +4137,7 @@
   {
     "id": "settings-controls.partner-two-cars",
     "text": "To move two cars at once, hold D-pad Right and press Cross (A) to have your partner drive, then in your car hold Right and press Square (X) to have them follow.",
-    "detail": "Push Square suggests it for getaway cars before robberies; the seed report suggests it for delivering two cars in vehicle sales.",
+    "detail": "Push Square suggests it for getaway cars before robberies; the first research summary suggests it for delivering two cars in vehicle sales.",
     "kind": "strategy",
     "status": "reported",
     "spoiler": 0,
@@ -4151,7 +4173,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed mentions partner following in a second vehicle."
+        "note": "The first research summary mentions partner following in a second vehicle."
       }
     ],
     "first_seen": "2026-11-25",
@@ -4197,7 +4219,7 @@
         "url": "https://chatgpt.com/",
         "stance": "mentions",
         "access": "relay",
-        "note": "Seed: takes the passenger seat."
+        "note": "First research summary: takes the passenger seat."
       }
     ],
     "first_seen": "2026-11-25",
@@ -4241,7 +4263,7 @@
   {
     "id": "settings-controls.interact-people-hold-l2",
     "text": "Interact with people by holding L2 (LT) to target them, not D-pad Up; hold D-pad Up is the WAiNK app on foot and vehicle interact.",
-    "detail": "Corrects the seed report.",
+    "detail": "Corrects the first research summary.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -4256,7 +4278,8 @@
     ],
     "entities": [
       "control:interact-people",
-      "control:waink"
+      "control:waink",
+      "app:waink"
     ],
     "sources": [
       {
@@ -4275,7 +4298,7 @@
         "url": "https://chatgpt.com/",
         "stance": "contradicts",
         "access": "relay",
-        "note": "Seed says hold D-pad Up interacts with NPCs."
+        "note": "The first research summary says hold D-pad Up interacts with NPCs."
       }
     ],
     "first_seen": "2026-11-18",
@@ -4301,7 +4324,8 @@
     ],
     "entities": [
       "control:focus",
-      "setting:focus-input"
+      "setting:focus-input",
+      "stat:focus"
     ],
     "sources": [
       {
@@ -4347,14 +4371,15 @@
       "driving"
     ],
     "entities": [
-      "control:focus"
+      "control:focus",
+      "stat:focus"
     ],
     "sources": [
       {
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed claim."
+        "note": "Claim from the first research summary."
       }
     ],
     "first_seen": "2026-12-05",
@@ -4535,7 +4560,8 @@
       "hud"
     ],
     "entities": [
-      "control:hud-objective"
+      "control:hud-objective",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -4577,7 +4603,9 @@
     ],
     "entities": [
       "control:waink",
-      "control:waink-scan"
+      "control:waink-scan",
+      "app:waink",
+      "gear:binoculars"
     ],
     "sources": [
       {
@@ -4618,7 +4646,9 @@
     ],
     "entities": [
       "control:heal-zombix",
-      "control:heal-adrenaline"
+      "control:heal-adrenaline",
+      "item:zombix",
+      "item:adrenaline"
     ],
     "sources": [
       {
@@ -4651,7 +4681,8 @@
       "travel"
     ],
     "entities": [
-      "control:interact-people"
+      "control:interact-people",
+      "app:rydeme"
     ],
     "sources": [
       {
@@ -4774,7 +4805,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed claim."
+        "note": "Claim from the first research summary."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-guide-20-things-game-doesnt-tell-you/",
@@ -4891,7 +4922,8 @@
       "combat"
     ],
     "entities": [
-      "control:shoot-from-vehicle"
+      "control:shoot-from-vehicle",
+      "gear:parachute"
     ],
     "sources": [
       {
@@ -5068,7 +5100,9 @@
       "hunting"
     ],
     "entities": [
-      "setting:focus-trail-colorblind-mode"
+      "setting:focus-trail-colorblind-mode",
+      "activity:hunting",
+      "stat:focus"
     ],
     "sources": [
       {

@@ -9,15 +9,19 @@
 <meta name="theme-color" content="#110F1C" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F5EFE3" media="(prefers-color-scheme: light)">
 <!-- Apply the stored theme before first paint. Reads the profile, tolerates
-     anything: a missing, old or broken profile (or no storage) falls back to
-     dark. "system" resolves to light or dark here exactly as app.js does, so
-     the page never repaints on boot. app.js keeps data-theme in step after. -->
+     anything. A first visit (no profile yet) follows the device; a broken
+     profile or no storage does too. "system" means light when the device asks
+     for light and dark otherwise, exactly as app.js resolves it, so the page
+     never repaints on boot. app.js keeps data-theme in step after. -->
 <script>
 (function () {
-  var t = 'dark';
+  var t = 'system';
   try {
-    var p = JSON.parse(window.localStorage.getItem('vca-profile') || 'null');
+    var raw = window.localStorage.getItem('vca-profile');
+    var p = JSON.parse(raw || 'null');
     if (p && typeof p === 'object' && (p.theme === 'light' || p.theme === 'system' || p.theme === 'dark')) t = p.theme;
+  } catch (e) { t = 'system'; }
+  try {
     if (t === 'system') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   } catch (e) { t = 'dark'; }
   document.documentElement.setAttribute('data-theme', t);
@@ -220,6 +224,7 @@
 <script src="js/views-home.js" defer></script>
 <script src="js/views-play.js" defer></script>
 <script src="js/views-ref.js" defer></script>
+<script src="js/views-search.js" defer></script>
 <script src="js/views-know.js" defer></script>
 <script src="js/lab.js" defer></script>
 <script src="js/app.js" defer></script>

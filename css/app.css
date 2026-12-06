@@ -1327,3 +1327,94 @@ textarea.field-ctl { resize: vertical; font-family: var(--font-mono); font-size:
   .search-best { border-left-color: Highlight; }
   .search-word { border-color: CanvasText; }
 }
+
+/* ================================================================
+   20. Play pages: picker, peeked marks, linked rows, bulk answers
+   (classes made by js/views-home.js, js/views-play.js and js/ui.js;
+   owned by the play-pages work, D-040 QA round)
+   ================================================================ */
+
+/* the mission picker: a full-width select that never pushes the page sideways */
+.picker select { width: 100%; min-width: 0; }
+.picker label { gap: var(--s-1); }
+
+/* a checklist row that names an entry links to it */
+.check-link { color: inherit; text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: .18em; overflow-wrap: anywhere; }
+.check-link:hover { text-decoration-color: currentColor; }
+
+/* shown only because the reader peeked: marked, with a way to hide it again */
+.peeked-flag {
+  display: inline-flex; align-items: center; gap: .3em; margin-left: .4em; vertical-align: .05em;
+  padding: .05em .5em; border-radius: var(--r-1); border: 1px dashed var(--ink-2);
+  font-size: var(--t-xs); font-weight: 700; color: var(--ink-2); white-space: nowrap;
+}
+.claim-meta .peeked-flag { margin-left: 0; }
+.peeked {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4);
+  padding: var(--s-2) var(--s-4); border-radius: var(--r-2); border: 1px dashed var(--rule-2);
+  color: var(--ink-2); font-size: var(--t-sm);
+}
+.peeked-text { display: flex; gap: var(--s-2); align-items: flex-start; min-width: 0; flex: 1 1 14rem; margin: 0; }
+.peeked-text .ico { margin-top: .2em; }
+
+/* bulk answers on Catch up: wrap, never overflow */
+.bulk { gap: var(--s-2); }
+.bulk .btn { white-space: normal; text-align: left; }
+
+@media (forced-colors: active) {
+  .peeked, .peeked-flag { border-color: CanvasText; }
+}
+
+/* ================================================================
+   21. Reference pages: hubs
+   (classes made by js/views-ref.js: entry pages as hubs, region
+   roll-ups, the valuables table, the mission's place in the story)
+   ================================================================ */
+
+/* chips in a ledger cell or a "same list" row wrap and never push sideways */
+.hub-chips { gap: var(--s-1) var(--s-2); min-width: 0; }
+.hub-chips .echip { max-width: 100%; }
+
+/* the valuables table: a key valuable is marked, an extra is quieter */
+.hub-key, .hub-extra {
+  display: inline-block; margin-top: .15em; padding: 0 .5em; border-radius: var(--r-pill);
+  font-size: var(--t-xs); font-weight: 700; white-space: nowrap; vertical-align: .1em;
+}
+.hub-key { background: var(--accent); color: var(--accent-ink); }
+.hub-extra { border: 1px solid var(--rule-2); color: var(--ink-2); font-weight: 600; }
+.hub-code { font-size: var(--t-lg); font-weight: 700; letter-spacing: .08em; }
+.hub-cell { display: block; min-width: 0; }
+.hub-clue { display: block; margin-top: var(--s-1); font-size: var(--t-sm); }
+.hub-vals .tbl td, .hub-vals .tbl th { overflow-wrap: anywhere; }
+/* stacked rows are grids: keep the chip and the pill their own width */
+.hub-vals .tbl th > *, .hub-vals .tbl td > * { justify-self: start; max-width: 100%; }
+
+/* a mission's neighbours in story order: side by side when there is room */
+.hub-seq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+@media (min-width: 30em) { .hub-seq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hub-seq-item {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); min-width: 0;
+  padding: var(--s-3); border: 1px solid var(--rule); border-radius: var(--r-2); background: var(--surface);
+}
+.hub-seq-item .plate { margin: 0; }
+.hub-seq-item .veil { margin-top: var(--s-2); }
+
+/* "I am here": the play pages' picker form, on a mission page */
+.hub-here { max-width: var(--measure); padding: var(--s-3) var(--s-4); border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--r-2) var(--r-2) 0; }
+.hub-here select { width: 100%; min-width: 0; }
+.hub-here p { margin: 0; }
+
+/* a region's areas within, nested */
+.hub-tree { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.hub-tree .hub-tree { margin-top: var(--s-2); padding-left: var(--s-4); border-left: 1px solid var(--rule); }
+.hub-tree li { min-width: 0; overflow-wrap: anywhere; }
+
+/* the region filter on a type list */
+.hub-region { max-width: 24rem; }
+.hub-region select { width: 100%; min-width: 0; }
+
+@media (forced-colors: active) {
+  .hub-key { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .hub-extra, .hub-seq-item { border-color: CanvasText; }
+  .hub-here { border-left-color: Highlight; }
+}

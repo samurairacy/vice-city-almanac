@@ -109,18 +109,20 @@
     "id": "mission:prologue",
     "type": "mission",
     "name": "Prologue",
-    "summary": "Opening mission played before Chapter 1 proper; manual saving is not available until it ends.",
-    "spoiler": 1,
+    "summary": "The opening mission: a scripted tutorial played as Lucia, starting in a prison cell.",
+    "spoiler": 0,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "intro",
       "order": 1,
-      "protagonist": null,
+      "protagonist": "lucia",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:gone-fishing"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -133,18 +135,22 @@
     "id": "mission:gone-fishing",
     "type": "mission",
     "name": "Gone Fishing",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 2 in GTABase's list.",
+    "summary": "Jason's first mission, with Cal: a stealth job at a gang camp and a flight home; it introduces Focus Mode and Jason's house.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 2,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:cal-hampton",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "location:jasons-house",
+        "gear:binoculars",
+        "gear:flashlight"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -157,14 +163,16 @@
     "id": "mission:gear-up",
     "type": "mission",
     "name": "Gear Up",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 3 in GTABase's list.",
+    "summary": "Short Chapter 1 errand for Jason: collect pay from the mailbox and buy a long gun in Key Lento.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Pick Up Another Gun"
+    ],
     "attrs": {
       "kind": "main",
       "order": 3,
-      "protagonist": null,
+      "protagonist": "jason",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
@@ -181,18 +189,22 @@
     "id": "mission:unwanted-attention",
     "type": "mission",
     "name": "Unwanted Attention",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 4 in GTABase's list.",
+    "summary": "Chapter 1 car job with Cal: take a car from a police impound in Hamlet and deliver it; it gives you a police scanner.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Go See Cal"
+    ],
     "attrs": {
       "kind": "main",
       "order": 4,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:cal-hampton",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "app:cop-scanner"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -205,18 +217,22 @@
     "id": "mission:lab-fees",
     "type": "mission",
     "name": "Lab Fees",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 5 in GTABase's list.",
+    "summary": "Chapter 1 rent collection for Brian in Key Lento; it opens Brian's lockup as a place to sell stolen goods.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Collect Brian's Rent"
+    ],
     "attrs": {
       "kind": "main",
       "order": 5,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "gear:duffel-bag"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -229,15 +245,17 @@
     "id": "mission:pipework",
     "type": "mission",
     "name": "Pipework",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 6 in GTABase's list.",
+    "summary": "Chapter 1 odd job: collect rent from a Key Lento tenant and fix her sink.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Collect Mandy's Rent"
+    ],
     "attrs": {
       "kind": "main",
       "order": 6,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -253,18 +271,22 @@
     "id": "mission:just-a-scratch",
     "type": "mission",
     "name": "Just a Scratch",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 7 in GTABase's list.",
+    "summary": "Chapter 1 tutorial at Coastal Auto Care: a free repair and respray for Jason's car.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Fix Your Car"
+    ],
     "attrs": {
       "kind": "main",
       "order": 7,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:joey",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "location:coastal-auto-care"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -277,18 +299,23 @@
     "id": "mission:hey-arnold",
     "type": "mission",
     "name": "Hey Arnold!",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 8 in GTABase's list.",
+    "summary": "Chapter 1 job with Brian and Cal in the Keys: a search, a car chase and a confrontation.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Meet Brian",
+      "Hey Arnold"
+    ],
     "attrs": {
       "kind": "main",
       "order": 8,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:island-dreams"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -301,18 +328,23 @@
     "id": "mission:island-dreams",
     "type": "mission",
     "name": "Island Dreams",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 9 in GTABase's list.",
+    "summary": "Chapter 1 dive job for Kenton: guide a group to a wreck and find treasure; it opens treasure diving.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Work for Kenton"
+    ],
     "attrs": {
       "kind": "main",
       "order": 9,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:kenton-rees",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "gear:metal-detector",
+        "activity:treasure-diving"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -325,18 +357,28 @@
     "id": "mission:feng-shui",
     "type": "mission",
     "name": "Feng Shui",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 10 in GTABase's list.",
+    "summary": "Chapter 1 evening at Jason's house with Cal: rearrange the furniture and play video games; it opens the errands for Lucia.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Meet Cal"
+    ],
     "attrs": {
       "kind": "main",
       "order": 10,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:cal-hampton",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:coming-home",
+        "mission:pick-up-groceries",
+        "mission:buy-flowers",
+        "mission:buy-lucia-a-necklace",
+        "mission:get-the-chop",
+        "mission:get-lucias-clothes",
+        "activity:video-games"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -349,18 +391,23 @@
     "id": "mission:coming-home",
     "type": "mission",
     "name": "Coming Home",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 11 in GTABase's list.",
+    "summary": "Chapter 1 pickup at the Hamlet prison followed by a night out; Lucia then lives at Jason's house.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Lucia's Release"
+    ],
     "attrs": {
       "kind": "main",
       "order": 11,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:clean-up-after-donnie",
+        "mission:buck-me"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -373,18 +420,22 @@
     "id": "mission:clean-up-after-donnie",
     "type": "mission",
     "name": "Clean Up After Donnie",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 12 in GTABase's list.",
+    "summary": "Chapter 1 recovery job for Donnie in the Hamlet swamps; it opens Donnie's trailer as a fence.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Donnie's Drop"
+    ],
     "attrs": {
       "kind": "main",
       "order": 12,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:donnie",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "location:donnies-trailer-fence"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -397,18 +448,25 @@
     "id": "mission:buck-me",
     "type": "mission",
     "name": "Buck Me",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 13 in GTABase's list.",
+    "summary": "Chapter 1 tutorial at the Key Lento bank: open the BuckMe account and learn the phone.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Set Up Bank Account"
+    ],
     "attrs": {
       "kind": "main",
       "order": 13,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "app:buckme",
+        "system:family-savings",
+        "mission:deposit-cash-into-buckme",
+        "mission:save-for-the-future"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -421,18 +479,24 @@
     "id": "mission:down-to-earth",
     "type": "mission",
     "name": "Down to Earth",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 14 in GTABase's list.",
+    "summary": "Chapter 1 job for Brian: clean a boat, then a seaplane drop run with Lucia.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 14,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:day-release",
+        "mission:clear-skies",
+        "mission:find-the-lost-drugs",
+        "mission:meditate-with-lucia",
+        "activity:meditation"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -445,14 +509,14 @@
     "id": "mission:deposit-cash-into-buckme",
     "type": "mission",
     "name": "Deposit Cash Into BuckMe",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 15 in GTABase's list.",
+    "summary": "Chapter 1 banking task with no map marker: deposit pocket cash at any ATM.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 15,
-      "protagonist": null,
+      "protagonist": "jason",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
@@ -467,7 +531,7 @@
     "id": "mission:save-for-the-future",
     "type": "mission",
     "name": "Save for the Future",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 16 in GTABase's list.",
+    "summary": "Running banking goal with no map marker: move money into Family Savings to reach each tier.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
@@ -478,7 +542,9 @@
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "system:family-savings"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -489,18 +555,23 @@
     "id": "mission:day-release",
     "type": "mission",
     "name": "Day Release",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 17 in GTABase's list.",
+    "summary": "Chapter 1 day out with Mattia and Kat: boats, jet skis, a party and two tails.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Meet Mattia & Kat",
+      "Meet Mattia and Kat"
+    ],
     "attrs": {
       "kind": "main",
       "order": 17,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:mattia",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:clock-out"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -513,18 +584,22 @@
     "id": "mission:clear-skies",
     "type": "mission",
     "name": "Clear Skies",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 18 in GTABase's list.",
+    "summary": "Chapter 1 flying job with Donnie: escort a plane, then a fight at an airstrip and a bike chase.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Join Donnie On A Job"
+    ],
     "attrs": {
       "kind": "main",
       "order": 18,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:donnie",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:building-a-life"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -537,18 +612,20 @@
     "id": "mission:building-a-life",
     "type": "mission",
     "name": "Building a Life",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 19 in GTABase's list.",
+    "summary": "Short Chapter 1 scene at Jason's house: assemble a coffee table.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 19,
-      "protagonist": null,
+      "protagonist": "jason",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:swamped"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -559,18 +636,21 @@
     "id": "mission:swamped",
     "type": "mission",
     "name": "Swamped",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 20 in GTABase's list.",
+    "summary": "Chapter 1 job for Brian in north-west Mariana County: a camp visit, a fight and a boat and helicopter pursuit.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 20,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:don-gone",
+        "mission:donnies-lost-drugs"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -583,18 +663,22 @@
     "id": "mission:don-gone",
     "type": "mission",
     "name": "Don Gone",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 21 in GTABase's list.",
+    "summary": "Chapter 1 errand at Donnie's trailer in Key Lento: pack some belongings, drive out of town and get rid of a car.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Head to Donnie's Trailer"
+    ],
     "attrs": {
       "kind": "main",
       "order": 21,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:recalibration"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -607,18 +691,22 @@
     "id": "mission:recalibration",
     "type": "mission",
     "name": "Recalibration",
-    "summary": "Last Chapter 1 mission before the Tourist Trap point of no return.",
+    "summary": "Chapter 1 day with Cal and Lucia: buy beer, fish from a boat and grill the catch.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Talk to Lucia"
+    ],
     "attrs": {
       "kind": "main",
       "order": 22,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:tourist-trap"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -634,15 +722,19 @@
     "summary": "Chapter 1 mission that starts a locked chain of three missions ending the chapter.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Take Up Mattia's Offer"
+    ],
     "attrs": {
       "kind": "main",
       "order": 23,
       "protagonist": "both",
-      "giver": null,
+      "giver": "character:mattia",
       "point_of_no_return": true,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:home-sweet-home"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -656,18 +748,20 @@
     "id": "mission:home-sweet-home",
     "type": "mission",
     "name": "Home Sweet Home",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 24 in GTABase's list.",
+    "summary": "Late Chapter 1 mission played as Lucia, starting at Jason's house in Key Lento.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 24,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:discharge-time"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -680,18 +774,20 @@
     "id": "mission:discharge-time",
     "type": "mission",
     "name": "Discharge Time",
-    "summary": "Main story mission in Chapter 1 (Just Like Paradise), number 25 in GTABase's list.",
+    "summary": "The last Chapter 1 mission; Chapter 2 follows it.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 25,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:whats-in-the-bag"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -704,18 +800,24 @@
     "id": "mission:whats-in-the-bag",
     "type": "mission",
     "name": "What's in the Bag?",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 26 in GTABase's list.",
+    "summary": "The short first mission of Chapter 2, at the Starlet Motel in Kelly County.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 26,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:ambulance-chaser",
+        "mission:overnight-charges",
+        "mission:just-moved-in",
+        "mission:play-nurse",
+        "location:starlet-motel"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -728,15 +830,17 @@
     "id": "mission:ambulance-chaser",
     "type": "mission",
     "name": "Ambulance Chaser",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 27 in GTABase's list.",
+    "summary": "Chapter 2 job for Lucia near the Starlet Motel: chase a stolen vehicle on an ATV and destroy it.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Move the Ambulance"
+    ],
     "attrs": {
       "kind": "main",
       "order": 27,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -752,15 +856,17 @@
     "id": "mission:play-nurse",
     "type": "mission",
     "name": "Play Nurse",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 28 in GTABase's list.",
+    "summary": "Ongoing Chapter 2 task with no marker: return to the Starlet Motel to check on Jason; it closes after Breakfast Run.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Take Care of Jason"
+    ],
     "attrs": {
       "kind": "main",
       "order": 28,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:jason-duval",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -773,18 +879,23 @@
     "id": "mission:overnight-charges",
     "type": "mission",
     "name": "Overnight Charges",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 29 in GTABase's list.",
+    "summary": "Chapter 2 talk with the Starlet Motel manager about what the room costs.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "See Linda, The Manager",
+      "See Linda"
+    ],
     "attrs": {
       "kind": "main",
       "order": 29,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:linda",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:behind-on-payments"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -795,18 +906,20 @@
     "id": "mission:just-moved-in",
     "type": "mission",
     "name": "Just Moved In",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 30 in GTABase's list.",
+    "summary": "Chapter 2 shopping errand: buy eight items at the store across from the Starlet Motel.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 30,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:girls-trip"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -819,20 +932,27 @@
     "id": "mission:girls-trip",
     "type": "mission",
     "name": "Girls' Trip",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 31 in GTABase's list.",
+    "summary": "Chapter 2 errand run with Vicki around Kelly County to find painkillers.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [
-      "Girl's Trip"
+      "Girl's Trip",
+      "Find Painkillers"
     ],
     "attrs": {
       "kind": "main",
       "order": 31,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:vicki",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:pick-up-a-gun",
+        "mission:moses",
+        "mission:new-look",
+        "mission:how-do-i-look",
+        "mission:got-pills-painkiller-supplier"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -848,16 +968,21 @@
     "summary": "Chapter 2 mission that opens vehicle fencing.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Take A Vehicle to Moses"
+    ],
     "attrs": {
       "kind": "main",
       "order": 32,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:moses",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": [
-        "activity:moses-car-sales"
+        "activity:moses-car-sales",
+        "gear:slim-jim",
+        "app:scooter-bros",
+        "system:vehicle-registration"
       ]
     },
     "sources": [
@@ -872,15 +997,15 @@
     "id": "mission:new-look",
     "type": "mission",
     "name": "New Look",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 33 in GTABase's list.",
+    "summary": "Chapter 2 errand: buy any haircut for Lucia at the Port Gellhorn salon.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 33,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -894,15 +1019,15 @@
     "id": "mission:how-do-i-look",
     "type": "mission",
     "name": "How Do I Look?",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 34 in GTABase's list.",
+    "summary": "Chapter 2 errand: buy Lucia a top and trousers or shorts at Bargain World in Port Gellhorn.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 34,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -916,20 +1041,23 @@
     "id": "mission:got-pills-painkiller-supplier",
     "type": "mission",
     "name": "Got Pills? Painkiller Supplier",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 35 in GTABase's list.",
+    "summary": "Chapter 2 waiting task: two phone calls from Dunk, with no map marker.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [
-      "Painkiller Supplier"
+      "Painkiller Supplier",
+      "Dunk Will Be in Touch"
     ],
     "attrs": {
       "kind": "main",
       "order": 35,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:dunk",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:slam-dunk"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -940,18 +1068,24 @@
     "id": "mission:daily-driver",
     "type": "mission",
     "name": "Daily Driver",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 36 in GTABase's list.",
+    "summary": "Chapter 2 car theft for Moses: take a specific '82 Crawler from a guarded yard and deliver it; it opens garages.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Steal the Crawler for Moses"
+    ],
     "attrs": {
       "kind": "main",
       "order": 36,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:moses",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "app:vice-city-real-estate",
+        "location:port-gellhorn-station-garage",
+        "mission:steal-vehicles-for-moses"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -964,15 +1098,15 @@
     "id": "mission:behind-on-payments",
     "type": "mission",
     "name": "Behind on Payments",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 37 in GTABase's list.",
+    "summary": "Chapter 2 task: take $900 to the Starlet Motel front desk to pay for the room.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 37,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:linda",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -986,18 +1120,20 @@
     "id": "mission:slam-dunk",
     "type": "mission",
     "name": "Slam Dunk",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 38 in GTABase's list.",
+    "summary": "Chapter 2 job for Dunk in Port Gellhorn: a tail to the docks and a gunfight at an airstrip; Dunk becomes a fence.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 38,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:dunk",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:breakfast-run"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1010,19 +1146,22 @@
     "id": "mission:breakfast-run",
     "type": "mission",
     "name": "Breakfast Run",
-    "summary": "Chapter 2 mission during which switching between Jason and Lucia unlocks.",
+    "summary": "Chapter 2 robbery run for Jason and Lucia: three timed hold-ups in Port Gellhorn, then lose the police.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Check on Jason"
+    ],
     "attrs": {
       "kind": "main",
       "order": 39,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:jason-duval",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": [
-        "system:character-switching"
+        "system:character-switching",
+        "mission:coffee-break"
       ]
     },
     "sources": [
@@ -1044,13 +1183,19 @@
     "attrs": {
       "kind": "main",
       "order": 40,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": [
         "activity:pawn-shops",
-        "activity:hunting"
+        "activity:hunting",
+        "system:character-switching",
+        "mission:thrillbillies",
+        "mission:hit-avery-pawn",
+        "mission:hit-kingpin-bowling",
+        "mission:impounded-vehicle",
+        "mission:prepare-for-vice-city"
       ]
     },
     "sources": [
@@ -1072,11 +1217,13 @@
     "attrs": {
       "kind": "main",
       "order": 41,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:checking-out"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1087,15 +1234,17 @@
     "id": "mission:afternoon-delight",
     "type": "mission",
     "name": "Afternoon Delight",
-    "summary": "Main story mission in Chapter 2 (Paradise Lost), number 42 in GTABase's list.",
+    "summary": "Chapter 2 job for Vicki: rob the office safe at Delights Cabaret in Port Gellhorn and escape.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Rob Vicki's Boss"
+    ],
     "attrs": {
       "kind": "main",
       "order": 42,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:vicki",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -1114,7 +1263,9 @@
     "summary": "Final Chapter 2 mission and its point of no return.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Move to Vice City"
+    ],
     "attrs": {
       "kind": "main",
       "order": 43,
@@ -1123,7 +1274,8 @@
       "point_of_no_return": true,
       "missable": false,
       "unlocks": [
-        "region:vice-city"
+        "region:vice-city",
+        "mission:welcome-to-vice-city"
       ]
     },
     "sources": [
@@ -1138,18 +1290,22 @@
     "id": "mission:welcome-to-vice-city",
     "type": "mission",
     "name": "Welcome to Vice City",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 44 in GTABase's list.",
+    "summary": "The first Chapter 3 mission: drive to the Jack of Hearts in Crosstown, then to your new apartment in Bayside.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 44,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "location:bayside-apartment",
+        "location:pay-n-spray",
+        "system:vehicle-registration"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1162,18 +1318,25 @@
     "id": "mission:dealers-choice",
     "type": "mission",
     "name": "Dealer's Choice",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 45 in GTABase's list.",
+    "summary": "Chapter 3 job for Dre'Quan: collect product and deliver it to buyers in Vice City.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Go See Dre'Quan"
+    ],
     "attrs": {
       "kind": "main",
       "order": 45,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:dubious-provenance",
+        "mission:mami-knows-best",
+        "mission:join-a-street-race",
+        "mission:get-your-wheels"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1186,18 +1349,23 @@
     "id": "mission:meet-the-heders",
     "type": "mission",
     "name": "Meet the Heders",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 46 in GTABase's list.",
+    "summary": "Chapter 3 dinner with Brian, then a container job at the Vice City docks; it gives the Cut-off Tool.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Meet Brian & Lori",
+      "Encrypted Hard Drive"
+    ],
     "attrs": {
       "kind": "main",
       "order": 46,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "gear:cut-off-tool"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1210,18 +1378,24 @@
     "id": "mission:dubious-provenance",
     "type": "mission",
     "name": "Dubious Provenance",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 47 in GTABase's list.",
+    "summary": "Chapter 3 job in parts, starting with an antique appraisal in Capri; later parts follow over several days.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Visit the Antique Store"
+    ],
     "attrs": {
       "kind": "main",
       "order": 47,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:here-kitty-kitty",
+        "mission:boobie-time",
+        "activity:halifax-follow-ups"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1234,18 +1408,23 @@
     "id": "mission:mami-knows-best",
     "type": "mission",
     "name": "Mami Knows Best",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 48 in GTABase's list.",
+    "summary": "Chapter 3 job for Mia in Hamlet: clear a property and wreck another with an excavator.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Catch Up With Mia"
+    ],
     "attrs": {
       "kind": "main",
       "order": 48,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:mia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:send-money-to-lorena",
+        "mission:south-leonida-real-estate"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1258,18 +1437,23 @@
     "id": "mission:tyrone",
     "type": "mission",
     "name": "Tyrone",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 49 in GTABase's list.",
+    "summary": "Chapter 3 visit to Tyrone's apartment complex in La Perle.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Speak with Tyrone",
+      "Meet Tyrone"
+    ],
     "attrs": {
       "kind": "main",
       "order": 49,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:tyrone",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:here-kitty-kitty"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1281,7 +1465,7 @@
     "id": "mission:here-kitty-kitty",
     "type": "mission",
     "name": "Here, Kitty Kitty",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 50 in GTABase's list.",
+    "summary": "Chapter 3 job for Tyrone: track a man across La Perle and chase him up a building; Tyrone then buys goods.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
@@ -1289,7 +1473,7 @@
       "kind": "main",
       "order": 50,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:tyrone",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -1305,18 +1489,20 @@
     "id": "mission:send-money-to-lorena",
     "type": "mission",
     "name": "Send Money to Lorena",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 51 in GTABase's list.",
+    "summary": "Chapter 3 phone task with no marker: send $5,000 to Lorena through BuckMe.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 51,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:lorena",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:send-more-money-to-lorena"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1327,20 +1513,26 @@
     "id": "mission:car-service",
     "type": "mission",
     "name": "Car Service",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 52 in GTABase's list.",
+    "summary": "Chapter 3 car theft for Raul: take a Schafter V12 from a guarded chop shop and deliver it; Randy then buys cars.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [
-      "Car Services"
+      "Car Services",
+      "Steal The Car for Raul"
     ],
     "attrs": {
       "kind": "main",
       "order": 52,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "character:randy",
+        "mission:top-billing",
+        "mission:first-impressions",
+        "mission:crosstown-traffic"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1353,15 +1545,15 @@
     "id": "mission:send-more-money-to-lorena",
     "type": "mission",
     "name": "Send More Money to Lorena",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 53 in GTABase's list.",
+    "summary": "Chapter 3 phone task with no marker: send a second $5,000 to Lorena through BuckMe.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 53,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:lorena",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -1375,15 +1567,17 @@
     "id": "mission:top-billing",
     "type": "mission",
     "name": "Top Billing",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 54 in GTABase's list.",
+    "summary": "Chapter 3 job for Dre'Quan: follow a rival's people through Vice City and get into a house party.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Watch the Real Dimez"
+    ],
     "attrs": {
       "kind": "main",
       "order": 54,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -1399,18 +1593,23 @@
     "id": "mission:boobie-time",
     "type": "mission",
     "name": "Boobie Time",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 55 in GTABase's list.",
+    "summary": "Chapter 3 ride-along for Boobie: collect payments and chase thieves on jet skis; Yasmani then buys goods.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Talk to Boobie"
+    ],
     "attrs": {
       "kind": "main",
       "order": 55,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:boobie-ike",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "character:yasmani",
+        "mission:yasmanis-jewelry-jobs"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1423,19 +1622,25 @@
     "id": "mission:yasmanis-jewelry-jobs",
     "type": "mission",
     "name": "Yasmani's Jewelry Jobs",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 56 in GTABase's list.",
+    "summary": "Chapter 3 set of three jewellery-store robberies for Yasmani, done in any order.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Hit Richardson Jewelry",
+      "Hit Donovan Banks & Co",
+      "Hit Casa de Empeno",
+      "Sell Jewelry to Yasmani"
+    ],
     "attrs": {
       "kind": "main",
       "order": 56,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:yasmani",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": [
-        "activity:jewelry-jobs"
+        "activity:jewelry-jobs",
+        "gear:snap-gun"
       ]
     },
     "sources": [
@@ -1448,15 +1653,17 @@
     "id": "mission:first-impressions",
     "type": "mission",
     "name": "First Impressions",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 57 in GTABase's list.",
+    "summary": "Chapter 3 job for Raul: collect a car on Waxman Island and drive him through a police chase.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Meeting with Raul"
+    ],
     "attrs": {
       "kind": "main",
       "order": 57,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -1472,14 +1679,14 @@
     "id": "mission:caught-slipping",
     "type": "mission",
     "name": "Caught Slipping",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 58 in GTABase's list.",
+    "summary": "Chapter 3 chase at the Bayside apartment: run down two thieves and recover their bags.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 58,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
@@ -1496,18 +1703,24 @@
     "id": "mission:crosstown-traffic",
     "type": "mission",
     "name": "Crosstown Traffic",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 59 in GTABase's list.",
+    "summary": "Chapter 3 job for Raul: a boat and train pursuit that ends in a boat defence.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Meet Raul",
+      "Meet Karim"
+    ],
     "attrs": {
       "kind": "main",
       "order": 59,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:credit-check",
+        "mission:clonin-keys-makin-gs"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1523,12 +1736,14 @@
     "summary": "Chapter 3 mission that opens bank jobs and payday loans and gives the Dye Pack Jammer.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Meet Raul's Crew"
+    ],
     "attrs": {
       "kind": "main",
       "order": 60,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": [
@@ -1549,20 +1764,25 @@
     "id": "mission:clonin-keys-makin-gs",
     "type": "mission",
     "name": "Clonin' Keys, Makin' Gs",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 61 in GTABase's list.",
+    "summary": "Chapter 3 car theft for Randy: clone the key of a high-end car and outrun its tracker; it gives the Key Cloner.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [
-      "Clonin' Keys, Makin' GS"
+      "Clonin' Keys, Makin' GS",
+      "Steal the Zorrusso for Randy",
+      "Granforma Zorrusso"
     ],
     "attrs": {
       "kind": "main",
       "order": 61,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:randy",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "gear:key-cloner",
+        "activity:randy-wish-list"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1573,20 +1793,24 @@
     "id": "mission:sinfrontera-national-bank",
     "type": "mission",
     "name": "Sinfrontera National Bank",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 62 in GTABase's list.",
+    "summary": "Chapter 3 scouting visit to the Sinfrontera National Bank in Tequesta; it opens the heist preparations.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [
-      "Sinfrontera National Bank: Scope Out the Bank"
+      "Sinfrontera National Bank: Scope Out the Bank",
+      "Scope Out the Bank",
+      "Raul's Next Job"
     ],
     "attrs": {
       "kind": "main",
       "order": 62,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:security-expert"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1599,18 +1823,21 @@
     "id": "mission:security-expert",
     "type": "mission",
     "name": "Security Expert",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 63 in GTABase's list.",
+    "summary": "Chapter 3 stealth job in Waning Sands, Leonard County, for Raul's crew.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 63,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:heist-planning",
+        "mission:company-property"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1623,18 +1850,20 @@
     "id": "mission:heist-planning",
     "type": "mission",
     "name": "Heist Planning",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 64 in GTABase's list.",
+    "summary": "Chapter 3 tracker with no marker that lists the preparation jobs for the chapter's heist.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 64,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:the-cartel-heist"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1645,18 +1874,22 @@
     "id": "mission:ride-or-die",
     "type": "mission",
     "name": "Ride or Die",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 65 in GTABase's list.",
+    "summary": "Chapter 3 job for Dre'Quan, Jason only: get limited sneakers, get into a VIP lounge and take a car.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Meet Dre'Quan"
+    ],
     "attrs": {
       "kind": "main",
       "order": 65,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:cooties"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1669,18 +1902,24 @@
     "id": "mission:company-property",
     "type": "mission",
     "name": "Company Property",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 66 in GTABase's list.",
+    "summary": "Chapter 3 job for Brian: load cargo at an airfield and get it away by truck and plane.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Meet Brian"
+    ],
     "attrs": {
       "kind": "main",
       "order": 66,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:safe-word",
+        "mission:the-missing-link",
+        "mission:hidden-charges"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1693,15 +1932,17 @@
     "id": "mission:the-missing-link",
     "type": "mission",
     "name": "The Missing Link",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 67 in GTABase's list.",
+    "summary": "Chapter 3 heist preparation with Andrea, starting at Sloppy Molly's in Watson Bay.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Meet Andrea"
+    ],
     "attrs": {
       "kind": "main",
       "order": 67,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -1717,15 +1958,17 @@
     "id": "mission:safe-word",
     "type": "mission",
     "name": "Safe Word",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 68 in GTABase's list.",
+    "summary": "Chapter 3 heist preparation: steal a safe from a Peacock Estates mansion, then practise safecracking.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Steal the Practice Safe"
+    ],
     "attrs": {
       "kind": "main",
       "order": 68,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:nicole-park",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -1741,18 +1984,22 @@
     "id": "mission:cooties",
     "type": "mission",
     "name": "Cooties",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 69 in GTABase's list.",
+    "summary": "Chapter 3 music-video shoot for Dre'Quan in Crosstown, then a chase.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Shoot the Music Video"
+    ],
     "attrs": {
       "kind": "main",
       "order": 69,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:hidden-charges"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1765,15 +2012,17 @@
     "id": "mission:south-leonida-real-estate",
     "type": "mission",
     "name": "South Leonida Real Estate",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 70 in GTABase's list.",
+    "summary": "Chapter 3 job for Mia in Hamlet, played as Lucia.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Meet Mia"
+    ],
     "attrs": {
       "kind": "main",
       "order": 70,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:mia-caminos",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -1789,18 +2038,23 @@
     "id": "mission:hidden-charges",
     "type": "mission",
     "name": "Hidden Charges",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 71 in GTABase's list.",
+    "summary": "Chapter 3 heist preparation: plant charges on up to three cell towers in Vice City.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Prepping the Explosives",
+      "Meet at the Planning Room"
+    ],
     "attrs": {
       "kind": "main",
       "order": 71,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:karim",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:the-cartel-heist"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1813,15 +2067,17 @@
     "id": "mission:bricked-up",
     "type": "mission",
     "name": "Bricked Up",
-    "summary": "Main story mission in Chapter 3 (Tits Ass Drug Money), number 72 in GTABase's list.",
+    "summary": "Chapter 3 job for Boobie: collect a package from an apartment block and get out.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Return to the Apartment"
+    ],
     "attrs": {
       "kind": "main",
       "order": 72,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:boobie-ike",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -1840,12 +2096,14 @@
     "summary": "Final Chapter 3 mission, the heist the chapter builds towards.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Start the Heist"
+    ],
     "attrs": {
       "kind": "main",
       "order": 73,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2770,7 +3028,7 @@
     "id": "mission:pick-up-groceries",
     "type": "mission",
     "name": "Pick Up Groceries",
-    "summary": "Optional mission available in Chapter 1.",
+    "summary": "Optional Chapter 1 errand for Lucia: buy three marked items at the Key Lento grocery store and carry them home.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [
@@ -2779,8 +3037,8 @@
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": null,
       "unlocks": []
@@ -2794,15 +3052,15 @@
     "id": "mission:buy-flowers",
     "type": "mission",
     "name": "Buy Flowers",
-    "summary": "Optional mission available in Chapter 1.",
+    "summary": "Optional Chapter 1 errand for Lucia: buy a bouquet at the flower stand in south Key Lento.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": null,
       "unlocks": []
@@ -2816,15 +3074,17 @@
     "id": "mission:buy-lucia-a-necklace",
     "type": "mission",
     "name": "Buy Lucia a Necklace",
-    "summary": "Optional mission available in Chapter 1.",
+    "summary": "Optional Chapter 1 errand for Lucia: buy a necklace at the jewellery store in south Key Lento.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Buy a Necklace"
+    ],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:tourist-trap",
@@ -2846,15 +3106,15 @@
     "id": "mission:get-the-chop",
     "type": "mission",
     "name": "Get The Chop",
-    "summary": "Optional mission available in Chapter 1.",
+    "summary": "Optional Chapter 1 errand: get Jason a haircut at the salon in south Key Lento.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": null,
       "unlocks": []
@@ -2868,15 +3128,15 @@
     "id": "mission:get-lucias-clothes",
     "type": "mission",
     "name": "Get Lucia's Clothes",
-    "summary": "Optional mission available in Chapter 1.",
+    "summary": "Optional Chapter 1 errand: collect a bag of Lucia's clothes from a bar in north Key Lento.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:andy",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:coming-home",
@@ -2926,8 +3186,8 @@
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:tourist-trap",
@@ -2937,7 +3197,9 @@
         "replaceable_by": "If skipped, a joint Learn to Meditate Together session appears once both characters are playable in Chapter 2 and opens the remaining meditation spots.",
         "note": "The balcony scene itself does not return. Whether skipping it costs the Positive Mental Attitude trophy is disputed; guides report the replacement session."
       },
-      "unlocks": []
+      "unlocks": [
+        "activity:meditation"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2948,14 +3210,14 @@
     "id": "mission:find-the-lost-drugs",
     "type": "mission",
     "name": "Find the Lost Drugs",
-    "summary": "Optional mission available in Chapter 1.",
+    "summary": "Optional Chapter 1 search in the Mariana County swamps for packages to sell.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
+      "protagonist": "jason",
       "giver": null,
       "point_of_no_return": false,
       "missable": {
@@ -2977,15 +3239,15 @@
     "id": "mission:clock-out",
     "type": "mission",
     "name": "Clock Out",
-    "summary": "Optional mission available in Chapter 1.",
+    "summary": "Optional Chapter 1 errand on a deadline: collect Lucia from the Key Lento Community Center.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:tourist-trap",
@@ -3033,15 +3295,15 @@
     "id": "mission:donnies-lost-drugs",
     "type": "mission",
     "name": "Donnie's Lost Drugs",
-    "summary": "Optional mission available in Chapter 1.",
+    "summary": "Optional Chapter 1 dive: recover a bag from a sunken boat off Key Lento and deliver it to Brian's lockup.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": null,
       "unlocks": []
@@ -3055,15 +3317,15 @@
     "id": "mission:pick-up-a-gun",
     "type": "mission",
     "name": "Pick Up a Gun",
-    "summary": "Optional mission available in Chapter 2.",
+    "summary": "Optional Chapter 2 errand: buy a gun at Gellhorn Outfitters or take one from your locker.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "lucia",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": null,
       "unlocks": []
@@ -3103,7 +3365,9 @@
     "summary": "Strangers & Freaks style side mission available in Chapter 2.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Twist Wrist"
+    ],
     "attrs": {
       "kind": "stranger",
       "order": null,
@@ -3133,7 +3397,7 @@
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": null,
@@ -3158,7 +3422,7 @@
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": null,
@@ -3173,15 +3437,15 @@
     "id": "mission:impounded-vehicle",
     "type": "mission",
     "name": "Impounded Vehicle",
-    "summary": "Optional mission available in Chapter 2.",
+    "summary": "Optional Chapter 2 job: take Lucia's car back from the Port Gellhorn police impound.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": null,
       "unlocks": []
@@ -3195,14 +3459,14 @@
     "id": "mission:get-your-wheels",
     "type": "mission",
     "name": "Get Your Wheels",
-    "summary": "Optional mission available in Chapter 3.",
+    "summary": "Optional Chapter 3 task with no marker: register a car or recover one from the impound.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": null,
@@ -3310,7 +3574,9 @@
     "summary": "Strangers & Freaks style side mission available in Chapter 4.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Eddie Acosta's Party"
+    ],
     "attrs": {
       "kind": "stranger",
       "order": null,
@@ -3372,7 +3638,7 @@
       "missable": {
         "cutoff": "mission:power-play",
         "recovery": "never",
-        "claim": "story-structure.ch4-bad-driver-choice",
+        "claim": "story-structure.ch4-side-mission-choice",
         "stakes": "reward",
         "note": "Pays either $20,000 or a free vehicle depending on a choice. Beebom lists it as permanently unavailable after its window."
       },
@@ -3878,10 +4144,11 @@
     "type": "system",
     "name": "Character switching",
     "summary": "Swapping control between Jason and Lucia outside missions.",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter": 2,
     "aliases": [
-      "Switching"
+      "Switching",
+      "switch characters"
     ],
     "attrs": {
       "levels": null
@@ -3900,7 +4167,8 @@
     "chapter": null,
     "aliases": [
       "Save Game",
-      "Autosave"
+      "Autosave",
+      "manual save"
     ],
     "attrs": {
       "levels": null
@@ -3963,7 +4231,7 @@
     "id": "mission:brother-to-brother",
     "type": "mission",
     "name": "Brother to Brother",
-    "summary": "Mission in Yago's strand, unlocked by Race Against Yago.",
+    "summary": "Mission from Yago, unlocked by Race Against Yago.",
     "spoiler": 1,
     "chapter": null,
     "aliases": [],
@@ -4068,19 +4336,20 @@
     "id": "mission:join-a-street-race",
     "type": "mission",
     "name": "Join a Street Race",
-    "summary": "Yago's optional Chapter 3 mission, after Dre'Quan adds you to a group chat; it opens the Hit 'N Run VC street races.",
+    "summary": "Optional Chapter 3 street race in Salton that opens a chain of racing jobs.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
+      "protagonist": "jason",
       "giver": null,
       "point_of_no_return": null,
       "missable": null,
       "unlocks": [
-        "activity:unique-races"
+        "activity:unique-races",
+        "mission:race-against-yago"
       ]
     },
     "sources": [
@@ -4197,7 +4466,7 @@
         "cutoff": "mission:home-sweet-home",
         "recovery": "reload-only",
         "recover_how": "Reload a manual save from before Tourist Trap (the next three missions run back to back) and call Andy during Home Sweet Home.",
-        "claim": "story-structure.ch1-andys-jacket-home-sweet-home",
+        "claim": "story-structure.ch1-unseen-pickup-jacket",
         "stakes": "reward",
         "note": "Relayed player reports say skipping this pickup can also cut off Andy's later storyline; see trophy:road-to-rehabilitation."
       }
@@ -4210,7 +4479,7 @@
     "id": "item:boobies-bricks-bag",
     "type": "item",
     "name": "Boobie's bricks bag",
-    "summary": "Bag in the first room of the Chapter 3 mission Bricked Up, worth $3,500 and a Criminal Profile bonus.",
+    "summary": "Bag in the first room of Bricked Up (Chapter 3), worth $3,500 and a Criminal Profile bonus.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [],
@@ -4257,6 +4526,143 @@
     },
     "sources": [
       "https://beebom.com/gta-6-chapter-4-missables-items/"
+    ]
+  },
+  {
+    "id": "character:mattia",
+    "type": "character",
+    "name": "Mattia",
+    "summary": "Contact who invites Jason and Lucia on a day out in Chapter 1 and later offers them a job.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 1
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-day-release-meet-mattia-kat-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:linda",
+    "type": "character",
+    "name": "Linda",
+    "summary": "Manager of the Starlet Motel front desk in Chapter 2, who handles what the room costs.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "motel manager",
+      "Starlet Motel manager"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 2
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:vicki",
+    "type": "character",
+    "name": "Vicki",
+    "summary": "Dancer at Delights Cabaret who lives at the Starlet Motel and gives Lucia work in Chapter 2.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 2
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:mia-caminos",
+    "type": "character",
+    "name": "Mia Caminos",
+    "summary": "Lucia's mother, a real-estate contact who gives Lucia jobs in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Mia",
+      "Lucia's mom",
+      "Lucia's mother"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-mami-knows-best-mission-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:lorena",
+    "type": "character",
+    "name": "Lorena",
+    "summary": "Contact who asks Lucia, by phone, to send her money in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:karim",
+    "type": "character",
+    "name": "Karim",
+    "summary": "Member of Raul's crew who runs the planning room and briefs heist preparation in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:nicole-park",
+    "type": "character",
+    "name": "Nicole Park",
+    "summary": "Security specialist on Raul's crew in Chapter 3; she runs the safecracking practice.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Nicole"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-safe-word-mission-walkthrough-how-to-steal-the-practice-safe/"
+    ]
+  },
+  {
+    "id": "character:andrea",
+    "type": "character",
+    "name": "Andrea",
+    "summary": "Member of Raul's crew who works with Lucia in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-the-missing-link-meet-andrea-walkthrough/"
     ]
   }
 ]

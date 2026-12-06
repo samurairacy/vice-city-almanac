@@ -31,8 +31,11 @@ data/                   AUTHORING files: sources, entities, claims per domain;
 db/schema.sql           the database schema, with its own integrity views
 tools/build.py          data/ + schema → SQLite → js/kb.js (stdlib Python)
 tools/check.py          the gate. Must pass before any push
+tools/ask.js            the question harness: asks the seed bank the way the search
+                        page does, at four reader positions; part of the gate
 tools/apply_patch.py    applies an editor's patch file to data/ (checks first)
 tools/rename_keys.py    renames natural keys everywhere; --redirect once published
+tools/merge_entities.py merges a duplicate entity into the one kept, with a redirect
 blueprint/              design documents (tracked)
 docs/                   working notes, raw research, transcripts (git-ignored)
 ```
@@ -43,6 +46,7 @@ docs/                   working notes, raw research, transcripts (git-ignored)
 python tools/build.py            build the database and regenerate js/kb.js
 python tools/build.py --check    verify generated files are current; writes nothing
 python tools/check.py            the full gate
+node tools/ask.js --seed --no-write --positions std     the question bank alone
 python -m http.server 8741 --bind 127.0.0.1     local preview (or the "site" launch config)
 ```
 

@@ -49,13 +49,16 @@ RELATION_FIELDS = {"from", "relation", "to", "claim", "note"}
 CLAIM_FIELDS = set(CLAIM_ORDER)
 ENTITY_FIELDS = set(ENTITY_ORDER) | {"domain"}
 SOURCE_FIELDS = set(SOURCE_ORDER) | {"domain"}
+# one row of a location's `valuables` attr (the location_valuable table)
+VALUABLE_FIELDS = {"ordinal", "item", "label", "where", "opens_by", "code", "code_varies", "code_clue",
+                   "value_low", "value_high", "is_key", "claim"}
 # the attrs tools/build.py loads, per entity type (missable is allowed on every type)
 ATTRS = {
     "chapter": {"number", "ends_with"},
     "mission": {"kind", "order", "giver", "point_of_no_return", "protagonist", "unlocks"},
     "character": {"role", "first_chapter"},
     "region": {"parent"},
-    "location": {"region", "kind", "services"},
+    "location": {"region", "kind", "services", "valuables"},
     "weapon": {"class", "unique", "base_weapon", "acquisition", "preinstalled", "carries_over"},
     "gear": {"category", "unlock_how", "use"},
     "vehicle": {"class", "acquisition"},
@@ -86,7 +89,7 @@ def codes():
             "recovery": get("miss_recovery"), "relation": get("relation_type"), "stance": get("stance"),
             "access": get("access_mode"), "source_kind": get("source_kind"),
             "stakes": get("miss_stakes"), "basis": get("evidence_basis"),
-            "entity_type": get("entity_type")}
+            "entity_type": get("entity_type"), "open_method": get("valuable_open_method")}
 
 
 class Data:
@@ -135,6 +138,7 @@ class Patcher:
     def __init__(self, data, vocab):
         self.d, self.v = data, vocab
         self.errors = []
+        self.valuables_to_check = []        # (where, location key, rows): references wait until the patch is in
 
     def err(self, where, msg):
         self.errors.append(f"{where}: {msg}")
@@ -164,6 +168,74 @@ class Patcher:
             self.err(where, f"claim `{key}` does not exist{hint}")
             return False
         return True
+
+    def valuables_shape(self, where, key, rows):
+        """Check a location's valuables list. References are checked once the whole patch is in."""
+        if not isinstance(rows, list):
+            self.err(where, "valuables must be a list")
+            return False
+        ok, seen = True, set()
+        for i, v in enumerate(rows):
+            wi = f"{where}.valuables[{i}]"
+            if not isinstance(v, dict) or not self.unknown(wi, v, VALUABLE_FIELDS):
+                if not isinstance(v, dict):
+                    self.err(wi, "must be an object")
+                ok = False
+                continue
+            o = v.get("ordinal")
+            if isinstance(o, bool) or not isinstance(o, int) or o < 1 or o in seen:
+                self.err(wi, f"ordinal {o!r} must be a positive integer used once")
+                ok = False
+            seen.add(o)
+            if not v.get("item") and not (isinstance(v.get("label"), str) and v["label"].strip()):
+                self.err(wi, "needs an item (entity key) or a label")
+                ok = False
+            if not isinstance(v.get("claim"), str):
+                self.err(wi, "needs the claim it rests on")
+                ok = False
+            if v.get("opens_by") is not None and v["opens_by"] not in self.v["open_method"]:
+                self.err(wi, f"opens_by {v['opens_by']!r} unknown; one of {sorted(self.v['open_method'])}")
+                ok = False
+            code = v.get("code")
+            if code is not None and not (isinstance(code, str) and code.isdigit()):
+                self.err(wi, f"code {code!r} must be a string of digits (keep leading zeros)")
+                ok = False
+            if code is not None and v.get("code_varies"):
+                self.err(wi, "a code that varies per save cannot also be given")
+                ok = False
+            for f in ("code_varies", "is_key"):
+                if v.get(f) is not None and not isinstance(v[f], bool):
+                    self.err(wi, f"{f} must be true or false")
+                    ok = False
+            lo, hi = v.get("value_low"), v.get("value_high")
+            for f, n in (("value_low", lo), ("value_high", hi)):
+                if n is not None and (isinstance(n, bool) or not isinstance(n, int) or n < 0):
+                    self.err(wi, f"{f} must be a whole number of dollars")
+                    ok = False
+            if isinstance(lo, int) and isinstance(hi, int) and hi < lo:
+                self.err(wi, "value_high is below value_low")
+                ok = False
+            for f in ("where", "code_clue", "label"):
+                if v.get(f) is not None and not isinstance(v[f], str):
+                    self.err(wi, f"{f} must be text")
+                    ok = False
+        if ok:
+            self.valuables_to_check.append((where, key, rows))
+        return ok
+
+    def valuables_refs(self):
+        """Each row's claim must exist and name the site, and the item when there is one."""
+        for where, key, rows in self.valuables_to_check:
+            for i, v in enumerate(rows):
+                wi = f"{where}.valuables[{i}]"
+                if v.get("item") and not self.entity_exists(v["item"], wi + ".item"):
+                    continue
+                if not self.claim_exists(v["claim"], wi + ".claim"):
+                    continue
+                linked = set(self.d.claims()[v["claim"]][1].get("entities") or [])
+                for need in [key] + ([v["item"]] if v.get("item") else []):
+                    if need not in linked:
+                        self.err(wi, f"claim `{v['claim']}` does not name `{need}` (add it to the claim's entities)")
 
     def check_value(self, where, field, v):
         chapters = self.d.chapters()
@@ -240,6 +312,8 @@ class Patcher:
                 continue
             attrs = e.get("attrs") or {}
             if not self.unknown(wi + ".attrs", attrs, ATTRS[m.group(1)] | {"missable"}):
+                continue
+            if attrs.get("valuables") is not None and not self.valuables_shape(wi, key, attrs["valuables"]):
                 continue
             row = {"id": key, "type": m.group(1), "name": e["name"], "summary": e["summary"], "spoiler": e["spoiler"],
                    "chapter": e.get("chapter"), "aliases": e.get("aliases") or [], "attrs": attrs,
@@ -427,6 +501,8 @@ class Patcher:
             attrs = ed.get("attrs") or {}
             if not self.unknown(wi + ".attrs", attrs, ATTRS[e["type"]] | {"missable"}):
                 continue
+            if attrs.get("valuables") is not None and not self.valuables_shape(wi, e["id"], attrs["valuables"]):
+                continue
             mis = attrs.get("missable")
             if isinstance(mis, dict):
                 if not self.unknown(wi + ".attrs.missable", mis, MISSABLE_FIELDS):
@@ -569,6 +645,7 @@ class Patcher:
         self.entity_edits(patch.get("entities") or {}, w)
         self.checklist_edits(patch.get("checklists") or {}, w)
         self.relations(patch.get("relations") or [], w)
+        self.valuables_refs()
         for n in patch.get("notes") or []:
             print(f"NOTE {w}: {n}")
 

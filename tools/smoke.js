@@ -5,9 +5,12 @@
  * calls every registered route in several reader positions with real keys.
  *
  *   1. No route may throw, and each must return { title, html }.
- *   2. Spoiler leak hunt: for a reader at the very start with the spoiler
- *      ceiling at 0, no page may contain the name of a story beat that is
- *      still ahead of them, anywhere in its HTML (text or attributes).
+ *   2. Spoiler leak hunt: at every reader position but "finished", no page
+ *      may contain a name the visibility rule holds from that reader, in its
+ *      text, its attributes or its addresses, in any case, with or without a
+ *      leading article; and no string the redactor rewrote may open a
+ *      sentence with a lower-case stand-in, hold two stand-ins in one
+ *      sentence, or put a stand-in straight after a type word.
  *
  * Run from the repository root:  node tools/smoke.js [--verbose]
  * Exit code 1 on any failure. Used by tools/check.py.
@@ -63,7 +66,7 @@ const ctx = vm.createContext(win);
 
 function scriptOrder() {
   const fallback = ['js/kb.js', 'js/store.js', 'js/profile.js', 'js/ui.js', 'js/views-home.js',
-    'js/views-play.js', 'js/views-ref.js', 'js/views-know.js', 'js/lab.js', 'js/app.js'];
+    'js/views-play.js', 'js/views-ref.js', 'js/views-search.js', 'js/views-know.js', 'js/lab.js', 'js/app.js'];
   const index = path.join(ROOT, 'index.html');
   if (!fs.existsSync(index)) return fallback;
   const html = fs.readFileSync(index, 'utf8');
@@ -168,36 +171,159 @@ const midCh3 = store.missions(3)[Math.floor(store.missions(3).length / 2)];
 const STATES = [
   { name: 'no position set', setup: () => { profile.reset(); } },
   { name: 'not started', setup: () => { profile.reset(); profile.placeAt({ stage: 'before' }); } },
-  { name: 'chapter 1 start, ceiling 0', setup: () => { profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0, horizon: 'chapter' }); }, leakHunt: true },
+  { name: 'chapter 1 start, ceiling 0', setup: () => { profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0, horizon: 'chapter' }); } },
   { name: 'chapter 1 start, defaults', setup: () => { profile.reset(); profile.placeAt({ chapter: 1 }); } },
   { name: 'mid chapter 3, xbox', setup: () => { profile.reset(); profile.placeAt({ mission: midCh3 ? midCh3.key : null, chapter: 3 }); profile.set({ platform: 'xbox', lenses: ['completionist'] }); } },
+  { name: 'chapter 3 start, ceiling 1', setup: () => { profile.reset(); profile.placeAt({ chapter: 3 }); profile.set({ ceiling: 1 }); } },
+  { name: 'chapter 4 start, ceiling 0', setup: () => { profile.reset(); profile.placeAt({ chapter: 4 }); profile.set({ ceiling: 0 }); } },
   { name: 'chapter 5, ceiling 3, leads shown', setup: () => { profile.reset(); profile.placeAt({ chapter: 5 }); profile.set({ ceiling: 3, horizon: 'all', floor: 'lead' }); } },
   { name: 'finished', setup: () => { profile.reset(); profile.placeAt({ stage: 'finished' }); } }
 ];
 
-/* ---------- names that must not leak to a reader at the start ---------- */
-
-function leakNames() {
-  // Exactly the names the visibility rule says this reader may not see.
-  const names = new Map();
-  VCA.vis.veiledNames().forEach((n) => { names.set(n, n); });
-  return names;
+/* ---------- the leak hunt (kept in step with tools/ask.js) ----------
+ *
+ * What the visibility rule holds from this reader must not reach the page in
+ * any form. For every reader position the hunt fails on:
+ *   - a held name in the page's text or attributes: names of two words or
+ *     more in any case (as long as a capital shows it is a name), with or
+ *     without a leading article ("Cartel Heist" for "The Cartel Heist");
+ *     one-word names with their capital;
+ *   - a held name spelled into any address or key in an attribute
+ *     ("#/c/economy.rainy-day-fund", "…/cartel-heist-vault…");
+ * and, in every string the redactor rewrote:
+ *   - a sentence that begins with a lower-case stand-in;
+ *   - a sentence holding two stand-ins;
+ *   - a stand-in directly after a type word ("mission a later mission").
+ * Names inside the name of something the reader may see ("Ocean Beach" in
+ * "Ocean Beach Lab") and a one-word alias at the front of a longer name
+ * ("Tommy" in "Tommy Vercetti") are not the held thing.
+ */
+function huntSetup(VCA) {
+  const vis = VCA.vis, store = VCA.store;
+  const held = vis.heldNames ? vis.heldNames() : vis.veiledNames().map((n) => ({ name: n, key: n, alias: false }));
+  const prot = (vis.protectedNames ? vis.protectedNames() : []).map((p) => p.toLowerCase());
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const words = (n) => n.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const hunters = held.map((h) => {
+    const bare = h.name.replace(/^(the|a|an)\s+/i, '');
+    const multi = bare.split(/\s+/).length >= 2;
+    const alts = [reEsc(h.name)];
+    if (bare !== h.name && multi) alts.push(reEsc(bare));
+    const w = words(bare);
+    const e = store.entity(h.key);
+    const own = e ? [e.name].concat(e.aliases || []).map(words).reduce((a, b) => a.concat(b), []) : w;
+    return {
+      h, multi: h.name.split(/\s+/).length >= 2, exact: [h.name, bare],
+      re: new RegExp('(^|[^A-Za-z0-9])(' + alts.join('|') + ')(?![A-Za-z0-9])', 'gi'),
+      slug: w.length >= 2 ? new RegExp('(^|[^a-z0-9])' + w.map(reEsc).join('(?:[-_+ ]|%20)') + '(?![a-z0-9])') : null,
+      slugText: w.join('-'), own
+    };
+  });
+  const protRe = prot.length ? new RegExp(prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|'), 'gi') : null;
+  const protSlugs = prot.map((p) => words(p).join('-'));
+  return { hunters, protRe, protSlugs };
 }
 
-function decode(html) {
+function huntDecode(html) {
   return html.replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 }
 
-function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+// → [{ kind: 'text'|'address', name, key, at }]. `typed` is what the reader
+// typed; `own` is the page's own address parts (the reader is already there).
+function huntPage(hs, html, title, typed, own) {
+  const out = [];
+  const ownLc = (own || []).filter((v) => typeof v === 'string' && v).map((v) => v.toLowerCase());
+  const typedLc = String(typed || '').toLowerCase();
+  let hay = huntDecode(String(html || '')) + '\n' + String(title || '');
+  if (typed) hay = hay.split(typed).join(' ');
+  if (hs.protRe) hay = hay.replace(hs.protRe, ' ');
+  const addrs = [];
+  String(html || '').replace(/\s(?:href|src|action|id|data-[a-z-]+)="([^"]*)"/gi, (m, v) => { addrs.push(huntDecode(v).toLowerCase()); return m; });
+  hs.hunters.forEach((x) => {
+    if (typedLc && x.exact.some((n) => typedLc.indexOf(n.toLowerCase()) >= 0)) return;
+    x.re.lastIndex = 0;
+    let m;
+    while ((m = x.re.exec(hay))) {
+      const hit = m[2], start = m.index + m[1].length, after = hay.slice(start + hit.length);
+      let isName;
+      if (x.exact.indexOf(hit) >= 0) isName = true;
+      else if (!x.multi) isName = /^[A-Z]/.test(hit);
+      else {
+        const caps = (hit.match(/[A-Z]/g) || []).length;
+        const atStart = /(^|[.!?:\n>"]\s*)$/.test(hay.slice(0, start));
+        isName = !(caps === 0 || (caps === 1 && atStart && /^[A-Z]/.test(hit)));
+      }
+      if (isName && !x.multi && x.h.alias) {
+        const next = /^\s+([A-Z][A-Za-z]+)/.exec(after);
+        if (next && x.own.indexOf(next[1].toLowerCase()) < 0) isName = false;
+      }
+      if (isName) {
+        out.push({ kind: 'text', name: x.h.name, key: x.h.key, at: '…' + hay.slice(Math.max(0, start - 50), start + hit.length + 30).replace(/\s+/g, ' ') + '…' });
+        break;
+      }
+    }
+    if (x.slug && !(typedLc && typedLc.indexOf(x.slugText.replace(/-/g, ' ')) >= 0) && !ownLc.some((v) => v.indexOf(x.slugText) >= 0)) {
+      const a = addrs.find((v) => x.slug.test(v) && !hs.protSlugs.some((p) => p.indexOf(x.slugText) >= 0 && v.indexOf(p) >= 0));
+      if (a) out.push({ kind: 'address', name: x.h.name, key: x.h.key, at: a });
+    }
+  });
+  return out;
+}
+
+// Checks one string the redactor rewrote. → [{ kind, at }]
+const HUNT_TYPE_WORD = /\b(missions?|troph(?:y|ies)|weapons?|vehicles?|characters?|chapters?|places?|activit(?:y|ies)|items?|tools?|collectibles?|groups?|regions?|jobs?|heists?|strands?)\s+['"‘“]?$/i;
+function huntRedacted(info) {
+  const out = [];
+  if (!info || !info.spans || !info.spans.length) return out;
+  const text = info.text;
+  const bounds = [0];
+  const re = /[.!?]["”’')\]]?\s+(?=["“'‘(\[]?[A-Z0-9$])/g;
+  let m;
+  while ((m = re.exec(text))) bounds.push(m.index + m[0].length);
+  const sentenceOf = (i) => { let s = 0; bounds.forEach((b, k) => { if (b <= i) s = k; }); return s; };
+  const per = {};
+  info.spans.forEach((sp) => {
+    if (sp.ref) return; // "that mission": a back-reference, not a stand-in
+    const s = sentenceOf(sp.start);
+    per[s] = (per[s] || 0) + 1;
+    const lead = text.slice(bounds[s], sp.start);
+    const word = text.slice(sp.start, sp.end);
+    if (/^[\s"“'‘(\[]*$/.test(lead) && /^[a-z]/.test(word)) out.push({ kind: 'lower-case stand-in opens a sentence', at: text });
+    if (HUNT_TYPE_WORD.test(text.slice(0, sp.start))) out.push({ kind: 'stand-in after a type word', at: text });
+  });
+  Object.keys(per).forEach((s) => { if (per[s] >= 2) out.push({ kind: 'two stand-ins in one sentence', at: text }); });
+  return out;
+}
 
 /* ---------- run ---------- */
 
 let calls = 0;
-const leaks = new Map();
+const leaks = new Map();      // "kind|state|name" -> [where]
+const wording = new Map();    // "kind|state" -> [example]
+
+// Every string the components print passes through vis.redact (ui.esc calls
+// it). Watch what it rewrites while a position is hunted.
+let watching = false;
+const realRedact = vis.redact;
+vis.redact = function (text) {
+  const out = realRedact(text);
+  if (watching && out !== text && vis.redactInfo) {
+    huntRedacted(vis.redactInfo(text)).forEach((f) => {
+      const k = f.kind + '|' + currentState;
+      if (!wording.has(k)) wording.set(k, []);
+      const list = wording.get(k);
+      if (list.length < 3 && list.indexOf(f.at) < 0) list.push(f.at);
+    });
+  }
+  return out;
+};
+let currentState = '';
 
 for (const st of STATES) {
   try { st.setup(); } catch (err) { fail('could not set up state "' + st.name + '": ' + err.message); continue; }
-  const forbidden = st.leakHunt ? leakNames() : null;
+  const hunt = st.name !== 'finished' ? huntSetup(VCA) : null;
+  currentState = st.name;
+  watching = !!hunt;
   for (const route of routes) {
     if (route.pattern === '/lab' && !VCA.ui) continue;
     for (const params of paramSets(route)) {
@@ -219,14 +345,12 @@ for (const st of STATES) {
         }
         if (/<script/i.test(out.html)) fail('emits a script tag: ' + where);
         if (/\son[a-z]+\s*=/i.test(out.html.replace(/>[^<]*</g, '><'))) fail('emits an inline event handler: ' + where);
-        if (forbidden) {
-          const hay = decode(out.html) + ' ' + String(out.title || '');
-          forbidden.forEach((key, name) => {
-            if (hay.indexOf(name) >= 0 && new RegExp('(^|[^A-Za-z0-9])' + escapeRe(name) + '(?![A-Za-z0-9])').test(hay)) {
-              const id = name + ' (' + key + ')';
-              if (!leaks.has(id)) leaks.set(id, []);
-              if (leaks.get(id).length < 3) leaks.get(id).push(route.pattern + ' ' + JSON.stringify(params));
-            }
+        if (hunt) {
+          huntPage(hunt, out.html, out.title, query.q, Object.values(params)).forEach((f) => {
+            const id = f.kind + '|' + st.name + '|' + f.name + ' (' + f.key + ')';
+            if (!leaks.has(id)) leaks.set(id, []);
+            const list = leaks.get(id);
+            if (list.length < 2) list.push(route.pattern + ' ' + JSON.stringify(params) + (f.kind === 'address' ? ' → ' + f.at : ''));
           });
         }
       }
@@ -234,7 +358,15 @@ for (const st of STATES) {
   }
 }
 
-leaks.forEach((wheres, id) => fail('spoiler leak at ceiling 0, chapter 1: "' + id + '" appears in ' + wheres.join('; ')));
+watching = false;
+leaks.forEach((wheres, id) => {
+  const [kind, state, name] = id.split('|');
+  fail('spoiler leak [' + state + ']: held name "' + name + '" ' + (kind === 'address' ? 'spelled in an address' : 'in page text') + ' at ' + wheres.join('; '));
+});
+wording.forEach((examples, id) => {
+  const [kind, state] = id.split('|');
+  fail('redaction wording [' + state + ']: ' + kind + ': ' + examples.map((e) => '"' + e.slice(0, 160) + '"').join('; '));
+});
 
 const expected = ['/', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',
   '/e/:type/:slug', '/c/:key', '/topic/:domain', '/guides/:key?', '/track/:list?', '/pulse/:shelf?', '/disputes/:key?',

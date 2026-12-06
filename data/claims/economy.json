@@ -16,7 +16,8 @@
     ],
     "entities": [
       "app:buckme",
-      "mission:buck-me"
+      "mission:buck-me",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -56,7 +57,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": 1,
     "platform": null,
@@ -108,7 +109,8 @@
       "atm"
     ],
     "entities": [
-      "app:buckme"
+      "app:buckme",
+      "term:atm"
     ],
     "sources": [
       {
@@ -152,7 +154,9 @@
       "chapter-1"
     ],
     "entities": [
-      "app:buckme"
+      "app:buckme",
+      "location:jasons-house",
+      "term:atm"
     ],
     "sources": [
       {
@@ -186,7 +190,8 @@
       "limits"
     ],
     "entities": [
-      "app:buckme"
+      "app:buckme",
+      "term:atm"
     ],
     "sources": [
       {
@@ -346,7 +351,9 @@
       "income"
     ],
     "entities": [
-      "app:buckme"
+      "app:buckme",
+      "term:fence",
+      "term:atm"
     ],
     "sources": [
       {
@@ -386,7 +393,8 @@
       "limits"
     ],
     "entities": [
-      "system:buckme-checking"
+      "system:buckme-checking",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -408,7 +416,7 @@
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
@@ -445,7 +453,7 @@
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
@@ -457,7 +465,8 @@
       "limits"
     ],
     "entities": [
-      "system:buckme-checking"
+      "system:buckme-checking",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -493,8 +502,8 @@
   },
   {
     "id": "economy.checking-limit-raised-by-story",
-    "text": "Checking-limit upgrades come from main-story progress: Buck Me, Coffee Break (Ch 2), Credit Check (Ch 3) and the start of Chapter 4.",
-    "detail": "Settle by depositing past a savings goal before Coffee Break and checking whether the limit moves. Three tier 2 guides back story gating; the earliest GTABase page and the seed tie limits to savings goals.",
+    "text": "Checking-limit upgrades come from main-story progress: the BuckMe setup, one mission each in Chapters 2 and 3, and the start of Chapter 4.",
+    "detail": "Settle by depositing past a savings goal before the Chapter 2 limit mission and checking whether the limit moves. Three tier 2 guides back story gating; the earliest GTABase page and the first research summary tie limits to savings goals.",
     "kind": "mechanic",
     "status": "disputed",
     "spoiler": 1,
@@ -512,8 +521,7 @@
     ],
     "entities": [
       "system:buckme-checking",
-      "mission:coffee-break",
-      "mission:credit-check"
+      "app:buckme"
     ],
     "sources": [
       {
@@ -553,7 +561,7 @@
     "detail": null,
     "kind": "mechanic",
     "status": "disputed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": 4,
     "platform": null,
@@ -586,7 +594,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead."
+        "note": "Lead from the first research summary."
       },
       {
         "url": "https://www.gtabase.com/gta-6/articles/how-to-increase-buckme-limit-in-gta-6",
@@ -766,7 +774,8 @@
       "naming"
     ],
     "entities": [
-      "system:buckme-checking"
+      "system:buckme-checking",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -813,7 +822,8 @@
     ],
     "entities": [
       "system:buckme-checking",
-      "system:family-savings"
+      "system:family-savings",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -867,7 +877,8 @@
     ],
     "entities": [
       "system:buckme-checking",
-      "app:rydeme"
+      "app:rydeme",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -913,7 +924,8 @@
       "fees"
     ],
     "entities": [
-      "system:buckme-checking"
+      "system:buckme-checking",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -1082,7 +1094,8 @@
       "limits"
     ],
     "entities": [
-      "system:buckme-checking"
+      "system:buckme-checking",
+      "term:atm"
     ],
     "sources": [
       {
@@ -1257,7 +1270,8 @@
     ],
     "entities": [
       "system:family-savings",
-      "app:buckme"
+      "app:buckme",
+      "term:atm"
     ],
     "sources": [
       {
@@ -1380,7 +1394,7 @@
     "detail": "Settle with an app screenshot of the goal shown immediately after reaching $5,000.",
     "kind": "fact",
     "status": "disputed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
@@ -1426,7 +1440,7 @@
     "detail": null,
     "kind": "fact",
     "status": "disputed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
@@ -1472,7 +1486,7 @@
     "detail": "Search summaries of tier 4 guides add that interest is locked in savings like deposits and may arrive later than the goal tick. Later-goal amounts unknown.",
     "kind": "mechanic",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
@@ -1526,7 +1540,8 @@
     ],
     "entities": [
       "system:family-savings",
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -1558,7 +1573,7 @@
     "id": "economy.savings-final-goal-effect",
     "text": "Ending with $2,000,000 in Family Savings is required for the best ending.",
     "detail": "Since Premium only arrives at the start of Chapter 4, the $2M goal can only be finished late. The final mission is reportedly replayable to see other endings.",
-    "action": "Keep adding to Family Savings toward its $2,000,000 goal before you reach the story's final missions.",
+    "action": "Keep adding to Family Savings toward its $2,000,000 goal as you play, rather than leaving it for later.",
     "action_spoiler": 0,
     "kind": "fact",
     "status": "reported",
@@ -1575,7 +1590,8 @@
       "ending"
     ],
     "entities": [
-      "system:family-savings"
+      "system:family-savings",
+      "system:endings"
     ],
     "sources": [
       {
@@ -1621,7 +1637,8 @@
       "ending"
     ],
     "entities": [
-      "system:family-savings"
+      "system:family-savings",
+      "system:endings"
     ],
     "sources": [
       {
@@ -1654,7 +1671,8 @@
       "ending"
     ],
     "entities": [
-      "system:family-savings"
+      "system:family-savings",
+      "system:endings"
     ],
     "sources": [
       {
@@ -1793,7 +1811,8 @@
     ],
     "entities": [
       "system:buckme-checking",
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -1841,7 +1860,8 @@
     ],
     "entities": [
       "term:pending-payment",
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -1877,7 +1897,8 @@
     ],
     "entities": [
       "item:floorboard-stash",
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "location:jasons-house"
     ],
     "sources": [
       {
@@ -1906,7 +1927,7 @@
     "impact": 3
   },
   {
-    "id": "economy.rainy-day-fund",
+    "id": "economy.ch2-lockbox-envelope",
     "text": "A $5,000 Rainy Day Fund envelope in a lockbox at Jason's old house survives and can be collected later.",
     "detail": "When it can be collected is unclear: GameBrief reports one creator saying Chapter 2 and another saying partway through Chapter 3. Deposit it at once, since carried cash is lost on death or arrest.",
     "kind": "hidden-feature",
@@ -2177,7 +2198,8 @@
       "weapons"
     ],
     "entities": [
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "term:unique-variant"
     ],
     "sources": [
       {
@@ -2218,7 +2240,8 @@
       "weapons"
     ],
     "entities": [
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -2348,7 +2371,7 @@
         "url": "https://chatgpt.com/",
         "stance": "mentions",
         "access": "relay",
-        "note": "Seed marks clothing as disputed."
+        "note": "The first research summary marks clothing as disputed."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
@@ -2423,7 +2446,9 @@
       "vehicles"
     ],
     "entities": [
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "term:ultimate-edition",
+      "vehicle:vapid-ganado"
     ],
     "sources": [
       {
@@ -2516,7 +2541,9 @@
       "safehouse"
     ],
     "entities": [
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "location:starlet-motel",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -2639,7 +2666,8 @@
       "limits"
     ],
     "entities": [
-      "system:buckme-checking"
+      "system:buckme-checking",
+      "mission:coffee-break"
     ],
     "sources": [
       {
@@ -2804,7 +2832,8 @@
       "banking"
     ],
     "entities": [
-      "app:buckme"
+      "app:buckme",
+      "term:atm"
     ],
     "sources": [
       {
@@ -2848,7 +2877,9 @@
       "arrest",
       "weapons"
     ],
-    "entities": [],
+    "entities": [
+      "location:ammu-nation-stores"
+    ],
     "sources": [
       {
         "url": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
@@ -2970,7 +3001,8 @@
       "vehicles"
     ],
     "entities": [
-      "app:scooter-bros"
+      "app:scooter-bros",
+      "system:vehicle-impound"
     ],
     "sources": [
       {
@@ -3188,7 +3220,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
@@ -3279,7 +3311,8 @@
     ],
     "entities": [
       "activity:illegal-operation-raid",
-      "location:exotic-animals-front"
+      "location:exotic-animals-front",
+      "location:three-sheets-liquor"
     ],
     "sources": [
       {
@@ -3358,7 +3391,8 @@
     ],
     "entities": [
       "activity:moses-car-sales",
-      "character:moses"
+      "character:moses",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -3447,7 +3481,7 @@
     "detail": null,
     "kind": "tip",
     "status": "confirmed",
-    "spoiler": 0,
+    "spoiler": 1,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -3460,7 +3494,8 @@
     ],
     "entities": [
       "character:moses",
-      "app:waink"
+      "app:waink",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -3494,7 +3529,7 @@
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
-    "spoiler": 0,
+    "spoiler": 1,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -3540,7 +3575,7 @@
     "detail": null,
     "kind": "tip",
     "status": "confirmed",
-    "spoiler": 0,
+    "spoiler": 1,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -3593,7 +3628,9 @@
       "vehicles"
     ],
     "entities": [
-      "activity:pay-n-spray-car-sales"
+      "activity:pay-n-spray-car-sales",
+      "system:vehicle-trackers",
+      "location:pay-n-spray"
     ],
     "sources": [
       {
@@ -3769,7 +3806,8 @@
     "entities": [
       "activity:jewelry-jobs",
       "character:yasmani",
-      "mission:boobie-time"
+      "mission:boobie-time",
+      "mission:yasmanis-jewelry-jobs"
     ],
     "sources": [
       {
@@ -3815,7 +3853,6 @@
       "robbery"
     ],
     "entities": [
-      "activity:jewelry-jobs",
       "activity:store-robbery"
     ],
     "sources": [
@@ -3843,7 +3880,7 @@
     "text": "Seven Payday Loans robberies open after Credit Check and pay about $2,000 to $25,000 each in marked bills.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -3858,7 +3895,14 @@
     ],
     "entities": [
       "activity:payday-loans",
-      "mission:credit-check"
+      "mission:credit-check",
+      "location:quick-buck-hamlet",
+      "location:payline-loans-247",
+      "location:payday-loans-southside",
+      "location:payday-loans-little-cuba",
+      "location:payday-loans-rockridge",
+      "location:quick-buck-la-perle",
+      "location:cash-flow-payday-loans"
     ],
     "sources": [
       {
@@ -3866,6 +3910,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Little Cuba pays most ($15k to $25k)."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Payday_Loans",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-payday-loan-store-locations-aZlQO5G368xU",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-18",
@@ -3908,6 +3970,12 @@
         "stance": "supports",
         "access": "read",
         "note": "$5k to $45k after Credit Check."
+      },
+      {
+        "url": "https://gta.wiki/w/Bank_Jobs",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-18",
@@ -3933,7 +4001,8 @@
     ],
     "entities": [
       "gear:dye-pack-jammer",
-      "mission:credit-check"
+      "mission:credit-check",
+      "term:fence"
     ],
     "sources": [
       {
@@ -3980,7 +4049,8 @@
     ],
     "entities": [
       "activity:large-bank-vaults",
-      "mission:thats-where-the-money-is"
+      "mission:thats-where-the-money-is",
+      "activity:bank-robbery"
     ],
     "sources": [
       {
@@ -4006,6 +4076,18 @@
         "stance": "supports",
         "access": "read",
         "note": "Up to $200,000; also needs 2 Payday Loans."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-18",
@@ -4019,8 +4101,8 @@
     "text": "A vault job gives an instant 4-star wanted level; escape on a fast motorbike, then switch vehicles to lose recognition.",
     "detail": null,
     "kind": "tip",
-    "status": "reported",
-    "spoiler": 0,
+    "status": "confirmed",
+    "spoiler": 1,
     "chapter_from": 4,
     "chapter_to": null,
     "platform": null,
@@ -4032,7 +4114,8 @@
       "wanted"
     ],
     "entities": [
-      "activity:large-bank-vaults"
+      "activity:large-bank-vaults",
+      "system:heat"
     ],
     "sources": [
       {
@@ -4046,6 +4129,18 @@
         "stance": "supports",
         "access": "read",
         "note": "Same."
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://gta.wiki/w/Bank_Jobs",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-18",
@@ -4185,7 +4280,8 @@
     "entities": [
       "activity:treasure-diving",
       "character:kenton-rees",
-      "mission:island-dreams"
+      "mission:island-dreams",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -4244,7 +4340,7 @@
         "url": "https://chatgpt.com/",
         "stance": "contradicts",
         "access": "relay",
-        "note": "Seed lists fishing as early income."
+        "note": "The first research summary lists fishing as early income."
       }
     ],
     "first_seen": "2026-11-18",
@@ -4273,7 +4369,8 @@
     ],
     "entities": [
       "activity:bret-vogel-hunting",
-      "character:bret-vogel"
+      "character:bret-vogel",
+      "mission:coffee-break"
     ],
     "sources": [
       {
@@ -4341,7 +4438,8 @@
       "racing"
     ],
     "entities": [
-      "activity:demolition-derby"
+      "activity:demolition-derby",
+      "location:ambrosia-raceway"
     ],
     "sources": [
       {
@@ -4412,7 +4510,9 @@
     "tags": [
       "gambling"
     ],
-    "entities": [],
+    "entities": [
+      "activity:pool"
+    ],
     "sources": [
       {
         "url": "https://www.gtabase.com/gta-6/articles/is-there-a-casino-and-gambling-in-gta-6",
@@ -4489,7 +4589,10 @@
       "character:yasmani",
       "character:brian-heder",
       "character:donnie",
-      "character:dunk"
+      "character:dunk",
+      "location:brians-lockup",
+      "location:dunks-fence",
+      "location:yasmanis-fence"
     ],
     "sources": [
       {
@@ -4615,7 +4718,8 @@
       "loot"
     ],
     "entities": [
-      "character:yasmani"
+      "character:yasmani",
+      "term:fence"
     ],
     "sources": [
       {
@@ -4698,7 +4802,15 @@
     "entities": [
       "app:vice-city-real-estate",
       "mission:daily-driver",
-      "trophy:little-boxes"
+      "trophy:little-boxes",
+      "location:mitchell-auto-center",
+      "location:store-n-bolt",
+      "location:wyatt-motors",
+      "location:persistence-road-garage",
+      "location:7th-avenue-garage",
+      "location:vela-rota-driver-garage",
+      "location:bonita-court-garage",
+      "location:atlantic-court-garage"
     ],
     "sources": [
       {
@@ -4788,7 +4900,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead."
+        "note": "Lead from the first research summary."
       }
     ],
     "first_seen": "2026-11-24",
@@ -4813,7 +4925,7 @@
       "storage"
     ],
     "entities": [
-      "character:moses"
+      "system:vehicle-registration"
     ],
     "sources": [
       {
@@ -4884,7 +4996,9 @@
     "tags": [
       "cheats"
     ],
-    "entities": [],
+    "entities": [
+      "system:cheats"
+    ],
     "sources": [
       {
         "url": "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
@@ -4935,7 +5049,7 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed lead."
+        "note": "Lead from the first research summary."
       }
     ],
     "first_seen": "2026-11-18",
@@ -5029,7 +5143,7 @@
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6thtt/found_actual_money_glitch/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed names a 27 Nov r/GTA6unmoderated post with about 13k upvotes (unverified)."
+        "note": "The first research summary names a 27 Nov r/GTA6unmoderated post with about 13k upvotes (unverified)."
       },
       {
         "url": "https://comicbook.com/gaming/news/gta-6-money-infinite-glitch-bug-update/",
@@ -5047,7 +5161,7 @@
   {
     "id": "economy.stash-dupe-survived-930",
     "text": "The stash-bag duplication glitch still worked after Title Update 930.087.001 of 30 November 2026.",
-    "detail": "The seed report said it survived a 1 December patch; no 1 December patch was found, only 930.087.001 on 30 November. Re-check after any newer update.",
+    "detail": "The first research summary said it survived a 1 December patch; no 1 December patch was found, only 930.087.001 on 30 November. Re-check after any newer update.",
     "kind": "exploit",
     "status": "confirmed",
     "spoiler": 0,
@@ -5090,6 +5204,13 @@
         "stance": "supports",
         "access": "read",
         "note": "Author retested after the 30 Nov patch: the crouched drop-and-pickup doubling still worked."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9qim5/gta_money_glitch/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relayed: still works after Title Update 930.087.001 (1 Dec comments)."
       }
     ],
     "first_seen": "2026-11-30",
@@ -5101,7 +5222,7 @@
   {
     "id": "economy.stash-dupe-value-cap",
     "text": "Duplicated bag value stops rising after about 8 to 12 repeats, and pushing past the peak can make the value fall.",
-    "detail": "The seed's wrap-around claim is only loosely supported: Beebom says the value can drop, not that it overflows. GTABoom saw $118,800 in the Items wheel but was paid $122,400.",
+    "detail": "The first research summary's wrap-around claim is only loosely supported: Beebom says the value can drop, not that it overflows. GTABoom saw $118,800 in the Items wheel but was paid $122,400.",
     "kind": "exploit",
     "status": "reported",
     "spoiler": 0,
@@ -5140,7 +5261,13 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "Seed: value can wrap around."
+        "note": "First research summary: value can wrap around."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ybilsr/gta_6_infinite_money_glitch_reverseengineered_and/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One Xbox test saw the value stop at $356,400 for a marked-cash bag, and at $158,400 for another bag."
       }
     ],
     "first_seen": "2026-11-27",
@@ -5168,7 +5295,9 @@
     ],
     "entities": [
       "term:stash-bag-duplication-glitch",
-      "system:buckme-checking"
+      "system:buckme-checking",
+      "mission:credit-check",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -5176,6 +5305,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Says it needs a raised limit and that excess stays pending."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ybilsr/gta_6_infinite_money_glitch_reverseengineered_and/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One Xbox player could not collect a $297,000 pending deposit with over $300,000 already in a $500,000 account."
       }
     ],
     "first_seen": "2026-11-29",
@@ -5202,7 +5337,8 @@
       "money"
     ],
     "entities": [
-      "term:red-barn-respawn-glitch"
+      "term:red-barn-respawn-glitch",
+      "region:hamlet"
     ],
     "sources": [
       {
@@ -5310,7 +5446,8 @@
       "healing"
     ],
     "entities": [
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "item:zombix"
     ],
     "sources": [
       {
