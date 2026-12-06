@@ -1385,7 +1385,7 @@ textarea.field-ctl { resize: vertical; font-family: var(--font-mono); font-size:
 .hub-code { font-size: var(--t-lg); font-weight: 700; letter-spacing: .08em; }
 .hub-cell { display: block; min-width: 0; }
 .hub-clue { display: block; margin-top: var(--s-1); font-size: var(--t-sm); }
-.hub-vals .tbl td, .hub-vals .tbl th { overflow-wrap: anywhere; }
+.hub-vals .tbl td, .hub-vals .tbl th { overflow-wrap: break-word; }
 /* stacked rows are grids: keep the chip and the pill their own width */
 .hub-vals .tbl th > *, .hub-vals .tbl td > * { justify-self: start; max-width: 100%; }
 
@@ -1417,4 +1417,32 @@ textarea.field-ctl { resize: vertical; font-family: var(--font-mono); font-size:
   .hub-key { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .hub-extra, .hub-seq-item { border-color: CanvasText; }
   .hub-here { border-left-color: Highlight; }
+}
+
+/* Weapon stat bars: four rows, the bar out of 10 and the figure. */
+.hub-stats { display: grid; gap: var(--s-2); margin: 0 0 var(--s-2); max-width: 28rem; }
+.hub-stat { display: grid; grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr); align-items: center; gap: var(--s-3); }
+.hub-stat dt { font-size: var(--t-sm); color: var(--ink-2); }
+.hub-stat dd { display: flex; align-items: center; gap: var(--s-2); margin: 0; min-width: 0; }
+.hub-stat dd b { font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: right; }
+.hub-bar { flex: 1 1 auto; display: block; height: .55rem; min-width: 0; border-radius: 2px; background: var(--rule); overflow: hidden; }
+.hub-bar i { display: block; height: 100%; background: var(--accent); }
+.hub-statline { font-variant-numeric: tabular-nums; white-space: normal; }
+.hub-statline abbr { text-decoration: none; color: var(--ink-2); }
+.hub-pair { white-space: nowrap; }
+@media (forced-colors: active) {
+  .hub-bar { border: 1px solid CanvasText; }
+  .hub-bar i { forced-color-adjust: none; background: Highlight; }
+}
+
+/* The valuables and stock tables have five or six columns: they stay as
+   stacked rows until the container is wide enough for them as a table. */
+@container (min-width: 32.5em) and (max-width: 40.99em) {
+  .hub-vals .tbl table { display: block; }
+  .hub-vals .tbl thead { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hub-vals .tbl tbody, .hub-vals .tbl tr { display: block; }
+  .hub-vals .tbl tr { padding: var(--s-2) 0; border-bottom: 1px solid var(--rule); }
+  .hub-vals .tbl th, .hub-vals .tbl td { display: grid; grid-template-columns: minmax(0, min(8rem, 38%)) minmax(0, 1fr); padding: 2px 0; border-bottom: 0; }
+  .hub-vals .tbl tbody th { grid-template-columns: minmax(0, 1fr); }
+  .hub-vals .tbl td::before { content: attr(data-label); font-size: var(--t-sm); color: var(--ink-3); font-weight: 600; }
 }

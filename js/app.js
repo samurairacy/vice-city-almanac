@@ -122,6 +122,11 @@
     }
   }
 
+  function foldText(d) {
+    var sm = d.querySelector('summary');
+    return sm ? sm.textContent.replace(/\d+/g, '#').trim() : '';
+  }
+
   function render(opts) {
     opts = opts || {};
     var parsed = parseHash(window.location.hash);
@@ -134,6 +139,16 @@
       focusSel = focusSelector(doc.activeElement);
     }
     var y = window.scrollY;
+
+    // A re-render in place (a tick) keeps open folds open: otherwise the
+    // reader's place inside a folded group closes under them. Matched by
+    // position and summary text, so a changed page does not open the wrong one.
+    var openFolds = [];
+    if (opts.keepScroll && parseHash(window.location.hash).path === current.path) {
+      Array.prototype.forEach.call(outlet.querySelectorAll('details'), function (d, i) {
+        if (d.open) openFolds.push({ i: i, text: foldText(d) });
+      });
+    }
 
     // Leaving a page settles its ticks: rows ticked there may move next time.
     if (parsed.path !== current.path && VCA.ui && VCA.ui.clearPins) VCA.ui.clearPins();
@@ -148,6 +163,14 @@
 
     if (typeof page.after === 'function') {
       try { page.after(outlet); } catch (err) { if (window.console) console.error(err); }
+    }
+
+    if (openFolds.length) {
+      var all = outlet.querySelectorAll('details');
+      openFolds.forEach(function (f) {
+        var d = all[f.i];
+        if (d && foldText(d) === f.text) d.open = true;
+      });
     }
 
     if (opts.keepScroll) {
@@ -437,7 +460,9 @@
         VCA.toast(d.backup ? 'Copied. Keep it somewhere safe.' : 'Copied');
       }, function () { VCA.toast('Could not copy. Select the text and copy it by hand.'); });
     } else {
-      VCA.toast('Copying is not available here');
+      // Some browsers give no clipboard to a page opened from a file: say
+      // what to do instead of only what failed.
+      VCA.toast('This browser will not copy from here. Select the text and copy it by hand.');
     }
   });
 

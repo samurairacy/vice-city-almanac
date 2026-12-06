@@ -763,6 +763,8 @@
 
   function norm(s) {
     return String(s === null || s === undefined ? '' : s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+      // A name ending in s is written both ways: "Moses's" and "Moses'".
+      .replace(/s['‘’`´]s\b/g, 's')
       .replace(/['‘’`´]/g, '')
       .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
       .replace(/\$?(\d+(?:\.\d+)?)\s?k\b/g, function (_, n) { return String(Math.round(parseFloat(n) * 1000)); })
@@ -939,7 +941,21 @@
         (Array.isArray(v) ? v : [v]).forEach(function (x) {
           if (x === null || x === undefined || typeof x === 'boolean') return;
           if (typeof x === 'object') {
-            Object.keys(x).forEach(function (j) { if (typeof x[j] === 'string') field(d, x[j], 1.2); });
+            Object.keys(x).forEach(function (j) {
+              var y = x[j];
+              if (!ROW_TEXT) { if (typeof y === 'string') field(d, y, 1.2); return; }
+              // A row of an entry (a venue's safe, a shop's stock): its
+              // words, the names of the entries it points to, and its
+              // figures with what they are ("value low 4465"), so "how much
+              // is in the safe" and "where is the code" reach the entry.
+              if (typeof y === 'string') {
+                if (claimByKey.has(y)) return;
+                if (/^[a-z-]+:[a-z0-9-]+$/.test(y) && entByKey.has(y)) { entityNames(y).forEach(function (n) { field(d, n, 1); }); return; }
+                field(d, y, 1.2);
+              } else if (typeof y === 'number' && !/^(ordinal|sort|id)/i.test(j)) {
+                field(d, j.replace(/([a-z])([A-Z])/g, '$1 $2') + ' ' + y, 1.2);
+              }
+            });
           } else if (typeof x === 'string' && /^[a-z-]+:[a-z0-9-]+$/.test(x) && entByKey.has(x)) {
             entityNames(x).forEach(function (n) { field(d, n, k === 'region' ? 1.5 : 1); });
           } else if (typeof x === 'string' || typeof x === 'number') {
@@ -982,6 +998,13 @@
       if (e.missable) field(d, 'missable ' + (e.missable.note || '') + ' ' + (e.missable.recoverHow || ''), 1);
       e.out.forEach(function (r) { entityNames(r.to).forEach(function (n) { field(d, n, 0.8); }); });
       e.in.forEach(function (r) { entityNames(r.from).forEach(function (n) { field(d, n, 0.8); }); });
+      // What its links say it does: a shop "sells", a region "contains", a
+      // mission "unlocks", so "what does Chuck's sell" reaches the shop.
+      if (REL_WEIGHT) {
+        var said = Object.create(null);
+        e.out.concat(e.in).forEach(function (r) { said[r.label] = true; });
+        Object.keys(said).forEach(function (t) { field(d, t, REL_WEIGHT); });
+      }
       if (e.chapter) field(d, 'chapter ' + e.chapter, 0.8);
       // "the latest patch" is whichever patch is newest in this build.
       if (patchList.length && patchList[0] === e) field(d, 'latest newest recent current update patch', 2);
@@ -1198,7 +1221,10 @@
         });
       }
       (t.aliasAlts || []).forEach(function (s) { add(s, ALIAS_WEIGHT, 'alias'); });
-      if (TRACE && !t.phrase && IX.synonyms.get(t.stem)) TRACE.push('synonym\t' + t.stem);
+      // The rows as written ("update", "updates"), not the stem they share.
+      if (TRACE && !t.phrase && IX.synonyms.get(t.stem)) {
+        Object.keys(SYNONYMS).forEach(function (k) { if (stem(k) === t.stem) TRACE.push('synonym\t' + k); });
+      }
       (IX.synonyms.get(t.stem) || []).forEach(function (s) { add(s, 0.7, 'synonym'); });
       // A phrase's synonyms never bring back the words the phrase folded away
       // ("make money" does not match every "makes").
@@ -1248,6 +1274,15 @@
 
     // Best contribution of each term to each document, and how it matched.
     var best = [], how = [], impTotal = 0;
+    // A group word ("full cheat list"): the words beside it that change
+    // nothing count for nothing, so the group's own entry is not dropped
+    // for want of "full".
+    var group = opts.noGroup ? null : groupFor(q);
+    var fill = Object.create(null);
+    if (group && GROUP_FILL) {
+      var ex = groupExtra();
+      T.forEach(function (t) { if (group.stems.indexOf(t.stem) < 0 && (ex.plain[t.stem] || ex.most[t.stem])) fill[t.stem] = true; });
+    }
     T.forEach(function (t, ti) {
       var b = new Float32Array(N), h = new Array(N);
       t.alts.forEach(function (a) {
@@ -1258,7 +1293,7 @@
         }
       });
       best.push(b); how.push(h);
-      t.cover = FILLER[t.surface] ? 0 : t.imp;
+      t.cover = FILLER[t.surface] || fill[t.stem] ? 0 : t.imp;
       impTotal += t.cover;
     });
     var queryName = T.map(function (t) { return t.stem; }).join(' ');
@@ -1266,6 +1301,7 @@
     T.forEach(function (t) { t.alts.forEach(function (a) { altSet[a.s] = true; }); });
 
     var scored = [], maxCov = 0;
+    var negated = NAMED_BOOST !== 1 && NEGATION_Q.test(norm(q));
     for (var d = 0; d < N; d++) {
       var doc = IX.docs[d];
       if (opts.kind && doc.kind !== opts.kind) continue;
@@ -1308,6 +1344,11 @@
       // An entry that only shares a word with the query ("Back Country
       // Radio" for "radio stations") is not what was asked for.
       if (doc.names.length) score *= 0.55 + 0.45 * namePrec;
+      // An entry the question names in full is about it; a note that
+      // mentions the name is not, unless it answers the rest too.
+      // A question about something going wrong ("Lucia never called") is
+      // answered by the note on the problem, not by the entry.
+      if (named && doc.kind === 'entity' && P.natural && !exactName && !negated) score *= NAMED_BOOST;
       score *= doc.prior;
       if (doc.kind === 'claim') {
         if (P.intent.count && doc.digits) score *= 1.35;
@@ -1332,7 +1373,7 @@
 
     // A question about a place: the place first, what is linked to it next.
     var place = null;
-    if (P.natural && PLACE_Q.test(norm(q))) {
+    if (P.natural && (PLACE_Q.test(norm(q)) || (STOCK_Q && STOCK_Q.test(norm(q))))) {
       var lead = null;
       for (var li = 0; li < Math.min(hits.length, 6) && !lead; li++) {
         var lh = hits[li];
@@ -1368,8 +1409,31 @@
 
     // A count question ("how many trophies") is answered by the note that
     // counts; the group follows it.
-    var group = opts.noGroup ? null : groupFor(q);
-    if (group) group.afterBest = !!P.intent.count;
+    // The group's own entry ("Cheats" for "full cheat list") comes before
+    // its members, and so does the best match when the reader asks for the
+    // best or cheapest of a group.
+    if (group) {
+      var lead = null;
+      for (var gi = 0; gi < Math.min(hits.length, 3) && !lead; gi++) {
+        var gh = hits[gi];
+        if (gh.kind !== 'entity' || !gh.named || group.keys.indexOf(gh.key) >= 0) continue;
+        var ge = entByKey.get(gh.key);
+        var gn = ge ? words(ge.name).map(function (x) { return x.s; }) : [];
+        if (gn.length && gn.every(function (x) { return group.stems.indexOf(x) >= 0; })) lead = gh;
+      }
+      if (lead && hits[0] !== lead) {
+        hits.splice(hits.indexOf(lead), 1);
+        hits.unshift(lead);
+      }
+      group.lead = lead ? lead.key : null;
+      group.afterBest = !!(P.intent.count || lead);
+      // "best sniper rifle": when the best match is a note about one of the
+      // members, the notes that rank them answer it and the list would only
+      // push them down; when it is a note that only shares the words ("best
+      // smg"), the list answers it.
+      var top = hits[0] && hits[0].kind === 'claim' ? claimByKey.get(hits[0].key) : null;
+      if (group.ranked && top && top.entities.some(function (k) { return group.keys.indexOf(k) >= 0; })) group = null;
+    }
 
     var anyMatch = new Array(nT);
     scored.forEach(function (h) { h.matched.forEach(function (ti) { anyMatch[ti] = true; }); });
@@ -1433,10 +1497,18 @@
       if (t.code === 'media' || t.code === 'resource') return;
       list.push({ term: l, label: pluralLabel(t.label || t.code), type: t.code, kind: null });
     });
+    // Each class of weapon, by its label and its code ("Machine gun", "lmg"):
+    // the Browse list of weapons filters by ?class=.
+    if (CLASS_GROUPS) rows('weapon_class').forEach(function (c) {
+      var lab = String(c.label || c.code);
+      [lab.toLowerCase(), String(c.code).replace(/-/g, ' ')].forEach(function (term) {
+        list.push({ term: term, label: classLabel(lab), type: 'weapon', kind: c.code, param: 'class' });
+      });
+    });
     var seen = Object.create(null);
     groupList = list.map(function (g) {
       var st = words(g.term).map(function (x) { return x.s; });
-      return { term: g.term, label: g.label, type: g.type, kind: g.kind, stems: st };
+      return { term: g.term, label: g.label, type: g.type, kind: g.kind, param: g.param || null, stems: st };
     }).filter(function (g) {
       var id = g.stems.join(' ');
       if (!g.stems.length || seen[id]) return false;
@@ -1444,6 +1516,10 @@
       return true;
     });
     return groupList;
+  }
+  // "Sniper rifles", "SMGs", but "Melee weapons", "Throwable weapons".
+  function classLabel(l) {
+    return /(rifle|pistol|revolver|shotgun|gun|launcher|smg|lmg)$/i.test(l) ? pluralLabel(l) : l + ' weapons';
   }
   function pluralLabel(l) {
     l = String(l);
@@ -1455,25 +1531,49 @@
   // The group a query names, or null. Every word of the group must be in
   // the query, and anything else in it must be a word that changes nothing.
   function groupFor(q) {
-    var text = ' ' + norm(q) + ' ';
+    var raw = ' ' + norm(q) + ' ', text = raw;
     REWRITES.forEach(function (r) { text = text.replace(r[0], r[1]); });
-    var qs = words(text).map(function (x) { return x.s; });
-    if (!qs.length) return null;
-    var best = null;
-    groups().forEach(function (g) {
-      if (!g.stems.every(function (s) { return qs.indexOf(s) >= 0; })) return;
-      var rest = qs.filter(function (s) { return g.stems.indexOf(s) < 0; });
-      if (rest.length > 2) return;
-      if (!rest.every(function (s) { return GROUP_EXTRA[s]; })) return;
-      if (!best || g.stems.length > best.stems.length) best = g;
+    // The reader's own words first: a rewrite may turn a word that changes
+    // nothing ("complete") into one that would.
+    var tries = [raw, text].map(function (t) { return words(t).map(function (x) { return x.s; }); });
+    var extra = groupExtra();
+    var best = null, ranked = false;
+    tries.forEach(function (qs) {
+      if (!qs.length) return;
+      groups().forEach(function (g) {
+        if (!g.stems.every(function (s) { return qs.indexOf(s) >= 0; })) return;
+        var rest = qs.filter(function (s) { return g.stems.indexOf(s) < 0; });
+        if (rest.length > 2) return;
+        // "best smg", "cheapest sniper rifle": the group, with the best
+        // single match above it.
+        var sup = false;
+        if (!rest.every(function (s) {
+          if (extra.plain[s]) return true;
+          if (extra.most[s]) { sup = true; return true; }
+          return g.param === 'class' && extra.weapon[s];
+        })) return;
+        if (!best || g.stems.length > best.stems.length) { best = g; ranked = sup; }
+      });
     });
     if (!best) return null;
     var members = groupMembers(best);
     if (!members.length) return null;
     return {
-      term: best.term, label: best.label, type: best.type, kind: best.kind,
+      term: best.term, label: best.label, type: best.type, kind: best.kind, param: best.param,
+      stems: best.stems, ranked: ranked,
       keys: members.map(function (m) { return m.key; }), members: members
     };
+  }
+  // The words that may stand beside a group word, as stems: those that
+  // change nothing, those that rank ("best", "cheapest"), and for a class
+  // of weapon the word for weapons itself.
+  var SUPERLATIVES = 'best cheapest strongest fastest deadliest top good better most powerful worst expensive strong cheap';
+  var extraStems = null;
+  function groupExtra() {
+    if (extraStems) return extraStems;
+    function st(list) { var o = Object.create(null); list.split(' ').forEach(function (w) { o[w] = true; o[stem(w)] = true; }); return o; }
+    extraStems = { plain: st(Object.keys(GROUP_EXTRA).join(' ')), most: st(SUPERLATIVES), weapon: st('weapon weapons gun guns') };
+    return extraStems;
   }
 
   function groupMembers(g) {
@@ -1487,6 +1587,7 @@
       if (e.isStub) return false;
       if (!want) return true;
       if (String(e.sub.kind || '').toLowerCase() === want) return true;
+      if (g.param === 'class') return String(e.sub.weaponClass || '') === g.kind;
       var sv = e.sub.services;
       sv = Array.isArray(sv) ? sv : String(sv || '').split(/[,;]\s*/);
       return sv.some(function (x) { return String(x).toLowerCase() === want; });
@@ -1503,7 +1604,22 @@
   // and the shortest single word that counts as a name.
   var ALIAS_WEIGHT = 0;
   var ALIAS_SINGLE_MIN = 5;
+  // The words an entry's links say about it ("sells", "contains") (0 turns it off).
+  var REL_WEIGHT = 0.8;
+  // An entry's rows (a venue's safes, a shop's stock) indexed by what they
+  // say and point to, figures included (false: their strings only).
+  var ROW_TEXT = true;
+  // Weapon classes are groups ("shotguns", "sniper rifles") (false turns it off).
+  var CLASS_GROUPS = true;
+  // Words beside a group word that do not change it ("all", "full", "list")
+  // count for nothing toward a match (false turns it off).
+  var GROUP_FILL = true;
+  // How much an entry the question names in full lifts itself (1 turns it off).
+  var NAMED_BOOST = 2.5;
+  var NEGATION_Q = /\b(not|never|no|wont|cant|cannot|didnt|doesnt|isnt|dont|wasnt|arent|havent|stopped|missing|broken|bug|bugged|glitch|stuck)\b/;
   var PLACE_Q = /\b(at|in|near|around|inside|on)\b/;
+  // "what does Chuck's sell": a shop's own page lists what it stocks (null turns it off).
+  var STOCK_Q = /\b(sell|sells|selling|stock|stocks|carry|carries)\b/;
   function placeLinks(key) {
     var set = Object.create(null);
     claimList.forEach(function (c) { if (c.entities.indexOf(key) >= 0) set['claim ' + c.key] = true; });

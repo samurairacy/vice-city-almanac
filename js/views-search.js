@@ -302,8 +302,12 @@
     }
     // The browse list, filtered the same way: Browse matches ?kind= against
     // an entry's kind or any of its services, as the group does, so
-    // "gun shops" (services: weapons) opens the same list.
-    out.push(u.btn('Browse ' + String(g.label).toLowerCase(), { href: href('type', g.type, g.kind ? { kind: g.kind } : null), kind: 'ghost', icon: 'browse' }));
+    // "gun shops" (services: weapons) opens the same list. A class of
+    // weapon filters by ?class= instead.
+    var filter = null;
+    if (g.kind) { filter = {}; filter[g.param || 'kind'] = g.kind; }
+    var name = String(g.label);
+    out.push(u.btn('Browse ' + (/^[A-Z]{2,}/.test(name) ? name : name.toLowerCase()), { href: href('type', g.type, filter), kind: 'ghost', icon: 'browse' }));
     return out.join('');
   }
 

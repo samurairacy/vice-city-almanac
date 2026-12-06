@@ -293,6 +293,14 @@
   // a practical note about how to earn it carries its own grade. The
   // trophy's name is still redacted in the note's text and its chip is
   // still veiled one by one, so nothing the reader may not see is printed.
+  //
+  // A link is navigation (round three). A link to a side mission, a place, a
+  // person, a group or a thing graded 0 or 1 does not raise the note's grade
+  // when the redactor stands in for that thing's name everywhere the note
+  // prints it: what such an entry can give away is its name, and the name is
+  // not printed. The note's own grade and chapter window still apply. Main
+  // story missions, chapters and anything graded 2 or 3 still raise it: a
+  // story beat or a story event gives itself away without its name.
   function claimGrade(c) {
     var g = c.spoiler || 0;
     if (state.stage === 'finished') return g;
@@ -300,9 +308,57 @@
       var e = store.entity(c.entities[i]);
       if (!e || e.type === 'trophy' || entityPassed(e)) continue;
       var eg = effectiveSpoiler(e);
-      if (eg > g) g = eg;
+      if (eg <= g) continue;
+      if (isNavigation(e) && standsIn(c, e)) continue;
+      g = eg;
     }
     return g;
+  }
+
+  // Which link names a thing whose name is all it gives away?
+  function isNavigation(e) {
+    if (!REDACT_TYPES[e.type] || e.type === 'chapter') return false;
+    if ((e.spoiler || 0) > 1) return false;
+    if (e.type === 'mission' && (!e.sub.kind || e.sub.kind === 'main' || e.sub.kind === 'intro')) return false;
+    return true;
+  }
+
+  // Does the note print without this entity's name, as readable text?
+  var navCache = { stamp: -1, map: null };
+  function standsIn(c, e) {
+    if (navCache.stamp !== stamp) navCache = { stamp: stamp, map: Object.create(null) };
+    var id = c.key + '|' + e.key;
+    if (!(id in navCache.map)) {
+      var saved = revealDepth;
+      revealDepth = 0;
+      try { navCache.map[id] = printsWithout(c, e); } finally { revealDepth = saved; }
+    }
+    return navCache.map[id];
+  }
+
+  function printsWithout(c, e) {
+    ensure();
+    var names = namesOf(e).map(function (n) { return (n || '').trim(); }).filter(function (n) {
+      return n.length >= 3 && !redactor.openNames[n.toLowerCase()];
+    });
+    names = names.concat(names.map(bareOf).filter(function (n) { return n.split(/\s+/).length >= 2; }));
+    // The note's key is printed in its address: it must not spell the name.
+    var keySlug = '-' + String(c.key || '').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-';
+    for (var k = 0; k < names.length; k++) {
+      var w = wordsOf(names[k]);
+      if (w.length >= 2 && keySlug.indexOf('-' + w.join('-') + '-') >= 0) return false;
+    }
+    var parts = [c.text, c.detail, c.action];
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      var r = redactInfo(parts[i]);
+      if (r.held || r.onlyStandIns) return false;
+      var t = redactor.protect ? r.text.replace(redactor.protect, ' ') : r.text;
+      for (var j = 0; j < names.length; j++) {
+        if (new RegExp('(^|[^A-Za-z0-9])' + reEsc(names[j]) + '(?![A-Za-z0-9])').test(t)) return false;
+      }
+    }
+    return true;
   }
 
   function visClaim(c, opts) {
@@ -320,7 +376,8 @@
     // Instruction before reason: the action may be safe when the claim is not.
     var action = reason === 'spoiler' && !!c.action && (c.actionSpoiler || 0) <= state.ceiling &&
       (!FLOOR_RANK[c.status] || FLOOR_RANK[c.status] >= FLOOR_RANK[state.floor]) && actionReadable(c);
-    return { open: false, reason: reason, action: action };
+    return withWhy({ open: false, reason: reason, action: action }, reason,
+      reason === 'spoiler' ? claimKind(c) : null, claimGrade(c), c.chapterFrom);
   }
 
   // An action line that names two things still ahead of the reader would
@@ -337,12 +394,51 @@
     return actionCache.map[c.key];
   }
 
+  // Why a thing is held, truthfully (round three). `reason` keeps its three
+  // codes for the pages that count by it; `kind` says which of four it is:
+  //   story  a story beat or event ahead: a main story mission or chapter
+  //          not reached, or anything graded 2 or 3
+  //   names  a name or timing (grade 1) above the reader's spoiler limit
+  //   ahead  from a later chapter than the reader looks ahead to
+  //   floor  weaker evidence than the reader chose to see
+  // `unset` is true while the reader has not said where they are, so a veil
+  // can offer that beside the peek. `grade` and `chapter` say what held it.
+  function positionUnset() { return !state.set && state.stage !== 'finished'; }
+
+  function withWhy(v, reason, kind, grade, chapter) {
+    v.kind = reason === 'horizon' ? 'ahead' : reason === 'floor' ? 'floor' : (kind || 'story');
+    v.grade = grade || 0;
+    v.chapter = chapter || null;
+    v.unset = positionUnset();
+    return v;
+  }
+
+  function isStoryBeat(e) {
+    return e.type === 'chapter' || (e.type === 'mission' && (!e.sub.kind || e.sub.kind === 'main' || e.sub.kind === 'intro'));
+  }
+
+  function entityKind(e) {
+    return (e.spoiler || 0) >= 2 || isStoryBeat(e) ? 'story' : 'names';
+  }
+
+  // What holds a claim: its own grade, or the link that raises it.
+  function claimKind(c) {
+    if ((c.spoiler || 0) > state.ceiling && (c.spoiler || 0) >= 2) return 'story';
+    for (var i = 0; i < c.entities.length; i++) {
+      var e = store.entity(c.entities[i]);
+      if (!e || e.type === 'trophy' || entityPassed(e)) continue;
+      if (effectiveSpoiler(e) <= state.ceiling || (isNavigation(e) && standsIn(c, e))) continue;
+      if (entityKind(e) === 'story') return 'story';
+    }
+    return 'names';
+  }
+
   function visEntity(e, opts) {
     opts = opts || {};
     if (opts.peek || (opts.scope && peeked[opts.scope])) return { open: true, reason: null, peeked: true };
     var g = effectiveSpoiler(e);
-    if (g > state.ceiling && !entityPassed(e)) return { open: false, reason: 'spoiler' };
-    if (!opts.ignoreHorizon && g > 0 && e.chapter && e.chapter > horizonLimit()) return { open: false, reason: 'horizon' };
+    if (g > state.ceiling && !entityPassed(e)) return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', entityKind(e), g, e.chapter);
+    if (!opts.ignoreHorizon && g > 0 && e.chapter && e.chapter > horizonLimit()) return withWhy({ open: false, reason: 'horizon' }, 'horizon', null, g, e.chapter);
     return { open: true, reason: null };
   }
 
@@ -352,7 +448,9 @@
     if (opts.peek || (opts.scope && peeked[opts.scope])) return { open: true, reason: null, peeked: true };
     var e = item.entity ? store.entity(item.entity) : null;
     if (e && !item.labelIsOwn) return visEntity(e, opts);
-    if ((item.spoiler || 0) > state.ceiling && !(e && entityPassed(e)) && state.stage !== 'finished') return { open: false, reason: 'spoiler' };
+    if ((item.spoiler || 0) > state.ceiling && !(e && entityPassed(e)) && state.stage !== 'finished') {
+      return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', (item.spoiler || 0) >= 2 ? 'story' : 'names', item.spoiler || 0, null);
+    }
     // A row with its own label can be shown while the entry it points at is
     // still held. `link` says whether the row may link to that entry: its
     // address spells the held name.
@@ -362,13 +460,15 @@
   function isClaim(x) { return x && typeof x.text === 'string' && typeof x.status === 'string'; }
 
   function split(items, opts) {
-    var shown = [], held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
+    var shown = [], held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [],
+      byKind: { story: 0, names: 0, ahead: 0, floor: 0 }, unset: positionUnset() };
     (items || []).forEach(function (x) {
       if (!x) return;
       var v = isClaim(x) ? visClaim(x, opts) : (x.checklist && x.key ? visItem(x, opts) : visEntity(x, opts));
       if (v.open || v.action) { shown.push(x); return; }
       held.total++;
       held[v.reason]++;
+      if (v.kind) held.byKind[v.kind] = (held.byKind[v.kind] || 0) + 1;
       held.items.push(x);
     });
     return { shown: shown, held: held };
@@ -505,7 +605,8 @@
     mission: 1, chapter: 1, character: 1, faction: 1, location: 1, region: 1, trophy: 1,
     collectible: 1, weapon: 1, vehicle: 1, activity: 1, media: 1, item: 1, gear: 1
   };
-  var HELD_LINE = '(One sentence held back: it names more than one thing still ahead of you.)';
+  var WEAPON_KIND = /^\s+((?:(?:bolt-action|scoped|suppressed|compact|pump|pump-action|sawn-off|small-game|full-auto|semi-auto|hunting|sniper|assault|heavy|combat|sporting|stubby|light|\.\d+)\s+){0,2}(?:machine pistol|machine gun|sniper rifle|shotgun|rifle|revolver|pistol|SMG|carbine|LMG|launcher))\b/i;
+  var HELD_LINE ='(One sentence held back: it names more than one thing still ahead of you.)';
   var MODIFIERS = '(?:Chapter\\s+\\d+|side|story|main|optional|stranger|final|first|last|next|later|hidden|unique|early|late|free|missable)';
   var DETERMINER = /(^|[^A-Za-z0-9$])(the|a|an|this|that|its|his|her|their|your|our|my)(\s+(?:\$[\d,.]+[kKmM]?|\d[\d,.]*|[A-Za-z]+-[A-Za-z]+)\s+|\s+)$/i;
   var ADJUNCT_TYPES = { character: 1, faction: 1, location: 1, region: 1 };
@@ -568,6 +669,7 @@
     var labels = Object.keys(nameStandIns);
     redactor.stamp = stamp;
     redactor.held = held;
+    redactor.openNames = openNames;
     redactor.names = held.map(function (h) { return h.name; });
     redactor.forms = forms;
     redactor.siCache = Object.create(null);
@@ -629,6 +731,16 @@
         var form = redactor.forms[m[2].toLowerCase()];
         var s = m.index + m[1].length, e = s + m[2].length;
         if (!form || inGuard(s, e) || !accepts(text, m, form)) { redactor.re.lastIndex = s + 1; continue; }
+        // Two names overlap ("the Guardia Brothers FRA": a group, and a
+        // weapon named after it): the one that reaches further is the name.
+        for (;;) {
+          redactor.re.lastIndex = s + 1;
+          var m2 = redactor.re.exec(text);
+          if (!m2) break;
+          var s3 = m2.index + m2[1].length, e3 = s3 + m2[2].length, f3 = redactor.forms[m2[2].toLowerCase()];
+          if (s3 >= e || e3 <= e || !f3 || inGuard(s3, e3) || !accepts(text, m2, f3)) break;
+          m = m2; form = f3; s = s3; e = e3;
+        }
         units.push({ s: s, e: e, form: form, entity: form.held.entity, si: standInOf(form.held.entity) });
         redactor.re.lastIndex = e;
       }
@@ -665,8 +777,14 @@
       // A person, group or place used to name what belongs to it: "X garage",
       // "X strand" read as "an unmet group's garage".
       else if (ADJUNCT_TYPES[si.type] && ADJUNCT.test(after)) u.poss = true;
+      // A weapon's kind after its name ("X shotgun", "X bolt-action rifle")
+      // becomes the stand-in's noun: "a shotgun from later in the story".
+      if (!u.poss && si.type === 'weapon' && (q = WEAPON_KIND.exec(after))) {
+        u.e += q[0].length; after = text.slice(u.e);
+        u.kindNoun = q[1].replace(/\b(smg|lmg)\b/gi, function (w) { return w.toUpperCase(); }).replace(/^[A-Z](?=[a-z])/, function (w) { return w.toLowerCase(); });
+      }
       // The thing's own kind after the name: "X trophy", "X mission".
-      if (!u.poss && (q = new RegExp('^\\s+(?:' + si.heads + ')\\b', 'i').exec(after)) && !si.proper) { u.e += q[0].length; after = text.slice(u.e); }
+      if (!u.poss && !u.kindNoun &&(q = new RegExp('^\\s+(?:' + si.heads + ')\\b', 'i').exec(after)) && !si.proper) { u.e += q[0].length; after = text.slice(u.e); }
       // A repeated chapter: "X (Chapter 4)".
       if (si.chapter && (q = new RegExp('^\\s*\\(\\s*Chapter\\s+' + si.chapter + '\\s*\\)').exec(after))) { u.e += q[0].length; }
       else if (sameCh && (q = sameCh.exec(after))) { u.e += q[0].length; }
@@ -691,8 +809,17 @@
     return kept;
   }
 
+  function withNoun(si, noun) {
+    var c = Object.create(si);
+    c.noun = noun; c.nouns = noun + 's';
+    c.bare = (si.pre ? si.pre + ' ' : '') + noun + si.post;
+    c.full = (si.definite ? 'the' : articleFor(c.bare)) + ' ' + c.bare;
+    c.possForm = null; c.poss = c.full + '\'s';
+    return c;
+  }
+
   function phraseOf(u, repeat) {
-    var si = u.si;
+    var si = u.kindNoun ? withNoun(u.si, u.kindNoun) : u.si;
     if (u.fixed) return si.full;
     if (u.plain && !repeat && !u.poss) {
       var pm = si.pre + ' mission';
@@ -852,13 +979,16 @@
   function visSource(s) {
     if (!s) return { open: false, reason: 'spoiler' };
     if (state.stage === 'finished') return { open: true, reason: null };
-    if (spellsHeld(s.key) || spellsHeld(s.url)) return { open: false, reason: 'spoiler', address: true };
+    if (spellsHeld(s.key) || spellsHeld(s.url)) return withWhy({ open: false, reason: 'spoiler', address: true }, 'spoiler', 'names', 1, null);
     var redacted = !!(s.title && redactInfo(s.title).changed);
     for (var i = 0; i < s.claims.length; i++) {
       var c = store.claim(s.claims[i].claim);
       if (c && (claimGrade(c) <= state.ceiling || claimPassed(c))) return { open: true, reason: null, redacted: redacted };
     }
-    return s.claims.length ? { open: false, reason: 'spoiler' } : { open: true, reason: null, redacted: redacted };
+    if (!s.claims.length) return { open: true, reason: null, redacted: redacted };
+    // Held with the claims it backs: say why the first of them is held.
+    var first = store.claim(s.claims[0].claim);
+    return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', first ? claimKind(first) : 'story', first ? claimGrade(first) : 0, null);
   }
 
   // A pattern that finds the stand-ins this file writes, for checks.
@@ -1110,6 +1240,14 @@
     split: split,
     name: visName,
     redact: redact,
+    // A page title from data: redacted first, then clipped at a word, so a
+    // clip can never split a held name into a piece the redactor misses.
+    title: function (text, max) {
+      var s = redact(String(text || ''));
+      if (!max || s.length <= max) return s;
+      var cut = s.slice(0, max - 1).replace(/\s+\S*$/, '');
+      return (cut || s.slice(0, max - 1)) + '…';
+    },
     reveal: reveal,
     redactInfo: redactInfo,
     heldNames: heldNames,

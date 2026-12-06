@@ -15,7 +15,12 @@
  *   --bank <file|dir>   questions: a JSON file or a folder of them
  *                       (default: docs/qa/questions/ if it holds any, else
  *                       tools/ask-seed.json)
- *   --seed              use tools/ask-seed.json whatever else exists
+ *   --seed              use tools/ask-seed.json whatever else exists, then ask
+ *                       the packages bank (tools/ask-packages.json) in its
+ *                       own run, with its own lines ("main phrasing
+ *                       (packages)") and, when --floor is given, its own
+ *                       floors (PACKAGES_FLOOR); --seed-only skips it
+ *   --name <name>       name this bank on its summary and floor lines
  *   --label <name>      results go to docs/qa/results/<name>.json (default: run)
  *   --positions <list>  own | std | a comma list of first,ch3c1,ch3c2,finished
  *                       own: each question's own position (default)
@@ -48,8 +53,10 @@
  *                       5 not held and the page is noisy; counted in the
  *                       summary (byCause) and on each result (cause)
  *   --vocab-usage       ask nothing: for every rewrite, phrase and synonym
- *                       row in data/vocab.json ("search"), count the bank
- *                       phrasings and questions it fires on, write
+ *                       row in data/vocab.json ("search"), count the
+ *                       phrasings and questions it fires on (in every bank
+ *                       at once, per bank, unless --bank or --seed names
+ *                       one), list the rows no phrasing exercises, write
  *                       docs/qa/results/vocab-usage.json, and list for review
  *                       the rewrite and phrase rows that fire on one phrasing
  *                       or fewer (a row should serve readers in general, not
@@ -155,6 +162,9 @@ function scriptOrder() {
 }
 
 const storeOverride = arg('--store', null);
+// The packages bank and its floors in a gate run (see the end of main).
+const PACKAGES_BANK = path.join(ROOT, 'tools', 'ask-packages.json');
+const PACKAGES_FLOOR = { main: 80, variants: 70 };
 for (const rel of scriptOrder()) {
   const file = rel === 'js/store.js' && storeOverride ? path.resolve(storeOverride) : path.join(ROOT, rel);
   try {
@@ -231,6 +241,62 @@ function loadBank() {
     list.forEach((q) => { if (q && q.question) out.push(Object.assign({ _file: path.relative(ROOT, f).replace(/\\/g, '/') }, q)); });
   });
   return { source: path.relative(ROOT, target).replace(/\\/g, '/'), questions: out };
+}
+
+// Every bank at once, each question marked with the bank it came from: the
+// question bank, the seed and the packages bank (for --vocab-usage).
+function everyBank() {
+  const parts = [];
+  const dir = path.join(ROOT, 'docs', 'qa', 'questions');
+  if (fs.existsSync(dir) && fs.readdirSync(dir).some((f) => /\.json$/.test(f))) parts.push(['bank', dir]);
+  parts.push(['seed', path.join(ROOT, 'tools', 'ask-seed.json')]);
+  if (fs.existsSync(PACKAGES_BANK)) parts.push(['packages', PACKAGES_BANK]);
+  const questions = [];
+  parts.forEach(([name, target]) => {
+    const files = fs.statSync(target).isDirectory()
+      ? fs.readdirSync(target).filter((f) => /\.json$/.test(f)).sort().map((f) => path.join(target, f)) : [target];
+    files.forEach((f) => {
+      const data = JSON.parse(fs.readFileSync(f, 'utf8'));
+      (Array.isArray(data) ? data : (data.questions || [])).forEach((q) => { if (q && q.question) questions.push(Object.assign({ _bank: name }, q)); });
+    });
+  });
+  return { source: parts.map((x) => x[0]).join(' + '), banks: parts.map((x) => x[0]), questions };
+}
+
+/* ---------- expect keys follow renames ---------- */
+
+// A renamed key must never silently break a question: each expect key is
+// looked up as the site looks it up (store.claim / store.entity follow
+// data/redirects.json), replaced by the current key, and a key or pattern
+// that names nothing in the data is a warning (which fails the gate).
+function resolveExpect(questions, source) {
+  let allKeys = null;
+  const keysNow = () => allKeys || (allKeys = []
+    .concat(store.claims().map((c) => c.key), store.entities().map((e) => e.key),
+      (store.guides ? store.guides() : []).map((g) => g.key), (store.checklists ? store.checklists() : []).map((c) => c.key),
+      (store.disputes ? store.disputes() : []).map((d) => d.key)));
+  let followed = 0;
+  const broken = [];
+  questions.forEach((q) => {
+    if (!Array.isArray(q.expect)) return;
+    q.expect = q.expect.map((k) => {
+      if (k.indexOf('group:') === 0) return k;
+      if (k.indexOf('*') >= 0) {
+        const re = new RegExp('^' + k.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$');
+        if (!keysNow().some((x) => re.test(x))) broken.push(q.id + ': pattern ' + k);
+        return k;
+      }
+      const c = store.claim(k);
+      if (c) { if (c.key !== k) followed++; return c.key; }
+      const e = store.entity(k);
+      if (e) { if (e.key !== k) followed++; return e.key; }
+      if ((store.guide && store.guide(k)) || (store.checklist && store.checklist(k)) || (store.dispute && store.dispute(k)) || (store.source && store.source(k))) return k;
+      broken.push(q.id + ': ' + k);
+      return k;
+    });
+  });
+  if (followed) console.log('ask: ' + followed + ' expect key(s) in ' + source + ' follow a redirect to their new key');
+  broken.forEach((b) => console.error('ask: warning: expect key in ' + source + ' names nothing in the data: ' + b));
 }
 
 /* ---------- judges' labels, read back ---------- */
@@ -786,7 +852,7 @@ function vocabUsage(bank) {
     .concat(rowsOf('search_rewrite', 'pattern').map((p) => ({ kind: 'rewrite', row: p })))
     .concat(rowsOf('search_phrase', 'phrase').map((p) => ({ kind: 'phrase', row: fold(p) })))
     .concat(rowsOf('search_synonym', 'term').map((p) => ({ kind: 'synonym', row: fold(p) })));
-  const at = new Map(rows.map((r) => [r.kind + '\t' + r.row, Object.assign(r, { phrasings: 0, questions: new Set(), examples: [] })]));
+  const at = new Map(rows.map((r) => [r.kind + '\t' + r.row, Object.assign(r, { phrasings: 0, questions: new Set(), examples: [], byBank: {} })]));
   let phrasings = 0;
   const unlisted = new Map();
   bank.questions.forEach((q) => {
@@ -796,12 +862,14 @@ function vocabUsage(bank) {
         const r = at.get(t);
         if (!r) { unlisted.set(t, (unlisted.get(t) || 0) + 1); return; }
         r.phrasings++;
-        r.questions.add(q.id);
+        r.questions.add((q._bank || '') + ':' + q.id);
+        if (q._bank) r.byBank[q._bank] = (r.byBank[q._bank] || 0) + 1;
         if (r.examples.length < 3) r.examples.push(text);
       });
     });
   });
-  const out = rows.map((r) => ({ kind: r.kind, row: r.row, phrasings: r.phrasings, questions: r.questions.size, examples: r.examples }));
+  const out = rows.map((r) => Object.assign({ kind: r.kind, row: r.row, phrasings: r.phrasings, questions: r.questions.size, examples: r.examples },
+    bank.banks ? { byBank: r.byBank } : {}));
   const review = out.filter((r) => r.kind !== 'synonym' && r.phrasings <= 1);
   const byKind = {};
   out.forEach((r) => {
@@ -814,13 +882,24 @@ function vocabUsage(bank) {
   if (!kbT.search_rewrite || !kbT.search_rewrite.rows.length) console.log('  (no search_* rows in the export: the code tables are in use, and are not counted)');
   console.log('for review (rewrite and phrase rows firing on one phrasing or none):');
   review.forEach((r) => console.log('  ' + r.kind.padEnd(8) + String(r.phrasings).padStart(3) + '  ' + r.row + (r.examples.length ? '   e.g. "' + r.examples[0] + '"' : '')));
+  // Over every bank, a row no phrasing exercises is a candidate for removal:
+  // nothing measures it, so nothing would notice it going wrong.
+  const unused = out.filter((r) => !r.phrasings);
+  if (bank.banks) {
+    console.log('fire on no phrasing in any bank (' + unused.length + '):');
+    ['rewrite', 'phrase', 'synonym'].forEach((k) => {
+      const list = unused.filter((r) => r.kind === k).map((r) => r.row);
+      if (list.length) console.log('  ' + (k + 's').padEnd(9) + list.join(' | '));
+    });
+  }
   if (!has('--no-write')) {
     const dir = path.join(ROOT, 'docs', 'qa', 'results');
     fs.mkdirSync(dir, { recursive: true });
     const file = path.join(dir, 'vocab-usage.json');
     fs.writeFileSync(file, JSON.stringify({
       made: new Date().toISOString().slice(0, 10), bank: bank.source, phrasings, questions: bank.questions.length,
-      byKind, review, rows: out.sort((a, b) => a.phrasings - b.phrasings)
+      byKind, review, unused: bank.banks ? unused.map((r) => r.kind + '\t' + r.row) : undefined,
+      rows: out.sort((a, b) => a.phrasings - b.phrasings)
     }, null, 1) + '\n');
     console.log('ask: wrote ' + path.relative(ROOT, file).replace(/\\/g, '/'));
   }
@@ -856,7 +935,7 @@ function agreement(fileA, fileB) {
 function main() {
   if (has('--agree')) { const i = argv.indexOf('--agree'); agreement(argv[i + 1], argv[i + 2]); return; }
   const bank = loadBank();
-  if (has('--vocab-usage')) { vocabUsage(bank); return; }
+  if (has('--vocab-usage')) { vocabUsage(arg('--bank', null) || has('--seed') ? bank : everyBank()); return; }
   const label = arg('--label', 'run');
   const posArg = arg('--positions', 'own');
   const questions = bank.questions;
@@ -866,6 +945,7 @@ function main() {
     const l = applyLabels(questions, labelsFile);
     console.log('ask: labels from ' + labelsFile + ': ' + l.labelled + ' questions labelled' + (l.unknown ? ', ' + l.unknown + ' labels match no question' : ''));
   }
+  resolveExpect(questions, bank.source);
   // The judges' pack: each question at its own position, the page as the
   // reader would see it, for main phrasing and every variant.
   const judging = has('--judge-pack');
@@ -1012,8 +1092,12 @@ function main() {
     (t.honest || t.noisy ? '  honest empty ' + String(t.honest).padStart(3) + '  noisy ' + String(t.noisy).padStart(3) : '') +
     (t.withExpect ? '  pass ' + String(t.pass).padStart(5) + '%' : '');
   console.log('ask: ' + questions.length + ' questions from ' + bank.source + ', positions: ' + posArg + ', engine: ' + summary.engine);
-  console.log(line('main phrasing', summary.main));
-  console.log(line('variants', summary.variants));
+  // A second bank asked in the same gate run names itself on its lines
+  // ("main phrasing (packages)"), so tools/check.py shows it as its own line.
+  const bankName = arg('--name', null);
+  const suffix = bankName ? ' (' + bankName + ')' : '';
+  console.log(line('main phrasing' + suffix, summary.main));
+  console.log(line('variants' + suffix, summary.variants));
   Object.keys(summary.byPosition).forEach((k) => {
     console.log(line('  ' + k + ' main', summary.byPosition[k].main));
     console.log(line('  ' + k + ' variants', summary.byPosition[k].variants));
@@ -1051,13 +1135,24 @@ function main() {
   }
   const floor = parseFloat(arg('--floor', 'NaN'));
   if (!isNaN(floor) && summary.main.pass !== null && summary.main.pass < floor) {
-    console.log('ask: main-phrasing pass rate ' + summary.main.pass + '% is below the floor of ' + floor + '%');
+    console.log('ask: ' + (bankName ? bankName + ' ' : '') + 'main-phrasing pass rate ' + summary.main.pass + '% is below the floor of ' + floor + '%');
     code = 1;
   }
   const vfloor = parseFloat(arg('--variant-floor', 'NaN'));
   if (!isNaN(vfloor) && summary.variants.pass !== null && summary.variants.pass < vfloor) {
-    console.log('ask: variant pass rate ' + summary.variants.pass + '% is below the floor of ' + vfloor + '%');
+    console.log('ask: ' + (bankName ? bankName + ' ' : '') + 'variant pass rate ' + summary.variants.pass + '% is below the floor of ' + vfloor + '%');
     code = 1;
+  }
+  // --seed also asks the packages bank (tools/ask-packages.json), in its own
+  // process, with its own lines and, in a gate run (--floor given), its own
+  // floors. --seed-only skips it.
+  if (has('--seed') && !has('--seed-only') && fs.existsSync(PACKAGES_BANK)) {
+    const args = [__filename, '--bank', PACKAGES_BANK, '--name', 'packages', '--positions', posArg];
+    if (has('--no-write')) args.push('--no-write'); else args.push('--label', label + '-packages');
+    if (!isNaN(floor)) args.push('--floor', String(PACKAGES_FLOOR.main), '--variant-floor', String(PACKAGES_FLOOR.variants));
+    if (storeOverride) args.push('--store', storeOverride);
+    const child = require('child_process').spawnSync(process.execPath, args, { cwd: ROOT, stdio: 'inherit' });
+    if (child.status !== 0) code = 1;
   }
   process.exit(code || process.exitCode || 0);
 }

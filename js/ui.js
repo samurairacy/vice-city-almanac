@@ -647,24 +647,93 @@
      6. The veil: what is withheld, counted and named
      ================================================================ */
 
+  // Why something is held, in plain words (round three, 2). profile.js names
+  // the kind of each withheld thing (vis: `kind`, and `byKind` on a split):
+  //   story  a story event ahead of the reader
+  //   names  a name or timing above the reader's spoiler limit
+  //   ahead  from a later chapter than the reader looks ahead to
+  //   floor  weaker evidence than the reader chose to see
+  // and `unset` while the reader has not said where they are. Older reason
+  // codes (spoiler, horizon, floor) are still read, and a code this table
+  // does not know is still counted and said, never folded into "spoiler".
+  var REASONS = {
+    story: { one: 'story event you have not reached', many: 'story events you have not reached', short: 'a story event you have not reached' },
+    names: { one: 'name or timing above your spoiler limit', many: 'names or timings above your spoiler limit', short: 'a name or timing above your spoiler limit' },
+    ahead: { one: 'from a later chapter than you look ahead to', many: 'from later chapters than you look ahead to', short: 'from a later chapter than you look ahead to' },
+    floor: { one: 'with weaker evidence than you chose to see', many: 'with weaker evidence than you chose to see', short: 'weaker evidence than you chose to see' },
+    spoiler: { one: 'story spoiler above your spoiler limit', many: 'story spoilers above your spoiler limit', short: 'story spoiler' }
+  };
+  REASONS.horizon = REASONS.ahead;
+  var KIND_ORDER = ['story', 'names', 'ahead', 'floor'];
+  var REASON_ORDER = ['spoiler', 'horizon', 'floor'];
+  var NOT_REASONS = { total: 1, items: 1, byKind: 1, unset: 1 };
+
+  function reasonWords(code, n) {
+    var r = REASONS[code];
+    if (r) return n === 1 ? r.one : r.many;
+    return 'held for another reason (' + humanize(code).toLowerCase() + ')';
+  }
+  // reasonShort(v): the one-item phrase, as in "Held back: story spoiler".
+  // Takes a vis result (its kind, else its reason) or a code.
+  function reasonShort(v) {
+    var code = v && typeof v === 'object' ? (v.kind || v.reason) : v;
+    var r = REASONS[code || 'spoiler'];
+    return r ? r.short : humanize(code).toLowerCase();
+  }
+  // heldOne(v, items): the held object for a single withheld thing, from its
+  // vis result (or a bare reason code).
+  function heldOne(v, items) {
+    var reason = v && typeof v === 'object' ? v.reason : v;
+    var h = { total: 1, items: items || [] };
+    h[reason || 'spoiler'] = 1;
+    if (v && typeof v === 'object') {
+      if (v.kind) { h.byKind = {}; h.byKind[v.kind] = 1; }
+      if (v.unset !== undefined) h.unset = v.unset;
+    }
+    return h;
+  }
+  function noPositionSet(held) {
+    if (held && typeof held.unset === 'boolean') return held.unset;
+    var p = profile();
+    return !!p && p.set === false && p.stage !== 'finished';
+  }
+
   function heldReasons(held) {
     var parts = [];
-    if (held.spoiler) parts.push(held.spoiler + ' ' + (held.spoiler === 1 ? 'story spoiler' : 'story spoilers'));
-    if (held.horizon) parts.push(held.horizon + ' further ahead than you look');
-    if (held.floor) parts.push(held.floor + ' below your evidence floor');
+    var by = held.byKind;
+    var kinds = by ? KIND_ORDER.concat(Object.keys(by).filter(function (k) { return KIND_ORDER.indexOf(k) < 0; })) : [];
+    var byTotal = 0;
+    kinds.forEach(function (k) { if (typeof by[k] === 'number') byTotal += by[k]; });
+    if (by && byTotal === held.total) {
+      kinds.forEach(function (k) { if (by[k]) parts.push(by[k] + ' ' + reasonWords(k, by[k])); });
+      return parts;
+    }
+    var codes = REASON_ORDER.concat(Object.keys(held).filter(function (k) { return REASON_ORDER.indexOf(k) < 0; }));
+    codes.forEach(function (k) {
+      if (NOT_REASONS[k]) return;
+      var n = held[k];
+      if (typeof n !== 'number' || !n) return;
+      parts.push(n + ' ' + reasonWords(k, n));
+    });
     return parts;
   }
 
   // veil(held, scope) → "N held back: …" with Peek. Empty string when nothing is held.
+  // A reader who has not said where they are is offered that beside the peek:
+  // most veils lift once the Almanac knows their place.
   function veil(held, scope) {
     if (!held || !held.total) return '';
     var parts = heldReasons(held);
     var what = held.total === 1 ? '1 held back' : held.total + ' held back';
+    var unset = noPositionSet(held);
+    var place = (unset ? '<a class="veil-link veil-place" href="' + esc(pageHref('start')) + '">Say where you are</a>' : '') +
+      '<a class="veil-link" href="' + esc(pageHref('me')) + '">Change what I see</a>';
     return '<div class="veil" role="note">' +
-      '<p class="veil-text">' + icon('veil') + '<span><b>' + esc(what) + '</b>' + (parts.length ? ': ' + esc(parts.join(', ')) : '') + '</span></p>' +
+      '<p class="veil-text">' + icon('veil') + '<span><b>' + esc(what) + '</b>' + (parts.length ? ': ' + esc(parts.join(', ')) : '') +
+      (unset ? esc('. You have not said where you are in the story, so the Almanac counts you at the start of Chapter 1.') : '') + '</span></p>' +
       '<div class="veil-acts">' +
       '<button type="button" class="veil-btn" data-act="peek" data-scope="' + esc(scope || 'page') + '">' + icon('eye') + '<span>Peek for this visit</span></button>' +
-      '<a class="veil-link" href="' + esc(pageHref('me')) + '">Change what I see</a></div></div>';
+      place + '</div></div>';
   }
 
   /* ================================================================
@@ -790,9 +859,7 @@
   }
 
   function heldCard(c, v, scope) {
-    var held = { total: 1, spoiler: 0, horizon: 0, floor: 0, items: [c] };
-    held[v.reason || 'spoiler'] = 1;
-    return veil(held, scope);
+    return veil(heldOne(v, [c]), scope);
   }
 
   // claimCard(claim, {compact, showEntities, context, scope, dismissable})
@@ -1015,10 +1082,12 @@
       var letter = letters.charAt(i) || String(i + 1);
       var glyph = i % 2 === 0 ? 'm-pos-a' : 'm-pos-b';
       if (!v.open) {
-        held.total++; held[v.reason || 'spoiler']++; held.items.push(c);
+        held.total++; held[v.reason || 'spoiler'] = (held[v.reason || 'spoiler'] || 0) + 1; held.items.push(c);
+        if (v.kind) { held.byKind = held.byKind || {}; held.byKind[v.kind] = (held.byKind[v.kind] || 0) + 1; }
+        if (v.unset !== undefined) held.unset = v.unset;
         return '<section class="pos pos--held" aria-label="Position ' + letter + ', held back">' +
           '<p class="pos-lbl"><svg aria-hidden="true" focusable="false"><use href="#' + glyph + '"></use></svg>Position ' + letter + '</p>' +
-          '<p class="pos-txt muted">Held back: ' + esc(v.reason === 'horizon' ? 'further ahead than you look' : 'story spoiler') + '.</p></section>';
+          '<p class="pos-txt muted">Held back: ' + esc(reasonShort(v)) + '.</p></section>';
       }
       var srcs = supports(c).slice(0, opts.full ? 8 : 3).map(function (s) { return sourceMark(s.source, { access: s.access }); }).join('');
       var extra = supports(c).length > (opts.full ? 8 : 3) ? '<span class="prov-more">+' + (supports(c).length - (opts.full ? 8 : 3)) + '</span>' : '';
@@ -1085,9 +1154,9 @@
         '<span class="ecard-ico">' + icon('veil') + '</span>' +
         '<span class="ecard-body"><span class="ecard-kick">' + esc(typeLabel(e.type)) + '</span>' +
         '<span class="ecard-name">' + esc(visName(e, opts && opts.scope ? { scope: opts.scope } : undefined)) + '</span>' +
-        '<span class="ecard-sum">Held back: ' + (v.reason === 'horizon' ? 'further ahead than you look.' : 'story spoiler.') + '</span></span></span>';
+        '<span class="ecard-sum">Held back: ' + esc(reasonShort(v)) + '.</span></span></span>';
     }
-    var sub = e.sub && e.sub.kind ? label('mission_kind', e.sub.kind) : null;
+    var sub = kindLabel(e) || null;
     var kick = typeLabel(e.type) + (sub ? ' · ' + sub : '') + (e.chapter ? ' · Ch ' + e.chapter : '');
     var summary = e.summary || '';
     return '<a class="ecard' + (e.isStub ? ' is-stub' : '') + '" href="' + esc(href('entity', e.key)) + '" data-type="' + esc(e.type) + '">' +
@@ -1125,7 +1194,7 @@
     var e = entityOf(entity);
     if (!e) return pageHead('Not in the Almanac', { kicker: 'Entry' });
     var v = visEntity(e, { scope: sid('entity', e.key) });
-    var sub = e.sub && e.sub.kind ? label('mission_kind', e.sub.kind) : null;
+    var sub = kindLabel(e) || null;
     var kick = v.open ? [typeLabel(e.type), sub, e.chapter ? 'Chapter ' + e.chapter : null].filter(Boolean).join(' · ') : typeLabel(e.type);
     var out = '<header class="ehead" data-type="' + esc(e.type) + '">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="' + esc(pageHref('browse')) + '">Browse</a></li>' +
@@ -1133,7 +1202,7 @@
       '<p class="plate">' + typeIcon(e.type) + esc(kick) + '</p>' +
       '<h1 class="phead-title">' + esc(v.open ? e.name : visName(e)) + (v.open ? monogramsOf(e) : '') + '</h1>';
     if (!v.open) {
-      out += veil({ total: 1, spoiler: v.reason === 'spoiler' ? 1 : 0, horizon: v.reason === 'horizon' ? 1 : 0, floor: 0, items: [e] }, sid('entity', e.key));
+      out += veil(heldOne(v, [e]), sid('entity', e.key));
       return out + '</header>';
     }
     if (e.summary) out += '<p class="lede">' + esc(e.summary) + '</p>';
@@ -1151,6 +1220,45 @@
     out += peekedLine([e], sid('entity', e.key), 'entry');
     out += statusSummary(e);
     return out + '</header>';
+  }
+
+  // Which lookup table names each coded field, per entity type. Every shared
+  // component reads a code through this, so no page prints "assault-rifle" or
+  // "hideout" (round three, 1). The first field listed is the type's own
+  // "kind" for card and header kickers.
+  var CODE_FIELDS = {
+    mission: [['kind', 'mission_kind']],
+    location: [['kind', 'location_kind']],
+    activity: [['kind', 'activity_kind']],
+    media: [['kind', 'media_kind']],
+    weapon: [['weaponClass', 'weapon_class'], ['class', 'weapon_class']],
+    vehicle: [['vehicleClass', 'vehicle_class'], ['class', 'vehicle_class']],
+    item: [['category', 'item_category']],
+    gear: [['category', 'gear_category']],
+    trophy: [['grade', 'trophy_grade']],
+    control: [['context', 'control_context']],
+    character: [['role', 'character_role']]
+  };
+  function codeTable(type, field) {
+    var list = CODE_FIELDS[type] || [];
+    for (var i = 0; i < list.length; i++) if (list[i][0] === field) return list[i][1];
+    return null;
+  }
+  // subLabel(entity, field): the lookup label for a coded field, or ''.
+  function subLabel(e, field) {
+    var v = e && e.sub ? e.sub[field] : null;
+    if (v === null || v === undefined || v === '') return '';
+    var t = codeTable(e.type, field);
+    return t ? (label(t, v) || humanize(v)) : String(v);
+  }
+  // kindLabel(entity): the type's own kind (mission kind, weapon class, ...).
+  function kindLabel(e) {
+    var list = e ? CODE_FIELDS[e.type] || [] : [];
+    for (var i = 0; i < list.length; i++) {
+      var l = subLabel(e, list[i][0]);
+      if (l) return l;
+    }
+    return '';
   }
 
   var SUB_FIELDS = {
@@ -1172,6 +1280,7 @@
   function subValue(e, f) {
     var v = e.sub ? e.sub[f[0]] : null;
     if (v === null || v === undefined || v === '') return null;
+    if (!f[2] && codeTable(e.type, f[0])) return esc(subLabel(e, f[0]));
     switch (f[2]) {
       case 'entity': return entityChip(v);
       case 'mono': return '<span class="mono">' + esc(v) + '</span>';
@@ -1422,7 +1531,7 @@
     var ent = item.entity ? entityOf(item.entity) : null;
     var name;
     // A veiled row keeps its box (it can still be ticked) but not its words.
-    if (!v.open) name = 'A hidden item · ' + (v.reason === 'horizon' ? 'further ahead' : 'story spoiler');
+    if (!v.open) name = 'A hidden item · ' + reasonShort(v);
     else if (ent && !item.labelIsOwn) name = ent.name;
     else name = item.label || (ent ? ent.name : key);
     var claim = item.claim && v.open ? claimOf(item.claim) : null;
@@ -1637,12 +1746,14 @@
 
   function inlineProse(text) {
     var out = '';
-    var re = /\[\[(entity|claim):([^\]|]+)(?:\|([^\]]*))?\]\]|`([^`]+)`/g;
+    var re = /\[\[(entity|claim|guide):([^\]|]+)(?:\|([^\]]*))?\]\]|`([^`]+)`/g;
     var last = 0, m;
     while ((m = re.exec(text))) {
       out += esc(text.slice(last, m.index));
       if (m[4] !== undefined) {
         out += '<code>' + esc(m[4]) + '</code>';
+      } else if (m[1] === 'guide') {
+        out += guideLink(m[2].trim(), m[3]);
       } else if (m[1] === 'entity') {
         var e = entityOf(m[2].trim());
         out += e ? entityChip(e) : '<span class="echip echip--missing">' + esc(m[3] || humanize(m[2].split(':').pop())) + '</span>';
@@ -1657,8 +1768,21 @@
     return out + esc(text.slice(last));
   }
 
+  // [[guide:<key>]] or [[guide:<key>|label]] in prose (round three, 3). A
+  // guide is graded like an entry (spoiler grade, first chapter); a held one
+  // is named only as "a guide held back" and is never a link, like a held
+  // note. An unknown key prints its label, or nothing linkable.
+  function guideLink(key, text) {
+    var g = call(S(), 'guide', key);
+    if (!g) return esc(text || 'another guide');
+    var v = visEntity({ key: g.key, type: 'guide', spoiler: g.spoiler || 0, chapter: g.chapterFrom || null, sub: {} }, { scope: sid('guide', g.key) });
+    if (!v.open) return '<span class="clink is-veiled">' + icon('veil') + 'a guide held back</span>';
+    return '<a class="glink" href="' + esc(href('guide', g.key)) + '">' + esc(text || g.title) + '</a>';
+  }
+
   // prose(text) — paragraphs from blank lines, "- " bullet lists, single
-  // newlines as line breaks, `code`, and [[entity:key]] / [[claim:key|label]] links.
+  // newlines as line breaks, `code`, and [[entity:key]] / [[claim:key|label]] /
+  // [[guide:key|label]] links.
   function prose(text) {
     if (text === null || text === undefined || text === '') return '';
     return '<div class="prose">' + String(text).replace(/\r\n?/g, '\n').split(/\n{2,}/).map(function (block) {
@@ -1771,7 +1895,7 @@
     keys: keys, binding: binding,
     claimCard: claimCard, claimList: claimList, claimFull: claimFull,
     veil: veil, disputeBlock: disputeBlock,
-    entityChip: entityChip, entityCard: entityCard, entityHeader: entityHeader, entityList: entityList,
+    entityChip: entityChip, entityCard: entityCard, heldOne: heldOne, reasonShort: reasonShort, reasonWords: reasonWords, kindLabel: kindLabel, subLabel: subLabel, entityHeader: entityHeader, entityList: entityList,
     factTable: factTable, levels: levels, relations: relations,
     sourceRow: sourceRow, sourceCard: sourceCard,
     checkItem: checkItem, checkList: checkList, progress: progress,

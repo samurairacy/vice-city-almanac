@@ -1,0 +1,3160 @@
+{
+ "_about": "The packages bank: questions each research package wrote about its own work (weapons base and unique, early missions, robberies A, B and community), folded from docs/qa/scratch/*/ask-bank*.json on 2026-12-06. Asked by the gate beside the seed (tools/ask.js --seed asks both, each with its own lines and floors). Expect keys follow data/redirects.json at run time; a key or pattern that matches nothing is a warning, which fails the gate. Add questions here when a knowledge run adds a package; do not tune search on this bank more than on the seed.",
+ "questions": [
+  {
+   "id": "wb01",
+   "package": "weapons-base",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 0
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where do I buy guns",
+   "variants": [
+    "gun store",
+    "ammu-nation",
+    "buy weapons"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.stores-sell",
+    "arsenal.ammunation-24-stores",
+    "location:ammu-nation-stores",
+    "arsenal.chucks-stock",
+    "arsenal.first-store-chucks"
+   ]
+  },
+  {
+   "id": "wb02",
+   "package": "weapons-base",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 0
+   },
+   "type": "what-is",
+   "topic": "weapons",
+   "question": "what guns does the first gun store sell",
+   "variants": [
+    "chuck's tackle and shot guns",
+    "chucks stock"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.chucks-stock",
+    "location:chucks-tackle-and-shot"
+   ]
+  },
+  {
+   "id": "wb03",
+   "package": "weapons-base",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how-to",
+   "topic": "weapons",
+   "question": "best weapons to buy first",
+   "variants": [
+    "best cheap gun",
+    "best early gun"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.laird-350-value",
+    "arsenal.tactical-rifles-strong",
+    "arsenal.class-best-standard"
+   ]
+  },
+  {
+   "id": "wb04",
+   "package": "weapons-base",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "compare",
+   "topic": "weapons",
+   "question": "best sniper rifle",
+   "variants": [
+    "best sniper",
+    "strongest sniper rifle"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.ff-sr-best-base",
+    "arsenal.laird-350-value",
+    "arsenal.class-best-standard",
+    "arsenal.fairview-ff-sr-price"
+   ]
+  },
+  {
+   "id": "wb05",
+   "package": "weapons-base",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "what-is",
+   "topic": "weapons",
+   "question": "how much is the FF-50",
+   "variants": [
+    "fairview ff-50 price",
+    "ff-50 cost"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.fairview-ff-50-price",
+    "weapon:fairview-ff-50"
+   ]
+  },
+  {
+   "id": "wb06",
+   "package": "weapons-base",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 0
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "free sniper rifle early",
+   "variants": [
+    "free sniper key lento",
+    "radio tower sniper"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.free-sm-69-radio-tower"
+   ]
+  },
+  {
+   "id": "wb07",
+   "package": "weapons-base",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 0
+   },
+   "type": "why-cant-i",
+   "topic": "weapons",
+   "question": "why can't I buy the Duke 556",
+   "variants": [
+    "duke 556 locked",
+    "556 needs bank account"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.duke-556-needs-bank-account",
+    "arsenal.duke-556-price"
+   ]
+  },
+  {
+   "id": "wb08",
+   "package": "weapons-base",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "why-cant-i",
+   "topic": "weapons",
+   "question": "why is the KZ-59 locked in the gun store",
+   "variants": [
+    "kz-59 locked",
+    "how to unlock kz-59"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.kozlov-kz-59-unlock",
+    "arsenal.stock-unlocks-by-buying"
+   ]
+  },
+  {
+   "id": "wb09",
+   "package": "weapons-base",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-to",
+   "topic": "weapons",
+   "question": "how do I unlock the M306 TMR",
+   "variants": [
+    "m306 tmr unlock",
+    "marksman elite rifle"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.m306-tmr-range-gold"
+   ]
+  },
+  {
+   "id": "wb10",
+   "package": "weapons-base",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-to",
+   "topic": "weapons",
+   "question": "how to unlock the SMS-01",
+   "variants": [
+    "shrewsbury sms-01",
+    "sms-01 sniper"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.sms-01-unlock",
+    "weapon:shrewsbury-sms-01"
+   ]
+  },
+  {
+   "id": "wb11",
+   "package": "weapons-base",
+   "persona": "collector",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where do I get the W-22",
+   "variants": [
+    "wortham w-22",
+    "small game rifle"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.w-22-hunting-stores",
+    "weapon:wortham-w-22"
+   ]
+  },
+  {
+   "id": "wb12",
+   "package": "weapons-base",
+   "persona": "collector",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 0
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where is the baseball bat",
+   "variants": [
+    "baseball bat location",
+    "bat"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.melee-key-lento-pickups",
+    "weapon:baseball-bat"
+   ]
+  },
+  {
+   "id": "wb13",
+   "package": "weapons-base",
+   "persona": "collector",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 0
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where do I find a golf club",
+   "variants": [
+    "golf club weapon"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.melee-key-lento-pickups",
+    "weapon:golf-club"
+   ]
+  },
+  {
+   "id": "wb14",
+   "package": "weapons-base",
+   "persona": "collector",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "how do I get the machete",
+   "variants": [
+    "heavy-duty blade",
+    "heavy duty blade location"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.melee-not-sold",
+    "weapon:heavy-duty-blade"
+   ]
+  },
+  {
+   "id": "wb15",
+   "package": "weapons-base",
+   "persona": "collector",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "pool cue weapon",
+   "variants": [
+    "where is the pool cue"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.melee-not-sold",
+    "weapon:pool-cue"
+   ]
+  },
+  {
+   "id": "wb16",
+   "package": "weapons-base",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "what-is",
+   "topic": "weapons",
+   "question": "knife prices",
+   "variants": [
+    "which knife to buy",
+    "knives"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.knives-price",
+    "weapon:knife"
+   ]
+  },
+  {
+   "id": "wb17",
+   "package": "weapons-base",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "what-is",
+   "topic": "weapons",
+   "question": "how much are sticky bombs",
+   "variants": [
+    "sticky bomb price",
+    "grenade price"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.grenade-prices"
+   ]
+  },
+  {
+   "id": "wb18",
+   "package": "weapons-base",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where to buy a rocket launcher",
+   "variants": [
+    "rpg",
+    "h-at",
+    "rocket launcher price"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.haunser-h-at-price",
+    "arsenal.prices-launchers",
+    "arsenal.lmg-launchers-expanded-only",
+    "arsenal.free-rocket-launcher"
+   ]
+  },
+  {
+   "id": "wb19",
+   "package": "weapons-base",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where can I buy an LMG",
+   "variants": [
+    "machine gun",
+    "lmg 6",
+    "m350"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.lmg-launchers-expanded-only",
+    "arsenal.goodwin-lmg-6-price",
+    "arsenal.adb-m350-price",
+    "weapon:goodwin-lmg-6",
+    "weapon:adb-m350"
+   ]
+  },
+  {
+   "id": "wb20",
+   "package": "weapons-base",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 0
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where do I get a mask",
+   "variants": [
+    "buy mask",
+    "mask location"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.first-mask-chucks",
+    "arsenal.tool-masks",
+    "gear:masks"
+   ]
+  },
+  {
+   "id": "wb21",
+   "package": "weapons-base",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 0
+   },
+   "type": "why-cant-i",
+   "topic": "weapons",
+   "question": "my mask doesn't cover my face",
+   "variants": [
+    "mask not covering face",
+    "wear style"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.mask-wear-style"
+   ]
+  },
+  {
+   "id": "wb22",
+   "package": "weapons-base",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 0
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where to buy body armor",
+   "variants": [
+    "body armour",
+    "armor price"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.armor-price",
+    "arsenal.armor-first-store-shelf",
+    "arsenal.armor-one-type",
+    "gear:body-armor"
+   ]
+  },
+  {
+   "id": "wb23",
+   "package": "weapons-base",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 4,
+    "ceiling": 1
+   },
+   "type": "what-is",
+   "topic": "weapons",
+   "question": "what is the Hawk & Little Morgan",
+   "variants": [
+    "morgan revolver",
+    "ultimate edition revolver"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.morgan-ultimate-edition",
+    "weapon:hawk-little-morgan"
+   ]
+  },
+  {
+   "id": "wb24",
+   "package": "weapons-base",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "compare",
+   "topic": "weapons",
+   "question": "are the LMGs worth buying",
+   "variants": [
+    "lmg worth it",
+    "machine guns bad"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.machine-guns-poor-value"
+   ]
+  },
+  {
+   "id": "wb25",
+   "package": "weapons-base",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "what does Big Shots sell",
+   "variants": [
+    "big shots gun store",
+    "big shots exclusive"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.store-big-shots",
+    "location:big-shots"
+   ]
+  },
+  {
+   "id": "wb26",
+   "package": "weapons-base",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "which store sells the Darknite Drifter",
+   "variants": [
+    "gellhorn outfitters"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.store-gellhorn-outfitters",
+    "arsenal.darknite-drifter-store",
+    "location:gellhorn-outfitters"
+   ]
+  },
+  {
+   "id": "wb27",
+   "package": "weapons-base",
+   "persona": "returning",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "what-is",
+   "topic": "weapons",
+   "question": "what pistol do you start with",
+   "variants": [
+    "starting pistol",
+    "girardi es9"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.es9-starting-pistol",
+    "arsenal.girardi-es9-price"
+   ]
+  },
+  {
+   "id": "wb28",
+   "package": "weapons-base",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "compare",
+   "topic": "weapons",
+   "question": "dexerto vs gtabase weapon stats",
+   "variants": [
+    "sniper stats differ",
+    "laird 350 stats"
+   ],
+   "good_answer": "",
+   "expect": [
+    "arsenal.stat-figures-dexerto",
+    "arsenal.stat-figures-gtabase",
+    "dispute.weapon-stat-figures"
+   ]
+  },
+  {
+   "id": "wu-001",
+   "package": "weapons-unique",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "count",
+   "topic": "weapons",
+   "question": "how many unique weapons are there in gta 6",
+   "variants": [
+    "unique weapon count",
+    "how many gold weapons",
+    "total weapon variants",
+    "130 unique weapons"
+   ],
+   "good_answer": "Guides disagree: 130 (127 without the Ultimate Edition three), 127 in PC Gamer's menu count, 122 pins on GTABase's map.",
+   "expect": [
+    "arsenal.unique-variant-count-*",
+    "dispute.unique-variant-count",
+    "arsenal.weapon-count-powerpyx"
+   ]
+  },
+  {
+   "id": "wu-002",
+   "package": "weapons-unique",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "is-required",
+   "topic": "weapons",
+   "question": "do unique weapons count for 100%",
+   "variants": [
+    "unique variants 100 percent",
+    "do i need the gold guns for 100%",
+    "unique weapons trophy"
+   ],
+   "good_answer": "No: 100% needs 50 of the 66 standard weapons, and no trophy asks for variants.",
+   "expect": [
+    "arsenal.checklist-50-of-66",
+    "arsenal.unique-variants-no-trophy"
+   ]
+  },
+  {
+   "id": "wu-003",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where do I see which unique weapons I have",
+   "variants": [
+    "unique weapon tracker",
+    "variants list menu",
+    "progress weapons variants"
+   ],
+   "good_answer": "Progress > Weapons > Variants.",
+   "expect": [
+    "arsenal.progress-weapons-menu"
+   ]
+  },
+  {
+   "id": "wu-004",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": "first",
+   "type": "where",
+   "topic": "weapons",
+   "question": "where is the Mahi Nipper",
+   "variants": [
+    "mahi nipper .38",
+    "mahi nipper location"
+   ],
+   "good_answer": "Sold at Chuck's Tackle & Shot in Key Lento.",
+   "expect": [
+    "arsenal.mahi-nipper-38-where",
+    "weapon:mahi-nipper-38"
+   ]
+  },
+  {
+   "id": "wu-005",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where to buy the Honky Tonk Mustang",
+   "variants": [
+    "honky tonk mustang .357",
+    "honky tonk revolver"
+   ],
+   "good_answer": "Phil's Ammu-Nation, Southside, $3,780.",
+   "expect": [
+    "arsenal.honky-tonk-mustang-357-where",
+    "weapon:honky-tonk-mustang-357"
+   ]
+  },
+  {
+   "id": "wu-006",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "couch potato revolver location",
+   "variants": [
+    "couch in a tree gta 6",
+    "couch potato mustang"
+   ],
+   "good_answer": "A couch hung in a tree off Tanglewood Lane, Port Gellhorn: shoot the ropes, sit on it.",
+   "expect": [
+    "arsenal.couch-potato-mustang-357-where",
+    "weapon:couch-potato-mustang-357"
+   ]
+  },
+  {
+   "id": "wu-007",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "weapons",
+   "question": "how do I get the cursed knife",
+   "variants": [
+    "cursed knife",
+    "ghost ship easter egg",
+    "st lucia lighthouse ghosts"
+   ],
+   "good_answer": "Ghost ship easter egg at the St. Lucia Lighthouse after 10 PM; the knife is in the wreck to the east.",
+   "expect": [
+    "arsenal.cursed-knife-where",
+    "weapon:cursed-knife"
+   ]
+  },
+  {
+   "id": "wu-008",
+   "package": "weapons-unique",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "is-missable",
+   "topic": "weapons",
+   "question": "which unique weapons are missable",
+   "variants": [
+    "missable unique weapons",
+    "missable gold guns",
+    "can I miss unique variants"
+   ],
+   "good_answer": "Donnie's H&L .38, Monty's 1922, Pete's KZ-59, DWNPLY's K17, the CPD Moreland 850 and the Hunter's Laird 350 are reported missable.",
+   "expect": [
+    "arsenal.missable-unique-variants"
+   ]
+  },
+  {
+   "id": "wu-009",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where is the Black Eagle Kalinga safe",
+   "variants": [
+    "black eagle import kalinga",
+    "black eagle warehouse safe code",
+    "kalinga .50 unique"
+   ],
+   "good_answer": "Office safe of the Black Eagle warehouse in Balsero; code on the office PC.",
+   "expect": [
+    "arsenal.black-eagle-import-kalinga-50-where",
+    "weapon:black-eagle-import-kalinga-50"
+   ]
+  },
+  {
+   "id": "wu-010",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where are the two pistols in the Moreau trailer",
+   "variants": [
+    "deadringer 1922",
+    "money bag 1922",
+    "moreau river mobile home guns"
+   ],
+   "good_answer": "Deadringer 1922 on the floor and Money Bag 1922 on the couch of a mobile home on the south bank of the Moreau River.",
+   "expect": [
+    "arsenal.deadringer-1922-where",
+    "arsenal.money-bag-1922-where",
+    "community.moreau-trailer-two-weapons"
+   ]
+  },
+  {
+   "id": "wu-011",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where is the Patriarch DRX",
+   "variants": [
+    "patriarch drx underwater",
+    "kalaga reservoir sunken car gun"
+   ],
+   "good_answer": "Underwater by a sunken car in the south-west of Kalaga Reservoir.",
+   "expect": [
+    "arsenal.patriarch-drx-where",
+    "weapon:patriarch-drx"
+   ]
+  },
+  {
+   "id": "wu-012",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "Port Vice City shipping container guns",
+   "variants": [
+    "cargo h&l .38",
+    "mercenary lmg 6",
+    "scoop container weapon"
+   ],
+   "good_answer": "Two yellow Scoop containers in the cargo yard: the Cargo H&L .38 and the Mercenary LMG 6.",
+   "expect": [
+    "arsenal.cargo-hl-38-where",
+    "arsenal.mercenary-lmg-6-where"
+   ]
+  },
+  {
+   "id": "wu-013",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "explorer's knife cave",
+   "variants": [
+    "explorers knife",
+    "selkie hole knife",
+    "emerald river caves"
+   ],
+   "good_answer": "Deep in the flooded Emerald River caves, entered at Selkie Hole.",
+   "expect": [
+    "arsenal.explorers-knife-where",
+    "weapon:explorers-knife"
+   ]
+  },
+  {
+   "id": "wu-014",
+   "package": "weapons-unique",
+   "persona": "first-timer",
+   "position": "first",
+   "type": "where",
+   "topic": "weapons",
+   "question": "best free unique shotgun in chapter 1",
+   "variants": [
+    "unpacked comshot 12",
+    "key lento bathroom shotgun"
+   ],
+   "good_answer": "The Unpacked Comshot 12, behind an upstairs bathroom door in a north-west Key Lento house.",
+   "expect": [
+    "arsenal.unpacked-comshot-12-where",
+    "weapon:unpacked-comshot-12",
+    "arsenal.early-unique-priority"
+   ]
+  },
+  {
+   "id": "wu-015",
+   "package": "weapons-unique",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "weapons",
+   "question": "can I put attachments on unique weapons",
+   "variants": [
+    "customise unique weapon",
+    "modify gold gun",
+    "unique variant attachments"
+   ],
+   "good_answer": "No: they come as they are.",
+   "expect": [
+    "arsenal.uniques-not-modifiable",
+    "community.unique-weapons-fixed-attachments"
+   ]
+  },
+  {
+   "id": "wu-016",
+   "package": "weapons-unique",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "weapons",
+   "question": "are unique weapons stronger than normal ones",
+   "variants": [
+    "unique variant damage",
+    "gold gun stats vs base"
+   ],
+   "good_answer": "Same damage as the base gun; the skin and fitted attachments differ.",
+   "expect": [
+    "arsenal.unique-variant-damage-matches-base",
+    "arsenal.uniques-quality-varies"
+   ]
+  },
+  {
+   "id": "wu-017",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "how to get the Nightmare KZ-59",
+   "variants": [
+    "nightmare kz59",
+    "rodgers ranch unique rifle"
+   ],
+   "good_answer": "Sold at Rodgers Ranch once you have gold on every range there.",
+   "expect": [
+    "arsenal.nightmare-kz-59-where",
+    "weapon:nightmare-kz-59"
+   ]
+  },
+  {
+   "id": "wu-018",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where is the dino golf bat",
+   "variants": [
+    "buntosaurus bat",
+    "brontasaurus bat",
+    "batting cage bat"
+   ],
+   "good_answer": "In a batting cage at Dino Golf, Frogswater.",
+   "expect": [
+    "arsenal.buntosaurus-bat-where",
+    "weapon:buntosaurus-bat"
+   ]
+  },
+  {
+   "id": "wu-019",
+   "package": "weapons-unique",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "project rumba unique weapons",
+   "variants": [
+    "russo's 1922",
+    "president russo bunker gun",
+    "cold war 556"
+   ],
+   "good_answer": "Russo's 1922, the Brainwasher 1922 and the Cold War 556.",
+   "expect": [
+    "arsenal.project-rumba-three-uniques",
+    "arsenal.russos-1922-where",
+    "arsenal.cold-war-556-where"
+   ]
+  },
+  {
+   "id": "wu-020",
+   "package": "weapons-unique",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "ultimate edition weapons gta 6",
+   "variants": [
+    "duval signature es9",
+    "caminos signature k17",
+    "ultimate edition unique variants"
+   ],
+   "good_answer": "Duval Signature ES9 (Jason), Caminos Signature K17 (Lucia), Eris Fresh DSG; Output Lag adds the Morgan revolvers.",
+   "expect": [
+    "arsenal.ultimate-edition-unique-variants",
+    "arsenal.duval-signature-es9-where",
+    "arsenal.caminos-signature-k17-where"
+   ]
+  },
+  {
+   "id": "wu-021",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "which ammu-nation sells a unique shotgun",
+   "variants": [
+    "gun store unique variants",
+    "unique weapons for sale"
+   ],
+   "good_answer": "Most stores sell one or two; e.g. Bruiser Super400 at Vice City Gun & Pawn, Woodhatch Longshot at Woodhatch.",
+   "expect": [
+    "arsenal.uniques-sold-in-stores",
+    "arsenal.uniques-gun-store-list",
+    "arsenal.*-where"
+   ]
+  },
+  {
+   "id": "wu-022",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where is the soldier's combat knife",
+   "variants": [
+    "sunken tank knife",
+    "bobcat key tank"
+   ],
+   "good_answer": "In the hatch of a half-sunken tank near Bobcat Key, at low tide.",
+   "expect": [
+    "arsenal.soldiers-combat-knife-where",
+    "weapon:soldiers-combat-knife"
+   ]
+  },
+  {
+   "id": "wu-023",
+   "package": "weapons-unique",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "gil's kalinga",
+   "variants": [
+    "practice safe pistol",
+    "kalinga from the safecracking practice"
+   ],
+   "good_answer": "Reward for opening the practice safe in a Chapter 3 mission.",
+   "expect": [
+    "arsenal.ch3-practice-safe-revolver",
+    "story-structure.ch3-gil-kalinga",
+    "weapon:gils-kalinga-50"
+   ]
+  },
+  {
+   "id": "wu-024",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": "first",
+   "type": "where",
+   "topic": "weapons",
+   "question": "where is the turnt nipper",
+   "variants": [
+    "turnt nipper .38",
+    "paratrike in a tree"
+   ],
+   "good_answer": "In the seat of a crashed paratrike caught in a tree at the north tip of Bobcat Bight.",
+   "expect": [
+    "arsenal.turnt-nipper-location",
+    "weapon:turnt-nipper-38"
+   ]
+  },
+  {
+   "id": "wu-025",
+   "package": "weapons-unique",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where is the stoner k17",
+   "variants": [
+    "big day motel room 115",
+    "stoner k17 mcd"
+   ],
+   "good_answer": "Room 115 of the Big Day Motel just north of Ambrosia.",
+   "expect": [
+    "arsenal.stoner-k17-mcd-where",
+    "weapon:stoner-k17-mcd"
+   ]
+  },
+  {
+   "id": "wu-026",
+   "package": "weapons-unique",
+   "persona": "first-timer",
+   "position": "first",
+   "type": "how",
+   "topic": "weapons",
+   "question": "how do I equip a unique weapon I found",
+   "variants": [
+    "select unique variant",
+    "where did my unique gun go",
+    "weapon locker variants"
+   ],
+   "good_answer": "Pick it at a weapon locker or your vehicle's trunk; one version of each base gun rides in the loadout.",
+   "expect": [
+    "arsenal.uniques-swap-at-locker",
+    "community.one-variant-per-model"
+   ]
+  },
+  {
+   "id": "me01",
+   "package": "missions-early",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "when-unlocks",
+   "topic": "missions",
+   "question": "how do I start Hey Arnold",
+   "variants": [
+    "hey arnold mission",
+    "brian bar mission key lento",
+    "hey arnold not showing"
+   ],
+   "good_answer": "Who gives it, after which mission, and where.",
+   "expect": [
+    "story-structure.hey-arnold-start",
+    "story-structure.pipework-unlocks"
+   ]
+  },
+  {
+   "id": "me02",
+   "package": "missions-early",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "why-cant-i",
+   "topic": "missions",
+   "question": "Lucia never called to get picked up from prison",
+   "variants": [
+    "coming home call not coming",
+    "lucia release call",
+    "coming home mission won't start"
+   ],
+   "good_answer": "The call comes the morning after Feng Shui; if not, sleep again and drive around.",
+   "expect": [
+    "story-structure.coming-home-*",
+    "story-structure.feng-shui-unlocks"
+   ]
+  },
+  {
+   "id": "me03",
+   "package": "missions-early",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what-do-i-get",
+   "topic": "phone-apps",
+   "question": "what does Buck Me unlock",
+   "variants": [
+    "buckme mission",
+    "family savings unlock",
+    "bank account mission"
+   ],
+   "good_answer": "BuckMe app, Family Savings, the two banking tasks.",
+   "expect": [
+    "story-structure.buck-me-unlocks",
+    "app:buckme"
+   ]
+  },
+  {
+   "id": "me04",
+   "package": "missions-early",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how-to",
+   "topic": "missions",
+   "question": "lab fees keypad codes",
+   "variants": [
+    "lab fees code",
+    "brian lockup code",
+    "0420"
+   ],
+   "good_answer": "Both codes.",
+   "expect": [
+    "story-structure.lab-fees-tip"
+   ]
+  },
+  {
+   "id": "me05",
+   "package": "missions-early",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "which-is-best",
+   "topic": "missions",
+   "question": "gear up shotgun or rifle which should I pick",
+   "variants": [
+    "gear up choice",
+    "shotgun or rifle",
+    "gear up gun store"
+   ],
+   "good_answer": "Only the gun changes.",
+   "expect": [
+    "story-structure.gear-up-choice"
+   ]
+  },
+  {
+   "id": "me06",
+   "package": "missions-early",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what-changed",
+   "topic": "missions",
+   "question": "should I shoot him at the end of Hey Arnold",
+   "variants": [
+    "hey arnold choice",
+    "hey arnold shoot or spare",
+    "does hey arnold choice matter"
+   ],
+   "good_answer": "No story effect; criminal profile only.",
+   "expect": [
+    "story-structure.hey-arnold-choice"
+   ]
+  },
+  {
+   "id": "me07",
+   "package": "missions-early",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "phone-apps",
+   "question": "how do I get the police scanner",
+   "variants": [
+    "police scanner",
+    "cop scanner unlock",
+    "hear police radio"
+   ],
+   "good_answer": "From Unwanted Attention.",
+   "expect": [
+    "story-structure.unwanted-attention-unlocks",
+    "app:cop-scanner"
+   ]
+  },
+  {
+   "id": "me08",
+   "package": "missions-early",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "list-all",
+   "topic": "relationships-characters",
+   "question": "what errands should I do for Lucia before picking her up",
+   "variants": [
+    "errands before coming home",
+    "lucia relationship chapter 1",
+    "groceries flowers necklace haircut"
+   ],
+   "good_answer": "The five errands and their relationship effect.",
+   "expect": [
+    "story-structure.feng-shui-unlocks",
+    "story-structure.pick-up-groceries-errands-relationship"
+   ]
+  },
+  {
+   "id": "me09",
+   "package": "missions-early",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "is-it-missable",
+   "topic": "missables-ponr",
+   "question": "can I keep free roaming chapter 1 after Recalibration",
+   "variants": [
+    "chapter 1 point of no return",
+    "recalibration point of no return",
+    "does tourist trap start automatically"
+   ],
+   "good_answer": "Sources disagree; open dispute.",
+   "expect": [
+    "story-structure.recalibration-lock-in",
+    "story-structure.ch1-no-rush-to-start-tourist-trap",
+    "dispute.ch1-lock-in-start"
+   ]
+  },
+  {
+   "id": "me10",
+   "package": "missions-early",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "missions",
+   "question": "find the lost drugs package locations",
+   "variants": [
+    "find the lost drugs",
+    "lost drugs swamp",
+    "donnie packages swamp"
+   ],
+   "good_answer": "Zone by zone counts.",
+   "expect": [
+    "story-structure.find-the-lost-drugs-*"
+   ]
+  },
+  {
+   "id": "me11",
+   "package": "missions-early",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "is-it-missable",
+   "topic": "missables-ponr",
+   "question": "is Clock Out missable",
+   "variants": [
+    "clock out mission",
+    "pick up lucia community center",
+    "clock out deadline"
+   ],
+   "good_answer": "Declining skips it; 4pm deadline; relationship only.",
+   "expect": [
+    "story-structure.clock-out-*",
+    "community.clock-out-deadline"
+   ]
+  },
+  {
+   "id": "me12",
+   "package": "missions-early",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "is-it-missable",
+   "topic": "missables-ponr",
+   "question": "the motel took Lucia's necklace can I get it back",
+   "variants": [
+    "necklace motel",
+    "overnight charges necklace",
+    "lucia necklace collateral"
+   ],
+   "good_answer": "Sources disagree on paying instead; paying $900 later returns it.",
+   "expect": [
+    "story-structure.overnight-charges-necklace-*",
+    "story-structure.behind-on-payments-unlocks",
+    "dispute.ch2-necklace-collateral",
+    "story-structure.ch2-pay-rent-early"
+   ]
+  },
+  {
+   "id": "me13",
+   "package": "missions-early",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "why-cant-i",
+   "topic": "missions",
+   "question": "Dunk hasn't called me",
+   "variants": [
+    "painkiller supplier",
+    "dunk will be in touch",
+    "dunk call not coming"
+   ],
+   "good_answer": "Do the other jobs to speed it.",
+   "expect": [
+    "story-structure.got-pills-painkiller-supplier-*"
+   ]
+  },
+  {
+   "id": "me14",
+   "package": "missions-early",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "why-cant-i",
+   "topic": "missions",
+   "question": "breakfast run not showing up",
+   "variants": [
+    "breakfast run won't start",
+    "how to unlock breakfast run",
+    "jason call chapter 2"
+   ],
+   "good_answer": "The list of jobs to clear and the half-day wait.",
+   "expect": [
+    "story-structure.breakfast-run-start",
+    "story-structure.play-nurse-before-breakfast-run"
+   ]
+  },
+  {
+   "id": "me15",
+   "package": "missions-early",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how-to",
+   "topic": "controls",
+   "question": "when can I switch between Jason and Lucia",
+   "variants": [
+    "character switching unlock",
+    "switch characters",
+    "play as jason again"
+   ],
+   "good_answer": "After Coffee Break.",
+   "expect": [
+    "story-structure.coffee-break-unlocks",
+    "story-structure.breakfast-run-unlocks",
+    "system:character-switching"
+   ]
+  },
+  {
+   "id": "me16",
+   "package": "missions-early",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "does-it-still-work",
+   "topic": "bugs-patches",
+   "question": "checking out police search never ends",
+   "variants": [
+    "checking out bug",
+    "checking out jason not objective",
+    "checking out stuck"
+   ],
+   "good_answer": "Restart the mission.",
+   "expect": [
+    "story-structure.checking-out-bug"
+   ]
+  },
+  {
+   "id": "me17",
+   "package": "missions-early",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how-to",
+   "topic": "robberies-venues",
+   "question": "afternoon delight safe code",
+   "variants": [
+    "delights safe code",
+    "rob vicki's boss safe",
+    "2008"
+   ],
+   "good_answer": "Code and payout.",
+   "expect": [
+    "story-structure.afternoon-delight-reward"
+   ]
+  },
+  {
+   "id": "me18",
+   "package": "missions-early",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "what-do-i-get",
+   "topic": "money",
+   "question": "how much does daily driver pay",
+   "variants": [
+    "daily driver reward",
+    "crawler moses reward",
+    "steal the crawler"
+   ],
+   "good_answer": "$1,250 + $500 condition.",
+   "expect": [
+    "story-structure.daily-driver-reward"
+   ]
+  },
+  {
+   "id": "me19",
+   "package": "missions-early",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "which-is-best",
+   "topic": "missions",
+   "question": "dealer's choice cut or pure",
+   "variants": [
+    "cut or pure",
+    "dealers choice choice",
+    "pure or cut product"
+   ],
+   "good_answer": "Pure sells cleanly; no story effect.",
+   "expect": [
+    "story-structure.dealers-choice-choice"
+   ]
+  },
+  {
+   "id": "me20",
+   "package": "missions-early",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "when-unlocks",
+   "topic": "missions",
+   "question": "how do I get the cut-off tool",
+   "variants": [
+    "cut off tool",
+    "open scoop containers",
+    "orange containers tool"
+   ],
+   "good_answer": "Meet the Heders.",
+   "expect": [
+    "story-structure.meet-the-heders-unlocks",
+    "gear:cut-off-tool"
+   ]
+  },
+  {
+   "id": "me21",
+   "package": "missions-early",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "is-it-missable",
+   "topic": "missables-ponr",
+   "question": "dubious provenance should I hand it over",
+   "variants": [
+    "dubious provenance choice",
+    "hand over or refuse antique",
+    "halifax follow ups missable"
+   ],
+   "good_answer": "Hand over, or the follow-ups expire at the end of Chapter 3.",
+   "expect": [
+    "story-structure.dubious-provenance-handover",
+    "story-structure.ch3-dubious-provenance-followups",
+    "story-structure.dubious-provenance-choice"
+   ]
+  },
+  {
+   "id": "me22",
+   "package": "missions-early",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-to",
+   "topic": "robberies-venues",
+   "question": "yasmani jewelry jobs safe codes",
+   "variants": [
+    "jewelry store safe codes",
+    "casa de empeno code",
+    "richardson jewelry code"
+   ],
+   "good_answer": "Three codes.",
+   "expect": [
+    "story-structure.yasmanis-jewelry-jobs-tip"
+   ]
+  },
+  {
+   "id": "me23",
+   "package": "missions-early",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-to",
+   "topic": "missions",
+   "question": "first impressions garage code",
+   "variants": [
+    "waxman island garage code",
+    "2404",
+    "first impressions code"
+   ],
+   "good_answer": "2404.",
+   "expect": [
+    "story-structure.first-impressions-start"
+   ]
+  },
+  {
+   "id": "me24",
+   "package": "missions-early",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-many",
+   "topic": "missions",
+   "question": "how many charges do I get for hidden charges",
+   "variants": [
+    "company property crates",
+    "hidden charges towers",
+    "cell tower charges"
+   ],
+   "good_answer": "One per crate saved, up to three; each adds time.",
+   "expect": [
+    "story-structure.company-property-crates",
+    "story-structure.hidden-charges-unlocks"
+   ]
+  },
+  {
+   "id": "me25",
+   "package": "missions-early",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "what-do-i-get",
+   "topic": "money",
+   "question": "how much does the cartel heist pay",
+   "variants": [
+    "cartel heist payout",
+    "cartel heist reward",
+    "heist money chapter 3"
+   ],
+   "good_answer": "Sources disagree; open dispute.",
+   "expect": [
+    "dispute.cartel-heist-payout",
+    "story-structure.the-cartel-heist-payout-*"
+   ]
+  },
+  {
+   "id": "me26",
+   "package": "missions-early",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "when-unlocks",
+   "topic": "missions",
+   "question": "when does Here Kitty Kitty unlock",
+   "variants": [
+    "here kitty kitty",
+    "tyrone mission",
+    "kitty litter"
+   ],
+   "good_answer": "After the first part of Dubious Provenance.",
+   "expect": [
+    "story-structure.here-kitty-kitty-start",
+    "story-structure.dubious-provenance-unlocks"
+   ]
+  },
+  {
+   "id": "me27",
+   "package": "missions-early",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-to",
+   "topic": "missions",
+   "question": "ride or die do I have to buy the sneakers",
+   "variants": [
+    "ride or die sneakers",
+    "free sneakers",
+    "limited sneakers dre'quan"
+   ],
+   "good_answer": "Free from the break room.",
+   "expect": [
+    "story-structure.ride-or-die-tip"
+   ]
+  },
+  {
+   "id": "me28",
+   "package": "missions-early",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "what-do-i-get",
+   "topic": "money",
+   "question": "clonin keys reward",
+   "variants": [
+    "clonin keys makin gs",
+    "zorrusso randy reward",
+    "steal the zorrusso"
+   ],
+   "good_answer": "$21,250 + $10,000.",
+   "expect": [
+    "story-structure.clonin-keys-makin-gs-reward"
+   ]
+  },
+  {
+   "id": "r01",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "what are all the key valuables inside the Port Gellhorn bowling alley?",
+   "variants": [
+    "bowling alley",
+    "kingpin bowling valuables",
+    "bowling",
+    "Port Gellhorn bowling alley"
+   ],
+   "good_answer": "",
+   "expect": [
+    "completion.kingpin-bowling-valuables",
+    "law-crime.kingpin-bowling-*",
+    "location:kingpin-bowling"
+   ]
+  },
+  {
+   "id": "r02",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "kingpin bowling safe code",
+   "variants": [
+    "bowling alley safe code",
+    "0300"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.kingpin-bowling-safe-code",
+    "completion.kingpin-bowling-valuables"
+   ]
+  },
+  {
+   "id": "r03",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "where is the gutterball shotgun",
+   "variants": [
+    "gutterball moreland 850"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.kingpin-bowling-gutterball",
+    "weapon:gutterball-moreland-850"
+   ]
+  },
+  {
+   "id": "r04",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "brooks boatworks safe code",
+   "variants": [
+    "boatworks safe",
+    "6823"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.brooks-boatworks-safe-code",
+    "location:brooks-boatworks"
+   ]
+  },
+  {
+   "id": "r05",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "la cascara motel safe code",
+   "variants": [
+    "la cascara safe",
+    "la cascara hotel"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.la-cascara-*",
+    "location:la-cascara-motel"
+   ]
+  },
+  {
+   "id": "r06",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "stash house rifle missing",
+   "variants": [
+    "kolt 556 stash house",
+    "stash house police"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.stash-house-*",
+    "arsenal.kolt-556-location"
+   ]
+  },
+  {
+   "id": "r07",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "avery pawn safe code",
+   "variants": [
+    "pawn shop safe code",
+    "hit avery pawn"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.avery-pawn-*",
+    "mission:hit-avery-pawn",
+    "location:avery-pawn"
+   ]
+  },
+  {
+   "id": "r08",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "sunrise rv park code",
+   "variants": [
+    "sunrise rv park safe",
+    "kingfishers camp"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.sunrise-rv-park-*",
+    "location:sunrise-rv-park"
+   ]
+  },
+  {
+   "id": "r09",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "watson bay safehouse safe code",
+   "variants": [
+    "watson bay safe",
+    "1819"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.watson-bay-safehouse-*",
+    "location:watson-bay-safehouse"
+   ]
+  },
+  {
+   "id": "r10",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "palmer fishing warehouse code",
+   "variants": [
+    "palmer safe code"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.palmer-fishing-*",
+    "location:palmer-fishing-warehouse"
+   ]
+  },
+  {
+   "id": "r11",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "biker hideout safe code",
+   "variants": [
+    "thirsty wolf safe",
+    "final chapter safe code"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.biker-hideout-*",
+    "location:biker-hideout"
+   ]
+  },
+  {
+   "id": "r12",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "casa guardia safe",
+   "variants": [
+    "casa guardia code"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.casa-guardia-*",
+    "location:casa-guardia"
+   ]
+  },
+  {
+   "id": "r13",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "carter mining boathouse code",
+   "variants": [
+    "carter mining safe"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.carter-mining-*",
+    "location:carter-mining-boathouse"
+   ]
+  },
+  {
+   "id": "r14",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "m7 compound",
+   "variants": [
+    "nova auto junkyard",
+    "nova auto junkyard code"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.nova-auto-*",
+    "location:nova-auto-junkyard"
+   ]
+  },
+  {
+   "id": "r15",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "vespucci mansion valuables",
+   "variants": [
+    "royal ruby emerus",
+    "vespucci mansion second safe"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.vespucci-mansion-valuables",
+    "law-crime.royal-ruby-emerus-value",
+    "location:vespucci-mansion",
+    "vehicle:progen-royal-ruby-emerus"
+   ]
+  },
+  {
+   "id": "r16",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "how many illegal operations are there",
+   "variants": [
+    "illegal operations count",
+    "39 or 40 illegal operations",
+    "pest control gangs"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.gang-raidable-operation-counts",
+    "law-crime.illegal-ops-count-forty-with-store"
+   ]
+  },
+  {
+   "id": "r17",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "do illegal operations respawn",
+   "variants": [
+    "hideout respawn",
+    "missed key valuable"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.illegal-ops-respawn",
+    "law-crime.kingpin-bowling-not-missable"
+   ]
+  },
+  {
+   "id": "r18",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "drip drops safe code",
+   "variants": [
+    "illegal sneaker trade",
+    "room 12 safe"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.illegal-sneaker-trade-code",
+    "location:illegal-sneaker-trade"
+   ]
+  },
+  {
+   "id": "r19",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "where is the crowex octane elite watch",
+   "variants": [
+    "luxury watch palmer"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.palmer-fishing-valuables",
+    "collectible:crowex-octane-elite"
+   ]
+  },
+  {
+   "id": "r20",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "three sheets parrot",
+   "variants": [
+    "exotic animals front",
+    "liquor store parrot"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.exotic-animals-*",
+    "economy.three-sheets-animal-op",
+    "location:exotic-animals-front"
+   ]
+  },
+  {
+   "id": "r21",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "janjaks garage code",
+   "variants": [
+    "janjak's safe"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.janjaks-garage-*",
+    "location:janjaks-garage"
+   ]
+  },
+  {
+   "id": "r22",
+   "package": "robberies",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "farm fix meth lab code",
+   "variants": [
+    "farm fix safe"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.farm-fix-*",
+    "location:farm-fix-meth-lab"
+   ]
+  },
+  {
+   "id": "b01",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "which jewelry stores pay the most to rob",
+   "variants": [
+    "best jewelry store to rob",
+    "highest take jewelry store"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.smash-n-grab-richest",
+    "law-crime.smash-n-grab-take-bands"
+   ]
+  },
+  {
+   "id": "b02",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "where is Icegem Diamonds & Watches",
+   "variants": [
+    "Icegem",
+    "icegem jewelry store"
+   ],
+   "good_answer": "",
+   "expect": [
+    "location:icegem-diamonds-and-watches",
+    "law-crime.icegem-diamonds-and-watches-smash-n-grab"
+   ]
+  },
+  {
+   "id": "b03",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "how many pawn shops can I rob",
+   "variants": [
+    "pawn shop robberies",
+    "smash n grab count"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.smash-n-grab-county-split",
+    "law-crime.smash-n-grab-count-35",
+    "completion.checklist-smash-n-grabs"
+   ]
+  },
+  {
+   "id": "b04",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "my smash n grab is not counting as complete",
+   "variants": [
+    "smash and grab not completed",
+    "jewelry store not ticking off"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.smash-n-grab-needs-back-safe"
+   ]
+  },
+  {
+   "id": "b05",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "pawn shops in Rockridge",
+   "variants": [
+    "Rockridge pawn shop"
+   ],
+   "good_answer": "",
+   "expect": [
+    "location:dorado-pawn-shop",
+    "location:white-sands-jewelry-pawn",
+    "law-crime.dorado-pawn-shop-smash-n-grab",
+    "law-crime.white-sands-jewelry-pawn-smash-n-grab"
+   ]
+  },
+  {
+   "id": "b06",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "Ayoka Jewelers location",
+   "variants": [
+    "Akoya Jewelers"
+   ],
+   "good_answer": "",
+   "expect": [
+    "location:akoya-jewelers",
+    "law-crime.akoya-jewelers-smash-n-grab"
+   ]
+  },
+  {
+   "id": "b07",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 4,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "which banks have vaults",
+   "variants": [
+    "list of bank vaults",
+    "eight vaults"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.eight-vaults-named",
+    "location:*-vault"
+   ]
+  },
+  {
+   "id": "b08",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 4,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "why is Lombank Ocean Beach listed twice",
+   "variants": [
+    "two Lombank Ocean Beach vaults",
+    "Lombank Ocean Beach second vault"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.eight-vaults-named",
+    "location:lombank-ocean-beach-second-vault",
+    "location:lombank-ocean-beach-main-vault"
+   ]
+  },
+  {
+   "id": "b09",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 4,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "richest bank vault",
+   "variants": [
+    "most money bank vault",
+    "best vault to rob"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.bank-vault-payouts",
+    "law-crime.lombank-downtown-vault-bank-job"
+   ]
+  },
+  {
+   "id": "b10",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "how do I rob a small bank",
+   "variants": [
+    "small bank job",
+    "bank robbery steps"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.small-bank-method",
+    "activity:small-bank-jobs"
+   ]
+  },
+  {
+   "id": "b11",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "Gibson Brothers Bank safe code",
+   "variants": [
+    "gibson brothers safe"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.gibson-brothers-safe-code",
+    "location:gibson-brothers-bank"
+   ]
+  },
+  {
+   "id": "b12",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "payday loans store locations",
+   "variants": [
+    "all payday loans",
+    "payday loan stores"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.*-payday-job",
+    "economy.payday-loans",
+    "location:quick-buck-*",
+    "location:payday-loans-*",
+    "location:payline-loans-247",
+    "location:cash-flow-payday-loans"
+   ]
+  },
+  {
+   "id": "b13",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "payday loans robbery not counting",
+   "variants": [
+    "payday loan incomplete"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.payday-counts-with-safe"
+   ]
+  },
+  {
+   "id": "b14",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "where is Cash Flow",
+   "variants": [
+    "Cash Flow payday loans Port Gellhorn"
+   ],
+   "good_answer": "",
+   "expect": [
+    "location:cash-flow-payday-loans",
+    "law-crime.cash-flow-payday-loans-payday-job"
+   ]
+  },
+  {
+   "id": "b15",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 4,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "how many vaults for Maximum Withdrawal",
+   "variants": [
+    "maximum withdrawal trophy"
+   ],
+   "good_answer": "",
+   "expect": [
+    "completion.maximum-withdrawal-five-vaults"
+   ]
+  },
+  {
+   "id": "c01",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "how many stores can I stick up",
+   "variants": [
+    "stick up count",
+    "how many stick-ups"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.stick-up-count-*",
+    "completion.checklist-stick-ups"
+   ]
+  },
+  {
+   "id": "c02",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "do stick-ups count for 100%",
+   "variants": [
+    "stick ups 100 percent"
+   ],
+   "good_answer": "",
+   "expect": [
+    "completion.checklist-stick-ups",
+    "completion.stick-ups-not-in-100-ppx"
+   ]
+  },
+  {
+   "id": "c03",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "how do I rob a convenience store",
+   "variants": [
+    "rob a store",
+    "stick up a store"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.stick-up-how"
+   ]
+  },
+  {
+   "id": "c04",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "liquor stores in Kelly County",
+   "variants": [
+    "Kelly County liquor store"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.stick-up-liquor-kelly"
+   ]
+  },
+  {
+   "id": "c05",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "convenience stores in Lummox County",
+   "variants": [
+    "Lummox stores to rob"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.stick-up-convenience-lummox"
+   ]
+  },
+  {
+   "id": "c06",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "Three Sheets Liquor",
+   "variants": [
+    "Three Sheets"
+   ],
+   "good_answer": "",
+   "expect": [
+    "location:three-sheets-liquor",
+    "law-crime.three-sheets-stick-up"
+   ]
+  },
+  {
+   "id": "c07",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "how to steal an ATM",
+   "variants": [
+    "towable ATM",
+    "ATM robbery"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.atm-tow-method",
+    "activity:towable-atm"
+   ]
+  },
+  {
+   "id": "c08",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "where do I get a winch",
+   "variants": [
+    "winch price",
+    "winch mod shop"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.atm-winch-price",
+    "law-crime.yasmani-rancher-winch"
+   ]
+  },
+  {
+   "id": "c09",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "how many towable ATMs",
+   "variants": [
+    "towable ATM count"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.towable-atm-count-*"
+   ]
+  },
+  {
+   "id": "c10",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "kitty litter lab locations",
+   "variants": [
+    "kitty litter labs",
+    "Tyrone lab locations"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.kitty-litter-labs-*",
+    "activity:take-out-kitty-litter"
+   ]
+  },
+  {
+   "id": "c11",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "kitty litter keypad code Balsero",
+   "variants": [
+    "Balsero lab door code"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.kitty-litter-balsero-keypad"
+   ]
+  },
+  {
+   "id": "c12",
+   "package": "robberies-b",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "how many kitty litter labs are there",
+   "variants": [
+    "kitty litter count"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.kitty-litter-count-*"
+   ]
+  },
+  {
+   "id": "m01",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "how long until a hideout respawns",
+   "variants": [
+    "when do gang hideouts come back",
+    "illegal operation respawn time",
+    "how long for illegal operations to reset"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.hideout-respawn-hours",
+    "law-crime.illegal-ops-respawn"
+   ]
+  },
+  {
+   "id": "m02",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "do key valuables come back",
+   "variants": [
+    "do unique items respawn at hideouts",
+    "will the unique car come back if i lose it"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.hideout-loot-what-returns",
+    "community.hideout-lost-unique-not-returned"
+   ]
+  },
+  {
+   "id": "m03",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "do i have to wait for the next chapter for a hideout to reset",
+   "variants": [
+    "does an illegal operation come back in the same chapter"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.hideout-respawn-same-chapter",
+    "community.hideout-respawn-hours"
+   ]
+  },
+  {
+   "id": "m04",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "when does kingpin bowling come back",
+   "variants": [
+    "kingpin bowling respawn",
+    "missed kingpin bowling valuables"
+   ],
+   "good_answer": "",
+   "expect": [
+    "law-crime.kingpin-bowling-not-missable",
+    "community.kingpin-bowling-returns-in-chapter-2"
+   ]
+  },
+  {
+   "id": "m05",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "lost the shotgun at kingpin bowling after dying",
+   "variants": [
+    "kingpin bowling watch gone after checkpoint"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.kingpin-valuables-gone-after-restart"
+   ]
+  },
+  {
+   "id": "m06",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "casa guardia stuck at 3 of 4",
+   "variants": [
+    "casa guardia not completing",
+    "casa guardia missing valuable"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.casa-guardia-stuck-3-of-4"
+   ]
+  },
+  {
+   "id": "m07",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "hideout marker disappeared",
+   "variants": [
+    "illegal operation icon missing",
+    "robbery marker gone from map"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.missing-marker-scouting-call"
+   ]
+  },
+  {
+   "id": "m08",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "safe opened but valuable not counted",
+   "variants": [
+    "opened the safe but it didnt count"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.safe-not-emptied-not-counted"
+   ]
+  },
+  {
+   "id": "m09",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "where can i get sticky bombs early",
+   "variants": [
+    "sticky bombs before gun shop"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.sticky-bombs-in-hideout-warehouses"
+   ]
+  },
+  {
+   "id": "m10",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "how to stop donnie texting me",
+   "variants": [
+    "donnie keeps sending messages"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.fishing-shacks-ends-donnie-messages"
+   ]
+  },
+  {
+   "id": "m11",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "does the stash bag glitch still work after the update",
+   "variants": [
+    "money glitch patched?"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.exploit-stash-bag-crouch-dupe",
+    "economy.stash-dupe-survived-930"
+   ]
+  },
+  {
+   "id": "m12",
+   "package": "robberies-community",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "can i get back into the exotic animals back room",
+   "variants": [
+    "exotic animals front locked"
+   ],
+   "good_answer": "",
+   "expect": [
+    "community.exotic-animals-back-rooms-relock"
+   ]
+  }
+ ]
+}

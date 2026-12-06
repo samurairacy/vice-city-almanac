@@ -2,8 +2,8 @@
  *
  * The reference pages: the index (#/browse), one kind of entry
  * (#/browse/<type>), one entry (#/e/<type>/<slug>), one claim (#/c/<key>),
- * one research domain (#/topic/<domain>), the glossary and legend
- * (#/glossary) and search (#/search).
+ * one research domain (#/topic/<domain>), and the glossary and legend
+ * (#/glossary). Search lives in js/views-search.js.
  *
  * Rules this file keeps (blueprint/03-frontend-contract.md):
  *  - Nothing here decides what a reader may see. Every list goes through
@@ -825,11 +825,39 @@
   function typeLists(type, query) {
     var set = browseSet(type, query);
     var groups = facetGroups(set);
+    // A second row for the kinds a place has as a service (gun shops, bars,
+    // ferries…): the words search knows, counted by the same rule, and
+    // setting the same ?kind=, so either row narrows the one list.
+    var svc = serviceGroup(set);
+    if (svc) {
+      var at = -1;
+      groups.forEach(function (g, i) { if (g.group === 'kind') at = i; });
+      groups.splice(at + 1, 0, svc);
+    }
     var missables = set.docs.filter(function (e) { return e.missable && passes(e, set.query, set.defs, 'missable'); }).length;
     if (missables) groups.push({ group: 'missable', label: 'Missable', options: [{ value: '1', label: 'Missable only', count: missables }] });
     var active = {};
     groups.forEach(function (g) { if (set.query[g.group]) active[g.group] = set.query[g.group]; });
     return Object.assign(set, { groups: groups, active: active });
+  }
+
+  function serviceGroup(set) {
+    var table = KIND_TABLE[set.type];
+    if (!table || !store().rows) return null;
+    var kinds = store().lookup(table).byCode;
+    var seen = {}, codes = [];
+    store().rows('search_group').forEach(function (g) {
+      var k = lc(g.kind);
+      if (g.entity_type !== set.type || !k || seen[k] || kinds.get(String(g.kind))) return;
+      seen[k] = true; codes.push(String(g.kind));
+    });
+    if (!codes.length) return null;
+    var base = set.docs.filter(function (e) { return passes(e, set.query, set.defs, 'kind'); });
+    var options = codes.map(function (k) {
+      return { value: k, label: kindLabel(set.type, k), count: base.filter(function (e) { return kindMatch(e, k); }).length };
+    }).filter(function (o) { return o.count || lc(set.query.kind) === lc(o.value); })
+      .sort(function (a, b) { return cmp(lc(a.label), lc(b.label)); });
+    return options.length ? { group: 'kind', label: 'Services', all: false, options: options } : null;
   }
 
   // Types whose entries can be placed in a region (their own field, or a place).
@@ -1228,9 +1256,33 @@
   /* ---------- robbery venue: what is there to take ---------- */
 
   function money(n) { return '$' + fmt(n); }
-  function cashCell(v) {
+  // No range in the row: if a note the reader may see gives a figure (the
+  // row's own note, or a note on this venue that names the item), say so
+  // and link it. The figure is not copied in: notes mix per-item takes with
+  // whole-site estimates, and only the data can say which this is.
+  var HAS_FIGURE = /\$\s?\d/;
+  function cashNote(v, e, scope) {
+    var own = v.claim ? openNote(v.claim, scope) : null;
+    if (own && HAS_FIGURE.test(own.text + ' ' + (own.detail || ''))) return own;
+    var it = v.item ? ent(v.item) : null;
+    var words = String(v.label || (it ? vis().name(it) : '')).toLowerCase().split(/[^a-z0-9']+/).filter(function (w) { return w.length > 3; });
+    if (!words.length) return null;
+    var cs = (e.claims || []).map(function (k) { return openNote(k, scope); });
+    for (var i = 0; i < cs.length; i++) {
+      var t = cs[i] ? (cs[i].text + ' ' + (cs[i].detail || '')) : '';
+      if (t && HAS_FIGURE.test(t) && words.some(function (w) { return t.toLowerCase().indexOf(w) >= 0; })) return cs[i];
+    }
+    return null;
+  }
+
+  function cashCell(v, e, scope) {
     var lo = v.valueLow, hi = v.valueHigh;
-    if (lo === null && hi === null) return '<span class="muted">Not recorded</span>';
+    if (lo === null && hi === null) {
+      var c = e ? cashNote(v, e, scope) : null;
+      return c
+        ? '<span class="hub-cell">Not in the table yet. <a href="' + esc(href('claim', c.key)) + '">A note gives a figure</a></span>'
+        : '<span class="muted">Not recorded</span>';
+    }
     if (lo !== null && hi !== null) return esc(lo === hi ? money(lo) : money(lo) + '–' + money(hi));
     return esc('About ' + money(lo !== null ? lo : hi));
   }
@@ -1276,7 +1328,7 @@
           p: v.where ? esc(v.where) : '<span class="muted">Not recorded</span>',
           o: v.opensBy ? esc(label('valuable_open_method', v.opensBy)) : '<span class="muted">Not recorded</span>',
           k: codeCell(v),
-          m: cashCell(v),
+          m: cashCell(v, e, scope),
           n: '<a href="' + esc(href('claim', c.key)) + '">' + u.statusMark(c.status) + ' ' + esc(label('claim_status', c.status)) + '</a>'
         };
       })) : '';
@@ -1357,6 +1409,13 @@
       if (closing.length) v += (v ? '<br>' : '') + link(href('before', e.key), esc(plural(closing.length, 'checklist item closes', 'checklist items close') + ' when it starts'));
       rows.push({ k: 'Missable before it', v: v });
     }
+    // Missed inside it: entries with a missable record that a visible note
+    // names together with this mission. The data has no "during" field yet,
+    // so this reads the notes; what closes before it is listed above.
+    var before = relKeys(e, 'in', 'cutoff-before');
+    var during = namedWith([e.key], ['weapon', 'item', 'gear', 'collectible', 'vehicle', 'trophy', 'mission', 'activity', 'character'])
+      .filter(function (x) { return x.missable && before.indexOf(x.key) < 0; }).map(function (x) { return x.key; });
+    if (during.length) rows.push(h.row('Can be missed in or around it', during));
 
     var seq = '';
     if (order !== null) {
@@ -1506,16 +1565,162 @@
 
   /* ---------- other types ---------- */
 
+  /* ---------- weapon figures, read from the notes ----------
+     Price and stat bars are not columns yet: they sit in the text of
+     sourced notes. A figure is shown only from a note the rule lets the
+     reader see, and always with that note's status, linked. A note that
+     names more than one weapon is not read for figures: its "it" could be
+     the other one. */
+
+  var STAT_NAMES = ['Damage', 'Accuracy', 'Handling', 'Range'];
+  var STAT_SLASH = /stat bars \(damage\/accuracy\/handling\/range, of 10\):\s*(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/i;
+  var STAT_WORDS = /damage (\d+(?:\.\d+)?),\s*accuracy (\d+(?:\.\d+)?),\s*handling (\d+(?:\.\d+)?),?\s*(?:and\s+)?range (\d+(?:\.\d+)?)/i;
+  var MAGAZINE = /\bmagazine (\d+)\b|\b(\d+)-round magazine/i;
+  var PRICE = /\$\s?(\d{1,3}(?:,\d{3})+|\d+)/g;
+
+  function openNote(key, scope) {
+    var c = key ? store().claim(key) : null;
+    return c && vis().claim(c, { scope: scope }).open ? c : null;
+  }
+  function aboutOnly(c, w) {
+    var ws = (c.entities || []).filter(function (k) { return k.indexOf('weapon:') === 0; });
+    return ws.length === 1 && ws[0] === w.key;
+  }
+  function statusLink(c) {
+    return '<a href="' + esc(href('claim', c.key)) + '">' + ui().statusMark(c.status) + ' ' + esc(label('claim_status', c.status)) + '</a>';
+  }
+
+  // The price: the note behind a "sold at" link first, then a note keyed
+  // as the price. The first dollar figure in its statement.
+  function weaponPrice(w, scope) {
+    var keys = [];
+    w.out.forEach(function (r) { if (r.relation === 'sold-at' && r.claim) keys.push(r.claim); });
+    (w.claims || []).forEach(function (k) { if (/-price$/.test(k) && keys.indexOf(k) < 0) keys.push(k); });
+    for (var i = 0; i < keys.length; i++) {
+      var c = openNote(keys[i], scope);
+      if (!c || !aboutOnly(c, w)) continue;
+      // Several figures in one statement ("six knives: $125 … $315") are a
+      // range, not a price; say so rather than pick one.
+      var all = [], m;
+      PRICE.lastIndex = 0;
+      while ((m = PRICE.exec(c.text || ''))) all.push(Number(m[1].replace(/,/g, '')));
+      if (!all.length) continue;
+      var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+      return { amount: lo, high: hi > lo ? hi : null, claim: c };
+    }
+    return null;
+  }
+
+  function priceText(p) { return p.high ? money(p.amount) + ' to ' + money(p.high) : money(p.amount); }
+
+  function weaponStats(w, scope) {
+    var cs = (w.claims || []).map(function (k) { return openNote(k, scope); });
+    for (var i = 0; i < cs.length; i++) {
+      var c = cs[i];
+      if (!c || !aboutOnly(c, w)) continue;
+      var t = (c.text || '') + ' ' + (c.detail || '');
+      var m = STAT_SLASH.exec(t) || STAT_WORDS.exec(t);
+      if (!m) continue;
+      var mag = MAGAZINE.exec(t);
+      return { vals: [m[1], m[2], m[3], m[4]], magazine: mag ? (mag[1] || mag[2]) : null, claim: c };
+    }
+    return null;
+  }
+
+  function statBars(st) {
+    return '<dl class="hub-stats">' + STAT_NAMES.map(function (n, i) {
+      var v = Math.max(0, Math.min(10, parseFloat(st.vals[i]) || 0));
+      return '<div class="hub-stat"><dt>' + esc(n) + '</dt><dd><span class="hub-bar" aria-hidden="true"><i style="width:' + (v * 10).toFixed(0) + '%"></i></span>' +
+        '<b>' + esc(st.vals[i]) + '</b><span class="sr-only"> out of 10</span></dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  // "5.4 · 5.2 · 5.2 · 6.5", for a table cell.
+  function statLine(st) {
+    return '<span class="hub-statline">' + st.vals.map(function (v, i) {
+      return '<span class="hub-pair"><abbr title="' + esc(STAT_NAMES[i]) + '">' + esc(STAT_NAMES[i].charAt(0)) + '</abbr> ' + esc(v) + '</span>';
+    }).join(' · ') + '</span>';
+  }
+
   function weaponHub(e, h) {
-    var s = store(), u = ui();
+    var s = store(), u = ui(), scope = h.scope;
+    var rows = [];
     var at = relKeys(e, 'out', 'located-in');
-    var rows = at.length > 1 ? [h.row('Found at', at, 'out:located-in')] : [];
+    if (at.length > 1) rows.push(h.row('Found at', at, 'out:located-in'));
+
+    // Where it is sold, and for how much. Not sold: How to get it says how.
+    var shops = relKeys(e, 'out', 'sold-at');
+    var price = weaponPrice(e, scope);
+    if (shops.length) rows.push(h.row('Sold at', shops, 'out:sold-at'));
+    rows.push({ k: 'Price', v: price
+      ? '<b>' + esc(priceText(price)) + '</b> <span class="muted">·</span> ' + statusLink(price.claim)
+      : '<span class="muted">' + (shops.length ? 'Not documented yet' : 'No shop documented: see How to get it') + '</span>' });
+
+    // A variant's siblings: the other variants of the same base.
+    var base = e.sub && e.sub.baseWeapon;
+    if (base) {
+      var sibs = s.entities('weapon').filter(function (w) { return w.sub && w.sub.baseWeapon === base && w.key !== e.key; }).map(function (w) { return w.key; });
+      if (sibs.length) rows.push(h.row('Other variants of its base', sibs));
+    }
+
+    var st = weaponStats(e, scope);
+    var html = section(u.sectionHead('Stat bars', { kicker: 'Out of 10, as the game shows them' }) + (st
+      ? statBars(st) + '<p class="muted">' + esc((st.magazine ? 'Magazine: ' + st.magazine + ' rounds. ' : '') + 'From a note: ') + statusLink(st.claim) + '</p>'
+      : muted('Not documented yet for this weapon.' + (base ? ' Variants can differ from their base, so the base\'s bars are not copied here.' : ''))));
+
     var variants = s.entities('weapon').filter(function (w) { return w.sub && w.sub.baseWeapon === e.key; });
-    var html = variants.length
-      ? section(u.sectionHead('Variants of this weapon', { count: variants.length }) +
-          entitiesPaged(variants, sid('e', e.key) + ':variants', 24, 24, { param: 'variants' }))
-      : '';
+    if (variants.length) {
+      html += section(u.sectionHead('Variants of this weapon', { count: variants.length }) +
+        entitiesPaged(variants, sid('e', e.key) + ':variants', 24, 24, { param: 'variants' }));
+    }
     return { rows: rows, html: html };
+  }
+
+  /* ---------- shop: what it stocks ---------- */
+
+  var STOCK_FIRST = 15;
+  function stockBlock(e, h, query) {
+    var s = store(), u = ui();
+    var rels = (e.in || []).filter(function (r) { return r.relation === 'sold-at'; });
+    if (!rels.length) return '';
+    h.used['in:sold-at'] = true;
+    var scope = sid('e', e.key) + ':stock';
+    var items = rels.map(function (r) { return ent(r.from); }).filter(Boolean);
+    return openly(scope, function () {
+      var split = vis().split(items, { scope: scope });
+      var classes = (s.lookup('weapon_class') || []).map(function (c) { return c.code; });
+      var rows = split.shown.map(function (x) {
+        var r = rels.filter(function (y) { return y.from === x.key; })[0];
+        var priced = x.type === 'weapon' ? weaponPrice(x, scope) : null;
+        // A note behind the link itself, when it gives the figure for this shop.
+        var own = r && r.claim ? openNote(r.claim, scope) : null;
+        return { x: x, price: priced, claim: priced ? priced.claim : own, stats: x.type === 'weapon' ? weaponStats(x, scope) : null };
+      }).sort(function (a, b) {
+        var ca = classes.indexOf(a.x.sub && a.x.sub.weaponClass), cb = classes.indexOf(b.x.sub && b.x.sub.weaponClass);
+        if (ca < 0) ca = 999; if (cb < 0) cb = 999; // gear and the rest after the guns
+        return ca - cb || ((a.price ? a.price.amount : 1e9) - (b.price ? b.price.amount : 1e9)) || cmp(lc(a.x.name), lc(b.x.name));
+      });
+      var cols = [{ key: 'w', label: 'What', html: true }, { key: 'c', label: 'Class', html: true }, { key: 'p', label: 'Price', html: true }, { key: 's', label: 'Stat bars', html: true }, { key: 'n', label: 'Note', html: true }];
+      var all = rows.length, showAll = (query && query.stock === 'all') || all <= STOCK_FIRST + 3;
+      var more = showAll ? '' : '<div class="cluster">' + u.btn('Show all ' + fmt(all) + ' on sale', { act: 'ref-more', data: { param: 'stock', value: 'all' }, kind: 'ghost', icon: 'chev' }) + '</div>';
+      var priced = rows.filter(function (r) { return r.price; }).length;
+      if (!showAll) rows = rows.slice(0, STOCK_FIRST);
+      var body = rows.length ? u.table(cols, rows.map(function (r) {
+        var x = r.x;
+        return {
+          w: u.entityChip(x, { scope: scope }),
+          c: esc(x.type === 'weapon' && x.sub.weaponClass ? label('weapon_class', x.sub.weaponClass) : label('entity_type', x.type)),
+          p: r.price ? esc(priceText(r.price)) : '<span class="muted">Not documented yet</span>',
+          s: r.stats ? statLine(r.stats) : '<span class="muted">Not documented yet</span>',
+          n: r.claim ? statusLink(r.claim) : '<span class="muted">No note yet</span>'
+        };
+      })) : '';
+      var line = all
+        ? plural(all, 'item') + ' documented on sale here, ' + fmt(priced) + ' with a price. Cheapest first within each class' + (showAll ? '.' : '; the first ' + fmt(rows.length) + ' below.')
+        : 'None of what is documented on sale here can be shown at your setting.';
+      return section(u.sectionHead('What it stocks', { kicker: 'On sale here', count: items.length }) + muted(line) +
+        (body ? '<div class="hub-vals">' + body + '</div>' : '') + more + u.veil(split.held, scope));
+    });
   }
 
   function setHub(e) {
@@ -1672,6 +1877,7 @@
     var glance = openly(h.scope, function () { return joinFacts(u.factTable(plain), ledger(extraRows(e).concat(rows))) + h.veil(); });
     if (glance) parts.push(section(u.sectionHead('At a glance', { kicker: label('entity_type', e.type) }) + glance));
     parts.push(valuablesBlock(e));
+    parts.push(stockBlock(e, h, query));
     parts.push(hubHtml);
     parts.push(listsFor(e));
     var lv = u.levels(e);

@@ -444,7 +444,9 @@
     store().missions().filter(function (m) { return orderOf(m) > at; }).slice(0, 3).forEach(function (m) { keys[m.key] = true; });
     var nc = nextClosing();
     if (nc) keys[nc.mission.key] = true;
-    var ranked = VCA.rank.now(claims);
+    // A note for the other console is not something that matters today.
+    var mine = profile().get().platform;
+    var ranked = VCA.rank.now(claims.filter(function (c) { return !c.platform || c.platform === mine; }));
     var ahead = [], rest = [];
     ranked.forEach(function (c) { (c.entities.some(function (k) { return keys[k]; }) ? ahead : rest).push(c); });
     return ahead.concat(rest);
@@ -461,9 +463,14 @@
   }
 
   // The tail every Today shares: community, changes, guides, saved notes.
-  function todayTail(p, ch, guideFilter) {
+  // shownAbove: notes Today already printed higher up; the tail does not
+  // print them again (round three, 6).
+  function todayTail(p, ch, guideFilter, shownAbove) {
     var u = ui(), s = store(), out = '';
-    var comm = s.claims({ community: true }).filter(function (c) { return c.status !== 'debunked'; })
+    var seen = {};
+    (shownAbove || []).forEach(function (c) { seen[c.key] = true; });
+    function fresh(c) { return !seen[c.key]; }
+    var comm = s.claims({ community: true }).filter(function (c) { return c.status !== 'debunked' && fresh(c); })
       .sort(function (a, b) { return (b.firstSeen || '').localeCompare(a.firstSeen || '') || (b.heat - a.heat); });
     comm = VCA.rank.now(comm.slice(0, 60), { keepDismissed: true });
     if (comm.length) {
@@ -472,7 +479,7 @@
     }
     var changed = changedSince(p);
     if (changed && changed.length) {
-      var recent = changed.slice().sort(function (a, b) { return (b.lastChecked || '').localeCompare(a.lastChecked || ''); });
+      var recent = changed.filter(fresh).sort(function (a, b) { return (b.lastChecked || '').localeCompare(a.lastChecked || ''); });
       out += section(u.sectionHead('Changed since you last looked', { count: changed.length, href: href('page', 'changes'), linkLabel: 'All changes' }) +
         u.claimList(topVisible(recent, 3, 'today-changed'), { scope: 'today-changed', sort: 'none', limit: 3, compact: true }), 'Changed since you last looked');
     }
@@ -552,13 +559,14 @@
     }
 
     var ranked = rankedForPosition(s.claims());
+    var now = topVisible(ranked, 5, 'today-now');
     out += section(u.sectionHead('What matters where you are', { kicker: chapterLabel(ch), href: href('chapter', ch), linkLabel: 'Everything in this chapter' }) +
-      u.claimList(topVisible(ranked, 5, 'today-now'), { scope: 'today-now', sort: 'none', limit: 5, dismissable: true,
+      u.claimList(now, { scope: 'today-now', sort: 'none', limit: 5, dismissable: true,
         empty: 'Nothing left to flag here. Notes you marked “Got it” can be brought back on You.' }), 'What matters where you are');
 
     out += todayTail(p, ch, function (g) {
       return (g.chapterFrom || 1) <= ch && (g.chapterTo || 5) >= ch && g.key !== 'before-you-start';
-    });
+    }, now);
     return out;
   }
 
@@ -608,11 +616,12 @@
     var post = s.claims().filter(function (c) {
       return c.domain === 'completion' || c.chapterFrom === 5 || c.audiences.indexOf('completionist') >= 0;
     });
+    var postShown = topVisible(VCA.rank.now(post), 4, 'today-post');
     out += section(u.sectionHead('Worth knowing for the clean-up', { kicker: 'After the story' }) +
-      u.claimList(topVisible(VCA.rank.now(post), 4, 'today-post'), { scope: 'today-post', sort: 'none', limit: 4, dismissable: true,
+      u.claimList(postShown, { scope: 'today-post', sort: 'none', limit: 4, dismissable: true,
         empty: 'Nothing left to flag. Notes you marked “Got it” can be brought back on You.' }), 'Worth knowing');
 
-    out += todayTail(p, 5, function (g) { return g.key !== 'after-the-credits' && (g.chapterTo === null || g.chapterTo === undefined || g.chapterTo >= 5) && g.audiences.indexOf('completionist') >= 0; });
+    out += todayTail(p, 5, function (g) { return g.key !== 'after-the-credits' && (g.chapterTo === null || g.chapterTo === undefined || g.chapterTo >= 5) && g.audiences.indexOf('completionist') >= 0; }, postShown);
     return out;
   }
 
