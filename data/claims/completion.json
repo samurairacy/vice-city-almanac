@@ -2327,7 +2327,9 @@
       "100 percent hunting requirement",
       "all 15 decks",
       "exploration activities checklist",
-      "is hunting required"
+      "is hunting required",
+      "is hunting required for 100",
+      "do i have to hunt for completion"
     ],
     "entities": [
       "system:completion-checklist",
@@ -2341,7 +2343,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3960,7 +3962,7 @@
   {
     "id": "completion.challenges-structure",
     "text": "The 80 challenges split into 8 categories of 10, all open from the start; any 50 give One Last Thing and any 70 satisfy the checklist.",
-    "detail": "Categories: Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival, Vehicle. Since only 70 are required you can skip the 10 hardest. Finishing whole categories also unlocks vehicle-spawn cheats, and all 80 unlock the P-996 Lazer cheat.",
+    "detail": "Categories: Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival, Vehicle. Since only 70 are required you can skip the 10 hardest. Finishing whole categories also unlocks vehicle-spawn cheats, and all 80 unlock the P-996 Lazer cheat.\nThe list is fixed. PowerPyx and AlcastHQ, re-read on 7 December, give the same 80 and neither mentions daily or weekly challenges in story mode.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -3987,7 +3989,10 @@
       "list of challenge types",
       "vehicle spawn cheats from challenges",
       "are any challenges locked",
-      "challenges total for platinum"
+      "challenges total for platinum",
+      "daily challenge list",
+      "weekly challenges in story mode",
+      "do challenges refresh"
     ],
     "entities": [
       "system:challenges",
@@ -3999,7 +4004,8 @@
       {
         "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
         "stance": "supports",
-        "access": "read"
+        "access": "read",
+        "note": "Re-read 7 Dec: a fixed list of 80; nothing rotates."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist/",
@@ -4015,7 +4021,7 @@
         "url": "https://alcasthq.com/gta-6-challenges/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Re-read 7 Dec: the same fixed 80."
       }
     ],
     "first_seen": "2026-11-18",
@@ -28202,7 +28208,9 @@
       "drone trials needed",
       "basketball hoops completion",
       "meditation sessions for 100",
-      "pool opponents for 100"
+      "pool opponents for 100",
+      "activities for completion",
+      "which minigames count toward 100"
     ],
     "entities": [
       "system:completion-checklist",
@@ -28341,7 +28349,9 @@
       "100% with one character",
       "do both protagonists need to win",
       "dive treasure character",
-      "collect with either character"
+      "collect with either character",
+      "can lucia race",
+      "race as lucia or jason"
     ],
     "entities": [
       "activity:unique-races",
@@ -28839,6 +28849,82 @@
         "claim": "completion.1010-murals-missable"
       }
     ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "completion.collectibles-story-gated",
+    "text": "Sets the story holds back: Kenton's dive sites open in stages from Chapter 1 to Chapter 3, Bret's target decks from Chapter 2 (Jason only), the legendary animals after the decks, the 1010 murals in Chapter 3, and cheats after the story.",
+    "detail": "The 1010 murals are missable: open their Snapmatic post when it appears. Kenton also goes quiet for a while after Chapter 1. Map fog never locks an area, and the guides read tie no other set to a chapter.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "collectibles",
+      "planning"
+    ],
+    "asks": [
+      "collectibles locked by the story",
+      "which sets open later",
+      "collectibles i can't finish yet",
+      "story gated collectibles"
+    ],
+    "entities": [
+      "collectible-set:kenton-sets",
+      "collectible-set:brets-target-decks",
+      "activity:legendary-snapmatic-animals",
+      "collectible-set:1010-murals",
+      "system:cheats",
+      "character:bret-vogel",
+      "character:kenton-rees"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Kenton's sites unlock in three stages, the last after a Chapter 3 mission."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Bret is added in Chapter 2, for Jason only."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The legendary animals follow Bret's target decks."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The 1010 post appears in Chapter 3 and is missable."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-cheats/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Cheats work only after the story."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-how-to-unfog-the-map-fast-best-plane/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Map fog does not stop you travelling anywhere."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }

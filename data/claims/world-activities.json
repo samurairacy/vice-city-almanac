@@ -1294,7 +1294,9 @@
       "strip club in port gellhorn",
       "is there a strip club like gta 5",
       "vanilla unicorn equivalent",
-      "adult clubs map"
+      "adult clubs map",
+      "strip club near me in game",
+      "nightclubs and strip clubs"
     ],
     "entities": [
       "location:nine1nine",
@@ -1313,7 +1315,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3856,7 +3858,7 @@
   {
     "id": "world-activities.rain-despawns-animals",
     "text": "Heavy rain makes huntable animals despawn; sleep to move the day on and change the weather.",
-    "detail": null,
+    "detail": "No update has been said to change how many animals appear: the 30 November notes only fix animals that froze or lay wrongly dead. If a hunting ground is empty, check the weather first.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -3881,7 +3883,10 @@
       "animals not spawning",
       "empty hunting ground",
       "skip to clear weather",
-      "bad weather hunting"
+      "bad weather hunting",
+      "fewer animals since the patch",
+      "wildlife spawns changed after update",
+      "hunting worse after update"
     ],
     "entities": [
       "activity:hunting",
@@ -3901,6 +3906,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Every Snapmatic animal vanishes in rain."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "mentions",
+        "access": "read",
+        "note": "The 930.087.001 notes fix frozen or wrongly dead animals and say nothing about spawn numbers."
       }
     ],
     "first_seen": "2026-11-27",
@@ -4367,7 +4378,9 @@
       "explore underwater",
       "scuba like gta 5",
       "can i swim deep",
-      "where do i get a wetsuit"
+      "where do i get a wetsuit",
+      "scuba diving anywhere",
+      "scuba gear location"
     ],
     "entities": [
       "activity:underwater-discoveries",
@@ -4388,7 +4401,7 @@
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4725,7 +4738,9 @@
       "billiards opponent missing",
       "reload for pool player",
       "pool player shows up later",
-      "pool minigame unavailable"
+      "pool minigame unavailable",
+      "pool won't start",
+      "no pool challenger at the bar"
     ],
     "entities": [
       "activity:pool",
@@ -4741,7 +4756,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -4933,7 +4948,10 @@
       "earn cash not kudos",
       "where are the race tracks",
       "dirt racing",
-      "speedway oval race"
+      "speedway oval race",
+      "race venues list",
+      "all race locations",
+      "street races and track races"
     ],
     "entities": [
       "activity:unique-races",
@@ -5287,7 +5305,9 @@
       "drone race locations",
       "take a taxi to drone races",
       "dalton island drone race",
-      "top fun drones how many locations"
+      "top fun drones how many locations",
+      "third drone race locked",
+      "unlock the third drone trial"
     ],
     "entities": [
       "activity:top-fun-drone-races",
@@ -5314,7 +5334,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5461,7 +5481,7 @@
   {
     "id": "world-activities.stunt-jump-challenge-optional",
     "text": "Simply performing a stunt jump completes it; the small challenge shown when you hover its icon is optional.",
-    "detail": null,
+    "detail": "A jump counts once you land it: its map icon turns white. If the icon stays purple, that try did not count; nothing is used up, so go again with a cleaner run or another vehicle. If landed jumps still do not register, the 30 November update fixed stunt-jump tracking; the regional counts under Progress > Activities > Stunts show where one is missing.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -5484,7 +5504,10 @@
       "do i need the bonus",
       "jumps count",
       "stunt landing",
-      "stunt jump objectives"
+      "stunt jump objectives",
+      "crashed on the stunt jump",
+      "retry a failed jump",
+      "stunt icon still purple"
     ],
     "entities": [
       "activity:stunt-jumps"
@@ -5494,11 +5517,23 @@
         "url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
         "stance": "supports",
         "access": "read",
-        "note": "Challenges optional; found stunts purple, completed white."
+        "note": "Re-read 7 Dec: doing the jump completes it; the hover challenge is optional."
+      },
+      {
+        "url": "https://finalboss.io/gta-6-stunt-jump-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": "White icon means done; a purple one means go again; the challenge is optional."
+      },
+      {
+        "url": "https://www.dtgre.com/2026/12/gta-6-stunt-jumps-not-counting-missing-reward-fix.html",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Fan site: retry only the missing jumps; the regional counters find them; the November fix."
       }
     ],
-    "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5706,7 +5741,10 @@
       "how much to rent at gun range",
       "range clerk pass",
       "shooting range fees",
-      "do i need to buy guns for range gold"
+      "do i need to buy guns for range gold",
+      "shooting range challenges won't start",
+      "how to start a range challenge",
+      "firing range broken"
     ],
     "entities": [
       "activity:shooting-range-challenge",
@@ -13960,7 +13998,10 @@
       "race venue locked",
       "do i need to win to unlock races",
       "track list activities menu",
-      "can't find next race"
+      "can't find next race",
+      "race won't let me start",
+      "can't start the race",
+      "race marker not working"
     ],
     "entities": [
       "activity:unique-races"
@@ -16116,7 +16157,10 @@
       "parachute challenges",
       "skydive rings mountain",
       "base jump par time",
-      "how many base jumps"
+      "how many base jumps",
+      "skydive from a plane",
+      "parachute jumps where",
+      "skydive spots"
     ],
     "entities": [
       "activity:base-jumps",
@@ -24182,7 +24226,7 @@
   {
     "id": "world-activities.no-theme-park-open",
     "text": "There is no Disney- or Universal-style theme park: Rockstar said a working one was too much work without a story reason. No guide read says what the Gellhorn Fun Fair landmark holds, or whether it is derelict.",
-    "detail": "SVG lists an Emerald Springs theme park in Kelly County as a side activity but does not describe it.\nRead 7 Dec 2026: GGRecon, Dexerto and SVG; GamesRadar's locations guide gave no text.\nNo player thread was found on 7 December either.",
+    "detail": "SVG lists an Emerald Springs theme park in Kelly County as a side activity but does not describe it.\nRead 7 Dec 2026: GGRecon, Dexerto and SVG; GamesRadar's locations guide gave no text.\nNo player thread was found on 7 December either.\nNo guide read mentions a water park or waterslides either (GGRecon re-read 7 December).",
     "kind": "open-question",
     "status": "confirmed",
     "spoiler": 0,
@@ -24204,7 +24248,10 @@
       "can i go on rides",
       "abandoned fair",
       "theme park like universal",
-      "why no theme park"
+      "why no theme park",
+      "water park",
+      "waterslides",
+      "is there a water park in leonida"
     ],
     "entities": [
       "region:kelly-county",
@@ -24216,7 +24263,7 @@
         "url": "https://www.ggrecon.com/articles/gta-6-no-theme-park-disney-world/",
         "stance": "supports",
         "access": "read",
-        "note": "Rob Nelson of Rockstar North on why there is no theme park."
+        "note": "Re-read 7 Dec: no theme park; nothing on a water park."
       },
       {
         "url": "https://www.dexerto.com/gta/rockstar-says-gta-6-wont-include-disney-world-or-universal-studios-3413694/",
@@ -24742,6 +24789,26 @@
         "stance": "supports",
         "access": "read",
         "note": "Private property with security guards; cannot walk onto either course."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y57vvj/how_the_hell_do_i_golf_at_leaf_links/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 29: security chased the poster off Leaf Links; no membership found."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b2c0-0dd0-83ec-ad64-4d1f3f253b89",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s) (record 29)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yb99dw/you_can_play_golf/",
+        "stance": "contradicts",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 29: players get onto a course with a golf cart and play holes from the first tee."
       }
     ],
     "first_seen": "2026-11-21",
@@ -24791,6 +24858,26 @@
         "stance": "supports",
         "access": "read",
         "note": "Leaf Links and Mount Hailes golf challenges; the full-size courses have their own records."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yb99dw/you_can_play_golf/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 29: play starts at the first tee and a golf icon appears on the map."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b2c0-0dd0-83ec-ad64-4d1f3f253b89",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s) (record 29)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7s5f2/anyone_else_disappointed_you_cant_play_full_golf/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 29: a commenter says the map counts holes played out of 18."
       }
     ],
     "first_seen": "2026-11-20",
@@ -25118,7 +25205,7 @@
   {
     "id": "world-activities.mission-clothing-rewards",
     "text": "Clothes from missions and side jobs: Ring the Bell! lets you buy a Rusty Anchor T-shirt and cap at the bar, Bret's fourth target deck gives a camo hunting set, and Don Gone has optional aviators on a bedroom shelf.",
-    "detail": "Ring the Bell! (Chapter 1, Jason, optional and missable) unlocks the items for sale rather than giving them (GAMES.GG). Bret's ninth deck adds a Killtelligence Provisions shirt (PowerPyx). No page says the Don Gone aviators reach the wardrobe (Beebom). VGC's Credit Check walkthrough has you pick a mask set but does not say you keep it. IGGM's list started this note. Lucia's Day Release sunglasses have their own note; Beebom adds a Crowex watch from Dubious Provenance.",
+    "detail": "Ring the Bell! (Chapter 1, Jason, optional and missable) unlocks the items for sale rather than giving them (GAMES.GG). Bret's ninth deck adds a Killtelligence Provisions shirt (PowerPyx). No page says the Don Gone aviators reach the wardrobe (Beebom). VGC's walkthrough of a later story mission has you pick a mask set but does not say you keep it. IGGM's list started this note. Lucia's Day Release sunglasses have their own note; Beebom adds a Crowex watch from another later story mission.",
     "action": null,
     "kind": "fact",
     "status": "reported",
@@ -25151,10 +25238,8 @@
       "item:day-release-sunglasses",
       "item:don-gone-aviators",
       "location:the-rusty-anchor",
-      "mission:credit-check",
       "mission:day-release",
       "mission:don-gone",
-      "mission:dubious-provenance",
       "mission:ring-the-bell"
     ],
     "sources": [
@@ -26675,6 +26760,791 @@
         "claim": "world-activities.clothing-stores-67"
       }
     ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.every-activity-list",
+    "text": "Things to do besides missions: races, race challenges and drone trials; stunts and base jumps; two shooting ranges; mini golf; pool; basketball hoops; video games; fishing; hunting; animal study; meditation; the gym; clubs; TV; diving.",
+    "detail": "Also: under-the-bridge flights and knife flights (counted with stunts); strip clubs and The Vault nightclub, where you can dance; boats, jet skis, kayaks and airboats; scuba dives for underwater discoveries; studying animals and birds with binoculars; scanning landmarks with WAiNK; collectible cards. Open the map's Activities filter to see them.\nNot in the game: tennis, darts, bowling, casino games, cinema trips (see those notes).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activities"
+    ],
+    "asks": [
+      "things to do apart from the story",
+      "all the minigames",
+      "side activities list",
+      "what can you do for fun in leonida",
+      "every activity in the game"
+    ],
+    "entities": [
+      "activity:unique-races",
+      "activity:race-challenges",
+      "activity:top-fun-drone-races",
+      "activity:stunt-jumps",
+      "activity:base-jumps",
+      "activity:shooting-range-challenge",
+      "activity:mini-golf",
+      "activity:pool",
+      "activity:basketball",
+      "activity:video-games",
+      "activity:fishing",
+      "activity:hunting",
+      "activity:animal-study",
+      "activity:meditation",
+      "activity:gym-workout"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-side-activities/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Its round-up, updated after launch, covers all of these plus boats, kayaks, birdwatching and WAiNK landmarks."
+      },
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-side-activities-businesses",
+        "stance": "supports",
+        "access": "read",
+        "note": "Nine kinds of activity tracked in Progress; the map's Activities filter (blue dumbbell) shows them."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-side-activities",
+        "stance": "mentions",
+        "access": "read",
+        "note": "The 11 activity lines on the 100% list."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "world-activities.no-tennis",
+    "text": "Tennis cannot be played: the courts are scenery. Rockstar North said it planned to bring tennis back from GTA 5 but cut it for falling short of its standard; mini golf made it in instead.",
+    "detail": "Both reports come from an interview two Rockstar North leads gave the German outlet PC Games, published around 25 November. The note on what is gone since GTA V lists tennis with the rest.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "activities"
+    ],
+    "asks": [
+      "tennis courts not usable",
+      "can you play tennis",
+      "where is tennis",
+      "tennis removed"
+    ],
+    "entities": [
+      "activity:mini-golf"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/gta/gta-6-devs-reveal-major-gameplay-features-that-didnt-make-the-final-cut-3431334/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Tennis planned as a return from GTA 5, dropped for not meeting the studio's standard; mini golf kept."
+      },
+      {
+        "url": "https://www.ggrecon.com/articles/gta-6-cut-features-tennis-cinema/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Tennis courts are in the world; tennis itself was cut."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.cut-activities",
+    "text": "Rockstar North says cinema and theatre visits were cut as not interactive enough, and crafting, free home decorating and crawling were dropped too. Darts, bowling and casino games are not in the game either.",
+    "detail": "Jason's first house does get a short scripted fix-up early in the story (drywall and a paint colour), which is not a decorating system. Hunting yields no crafting materials, whatever some pre-launch lists say. For darts and bowling, casinos, and the full list of what is gone since GTA V, see those notes.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "activities"
+    ],
+    "asks": [
+      "can you go to the cinema",
+      "watch a movie at the theatre",
+      "crafting system",
+      "decorate my house",
+      "movie theater or drive-in"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/gta/gta-6-devs-reveal-major-gameplay-features-that-didnt-make-the-final-cut-3431334/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Cinema and theatre, crawling, home decorating and crafting were considered and dropped."
+      },
+      {
+        "url": "https://www.ggrecon.com/articles/gta-6-cut-features-tennis-cinema/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same list; cinema and theatre were not interactive enough."
+      },
+      {
+        "url": "https://www.notebookcheck.net/GTA-6-is-missing-two-popular-minigames-Rockstar-explains-why.1457662.0.html",
+        "stance": "supports",
+        "access": "read",
+        "note": "Darts and bowling left out; no poker or blackjack."
+      },
+      {
+        "url": "https://insider-gaming.com/top-10-things-safehouse-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Jason's house gets a scripted fix-up early on: drywall, a choice of paint colour, roof and stair repairs."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.no-yoga-or-triathlon",
+    "text": "Yoga and triathlons, both in GTA 5, appear in no activity list read, and Rockstar's account of what was cut does not name them. Whether either exists in any form is not documented.",
+    "detail": "Read on 7 Dec: GamesRadar+'s side activities, GameLeap's activities guide, Timesaver's 100% activities, Dexerto and GGRecon on cut features, Notebookcheck on missing minigames. The note on what is gone since GTA V does not name them either. Meditation is the nearest thing to yoga (see the meditation notes). Relay question filed.",
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "activities"
+    ],
+    "asks": [
+      "yoga in gta 6",
+      "triathlon race",
+      "is there yoga",
+      "gta 5 activities not in gta 6"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-side-activities/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Its full round-up has neither yoga nor a triathlon."
+      },
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-side-activities-businesses",
+        "stance": "supports",
+        "access": "read",
+        "note": "The nine tracked kinds of activity include neither."
+      },
+      {
+        "url": "https://www.dexerto.com/gta/gta-6-devs-reveal-major-gameplay-features-that-didnt-make-the-final-cut-3431334/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "The list of cut features names tennis, cinema, crawling, decorating and crafting, not yoga or triathlon."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.watching-tv",
+    "text": "You can watch TV at a safehouse: walk up to the set and take the prompt, then flip channels. Three networks run full shows and adverts, among them Weazel and Visit Leonida, and the news covers your own crimes.",
+    "detail": "The other network is a Spanish-language one broadcasting from Vice City. The same TV runs the three home console games (see the video games note).",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "activities",
+      "safehouse"
+    ],
+    "asks": [
+      "tv at the safehouse",
+      "how to turn on the tv",
+      "tv channels list",
+      "what's on tv",
+      "watch films at home"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/every-tv-show-and-channel-in-gta-6-complete-leonida-broadcast-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Three networks on safehouse TVs, with shows, sitcoms, adverts, and news about the pair's crimes."
+      },
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-side-activities/",
+        "stance": "supports",
+        "access": "read",
+        "note": "After playing: you can channel surf at home."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.club-dancing",
+    "text": "You can dance in clubs: The Vault, next to NINE1NINE in Vice City, is a plain nightclub with several floors of music and no private dances, and the strip clubs have dance floors too.",
+    "detail": "Walk onto the floor and take the dance prompt. NINE1NINE charges a cover (PC Gamer paid $150) and about $15 a beer. A poster just inside The Vault unlocks its radio station (see that note).",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "activities",
+      "nightlife"
+    ],
+    "asks": [
+      "is there a nightclub",
+      "dance floor",
+      "where can i go dancing",
+      "the vault club"
+    ],
+    "entities": [
+      "location:the-vault-nightclub",
+      "location:nine1nine"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-side-activities/",
+        "stance": "supports",
+        "access": "read",
+        "note": "You can go clubbing and dance the night away."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-has-successfully-done-what-only-one-other-game-has-ever-managed-a-good-nightclub/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The Vault: several floors, each with its own music, a packed floor."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-strip-clubs-locations-prices-and-everything-you-can-do-inside",
+        "stance": "supports",
+        "access": "read",
+        "note": "Inside the clubs you can dance on the floor."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-nightclub-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The Vault is the regular nightclub next door to NINE1NINE, with no private dances."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.strip-club-prices",
+    "text": "A private dance costs $40 at Delights Cabaret, $300 at NINE1NINE and $1,000 at Jack of Hearts, which opens in Chapter 3; tips run $5 to $50. Jason and Lucia can go together, and dancers cannot be dated.",
+    "detail": "Tips: $50 at NINE1NINE and Jack of Hearts; $10 in a Delights private room and $5 at its stage. Book a dance with a dancer or, at NINE1NINE, at the private-room desk. Delights also has a pool table and challenger (see the pool notes).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "activities",
+      "nightlife"
+    ],
+    "asks": [
+      "private dance cost",
+      "cheapest strip club",
+      "can lucia go to the strip club",
+      "jack of hearts locked",
+      "make it rain on the dancers"
+    ],
+    "entities": [
+      "location:delights-cabaret",
+      "location:nine1nine",
+      "location:jack-of-hearts"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-strip-clubs-locations-prices-and-everything-you-can-do-inside",
+        "stance": "supports",
+        "access": "read",
+        "note": "Prices and tips per club; NINE1NINE and Delights from Chapter 1, Jack of Hearts from Chapter 3; no romance with dancers."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-nightclub-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same prices; the pair can share a private dance."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.when-activities-open",
+    "text": "Open from Chapter 1: fishing, mini golf, the gym, meditation, NINE1NINE and Delights Cabaret. Paid hunting for Bret and the Mud Club races come in Chapter 2; Vice City street races and Jack of Hearts in Chapter 3.",
+    "detail": "Gellhorn International Raceway opens when you drive there and run its introduction lap. Unmarked activities show up on the map as you clear the fog.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "activities",
+      "unlocks"
+    ],
+    "asks": [
+      "activities available early",
+      "what unlocks in chapter 2",
+      "when do street races unlock",
+      "when can i start hunting for money"
+    ],
+    "entities": [
+      "activity:fishing",
+      "activity:mini-golf",
+      "activity:gym-workout",
+      "activity:meditation",
+      "location:nine1nine",
+      "location:delights-cabaret",
+      "activity:bret-vogel-hunting",
+      "location:thrillbilly-mud-club",
+      "location:jack-of-hearts"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/top-10-things-safehouse-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Jason's first safehouse: the bench and heavy bag, and fishing from his pier."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-strip-clubs-locations-prices-and-everything-you-can-do-inside",
+        "stance": "supports",
+        "access": "read",
+        "note": "NINE1NINE and Delights from Chapter 1; Jack of Hearts from Chapter 3."
+      },
+      {
+        "url": "https://www.smartworld.it/news/gta-6-golf-minigolf-leonida-strutture.html",
+        "stance": "supports",
+        "access": "read",
+        "note": "Golf and mini golf need no mission."
+      },
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-side-activities-businesses",
+        "stance": "supports",
+        "access": "read",
+        "note": "Bret and the Mud Club's crew in Chapter 2; the street racer in Chapter 3."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-races",
+        "stance": "supports",
+        "access": "read",
+        "note": "Street races open in Chapter 3 after a story mission; the Mud Club through its crew's strand in Chapter 2; Gellhorn by driving there."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "world-activities.one-character-activities",
+    "text": "Most activities are open to both. Jason only: Bret's hunts and Target Decks, Tyrone's strand, flying Pilot Pete's drops and the Backyard Wrestling bout. Lucia only: Andy's strand. Meditation and stats count per character.",
+    "detail": "Both can race, fish, golf, play pool, shoot hoops, use the ranges and gyms, and visit the clubs. Meditation is logged once per character; strength and stamina train separately (see those notes). Whether a race must be won by a particular character is an open question (see that note).",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activities",
+      "characters"
+    ],
+    "asks": [
+      "things only lucia can do",
+      "jason exclusive activities",
+      "can lucia hunt",
+      "which character for side missions"
+    ],
+    "entities": [
+      "activity:bret-vogel-hunting",
+      "character:tyrone",
+      "activity:pilot-pete-deliveries",
+      "character:andy",
+      "activity:meditation"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Tyrone and Bret are Jason-only, Andy Lucia-only."
+      },
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-side-activities-businesses",
+        "stance": "supports",
+        "access": "read",
+        "note": "Bret's decks Jason only; Tyrone Jason only; Andy Lucia only; Pete needs Jason to fly."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-mask-locations-and-where-to-buy-masks/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The Backyard Wrestling luchador mask is won as Jason."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.activity-pay-compared",
+    "text": "For money among activities, hunting for Bret pays most: Target Decks up to about $18,250 and unique animals up to about $28,250. A race win pays a few thousand; ranges, golf, pool and hoops pay nothing.",
+    "detail": "Race pay by series is in the race pay note. Robberies and heists out-earn every activity once open (see the money notes).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "activities",
+      "money"
+    ],
+    "asks": [
+      "most profitable activity",
+      "do minigames pay",
+      "best activity for cash",
+      "hunting or racing for money"
+    ],
+    "entities": [
+      "activity:bret-vogel-hunting",
+      "activity:legendary-snapmatic-animals",
+      "activity:unique-races"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Deck rewards from about $885 to $18,250."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Unique animal payouts up to about $28,250."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-races",
+        "stance": "supports",
+        "access": "read",
+        "note": "Race wins pay a few thousand; heists and robberies pay far more per hour later."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-side-activities",
+        "stance": "supports",
+        "access": "read",
+        "note": "Races and drone trials pay cash; the other activities do not."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.race-pay-by-series",
+    "text": "Race pay by series: Mud Club wins about $1,500 to $2,500, Vice City street races $3,000 to $6,300, the longest Gellhorn loops about $6,000, and some Gellhorn superbike and supercar races reportedly over $10,000.",
+    "detail": "Each race charges a buy-in, plus a rental if your car does not qualify; lower places pay less and nothing is refunded. Guides disagree, some by half, so trust the race card in your game.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "races",
+      "money"
+    ],
+    "asks": [
+      "raceway vs street race money",
+      "which races pay best",
+      "highest paying race",
+      "race payouts"
+    ],
+    "entities": [
+      "activity:unique-races",
+      "location:thrillbilly-mud-club",
+      "location:gellhorn-international-raceway"
+    ],
+    "sources": [
+      {
+        "url": "https://timesaver.gg/blog/gta-6-races",
+        "stance": "supports",
+        "access": "read",
+        "note": "Mud Club opener $1,500 (results screen), Sludge Rush $1,900; Salton street race $3,000; top tables $6,000; Gellhorn bikes and supercars over $10,000 by one guide."
+      },
+      {
+        "url": "https://www.gta6heists.com/money/street-races",
+        "stance": "supports",
+        "access": "read",
+        "note": "Street races $3,000 to $6,300 for a win against $300 to $630 buy-ins."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.race-car-rejected",
+    "text": "Race won't take your car? Each race accepts a band of vehicle rating, asphalt or off-road, shown on its card; a car outside it, too fast included, is rejected. Rent one of the cars offered, or pick a car inside the band.",
+    "detail": "Hold D-pad down in a car to see its two ratings. Upgrades raise a rating and can push a car out of a band. Of the three rentals, the dearest has the best stats. Race icons show only within about 100 m, so drive out to off-road starts. Relay question filed.",
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "races",
+      "fixes"
+    ],
+    "asks": [
+      "my car is rejected from the race",
+      "vehicle rating too high",
+      "can't use my own car in races",
+      "race says rejected"
+    ],
+    "entities": [
+      "activity:unique-races"
+    ],
+    "sources": [
+      {
+        "url": "https://timesaver.gg/blog/gta-6-races",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rating bands, the rejection, and renting instead; Ambrosia is rental only; the race card shows the band."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.race-rubber-banding",
+    "text": "Races feel rigged because rivals speed up when you lead and ease off when you trail. Sit second or third, keep the car clean, and pass late with nitrous; the 30 November update did not change race AI.",
+    "detail": "Reset a flipped car with the touch pad (PS5) or View (Xbox) rather than restarting; one guide reports a pause-menu restart does not charge the buy-in again while Retry does. Only 30 of the 40 races count for 100%. Relay question filed.",
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "races",
+      "fixes"
+    ],
+    "asks": [
+      "races are rigged",
+      "ai rams me in races",
+      "can't win races",
+      "rubber banding races"
+    ],
+    "entities": [
+      "activity:unique-races"
+    ],
+    "sources": [
+      {
+        "url": "https://timesaver.gg/blog/gta-6-races",
+        "stance": "supports",
+        "access": "read",
+        "note": "The catch-up behaviour, the hang-back method, and that 930.087.001's notes leave race AI alone."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.hoop-not-counting",
+    "text": "Scored but the hoop did not tick? Where two baskets share a court, only one may be the tracked hoop: check the counter after scoring, and shoot at the other basket if it has not moved.",
+    "detail": "Progress > Activities > Basketball lists the hoops already scored. Repeat scores at one hoop never count twice.",
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "activities",
+      "fixes"
+    ],
+    "asks": [
+      "hoop didn't count",
+      "basketball not tracking",
+      "scored but no tick"
+    ],
+    "entities": [
+      "activity:basketball"
+    ],
+    "sources": [
+      {
+        "url": "https://finalboss.io/gta-6-golf-mini-golf-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": "Check the counter after scoring where two baskets share a court; one made shot is enough per location."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Score once at a hoop to tick it; Progress > Activities > Sports > Basketball shows which are done."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.drinking-gets-you-drunk",
+    "text": "Drinking does get you drunk: effects start after about three drinks and grow with each one, whatever you drink. Vision blurs, Focus drains, you stagger and cars swerve; sleep in a safehouse bed to sober up.",
+    "detail": "Bars, clubs and liquor stores sell drinks, and some fridges give one. Crashing into cars while drunk can bring the police. A second guide (Game8) gives the same points, so it adds no independent weight. The Drunk cheat, unlocked after the story, is separate.",
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "activities",
+      "bars"
+    ],
+    "asks": [
+      "get drunk at a bar",
+      "what happens if you drink too much",
+      "how to sober up",
+      "drunk driving",
+      "how many drinks to get drunk"
+    ],
+    "entities": [
+      "activity:bar-drinking",
+      "cheat:drunk"
+    ],
+    "sources": [
+      {
+        "url": "https://techwiser.com/gta-6-drunk-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "About three drinks; any mix; blur, Focus, staggering, swerving; sleep to recover; police after crashes."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }
