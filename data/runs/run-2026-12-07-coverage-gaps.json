@@ -1,0 +1,834 @@
+{
+ "run": {
+  "key": "run-2026-12-07-coverage-gaps",
+  "kind": "sweep",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "completion",
+   "meta-tech",
+   "progression",
+   "settings-controls",
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "settings-controls.map-set-own-waypoint",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "settings-controls.cant-exit-vehicle-open",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "settings-controls.climb-out-of-water-open",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "progression.health-regen-white-line",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "settings-controls.hud-bars-top-left",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "meta-tech.age-ratings",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.map-size-vs-gta5",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.alligators-on-foot",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "meta-tech.no-music-changes-listed",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "meta-tech.saves-after-updates",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "meta-tech.phone-wont-open-or-close",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "settings-controls.no-accessibility-added",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "settings-controls.no-hdr-change-in-updates",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "settings-controls.map-hide-done-open",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.interiors-vs-gta5",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.port-gellhorn-interiors-open",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.final-mission-easter-eggs-open",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.parody-brands",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.real-florida-places",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.no-theme-park-open",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.developer-room-open",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.photo-spots-open",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "completion.cheat-250000-money",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-drunk",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-raise-heat-level",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-raise-wanted-level",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-unlimited-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-no-fall-damage",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-parachute",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-body-armor",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-repair-vehicle",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-unlimited-nitrous",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-max-ammo",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-infinite-ammo",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-no-reload",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-all-explosive-weapons",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-incendiary-ammo",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-exploding-bottles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-explosive-shotgun",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-hauners-h-at",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-attack-force",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-exploding-balls",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-vehicle-force",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-interstate-ambulance",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-airboat-09",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-bravado-banshee",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-tuff-bmx",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-maibatsu-boomazoom",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-nagasaki-carbon-rs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-65-vapid-dominator",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-progen-emerus",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-inflatable-flamingo",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-mtl-pumper",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-vapid-stanier-g2-taxi",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-hauners-p-996-lazer",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-hvy-bulldozer",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-lapwing-mallard",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-brimstone-golfer",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-hauners-rhino-tank",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-maibatsu-sanchez",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-nagasaki-sea-sparrow",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-speeder-700-gt",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-truffade-thrax",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-western-zombie-bobber",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-move-time-forward",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-pause-time-of-day",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-cycle-weather",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-golden-hour",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-powdered-sugar",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-pinhole",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-neon-jungle",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-yesteryear",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-cataclysm",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-videotape",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-dark-mirror",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-migraine",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-dollhouse",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-bubblegum",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-fast-forward",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-fisheye",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-faded-glory",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-pixel-art",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheat-hellscape",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Input corrected to hold L1 and press R1, as PowerPyx and The Loadout give it; the unsupported 'until you quit to the menu' dropped."
+  },
+  {
+   "claim": "completion.cheats-entry",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "'While holding the bumpers' dropped: PowerPyx and The Loadout say hold L1 and press R1, then the sequence."
+  },
+  {
+   "claim": "settings-controls.aim-assist-range-0-5",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "reported",
+   "note": "Beebom and GTA BOOM give 0 to 5, playday 0 to 4; a dispute now holds both."
+  },
+  {
+   "claim": "settings-controls.aim-assist-range-0-4",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "anecdotal",
+   "note": "Beebom and GTA BOOM give 0 to 5, playday 0 to 4; a dispute now holds both."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://allthings.how/?p=360510",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/?p=366656",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-brands-real-life-parody-counterparts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-icons-meters-meanings-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-map-size-compared-with-gta-5-rdr-2/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/how-to-set-and-track-waypoints-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://digitaltrends.com/gaming/gta-6-pegi-rating-detailed-decapitation-drug-use/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-most-beautiful-leonida-locations-visit-first/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-alligators-where-to-find-them-in-leonida/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-swim-faster/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/buildings-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://techwiser.com/gta-6-real-life-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-open-phone-1308154",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://theloadout.com/gta-6-cheats-all-61-codes-and-how-to-unlock-them",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/gta-6-screenshot-hidden-in-san-andreas-back-in-2021-was-real-and-the-house-has-a-dark-secret-3429837/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/rockstar-says-gta-6-wont-include-disney-world-or-universal-studios-3413694/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/unique-swamp-alligator/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/leonida-map-size/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ggrecon.com/articles/gta-6-no-theme-park-disney-world/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/how-gta-6-fixes-rockstar-games-problem-with-games-losing-its-music-b380",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/gta-6-update-rockstar-confirms-map-twice-size-gta-5-1829061",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-flip-your-car-back-over/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/how-to-heal-in-gta-6-health-regen-zombix-and-street-food/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.noobfeed.com/articles/gta-6-icons-and-markers",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.player.one/gta-6s-first-post-launch-update-fixes-broken-story-phone-calls-autosaves-just-four-days-after-164566",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=379718",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-cheats/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.slashgear.com/2321396/gta-6-can-enter-more-buildings-than-gta-5/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.svg.com/2321415/gta-6-map-guide-key-locations-leonida-secrets/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/news/gta-6-rating-pulled-after-revealing-sex-scenes-and-drug-use/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

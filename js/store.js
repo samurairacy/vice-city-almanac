@@ -873,6 +873,72 @@
     }).filter(function (g) { return g.term; });
   }
 
+  // Pages as results (round seven). A page is a document like any other:
+  // its own title, its own address (route arguments for VCA.href) and its
+  // own visibility (a hub page is open to every reader). It is searched by
+  // its title, lede and own words; it also ranks just below the best of the
+  // notes it lists (CONTAINER, grade-0 notes only, so a held note never
+  // brings a page up), and a page with `answers: 'update'` is offered on
+  // update questions.
+  // A page module registers its pages with store.searchPage({ key, title,
+  // lede, route: ['page', 'stuck', { see: 'money' }], words, claims:
+  // function () { return [claim keys]; } }). Until the Stuck and Patches
+  // pages register their own, search registers stand-ins from the data:
+  // one Stuck page per symptom tag, and the Patches page.
+  var PAGES = [];
+  function searchPage(def) {
+    if (!def || !def.key || !def.title || !def.route) return;
+    PAGES = PAGES.filter(function (p) { return p.key !== def.key; });
+    PAGES.push(def);
+    IX = null; building = null; pageCache = null; containerCache = null;   // a page registered late joins the next build
+  }
+  var STUCK_PAGES = {
+    'wont-start': 'Stuck? A mission will not start, or the story stops moving',
+    'crash-save': 'Stuck? Crashes, freezes and saves',
+    'stuck-in-place': 'Stuck? Stuck in place, or something will not stop',
+    'vanished': 'Stuck? Something you own went missing',
+    'money': 'Stuck? Money, robberies and stores'
+  };
+  function standInPages() {
+    var out = [];
+    Object.keys(STUCK_PAGES).forEach(function (k) {
+      out.push({ key: 'stuck:' + k, title: STUCK_PAGES[k], route: ['page', 'stuck', { see: k }], standIn: true,
+        words: 'problem bug fix known issue not working',
+        claims: function () { return claimList.filter(function (c) { return c.tags.indexOf('symptom-' + k) >= 0; }).map(function (c) { return c.key; }); } });
+    });
+    out.push({ key: 'patches', title: 'Game updates', route: ['page', 'patches'], standIn: true, answers: 'update',
+      words: 'patch patches update updates title update fixed changed patch notes',
+      claims: function () { return claimList.filter(function (c) { return c.status === 'patched' || (c.patchEffects || []).length; }).map(function (c) { return c.key; }); } });
+    return out;
+  }
+  function pageList() {
+    var own = {};
+    PAGES.forEach(function (p) { own[p.key] = true; });
+    return PAGES.concat(standInPages().filter(function (p) { return !own[p.key]; }));
+  }
+  var pageCache = null;
+  function page(key) {
+    if (!pageCache) { pageCache = {}; pageList().forEach(function (p) { pageCache[p.key] = p; }); }
+    return pageCache[key] || null;
+  }
+
+  // The pages and checklists a note is on, as 'kind key' (for CONTAINER).
+  var containerCache = null;
+  function containersOf(claimKey) {
+    if (!containerCache) {
+      containerCache = {};
+      var add = function (k, ck) { (containerCache[k] || (containerCache[k] = [])).push(ck); };
+      pageList().forEach(function (p) {
+        (typeof p.claims === 'function' ? p.claims() : p.claims || []).forEach(function (k) { add(k, 'page ' + p.key); });
+      });
+      checklistList.forEach(function (cl) {
+        if (cl.state !== 'published') return;
+        (cl.items || []).forEach(function (it) { if (it.claim) add(it.claim, 'checklist ' + cl.key); });
+      });
+    }
+    return containerCache[claimKey] || [];
+  }
+
   var IX = null;   // the index, built on the first search
 
   // Build the index while the reader is idle (the app calls this after
@@ -1039,9 +1105,6 @@
       field(d, c.detail, 1.5);
       field(d, c.action, 1.2);
       field(d, c.tags.map(tagLabel).join(' '), 1.5);
-      // How a reader would ask for it (the note's asks): searched, never
-      // printed, a little below the note's own words.
-      (c.asks || []).forEach(function (a) { field(d, a, 2.5); });
       c.entities.forEach(function (k) {
         var e = entByKey.get(k);
         if (!e) return;
@@ -1050,6 +1113,15 @@
       });
       field(d, domainLabel(c.domain), 0.6);
       if (c.chapterFrom) field(d, 'chapter ' + c.chapterFrom, 0.8);
+      // How a reader would ask for it (the note's asks): searched, never
+      // printed, a little below the note's own words. The words only its
+      // asks hold are remembered, so a held note found by them alone is
+      // neither shown nor counted.
+      if (c.asks && c.asks.length) {
+        var had = new Set(d.w.keys());
+        c.asks.forEach(function (a) { field(d, a, ASK_WEIGHT); });
+        d.w.forEach(function (w, s) { if (!had.has(s)) (d.askOnly || (d.askOnly = new Set())).add(s); });
+      }
     }
 
     function entityDoc(e) {
@@ -1126,6 +1198,16 @@
       if (s.community) field(d, s.community.name, 1);
     }
 
+    function pageDoc(p) {
+      var d = addDoc('page', p.key, 0.9);
+      field(d, p.title, 5, { name: true });
+      field(d, p.lede, 2);
+      field(d, p.words, 1.5);
+      // Its notes' words are not its own: a page that gathers forty notes
+      // would otherwise match any two words from two different notes. It
+      // rises with the notes it holds instead (CONTAINER, in query()).
+    }
+
     // Postings: word → [doc, weight, doc, weight, ...]
     function postDoc(d, i) {
       d.w.forEach(function (weight, s) {
@@ -1163,6 +1245,7 @@
       [function () { return checklistList; }, checklistDoc],
       [function () { return disputeList; }, disputeDoc],
       [function () { return srcList; }, sourceDoc],
+      [pageList, pageDoc],
       [function () { return docs; }, postDoc],
       [function () { return entList; }, aliasDoc]
     ];
@@ -1216,8 +1299,204 @@
   // Almanac does not use: "haunted", "expansion" and "furious" are left as
   // typed. A word with an English ending is taken as meant.
   var READS_AS_ENGLISH = /(ed|ous|ness|ful|less|ive|ity|ise|ize|ly|ship|hood)$/;
-  // These endings are common in typos too ("meditaion"): a one-letter slip only.
-  var ENGLISH_SLIP_ONLY = /(ing|ings|ion|ions|ment|ments|able|ible|ers|ist|ists)$/;
+  // English words a spelling fix must never change (round seven): every
+  // word of the US English word list that this search, at one slip, would
+  // otherwise respell into a word of the Almanac ("hunger" is not "hunter",
+  // "latter" is not "later"). Made by expanding the list with its suffix
+  // rules and asking the engine to respell each word; 2371 words.
+  // A word the Almanac starts using later may bring new near neighbours;
+  // the list is then remade (search engineer report, round seven).
+  //
+  // Word list: SCOWL, via the en_US Hunspell dictionary.
+  // Copyright 2000-2018 by Kevin Atkinson. Permission to use, copy, modify,
+  // distribute and sell these word lists, the associated scripts, the output
+  // created from the scripts, and its documentation for any purpose is hereby
+  // granted without fee, provided that the above copyright notice appears in
+  // all copies and that both that copyright notice and this permission notice
+  // appear in supporting documentation. Kevin Atkinson makes no
+  // representations about the suitability of this array for any purpose. It
+  // is provided "as is" without express or implied warranty.
+  var ENGLISH = setOf(
+    'abide abides abiding aches aching acorn acorns acquit acquits acquitting acres acrid adder adders ' +
+    'addiction addictions addling adhere adheres adhering adios adman adware adzes aeries afire aground ' +
+    'ailing aloes aloha alohas alpine alpines alright alums amble ambler amblers ambles ambling anger ' +
+    'angering angers anteing antes anther anthers antis antler antlers apexes apologies apology applies ' +
+    'apses argent arias armrest armrests arrant arsing artiest arums ashier aside asides assents asserts ' +
+    'auction auctioning auctions auntie avert averting averts avian axles baaing babes backslash ' +
+    'backslashes bacon badman bairn bairns bakes baking baldies balding balds baldy baler balers balking ' +
+    'balks ballet ballets balms barbies barer barfing barfs barley baron barons barter bartering barters ' +
+    'baser basil baster basters batman battier bauds bawling bawls beading beads beaker beakers beaming ' +
+    'beams beaning beans beaus bedhead bedheads beery beets begat beguine beguines begum begums being ' +
+    'beings belies bellow bellowing bellows belying bents berate berates berating beset betake betakes ' +
+    'betaking beware bewares bewaring biases biasing bicker bickering bickers bidding biers bilker ' +
+    'bilkers bilking bilks binding bindings binds blagging blags blamer bland blank blanker blanking ' +
+    'blanks blare blares blaring blats bleak blear bleat bleating bleats bleep bleeping bleeps blench ' +
+    'blenches blenching blend blending blends blight blighting blights blintz blintze blintzes bloat ' +
+    'bloating bloats blobbing blobs bloke blokes bloomer bloomers blotch blotches blotching blots ' +
+    'blotting bluer bluff bluffing bluffs blush blushes blushing boarder boarders boast boaster boasters ' +
+    'boasting boasts bodge bodges bodging bogon bolder bonce bonces boogie boogieing boogies booing ' +
+    'boonies boors boozer boozers borer borers boron bosom bosoms botcher botchers bother bothering ' +
+    'bothers bowel bowing bowmen boxer boxers brads braes bragging brags braises braising brasher brats ' +
+    'braver braying brays breach breaches breaching breadth breadths bream breams breast breasting ' +
+    'breasts bridle bridles bridling brier briers briny brocade brocades brocading brogan brogans broom ' +
+    'brooms brunch brunches brunching brunt buckeye buckeyes bugler buglers bulky bumpier buoying buoys ' +
+    'burbs burgher burghers buries burka burls burying bushwhack bushwhacking bushwhacks bushy byres ' +
+    'byroad byroads cadge cadre cadres cakes caking calking calks calla callouses callousing calve camber ' +
+    'cambering cambers camel camels campier canape canapes candler candlers canine canines canon canons ' +
+    'canst canter cantering canters canton cantons caper capering capers capos carat carats cardies carer ' +
+    'carers caret caries carnal carol caroling carols carpi carrel carrels cartons caster casters cation ' +
+    'cations catting causal cawing cayuse cayuses cease ceases ceasing chads chafe chafes chaffing ' +
+    'chafing chalky champers chancel chancels chant chanting chants chaos chaplet chaplets chard charger ' +
+    'chargers charlies chary chaster chattier cheery chefs chicle chink chinking chinks chits choppier ' +
+    'choral chorale chorales chorals chord chowing chows chute chutes cirrus clamming clamp clamping ' +
+    'clamps clams clans clash clashes clashing clasp cleat cleats clits clods clopping clops clover ' +
+    'clovers clunkier coach coaches coaching coaling coals coeds coffer cohos collate collates collating ' +
+    'colon colones colons comer comers compere comperes compering compliant condor congest congesting ' +
+    'congests conic conics contuse contuses contusing contusion contusions cooing cooker cookers coolie ' +
+    'coons cooper coopering coopers cooping coops corer corers corms cornet cornets cornier corral ' +
+    'corrals cosine cosines cosmic cosmos cotes could courtier courtiers covet coveting covets coxes ' +
+    'coxing crags cramp cramping cramps crape crapes crapping craps crave craves craving cravings ' +
+    'crawlier crays creak creaking creaks creel creels crepe crepes crispier croak croaking croaks ' +
+    'croquette croquettes croup crustal cruxes cunts curate curates curating curbing curbs curds cures ' +
+    'curies curing curter cusses cussing cuter czars daces daemon daemons dafter damming dander darer ' +
+    'darers darling darlings dater daters daubing daubs daunt daunting daunts dazes dazing deader deadest ' +
+    'deafer deafest dearth dearths deaves decade decades decal decals defecate defecates defecating ' +
+    'defect defecting defector defectors defects deffer defiant defter deign deigning deigns delis delude ' +
+    'deludes deluding delver delvers denies denser denting dents denying deprives depriving derivable ' +
+    'dessert desserts diaries diary dickey dikes diking dimer dines dining dinker dirge dirges ditties ' +
+    'ditty dogie donor donors dooming dooms dopes doping dories doses dosing doves downfall downfalls ' +
+    'drabs draftier drays dread dreading dreads dressier drier driers droll drown drowning drownings ' +
+    'drowns drubbing drubbings drubs drupe drupes ducal dueling duelings duels duets dunes duress durst ' +
+    'durum dustier dusty earthier elate elates elating ellipse ellipses emoticon emoticons entree entrees ' +
+    'erase erases erasing ester esters ether excerpt excerpting excerpts excite excites exciting exert ' +
+    'exerting exerts expanse expanses expedience expediences facet faille fainer fakir fakirs farce ' +
+    'fatten fattening fattens fauns faves faxes faxing fearing fears feast feaster feasters feasting ' +
+    'feasts fella fests fetes fiats fiber fibers fiddlier fiend fiends fifes fifties fifty filer filers ' +
+    'finesse finesses finessing finial finials firth firths fixer fixers flail flailing flails flair ' +
+    'flairs flake flakes flaking flambes flange flanges flare flares flaring flavor flavoring flavorings ' +
+    'flavors flaying flays fleet fleeting fleets flexes flexing flits flitting floes flogging floggings ' +
+    'flogs flounder floundering flounders fluent flues flunk flunking flunks flurries flurry flurrying ' +
+    'foaming foams fogies foist foisting foists fonder fonts forage forages foraging fording fords fores ' +
+    'forger forgers forums foyer foyers frail frats fraying frays freedman freshmen frets fretting fries ' +
+    'fright frighting frights frill frills fritz froth frothing froths frying fugal fugue fugues fumes ' +
+    'fuming furling furls gable gables gales gallon gallons gamboling gamete gametes gamier gantlet ' +
+    'gantlets garbage garbing garbs garner garnering garners gassy gauche gauze gelid geneses genome ' +
+    'genomes geode geodes ghats gibes gibing gillies gilts girding girds girting girts glade glades glads ' +
+    'glance glances glancing glaze glazes glazing gnats gofer gofers goofing goofs gosling goslings grams ' +
+    'granter granters grate grater graters grates gratin grating gratings gratins graze grazes grazing ' +
+    'groper gropers grower growers grunge grunges guild guilds guile guises habituate habituates ' +
+    'habituating hafts haler hales haling halting halts halve halves halving hammier hardier hardiest ' +
+    'harem harems hares haring harking harks hashes hashing hater haters hatreds hatting haulier hauliers ' +
+    'haying hayseeds header headers headpin headpins heaver heavers hedger hedgers heirs helix herder ' +
+    'herders herding herds herpes hieing hinge hinges hinging hings hither hoard hoarder hoarders ' +
+    'hoarding hoardings hoards hoarse hoeing hoers hoggish hoist hoisting hoists hokes hoking homey ' +
+    'homeys hones honing hoofing hoofs hooting hoots hoover hoovering hoovers hopping horas hoses hosing ' +
+    'hostel hosteling hostels hotpot hotpots hugging hunger hungering hungers hyperlink hyperlinking ' +
+    'hyperlinks immobilizer immobilizers immoral impute imputes imputing inane incest inert inferior ' +
+    'inferiors infest infesting infests ingest ingesting ingests intestate inure inures inuring invitee ' +
+    'invitees irking jades jading jammier jarring jelling jells jokey jowls joying judgment judgments ' +
+    'jumble jumbles jumbling keeling keels kelvin kelvins ketone ketones kikes kines knits knitting krill ' +
+    'laddies lades lading ladings lager lagers lamas lames laming lancer lancers larch larches larder ' +
+    'larders larding lards lardy laser lasers lather lathering lathers latrine latrines latter laves ' +
+    'laving laxer lazes lazier lazing learner learners leaser leasers leaver leavers leering leers lefter ' +
+    'lemon lemons levier leviers lewder lexis liege lieges liens lifer lifers liker lilting lilts limes ' +
+    'limier liming lineman lings liter liters livable loafer loafers loafing loafs lobes locket lockets ' +
+    'locos loins lolcat lolcats loner loners looming looms lopes loping lopping loris loser losers ' +
+    'lounger loungers louring lours louse louses lousing louver louvers lunch lunches lunching lutes ' +
+    'lyres maces macing maiming maims mamas manga manger mangers manky manna manta mantas mantes marge ' +
+    'margin margins marlin marlins marrieds maser masers masker maskers massif massifs mates mating ' +
+    'matins matrices mauling mauls mayst meanies meany medial medication medications melding melds ' +
+    'mercies mercy methane metier metiers mewling mewls miens milking milks mince minces mincing minis ' +
+    'minks minster minsters minuet minuets minxes mires miring misdeeds mistier miter mitering miters ' +
+    'mixer mixers moaning moans moats mobster mobsters modalities moiling moils moire moist moister ' +
+    'molting molts monkey monkeying monkeys monks moods moron morons morose mosey moseying moseys moshes ' +
+    'motes motif motifs motto mottoes moues mourn mourning mourns mover movers mowing muddier muses ' +
+    'musing musings muter neaps neater neatest nether newts nickle nickles niffy nippier noose nosher ' +
+    'noshers noshes noshing notch notches notching nudes oaring odder offend offending offends orate ' +
+    'orates orating ounce ounces ouster ousters outdid outfight outfighting outfights overate overbear ' +
+    'overbearing overbears overplay overplaying overplays overrate overrates overrating pacer pacers ' +
+    'pacier packet packets pager pagers pails palate palates paler palmier palsies palsy palsying pampas ' +
+    'pamper pampering pampers panes pantos parch parches parching parities parka parkour parole paroles ' +
+    'paroling parries parry parrying parson parsons pasta pates patron patrons patties patty paunch ' +
+    'paunches pauper paupers paves paving pavings payable pealing peals peeking peeks peeling peelings ' +
+    'peels peeping peeps pence peptic peptics petty pewee pewees phage phages phials phrase phrases ' +
+    'phrasing phrasings piazza piazzas piing piker pikers pikes piking pilaster pilasters pints piper ' +
+    'pipers pitting plaice plaid plaids plaint plaints planer planers planet pleat pleating pleats pliant ' +
+    'pliers plopping plops ploys plump plumper plumping plumps plunder plundering plunders plunk plunking ' +
+    'plunks poets pointier poising ponce ponces poncing ponder pondering ponders pones poofs pooing ' +
+    'poplar poplars poppa poppet poppets pores poring portiere portieres poser posers posies potter ' +
+    'pottering potters pouffe pouffes pounce pounces pouncing pouring pourings pours pouting pouts poxes ' +
+    'prate prater praters prates prating prats prawn prawning prawns predicable prefect prefects preform ' +
+    'preforming preforms premix premixes premixing prevision previsions pricker prickers pride prides ' +
+    'priding prier priers prigs primp primping primps prion prions prism privier priviest profane ' +
+    'profanes profaning prong prongs prosper prospering prospers protean psalm psalms pubic pules puling ' +
+    'pulping pulps pulse pulses pulsing purser pursers puttying pwning pyres quire quires quirt quirts ' +
+    'quoit quoiting quoits quota rabid racier radon ragas raider raiders rakes raking rangier ransom ' +
+    'ransoming ransoms ranter ranters raper rapers rapid rapids rapine raster rater raters ratter ratters ' +
+    'raver ravers raves raving ravings readier reaming reams recon recons rector rectors recuse recuses ' +
+    'recusing redact redacting redactor redactors redacts redcap redcaps redlining redye redyes reedy ' +
+    'reefer reefers reeking reeks reeve reeving refection reflate reflates reflating reflation reflations ' +
+    'refract refracting refracts regal regaling reline relines relining renal repel repels requite ' +
+    'requites requiting reseal resits retain retaining retains retard retarding retards revel reveling ' +
+    'revelings revels reverence reverences reverencing ricer ricers rices ricing rifer riffle riles ' +
+    'riling rinsing riser risers rives rivet riveting rivets riviera rivieras riving roans roarer roarers ' +
+    'roaster roasters rocker rockers roger rogering rogers roister roistering roisters roods rooter ' +
+    'rooters rotund rouse roust roves roving rubes ruble rubles rugby ruing rumple rumples rumpling ' +
+    'runnier ruses sable sables sabra sabras sachem sachems sacking sackings sacks sacra sades safer ' +
+    'sagas sager sages sallow sallower salver salvers saner sapper sappers saran sashes satay sates satin ' +
+    'sating satire satires satrap satraps saucier scabbing scabs scads scald scandal scandals scats ' +
+    'scatting schema scion scions scoffing scone scones scour scouring scours scraper scrapers screeds ' +
+    'scumming scums scurf seaweeds sedate sedates sedating seeder seeders seeding seeds seedy seeking ' +
+    'seeks seeping seeps seers seethe seethes seething seine seines seining seizes seizing selves semen ' +
+    'semis sentient sepal sepals sewing shadier shalt shandies shandy sharer sharers shave shaver shavers ' +
+    'shaves shaving shavings shear shearing shears sheen sheer sheering sheers sheller shies shiftier ' +
+    'shingle shingles shingling shirr shirrs shogun shoguns shone shook showier shrift shtick shticks ' +
+    'shuck shucking shucks shunning shuns shutout shutouts shyster shysters sickies sifter sifters ' +
+    'sifting sifts sills silting silts simmer simmering simmers sines singer singers sires siring sises ' +
+    'sitar sitars sixties sixty sizable skein skeins skewer skewering skewers skidding skids skimming ' +
+    'skims skits skuas skulk skulking skulks slain slake slakes slaking slapping slaps slave slaver ' +
+    'slavering slavers slaves slaving slice slicer slicers slices slicing slick slicking slicks slier ' +
+    'slink slinking slinks slits slitting sliver slivering slivers sloes slogging slogs slumming slums ' +
+    'slunk slurring slurs smack smacking smacks smear smearing smears smell smelling smells smogs smother ' +
+    'smothering smothers smugger smuggest smurf smurfs snail snailing snails snappier snare snares ' +
+    'snaring snark snarks sneakier snick snicking snicks snide snifter snifters snits snogging snogs ' +
+    'snoot snoots snore snores snoring snort snorter snorters snorting snorts snots snuggest snugging ' +
+    'snuggle snuggles snuggling snugs socking socks sodas soigne soiling soils solar solder soldering ' +
+    'solders soles solider soling sonar sonars sooth soothe soother soothers soothes soothing soppy sores ' +
+    'sorta sorter sorters sough soughing soughs souks souping soups sower sowers sowing spake spamming ' +
+    'spams spatter spattering spatters spavin spaying spays speedier speller spellers spewer spewers ' +
+    'spiffing spline splines spool spooling spools spoon spooning spoons sprain spraining sprains sprat ' +
+    'sprats spume spumes spuming spunk spunks spurring spurs squad squads squall squalling squalls staid ' +
+    'stalk stalking stalkings stalks stance stances staple staples stapling starer starers stark stater ' +
+    'stdio steak steaks steamer steamers steeds steep steeping steeps stein steins stent stents stets ' +
+    'stetting stimulate stimulates stimulating stimulation stink stinking stinks stoat stoats stoke ' +
+    'stokes stoking stolid stonier stork storks strati stratus stray straying strays strep strop ' +
+    'stropping strops strove stung sturdy sturgeon sturgeons suave suaver suede supine supper suppers ' +
+    'suppler swabbing swabs swagging swags swanning swans swear swearing swears swede swedes sweller ' +
+    'swigs swoon swooning swoons tabla tacker tackers taint tainting taints talker talkers talkies talky ' +
+    'tallier talliers tames taming taxes taxing teaks tease teases teasing teats teeing teeming teems ' +
+    'tench tenet terns terrapin terrapins terrine terrines terror thees thereat therm therms thickset ' +
+    'thirties thirty thorax thoraxes thorn thorns thorough thrash thrashes thrashing thrashings threw ' +
+    'thrust thrusting thrusts thugs tickler ticklers tilde tildes tiler tilers timbre timbres tines tinge ' +
+    'tingeing tinges tinging tings tinniest tippling tirade tirades titan titans titch titches tittle ' +
+    'toadies toady toadying toast toasting toasts toiler toilers tokes toking tolling tolls tonnes ' +
+    'tootsies topic topical topics torso torsos totes toting totter tottering totters touting touts ' +
+    'tracer tracers trance transmit transmits transmitting triad triads tribal trier triers trike trikes ' +
+    'trill trilling trills trios tripos trons trough troughs trowel troweling trowels trowing trows troys ' +
+    'trucker truckers truest trugs tryst trysting trysts tubas tuber tubers tufting tufts tugging turds ' +
+    'turnkey turnkeys tusks twain tweeds twill twixt umber underflow unerring unfit unfits unfitting ' +
+    'unison unlit unshakable uptight usher ushering ushers vales valid vamping vamps vapor vapors varlet ' +
+    'varlets varnish varnishes varnishing velar verge verges verging verifies versification verso vetoes ' +
+    'vetoing vials viking vikings viler viola violas vireo vireos wader waders wafer wafers wafting wafts ' +
+    'wages waging waifs wailing wails waist waists waken wakening wakens wales waling walkaway walkaways ' +
+    'walleye walleyes waltzer waltzers wanker wankers wanking wanks warming warms washier waster wasters ' +
+    'waver wavering wavers wavier weaning weans wearying weasel weaseling weasels wedding weddings weest ' +
+    'wench wenches wharves wheal wheals wheelies whine whines whinge whingeing whinges whinging whining ' +
+    'whirring whirs whisker whiskers whomever whopping whops wield wielding wields wight wights wildest ' +
+    'winder winders windrow windrows winker winkers winking winks wiper wipers wires wiring wiser wises ' +
+    'wisest wising witting wives wiving woken wolds wolves woodmen woofing woofs wordy worming worms ' +
+    'wounder wreak wreaking wreaks wreath wreathe wreathes wreathing wreaths wright wrights wring ' +
+    'wringing wrings writhe writhes writhing wroth xerox xterm yelping yelps ');
   // One letter apart: a key pressed next to the right one, a letter doubled,
   // dropped or swapped with its neighbour. Not "skill" for "still".
   var KEY_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
@@ -1379,8 +1658,11 @@
       // A typo: nothing matched the word or its start; try the nearest
       // spellings of a word of five letters or more.
       t.typo = null;
-      if (!exact && !t.phrase && !alts.some(function (a) { return a.how === 'prefix' || a.how === 'synonym'; }) && t.surface.length >= 5 && !/\d/.test(t.surface) && !READS_AS_ENGLISH.test(t.surface)) {
-        var max = t.surface.length >= 8 && !ENGLISH_SLIP_ONLY.test(t.surface) ? 2 : 1, best = max + 1, found = [];
+      if (!exact && !t.phrase && !alts.some(function (a) { return a.how === 'prefix' || a.how === 'synonym'; }) && t.surface.length >= 5 && !/\d/.test(t.surface) && !READS_AS_ENGLISH.test(t.surface) && !ENGLISH[t.surface]) {
+        // One slip only: every correction readers needed in the banks is one
+        // edit away, and two-edit fixes turned real words into others
+        // (blackjack → backpack).
+        var max = 1, best = max + 1, found = [];
         for (var x = 0; x < IX.vocab.length; x++) {
           var c2 = IX.vocab[x];
           if (Math.abs(c2.length - t.stem.length) > max || /\d/.test(c2)) continue;
@@ -1425,7 +1707,7 @@
     if (!nT) return empty;
 
     // Best contribution of each term to each document, and how it matched.
-    var best = [], how = [], impTotal = 0;
+    var best = [], how = [], stemOf = [], impTotal = 0;
     // A group word ("full cheat list"): the words beside it that change
     // nothing count for nothing, so the group's own entry is not dropped
     // for want of "full".
@@ -1449,15 +1731,15 @@
       }
     }
     T.forEach(function (t, ti) {
-      var b = new Float32Array(N), h = new Array(N);
+      var b = new Float32Array(N), h = new Array(N), from = new Array(N);
       t.alts.forEach(function (a) {
         var p = IX.post.get(a.s), wIdf = a.w;
         for (var k = 0; k < p.length; k += 2) {
           var v = wIdf * p[k + 1];
-          if (v > b[p[k]]) { b[p[k]] = v; h[p[k]] = a.how; }
+          if (v > b[p[k]]) { b[p[k]] = v; h[p[k]] = a.how; from[p[k]] = a.s; }
         }
       });
-      best.push(b); how.push(h);
+      best.push(b); how.push(h); stemOf.push(from);
       t.cover = FILLER[t.surface] || fill[t.stem] ? 0 : t.imp;
       impTotal += t.cover;
     });
@@ -1476,6 +1758,9 @@
         if (v > 0) { sum += v; cov += T[ti].cover; matched.push(ti); vias[ti] = how[ti][d]; }
       }
       if (!matched.length) continue;
+      // Matched only through the note's asks (its reader phrasings): the
+      // page must not show or count it when it is held (round seven).
+      var asked = !!doc.askOnly && matched.every(function (x) { return doc.askOnly.has(stemOf[x][d]); });
       cov = impTotal ? cov / impTotal : 1;
       var score = sum * (0.15 + 0.85 * cov * cov);
       // Words side by side in the document as in the query.
@@ -1545,13 +1830,56 @@
         score *= 0.6;
       }
       if (cov > maxCov) maxCov = cov;
-      scored.push({ kind: doc.kind, key: doc.key, score: score, cov: cov, matched: matched, via: vias, exact: exactName, named: named });
+      scored.push({ kind: doc.kind, key: doc.key, score: score, cov: cov, matched: matched, via: vias, exact: exactName, named: named, asked: asked || undefined });
     }
+
+    var scoredBy = {};
+    scored.forEach(function (h) { if (h.kind === 'page' || h.kind === 'checklist') scoredBy[h.kind + ' ' + h.key] = h; });
 
     // Keep what covers a fair share of the best coverage reached.
     var floor = maxCov * COVER_FLOOR;
     var hits = scored.filter(function (h) { return h.cov >= floor - 1e-9; });
     hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
+    // A page that gathers notes (Stuck by symptom, Game updates, a
+    // checklist) is offered with the best of them: when one of the first
+    // CONTAINER_TOP notes is on it and its own words answer part of the
+    // question, it ranks just below that note. Only notes every reader may
+    // open (grade 0) lift a page, so a page result never stands for a note
+    // the reader cannot see.
+    if (CONTAINER) {
+      var topNotes = [];
+      for (var hi = 0; hi < hits.length && topNotes.length < CONTAINER_TOP; hi++) {
+        if (hits[hi].kind === 'claim') topNotes.push(hits[hi]);
+      }
+      var lifted = false;
+      topNotes.forEach(function (nh) {
+        var c = claimByKey.get(nh.key);
+        if (!c || (c.spoiler || 0)) return;
+        containersOf(c.key).forEach(function (ck) {
+          var own = scoredBy[ck];
+          if (!own || own.score >= nh.score * CONTAINER) return;
+          own.score = nh.score * CONTAINER;
+          own.holds = c.key;
+          if (hits.indexOf(own) < 0) hits.push(own);
+          lifted = true;
+        });
+      });
+      // A page that answers a kind of question (its `answers`) is offered
+      // just below the best result when the question is of that kind:
+      // "did the update change X" offers Game updates.
+      if (upd && hits.length) {
+        pageList().forEach(function (pg) {
+          if (pg.answers !== 'update') return;
+          var own = scoredBy['page ' + pg.key] || { kind: 'page', key: pg.key, score: 0, cov: 0, matched: [], via: {} };
+          var want = hits[0].score * CONTAINER;
+          if (own.score >= want) return;
+          own.score = want;
+          if (hits.indexOf(own) < 0) hits.push(own);
+          lifted = true;
+        });
+      }
+      if (lifted) hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
+    }
     hits.forEach(function (h) { h.score = Math.round(h.score * 100) / 100; });
 
     // A question about a place: the place first, what is linked to it next.
@@ -1830,6 +2158,11 @@
   var GROUP_FILL = true;
   // How much an entry the question names in full lifts itself (1 turns it off).
   var NAMED_BOOST = 2.5;
+  // A note's asks (reader phrasings) weigh this much; its text weighs 3.
+  var ASK_WEIGHT = 2.5;
+  // A page or checklist holding one of the first CONTAINER_TOP notes ranks
+  // at CONTAINER times that note's score (0 turns it off).
+  var CONTAINER = 0.9, CONTAINER_TOP = 3;
   // An entry asked for by its kind and what it is ("the trophy for 100%
   // completion", "the mission where you rob the bank"): the reader does not
   // know its name, so it is not cut for a name that shares no word with the
@@ -2043,6 +2376,9 @@
     search: search,
     query: query,
     warmSearch: warmSearch,
+    searchPage: searchPage,
+    page: page,
+    pages: pageList,
     mentions: mentions,
     vocabTrace: vocabTrace
   };

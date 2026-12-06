@@ -26,6 +26,9 @@
  *                       own: each question's own position (default)
  *                       std: all four standard positions
  *   --no-write          print the summary only
+ *   --no-page-hits      count a guide, checklist or page result only when its
+ *                       own key is expected (by default it also counts when
+ *                       an expected note is on it and open to the reader)
  *   --help, -h          print this and stop; writes nothing
  *   --floor <pct>       exit 1 when the main-phrasing pass rate is below pct
  *   --variant-floor <pct>  the same for variants
@@ -470,6 +473,12 @@ function seen(hit) {
     const v = vis.item({ spoiler: cl.spoiler || 0, chapterTo: cl.chapterTo == null ? null : cl.chapterTo });
     return v.open ? { shown: true, text: red(cl.title) } : { shown: false, reason: v.reason, text: '' };
   }
+  if (hit.kind === 'page') {
+    // A page (Stuck by symptom, Patches): open to every reader.
+    const p = store.page ? store.page(hit.key) : null;
+    if (!p) return { shown: false, reason: 'missing', text: '' };
+    return { shown: true, text: '[page] ' + p.title };
+  }
   if (hit.kind === 'source') {
     const s = store.source(hit.key);
     if (!s) return { shown: false, reason: 'missing', text: '' };
@@ -641,7 +650,8 @@ function runSearch(q) {
   if (typeof store.query === 'function') {
     const r = store.query(q, { chapter: profile.chapterNow ? profile.chapterNow() : null });
     const ms = now() - t0;
-    hits = pageOrder(r);
+    // As the page does: a held note found only through its asks is dropped.
+    hits = pageOrder(Object.assign({}, r, { hits: r.hits.filter((h) => !(h.asked && h.kind === 'claim' && !vis.claim(store.claim(h.key)).open)) }));
     meta = {
       mode: r.mode || null, missing: r.missing || [], corrected: r.corrected || [], expanded: r.expanded || [], ignored: r.ignored || [],
       group: r.group ? { term: r.group.term, label: r.group.label, members: r.group.keys.length } : null, place: r.place || null
@@ -674,6 +684,32 @@ function pageOrder(r) {
   return out.concat(r.hits.filter((h) => !inGroup.has(h.kind + ' ' + h.key) && out.indexOf(h) < 0));
 }
 
+// The notes a page result lists: a guide's blocks, a checklist's lines, a
+// registered page's notes. With page hits on (the default; --no-page-hits
+// turns it off), a page counts as the answer when an expected note is on it
+// and open to this reader (agreed with the overseer, round seven).
+const PAGE_HITS = !has('--no-page-hits');
+function notesOn(hit) {
+  if (hit.kind === 'guide') {
+    const g = store.guide(hit.key);
+    return g ? [].concat(...g.sections.map((s) => s.blocks.map((b) => b.claim).filter(Boolean))) : [];
+  }
+  if (hit.kind === 'checklist') {
+    const cl = store.checklist ? store.checklist(hit.key) : null;
+    return cl ? (cl.items || []).map((it) => it.claim).filter(Boolean) : [];
+  }
+  if (hit.kind === 'page') {
+    const p = store.page ? store.page(hit.key) : null;
+    return p ? (typeof p.claims === 'function' ? p.claims() : p.claims || []) : [];
+  }
+  return [];
+}
+function pageHolds(hit, expect) {
+  if (!PAGE_HITS || ['guide', 'checklist', 'page'].indexOf(hit.kind) < 0) return false;
+  const want = new Set(expect);
+  return notesOn(hit).some((k) => { if (!want.has(k)) return false; const c = store.claim(k); return !!(c && vis.claim(c).open); });
+}
+
 function classify(q, hits) {
   const expect = Array.isArray(q.expect) ? q.expect : (q.expect ? [q.expect] : []);
   const rows = [];
@@ -684,13 +720,14 @@ function classify(q, hits) {
     if (s.shown) { visibleRank++; anyShown = true; }
     // 'group:<label>' accepts any member of that group shown as the list.
     const isExpected = expect.some((k) => k === h.key || (h.group && k === 'group:' + h.group) ||
-      (k.indexOf('*') >= 0 && new RegExp('^' + k.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$').test(h.key)));
+      (k.indexOf('*') >= 0 && new RegExp('^' + k.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$').test(h.key))) ||
+      (s.shown && pageHolds(h, expect));
     if (isExpected && s.shown && firstVisible === null) firstVisible = visibleRank;
     if (isExpected && !s.shown) anyVeiledExpected = true;
     if (i < 10) {
       rows.push({
         rank: i + 1, visibleRank: s.shown ? visibleRank : null, kind: h.kind, key: h.key,
-        score: Math.round((h.score || 0) * 10) / 10, shown: s.shown, reason: s.reason || null,
+        score: Math.round((h.score || 0) * 10) / 10, cov: typeof h.cov === 'number' ? Math.round(h.cov * 100) / 100 : null, shown: s.shown, reason: s.reason || null,
         partial: s.partial || false, text: s.shown ? s.text : (s.reason ? '[held back: ' + s.reason + ']' : ''),
         expected: isExpected
       });

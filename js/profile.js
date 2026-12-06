@@ -265,6 +265,15 @@
     var o = store.storyOrder(e);
     if (o !== null) return o <= bookmarkOrder();
     if (e.type === 'chapter') return chapterNow() > (e.sub.number || e.chapter || 99);
+    // A missable entry graded for the event that closes it ("the Chapter 1
+    // checking balance is lost at Tourist Trap") is passed once the reader
+    // has played past that story mission (round seven). Grade 3 waits for
+    // the end, as everything graded 3 does.
+    var m = e.missable, cut = m && m.cutoff ? store.entity(m.cutoff) : null;
+    if (cut && cut !== e && (e.spoiler || 0) <= 2) {
+      var co = store.storyOrder(cut);
+      if (co !== null) return co <= bookmarkOrder();
+    }
     return false;
   }
 
@@ -275,11 +284,22 @@
   // reader has to be able to recognise it to act on the warning.
   var STORY_TYPES = { mission: 1, chapter: 1 };
 
+  //
+  // A side or stranger mission is not a story beat (D-045, Judge A's finding
+  // 4): a reader at limit 1 has agreed to know that optional things lie ahead
+  // and what they are called, so its own grade stands. Only kinds the data
+  // marks side or stranger, outside the story order; 'optional' errands sit
+  // inside the story's chapters and are held as story until the data tells
+  // them apart. A grade 2 of its own is unchanged, and so is the horizon.
+  function sideStrand(e) {
+    return e.type === 'mission' && (e.sub.kind === 'side' || e.sub.kind === 'stranger') && store.storyOrder(e) === null;
+  }
+
   function effectiveSpoiler(e) {
     var g = e.spoiler || 0;
     if (state.stage === 'finished') return g;
     var ch = chapterOf(e);
-    if (STORY_TYPES[e.type] && ch && ch > chapterNow()) return Math.max(g, 2);
+    if (STORY_TYPES[e.type] && ch && ch > chapterNow() && !sideStrand(e)) return Math.max(g, 2);
     if (e.type === 'mission' && e.sub.isPointOfNoReturn && ch === chapterNow()) return 0;
     return g;
   }

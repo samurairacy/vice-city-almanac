@@ -1,0 +1,418 @@
+{
+ "run": {
+  "key": "run-2026-12-07-systems-vehicles-community-2",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "arsenal",
+   "community",
+   "economy",
+   "meta-tech",
+   "story-structure",
+   "vehicles-travel"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "meta-tech.no-update-since-930",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. The relay found no update, hotfix or background patch after 30 Nov; a community issues list edited 6 Dec still gives 1.0.3.0."
+  },
+  {
+   "claim": "economy.stash-dupe-survived-930",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: a 5 Dec method thread (+134) still shows the duplicate working, up to a limit."
+  },
+  {
+   "claim": "community.exploit-stash-bag-crouch-dupe",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held: still reported working on 5 Dec."
+  },
+  {
+   "claim": "community.weather-stuck-clear",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held: after the 30 Nov update players on Series X, PS5 and PS5 Pro still report no rain."
+  },
+  {
+   "claim": "meta-tech.bug-weather-stuck",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Held as patched: the fix is listed; community.weather-stuck-clear records that players still miss rain."
+  },
+  {
+   "claim": "community.ps5-ce-108255-1-autosave-crash",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Revised: after 30 Nov the crash is also reported on loading an existing save, in a loop."
+  },
+  {
+   "claim": "story-structure.crash-loses-since-last-autosave",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised: players report crashes costing more than the stretch since the last autosave, and checkpoints that do not survive quitting."
+  },
+  {
+   "claim": "community.saves-will-not-load",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run, from relayed threads."
+  },
+  {
+   "claim": "story-structure.lost-save-recovery-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held: relayed threads add one Xbox recovery route and two closed support tickets."
+  },
+  {
+   "claim": "story-structure.story-call-not-arriving-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held: players say finishing a solo mission or answering pending notifications brought the call; sleeping or waiting alone did not."
+  },
+  {
+   "claim": "story-structure.skip-checkpoint-after-fail",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held: players confirm Skip Checkpoint after failing a section on purpose; the number of fails is not given."
+  },
+  {
+   "claim": "community.ch3-character-switch-softlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. Relay 24 found no new thread that the Missing Tourists lock persists; one player could not switch after the update without naming the cause."
+  },
+  {
+   "claim": "meta-tech.updates-no-aim-changes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: aim complaints after the update match those at launch; no before-and-after change shown."
+  },
+  {
+   "claim": "meta-tech.no-cross-save",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held: the only move reported is unofficial, with conversion software on a jailbroken PS5; no Rockstar statement."
+  },
+  {
+   "claim": "story-structure.endings-count-be",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No thread found by the relay on 7 Dec. No first-hand ending thread; the dispute stays open."
+  },
+  {
+   "claim": "story-structure.endings-count-pp",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No thread found by the relay on 7 Dec. No first-hand ending thread; the dispute stays open."
+  },
+  {
+   "claim": "story-structure.finale-count-gtabase",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No thread found by the relay on 7 Dec. No first-hand ending thread; the dispute stays open."
+  },
+  {
+   "claim": "story-structure.finale-count-insider",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No thread found by the relay on 7 Dec. No first-hand ending thread; the dispute stays open."
+  },
+  {
+   "claim": "story-structure.endings-table-be",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No thread found by the relay on 7 Dec. No first-hand ending thread; the dispute stays open."
+  },
+  {
+   "claim": "story-structure.endings-table-gb",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No thread found by the relay on 7 Dec. No first-hand ending thread; the dispute stays open."
+  },
+  {
+   "claim": "story-structure.endings-table-pp",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No thread found by the relay on 7 Dec. No first-hand ending thread; the dispute stays open."
+  },
+  {
+   "claim": "community.melee-baton-player-pick",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run, from relayed threads."
+  },
+  {
+   "claim": "vehicles-travel.penumbra-ff-vespucci-garage",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: players confirm the empty garage; one says it filled on a return visit without quitting."
+  },
+  {
+   "claim": "vehicles-travel.elegy-skyline-gellhorn-raceway",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: players call the '90 Elegy the game's R32 Skyline GT-R; one sees it in southern Vice City traffic."
+  },
+  {
+   "claim": "story-structure.ch3-yago-car-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: players kept the car; one wrecked it on the way to register it and lost it."
+  },
+  {
+   "claim": "vehicles-travel.unregistered-cars-are-lost",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. One player kept a late Chapter 2 mission car by garaging it as soon as a garage came (a lead)."
+  },
+  {
+   "claim": "vehicles-travel.getaway-car-picks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held: one player thread (+58) also picks the camouflage Kamacho, with nine alternatives."
+  },
+  {
+   "claim": "vehicles-travel.lustrous-toros-casanova-garage",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "No thread found by the relay on 7 Dec."
+  },
+  {
+   "claim": "arsenal.couch-potato-worth-it",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "No thread found by the relay on 7 Dec."
+  },
+  {
+   "claim": "vehicles-travel.missable-cars-overview",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "No thread found by the relay on 7 Dec."
+  },
+  {
+   "claim": "vehicles-travel.missable-cars-chapter-3",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "No thread found by the relay on 7 Dec."
+  },
+  {
+   "claim": "vehicles-travel.ganado-back-after-story",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "No thread found by the relay on 7 Dec."
+  },
+  {
+   "claim": "vehicles-travel.missable-cars-chapter-4",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "No thread found by the relay on 7 Dec. One player who failed the Mamba GT job could not get the car back after the story; that is a failed job, not a chapter cut-off."
+  },
+  {
+   "claim": "community.hideout-vehicle-abandoned-recovered",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "anecdotal",
+   "note": "Weakened into a dispute: one player saw a registered Standout and a sold one come back; others say sold or registered ones do not. One more player says a Caracara lost in a police chase was back two robberies later."
+  },
+  {
+   "claim": "community.secret-cars-respawn",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "anecdotal",
+   "note": "Weakened into a dispute: some players say sold or registered vehicles do not come back."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://chatgpt.com/c/6b159826-5e98-83ec-b75f-30539d8799a5",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b1598a1-308c-83ec-91c2-2ab80be671a3",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b159952-696c-83ec-93e3-ec58e3045005",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y81fs5/is_no_one_going_to_talk_about_how_you_cant_keep_a/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0yicb/how_to_get_paul_walkers_car_in_gta_6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ydfzza/the_90s_elegy_should_be_a_giga_rare_car_not_one/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y9h08l/is_it_crazy_the_character_i_care_for_the_most_in/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_News/comments/1y8un2r/gta_6_best_getaway_car/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y2feu4/what_are_you_guys_doing_with_standout_vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y4nlj4/are_the_standout_vehicles_in_the_menu_permanently/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y5c51r/gang_robberies_reset_timer/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y2ojte/anyone_else_got_stuck_after_this_story_mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6dpi1/why_wont_this_phone_call_trigger/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/RockstarSupport/comments/1y8kbxn/gta_6_ps5_cant_load_any_saves_could_not_load/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/XboxSupport/comments/1y6c9if/i_may_have_found_a_fix_for_gta_vi_launch_crashes/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y9sngq/gta_6_keeps_losing_my_story_mode_progress_on_ps5/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PS5HelpSupport/comments/1y93wt0/extremely_disappointed_with_playstation_and/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/xcloud/comments/1y07yja/does_gta_6_keep_mission_checkpoints_after_you/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y07xqz/is_the_autosave_for_gta6_broken/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ye20xy/trying_to_go_for_0_kill_stat_is_impossible/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ydnvqv/rockstar_cooked_with_the_accessibility_settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y2vcq5/gta_6_common_issues_fixes/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/gtaglitches/comments/1ydd1cg/gta_6alright_heres_my_super_optimised_no/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9v2ao/full_patch_notes_title_update_930087001/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PS5HelpSupport/comments/1yc4h92/gta_vi_crashing_with_ce1082551_in_my_case_it_was/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}

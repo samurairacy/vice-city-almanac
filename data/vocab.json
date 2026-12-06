@@ -186,7 +186,15 @@
     "Game Checklists": 4,
     "ConquestCapped": 4,
     "iTechPost": 4,
-    "TechWiser": 4
+    "TechWiser": 4,
+    "PlayStation Store": 1,
+    "SmartWorld": 4,
+    "gta6bugs": 4,
+    "BoostBase": 4,
+    "gta6heists": 4,
+    "IGGM": 4,
+    "Hold to Reset": 4,
+    "Thumb Wars": 4
   },
   "publisher_tier_conflicts": {
     "_about": "Publishers two agents tiered differently on 2026-12-06. Settled by DECISIONS.md D-024: publisher_tier holds the ruling and tools/migrate_v2.py aligned the source rows to it.",
@@ -288,6 +296,14 @@
     },
     {
       "code": "price_gold",
+      "label": "With BuckMe Gold",
+      "entity_type": "location",
+      "value_type": "number",
+      "unit": "$",
+      "note": "The purchase price for BuckMe Gold members, where it differs from the standard price."
+    },
+    {
+      "code": "membership_gold",
       "label": "Gold membership",
       "entity_type": "location",
       "value_type": "number",
@@ -1061,6 +1077,34 @@
         "missing",
         "gone",
         "impound"
+      ],
+      "graffiti": [
+        "mural",
+        "art"
+      ],
+      "murals": [
+        "mural",
+        "art"
+      ],
+      "redo": [
+        "replay"
+      ],
+      "replay": [
+        "redo"
+      ],
+      "voices": [
+        "cast",
+        "voice",
+        "actor"
+      ],
+      "actors": [
+        "cast",
+        "actor"
+      ],
+      "cheapest": [
+        "cheap",
+        "cost",
+        "price"
       ]
     },
     "phrases": {
@@ -1230,6 +1274,100 @@
       ],
       "achievement list": [
         "trophy"
+      ],
+      "how long": [
+        "hours",
+        "minutes",
+        "length",
+        "duration",
+        "long"
+      ],
+      "worth it": [
+        "worth",
+        "pay",
+        "payout",
+        "profit",
+        "value"
+      ],
+      "waste of time": [
+        "worth",
+        "pay",
+        "payout",
+        "profit"
+      ],
+      "voice actor": [
+        "cast",
+        "voice",
+        "actor"
+      ],
+      "voice actors": [
+        "cast",
+        "voice",
+        "actor"
+      ],
+      "work out": [
+        "workout",
+        "gym",
+        "exercise"
+      ],
+      "working out": [
+        "workout",
+        "gym",
+        "exercise"
+      ],
+      "keep a car": [
+        "register",
+        "registration",
+        "garage"
+      ],
+      "keep cars": [
+        "register",
+        "registration",
+        "garage"
+      ],
+      "keep a vehicle": [
+        "register",
+        "registration",
+        "garage"
+      ],
+      "get them back": [
+        "recover",
+        "recoverable",
+        "return"
+      ],
+      "get it back": [
+        "recover",
+        "recoverable",
+        "return"
+      ],
+      "come back": [
+        "respawn",
+        "return",
+        "recover",
+        "returns"
+      ],
+      "comes back": [
+        "respawn",
+        "return",
+        "recover",
+        "returns"
+      ],
+      "to default": [
+        "restore",
+        "defaults",
+        "default"
+      ],
+      "default settings": [
+        "restore",
+        "defaults",
+        "settings"
+      ],
+      "cops off": [
+        "escape",
+        "evade",
+        "hidden",
+        "wanted",
+        "police"
       ]
     },
     "rewrites": {
@@ -1328,6 +1466,9 @@
       "why",
       "how",
       "hows",
+      "okay",
+      "ok",
+      "whos",
       "can",
       "could",
       "should",
@@ -1666,10 +1807,21 @@
         "label": "Guides",
         "type": "guide",
         "kind": null
+      },
+      "fence": {
+        "label": "Fences",
+        "type": "location",
+        "kind": "fence"
+      },
+      "fences": {
+        "label": "Fences",
+        "type": "location",
+        "kind": "fence"
       }
     }
   },
   "source_key_pin": {
+    "https://www.reddit.com/r/Trophies/comments/1ycjing/gta_6_100_completion_a_long_road_trophy_tips_best/": "reddit-gta-6-100-completion-a-long-road-trophy",
     "https://allthings.how/?p=365131": "allthings",
     "https://alcasthq.com/?p=87929": "alcasthq",
     "https://gamingbolt.com/?p=652305": "gamingbolt",

@@ -299,7 +299,11 @@
       "services": [
         "strength",
         "cardio"
-      ]
+      ],
+      "membership": {
+        "value": 250,
+        "claim": "progression.grand-majestic-cheapest"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/"
@@ -321,7 +325,11 @@
       "services": [
         "strength",
         "cardio"
-      ]
+      ],
+      "membership": {
+        "value": 450,
+        "claim": "world-activities.gyms-nine"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/"
@@ -361,7 +369,11 @@
       "services": [
         "strength",
         "cardio"
-      ]
+      ],
+      "membership": {
+        "value": 600,
+        "claim": "world-activities.gyms-nine"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/"
@@ -381,7 +393,11 @@
       "services": [
         "strength",
         "cardio"
-      ]
+      ],
+      "membership": {
+        "value": 600,
+        "claim": "world-activities.gyms-nine"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/"
@@ -401,7 +417,11 @@
       "services": [
         "strength",
         "cardio"
-      ]
+      ],
+      "membership": {
+        "value": 0,
+        "claim": "world-activities.gyms-nine"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/"
@@ -423,7 +443,11 @@
       "services": [
         "strength",
         "cardio"
-      ]
+      ],
+      "membership": {
+        "value": 1200,
+        "claim": "world-activities.gyms-nine"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/"
@@ -446,7 +470,11 @@
       "services": [
         "strength",
         "cardio"
-      ]
+      ],
+      "membership": {
+        "value": 1800,
+        "claim": "world-activities.gyms-nine"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/"
@@ -468,7 +496,11 @@
       "services": [
         "strength",
         "cardio"
-      ]
+      ],
+      "membership": {
+        "value": 950,
+        "claim": "world-activities.gyms-nine"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/"
@@ -2504,7 +2536,7 @@
       "missable": {
         "cutoff": "mission:the-cartel-heist",
         "recovery": "never",
-        "claim": "story-structure.ch3-transition-apartment",
+        "claim": "story-structure.ch4-old-apartment-closed",
         "stakes": "none",
         "replaceable_by": "A new home follows in Chapter 4.",
         "note": "Lost after Chapter 3 along with anything tied to it; solve its laptop puzzle first (see Vanessa's pink Growler)."
@@ -2969,7 +3001,7 @@
     "id": "location:nova-auto-junkyard",
     "type": "location",
     "name": "Nova Auto Junkyard",
-    "summary": "M7 junkyard compound in Hamlet, east of Layin' Ink; listed as M7 Compound in most indexes.",
+    "summary": "Junkyard compound in Hamlet, east of Layin' Ink, run by M7; listed as M7 Compound in most indexes.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [
@@ -3021,7 +3053,7 @@
     "id": "location:m7-weed-grow",
     "type": "location",
     "name": "M7 Weed Grow",
-    "summary": "M7 weed farm at Tallaloko in east Lummox County.",
+    "summary": "Weed farm at Tallaloko in east Lummox County, run by M7.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [
@@ -3595,7 +3627,7 @@
     "id": "location:southside-trap-house",
     "type": "location",
     "name": "Southside Trap House",
-    "summary": "PTT Youngin$ trap house in Southside beside the Xero car wash.",
+    "summary": "Trap house in Southside beside the Xero car wash, run by PTT Youngin$.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -4696,7 +4728,7 @@
       "kind": "shop",
       "services": [
         "weapons",
-        "ammunition",
+        "ammo",
         "body armour",
         "weapon locker"
       ]
@@ -7799,7 +7831,8 @@
       "region": "region:vice-dale-county",
       "kind": "shop",
       "services": [
-        "casual and street clothing"
+        "clothing",
+        "casual and street"
       ]
     },
     "sources": [
@@ -7822,7 +7855,8 @@
       "region": null,
       "kind": "shop",
       "services": [
-        "casual and street clothing"
+        "clothing",
+        "casual and street"
       ]
     },
     "sources": [
@@ -7842,7 +7876,8 @@
       "region": null,
       "kind": "shop",
       "services": [
-        "casual and street clothing"
+        "clothing",
+        "casual and street"
       ]
     },
     "sources": [
@@ -7862,7 +7897,8 @@
       "region": null,
       "kind": "shop",
       "services": [
-        "sportswear clothing"
+        "clothing",
+        "sportswear"
       ]
     },
     "sources": [
@@ -7882,7 +7918,8 @@
       "region": "region:vice-dale-county",
       "kind": "shop",
       "services": [
-        "sportswear clothing"
+        "clothing",
+        "sportswear"
       ]
     },
     "sources": [
@@ -7902,7 +7939,8 @@
       "region": null,
       "kind": "shop",
       "services": [
-        "formal clothing"
+        "clothing",
+        "formal"
       ]
     },
     "sources": [
@@ -7922,7 +7960,8 @@
       "region": null,
       "kind": "shop",
       "services": [
-        "formal clothing"
+        "clothing",
+        "formal"
       ]
     },
     "sources": [
@@ -7942,6 +7981,7 @@
       "region": null,
       "kind": "shop",
       "services": [
+        "clothing",
         "sneakers and sportswear accessories"
       ]
     },
@@ -7962,6 +8002,7 @@
       "region": null,
       "kind": "shop",
       "services": [
+        "clothing",
         "shoes"
       ]
     },
@@ -7982,6 +8023,7 @@
       "region": null,
       "kind": "shop",
       "services": [
+        "clothing",
         "discount shoes, boots and sandals"
       ]
     },
@@ -8740,6 +8782,7 @@
       "region": "region:key-lento",
       "kind": "shop",
       "services": [
+        "clothing",
         "shoes"
       ]
     },
@@ -8762,6 +8805,7 @@
       "region": "region:hamlet",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8784,6 +8828,7 @@
       "region": "region:downtown",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8806,6 +8851,7 @@
       "region": "region:downtown",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8828,6 +8874,7 @@
       "region": "region:little-cuba",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8850,6 +8897,7 @@
       "region": "region:crosstown",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8872,6 +8920,7 @@
       "region": "region:crosstown",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8894,6 +8943,7 @@
       "region": "region:la-perle",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8916,6 +8966,7 @@
       "region": "region:ocean-beach",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8938,6 +8989,7 @@
       "region": "region:ocean-beach",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8960,6 +9012,7 @@
       "region": "region:ocean-beach",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -8982,6 +9035,7 @@
       "region": "region:ocean-beach",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -9004,6 +9058,7 @@
       "region": "region:belville",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -9026,6 +9081,7 @@
       "region": "region:port-gellhorn",
       "kind": "shop",
       "services": [
+        "electronics",
         "headphones",
         "earbuds",
         "phone cases"
@@ -9711,7 +9767,7 @@
     "type": "activity",
     "name": "UFO house",
     "summary": "A house in west Ambrosia with a home-made shuttle on the roof, where a UFO flies past at night.",
-    "spoiler": 2,
+    "spoiler": 1,
     "chapter": null,
     "aliases": [
       "UFO house easter egg"

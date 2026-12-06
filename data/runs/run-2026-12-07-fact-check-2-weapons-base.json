@@ -1,0 +1,63 @@
+{
+ "run": {
+  "key": "run-2026-12-07-fact-check-2-weapons-base",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "meta-tech",
+   "story-structure"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "story-structure.endings-table-gb",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Fact-check 2: the page has four tower endings and four bridge endings; the note's own detail (item 4 is at the tower) agreed with the page. Count corrected; the conditions were right. Status unchanged (disputed)."
+  },
+  {
+   "claim": "meta-tech.no-cross-save",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Fact-check 2: the sources say only that nothing is confirmed or announced; the note stated as fact that saves do not move. Reworded to what they support. Status unchanged (anecdotal)."
+  },
+  {
+   "claim": "meta-tech.prelaunch-update-01-002-001",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Fact-check 2: 'no notes' and 'the game launched on that version' are not on MP1st's page. Dropped. Status unchanged (anecdotal)."
+  },
+  {
+   "claim": "story-structure.story-call-not-arriving-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Fact-check 2: GameRiv pairs the restart with going outside for five to ten minutes, and says nothing of a Story menu or of calls going to one character only. Text follows the page; the detail drops the one-character line. Status unchanged (anecdotal)."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://thedroidguy.com/gta-6-cloud-saves-transfer-another-console-1293245",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://mp1st.com/news/gta-6-update-1-002-001-released-homebrew-community-gains-ground-latest-ps5-firmware",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameriv.com/gta-6-valentina-not-calling-chapter-4-fix/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

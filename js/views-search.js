@@ -84,7 +84,7 @@
      ================================================================ */
 
   var SEARCH_KINDS = [
-    ['entity', 'Entries', 8], ['claim', 'Notes', 10], ['guide', 'Guides', 5], ['checklist', 'Checklists', 4],
+    ['entity', 'Entries', 8], ['claim', 'Notes', 10], ['guide', 'Guides', 5], ['checklist', 'Checklists', 4], ['page', 'Pages', 4],
     ['dispute', 'Disputes', 3], ['source', 'Sources', 6]
   ];
   var PAGE = 40;
@@ -119,6 +119,9 @@
     if (h.kind === 'claim') {
       o = s.claim(h.key); if (!o) return null;
       r = v.claim(o);
+      // Held, and found only through its asks: not shown, not counted, so an
+      // ask never tells more about a held note than its own words would.
+      if (!r.open && h.asked) return null;
       return { obj: o, open: !!r.open, partial: !r.open && !!r.action };
     }
     if (h.kind === 'entity') { o = s.entity(h.key); return o ? { obj: o, open: !!v.entity(o).open } : null; }
@@ -127,6 +130,8 @@
       o = s.checklist ? s.checklist(h.key) : null;
       return o ? { obj: o, open: !!v.item(asItem(o)).open } : null;
     }
+    // A page (Stuck by symptom, Patches): a hub every reader may open.
+    if (h.kind === 'page') { o = s.page ? s.page(h.key) : null; return o ? { obj: o, open: true } : null; }
     if (h.kind === 'source') { o = s.source(h.key); return o ? { obj: o, open: !!v.source(o).open } : null; }
     if (h.kind === 'dispute') {
       o = s.dispute(h.key); if (!o) return null;
@@ -185,6 +190,10 @@
       var ds = keys.map(s.dispute).filter(Boolean);
       body = ds.slice(0, n).map(function (d) { return u.disputeBlock(d); }).join('');
       if (single) more = moreControl(ds.length - n, 'n', n + PAGE, PAGE, ['more dispute', 'more disputes']);
+    } else if (kind === 'page') {
+      var pgs = keys.map(s.page).filter(Boolean);
+      body = pgs.slice(0, n).map(pageRow).join('');
+      if (single) more = moreControl(pgs.length - n, 'n', n + PAGE, PAGE, ['more page', 'more pages']);
     } else if (kind === 'guide' || kind === 'checklist') {
       // No vis rule exists for guides or checklists; each is graded as an item.
       var gheld = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
@@ -214,6 +223,19 @@
     return '<p class="muted search-hub">' + link(href('entity', e.key, { note: c.key }), esc('On ' + vis().name(e, { scope: scope }) + '’s page')) + '</p>';
   }
 
+  // A page as a result: its title, linking to its address, and how many
+  // notes it lists (a count only, so nothing held is named).
+  function pageRow(p) {
+    var n = (typeof p.claims === 'function' ? p.claims() : p.claims || []).length;
+    return '<a class="lrow" href="' + esc(VCA.href.apply(null, p.route)) + '">' +
+      '<span class="lrow-body"><span class="lrow-title">' + esc(p.title) + '</span>' +
+      (p.lede ? '<span class="lrow-sum">' + esc(p.lede) + '</span>' : '') +
+      // A stand-in (search's own copy of a page) may count differently from
+      // the page itself, so only a page that registered itself gives a count.
+      (p.standIn ? '' : '<span class="lrow-meta"><span>' + esc(plural(n, 'note')) + ' on this page</span></span>') + '</span>' +
+      ui().icon('chev', { cls: 'lrow-chev' }) + '</a>';
+  }
+
   function bestMatch(best, shownHits, r) {
     var u = ui(), s = store();
     if (!best) return { html: '', used: {} };
@@ -235,6 +257,8 @@
       }
     } else if (best.h.kind === 'guide') {
       body = u.guideRow(best.obj);
+    } else if (best.h.kind === 'page') {
+      body = pageRow(best.obj);
     } else if (best.h.kind === 'checklist') {
       body = u.checklistRow(best.obj);
     } else {
@@ -440,9 +464,16 @@
     });
 
     out += searchRemarks(r, shownHits, !!(grp && grp.shown));
-    if (readsAsProblem(q) && !tag) {
-      out += '<div class="cluster search-dest">' + stuckLink() + '</div>';
-    }
+    // A page among the first three results is offered above them ("did the
+    // update change X": Game updates; "mission won't start": that symptom on
+    // Stuck?). A specific Stuck? page stands in for the general link.
+    var offered = !tag && !kind ? shownHits.slice(0, 3).filter(function (x) { return x.h.kind === 'page' && x.open; }) : [];
+    var dest = offered.map(function (x) {
+      return u.btn(x.obj.title, { href: VCA.href.apply(null, x.obj.route), kind: 'ghost', icon: 'chev' });
+    });
+    var stuckOffered = offered.some(function (x) { return /^stuck:/.test(x.h.key); });
+    if (readsAsProblem(q) && !tag && !stuckOffered) dest.push(stuckLink());
+    if (dest.length) out += '<div class="cluster search-dest">' + dest.join('') + '</div>';
 
     if (!shownHits.length && !(grp && grp.shown)) {
       out += u.empty('held', 'Everything that matches is held back by your settings. Each group below says why.',
@@ -462,7 +493,7 @@
     var best = { html: '', used: {} };
     if ((!grp || r.group.afterBest) && !weakPage(r, shownHits, !!(grp && grp.shown))) {
       var lead = shownHits.filter(function (x) {
-        return x.open && x.h.kind !== 'source' && x.h.kind !== 'dispute' &&
+        return x.open && x.h.kind !== 'source' && x.h.kind !== 'dispute' && offered.indexOf(x) < 0 &&
           !(grp && (r.group.members || []).some(function (m) { return m.kind === x.h.kind && m.key === x.h.key; }));
       })[0] || null;
       best = bestMatch(lead, shownHits, r);
@@ -475,6 +506,7 @@
 
     var firstShown = {};
     views.forEach(function (x, i) { if ((x.open || x.partial) && firstShown[x.h.kind] === undefined) firstShown[x.h.kind] = i; });
+    offered.forEach(function (x) { best.used['page ' + x.h.key] = true; });
     var order = SEARCH_KINDS.map(function (k) { return k[0]; }).filter(function (k) {
       by[k] = by[k].filter(function (key) { return !best.used[k + ' ' + key]; });
       return by[k].length;

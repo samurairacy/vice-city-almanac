@@ -614,20 +614,20 @@
     vehicle: [
       { group: 'class', label: 'Class', get: function (e) { return e.sub.vehicleClass; }, table: 'vehicle_class' },
       { group: 'set', label: 'Standout set', get: function (e) { return setOfVehicle(e); } },
-      { group: 'tracker', label: 'Tracker', get: function (e) { return factValue(e, 'tracker'); } }
+      { group: 'tracker', fact: 'tracker', get: function (e) { return factValue(e, 'tracker'); } }
     ],
-    'collectible-set': [{ group: 'hundred', label: '100% checklist', get: function (e) { return onHundred(e) ? 'line' : 'no-line'; },
+    'collectible-set': [{ group: 'hundred', label: '100% checklist', get: onHundred,
       name: function (v) { return v === 'line' ? 'A line of its own' : 'Not a line of its own'; } }],
     control: [{ group: 'context', label: 'Context', get: function (e) { return e.sub.context; }, table: 'control_context' }],
     trophy: [{ group: 'grade', label: 'Grade', get: function (e) { return e.sub.grade; }, table: 'trophy_grade' }],
     location: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'location_kind' },
-      { group: 'slots', label: 'Vehicle slots', get: function (e) { return factValue(e, 'slots'); },
+      { group: 'slots', fact: 'slots', get: function (e) { return factValue(e, 'slots'); },
         name: function (v) { return plural(Number(v), 'slot'); } }],
     activity: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'activity_kind' }],
     gear: [{ group: 'category', label: 'Category', get: function (e) { return e.sub.category; }, table: 'gear_category' }],
     item: [{ group: 'category', label: 'Category', get: function (e) { return e.sub.category; }, table: 'item_category' }],
     media: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'media_kind' },
-      { group: 'format', label: 'Format', get: mediaFormat }],
+      { group: 'format', fact: 'format', get: mediaFormat }],
     cheat: [{ group: 'kind', label: 'Kind', get: cheatKind }],
     setting: [{ group: 'menu', label: 'Menu', get: settingSection }]
   };
@@ -646,7 +646,7 @@
         var n = base.filter(function (e) { return viaKind ? kindMatch(e, v) : String(d.get(e)) === String(v); }).length;
         return { value: v, label: d.name ? d.name(v) : d.table ? label(d.table, v) : v, count: n };
       }).filter(function (o) { return o.count || lc(q[d.group]) === lc(o.value); });
-      return { group: d.group, label: d.label, options: options };
+      return { group: d.group, label: d.fact ? factLabel(d.fact) : d.label, options: options };
     }).filter(function (g) { return g.options.length > 1 || q[g.group]; });
   }
 
@@ -1175,16 +1175,23 @@
     var out = u.note('warn', html);
 
     // Tickable when a checklist item covers this entry.
+    // Only lists the guide rule lets the reader see (ui.splitGuides); a held
+    // list is counted in a veil, never named or linked.
+    var scope = sid('e', e.key) + ':check';
+    var lists = u.splitGuides(s.checklists().filter(function (cl) {
+      return cl.items.some(function (it) { return it.entity === e.key; });
+    }), { scope: scope });
     var items = [];
-    s.checklists().forEach(function (cl) {
+    lists.shown.forEach(function (cl) {
       cl.items.forEach(function (it) { if (it.entity === e.key) items.push({ item: it, list: cl }); });
     });
     if (items.length) {
       var checks = typeof u.checkList === 'function'
-        ? items.map(function (x) { return u.checkList([x.item], { checklist: x.list, scope: sid('e', e.key) + ':check' }); }).join('')
+        ? items.map(function (x) { return u.checkList([x.item], { checklist: x.list, scope: scope }); }).join('')
         : items.map(function (x) { return u.checkItem(x.item, { checklist: x.list }); }).join('');
       out += checks + '<p class="muted">On ' + items.map(function (x) { return link(href('checklist', x.list.key), esc(x.list.title)); }).join(', ') + '</p>';
     }
+    if (lists.held.total) out += '<p class="muted">Also on ' + esc(plural(lists.held.total, 'checklist')) + ' held back at your place in the story.</p>' + u.veil(lists.held, scope);
     return section(out);
   }
 
@@ -1887,9 +1894,17 @@
     }
     return setCache.map[v.key] || null;
   }
+  // A checklist by key, only when the one rule for guides and checklists
+  // (ui.visGuide) lets the reader see it; null when held or not there.
+  function openChecklist(key, scope) {
+    var cl = (store().checklists ? store().checklists() : []).filter(function (x) { return x.key === key; })[0];
+    return cl && ui().visGuide(cl, { scope: scope }).open ? cl : null;
+  }
+  // 'line' / 'no-line'; null (no filter value) while the 100% list is held.
   function onHundred(e) {
-    var cl = (store().checklists ? store().checklists() : []).filter(function (x) { return x.key === 'hundred-percent'; })[0];
-    return !!(cl && cl.items.some(function (i) { return i.entity === e.key; }));
+    var cl = openChecklist('hundred-percent');
+    if (!cl) return null;
+    return cl.items.some(function (i) { return i.entity === e.key; }) ? 'line' : 'no-line';
   }
   // The Standout sets the reader may read about: name -> { note, count,
   // members }, from the open "The X Standout set has N vehicles" notes and
@@ -1924,10 +1939,10 @@
     var fTr = hasFact(e, 'tracker'), fReg = hasFact(e, 'register_price'), fSale = hasFact(e, 'sale_value');
     var noReg = firstMatch(texts, NO_REGISTER), tr = fTr ? null : firstMatch(texts, TRACKER);
     var reg = noReg || fReg ? null : firstMatch(texts, REGISTER), sale = fSale ? null : firstMatch(texts, SALE);
-    if (tr) rows.push(figureRow('Tracker', tr, esc(TRACKER_WORD[tr.m[1].toLowerCase()])));
+    if (tr) rows.push(figureRow(factLabel('tracker'), tr, esc(TRACKER_WORD[tr.m[1].toLowerCase()])));
     if (noReg) rows.push(figureRow('Keep it', noReg, '<b>Cannot be registered</b>, so it cannot be kept'));
-    else if (reg) rows.push(figureRow('Register it for', reg, '<b>' + esc(money(dollars(reg.m[1]))) + '</b>'));
-    if (sale) rows.push(figureRow('Sells for', sale, '<b>' + esc((/for (?:over|more than) \$/i.test(sale.m[0]) ? 'Over ' : '') +
+    else if (reg) rows.push(figureRow(factLabel('register_price'), reg, '<b>' + esc(money(dollars(reg.m[1]))) + '</b>'));
+    if (sale) rows.push(figureRow(factLabel('sale_value'), sale, '<b>' + esc((/for (?:over|more than) \$/i.test(sale.m[0]) ? 'Over ' : '') +
       money(dollars(sale.m[1])) + (sale.m[2] ? ' to ' + money(dollars(sale.m[2])) : '')) + '</b>'));
     if (!tr && !reg && !noReg && !sale && !fTr && !fReg && !fSale) {
       var any = REGISTER.concat(SALE, TRACKER, NO_REGISTER);
@@ -1942,12 +1957,20 @@
   // rows of their own; the rest stay a list.
   // [pattern, label, value, the declared fact that replaces it]
   var SERVICE_FIELDS = [
-    [/^\$\s?([\d,]+)$/, 'Price', function (m) { return money(dollars(m[1])); }, 'price'],
-    [/^\$\s?([\d,]+) with BuckMe Gold$/i, 'With BuckMe Gold', function (m) { return money(dollars(m[1])); }, 'price_gold'],
-    [/^(\d+) slots?$/i, 'Vehicle slots', function (m) { return m[1]; }, 'slots'],
-    [/^membership:\s*(.+)$/i, 'Membership', function (m) { return cap(m[1]); }, 'membership'],
-    [/^stock tier:\s*(.+)$/i, 'Stock tier', function (m) { return cap(m[1]); }, 'stock_tier']
+    // [pattern, value, the fact attribute it is]; the row's label is the
+    // attribute's label in the vocabulary (fact_attribute), never a word of ours.
+    [/^\$\s?([\d,]+)$/, function (m) { return money(dollars(m[1])); }, 'price'],
+    [/^\$\s?([\d,]+) with BuckMe Gold$/i, function (m) { return money(dollars(m[1])); }, 'price_gold'],
+    [/^(\d+) slots?$/i, function (m) { return m[1]; }, 'slots'],
+    [/^gold membership:\s*(.+)$/i, function (m) { return cap(m[1]); }, 'membership_gold'],
+    [/^membership:\s*(.+)$/i, function (m) { return cap(m[1]); }, 'membership'],
+    [/^stock tier:\s*(.+)$/i, function (m) { return cap(m[1]); }, 'stock_tier']
   ];
+  // A fact attribute's label from the vocabulary.
+  function factLabel(code) {
+    var r = store().lookup('fact_attribute').byCode.get(code);
+    return r && r.label ? r.label : cap(String(code).replace(/_/g, ' '));
+  }
   // A declared fact (e.facts, from entity_fact) and whether the reader may
   // see it: a fact whose note is held is not used for a figure, a sort or a
   // filter. ui.factTable prints facts, held ones as held.
@@ -1967,7 +1990,7 @@
     var rows = [], rest = [];
     sv.forEach(function (x) {
       var hit = null, t = String(x).trim();
-      SERVICE_FIELDS.forEach(function (f) { var m = !hit && f[0].exec(t); if (m) hit = { k: f[1], v: esc(f[2](m)), fact: f[3] }; });
+      SERVICE_FIELDS.forEach(function (f) { var m = !hit && f[0].exec(t); if (m) hit = { k: factLabel(f[2]), v: esc(f[1](m)), fact: f[2] }; });
       // The same figure as a declared fact: the fact table shows it (or holds
       // it back), so the words are not shown a second time.
       if (hit) { if (!hasFact(e, hit.fact)) rows.push(hit); } else if (t) rest.push(cap(t));
@@ -2164,8 +2187,10 @@
   }
 
   function hundredRow(e, scope) {
-    var cl = (store().checklists ? store().checklists() : []).filter(function (x) { return x.key === 'hundred-percent'; })[0];
-    if (!cl) return null;
+    var all = (store().checklists ? store().checklists() : []).filter(function (x) { return x.key === 'hundred-percent'; })[0];
+    if (!all) return null;
+    var cl = openChecklist('hundred-percent', scope);
+    if (!cl) return { k: 'Counts for 100%', v: '<span class="muted">The 100% checklist is held back at your place in the story.</span>' };
     var item = cl.items.filter(function (i) { return i.entity === e.key; })[0];
     var to = link(href('checklist', cl.key), 'The 100% checklist');
     if (!item) {

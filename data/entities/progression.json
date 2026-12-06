@@ -796,7 +796,11 @@
       "kind": "gym",
       "services": [
         "membership: free"
-      ]
+      ],
+      "membership": {
+        "value": 0,
+        "claim": "progression.ch2-motel-outdoor-gym"
+      }
     },
     "sources": [
       "https://gta.wiki/w/Weightlifting"
@@ -1013,7 +1017,7 @@
     "type": "mission",
     "name": "UFO Abduction",
     "summary": "Alien Easter-egg questline starting at a flashing car near the Starlet Motel at night; the only reward that raises health, stamina and Focus together.",
-    "spoiler": 2,
+    "spoiler": 1,
     "chapter": 2,
     "aliases": [
       "Alien rescue",

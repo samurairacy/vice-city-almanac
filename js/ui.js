@@ -867,8 +867,12 @@
     return veil(heldOne(v, [c]), scope);
   }
 
-  // claimCard(claim, {compact, showEntities, context, scope, dismissable})
+  // claimCard(claim, {compact, showEntities, context, scope, dismissable, after})
   // context: an entity key the card is shown on (its chip is left out).
+  // after(c): HTML the caller adds at the foot of the card, inside the
+  // article, built with components (escaped by the caller). Called only for
+  // a card the reader may see: never for a held card, an action-only card
+  // or a dispute block.
   // The full (non-compact) card carries the one-line "why this status".
   // detailHtml(text): a note's detail as readers see it (reference pages,
   // round three). A newline starts a new paragraph. A line "Area —" opens
@@ -960,7 +964,8 @@
       '<span class="claim-ctl">' + (peeked && !opts._open
         ? '<button type="button" class="veil-btn" data-act="peek" data-scope="' + esc(scope) + '">' + icon('veil') + '<span>Hide again</span></button>' : '') +
       (opts.dismissable ? gotItBtn(c) : '') + starBtn(c) + '</span></div>' +
-      (compact ? '' : whyLine(c)) + body + provenance(c, { compact: compact }) + '</article>';
+      (compact ? '' : whyLine(c)) + body + provenance(c, { compact: compact }) +
+      (typeof opts.after === 'function' ? String(opts.after(c) || '') : '') + '</article>';
   }
 
   function sortClaims(list, sort) {
@@ -979,7 +984,7 @@
     return a;
   }
 
-  // claimList(claims, {scope, sort:'impact'|'recent'|'status'|'none', limit, empty, compact, moreHref, showEntities, context})
+  // claimList(claims, {scope, sort:'impact'|'recent'|'status'|'none', limit, empty, compact, moreHref, showEntities, context, after})
   // Applies the visibility rule, folds disputes into one block, gathers leads
   // under "Unverified leads", and always ends with the veil when anything is held.
   function claimList(claims, opts) {
@@ -999,7 +1004,7 @@
     });
     var limit = opts.limit > 0 ? opts.limit : Infinity;
     var cut = main.length > limit ? main.length - limit : 0;
-    var cardOpts = { compact: opts.compact, showEntities: opts.showEntities, context: opts.context, scope: scope, dismissable: opts.dismissable };
+    var cardOpts = { compact: opts.compact, showEntities: opts.showEntities, context: opts.context, scope: scope, dismissable: opts.dismissable, after: opts.after };
     var html = main.slice(0, limit).map(function (c) {
       var v = visClaim(c, { scope: scope });
       return v.open ? claimCard(c, Object.assign({ _open: true }, cardOpts)) : (c.action ? actionCard(c, scope, cardOpts) : '');

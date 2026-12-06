@@ -14,6 +14,12 @@
       "banking",
       "unlock"
     ],
+    "asks": [
+      "how do i open a bank account",
+      "when do i get the bank app",
+      "how to unlock buckme",
+      "bank account mission chapter 1"
+    ],
     "entities": [
       "app:buckme",
       "mission:buck-me",
@@ -68,6 +74,11 @@
     "tags": [
       "banking"
     ],
+    "asks": [
+      "free money when opening bank account",
+      "starting bank balance",
+      "bank account sign up bonus"
+    ],
     "entities": [
       "app:buckme"
     ],
@@ -108,6 +119,12 @@
     "tags": [
       "banking",
       "atm"
+    ],
+    "asks": [
+      "how do i deposit cash",
+      "how to put money in the bank",
+      "cant find deposit button in bank app",
+      "where is the nearest atm"
     ],
     "entities": [
       "app:buckme",
@@ -154,6 +171,11 @@
       "atm",
       "chapter-1"
     ],
+    "asks": [
+      "closest atm to jason's house",
+      "atm near home chapter 1",
+      "where to bank cash early game"
+    ],
     "entities": [
       "app:buckme",
       "location:jasons-house",
@@ -190,6 +212,11 @@
       "atm",
       "limits"
     ],
+    "asks": [
+      "how much can i take out of an atm",
+      "atm withdraw limit",
+      "max cash withdrawal at once"
+    ],
     "entities": [
       "app:buckme",
       "term:atm"
@@ -224,6 +251,12 @@
     "tags": [
       "cash",
       "limits"
+    ],
+    "asks": [
+      "max cash you can carry",
+      "can't pick up more money",
+      "how much money can i hold on me",
+      "wallet limit"
     ],
     "entities": [
       "term:pocket-cash"
@@ -272,6 +305,11 @@
       "banking",
       "shops"
     ],
+    "asks": [
+      "can i buy things with money in the bank",
+      "do i need cash to buy stuff",
+      "shops use bank balance or cash"
+    ],
     "entities": [
       "app:buckme"
     ],
@@ -310,6 +348,11 @@
       "banking",
       "shops",
       "price"
+    ],
+    "asks": [
+      "why can't i pay cash for expensive items",
+      "big purchases cash or bank",
+      "buying a car with cash"
     ],
     "entities": [
       "app:buckme"
@@ -351,6 +394,11 @@
       "banking",
       "income"
     ],
+    "asks": [
+      "where did my job payout go",
+      "mission money goes straight to bank",
+      "do i need to deposit fence money"
+    ],
     "entities": [
       "app:buckme",
       "term:fence",
@@ -379,9 +427,9 @@
   {
     "id": "economy.checking-tiers-are-per-character",
     "text": "Jason and Lucia each have their own BuckMe checking account and limit.",
-    "detail": null,
+    "detail": "Gfinity agrees with KeenGamer; Family Savings is the shared pot. GAMES.GG says they share a bank account, and GTABoss once saw the same balance on both; the two tier 2 guides are preferred.",
     "kind": "mechanic",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 2,
     "chapter_to": null,
@@ -393,6 +441,10 @@
       "banking",
       "limits"
     ],
+    "asks": [
+      "separate bank accounts for each character",
+      "lucia's bank limit"
+    ],
     "entities": [
       "system:buckme-checking",
       "app:buckme"
@@ -403,10 +455,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Each tier applies separately to Jason and Lucia."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-do-shared-money-bank-accounts-inventories-work",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Separate BuckMe checking accounts."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-system-explained/",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Says the two share a bank account."
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -424,6 +490,11 @@
     "audience": [],
     "tags": [
       "savings"
+    ],
+    "asks": [
+      "is savings shared between jason and lucia",
+      "joint savings account",
+      "do both characters share savings"
     ],
     "entities": [
       "system:family-savings"
@@ -464,6 +535,12 @@
     "tags": [
       "banking",
       "limits"
+    ],
+    "asks": [
+      "bank account limits",
+      "how high can the bank limit go",
+      "max money in checking",
+      "bank account tiers"
     ],
     "entities": [
       "system:buckme-checking",
@@ -520,6 +597,12 @@
       "limits",
       "story-gate"
     ],
+    "asks": [
+      "how to raise bank limit",
+      "does the story unlock a higher bank limit",
+      "which missions raise checking limit",
+      "when does checking limit go up"
+    ],
     "entities": [
       "system:buckme-checking",
       "app:buckme"
@@ -574,6 +657,11 @@
       "limits",
       "savings"
     ],
+    "asks": [
+      "does saving money increase bank limit",
+      "savings goals unlock bigger account",
+      "how to upgrade bank account"
+    ],
     "entities": [
       "system:buckme-checking",
       "system:family-savings"
@@ -627,6 +715,11 @@
       "banking",
       "unlock"
     ],
+    "asks": [
+      "when do i get the 100k bank limit",
+      "bank upgrade chapter 2",
+      "coffee break bank upgrade"
+    ],
     "entities": [
       "system:buckme-checking",
       "mission:coffee-break"
@@ -673,6 +766,11 @@
     "tags": [
       "banking",
       "unlock"
+    ],
+    "asks": [
+      "when do i get the 500k bank limit",
+      "bank upgrade chapter 3",
+      "credit check bank limit"
     ],
     "entities": [
       "system:buckme-checking",
@@ -721,6 +819,12 @@
     "tags": [
       "banking",
       "unlock"
+    ],
+    "asks": [
+      "how to get the highest bank tier",
+      "premium bank account when",
+      "bank upgrade chapter 4",
+      "2 million bank limit unlock"
     ],
     "entities": [
       "system:buckme-checking"
@@ -780,6 +884,11 @@
       "banking",
       "naming"
     ],
+    "asks": [
+      "silver bank account",
+      "what is the silver tier in buckme",
+      "bank account tier names"
+    ],
     "entities": [
       "system:buckme-checking",
       "app:buckme"
@@ -826,6 +935,11 @@
     "tags": [
       "banking",
       "naming"
+    ],
+    "asks": [
+      "what is buckedry",
+      "buck me dry meaning",
+      "buckme tier called buckedry"
     ],
     "entities": [
       "system:buckme-checking",
@@ -882,6 +996,12 @@
       "discount",
       "price"
     ],
+    "asks": [
+      "bank account perks",
+      "cheaper taxi rides from bank",
+      "garage discount bank tier",
+      "what do bank upgrades give you"
+    ],
     "entities": [
       "system:buckme-checking",
       "app:rydeme",
@@ -930,6 +1050,11 @@
       "banking",
       "fees"
     ],
+    "asks": [
+      "bank maintenance fee",
+      "why is the bank charging me",
+      "how to lower bank fees"
+    ],
     "entities": [
       "system:buckme-checking",
       "app:buckme"
@@ -965,6 +1090,12 @@
     "tags": [
       "banking",
       "limits"
+    ],
+    "asks": [
+      "money not showing in bank",
+      "what is a pending payment",
+      "bank account full what happens to money",
+      "did i lose my payout"
     ],
     "entities": [
       "system:buckme-checking",
@@ -1033,6 +1164,11 @@
       "banking",
       "limits"
     ],
+    "asks": [
+      "how to get pending payments",
+      "release pending money",
+      "pending payment stuck"
+    ],
     "entities": [
       "system:buckme-checking",
       "system:family-savings",
@@ -1081,6 +1217,11 @@
       "banking",
       "limits"
     ],
+    "asks": [
+      "do pending payments clear on their own",
+      "pending money after bank upgrade",
+      "pending payments stuck until next mission"
+    ],
     "entities": [
       "system:buckme-checking",
       "term:pending-payment"
@@ -1113,6 +1254,11 @@
     "tags": [
       "atm",
       "limits"
+    ],
+    "asks": [
+      "atm won't take all my cash",
+      "can't deposit all my money",
+      "atm only deposited part"
     ],
     "entities": [
       "system:buckme-checking",
@@ -1148,6 +1294,11 @@
     "tags": [
       "cash",
       "limits"
+    ],
+    "asks": [
+      "bank full where to keep money",
+      "bank limit reached what to do with cash",
+      "holding extra cash when bank is full"
     ],
     "entities": [
       "term:pocket-cash",
@@ -1185,6 +1336,12 @@
     "tags": [
       "savings",
       "irreversible"
+    ],
+    "asks": [
+      "can i withdraw from family savings",
+      "take money out of savings",
+      "savings money stuck",
+      "can i spend family savings"
     ],
     "entities": [
       "system:family-savings"
@@ -1243,6 +1400,11 @@
       "savings",
       "chapter-transition"
     ],
+    "asks": [
+      "is savings safe if i die",
+      "do i lose savings when busted",
+      "family savings safe at end of chapter 1"
+    ],
     "entities": [
       "system:family-savings"
     ],
@@ -1289,6 +1451,12 @@
       "savings",
       "banking"
     ],
+    "asks": [
+      "how to put money in savings",
+      "how to transfer to family savings",
+      "can't deposit to savings at atm",
+      "what is buck yourself"
+    ],
     "entities": [
       "system:family-savings",
       "app:buckme",
@@ -1331,6 +1499,12 @@
     "tags": [
       "savings",
       "chapter-1"
+    ],
+    "asks": [
+      "how much can savings hold in chapter 1",
+      "savings maxed out chapter 1",
+      "first savings goal",
+      "can't put more in savings"
     ],
     "entities": [
       "system:family-savings",
@@ -1385,6 +1559,11 @@
       "savings",
       "quest"
     ],
+    "asks": [
+      "save for the future quest",
+      "savings goal tracker",
+      "max family savings goal"
+    ],
     "entities": [
       "mission:save-for-the-future",
       "system:family-savings"
@@ -1425,6 +1604,11 @@
     ],
     "tags": [
       "savings"
+    ],
+    "asks": [
+      "family savings goals list",
+      "next savings goal after 5000",
+      "savings goal amounts"
     ],
     "entities": [
       "system:family-savings"
@@ -1472,6 +1656,11 @@
     "tags": [
       "savings"
     ],
+    "asks": [
+      "all savings goals",
+      "savings goal milestones",
+      "how many savings goals are there"
+    ],
     "entities": [
       "system:family-savings"
     ],
@@ -1518,6 +1707,12 @@
       "savings",
       "interest"
     ],
+    "asks": [
+      "does savings earn interest",
+      "savings goal reward",
+      "interest on family savings",
+      "what do i get for reaching a savings goal"
+    ],
     "entities": [
       "system:family-savings"
     ],
@@ -1559,6 +1754,11 @@
       "interest",
       "patch",
       "symptom-money"
+    ],
+    "asks": [
+      "savings interest never arrived",
+      "didn't get interest payment",
+      "bank interest bug"
     ],
     "entities": [
       "system:family-savings",
@@ -1610,6 +1810,11 @@
     "tags": [
       "savings",
       "ending"
+    ],
+    "asks": [
+      "does family savings affect the ending",
+      "how to get the best ending",
+      "how much to save for the ending"
     ],
     "entities": [
       "system:family-savings",
@@ -1683,6 +1888,11 @@
       "savings",
       "ending"
     ],
+    "asks": [
+      "how much savings for a good ending",
+      "savings needed for endings",
+      "ending money requirement"
+    ],
     "entities": [
       "system:family-savings",
       "system:endings"
@@ -1729,6 +1939,10 @@
     "tags": [
       "ending"
     ],
+    "asks": [
+      "what else is needed for the best ending",
+      "does relationship with lucia affect the ending"
+    ],
     "entities": [
       "system:family-savings",
       "system:endings"
@@ -1764,6 +1978,11 @@
     "tags": [
       "story-gate",
       "savings"
+    ],
+    "asks": [
+      "mission won't start need money",
+      "story stuck need to save money",
+      "how much money to continue story chapter 2"
     ],
     "entities": [
       "system:family-savings"
@@ -1813,6 +2032,10 @@
     "tags": [
       "chapter-transition",
       "cash"
+    ],
+    "asks": [
+      "do i keep my cash after chapter 1",
+      "cash carried into chapter 2"
     ],
     "entities": [
       "term:pocket-cash",
@@ -1868,6 +2091,12 @@
       "chapter-transition",
       "banking"
     ],
+    "asks": [
+      "bank balance after chapter 1",
+      "bank account reset chapter 2",
+      "where did my bank money go",
+      "does my bank money carry over to chapter 2"
+    ],
     "entities": [
       "system:buckme-checking",
       "mission:tourist-trap",
@@ -1917,6 +2146,11 @@
       "chapter-transition",
       "banking"
     ],
+    "asks": [
+      "pending payments after chapter 1",
+      "do pending payments carry over",
+      "lost pending payment new chapter"
+    ],
     "entities": [
       "term:pending-payment",
       "mission:tourist-trap",
@@ -1953,6 +2187,11 @@
     "tags": [
       "chapter-transition",
       "stash"
+    ],
+    "asks": [
+      "floorboard stash money chapter 2",
+      "is the house stash safe",
+      "cash hidden in jason's house"
     ],
     "entities": [
       "item:floorboard-stash",
@@ -2003,6 +2242,11 @@
     "tags": [
       "chapter-transition",
       "stash"
+    ],
+    "asks": [
+      "lockbox at jason's old house",
+      "hidden money at jason's old house",
+      "when can i get the lockbox money"
     ],
     "entities": [
       "item:rainy-day-fund"
@@ -2071,6 +2315,11 @@
       "chapter-transition",
       "savings"
     ],
+    "asks": [
+      "what money carries over to chapter 2",
+      "how to keep money into chapter 2",
+      "what carries over after chapter 1"
+    ],
     "entities": [
       "system:family-savings",
       "mission:tourist-trap"
@@ -2128,6 +2377,11 @@
       "chapter-transition",
       "point-of-no-return"
     ],
+    "asks": [
+      "what to do before tourist trap",
+      "prepare money before tourist trap",
+      "spend money before chapter 1 ends"
+    ],
     "entities": [
       "system:family-savings",
       "mission:tourist-trap"
@@ -2184,6 +2438,11 @@
       "chapter-transition",
       "point-of-no-return"
     ],
+    "asks": [
+      "bank money before recalibration",
+      "cash lost after recalibration",
+      "recalibration money warning"
+    ],
     "entities": [
       "mission:recalibration",
       "mission:tourist-trap"
@@ -2228,6 +2487,11 @@
     "tags": [
       "chapter-transition",
       "income"
+    ],
+    "asks": [
+      "is it worth grinding money in chapter 1",
+      "should i farm cash early",
+      "make money chapter 1 worth it"
     ],
     "entities": [
       "system:family-savings"
@@ -2276,6 +2540,11 @@
       "chapter-transition",
       "weapons"
     ],
+    "asks": [
+      "do i keep unique weapons after chapter 1",
+      "special guns carry over chapter 2",
+      "will i lose my unique guns"
+    ],
     "entities": [
       "mission:tourist-trap",
       "term:unique-variant"
@@ -2317,6 +2586,12 @@
     "tags": [
       "chapter-transition",
       "weapons"
+    ],
+    "asks": [
+      "where are my guns in chapter 2",
+      "weapons missing chapter 2",
+      "bought guns in weapon locker",
+      "do i have to rebuy guns"
     ],
     "entities": [
       "mission:tourist-trap",
@@ -2360,6 +2635,11 @@
       "chapter-transition",
       "weapons"
     ],
+    "asks": [
+      "do weapon attachments carry over",
+      "gun mods kept chapter 2",
+      "lost my scopes after chapter 1"
+    ],
     "entities": [
       "mission:tourist-trap"
     ],
@@ -2396,6 +2676,11 @@
     "tags": [
       "chapter-transition",
       "clothing"
+    ],
+    "asks": [
+      "do i lose my clothes after chapter 1",
+      "outfits missing chapter 2",
+      "should i buy clothes in chapter 1"
     ],
     "entities": [
       "mission:tourist-trap"
@@ -2435,6 +2720,11 @@
     "tags": [
       "chapter-transition",
       "clothing"
+    ],
+    "asks": [
+      "clothes carry over to chapter 2",
+      "keep outfits bought in chapter 1",
+      "is buying clothes early worth it"
     ],
     "entities": [
       "mission:tourist-trap"
@@ -2483,6 +2773,11 @@
       "chapter-transition",
       "cosmetics"
     ],
+    "asks": [
+      "do tattoos carry over",
+      "tattoos after chapter 1",
+      "will i lose my tattoos"
+    ],
     "entities": [
       "mission:tourist-trap"
     ],
@@ -2523,6 +2818,12 @@
     "tags": [
       "chapter-transition",
       "vehicles"
+    ],
+    "asks": [
+      "do i keep jason's car after chapter 1",
+      "ganado missing chapter 2",
+      "ultimate edition bike and kayak missing",
+      "where is my car chapter 2"
     ],
     "entities": [
       "mission:tourist-trap",
@@ -2580,6 +2881,11 @@
       "vehicles",
       "spending"
     ],
+    "asks": [
+      "should i upgrade jason's truck",
+      "is modding my first car worth it",
+      "upgrade ganado chapter 1"
+    ],
     "entities": [
       "mission:tourist-trap"
     ],
@@ -2618,6 +2924,11 @@
     "tags": [
       "chapter-transition",
       "safehouse"
+    ],
+    "asks": [
+      "where do i sleep in chapter 2",
+      "new safehouse chapter 2",
+      "starlet motel safehouse"
     ],
     "entities": [
       "mission:tourist-trap",
@@ -2662,6 +2973,11 @@
       "chapter-transition",
       "relationship"
     ],
+    "asks": [
+      "does relationship level reset",
+      "jason lucia relationship after chapter 1",
+      "relationship carry over chapter 2"
+    ],
     "entities": [
       "mission:tourist-trap"
     ],
@@ -2702,6 +3018,11 @@
     "tags": [
       "chapter-transition",
       "stats"
+    ],
+    "asks": [
+      "why is jason's fitness lower",
+      "jason stats dropped chapter 2",
+      "fitness reset chapter 2"
     ],
     "entities": [
       "mission:tourist-trap"
@@ -2744,6 +3065,11 @@
       "chapter-transition",
       "limits"
     ],
+    "asks": [
+      "bank limit chapter 2",
+      "why is my bank limit low again",
+      "bank cap reset chapter 2"
+    ],
     "entities": [
       "system:buckme-checking",
       "mission:coffee-break"
@@ -2780,6 +3106,11 @@
       "chapter-transition",
       "saves"
     ],
+    "asks": [
+      "reload save to bank my money",
+      "can i go back and save my cash",
+      "load old save before tourist trap"
+    ],
     "entities": [
       "mission:tourist-trap",
       "system:family-savings"
@@ -2815,6 +3146,11 @@
     "tags": [
       "chapter-transition",
       "community"
+    ],
+    "asks": [
+      "did everyone lose their money chapter 1",
+      "chapter 1 money psa",
+      "no warning before losing money"
     ],
     "entities": [
       "mission:tourist-trap"
@@ -2854,6 +3190,12 @@
       "death",
       "arrest",
       "cash"
+    ],
+    "asks": [
+      "what do i lose when i die",
+      "lose money when busted",
+      "does dying cost money",
+      "is banked money safe if i die"
     ],
     "entities": [
       "term:pocket-cash",
@@ -2910,6 +3252,11 @@
       "arrest",
       "banking"
     ],
+    "asks": [
+      "how to not lose money",
+      "keep cash safe",
+      "when should i deposit money"
+    ],
     "entities": [
       "app:buckme",
       "term:atm"
@@ -2956,6 +3303,11 @@
       "arrest",
       "weapons"
     ],
+    "asks": [
+      "lost guns after dying",
+      "get weapons back after arrest",
+      "do i lose weapons when busted"
+    ],
     "entities": [
       "location:ammu-nation-stores"
     ],
@@ -2996,6 +3348,11 @@
       "death",
       "arrest",
       "loot"
+    ],
+    "asks": [
+      "lose loot when i die",
+      "stash bag lost after arrest",
+      "died with loot bag"
     ],
     "entities": [
       "gear:stash-bag"
@@ -3041,6 +3398,11 @@
       "loot",
       "wanted"
     ],
+    "asks": [
+      "loot in trunk disappeared",
+      "is loot in car safe",
+      "lost robbery loot in car"
+    ],
     "entities": [
       "gear:stash-bag"
     ],
@@ -3079,6 +3441,11 @@
       "arrest",
       "vehicles"
     ],
+    "asks": [
+      "where is my car after getting busted",
+      "car impounded after arrest",
+      "get loot back from impounded car"
+    ],
     "entities": [
       "app:scooter-bros",
       "system:vehicle-impound"
@@ -3115,6 +3482,11 @@
       "vehicles",
       "price"
     ],
+    "asks": [
+      "how much to get car out of impound",
+      "impound fee",
+      "scooter bros impound price"
+    ],
     "entities": [
       "app:scooter-bros"
     ],
@@ -3148,6 +3520,11 @@
     "tags": [
       "arrest"
     ],
+    "asks": [
+      "escape arrest keep money",
+      "how to avoid getting busted",
+      "break free from cops"
+    ],
     "entities": [],
     "sources": [
       {
@@ -3177,6 +3554,11 @@
     "tags": [
       "income",
       "chapter-1"
+    ],
+    "asks": [
+      "how to make money chapter 1",
+      "ways to earn money early",
+      "money making early game"
     ],
     "entities": [
       "activity:store-robbery",
@@ -3224,6 +3606,11 @@
       "income",
       "robbery"
     ],
+    "asks": [
+      "are store robberies worth it",
+      "how much do store robberies pay",
+      "rob a shop for money"
+    ],
     "entities": [
       "activity:store-robbery"
     ],
@@ -3270,6 +3657,12 @@
       "income",
       "robbery"
     ],
+    "asks": [
+      "how to open store safe",
+      "safe code in store",
+      "back room safe robbery",
+      "store safe locked"
+    ],
     "entities": [
       "activity:store-robbery"
     ],
@@ -3309,6 +3702,12 @@
     "tags": [
       "income",
       "robbery"
+    ],
+    "asks": [
+      "yellow icons on map",
+      "gang hideout money",
+      "where to find drugs and cash",
+      "how many hideouts for 100%"
     ],
     "entities": [
       "activity:illegal-operation-raid"
@@ -3356,6 +3755,11 @@
       "income",
       "loot"
     ],
+    "asks": [
+      "which drugs sell for the most",
+      "is weed worth selling",
+      "drug prices"
+    ],
     "entities": [
       "activity:illegal-operation-raid"
     ],
@@ -3387,6 +3791,11 @@
     "tags": [
       "income",
       "chapter-1"
+    ],
+    "asks": [
+      "three sheets liquor store hideout",
+      "animal operation chapter 1",
+      "easy hideout money chapter 1"
     ],
     "entities": [
       "activity:illegal-operation-raid",
@@ -3436,6 +3845,11 @@
       "income",
       "random-events"
     ],
+    "asks": [
+      "rob other criminals",
+      "random criminal events money",
+      "steal from robbers on the street"
+    ],
     "entities": [],
     "sources": [
       {
@@ -3467,6 +3881,11 @@
     "tags": [
       "income",
       "vehicles"
+    ],
+    "asks": [
+      "where to sell stolen cars",
+      "sell cars for money chapter 2",
+      "how much for a stolen car"
     ],
     "entities": [
       "activity:moses-car-sales",
@@ -3522,6 +3941,11 @@
       "income",
       "unlock"
     ],
+    "asks": [
+      "when can i sell cars",
+      "how to unlock car selling",
+      "how to get slim jim"
+    ],
     "entities": [
       "character:moses",
       "mission:moses",
@@ -3571,6 +3995,12 @@
       "income",
       "vehicles"
     ],
+    "asks": [
+      "moses won't buy my car",
+      "car has tracker can't sell",
+      "where to steal cars for moses",
+      "how to check if car has tracker"
+    ],
     "entities": [
       "character:moses",
       "app:waink",
@@ -3619,6 +4049,11 @@
       "income",
       "vehicles"
     ],
+    "asks": [
+      "moses garage closed",
+      "can't sell another car to moses",
+      "how long between car sales"
+    ],
     "entities": [
       "character:moses"
     ],
@@ -3665,6 +4100,11 @@
       "income",
       "vehicles"
     ],
+    "asks": [
+      "does damage lower car sale price",
+      "why did i get less for my car",
+      "sell damaged car"
+    ],
     "entities": [
       "character:moses",
       "character:randy"
@@ -3705,6 +4145,11 @@
     "tags": [
       "income",
       "vehicles"
+    ],
+    "asks": [
+      "sell car with tracker",
+      "sell stolen cars at pay n spray",
+      "where to sell tracked cars"
     ],
     "entities": [
       "activity:pay-n-spray-car-sales",
@@ -3747,6 +4192,12 @@
     "tags": [
       "income",
       "vehicles"
+    ],
+    "asks": [
+      "where to sell supercars",
+      "sell expensive stolen cars",
+      "randy wish list payout",
+      "how to unlock key cloner"
     ],
     "entities": [
       "activity:randy-wish-list",
@@ -3809,6 +4260,10 @@
     "tags": [
       "vehicles"
     ],
+    "asks": [
+      "where is randy's wish list",
+      "randy car list reminders app"
+    ],
     "entities": [
       "activity:randy-wish-list"
     ],
@@ -3854,6 +4309,11 @@
     ],
     "tags": [
       "vehicles"
+    ],
+    "asks": [
+      "randy wish list total",
+      "list of high-end cars for randy",
+      "how many sports cars randy wants"
     ],
     "entities": [
       "activity:randy-wish-list"
@@ -3902,6 +4362,11 @@
     "tags": [
       "income",
       "robbery"
+    ],
+    "asks": [
+      "how to unlock jewelry heists",
+      "yasmani jobs pay",
+      "rob jewelry stores chapter 3"
     ],
     "entities": [
       "activity:jewelry-jobs",
@@ -3952,6 +4417,11 @@
       "income",
       "robbery"
     ],
+    "asks": [
+      "robbing same store twice",
+      "store gave less money second time",
+      "how long until store restocks"
+    ],
     "entities": [
       "activity:store-robbery"
     ],
@@ -3992,6 +4462,11 @@
     "tags": [
       "income",
       "robbery"
+    ],
+    "asks": [
+      "payday loans robbery",
+      "how many payday loans to rob",
+      "rob loan shop"
     ],
     "entities": [
       "activity:payday-loans",
@@ -4054,6 +4529,12 @@
       "income",
       "robbery"
     ],
+    "asks": [
+      "how to rob a bank",
+      "how many banks can i rob",
+      "bank robbery payout",
+      "when can i rob banks"
+    ],
     "entities": [
       "activity:small-bank-jobs",
       "mission:credit-check"
@@ -4098,6 +4579,11 @@
     "tags": [
       "income",
       "loot"
+    ],
+    "asks": [
+      "what are marked bills",
+      "can't sell bank money",
+      "how to sell bank robbery cash"
     ],
     "entities": [
       "gear:dye-pack-jammer",
@@ -4146,6 +4632,12 @@
     "tags": [
       "income",
       "robbery"
+    ],
+    "asks": [
+      "bank vault heist",
+      "big bank robberies",
+      "when do bank vaults unlock",
+      "biggest robbery payout"
     ],
     "entities": [
       "activity:large-bank-vaults",
@@ -4213,6 +4705,11 @@
       "robbery",
       "wanted"
     ],
+    "asks": [
+      "how to escape bank vault robbery",
+      "best getaway vehicle for vault",
+      "how to lose 4 stars after bank heist"
+    ],
     "entities": [
       "activity:large-bank-vaults",
       "system:heat"
@@ -4266,6 +4763,11 @@
       "robbery",
       "price"
     ],
+    "asks": [
+      "security van tip",
+      "buy armored truck tip from yasmani",
+      "how to get van tips"
+    ],
     "entities": [
       "item:yasmani-security-van-tip",
       "character:yasmani"
@@ -4307,6 +4809,12 @@
       "income",
       "post-game"
     ],
+    "asks": [
+      "best money after story",
+      "fastest money endgame",
+      "money farm after beating the game",
+      "repeatable money method"
+    ],
     "entities": [
       "activity:large-bank-vaults"
     ],
@@ -4343,6 +4851,11 @@
       "income",
       "story"
     ],
+    "asks": [
+      "money at end of chapter 3",
+      "chapter 3 reward cash",
+      "story payout chapter 3"
+    ],
     "entities": [],
     "sources": [
       {
@@ -4376,6 +4889,12 @@
     "tags": [
       "income",
       "diving"
+    ],
+    "asks": [
+      "treasure diving money",
+      "sell sunken treasure",
+      "where to sell treasure",
+      "is diving worth it"
     ],
     "entities": [
       "activity:treasure-diving",
@@ -4419,6 +4938,11 @@
     "tags": [
       "income",
       "fishing"
+    ],
+    "asks": [
+      "can i sell fish",
+      "does fishing make money",
+      "fishing for cash"
     ],
     "entities": [
       "activity:fishing"
@@ -4464,7 +4988,7 @@
   {
     "id": "economy.bret-hunting",
     "text": "From Chapter 2 (after Coffee Break), Bret Vogel pays about $500 to a few thousand dollars per hunted animal, if it is in Good or Pristine condition.",
-    "detail": null,
+    "detail": "Unique and Snapmatic animals pay far more: roughly $6,000 to $28,000 each, given on each one's note. Relayed players report $18,000 for a unique animal and $10,750 for a Pristine Bengal tiger.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -4479,6 +5003,11 @@
       "income",
       "hunting"
     ],
+    "asks": [
+      "hunting money",
+      "how much do animals sell for",
+      "where to sell animal carcasses"
+    ],
     "entities": [
       "activity:bret-vogel-hunting",
       "character:bret-vogel",
@@ -4490,10 +5019,22 @@
         "stance": "supports",
         "access": "read",
         "note": "Bigger animals pay more."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y9iwfi/shoutout_to_mvp_bret_for_being_a_true_friend_to/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Relayed players report $18,000 for a unique animal and $10,750 for a Pristine Bengal tiger."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15984e-ddb8-83ec-8605-066f081e7bad",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -4514,6 +5055,11 @@
     "tags": [
       "income",
       "side-job"
+    ],
+    "asks": [
+      "plane delivery jobs",
+      "pilot pete missions pay",
+      "flying jobs money chapter 4"
     ],
     "entities": [
       "activity:pilot-pete-deliveries",
@@ -4553,6 +5099,11 @@
       "income",
       "racing"
     ],
+    "asks": [
+      "demolition derby payout",
+      "how much does derby pay",
+      "ambrosia raceway money"
+    ],
     "entities": [
       "activity:demolition-derby",
       "location:ambrosia-raceway"
@@ -4587,6 +5138,16 @@
     "tags": [
       "spending",
       "property"
+    ],
+    "asks": [
+      "can i buy a house",
+      "property says unavailable",
+      "buy a business",
+      "passive income",
+      "business money after beating the game",
+      "passive income post game",
+      "buy property after the ending",
+      "when do i unlock businesses"
     ],
     "entities": [],
     "sources": [
@@ -4638,6 +5199,10 @@
     "tags": [
       "gambling"
     ],
+    "asks": [
+      "can i gamble",
+      "bet on pool"
+    ],
     "entities": [
       "activity:pool"
     ],
@@ -4671,6 +5236,11 @@
     ],
     "tags": [
       "fences"
+    ],
+    "asks": [
+      "who buys stolen stuff",
+      "all fences list",
+      "where to sell loot"
     ],
     "entities": [
       "term:fence",
@@ -4736,6 +5306,11 @@
     "tags": [
       "fences"
     ],
+    "asks": [
+      "which fence pays best",
+      "fence pays cash or later",
+      "why do fences pay so little"
+    ],
     "entities": [
       "character:tyrone",
       "character:yasmani",
@@ -4791,6 +5366,11 @@
       "fences",
       "loot"
     ],
+    "asks": [
+      "hold loot and sell it later",
+      "should i sell loot now or wait",
+      "keep loot for a better price"
+    ],
     "entities": [
       "term:fence"
     ],
@@ -4828,6 +5408,11 @@
     "tags": [
       "fences",
       "map"
+    ],
+    "asks": [
+      "how to see fence prices",
+      "fence rates on map",
+      "what does a fence pay right now"
     ],
     "entities": [
       "term:fence"
@@ -4881,6 +5466,11 @@
       "fences",
       "loot"
     ],
+    "asks": [
+      "sell loot without driving to fence",
+      "leave loot in garage",
+      "garage loot pickup"
+    ],
     "entities": [
       "character:yasmani",
       "term:fence"
@@ -4933,6 +5523,11 @@
       "price",
       "travel"
     ],
+    "asks": [
+      "how much is a taxi",
+      "fast travel cost",
+      "taxi to undiscovered area"
+    ],
     "entities": [
       "app:rydeme"
     ],
@@ -4968,6 +5563,10 @@
       "spending",
       "price",
       "garages"
+    ],
+    "asks": [
+      "buy a garage",
+      "real estate app garages"
     ],
     "entities": [
       "app:vice-city-real-estate",
@@ -5022,6 +5621,11 @@
       "price",
       "vehicles"
     ],
+    "asks": [
+      "car delivery cost",
+      "scooter bros premium worth it",
+      "deliver my car to me price"
+    ],
     "entities": [
       "app:scooter-bros",
       "item:scooter-bros-premium"
@@ -5063,6 +5667,11 @@
       "spending",
       "vehicles"
     ],
+    "asks": [
+      "register car free",
+      "car registration cost",
+      "which car to register first"
+    ],
     "entities": [
       "character:moses"
     ],
@@ -5101,6 +5710,12 @@
       "vehicles",
       "storage"
     ],
+    "asks": [
+      "car disappeared with my stuff",
+      "keep items safe in car",
+      "why did my car vanish",
+      "registered vs unregistered car"
+    ],
     "entities": [
       "system:vehicle-registration"
     ],
@@ -5134,6 +5749,11 @@
     ],
     "tags": [
       "spending"
+    ],
+    "asks": [
+      "what to spend money on first",
+      "best things to buy early",
+      "what not to waste money on"
     ],
     "entities": [],
     "sources": [
@@ -5172,6 +5792,9 @@
     ],
     "tags": [
       "cheats"
+    ],
+    "asks": [
+      "cheat code for cash"
     ],
     "entities": [
       "system:cheats"
@@ -5214,6 +5837,10 @@
       "vehicles",
       "saves"
     ],
+    "asks": [
+      "fix car without pay n spray",
+      "repair car by reloading"
+    ],
     "entities": [
       "system:save-game"
     ],
@@ -5254,6 +5881,11 @@
     "tags": [
       "exploit",
       "money"
+    ],
+    "asks": [
+      "duplicate loot glitch",
+      "stash bag glitch",
+      "infinite money glitch"
     ],
     "entities": [
       "term:stash-bag-duplication-glitch",
@@ -5308,6 +5940,11 @@
       "exploit",
       "history"
     ],
+    "asks": [
+      "when was the money glitch found",
+      "stash bag glitch discovered",
+      "money glitch date"
+    ],
     "entities": [
       "term:stash-bag-duplication-glitch"
     ],
@@ -5355,6 +5992,11 @@
       "exploit",
       "patch"
     ],
+    "asks": [
+      "is the money glitch patched",
+      "does the dupe glitch still work",
+      "money glitch after update"
+    ],
     "entities": [
       "term:stash-bag-duplication-glitch",
       "patch:title-update-930-087-001"
@@ -5390,6 +6032,20 @@
         "access": "relay",
         "basis": "testimony",
         "note": "Relayed: still works after Title Update 930.087.001 (1 Dec comments)."
+      },
+      {
+        "url": "https://www.reddit.com/r/gtaglitches/comments/1ydd1cg/gta_6alright_heres_my_super_optimised_no/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "5 Dec: still duplicating a single bag's contents up to a limit; no figure for the cap."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1598a1-308c-83ec-91c2-2ab80be671a3",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-30",
@@ -5413,6 +6069,11 @@
     ],
     "tags": [
       "exploit"
+    ],
+    "asks": [
+      "money glitch max value",
+      "how many times to repeat dupe glitch",
+      "glitch value going down"
     ],
     "entities": [
       "term:stash-bag-duplication-glitch"
@@ -5472,6 +6133,11 @@
       "exploit",
       "banking"
     ],
+    "asks": [
+      "money glitch payout pending",
+      "glitch money not in bank",
+      "when to do the money glitch"
+    ],
     "entities": [
       "term:stash-bag-duplication-glitch",
       "system:buckme-checking",
@@ -5515,6 +6181,12 @@
       "exploit",
       "money"
     ],
+    "asks": [
+      "red barn money glitch",
+      "hamlet barn loot respawn",
+      "early money glitch chapter 1",
+      "farm cocaine barn"
+    ],
     "entities": [
       "term:red-barn-respawn-glitch",
       "region:hamlet",
@@ -5557,6 +6229,11 @@
       "exploit",
       "patch"
     ],
+    "asks": [
+      "was the infinite money glitch patched",
+      "first patch money exploit",
+      "money exploit still working after patch"
+    ],
     "entities": [
       "patch:launch-update-01-002-002"
     ],
@@ -5590,6 +6267,11 @@
     "tags": [
       "exploit",
       "community"
+    ],
+    "asks": [
+      "should i use the money glitch",
+      "does the red barn glitch ruin the game",
+      "players avoiding money exploit"
     ],
     "entities": [
       "term:stash-bag-duplication-glitch"
@@ -5625,6 +6307,11 @@
       "patch",
       "healing",
       "symptom-other"
+    ],
+    "asks": [
+      "unlimited zombix bug",
+      "zombix glitch mission",
+      "infinite zombix"
     ],
     "entities": [
       "patch:title-update-930-087-001",
@@ -5674,6 +6361,11 @@
       "robbery",
       "symptom-money"
     ],
+    "asks": [
+      "store closed forever after robbery",
+      "robbed store won't reopen",
+      "store not closing after robbery"
+    ],
     "entities": [
       "patch:title-update-930-087-001",
       "activity:store-robbery"
@@ -5722,6 +6414,11 @@
       "price",
       "symptom-money"
     ],
+    "asks": [
+      "store prices wrong",
+      "price shown different from charge",
+      "shop price glitch"
+    ],
     "entities": [
       "patch:title-update-930-087-001"
     ],
@@ -5768,6 +6465,12 @@
     "tags": [
       "money",
       "post-story"
+    ],
+    "asks": [
+      "do the last missions pay money",
+      "final mission reward",
+      "money from the finale",
+      "should i spend money before the final mission"
     ],
     "entities": [
       "mission:the-end-of-the-road",
@@ -5819,6 +6522,12 @@
     "tags": [
       "properties",
       "fences"
+    ],
+    "asks": [
+      "brian fence location",
+      "where is brian's lockup",
+      "sell drugs chapter 1",
+      "brian fence prices"
     ],
     "entities": [
       "location:brians-lockup",
@@ -5888,6 +6597,12 @@
     "tags": [
       "properties",
       "fences"
+    ],
+    "asks": [
+      "donnie fence location",
+      "donnie's trailer",
+      "where to sell loot key lento",
+      "donnie fence closed"
     ],
     "entities": [
       "location:donnies-trailer-fence",
@@ -5964,6 +6679,12 @@
     "tags": [
       "properties",
       "fences"
+    ],
+    "asks": [
+      "dunk fence location",
+      "sell loot port gellhorn",
+      "where is dunk",
+      "dunk fence missing"
     ],
     "entities": [
       "location:dunks-fence",
@@ -6060,6 +6781,11 @@
       "properties",
       "fences"
     ],
+    "asks": [
+      "where to sell drugs",
+      "who pays most for marked bills",
+      "fence prices compared"
+    ],
     "entities": [
       "character:tyrone",
       "character:yasmani",
@@ -6131,6 +6857,12 @@
       "properties",
       "fences"
     ],
+    "asks": [
+      "fence didn't pay me",
+      "when do fences pay",
+      "money in mailbox",
+      "drop box payment"
+    ],
     "entities": [
       "term:fence",
       "app:buckme",
@@ -6173,6 +6905,11 @@
       "properties",
       "fences",
       "vehicles"
+    ],
+    "asks": [
+      "where is moses",
+      "watkins auto parts",
+      "sell cars after story"
     ],
     "entities": [
       "character:moses",
@@ -6224,6 +6961,11 @@
       "properties",
       "fences",
       "vehicles"
+    ],
+    "asks": [
+      "where is randy",
+      "leonida auto world",
+      "sell cars with advanced trackers"
     ],
     "entities": [
       "character:randy",
@@ -6296,6 +7038,11 @@
       "properties",
       "fences"
     ],
+    "asks": [
+      "unlock garage loot pickup",
+      "garage pickup fee",
+      "when does garage pickup open"
+    ],
     "entities": [
       "character:yasmani",
       "activity:payday-loans",
@@ -6343,6 +7090,11 @@
     "tags": [
       "properties",
       "fences"
+    ],
+    "asks": [
+      "vape shop contact",
+      "vape and smoke shop loot",
+      "who collects loot from garage"
     ],
     "entities": [
       "character:yasmani",
@@ -6395,6 +7147,11 @@
       "fences",
       "money"
     ],
+    "asks": [
+      "how much does kenton pay for treasure",
+      "treasure set bonus",
+      "island dreams boat charters"
+    ],
     "entities": [
       "character:kenton-rees",
       "collectible-set:kenton-sets",
@@ -6444,6 +7201,10 @@
       "economy",
       "diving",
       "selling"
+    ],
+    "asks": [
+      "where to sell gold doubloons",
+      "ocio wreck doubloons"
     ],
     "entities": [
       "character:kenton-rees",
@@ -6502,6 +7263,11 @@
       "properties",
       "fences"
     ],
+    "asks": [
+      "kenton missing",
+      "can't sell treasure",
+      "kenton not at boat charter"
+    ],
     "entities": [
       "character:kenton-rees",
       "activity:treasure-diving"
@@ -6540,6 +7306,11 @@
       "fences",
       "money"
     ],
+    "asks": [
+      "should i sell drugs early or wait",
+      "save drugs for better fence",
+      "hold loot until chapter 3"
+    ],
     "entities": [
       "character:tyrone",
       "mission:here-kitty-kitty",
@@ -6555,6 +7326,18 @@
         "stance": "supports",
         "access": "read",
         "note": "Hold narcotics until Chapter 3; Brian and Donnie pay very little; Tyrone is the best narcotics buyer."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yautwx/yasmani_highest_payout/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A 2 Dec comment (+23): Tyrone still pays more for narcotics; no figures."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b159826-5e98-83ec-b75f-30539d8799a5",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-19",
@@ -6584,6 +7367,11 @@
       "money",
       "stock-market"
     ],
+    "asks": [
+      "stock market",
+      "can i buy stocks",
+      "invest money"
+    ],
     "entities": [
       "system:family-savings",
       "app:buckme"
@@ -6601,6 +7389,290 @@
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.can-you-sell-property",
+    "text": "The only property you can buy is a garage, eight of them through the Vice City Real Estate app; safehouses come with the story and cannot be bought. No guide read says a bought garage, or anything else, can be sold again.",
+    "detail": "Read on 7 Dec: VGC's property explainer, KeenGamer's and PowerPyx's garage guides, Gfinity's safehouse and buying-property guides; none mentions selling. One opinion piece (not read, search summary only) argues selling should be added. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "property",
+      "garages",
+      "money"
+    ],
+    "asks": [
+      "sell my garage for money",
+      "resell property",
+      "can i get money back for a garage",
+      "is buying garages an investment",
+      "flip houses"
+    ],
+    "entities": [
+      "app:vice-city-real-estate"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Garages are the only purchase; safehouses unlock with the story."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The eight garages and their prices; no resale."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/how-do-safehouses-work-in-gta-6-customization-supplies-activities-explained",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "You cannot purchase a safehouse."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.loot-value-per-slot",
+    "text": "Fences pay by loot type, very low to very high; a vault gives up to about $205,000 in marked bills, a gold coin about $200, and each lead carries two stash bags. No guide read gives a value per item or bag slot for drugs, jewelry or bills.",
+    "detail": "Read on 7 Dec: Red Bull's money and fence guides, KeenGamer's fence and bank guides, Insider Gaming's money guide, Dexerto's money page, GAMES.GG's bank guide. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "loot",
+      "fences"
+    ],
+    "asks": [
+      "what loot is worth the most",
+      "best loot for bag space",
+      "how much is each item worth",
+      "value of jewelry vs drugs",
+      "what to carry first"
+    ],
+    "entities": [
+      "gear:stash-bag",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Gold coins about $200 each; vault and bank take ranges."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A rate per loot type at each fence; vaults up to $205,000 in marked bills."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-bank-heists-guide-vault-access-clean-getaways/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Each character can carry two stash bags."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.robbery-money-per-hour",
+    "text": "Red Bull puts store robberies at a few thousand dollars an hour, a few hundred per store; KeenGamer says ATM runs can make about $100,000 in under an hour. No guide read times a gang hideout raid or gives its money per hour.",
+    "detail": "Read on 7 Dec: Red Bull's money guide, KeenGamer's ATM and operations guides, Insider Gaming's money guide, Dexerto's money page. The hideout take ranges are in the gang notes. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "robberies"
+    ],
+    "asks": [
+      "money per hour robbing",
+      "stores or hideouts which pays better",
+      "fastest money from robberies",
+      "best robbery per minute"
+    ],
+    "entities": [
+      "activity:towable-atm",
+      "term:atm"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stores: a few thousand per hour, a few hundred each."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-atm-robbery-guide-how-to-make-100k-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About $100,000 in under an hour from ATMs."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hideout take ranges; no time per raid."
+      }
+    ],
+    "first_seen": "2026-11-29",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.fence-prices-by-time",
+    "text": "Each fence pays a set rate for each kind of loot, from very low to very high, and fences trade at any hour; which fences you can reach depends on the story. No guide read says prices change with the time of day, the day or demand.",
+    "detail": "Read on 7 Dec: Red Bull's and KeenGamer's fence guides, Insider Gaming's money guide. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "fences",
+      "money"
+    ],
+    "asks": [
+      "best time to sell loot",
+      "do fence prices change",
+      "sell at night for more",
+      "loot price goes up and down"
+    ],
+    "entities": [
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Rates from very low to very high per loot type; fences don't keep office hours."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Each fence pays a different rate for each loot type."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.negative-money",
+    "text": "Being busted or killed costs the cash you carry plus a fee taken from your BuckMe balance; Game Rant gives the release fee as up to $843. No guide read says your money can go below zero, or what a negative balance would block.",
+    "detail": "Read on 7 Dec: Game Rant, GTABase's wanted guide, Red Bull's money guide, KeenGamer's fence guide, Insider Gaming's money guide. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "money",
+      "symptom-negative-money",
+      "busted"
+    ],
+    "asks": [
+      "my money went negative",
+      "minus dollars",
+      "money below zero",
+      "in debt after getting busted",
+      "red money number"
+    ],
+    "entities": [
+      "system:busted-and-wasted",
+      "app:buckme"
+    ],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta-6-should-you-die-surrender-wasted-busted-difference/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Busted: all pocket cash (up to $20,000) and a release fee of up to $843 from BuckMe."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pocket cash lost plus a small BuckMe fee."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Cash carried plus a fee; no negative balance."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }
