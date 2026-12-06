@@ -1,0 +1,57 @@
+{
+ "run": {
+  "key": "run-2026-12-07-contradictions-links-7",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "arsenal",
+   "law-crime",
+   "settings-controls",
+   "world-activities"
+  ],
+  "note": "Notes that state something flatly while another note reports it failing: three join the disputes on them, two are reworded."
+ },
+ "checks": [
+  {
+   "claim": "arsenal.uniques-shared-permanent",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "note": "Guides say a unique stays unlocked for good; players report losing them after dying, reloading or rearranging the loadout. Joined to dispute.unique-weapon-permanence.",
+   "was": "confirmed"
+  },
+  {
+   "claim": "community.unique-lost-after-loadout-swap",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "A player report of uniques lost without dying, against the guides' permanent unlock. Joined to dispute.unique-weapon-permanence.",
+   "was": "anecdotal"
+  },
+  {
+   "claim": "community.stick-up-restaurants-not-counted",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Fast-food restaurants reported missing from the stick-up list, against the count of 109 that includes them. Joined to dispute.stick-up-count.",
+   "was": "anecdotal"
+  },
+  {
+   "claim": "settings-controls.map-set-own-waypoint",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "The Xbox map button: Beebom says Menu, the controller settings list View. The text now says which source names which; PlayDay's options list added as a mention."
+  },
+  {
+   "claim": "world-activities.changing-rooms",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "'The safehouse wardrobe always works' was not in the sources, and a player report has it failing in a Chapter 5 mission; the phrase is dropped."
+  }
+ ],
+ "retrievals": []
+}

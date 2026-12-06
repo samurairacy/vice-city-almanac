@@ -1185,3 +1185,76 @@ model shipped with the site, run in the browser, no outside request) is
 the known remedy; it needs a download the owner has not approved and adds
 tens of megabytes to the repository. Until the owner rules, work continues
 on words: phrasings, groups of words that mean the same, and ranking.
+
+
+## D-048 · 2026-12-07 · Round eight: the words a note does not use; grades after batch 2
+
+**What batch 2's misses were.** Read one by one, most of the 31 wording
+misses are a reader stating a goal or a trouble in words the answering note
+does not contain ("where can I practice my aim" for the shooting ranges,
+"how do I make my car faster" for the mod shops). The first asks, three to
+a note, mostly repeated the note's own vocabulary.
+
+**Options.** (a) More asks of the same kind: the search engineer had
+measured about five points from the first 11,000. (b) A second pass written
+to a different rule: at least five of eight new asks must each bring a
+content word found in neither the note's text nor its asks; the goal, the
+trouble, the everyday name, the worth-it question, the comparison with older
+games, bare keywords. (c) Ranking by meaning: the owner's decision (D-047).
+Chosen: (b), as a measured pilot first.
+
+**The pilot and what it showed.** Ten writers who were shown no question
+(the brief's examples are invented) wrote eight asks each for 2,014 notes:
+the 1,007 notes batches 1 and 2 expect and 1,007 others drawn at random, so
+rivals were treated alike. On batches 1 and 2 together (480 questions,
+strict, own positions, the committed search, labels as they stood):
+
+| | Main phrasing | Variants | Wording misses, main |
+| :-- | --: | --: | --: |
+| Before | 63.3% | 55.2% | 72 |
+| 2,014 notes treated | 68.4% | 63.3% | 59 |
+| Every note treated (42,038 asks) | 67.3% | 61.3% | |
+
+The last row is the fair one: the remaining 1,849 notes are only rivals to
+these questions, and for a fresh batch they are as likely to be the answer.
+About four points on the main phrasing and six on variants. Useful, kept,
+and not the remedy: it does not approach 95%.
+
+**The labels are stale.** Several of today's "misses" lead with a newer
+note that plainly answers. The development figure understates the tree by
+an unknown amount; Judge B refreshes the batch 1 and 2 labels against
+today's data before anyone tunes further on them.
+
+**Rulings.**
+
+- *A note may carry sixteen asks* (was eight). The contract says most asks
+  should bring a word the note's text does not use.
+- *An ask is given to one note.* The assembler refuses an ask already on
+  another note (1,549 refused). Beyond that, shared asks are left alone:
+  the search engineer simulated whole-phrasing matching with shared asks
+  removed, exactly and by stem, and it moved no question on either batch.
+  The dedupe is cancelled; whole-phrasing matching stays off.
+- *The grade review* (120 notes proposed). Accepted: 55 notes to grade 0,
+  and a chapter for 53 notes that are about one later thing. Not accepted:
+  a chapter for twelve lists and rules that span chapters (the eight gangs,
+  operations counted by gang, the Strangers & Freaks lists, strands tied to
+  one lead, chapter names, missable unique weapons, the store alarm panel,
+  what is shared between the leads, who counts for races, no vehicle side
+  jobs). Placed in Chapter 3 or later they would be held from a first
+  visitor and a Chapter 1 reader who accept names; left without a chapter
+  they show to every reader at limit 1 and are held at limit 0, which is
+  what each of those readers asked for.
+- *One weak source is not a side.* A tier-4 page that puts a unique weapon
+  in another building against six guides is linked as contradicting; no
+  dispute. Where sources of standing disagree, a dispute.
+- *Contradictions found on batch 2 pages:* the Xbox map button is reworded
+  to say which source names which button; "always works" is dropped from
+  the wardrobe note (no source says it, and a fault report says otherwise);
+  three notes join the disputes they belong to, and the unique-weapon
+  dispute's question now covers reloading and loadout changes.
+- *Money and garages.* The robberies researcher keeps money; the coverage
+  mapper keeps garages and properties. Two money notes are dropped from the
+  garages patch.
+- *The export* is 6.24 MB. The search engineer builds a prebuilt index,
+  written at build time by the page's own search code, and proposes how to
+  split the export.
