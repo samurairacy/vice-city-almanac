@@ -19548,5 +19548,111 @@
     "version": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "vehicles-travel.car-wont-go-engine-icon",
+    "text": "Car barely moves or will not drive? Tap D-pad Down and look at the engine icon: yellow means repair soon, red critical, grey destroyed. A gas station fixes part of it; a Pay 'n' Spray or mod shop repairs it fully.",
+    "detail": "Bent axles and shot tyres also spoil handling while the engine icon stays green (KeenGamer).\nA car driven on at red can catch fire.\nA parked car you cannot get into at all may need a story tool first: scan it with WAiNK to see what it needs (GAMES.GG).",
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "repairs",
+      "troubleshooting"
+    ],
+    "asks": [
+      "car is slow and smoking",
+      "engine damaged how to fix",
+      "vehicle won't drive anymore",
+      "repair my ride",
+      "car won't start after a crash"
+    ],
+    "entities": [
+      "location:pay-n-spray"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-vi-car-damage-explained-and-how-to-fix-cars/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Engine icon colours, damage effects and the three kinds of repair; reported gas-station costs."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-bugs-list/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "A parked vehicle you cannot take may need a story tool; WAiNK shows whether you can take it."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "community.gas-station-repair-partial"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.secret-cars-where",
+    "text": "Hidden one-off cars: the Paul Walker Penumbra FF (Vespucci Island villa garage), the Firebug Dominator (La Cascara Motel), the Drifter Elegy (behind Gellhorn Raceway), the Black Moth Kamacho (Watson Bay) and two guarded Emerus.",
+    "detail": "The Royal Ruby Emerus is in the Vespucci Mansion garage and the Purple Drank Emerus at Chatfield Storage on Waxman Island; both are guarded hideouts, so expect a fight.\nAlso listed: a DriveShaft Gauntlet in a shed behind a house in Grayson; the Love Fist Youga in an airport hangar; a Parkland at the Halloween house in Capri; Andrew Node's Thrax in a Starfish Island mansion garage; a Golfer in Leaf Links; a Vamos in a shed in Bonanza.\nThe page does not say which can be kept without a tracker.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "secrets"
+    ],
+    "asks": [
+      "rare cars to find",
+      "one of a kind vehicles map",
+      "easter egg cars locations",
+      "where to find unique cars"
+    ],
+    "entities": [
+      "vehicle:maibatsu-penumbra-ff",
+      "vehicle:vapid-firebug-dominator",
+      "vehicle:annis-drifter-elegy",
+      "vehicle:canis-black-moth-kamacho",
+      "vehicle:progen-royal-ruby-emerus",
+      "vehicle:progen-purple-drank-emerus",
+      "vehicle:andrew-nodes-thrax"
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/gta-6-secret-easter-egg-cars/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Sixteen rows of hidden cars with where each is; guarded hideouts flagged."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "community.secret-car-guides-playbook"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
   }
 ]

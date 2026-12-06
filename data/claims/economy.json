@@ -352,7 +352,10 @@
     "asks": [
       "why can't i pay cash for expensive items",
       "big purchases cash or bank",
-      "buying a car with cash"
+      "buying a car with cash",
+      "shop won't take my cash",
+      "why can't i pay cash for this",
+      "spending limit in stores"
     ],
     "entities": [
       "app:buckme"
@@ -372,7 +375,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7381,9 +7384,10 @@
       "stock-market"
     ],
     "asks": [
-      "stock market",
+      "is there a share market",
       "can i buy stocks",
-      "invest money"
+      "invest my cash somewhere",
+      "trade shares like in gta 5"
     ],
     "entities": [
       "system:family-savings",
@@ -7686,6 +7690,62 @@
       }
     ],
     "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.shop-discounts",
+    "text": "Shop discounts: GTA+ members get 10% off at some gun, clothes, hair, tattoo and mod shops. BuckMe Silver takes 20% off RydeMe and Gold 20% off garages. No BuckMe tier discounts clothes, hair or guns.",
+    "detail": "How BuckMe Gold is reached is disputed (dispute.checking-limit-trigger). Andrew gives Jason an informal discount in Gear Up (Beebom). GTA+ also adds 10% to owned vehicle sales.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "money",
+      "discounts"
+    ],
+    "asks": [
+      "cheaper prices at shops",
+      "gta plus discount shops",
+      "buckme discounts",
+      "how to get money off in stores"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.rockstargames.com/VI/gta-plus",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "10% off at select businesses: weapons, clothes, hairdressers, tattooists, mod shops."
+      },
+      {
+        "url": "https://www.player.one/gta-6-adds-optional-gta-story-mode-perks-including-chapter-3-sports-car-garage-transit-164586",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The discount is not at every shop."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Tier perks: Silver 20% off RydeMe, Gold 20% off garages, Black a livery discount."
+      }
+    ],
+    "first_seen": "2026-11-23",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,

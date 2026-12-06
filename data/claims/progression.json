@@ -2352,7 +2352,8 @@
    "character getting fat",
    "does the game track weight",
    "body fat and muscle",
-   "why is jason heavier"
+   "why is jason heavier",
+   "weight gain like san andreas"
   ],
   "entities": [
    "app:fitness"
@@ -8039,5 +8040,101 @@
   "version": null,
   "dispute": null,
   "impact": 2
+ },
+ {
+  "id": "progression.switch-greyed-out-why",
+  "text": "Other character greyed out in the switch menu? Switching opens partway through Chapter 2; a mission for one lead locks it until it ends; and just after a swap the other may be leaving in a RydeMe, so wait and reopen the menu.",
+  "detail": "Hold D-pad Right to open the Partner Menu, then press R1 (RB); a quick tap of Right sets off placed explosives instead (KeenGamer).\nIf one character stays greyed out after a Chapter 3 mission, update the game: the 30 November update fixed a switching lock there.",
+  "kind": "tip",
+  "status": "confirmed",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "switching",
+   "troubleshooting"
+  ],
+  "asks": [
+   "can't swap to the other one",
+   "portrait grey in partner menu",
+   "switch character not working",
+   "stuck playing one character"
+  ],
+  "entities": [
+   "system:character-switching",
+   "control:switch-character"
+  ],
+  "sources": [
+   {
+    "url": "https://www.videogameschronicle.com/guide/how-to-change-characters-in-gta-6",
+    "stance": "supports",
+    "access": "read",
+    "note": "Greyed out means busy elsewhere for an in-game reason; a RydeMe departure can grey it out for a moment."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/how-to-switch-between-jason-and-lucia-in-gta-6/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Not unlocked yet, a character-locked mission, or the partner busy; hold rather than tap."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "related": [
+   {
+    "type": "refines",
+    "claim": "progression.switch-unlock-chapter-2"
+   }
+  ],
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "progression.cant-sleep-open",
+  "text": "You can sleep only in a bed at one of your safehouses, choosing a wake-up time; nowhere else has a bed you can use. No guide read says what stops you sleeping in your own bed.",
+  "detail": "Read 7 Dec 2026: KeenGamer's sleep guide and players' threads on having nowhere to sleep away from home. A relay question is filed.",
+  "kind": "open-question",
+  "status": "reported",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "sleep",
+   "troubleshooting"
+  ],
+  "asks": [
+   "bed won't let me rest",
+   "no sleep prompt",
+   "where can i sleep"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://www.keengamer.com/articles/guides/how-to-skip-time-and-sleep-in-gta-6-day-length-and-best-time-for-crimes/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Safehouse beds only; pick morning, evening or night; full Health and Stamina."
+   }
+  ],
+  "first_seen": "2026-11-19",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "related": [
+   {
+    "type": "refines",
+    "claim": "community.no-sleep-away-from-home"
+   }
+  ],
+  "dispute": null,
+  "impact": 1
  }
 ]

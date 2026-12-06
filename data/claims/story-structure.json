@@ -25352,7 +25352,9 @@
   "asks": [
    "why do ending counts differ",
    "how many endings really",
-   "ending variations"
+   "ending variations",
+   "more endings than gta 5",
+   "is it three endings again"
   ],
   "entities": [
    "system:endings"
@@ -38388,6 +38390,300 @@
    }
   ],
   "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.story-length-vs-gta-v",
+  "text": "Reviewers took 42 to 115 hours to finish the story, about 73 on average across four reviews, against roughly 30 to 32 hours for GTA V's story: about twice as long. These are review times, not player averages.",
+  "detail": "GameRiv's own estimates: 50 to 60 hours for the story alone, 80 to 110 with side content, 200 or more for 100%.\nReviewers who did more side content took longer.",
+  "kind": "fact",
+  "status": "anecdotal",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "gta-v-comparison",
+   "length"
+  ],
+  "asks": [
+   "longer than gta 5",
+   "story hours compared to five",
+   "is it twice as long",
+   "how many hours vs gta v"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://gameriv.com/gta-6-how-long-to-beat/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Four reviewers' times and their average; a table giving GTA V's story as 30 to 32 hours, without a named source."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "related": [
+   {
+    "type": "refines",
+    "claim": "story-structure.story-60-80-hours"
+   }
+  ],
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.greyed-mission-icon",
+  "text": "No guide read says what a greyed-out mission icon means. The legend they give: story missions pink with black letters, optional ones black with pink letters, side activities purple, an hourglass on time-sensitive ones.",
+  "detail": "The causes note says why a marker may be missing altogether. Read again on 7 Dec: PowerPyx's full walkthrough, GAMES.GG's mission-finding guide (updated 23 Nov), dtgre's no-missions guide (fan site, updated 2 Dec) and Beebom on cancelling or restarting a mission. None mentions a grey or faded icon. Asked of the relay (MP3, missions-playing).",
+  "action": null,
+  "kind": "open-question",
+  "status": "reported",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "map"
+  ],
+  "asks": [
+   "grey mission marker on the map",
+   "faded mission blip",
+   "what does a grey icon mean",
+   "mission icon grey and won't start",
+   "map icon colours meaning"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The map legend, with the hourglass for time-sensitive missions; no grey or faded icon."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-find-missions/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Pink, black and purple markers; no grey or faded icon."
+   },
+   {
+    "url": "https://www.dtgre.com/2026/11/gta-6-no-missions-showing-chapter-1-story-progression-fix.html",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "A missing icon does not always mean the mission is gone; no grey icon."
+   },
+   {
+    "url": "https://beebom.com/gta-6-cancel-or-restart-mission/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Restarting and checkpoints; no word on map icons."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.partner-left-behind",
+  "text": "No guide read says a mission fails if you leave your partner behind, or how far counts as too far. Players report that walking away from a joint mission can cost a relationship level.",
+  "detail": "Read again on 7 Dec: PowerPyx's full walkthrough, GAMES.GG's mission-finding guide (updated 23 Nov), dtgre's no-missions guide (fan site, updated 2 Dec) and Beebom on cancelling or restarting a mission. None names a fail for leaving the partner. Asked of the relay (MG17 in missions-2).",
+  "action": null,
+  "kind": "open-question",
+  "status": "reported",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "relationship"
+  ],
+  "asks": [
+   "partner too far away and the mission failed",
+   "do i have to stay with lucia in missions",
+   "left jason behind in a mission",
+   "abandon my partner during a mission",
+   "what happens if i drive off without my partner"
+  ],
+  "entities": [
+   "system:relationship-status"
+  ],
+  "sources": [
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-find-missions/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Some jobs need one lead to start; no failure for leaving the partner."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Missions tagged Jason, Lucia or solo; no failure for leaving the partner."
+   },
+   {
+    "url": "https://www.dtgre.com/2026/11/gta-6-no-missions-showing-chapter-1-story-progression-fix.html",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Missions that need one lead; no failure for leaving the partner."
+   },
+   {
+    "url": "https://beebom.com/gta-6-cancel-or-restart-mission/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Fail screen and checkpoints; no partner failure named."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1y68ei5/lucia_hates_me_so_much_right_now/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Walking away from a joint mission can cost relationship."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTAVI/comments/1ybwpw8/use_the_help_menu/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Walking away from a joint mission can cost relationship."
+   }
+  ],
+  "first_seen": "2026-11-26",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.missed-story-call",
+  "text": "A story call you miss or turn down is not lost: unanswered conversations stay in the phone's Recents to finish later, and quest givers' jobs still come whatever order you play in.",
+  "detail": "Pressing Circle (B) while the phone rings rejects the call (a held community note). Players also report that ignoring your partner's calls and texts can cost relationship; that is the partner's calls, not story calls. If a call never comes at all, the stuck notes give the steps. Read again on 7 Dec: PowerPyx's full walkthrough, GAMES.GG's mission-finding guide (updated 23 Nov), dtgre's no-missions guide (fan site, updated 2 Dec) and Beebom on cancelling or restarting a mission.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "phone"
+  ],
+  "asks": [
+   "missed a phone call for a mission",
+   "rejected a call by accident",
+   "declined the story call",
+   "does a missed call come back",
+   "hung up on a contact now no mission"
+  ],
+  "entities": [
+   "app:contacts"
+  ],
+  "sources": [
+   {
+    "url": "https://www.dtgre.com/2026/11/gta-6-no-missions-showing-chapter-1-story-progression-fix.html",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Unanswered conversations stay in Recents and can be finished later; the mission can still appear."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Quest givers' jobs always come in the end, whatever order you play in."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-find-missions/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Follow-up calls can come days or weeks later; carry on until the contact gets in touch."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 2
+ },
+ {
+  "id": "story-structure.brian-heder-later",
+  "text": "No guide read says what becomes of Brian Heder by the end of the story. Beebom's guide to the story's deaths names him only as present at Swamped in Chapter 1.",
+  "detail": "Read on 7 Dec: Beebom's deaths guide (4 Dec) and FinalBoss's ending and post-game guide (updated 1 Dec); neither says. Asked of the relay (MG18 in missions-2).",
+  "action": null,
+  "kind": "open-question",
+  "status": "reported",
+  "spoiler": 3,
+  "chapter_from": 5,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious"
+  ],
+  "tags": [
+   "characters",
+   "endings"
+  ],
+  "asks": [
+   "what happens to brian heder",
+   "brian heder fate",
+   "is brian in the ending",
+   "where is brian later in the story",
+   "brian after chapter 1"
+  ],
+  "entities": [
+   "character:brian-heder"
+  ],
+  "sources": [
+   {
+    "url": "https://beebom.com/all-gta-6-character-deaths/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Brian is named only in Donnie's row, at Swamped; nothing on his own fate."
+   },
+   {
+    "url": "https://finalboss.io/gta-6-ending-post-game",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Ending and post-game guide; Brian not named."
+   }
+  ],
+  "first_seen": "2026-12-04",
   "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,

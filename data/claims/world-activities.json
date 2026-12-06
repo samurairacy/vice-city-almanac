@@ -3716,9 +3716,11 @@
       "diving"
     ],
     "asks": [
-      "underwater secrets",
+      "secrets under the water",
       "sunken ships",
-      "shipwrecks to find"
+      "shipwrecks to find",
+      "what's on the seabed",
+      "things to find while diving"
     ],
     "entities": [
       "activity:underwater-discoveries",
@@ -5510,7 +5512,9 @@
     "asks": [
       "ghost on the road",
       "car stalls at night",
-      "ghost locations"
+      "where ghosts appear",
+      "every ghost in the game",
+      "haunted spots"
     ],
     "entities": [
       "activity:random-events",
@@ -9715,7 +9719,9 @@
     "asks": [
       "how much are tattoos",
       "most expensive tattoo",
-      "cheap tattoos"
+      "cheap tattoos",
+      "price of a tattoo",
+      "tattoo price list"
     ],
     "entities": [
       "location:black-spot-tattoo",
@@ -9930,7 +9936,8 @@
     ],
     "asks": [
       "how much is a haircut",
-      "dye hair cost"
+      "dye hair cost",
+      "salon prices"
     ],
     "entities": [
       "location:kurts-barber-shop",
@@ -11278,9 +11285,16 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-change-clothes-save-outfits/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Jason and Lucia each have their own wardrobe."
       }
     ],
-    "first_seen": "2026-11-24",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -20460,7 +20474,9 @@
     ],
     "asks": [
       "where is sharktooth island",
-      "small island by waning sands"
+      "small island by waning sands",
+      "island with a hidden bunker",
+      "secret islands off the coast"
     ],
     "entities": [
       "region:sharktooth-island",
@@ -20618,7 +20634,8 @@
     "asks": [
       "more interiors than gta 5",
       "can you go inside more buildings",
-      "how many buildings can you enter"
+      "how many buildings can you enter",
+      "does leonida feel more lived in"
     ],
     "entities": [
       "term:enterable-building",
@@ -21198,12 +21215,13 @@
       "money"
     ],
     "asks": [
-      "taxi missions",
+      "taxi fares for cash",
       "paramedic missions",
-      "vigilante missions",
+      "vigilante work",
       "can i get a job",
       "firefighter side job",
-      "odd jobs for money"
+      "odd jobs for money",
+      "ambulance and fire truck jobs from old games"
     ],
     "entities": [
       "character:kyle-mckittrick",
@@ -21649,12 +21667,12 @@
   },
   {
     "id": "world-activities.mission-clothing-rewards",
-    "text": "One guide lists clothes from missions: a camouflage outfit from Bret's hunting mission, the mask you pick in Credit Check, Donnie's aviators in Don Gone, Lucia's sunglasses in Day Release, a Rusty Anchor shirt and cap from Ring the Bell.",
-    "detail": "A thin shop site alone; no second page confirms these. The Day Release sunglasses are confirmed separately and are missed once you leave the yacht. Beebom adds a gold-and-green Crowex watch from Dubious Provenance.",
+    "text": "Clothes from missions and side jobs: Ring the Bell! lets you buy a Rusty Anchor T-shirt and cap at the bar, Bret's fourth target deck gives a camo hunting set, and Don Gone has optional aviators on a bedroom shelf.",
+    "detail": "Ring the Bell! (Chapter 1, Jason, optional and missable) unlocks the items for sale rather than giving them (GAMES.GG). Bret's ninth deck adds a Killtelligence Provisions shirt (PowerPyx). No page says the Don Gone aviators reach the wardrobe (Beebom). VGC's Credit Check walkthrough has you pick a mask set but does not say you keep it. IGGM's list started this note. Lucia's Day Release sunglasses have their own note; Beebom adds a Crowex watch from Dubious Provenance.",
     "action": null,
     "kind": "fact",
-    "status": "anecdotal",
-    "spoiler": 2,
+    "status": "reported",
+    "spoiler": 1,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -21696,9 +21714,37 @@
         "access": "read",
         "basis": "assertion",
         "note": "A watch from Dubious Provenance; a curb chain early in Chapter 1."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-ring-the-bell-mission-cal-rusty-anchor-rewards/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Ring the Bell! unlocks the white Rusty Anchor T-shirt and cap to buy at the bar."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Target Deck #4 gives a full Killtelligence camo hunting set; #9 a Provisions shirt."
+      },
+      {
+        "url": "https://beebom.com/gta-6-don-gone-mission/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Optional aviators on the shelves at the bedroom entrance."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-credit-check-walkthrough/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "You choose a mask set; nothing says you keep it."
       }
     ],
-    "first_seen": "2026-12-03",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -21710,7 +21756,7 @@
     "detail": "Read on 7 Dec: GAMES.GG on tattoo shops, KeenGamer's tattoo studios guide, Gfinity's character customization guide (hair, makeup, tattoos, piercings, grillz; no surgery), The Tab. Search summaries (not read) give $250 twice and 'free' once. Asked of the relay.",
     "action": null,
     "kind": "open-question",
-    "status": "anecdotal",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -21742,13 +21788,20 @@
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Studios and styles; no surgery."
+        "note": "Removal costs $250."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-character-customization-guide-all-barber-shops-tattoo-parlors-piercings-grillz",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hair, makeup, tattoos, piercings, grillz; no surgery."
       }
     ],
-    "first_seen": "2026-11-29",
+    "first_seen": "2026-11-27",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -21814,6 +21867,513 @@
       }
     ],
     "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.gone-since-gta-v",
+    "text": "Gone since GTA V: tennis, darts, bowling, taxi and emergency side jobs, the stock market, and buying houses or businesses. Golf, mini golf, pool and basketball are still here.",
+    "detail": "Taxis, ambulances and fire trucks are still on the roads but start no jobs (FandomWire).\nGarages are the only property you can buy; safehouses come with the story.\nThe phone has no 911 and no web browser, and boats and planes cannot be bought (The Tab).\nThere is no mission replay either.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "gta-v-comparison"
+    ],
+    "asks": [
+      "missing gta v activities",
+      "what did they take out from five",
+      "removed side activities",
+      "is tennis in the game"
+    ],
+    "entities": [
+      "activity:golf",
+      "activity:mini-golf"
+    ],
+    "sources": [
+      {
+        "url": "https://fandomwire.com/biggest-gta-6-features-rockstar-quietly-removed-ranked-by-popularity/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Odd jobs, emergency missions and tennis gone; no property to buy; golf, mini golf and basketball remain."
+      },
+      {
+        "url": "https://gamerant.com/grand-theft-auto-gta-6-cut-features/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Tennis, a GTA V pastime, was planned and cut, Rockstar North told PC Games."
+      },
+      {
+        "url": "https://thetab.com/2026/11/26/seven-things-that-have-been-removed-in-gta-6-like-calling-911-and-buying-boats",
+        "stance": "supports",
+        "access": "read",
+        "note": "Taxi jobs, darts, bowling, tennis, the stock market and buying property gone."
+      },
+      {
+        "url": "https://rockstarintel.com/rob-nelson-explains-why-tennis-theatres-was-removed-from-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Darts and taxi missions noticed missing; tennis cut."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.no-darts-or-bowling"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.peyote-animals-open",
+    "text": "Animals are hunted, studied with WAiNK and turn up in easter eggs such as the jet-ski dog. No guide read names a peyote plant or any way to play as an animal, as GTA V had.",
+    "detail": "Read 7 Dec 2026: Dexerto's easter-egg index and The Loadout's 23 secrets. A relay question is filed.",
+    "kind": "open-question",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "gta-v-comparison",
+      "secrets"
+    ],
+    "asks": [
+      "turn into an animal",
+      "peyote plants gta six",
+      "play as a dog"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Index of 36 easter eggs (updated 2 December): no peyote or animal transformation."
+      },
+      {
+        "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
+        "stance": "supports",
+        "access": "read",
+        "note": "Twenty-three secrets: animals appear (turtles, the jet-ski dog) but no transformation."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.murder-mystery-open",
+    "text": "GTA V's letter-scrap murder mystery has no counterpart in the lists read; the nearest are the feuding lighthouse-keeper ghosts and a crime-conspiracy podcast. No guide read describes a murder mystery to solve.",
+    "detail": "Read 7 Dec 2026: The Loadout's 23 secrets and Dexerto's easter-egg index. A relay question is filed.",
+    "kind": "open-question",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "gta-v-comparison",
+      "secrets"
+    ],
+    "asks": [
+      "cold case to solve",
+      "letter scraps mystery",
+      "solve a murder easter egg"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
+        "stance": "supports",
+        "access": "read",
+        "note": "Twenty-three secrets: the lighthouse keepers and a conspiracy podcast; no case to solve."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Index of 36 easter eggs: none is a murder mystery."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.drivable-submarine-open",
+    "text": "The Kraken wreck off Gloriana Key is reached by boat and scuba gear. No guide read names a submarine you can drive, and none of the 36 easter eggs on Dexerto's list is one.",
+    "detail": "Read 7 Dec 2026: Game Rant's Kraken guide and Dexerto's easter-egg index. A fan map site's claim of a drivable mini-sub came up in a search but was not read, and no publisher repeats it. A relay question is filed.",
+    "kind": "open-question",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "underwater"
+    ],
+    "asks": [
+      "drive a sub",
+      "submersible vehicle",
+      "underwater vehicle to explore"
+    ],
+    "entities": [
+      "activity:gloriana-key-kraken-wreck"
+    ],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta-6-kraken-location-easter-egg/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Boat to the spot south-east of Gloriana Key, scuba gear, dive; no submarine mentioned."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Index of 36 easter eggs: no drivable submarine."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.shops-while-wanted",
+    "text": "Shops stay usable while police know your look: a new haircut or tattoo can even clear part of your Heat. No guide read says a store, barber, tattoo studio or gun store turns you away or calls police because you are wanted.",
+    "detail": "Read on 7 Dec: Gfinity's customization, store and wanted guides, Red Bull, VGC's and GAMES.GG's clothes guides, GAMES.GG's store robbery and Pay 'n' Spray guides, PowerPyx's Pay 'n' Spray list, KeenGamer's masks guide, KeenGamer's and Insider Gaming's weapons guides. Search summaries (MMOGah, MetaForge; both refused us) say a Pay 'n' Spray cannot be entered while police see you or inside the search area; not read. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "wanted",
+      "police"
+    ],
+    "asks": [
+      "can i shop with a wanted level",
+      "buy clothes while the cops are after me",
+      "store refuses me when wanted",
+      "get a haircut during a chase"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-character-customization-guide-all-barber-shops-tattoo-parlors-piercings-grillz",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A new look at a salon or tattoo parlour can clear half of your Heat."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A haircut helps put distance between you and the police description."
+      },
+      {
+        "url": "https://allthings.how/?p=364561",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A Pay 'n' Spray may not service some cars, depending on the tracker."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.when-shops-open",
+    "text": "When shops open: gun stores in Gear Up and mod shops in Just a Scratch, both Chapter 1; tattoo studios from Chapter 1. Clothes stores, salons, Pay 'n' Sprays, car washes and electronics stores appear on the map as you explore.",
+    "detail": "Every store is open around the clock once found (see the 24-hour note). The Ultimate Edition shops open in Chapter 1. Get the Chop is an optional Chapter 1 errand at Barnacle Beauties; no page says salons are shut before it. Jason buys the Big Shots tactical set ($96) in Unwanted Attention (KeenGamer). Gyms: Jason's Key Lento home has a workout spot; most gyms charge a one-time membership (Shacknews, PowerPyx).",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "unlocks"
+    ],
+    "asks": [
+      "when do shops unlock",
+      "when can i get a tattoo",
+      "when do gun stores open",
+      "first mod shop",
+      "every shop unlock"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-gear-up-mission/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Gear Up is the first time you discover Ammu-Nation."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-14-mod-shop-locations-and-vehicle-customization/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Coastal Auto Care is the first mod shop, in Just a Scratch; others appear as the map is uncovered."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The Inked Mermaid can be visited during the opening chapter."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-character-customization-guide-all-barber-shops-tattoo-parlors-piercings-grillz",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Tattoo parlours usable as early as Chapter 1."
+      },
+      {
+        "url": "https://www.powerpyx.com/?p=371138",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "19 Pay 'n' Sprays, marked as the map is unfogged."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/pay-n-spray-guide-grand-theft-auto-6-locations-services/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pay 'n' Sprays appear automatically as you uncover the map."
+      },
+      {
+        "url": "https://www.powerpyx.com/?p=371140",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Six car washes, optional, no story requirement."
+      },
+      {
+        "url": "https://www.powerpyx.com/?p=371148",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Fifteen electronics stores; no unlock condition."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-24-gun-store-locations-and-where-to-buy-lmgs-snipers-and-launchers/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Chuck's is the one Limited store."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.shop-fixes-in-updates",
+    "text": "The 30 November update fixed missing store clerks, robbed stores shutting too long or not at all, Pay 'n' Sprays not working, guns that could not be bought, wrong store prices and owned clothes vanishing. The launch update fixed a gym bar.",
+    "detail": "Also in 930.087.001: temporary clothing lasting too long, Ultimate Edition items missing from stores, store menu tiles, getting stuck in stores, garages and lifts, and BuckMe interest being blocked. Neither update changed hair, tattoos, mod shops or prices.",
+    "action": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "updates",
+      "patch"
+    ],
+    "asks": [
+      "what did the update fix in shops",
+      "store bugs fixed",
+      "were shop prices changed in the patch",
+      "shops after the 930 update"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The 930.087.001 notes."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-update-930087001-patch-notes-all-fixes-changes",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The same lines."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Both updates' notes."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/news/gta-6-gets-new-update-on-ps5-and-xbox-full-patch-notes-revealed/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Launch update: the deadlift bar fix."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.shops-after-the-story",
+    "text": "After the credits the game returns you to just before the finale, and shops stay open and robbable. No guide read says any shop or service closes or changes after the story.",
+    "detail": "Read on 7 Dec: Beebom's and GAMES.GG's after-the-story guides, Red Bull's list of things to do after the story. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "shops",
+      "post-story"
+    ],
+    "asks": [
+      "shops open after the credits",
+      "do stores close after the story",
+      "post game shopping",
+      "buy clothes after beating the game"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-free-roam-after-ending/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "All banks, heists and shops remain available to rob."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/can-you-continue-playing-gta-6-after-completing-the-main-story/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Returns you to the moment before the final story sequence."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.hairstyles-not-kept",
+    "text": "A hairstyle you paid for is not kept: going back to it later means paying again.",
+    "detail": "GAMES.GG says the same. Prices are in the haircut prices note.",
+    "action": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "salons",
+      "appearance",
+      "money"
+    ],
+    "asks": [
+      "do i have to pay again for an old hairstyle",
+      "switch back to my old haircut",
+      "are hairstyles saved"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Switching back to an earlier style costs again."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-character-customization-guide-all-barber-shops-tattoo-parlors-piercings-grillz",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The same."
+      }
+    ],
+    "first_seen": "2026-11-24",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,

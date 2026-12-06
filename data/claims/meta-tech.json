@@ -6255,11 +6255,10 @@
       "release"
     ],
     "asks": [
-      "is gta 6 ok for kids",
-      "what is it rated for kids",
-      "is it 18+",
-      "what is gta 6 rated",
-      "rated m for what"
+      "what age is it rated for",
+      "pegi and esrb rating",
+      "is it rated m",
+      "can a 15 year old play it"
     ],
     "entities": [
       "region:leonida"
@@ -6805,6 +6804,353 @@
     "first_seen": "2026-11-30",
     "last_checked": "2026-12-07",
     "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.save-greyed-out-why",
+    "text": "Save Game greyed out? You cannot save during a mission or errand, in the opening prologue, while wanted or fighting, or after entering a cheat. Finish the job or lose the police, then save from Pause > Game; no safehouse is needed.",
+    "detail": "After a cheat, load a save made before it: saving stays off for that session (GameRiv).\nAn unfinished small errand, such as a shopping objective, can also block it; tap D-pad Down to see open objectives (GameRiv).\nSome players still cannot save with nothing active; GameRiv suggests checking the autosave's date under Load Game and reporting it to Rockstar.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "saves",
+      "troubleshooting"
+    ],
+    "asks": [
+      "option to save is grey",
+      "game won't let me make a save",
+      "save button disabled",
+      "why is saving locked",
+      "game will not save"
+    ],
+    "entities": [
+      "system:save-game"
+    ],
+    "sources": [
+      {
+        "url": "https://gameriv.com/gta-6-save-game-greyed-out-fix/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Mission or errand, police, combat, the prologue and cheats each block saving; no safehouse or bed needed."
+      },
+      {
+        "url": "https://allthings.how/?p=360595",
+        "stance": "supports",
+        "access": "read",
+        "note": "Save Game stays greyed out until the mission in progress ends."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "story-structure.no-save-when-wanted"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.loading-screen-stuck",
+    "text": "Stuck on a loading screen: wait a few minutes after an update, then close the game fully and restart the console (not Rest Mode). Install pending updates; on PS5 move the game to internal storage and Restore Licences; reinstall last.",
+    "detail": "Before reinstalling, try PS5 Safe Mode > Clear Cache and Rebuild Database, which keeps your data; do not choose Reset PS5 (GAMES.GG).\nA padlock on the game tile means a licence problem: Settings > Users and Accounts > Other > Restore Licences (The Droid Guy).\nIf the game closes to the home screen instead, it is a crash, not a load fault.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "troubleshooting",
+      "crashes"
+    ],
+    "asks": [
+      "load screen never ends",
+      "game won't get past loading",
+      "loading forever ps5",
+      "frozen on load"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://thedroidguy.com/gta-6-stuck-on-loading-screen-1293075",
+        "stance": "supports",
+        "access": "read",
+        "note": "Causes (stuck process, console state, missing update, USB storage, licence, corrupt cache) and fixes in order."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-crash-fix-freezing-loading-problems-ps5/",
+        "stance": "supports",
+        "access": "read",
+        "note": "System update, restart, storage, Restore Licences, Safe Mode Clear Cache and Rebuild Database, reinstall after backing up saves."
+      }
+    ],
+    "first_seen": "2026-11-12",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.bug-black-screens-and-crashes"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.launch-crashes-console-workarounds",
+    "text": "At launch some PS5 owners could not start the game or crashed early, often with error CE-108255-1, and some on Xbox Series X crashed within minutes. Players' fixes (Restore Licences, rebuild the database, reinstall) worked for only some.",
+    "detail": "Neither Sony nor Rockstar had commented by 23 November (Kotaku); Rockstar's help page sent console errors to PlayStation or Xbox support (Dexerto).\nThe 30 November update fixed many crashes; update first.",
+    "kind": "bug",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "crashes",
+      "troubleshooting"
+    ],
+    "asks": [
+      "game crashes at the start",
+      "crash in the prologue",
+      "ce-108255-1 fix",
+      "console shuts off playing"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://kotaku.com/some-unlucky-gta-6-players-keep-running-into-crashes-on-ps5-but-there-are-workarounds-2000758451",
+        "stance": "supports",
+        "access": "read",
+        "note": "PS5 crashes and CE-108255-1; workarounds that helped some players; no statement then."
+      },
+      {
+        "url": "https://dexerto.com/gta/gta-6-players-report-game-breaking-crashes-on-ps5-and-xbox-3430090",
+        "stance": "supports",
+        "access": "read",
+        "note": "Crashes on PS5, PS5 Pro and Series X at launch; clearing cache and reinstalling did not help some."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "community.ps5-ce-108255-1-autosave-crash"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.crashes-ps5-vs-xbox-open",
+    "text": "Crashes were reported on both PS5 and Xbox Series X at launch, and the PS5 error CE-108255-1 is the one most written about. No guide read says which console crashes more, before or after the 30 November update.",
+    "detail": "Read 7 Dec 2026: Dexerto's and Kotaku's crash reports and the GAMES.GG and Beebom bug lists; none compares the consoles.",
+    "kind": "open-question",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "crashes",
+      "platforms"
+    ],
+    "asks": [
+      "which console is more stable",
+      "fewer crashes on xbox",
+      "is ps5 version glitchy"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://dexerto.com/gta/gta-6-players-report-game-breaking-crashes-on-ps5-and-xbox-3430090",
+        "stance": "supports",
+        "access": "read",
+        "note": "Reports from PS5, PS5 Pro and Series X players; no ranking of consoles."
+      },
+      {
+        "url": "https://kotaku.com/some-unlucky-gta-6-players-keep-running-into-crashes-on-ps5-but-there-are-workarounds-2000758451",
+        "stance": "supports",
+        "access": "read",
+        "note": "PS5 only; Xbox not discussed."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.looks-like-a-bug",
+    "text": "Not a bug: a greyed-out character (story lock), a parked car you cannot take (needs a story tool), a gun gone from your hands (you carry two sidearms and two longarms), lower health or stamina (stats shrink without training).",
+    "detail": "Check WAiNK for what a car needs, the trunk or a gun-store locker for missing guns, and the Fitness app for each stat's workout window (GAMES.GG).\nStash bags you carry are lost for good if you are killed; bags left in a vehicle may come back if it is impounded.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "troubleshooting"
+    ],
+    "asks": [
+      "is this a glitch or normal",
+      "my stats went down by themselves",
+      "weapon disappeared from wheel",
+      "can't steal this parked car"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-bugs-list/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Its section on rules that look like bugs, with what to check for each."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "arsenal.loadout-limit"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.known-faults-status",
+    "text": "Known faults (7 Dec): story calls, autosaves, an unshakeable wanted level, stuck weather, the deadlift and partner bags were fixed on 23 Nov; switching locks, missing blips and many crashes on 30 Nov. CE-108255-1 is not named in any notes.",
+    "detail": "Not listed as fixed in either update: the PS5 crash error CE-108255-1 (GAMES.GG), and the money glitch, which still worked after the first update.\nBeebom's tracker (28 Nov) names no fix for a Chapter 4 story call that never arrives, and gives a workaround.",
+    "kind": "meta",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "bugs",
+      "updates"
+    ],
+    "asks": [
+      "list of glitches still in the game",
+      "what has rockstar fixed so far",
+      "outstanding bugs",
+      "bug list gta six"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "note": "The 23 November fixes."
+      },
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "The 30 November fixes, including character swaps and mission blips."
+      },
+      {
+        "url": "https://beebom.com/gta-6-bugs-tracker/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Faults seen with no fix named, among them a Chapter 4 call that never comes and falling into the void with the phone out."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-bugs-list/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "CE-108255-1 not named in the launch update's notes; the money glitch still worked after it."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.patch-timeline-two-updates"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.phone-in-tight-spot-fall",
+    "text": "Taking the phone out while squeezed between a car and a wall or fence can drop you through the world. Only restarting the game gets you out, so save before squeezing into tight spots.",
+    "detail": null,
+    "kind": "bug",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "bugs",
+      "phone"
+    ],
+    "asks": [
+      "fell through floor using phone",
+      "dropped under the world",
+      "phone glitch fall"
+    ],
+    "entities": [
+      "control:phone"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-bugs-tracker/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Phone use in a tight gap sent Jason into the void; a restart was needed."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.fell-through-map-steps"
+      }
+    ],
     "dispute": null,
     "impact": 1
   }

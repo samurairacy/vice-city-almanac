@@ -6975,5 +6975,58 @@
     ],
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "settings-controls.wont-run-l3",
+    "text": "Character won't run? On the Default controls you run by clicking the left stick (L3), and click again to sprint; X or A jumps. Choose the Classic scheme to run with X or A as in GTA V. If sprinting stops, stamina is empty.",
+    "detail": "GAMES.GG lists jumping when you meant to run among the rules that look like bugs.\nCardio training raises how long you can sprint.",
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "controls",
+      "troubleshooting"
+    ],
+    "asks": [
+      "sprint button doesn't work",
+      "keeps jumping instead of running",
+      "how to go faster on foot",
+      "walking only",
+      "player won't sprint or run"
+    ],
+    "entities": [
+      "control:run"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-to-sprint",
+        "stance": "supports",
+        "access": "read",
+        "note": "L3 on Default, X or A on Classic; sprinting raises stamina over time."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-bugs-list/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Jumping when you meant to run is the left-stick run input, not a fault."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "settings-controls.default-run-on-l3"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
   }
 ]
