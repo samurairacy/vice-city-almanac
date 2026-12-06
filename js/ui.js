@@ -1380,7 +1380,10 @@
     (e.facts || []).forEach(function (f) {
       var c = f.claim ? claimOf(f.claim) : null;
       var held = c && !visClaim(c, { scope: sid('fact', e.key) }).open;
-      var value = held ? '<span class="muted">Held back (spoiler)</span>' : esc(fmtNum(f.value)) + (f.unit ? ' <span class="muted">' + esc(f.unit) + '</span>' : '');
+      // A currency unit goes before the number ("$250,000"); any other unit after it.
+      var value = held ? '<span class="muted">Held back (spoiler)</span>'
+        : f.unit === '$' ? esc('$' + fmtNum(f.value))
+        : esc(fmtNum(f.value)) + (f.unit ? ' <span class="muted">' + esc(f.unit) + '</span>' : '');
       var mark = c && !held ? '<a class="fact-claim" href="' + esc(href('claim', c.key)) + '" title="' + esc(label('claim_status', c.status)) + '">' +
         statusMark(c.status) + '<span class="sr-only">' + esc(label('claim_status', c.status)) + '</span></a>' : '';
       rows.push('<div class="fact"><dt>' + esc(f.label) + '</dt><dd>' + value + mark + '</dd></div>');
@@ -1589,6 +1592,40 @@
   // a guide or a list goes through this, so they cannot disagree.
   function gradedGuide(x) {
     return { key: x.key, type: 'guide', spoiler: x.spoiler || 0, chapter: x.chapterTo || null, sub: {}, _of: x };
+  }
+
+  // visGuide(x, opts) — whether a guide or list as a whole may be shown
+  // (round six, the spoiler-rule engineer's decision 4). The spoiler limit
+  // reads its LAST chapter (gradedGuide: its names run to there). The horizon
+  // reads a CHECKLIST's FIRST chapter: a list whose early rows are the
+  // reader's own is not hidden whole because its last section is ahead; each
+  // row holds itself (vis.item). A GUIDE keeps its last chapter for the
+  // horizon too: its prose sections carry no grade of their own, so nothing
+  // inside would hold a later chapter's paragraphs. One with no first
+  // chapter has no horizon, as an entry with no chapter has none.
+  function visGuide(x, opts) {
+    opts = opts || {};
+    if (!x || !x.items) return visEntity(gradedGuide(x), opts);
+    var v = visEntity(gradedGuide(x), Object.assign({}, opts, { ignoreHorizon: true }));
+    if (!v.open || v.peeked || opts.ignoreHorizon || !x.chapterFrom) return v;
+    return visEntity({ key: x.key, type: 'guide', spoiler: x.spoiler || 0, chapter: x.chapterFrom, sub: {} }, opts);
+  }
+  // splitGuides(list, opts) → {shown, held}, as vis.split gives, for guides
+  // and checklists through visGuide. `shown` holds the objects given.
+  function splitGuides(list, opts) {
+    var held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [], byKind: { story: 0, names: 0, ahead: 0, floor: 0 } };
+    var shown = [];
+    (list || []).forEach(function (x) {
+      if (!x) return;
+      var v = visGuide(x, opts);
+      if (v.open) { shown.push(x); return; }
+      held.total++;
+      held[v.reason || 'spoiler'] = (held[v.reason || 'spoiler'] || 0) + 1;
+      if (v.kind) held.byKind[v.kind] = (held.byKind[v.kind] || 0) + 1;
+      if (v.unset !== undefined) held.unset = v.unset;
+      held.items.push(x);
+    });
+    return { shown: shown, held: held };
   }
 
   // A row a list keeps although it is probably not missable (D-043: the free
@@ -1864,7 +1901,7 @@
   function guideLink(key, text) {
     var g = call(S(), 'guide', key);
     if (!g) return esc(text || 'another guide');
-    var v = visEntity(gradedGuide(g), { scope: sid('guide', g.key) });
+    var v = visGuide(g, { scope: sid('guide', g.key) });
     if (!v.open) return '<span class="clink is-veiled">' + icon('veil') + 'a guide held back</span>';
     return '<a class="glink" href="' + esc(href('guide', g.key)) + '">' + esc(text || g.title) + '</a>';
   }
@@ -1989,7 +2026,7 @@
     sourceRow: sourceRow, sourceCard: sourceCard,
     checkItem: checkItem, checkList: checkList, progress: progress,
     pin: pin, clearPins: clearPins, placeState: placeState, cutoffPhrase: cutoffPhrase, peekedLine: peekedLine,
-    itemToken: itemToken, itemFromToken: itemFromToken, unlikelyMissable: unlikelyMissable, gradedGuide: gradedGuide,
+    itemToken: itemToken, itemFromToken: itemFromToken, unlikelyMissable: unlikelyMissable, gradedGuide: gradedGuide, visGuide: visGuide, splitGuides: splitGuides,
     ponrPanel: ponrPanel, figure: figure, figures: figures,
     sectionHead: sectionHead, pageHead: pageHead,
     facets: facets, tabs: tabs, table: table,

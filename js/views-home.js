@@ -493,8 +493,7 @@
     }
     var guides = s.guides().filter(guideFilter);
     if (guides.length) {
-      var gsg = vis().split(guides.map(u.gradedGuide), { scope: 'today-guides' });
-      var gs = { shown: gsg.shown.map(function (x) { return x._of; }), held: gsg.held };
+      var gs = u.splitGuides(guides, { scope: 'today-guides' });
       out += section(u.sectionHead('Guides for where you are', { href: href('page', 'guides'), linkLabel: 'All guides' }) +
         (gs.shown.length ? '<ul class="stack">' + gs.shown.map(function (g) {
           return '<li><a href="' + esc(href('guide', g.key)) + '">' + esc(g.title) + '</a>' + (g.summary ? ' <span class="muted">' + esc(g.summary) + '</span>' : '') + '</li>';
@@ -865,12 +864,15 @@
     // Progress.
     var cls = s.checklists(), prog = '';
     if (cls.length) {
-      prog += cls.map(function (cl) {
+      // Graded like the Track page (round six): a held list's title is
+      // neither printed nor linked here either.
+      var clSplit = u.splitGuides(cls, { scope: 'me-lists' });
+      prog += clSplit.shown.map(function (cl) {
         var r = track().progress(cl);
         var extra = [r.missed ? r.missed + ' missed' : null, r.closed ? r.closed + ' closed, unanswered' : null].filter(Boolean).join(' · ');
         return '<div class="stack"><a href="' + esc(href('checklist', cl.key)) + '">' + esc(cl.title) + '</a>' + u.progress(r) +
           (extra ? '<p class="muted">' + esc(extra) + '</p>' : '') + '</div>';
-      }).join('');
+      }).join('') + u.veil(clSplit.held, 'me-lists');
     } else {
       prog += '<p>' + esc('Checklists are being compiled.') + '</p>';
     }

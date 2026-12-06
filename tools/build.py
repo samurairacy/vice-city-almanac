@@ -123,6 +123,9 @@ def read_json(path, rel):
         return None
 
 
+# Facts the loader fills from other fields; an attr of the same name is not a declared fact.
+FACTS_SET_ELSEWHERE = {"territory", "giver_name"}
+
 VALUABLE_FIELDS = {"ordinal", "item", "label", "where", "opens_by", "code", "code_varies", "code_clue",
                    "value_low", "value_high", "value_basis", "value_claim", "value_note_kind", "is_key", "claim"}
 
@@ -229,6 +232,7 @@ class Model:
         self.claim_entities = []
         self.tags = set()
         self.claim_tags = []
+        self.claim_asks = []                 # {claim, ordinal, text}: reader phrasings, a search field
         self.claim_audiences = []
         self.checks = {}                     # (claim, run) -> dict
         self.patch_effects = {}              # (claim, patch) -> dict
@@ -947,6 +951,33 @@ def map_entity(model, e):
         url = text_or_none(take("url"))
         cols["url"] = url if url and re.match(r"^https?://\S+$", url) else None
     # term: nothing
+    # Declared long-tail facts (vocab.json fact_attribute): a plain value, or
+    # {"value": ..., "claim": "<note key>"} when a note carries the figure.
+    for a in sorted(set(attrs) - used):
+        fa = next((x for x in (model.vocab.get("fact_attribute") or [])
+                   if x.get("code") == a and x.get("entity_type") in (None, t)), None)
+        if fa is None or a in FACTS_SET_ELSEWHERE:
+            continue
+        raw = take(a)
+        if raw in (None, "", [], {}):
+            continue
+        val, ck = (raw.get("value"), raw.get("claim")) if isinstance(raw, dict) else (raw, None)
+        if isinstance(raw, dict) and set(raw) - {"value", "claim"}:
+            R.add("Values not understood", f"{w}.{a}: a fact is a value, or an object with value and claim")
+            continue
+        vt = fa.get("value_type")
+        if vt == "number" and isinstance(val, (int, float)) and not isinstance(val, bool):
+            fact = {"value_number": val}
+        elif vt == "boolean" and isinstance(val, bool):
+            fact = {"value_number": 1 if val else 0}
+        elif vt == "text" and isinstance(val, str) and val.strip():
+            fact = {"value_text": val.strip()}
+        else:
+            R.add("Values not understood", f"{w}.{a}: {json.dumps(val, ensure_ascii=False)[:60]} is not a {vt}")
+            continue
+        if ck is not None:
+            fact["claim"] = ck
+        model.facts[(key, a)] = fact
     for a in sorted(set(attrs) - used):
         if attrs[a] not in (None, [], {}, ""):
             R.add("Unknown attrs (not loaded)", f"{t}.{a} on {w}: {json.dumps(attrs[a], ensure_ascii=False)[:100]}")
@@ -1158,6 +1189,14 @@ def load_claims(model, files):
                     model.claim_tags.append({"claim": key, "tag": t})
                 else:
                     R.add("Values not understood", f"{where}: tag {t!r} is not kebab case; dropped")
+            n_ask = 0
+            for a in as_list(c.get("asks")):
+                a = re.sub(r"\s+", " ", a).strip() if isinstance(a, str) else None
+                if a and 4 <= len(a) <= 120:
+                    n_ask += 1
+                    model.claim_asks.append({"claim": key, "ordinal": n_ask, "text": a})
+                else:
+                    R.add("Values not understood", f"{where}: an ask is 4 to 120 characters of text; dropped")
             seen_a = set()
             for a in as_list(c.get("audience")):
                 if a == "midgame":
@@ -1916,8 +1955,9 @@ def write_db(model, db):
                            "stakes": m["stakes"], "replaceable_by": m["replaceable_by"],
                            "claim_id": claim_id.get(ck), "note": m.get("note")}, k)
     for (k, a), f in model.facts.items():
+        ck = model.claim_ref(f["claim"], f"`{k}`.{a}.claim") if f.get("claim") else None
         W.ins("entity_fact", {"entity_id": ent_id[k], "attribute": a, "value_text": f.get("value_text"),
-                              "value_number": f.get("value_number")}, f"{k}.{a}")
+                              "value_number": f.get("value_number"), "claim_id": claim_id.get(ck)}, f"{k}.{a}")
     # versions (sequence: by release date, unknown dates last, then label)
     vers = sorted(model.versions.values(), key=lambda v: (v["released_on"] is None, v["released_on"] or "", v["label"], v["key"]))
     ver_id = assign("version", model.versions)
@@ -1959,6 +1999,9 @@ def write_db(model, db):
         if ct["claim"] in ok_claims and (ct["claim"], ct["tag"]) not in seen:
             seen.add((ct["claim"], ct["tag"]))
             W.ins("claim_tag", {"claim_id": claim_id[ct["claim"]], "tag_id": tag_id[ct["tag"]]}, ct["claim"])
+    for ca in model.claim_asks:
+        if ca["claim"] in ok_claims:
+            W.ins("claim_ask", {"claim_id": claim_id[ca["claim"]], "ordinal": ca["ordinal"], "text": ca["text"]}, ca["claim"])
     for ca in model.claim_audiences:
         if ca["claim"] in ok_claims:
             W.ins("claim_audience", {"claim_id": claim_id[ca["claim"]], "audience": ca["audience"]}, ca["claim"])

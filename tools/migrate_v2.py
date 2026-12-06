@@ -41,7 +41,7 @@ MIGRATED_ON = "2026-12-06"      # a constant, not the clock: re-runs must not ch
 # Canonical key order (fields not listed keep their place after these)
 # ---------------------------------------------------------------------------
 CLAIM_ORDER = ["id", "text", "detail", "action", "action_spoiler", "kind", "status", "spoiler", "spoils_until",
-               "chapter_from", "chapter_to", "platform", "audience", "tags", "entities", "sources", "first_seen",
+               "chapter_from", "chapter_to", "platform", "audience", "tags", "asks", "entities", "sources", "first_seen",
                "last_checked", "version", "patched_by", "related", "dispute", "impact"]
 LINK_ORDER = ["url", "stance", "access", "basis", "note"]
 ENTITY_ORDER = ["id", "type", "name", "summary", "spoiler", "chapter", "aliases", "attrs", "sources"]

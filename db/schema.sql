@@ -224,7 +224,8 @@ INSERT INTO claim_kind (code, label, sort_order, note) VALUES
   ('sentiment',      'Sentiment',     10, 'What the community thinks or argues about'),
   ('rumour',         'Rumour',        11, NULL),
   ('easter-egg',     'Easter egg',    12, NULL),
-  ('meta',           'Meta',          13, 'About the game as a product: release, patches, platforms');
+  ('meta',           'Meta',          13, 'About the game as a product: release, patches, platforms'),
+  ('open-question',  'Open question', 14, 'What is known, and the part that no source read so far documents');
 
 -- evidence_rank orders the four evidence grades; the three lifecycle
 -- statuses have no rank (their evidence grade is derived separately,
@@ -1269,6 +1270,16 @@ CREATE TABLE claim_tag (
   claim_id INTEGER NOT NULL REFERENCES claim (claim_id) ON DELETE CASCADE,
   tag_id   INTEGER NOT NULL REFERENCES tag (tag_id),
   PRIMARY KEY (claim_id, tag_id)
+) STRICT;
+
+-- How a reader might ask for this note, in a reader's own words: a search
+-- field, never shown on a page. An ask says no more than the note's text
+-- does at the note's grade, and never states a story outcome.
+CREATE TABLE claim_ask (
+  claim_id INTEGER NOT NULL REFERENCES claim (claim_id) ON DELETE CASCADE,
+  ordinal  INTEGER NOT NULL CHECK (ordinal > 0),
+  text     TEXT NOT NULL CHECK (length(text) BETWEEN 4 AND 120),
+  PRIMARY KEY (claim_id, ordinal)
 ) STRICT;
 
 CREATE TABLE claim_audience (

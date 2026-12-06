@@ -367,6 +367,11 @@ An open entry renders, in order:
 - **Entry page per type, added:** vehicle: Standout set, Tracker, Register it for, Sells for, Keep it. Location: Price, With BuckMe Gold, Vehicle slots, Membership, Stock tier, Unlocked by, Opens after. Fence place, fence character and `term:fence`: "What fences pay". Collectible set: Counts for 100%, and "By district" when the set has two or more `located-in` links. Side, stranger or optional mission whose giver gives two or more: "The strand".
 - **Filters added:** `#/browse/vehicle?set=<Standout set name>`, `#/browse/collectible-set?hundred=line|no-line`. `?region=` counts every `located-in` link of an entry, not only the first.
 
+## Landing on a note, and entry facts (round four)
+
+- A page's `after(outlet)` hook may return `true` when it has placed the reader itself (scrolled to a note and given it focus). The router then does not scroll to the top on a fresh visit. Back and forward still restore the remembered scroll.
+- Declared facts on an entry (`e.facts`: attribute, label, value, unit, claim) come from `attrs` through `entity_fact`. The names are the `fact_attribute` list in `data/vocab.json`. `ui.js` renders them with the note's status mark, and holds a fact back when its note is held. A unit of `$` is written before the number.
+
 ## Who owns what
 
 | File | Owner |

@@ -11353,7 +11353,8 @@
     "entities": [
       "location:richardson-hunting-supplies",
       "location:ammu-nation-stores",
-      "weapon:shack-attack-w-14"
+      "weapon:shack-attack-w-14",
+      "region:big-pine"
     ],
     "sources": [
       {
@@ -12523,7 +12524,8 @@
     "entities": [
       "gear:masks",
       "location:big-shots",
-      "term:ultimate-edition"
+      "term:ultimate-edition",
+      "location:stock-305"
     ],
     "sources": [
       {
@@ -13522,7 +13524,8 @@
     ],
     "entities": [
       "weapon:brainwasher-1922",
-      "mission:project-rumba"
+      "mission:project-rumba",
+      "region:big-pine"
     ],
     "sources": [
       {
@@ -13868,7 +13871,8 @@
       "weapon:russos-1922",
       "mission:project-rumba",
       "region:waning-sands",
-      "mission:downtown-memorial-bunker-trail"
+      "mission:downtown-memorial-bunker-trail",
+      "region:sharktooth-island"
     ],
     "sources": [
       {
@@ -14037,7 +14041,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -15689,7 +15693,8 @@
     "entities": [
       "weapon:cold-war-556",
       "mission:project-rumba",
-      "region:mariana-county"
+      "region:mariana-county",
+      "region:big-pine"
     ],
     "sources": [
       {
@@ -16364,7 +16369,8 @@
     ],
     "entities": [
       "weapon:shack-attack-w-14",
-      "location:richardson-hunting-supplies"
+      "location:richardson-hunting-supplies",
+      "region:big-pine"
     ],
     "sources": [
       {
@@ -16903,7 +16909,8 @@
     ],
     "entities": [
       "weapon:gun-nut-sms-01",
-      "region:key-lento"
+      "region:key-lento",
+      "location:the-wonder-whale"
     ],
     "sources": [
       {
@@ -17341,7 +17348,8 @@
       "region:leonard-county",
       "activity:random-events",
       "weapon:knife",
-      "activity:st-lucia-lighthouse-ghost-ship"
+      "activity:st-lucia-lighthouse-ghost-ship",
+      "region:little-hardin-island"
     ],
     "sources": [
       {
@@ -17403,7 +17411,8 @@
       "weapon:donnies-knife",
       "region:mariana-county",
       "character:donnie",
-      "weapon:knife"
+      "weapon:knife",
+      "region:big-pine"
     ],
     "sources": [
       {
@@ -17980,7 +17989,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -18159,5 +18168,105 @@
     "version": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "arsenal.couch-potato-worth-it",
+    "text": "The Couch Potato Mustang .357 is worth the trip: it is free and hits as hard as the $1,800 Duke Mustang .357, with quicker handling (8.4 against 8.0) and slightly shorter range (5.1 against 5.5).",
+    "detail": "Dexerto ranks it A-tier: 33rd of 136 weapons and 5th of 13 revolvers.\nThe Duke Mustang is locked at Big Shots until you have bought other guns there.\nLike every unique variant it cannot be modified, so a fully modded Duke Mustang can end up ahead.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "unique-weapons",
+      "revolvers",
+      "worth-it"
+    ],
+    "entities": [
+      "weapon:couch-potato-mustang-357",
+      "weapon:duke-mustang-357"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/couch-potato-mustang-357/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Damage 5.7, accuracy 4.5, handling 8.4, range 5.1; A-tier, 33rd of 136 weapons."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/duke-mustang-357/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Damage 5.7, accuracy 4.5, handling 8.0, range 5.5; $1,800 at Big Shots."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "arsenal.store-uniques-when-on-sale",
+    "text": "No guide we read ties a store-only unique variant to a chapter: each of the 28 sits in an open case by its store's counter, so look there on your first visit. Uniques you pick up elsewhere are never listed for sale.",
+    "detail": "Store discounts can lower the price on your save (Output Lag).\nThe store notes and the unique-weapons checklist say which store sells which variant.",
+    "action": "To get back a unique you found and lost, open any weapon locker, highlight its base gun and pick it from the Variants list; it is free.",
+    "action_spoiler": 0,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons",
+      "gun-stores"
+    ],
+    "entities": [
+      "term:unique-variant",
+      "location:ammu-nation-stores",
+      "term:weapon-locker"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "28 store-only variants, one or more at each of the 24 stores, in an open case near the counter."
+      },
+      {
+        "url": "https://alcasthq.com/gta-6-weapons-list/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A few uniques sit in display cases at specific gun stores; the rest are found in hideouts and missions."
+      },
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-weapons-guide-unique-variants-ammu-nation-best-picks",
+        "stance": "supports",
+        "access": "read",
+        "note": "Branches stock their own one-offs; browse the counter in each new town."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
   }
 ]

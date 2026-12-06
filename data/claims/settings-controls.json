@@ -3197,7 +3197,9 @@
       "first-person"
     ],
     "entities": [
-      "term:first-person-glitch"
+      "term:first-person-glitch",
+      "system:cutscenes",
+      "system:save-game"
     ],
     "sources": [
       {
@@ -3434,7 +3436,8 @@
       "cinematic"
     ],
     "entities": [
-      "system:cinematic-mode"
+      "system:cinematic-mode",
+      "setting:minimap-and-compass"
     ],
     "sources": [
       {
@@ -5557,7 +5560,11 @@
       "audio"
     ],
     "entities": [
-      "setting:volume-sliders"
+      "setting:volume-sliders",
+      "setting:gps-voice",
+      "setting:mono-audio",
+      "setting:mute-licensed-music",
+      "setting:tinnitus-reduction"
     ],
     "sources": [
       {
@@ -5600,7 +5607,8 @@
       "setting:vehicle-camera-follow",
       "setting:left-stick-deadzone",
       "setting:adaptive-triggers-resistance",
-      "setting:adaptive-speed-limiter"
+      "setting:adaptive-speed-limiter",
+      "patch:title-update-930-087-001"
     ],
     "sources": [
       {
@@ -5655,7 +5663,9 @@
     "entities": [
       "setting:minimap-and-compass",
       "setting:hud-notifications",
-      "setting:reticle-shape"
+      "setting:reticle-shape",
+      "setting:progress-notifications",
+      "system:cinematic-mode"
     ],
     "sources": [
       {
@@ -5811,7 +5821,8 @@
       "scuba"
     ],
     "entities": [
-      "gear:scuba-gear"
+      "gear:scuba-gear",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -5848,7 +5859,9 @@
       "control:aim",
       "control:shoot",
       "control:phone",
-      "setting:control-scheme"
+      "setting:control-scheme",
+      "control:crouch",
+      "control:handbrake"
     ],
     "sources": [
       {

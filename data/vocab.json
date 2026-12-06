@@ -182,7 +182,11 @@
     "RockstarINTEL": 4,
     "PlayStation Support": 1,
     "GIGA": 4,
-    "U7BUY": 4
+    "U7BUY": 4,
+    "Game Checklists": 4,
+    "ConquestCapped": 4,
+    "iTechPost": 4,
+    "TechWiser": 4
   },
   "publisher_tier_conflicts": {
     "_about": "Publishers two agents tiered differently on 2026-12-06. Settled by DECISIONS.md D-024: publisher_tier holds the ruling and tools/migrate_v2.py aligned the source rows to it.",
@@ -258,6 +262,74 @@
       "entity_type": "mission",
       "value_type": "text",
       "note": "A giver named in text where intake gave no character id"
+    },
+    {
+      "code": "price",
+      "label": "Price",
+      "entity_type": "location",
+      "value_type": "number",
+      "unit": "$",
+      "note": "What the place costs to buy (a garage, a property)."
+    },
+    {
+      "code": "slots",
+      "label": "Vehicle slots",
+      "entity_type": "location",
+      "value_type": "number",
+      "note": "How many vehicles a garage holds."
+    },
+    {
+      "code": "membership",
+      "label": "Membership",
+      "entity_type": "location",
+      "value_type": "number",
+      "unit": "$",
+      "note": "The standard membership or entry price (a gym, a club)."
+    },
+    {
+      "code": "price_gold",
+      "label": "Gold membership",
+      "entity_type": "location",
+      "value_type": "number",
+      "unit": "$",
+      "note": "The higher membership tier, where a place sells one."
+    },
+    {
+      "code": "stock_tier",
+      "label": "Stock tier",
+      "entity_type": "location",
+      "value_type": "text",
+      "note": "Which tier of stock a store carries, in the game's or the guides' words."
+    },
+    {
+      "code": "tracker",
+      "label": "Tracker",
+      "entity_type": "vehicle",
+      "value_type": "text",
+      "note": "Whether the vehicle carries a tracker when stolen: Yes, No, or the condition."
+    },
+    {
+      "code": "register_price",
+      "label": "Registration",
+      "entity_type": "vehicle",
+      "value_type": "number",
+      "unit": "$",
+      "note": "What it costs to register the vehicle as your own."
+    },
+    {
+      "code": "sale_value",
+      "label": "Sells for",
+      "entity_type": "vehicle",
+      "value_type": "number",
+      "unit": "$",
+      "note": "What a buyer pays for the vehicle."
+    },
+    {
+      "code": "format",
+      "label": "Format",
+      "entity_type": "media",
+      "value_type": "text",
+      "note": "What a station or show is: Music, Talk, or Hidden (unlocked in play)."
     }
   ],
   "search": {

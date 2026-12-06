@@ -54,7 +54,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -107,7 +107,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -163,7 +163,7 @@
  {
   "id": "progression.different-starting-stats",
   "text": "Jason and Lucia start at different stat levels; Jason begins with decent Strength but weak Cardio and Focus.",
-  "detail": "Lucia's starting values are not documented.",
+  "detail": "Lucia's starting values are not documented. A KamiLabs screenshot shows Jason at Strength 2 of 4 and Cardio 1 of 4; it does not say whether that is where he starts.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 0,
@@ -191,10 +191,16 @@
     "stance": "supports",
     "access": "read",
     "note": "Gives Jason's starting profile."
+   },
+   {
+    "url": "https://kami-labs.fr/en/grand-theft-auto-6/statistiques-de-gta-6-force-cardio-focus/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Screenshot of Jason at Strength 2/4 and Cardio 1/4; cites Insider Gaming for the starting levels."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -640,10 +646,16 @@
     "stance": "supports",
     "access": "read",
     "note": "Strength and Cardio drop back if windows are missed."
+   },
+   {
+    "url": "https://kami-labs.fr/en/grand-theft-auto-6/statistiques-de-gta-6-force-cardio-focus/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Missing too many workout windows can drop a stat by a level."
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -2991,7 +3003,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -3632,7 +3644,9 @@
    "mission:the-final-flush",
    "stat:cardio",
    "app:waink",
-   "character:tequesta-diner-inventor"
+   "character:tequesta-diner-inventor",
+   "region:corsair-key",
+   "region:gloriana-key"
   ],
   "sources": [
    {
@@ -6737,7 +6751,7 @@
  {
   "id": "progression.stats-drop-only-in-play",
   "text": "Fitness only slips when workout windows pass unused: the windows run on the in-game clock, and missing them regularly is what lowers a level.",
-  "detail": "No source reports stats falling during time away from the game: every drop described comes from in-game windows going by while you play. Each window opens about one in-game day after the last workout.",
+  "detail": "No source reports stats falling during time away from the game: every drop described comes from in-game windows going by while you play. Each window opens about one in-game day after the last workout. No guide read on 7 December says whether the windows keep running after the story ends; the gym stays open then.",
   "action": null,
   "action_spoiler": null,
   "kind": "mechanic",
@@ -6758,7 +6772,8 @@
   ],
   "entities": [
    "stat:strength",
-   "stat:cardio"
+   "stat:cardio",
+   "system:time-of-day"
   ],
   "sources": [
    {
@@ -6782,5 +6797,53 @@
   "patched_by": null,
   "dispute": null,
   "impact": 2
+ },
+ {
+  "id": "progression.no-gta-v-skills",
+  "text": "Each character has only three stats, Strength, Cardio and Focus. GTA V's driving, flying, shooting, stealth and lung-capacity skills are not in the game.",
+  "detail": "KamiLabs says so outright. Beebom and The Droid Guy list the same three and no others.",
+  "kind": "fact",
+  "status": "anecdotal",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious",
+   "casual"
+  ],
+  "tags": [
+   "stats"
+  ],
+  "entities": [
+   "stat:strength",
+   "stat:cardio",
+   "stat:focus"
+  ],
+  "sources": [
+   {
+    "url": "https://kami-labs.fr/en/grand-theft-auto-6/statistiques-de-gta-6-force-cardio-focus/",
+    "stance": "supports",
+    "access": "read",
+    "note": "GTA V tracked seven skills; GTA VI has only Strength, Cardio and Focus."
+   },
+   {
+    "url": "https://beebom.com/how-to-increase-stats-in-gta-6/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Lists three fitness attributes and nothing else."
+   },
+   {
+    "url": "https://thedroidguy.com/gta-6-character-stats-strength-cardio-focus-1295264",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Three permanent bars: Strength, Cardio, Focus."
+   }
+  ],
+  "first_seen": "2026-11-25",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
  }
 ]

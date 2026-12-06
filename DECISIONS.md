@@ -922,3 +922,112 @@ traceable to the source link that carries it. Recorded as
 write and label the test bank, and run both. The search engineer works from
 the development bank's misses. D-040's loop continues, now with a test that
 the fixes cannot have been fitted to.
+
+## D-045 · 2026-12-07 · Round five: the first blind test batch, and what it changes
+
+**Decision.** The first test batch of D-044 has been run: 240 questions that
+the two judges wrote without seeing wave 4, and that no engineer or
+researcher had read. The targets are **not** met, by a wide margin, and
+nothing is published. Three things follow: a test batch is used once; notes
+gain a search field written in readers' words; and the next round is led by
+research, then wording, then ranking, in that order.
+
+**The numbers.** Same engine, same data (3,603 notes), each question at its
+own position, the two judges' labels merged as before (expected notes either
+judge accepts; the stricter verdict where they differ):
+
+| | Development bank (488) | Test batch 1 (240) | Target |
+| :-- | --: | --: | --: |
+| Main phrasing answered in the top three | 79.2% | 55.6% | 95% |
+| Variants answered in the top three | 74.3% | 49.8% | 85% |
+| Every variant of a question findable | 49.8% | 20.4% | |
+| Answerable, read strictly (answered, or "nobody knows" said plainly) | 82.2% | 52.1% | 80% |
+| Answerable counting partial answers | 96.7% | 81.7% | |
+| Pages that withheld the answer | 19 (none judged wrong by the merged labels) | 7 (none) | 0 wrongly |
+| Shown ahead of the reader | 0 | 0 | 0 |
+
+On their own labels the judges put the test batch at 45.3% and 55.1% of main
+phrasings. Their two sets of questions, written apart, agree within nine
+points; the fall from the development bank is twenty to thirty. Judge A also
+showed that the development bank's rise since wave 4 (70.7% to 78%) came from
+new notes entering the labels, not from the engine. By primary failure code
+on the test batch (Judge A / Judge B): research missing 104 / 93, the
+reader's word not reaching the note 70 / 76, right note ranked below third
+40 / 40, contradicting notes 3 / 5, wrongly withheld 2 / 1.
+
+**What the test showed about the method.** Five rounds of tuning search
+vocabulary to banks of questions produced a search that answers those banks.
+It does not carry to questions nobody tuned to. D-044 feared a gap of this
+size; it is now measured.
+
+**Options considered.**
+- (a) Keep the batch blind and tune only from "code and topic". Rejected: a
+  topic count does not tell a researcher what is missing, and the batch
+  would be half-known by the second run anyway.
+- (b) Lower the targets, or measure on the development bank. Rejected: the
+  owner's standard is a reader's question answered clearly, and only unseen
+  questions measure that.
+- (c) **Chosen: a test batch is read once.** After its one blind run it joins
+  the development bank and everyone may read it. The next run uses a fresh
+  batch the judges write blind. "The targets hold twice" means on two
+  fresh batches in a row. Batch 1 is now `docs/qa/questions/batch1-*.json`,
+  with labels in `docs/qa/judges/labels-dev.json` (728 questions).
+
+**Reader phrasings (`asks`).** A note may now carry up to eight short
+phrasings of how a reader would ask for it (`asks` on a claim, table
+`claim_ask`). It is a search field and is never printed. Reason: the wording
+failures are not misspellings; the reader says "who buys stolen cars" and the
+note says "fence". A vocabulary list in the search can only hold the
+synonyms someone thought of; a phrasing on the note travels with the note
+and is written by the person who knows what the note answers. The rule: an
+ask is written from the note, not from any test question; it says no more
+than the note does at the note's grade; it never states a story outcome.
+Researchers write them for every note in their domains. Whether this
+generalises is exactly what batch 2 will measure.
+
+**Entry facts.** Figures a reader compares across entries now have fields:
+`price`, `slots`, `membership`, `price_gold`, `stock_tier` on a location;
+`tracker`, `register_price`, `sale_value` on a vehicle; `format` on media.
+They are declared in `data/vocab.json` (`fact_attribute`), loaded into
+`entity_fact`, and may name the note that carries the figure; the page holds
+a fact back when its note is held. A fact is a reading of its note.
+
+**Rulings.**
+- *World secrets* (easter eggs, the supernatural encounters) are grade 1
+  unless the note tells a story event: knowing one exists is the surprise.
+- *Names of later side and stranger missions at limit 1.* The limit-1 reader
+  accepts names from anywhere. Names of side missions, strangers' jobs and
+  activities from later chapters are shown to them. Titles of later **story**
+  missions stay held at limit 1, because a story title can tell an event;
+  when unsure, grade higher.
+- *A question about a count that is in dispute* is "answered, nobody knows"
+  when the page gives the readings and says they are disputed; it is
+  "answered" only when the readings differ by one and the page says so.
+- *The search page must give `vis.item` the chapter* of a guide or list; both
+  judges found a list for the reader's own chapter held at limit 0.
+- *Contradicting notes with no dispute* (six stars and the portal; eight or
+  nine gangs; what Pest Control needs; the Yago race; aim-assist range;
+  five or six company cars; a banking mechanic) each get a dispute or a
+  correction this round.
+- *Fact-check 2* (Judge B, 60 wave-4 notes): one specific wrong (the count
+  of endings one guide lists, in a summary sentence), 13 that add detail not
+  on the page checked. Each goes back to its researcher.
+- Publishers added at tier 4: Game Checklists, ConquestCapped, iTechPost,
+  TechWiser. The dispute key `dispute.ch4-balcony-invite-missable` is
+  accepted (it names the place, not the mission).
+- The router lets a page's `after()` hook keep its own scroll (for landing
+  on a note inside a long entry page).
+
+**Applied this round.** Relay records 21 to 26 (161 questions to the Reddit
+relay in six chats; about half came back "no thread found"); residual
+patches for vehicles and weapons, collectibles, missions, the Pool Day
+correction of D-044 (now a dispute with an action line), wanted and stats,
+three robbery defects, story missions; the unique-weapons checklist at 135
+rows; 20 entries placed in chapters; five guides opened to first-visit
+readers after 17 edits; six links added and four refused.
+
+**Left for the next round.** The folds of relay records 21 to 26; research on
+the topics where batch 1 found nothing (missions 13, vehicles 11, activities
+9, wanted and police 7, shops 7, world secrets 7, and the rest); `asks` on
+all notes; search results that are pages (a guide, a checklist, the Stuck
+page) and not only notes; then batch 2.

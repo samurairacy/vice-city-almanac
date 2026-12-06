@@ -86,7 +86,7 @@
       actionSpoiler: r.action === null || r.action === undefined ? null : (r.action_spoiler || 0),
       spoilsUntilChapter: r.spoils_until_chapter, spoilsUntilMission: null,
       dispute: null, originRun: null,
-      tags: [], audiences: [], entities: [], sources: [], checks: [],
+      tags: [], asks: [], audiences: [], entities: [], sources: [], checks: [],
       patchEffects: [], related: [],
       bestTier: null, supportCount: 0, contradictCount: 0, community: false, heat: 0
     };
@@ -411,6 +411,11 @@
     var c = claimById.get(r.claim_id), t = tagById.get(r.tag_id);
     if (c && t) { c.tags.push(t.key); t.count++; }
   });
+  // Reader phrasings: a search field, never printed (overseer, round six).
+  rows('claim_ask').forEach(function (r) {
+    var c = claimById.get(r.claim_id);
+    if (c) c.asks.push(r.text);
+  });
 
   rows('claim_audience').forEach(function (r) {
     var c = claimById.get(r.claim_id);
@@ -614,7 +619,7 @@
   var STOP = setOf(
     'a an the and or of in inside into on onto at to from for with by about as is are was were be been being am ' +
     'do does did done doing i im ive id me my mine myself you your youre yours we our us it its itself this that ' +
-    'these those there theres here what whats which who whom whose where wheres when whens why how hows ' +
+    'these those there theres here what whats which who whos whom whose where wheres when whens why how hows ok okay ' +
     'can could should would will shall may might must have has had having get gets got getting all any some ' +
     'every each just really please tell know find show list let way then than so if but not dont doesnt didnt ' +
     'cant cannot wont isnt arent many much gtavi grand theft percent per cent also anyone someone ' +
@@ -870,12 +875,61 @@
 
   var IX = null;   // the index, built on the first search
 
-  // Build the index now if it is not built (the app calls this when idle
-  // after boot, so the first search does not pay for it). Returns the
-  // milliseconds the build took.
-  function warmSearch() {
-    if (!IX) IX = buildIndex();
-    return IX.ms;
+  // Build the index while the reader is idle (the app calls this after
+  // first paint). The build runs in slices of a few milliseconds across idle
+  // callbacks (a timer where there are none), so no single task holds the
+  // page; a search that comes first finishes it at once (index()). With
+  // { now: true } it builds at once. Returns the milliseconds of work the
+  // build took, or null while it is still going.
+  var building = null;
+  var SLICE_MS = 8;
+  function index() {
+    if (IX) return IX;
+    if (!building) building = indexBuilder();
+    building.step(null);
+    IX = building.result();
+    building = null;
+    return IX;
+  }
+  function warmSearch(opts) {
+    if (IX) return IX.ms;
+    if (opts && opts.now) return index().ms;
+    if (building) return null;
+    building = indexBuilder();
+    var ric = typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback.bind(window) : null;
+    var schedule = function () { if (ric) ric(slice, { timeout: 2000 }); else window.setTimeout(slice, 30); };
+    function slice(deadline) {
+      if (IX || !building) return;          // a search finished it meanwhile
+      var end = Date.now() + SLICE_MS;
+      var useDeadline = deadline && typeof deadline.timeRemaining === 'function' && !deadline.didTimeout;
+      var stop = useDeadline
+        ? function () { return deadline.timeRemaining() < 1 || Date.now() >= end; }
+        : function () { return Date.now() >= end; };
+      if (building.step(stop)) { IX = building.result(); building = null; return; }
+      schedule();
+    }
+    schedule();
+    return null;
+  }
+
+  // Every document that holds any of these word forms (a query term's
+  // `stems`), as { kind, key }, at most `cap` of them. For the page, to say
+  // "nothing you can see mentions X" only when that is true.
+  function mentions(stems, cap) {
+    index();
+    var seen = Object.create(null), out = [];
+    cap = cap || 400;
+    (stems || []).forEach(function (s) {
+      var p = IX.post.get(s);
+      if (!p) return;
+      for (var k = 0; k < p.length && out.length < cap; k += 2) {
+        if (seen[p[k]]) continue;
+        seen[p[k]] = true;
+        var d = IX.docs[p[k]];
+        out.push({ kind: d.kind, key: d.key });
+      }
+    });
+    return out;
   }
 
   // Which vocabulary rows a query uses: "rewrite\t<pattern>",
@@ -883,15 +937,19 @@
   // report (tools/ask.js --vocab-usage); the page never calls it.
   var TRACE = null;
   function vocabTrace(q) {
-    if (!IX) IX = buildIndex();
+    index();
     TRACE = [];
     try { parse(q); return TRACE; } finally { TRACE = null; }
   }
 
-  function buildIndex() {
+
+  // The index, built a slice at a time: step(stop) works until stop() says
+  // to (checked every few documents) or the build is done (null: run to the
+  // end), and returns whether it is done; result() is the index.
+  function indexBuilder() {
     loadVocab();
     var docs = [], post = new Map(), surface = new Map();
-    var t0 = Date.now();
+    var spent = 0;
 
     function addDoc(kind, key, prior, extra) {
       var d = { kind: kind, key: key, prior: prior, w: new Map(), bi: new Set(), nb: new Set(), names: [], digits: false };
@@ -973,7 +1031,7 @@
     var domainLabel = function (code) { return code ? label('domain', code) : ''; };
     var tagLabel = function (k) { var t = tagByKey.get(k); return t ? t.label : k; };
 
-    claimList.forEach(function (c) {
+    function claimDoc(c) {
       var d = addDoc('claim', c.key, (STATUS_PRIOR[c.status] || 0.85) * (0.96 + 0.02 * (c.impact || 1)));
       // A note that states a moment: a chapter, "after" a mission, what unlocks or opens.
       d.timing = TIMING_TEXT.test(c.text);
@@ -981,6 +1039,9 @@
       field(d, c.detail, 1.5);
       field(d, c.action, 1.2);
       field(d, c.tags.map(tagLabel).join(' '), 1.5);
+      // How a reader would ask for it (the note's asks): searched, never
+      // printed, a little below the note's own words.
+      (c.asks || []).forEach(function (a) { field(d, a, 2.5); });
       c.entities.forEach(function (k) {
         var e = entByKey.get(k);
         if (!e) return;
@@ -989,9 +1050,9 @@
       });
       field(d, domainLabel(c.domain), 0.6);
       if (c.chapterFrom) field(d, 'chapter ' + c.chapterFrom, 0.8);
-    });
+    }
 
-    entList.forEach(function (e) {
+    function entityDoc(e) {
       var d = addDoc('entity', e.key, e.isStub ? 0.7 : 1);
       field(d, e.name, 6, { name: true });
       if (e.type === 'chapter') field(d, e.name.replace(/^Chapter\s+\d+\s*[:.\-–—]\s*/i, ''), 5, { name: true });
@@ -1015,9 +1076,9 @@
       if (e.chapter) field(d, 'chapter ' + e.chapter, 0.8);
       // "the latest patch" is whichever patch is newest in this build.
       if (patchList.length && patchList[0] === e) field(d, 'latest newest recent current update patch', 2);
-    });
+    }
 
-    guideList.forEach(function (g) {
+    function guideDoc(g) {
       if (g.state !== 'published') return;
       var d = addDoc('guide', g.key, 1);
       field(d, g.title, 5, { name: true });
@@ -1036,9 +1097,9 @@
           if (be && (be.spoiler || 0) <= (g.spoiler || 0)) field(d, be.name, LINE_WEIGHT);
         });
       });
-    });
+    }
 
-    checklistList.forEach(function (cl) {
+    function checklistDoc(cl) {
       if (cl.state !== 'published') return;
       var d = addDoc('checklist', cl.key, 1);
       field(d, cl.title, 5, { name: true });
@@ -1048,44 +1109,38 @@
       if (LINE_WEIGHT) (cl.items || []).forEach(function (it) {
         if ((it.spoiler || 0) <= (cl.spoiler || 0)) field(d, it.label, LINE_WEIGHT);
       });
-    });
+    }
 
-    disputeList.forEach(function (dp) {
+    function disputeDoc(dp) {
       var d = addDoc('dispute', dp.key, 0.9);
       field(d, dp.question || dp.key, 3);
       field(d, dp.settleBy, 1);
       field(d, dp.resolution, 1);
-    });
+    }
 
-    srcList.forEach(function (s) {
+    function sourceDoc(s) {
       var d = addDoc('source', s.key, 0.4);
       field(d, s.title, 2);
       field(d, s.publisher, 2);
       field(d, s.author, 1);
       if (s.community) field(d, s.community.name, 1);
-    });
+    }
 
     // Postings: word → [doc, weight, doc, weight, ...]
-    docs.forEach(function (d, i) {
+    function postDoc(d, i) {
       d.w.forEach(function (weight, s) {
         var p = post.get(s);
         if (!p) post.set(s, (p = []));
         p.push(i, weight);
       });
-    });
-    var vocab = Array.from(post.keys());
-    var synonyms = new Map();
-    Object.keys(SYNONYMS).forEach(function (k) {
-      synonyms.set(stem(k), SYNONYMS[k].split(' ').map(stem));
-    });
-    var phrases = PHRASES.map(function (p) {
-      return { words: words(p[0], true).map(function (x) { return x.w; }), alts: p[1].map(stem), text: p[0] };
-    });
+    }
+
     // Every name and alias of an entry, as stems, to the entry's other
     // names: "gang hideouts" is also "illegal operations", so a note that
     // says the one answers a question that says the other.
     var aliasOf = new Map();
-    if (ALIAS_WEIGHT) entList.forEach(function (e) {
+    function aliasDoc(e) {
+      if (!ALIAS_WEIGHT) return;
       var names = [e.name].concat(e.aliases).map(function (n) {
         return words(n).map(function (x) { return x.s; }).filter(function (s) { return !STOP[s]; });
       }).filter(function (n) { return n.length; });
@@ -1099,9 +1154,50 @@
         // A name shared by two entries says nothing about which one is meant.
         aliasOf.set(k, prev && prev.key !== e.key ? { key: null, others: [] } : { key: e.key, others: others });
       });
-    });
+    }
 
-    return { docs: docs, post: post, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, aliasOf: aliasOf, ms: Date.now() - t0 };
+    var jobs = [
+      [function () { return claimList; }, claimDoc],
+      [function () { return entList; }, entityDoc],
+      [function () { return guideList; }, guideDoc],
+      [function () { return checklistList; }, checklistDoc],
+      [function () { return disputeList; }, disputeDoc],
+      [function () { return srcList; }, sourceDoc],
+      [function () { return docs; }, postDoc],
+      [function () { return entList; }, aliasDoc]
+    ];
+    var job = 0, at = 0, result = null;
+
+    function step(stop) {
+      var s0 = Date.now();
+      while (job < jobs.length) {
+        var list = jobs[job][0](), fn = jobs[job][1];
+        while (at < list.length) {
+          fn(list[at], at);
+          at++;
+          if (stop && (at & 3) === 0 && stop()) { spent += Date.now() - s0; return false; }
+        }
+        job++; at = 0;
+      }
+      if (!result) result = finish();
+      spent += Date.now() - s0;
+      result.ms = spent;
+      return true;
+    }
+
+    function finish() {
+      var vocab = Array.from(post.keys());
+      var synonyms = new Map();
+      Object.keys(SYNONYMS).forEach(function (k) {
+        synonyms.set(stem(k), SYNONYMS[k].split(' ').map(stem));
+      });
+      var phrases = PHRASES.map(function (p) {
+        return { words: words(p[0], true).map(function (x) { return x.w; }), alts: p[1].map(stem), text: p[0] };
+      });
+      return { docs: docs, post: post, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, aliasOf: aliasOf, ms: 0 };
+    }
+
+    return { step: step, result: function () { return result; } };
   }
 
   function sharedRoot(a, b) {
@@ -1116,6 +1212,35 @@
   }
 
   // Bounded edit distance with adjacent transpositions; > max returns max + 1.
+  // A spelling fix is for a slip of the fingers, never for a real word the
+  // Almanac does not use: "haunted", "expansion" and "furious" are left as
+  // typed. A word with an English ending is taken as meant.
+  var READS_AS_ENGLISH = /(ed|ous|ness|ful|less|ive|ity|ise|ize|ly|ship|hood)$/;
+  // These endings are common in typos too ("meditaion"): a one-letter slip only.
+  var ENGLISH_SLIP_ONLY = /(ing|ings|ion|ions|ment|ments|able|ible|ers|ist|ists)$/;
+  // One letter apart: a key pressed next to the right one, a letter doubled,
+  // dropped or swapped with its neighbour. Not "skill" for "still".
+  var KEY_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+  function keysTouch(a, b) {
+    function at(c) { for (var r = 0; r < 3; r++) { var i = KEY_ROWS[r].indexOf(c); if (i >= 0) return [r, i]; } return null; }
+    var p = at(a), q = at(b);
+    if (!p || !q) return false;
+    return Math.abs(p[0] - q[0]) <= 1 && Math.abs(p[1] - q[1] + (p[0] - q[0]) * 0.5) <= 1;
+  }
+  function likelySlip(a, b) {
+    if (a.length === b.length) {
+      var diff = [];
+      for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) diff.push(i);
+      // A vowel for a vowel makes another word ("skill", "skull"), not a slip.
+      if (diff.length === 1) return keysTouch(a[diff[0]], b[diff[0]]) && !(/[aeiou]/.test(a[diff[0]]) && /[aeiou]/.test(b[diff[0]]));
+      return diff.length === 2 && diff[1] === diff[0] + 1 && a[diff[0]] === b[diff[1]] && a[diff[1]] === b[diff[0]];
+    }
+    // A letter dropped or added (not the first: checked above), and in a
+    // short word not the last ("remake" is not "remark").
+    var lo = a.length < b.length ? a : b, hi = a.length < b.length ? b : a, j = 0;
+    while (j < lo.length && lo[j] === hi[j]) j++;
+    return !(lo.length < 7 && j >= lo.length - 1);
+  }
   function editDistance(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
     var prev2 = null, prev = [], cur, i, j;
@@ -1254,12 +1379,21 @@
       // A typo: nothing matched the word or its start; try the nearest
       // spellings of a word of five letters or more.
       t.typo = null;
-      if (!exact && !t.phrase && !alts.some(function (a) { return a.how === 'prefix' || a.how === 'synonym'; }) && t.surface.length >= 5 && !/\d/.test(t.surface)) {
-        var max = t.surface.length >= 8 ? 2 : 1, best = max + 1, found = [];
+      if (!exact && !t.phrase && !alts.some(function (a) { return a.how === 'prefix' || a.how === 'synonym'; }) && t.surface.length >= 5 && !/\d/.test(t.surface) && !READS_AS_ENGLISH.test(t.surface)) {
+        var max = t.surface.length >= 8 && !ENGLISH_SLIP_ONLY.test(t.surface) ? 2 : 1, best = max + 1, found = [];
         for (var x = 0; x < IX.vocab.length; x++) {
           var c2 = IX.vocab[x];
           if (Math.abs(c2.length - t.stem.length) > max || /\d/.test(c2)) continue;
+          if (c2.charAt(0) !== t.stem.charAt(0)) continue;
           var dist = editDistance(t.stem, c2, max);
+          if (dist === 1 && !likelySlip(t.stem, c2)) {
+            // The words as typed may show the slip the stems hide ("vehicel").
+            // (Its fuller forms only as a swap of two letters: "vehicel".)
+            var forms = [IX.surface.get(c2) || c2, c2], swaps = [c2 + 'e', c2 + 's'];
+            if (!forms.some(function (sf) {
+              return (sf.length === t.surface.length || editDistance(t.surface, sf, 1) <= 1) && likelySlip(t.surface, sf);
+            }) && !swaps.some(function (sf) { return sf.length === t.surface.length && likelySlip(t.surface, sf); })) continue;
+          }
           if (dist < best) { best = dist; found = [c2]; } else if (dist === best && dist <= max) found.push(c2);
         }
         if (best <= max) {
@@ -1284,7 +1418,7 @@
 
   function query(q, opts) {
     opts = opts || {};
-    if (!IX) IX = buildIndex();
+    index();
     var P = parse(q, opts.chapter);
     var T = P.terms, nT = T.length, N = IX.docs.length;
     var empty = { q: q, terms: [], hits: [], mode: 'none', missing: [], corrected: [], ignored: P.ignored };
@@ -1300,6 +1434,19 @@
     if (group && GROUP_FILL) {
       var ex = groupExtra();
       T.forEach(function (t) { if (group.stems.indexOf(t.stem) < 0 && (ex.plain[t.stem] || ex.most[t.stem])) fill[t.stem] = true; });
+    }
+    // "Did the update change the trophies": the update is the setting, the
+    // trophies are the subject. The update's words count for less, and a
+    // result must touch an update or a fix to rank in full.
+    var upd = null;
+    if (UPDATE_TERM !== 1) {
+      var us = updateStems(), ut = T.filter(function (t) { return t.alts.some(function (a) { return a.how === 'exact' && us[a.s]; }); });
+      var frame = setOf(UPDATE_FRAME);
+      var ft = T.filter(function (t) { return ut.indexOf(t) < 0 && (frame[t.surface] || frame[t.stem]); });
+      if (ut.length && ut.length + ft.length < T.length) {
+        upd = us;
+        ut.concat(ft).forEach(function (t) { t.imp *= UPDATE_TERM; t.alts.forEach(function (a) { a.w *= UPDATE_TERM; }); });
+      }
     }
     T.forEach(function (t, ti) {
       var b = new Float32Array(N), h = new Array(N);
@@ -1380,6 +1527,11 @@
       // answered by the note on the problem, not by the entry.
       if (named && doc.kind === 'entity' && P.natural && !exactName && !negated) score *= NAMED_BOOST;
       score *= doc.prior;
+      if (upd) {
+        var touches = false;
+        for (var us2 in upd) if (doc.w.has(us2)) { touches = true; break; }
+        if (!touches) score *= UPDATE_MISS;
+      }
       if (doc.kind === 'claim') {
         if (P.intent.count && doc.digits) score *= 1.35;
         if (P.intent.count) {
@@ -1476,7 +1628,7 @@
       group: group,
       place: place,
       subject: subject ? subject.key : null,
-      terms: T.map(function (t) { return { word: t.surface, typo: t.typo, imp: t.imp }; }),
+      terms: T.map(function (t) { return { word: t.surface, typo: t.typo, imp: t.imp, stems: t.alts.map(function (a) { return a.s; }) }; }),
       hits: opts.limit ? hits.slice(0, opts.limit) : hits,
       total: hits.length,
       mode: !hits.length ? 'none' : maxCov >= 0.999 ? 'all' : 'partial',
@@ -1687,6 +1839,20 @@
   var COVER_FLOOR = 0.6;
   // A question opening on a kind in the plural lists it (false turns it off).
   var LIST_OPENER = true;
+  // An update question ("did the patch change the derby payout", "is the
+  // duplication glitch still working"): its update words weigh UPDATE_TERM of
+  // their usual weight, so the thing asked about leads, and a result that
+  // mentions no update or fix is scaled by UPDATE_MISS (1 and 1 turn it off).
+  // Round six: +1.0 main on the judged bank, seed and packages unchanged.
+  var UPDATE_TERM = 0.4, UPDATE_MISS = 0.5;
+  // ...and so do the words that frame such a question ("change", "still").
+  var UPDATE_FRAME = 'change changed changes changing anything something still anymore work works working affect affected different after since same now';
+  var UPDATE_WORDS = 'update updates updated patch patches patched hotfix fix fixes fixed nerf nerfed title';
+  var updStems = null;
+  function updateStems() {
+    if (!updStems) { updStems = Object.create(null); UPDATE_WORDS.split(' ').forEach(function (w) { updStems[stem(w)] = true; updStems[w] = true; }); }
+    return updStems;
+  }
   // A "when" question lifts notes that state a moment (1 turns it off).
   var WHEN_BOOST = 1;
   // A moment: a chapter, a named mission ("after Daily Driver"), an unlock.
@@ -1877,6 +2043,7 @@
     search: search,
     query: query,
     warmSearch: warmSearch,
+    mentions: mentions,
     vocabTrace: vocabTrace
   };
 })();

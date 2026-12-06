@@ -67,6 +67,21 @@ call, such as a settings value), `sentiment` (what the community thinks or
 argues about), `rumour`, `easter-egg`, `meta` (about the game as a product:
 release, patches, platforms).
 
+### Open questions, and how readers ask (round six, D-045)
+
+- **`open-question`** is a claim kind for what readers ask and no source documents. Its text
+  says first what *is* known, then names the part no source read so far documents ("No guide
+  read says whether ..."). Its sources are the pages that carry the known part; its status is
+  what those sources support. Its detail lists what was read and when, so the next run knows
+  where not to look again. File a relay question for it. Never write one without reading at
+  least two sources on the topic: an open question that a tier 1 or tier 2 page answers is a
+  wrong note, and the fact-check counts it as one.
+- **`asks`** on a claim: up to eight short phrasings of how a reader would ask for the note,
+  in the words of someone who does not know the answer or the game's names for things (the
+  symptom, the goal, the everyday word). It is a search field and is never printed. Write it
+  from the note, never from a test question. It says no more than the note's text does at the
+  note's grade, and never states a story outcome.
+
 ## Spoiler grades
 
 `0` none (pure mechanics, settings). `1` light (mission names, when something

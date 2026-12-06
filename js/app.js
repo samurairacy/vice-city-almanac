@@ -161,8 +161,12 @@
     setNav(navPlace(parsed.path));
     bindShell();
 
+    // A page's after() hook returns true when it has placed the reader itself
+    // (scrolled to a note and given it focus): the router then leaves the
+    // scroll alone on a fresh visit.
+    var landed = false;
     if (typeof page.after === 'function') {
-      try { page.after(outlet); } catch (err) { if (window.console) console.error(err); }
+      try { landed = page.after(outlet) === true; } catch (err) { if (window.console) console.error(err); }
     }
 
     if (openFolds.length) {
@@ -181,7 +185,7 @@
       }
     } else if (!navByLink && !firstRender && scrollMemory[current.hash] !== undefined) {
       window.scrollTo(0, scrollMemory[current.hash]); // back or forward
-    } else {
+    } else if (!landed) {
       window.scrollTo(0, 0);
       if (!firstRender) outlet.focus({ preventScroll: true });
     }

@@ -1,0 +1,103 @@
+{
+ "run": {
+  "key": "run-2026-12-07-stats",
+  "kind": "sweep",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "progression"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "progression.no-gta-v-skills",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "progression.three-stats-per-protagonist",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: Beebom, KamiLabs and The Droid Guy agree: Strength raises maximum health, Cardio maximum stamina, Focus the length of slow motion."
+  },
+  {
+   "claim": "progression.four-levels-per-stat",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: Beebom and KamiLabs give four levels; none of the four pages read gives a value per level."
+  },
+  {
+   "claim": "progression.missed-windows-lose-levels",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: KamiLabs and The Droid Guy agree that missed workouts make progress slip; neither gives a rate."
+  },
+  {
+   "claim": "progression.stats-drop-only-in-play",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: no page read on 7 Dec describes stats falling in real time; none covers decay after the story."
+  },
+  {
+   "claim": "progression.different-starting-stats",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held; KamiLabs' screenshot of Jason at Strength 2 and Cardio 1 is added to the detail."
+  },
+  {
+   "claim": "progression.focus-gain-by-activity",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held: Beebom re-read gives the same approximate gains."
+  },
+  {
+   "claim": "progression.market-range-fastest-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: Beebom, KamiLabs and The Droid Guy all name the Market Range loop."
+  },
+  {
+   "claim": "progression.regime-challenges",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held: KamiLabs gives the same five in-game days at Level 4 for both characters."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://beebom.com/how-to-increase-stats-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kami-labs.fr/en/grand-theft-auto-6/statistiques-de-gta-6-force-cardio-focus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-character-stats-strength-cardio-focus-1295264",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "blocked"
+  }
+ ]
+}

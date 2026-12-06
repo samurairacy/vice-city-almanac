@@ -3518,7 +3518,8 @@
       "symptom-vanished"
     ],
     "entities": [
-      "term:ultimate-edition"
+      "term:ultimate-edition",
+      "location:stock-305"
     ],
     "sources": [
       {
@@ -9475,7 +9476,7 @@
   {
     "id": "community.raul-call-making-gainz-softlock",
     "text": "In Chapter 4 around 72% completion, Raul's call to Lucia can fail to arrive, blocking Making Gainz even after the 30 Nov update.",
-    "detail": "Waiting, sleeping, switching and restarting reportedly failed. The poster fixed it by editing save data, which is risky and unvalidated.",
+    "detail": "Waiting, sleeping, switching and restarting reportedly failed for the first poster, who fixed it by editing save data, which is risky and unvalidated.\nStealthyGaming, which calls it the Raul's Plan soft-lock, lists a workaround it says is not guaranteed:\nFinish Yasmani's paid tip jobs.\nClear every notification on Lucia's phone.\nSplit up and save as Lucia in the hotel room.\nRestart the console, then leave the hotel as Lucia alone.",
     "kind": "bug",
     "status": "anecdotal",
     "spoiler": 1,
@@ -9492,7 +9493,8 @@
     ],
     "entities": [
       "mission:making-gainz",
-      "character:raul-bautista"
+      "character:raul-bautista",
+      "character:yasmani"
     ],
     "sources": [
       {
@@ -9505,9 +9507,15 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=39173",
+        "stance": "supports",
+        "access": "read",
+        "note": "Some players stuck around 72% waiting for Raul's call as Lucia; a workaround it says is not guaranteed."
       }
     ],
-    "first_seen": "2026-12-02",
+    "first_seen": "2026-11-29",
     "last_checked": "2026-12-07",
     "version": "930.087.001",
     "dispute": null,
@@ -12556,8 +12564,8 @@
     "action_spoiler": 0,
     "kind": "warning",
     "status": "anecdotal",
-    "spoiler": 0,
-    "chapter_from": null,
+    "spoiler": 1,
+    "chapter_from": 3,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -13588,6 +13596,7 @@
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 2,
+    "spoils_until": 1,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -13602,7 +13611,8 @@
     ],
     "entities": [
       "location:jasons-house",
-      "item:rainy-day-fund"
+      "item:rainy-day-fund",
+      "item:chapter-1-checking-balance"
     ],
     "sources": [
       {
@@ -13742,7 +13752,10 @@
     "entities": [
       "system:vehicle-registration",
       "location:mcclane-garage",
-      "location:diablo-roofing"
+      "location:diablo-roofing",
+      "term:gta-plus",
+      "term:ultimate-edition",
+      "vehicle:1010-cheetah"
     ],
     "sources": [
       {
@@ -13783,7 +13796,8 @@
       "garages"
     ],
     "entities": [
-      "location:mcclane-garage"
+      "location:mcclane-garage",
+      "weapon:brians-1922"
     ],
     "sources": [
       {
@@ -13833,7 +13847,8 @@
       "location:store-n-bolt",
       "activity:halifax-follow-ups",
       "app:waink",
-      "app:vice-city-real-estate"
+      "app:vice-city-real-estate",
+      "character:ch3-capri-antique-dealer"
     ],
     "sources": [
       {
@@ -14134,7 +14149,8 @@
     ],
     "entities": [
       "character:yasmani",
-      "term:fence"
+      "term:fence",
+      "activity:payday-loans"
     ],
     "sources": [
       {
@@ -14234,7 +14250,9 @@
     "entities": [
       "character:wyman",
       "collectible-set:wymans-cars",
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "app:buckme",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -14417,7 +14435,9 @@
       "collectibles"
     ],
     "entities": [
-      "collectible-set:luxury-watches"
+      "collectible-set:luxury-watches",
+      "location:kingpin-bowling",
+      "location:watson-bay-safehouse"
     ],
     "sources": [
       {
@@ -14468,7 +14488,9 @@
     "entities": [
       "collectible-set:luxury-watches",
       "collectible:bg-ark-royal-quantum",
-      "region:key-lento"
+      "region:key-lento",
+      "location:watson-bay-safehouse",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -14742,6 +14764,231 @@
       }
     ],
     "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.ch4-balcony-invite-missed",
+    "text": "Two players report missing Pool Day: one left the hotel room at the start of Chapter 4 without speaking to Lucia on the balcony; the other declined, and the invitation never came back.",
+    "detail": "Neither player says whether they went on to finish Chapter 4, or what it did to trophies or 100%.\nGuides say it starts by itself after Another Life and that Lucia calls you back if you walk off.",
+    "action": "Go to Lucia on the hotel balcony as soon as Chapter 4 opens and accept her invitation.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 1,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "missables",
+      "mission-start"
+    ],
+    "entities": [
+      "mission:pool-day",
+      "chapter:chapter-4"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/Trophies/comments/1y3phmc/gta_vi_missed_pool_day/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Left the room at the start of Chapter 4 without talking on the balcony and missed it (PlayStation, +19)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ycvrxm/so_apparently_you_can_miss_pool_day_even_though/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Reloaded and declined; the invitation did not return over several in-game days (+1); a commenter also reads it as optional."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.ch4-balcony-invite-missable",
+    "impact": 2
+  },
+  {
+    "id": "community.ch5-penultimate-choice-branch-report",
+    "text": "One player who chose to shoot at the end of Protective Custody reports that the final mission then took its bridge branch.",
+    "detail": "A compiled post (23 Nov, +13) pairs the deal with the tower branch, from other sources rather than its own play.",
+    "action": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 3,
+    "chapter_from": 5,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "endings",
+      "mission-choice"
+    ],
+    "entities": [
+      "mission:protective-custody",
+      "mission:the-end-of-the-road"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yd6q34/im_fucking_nervous_lol/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand comment (5 Dec): chose to shoot, then got the bridge."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.finale-branch-trigger",
+    "impact": 2
+  },
+  {
+    "id": "community.ch5-penultimate-deal-shown-not-taken",
+    "text": "Two players report Take the Deal shown at the end of Protective Custody but not accepted however often chosen, one with a Hardened profile, one with Professional profiles.",
+    "detail": "Another commenter says the deal is reached by letting the scene run without choosing to shoot.\nCommenters on a 5 Dec thread disagree on whether a top relationship stops the prompt appearing. No mix of profile and relationship is settled.",
+    "action": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 3,
+    "chapter_from": 5,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "endings",
+      "mission-choice"
+    ],
+    "entities": [
+      "mission:protective-custody",
+      "system:criminal-profile"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y392bj/spoiler_alert_need_help_on_gta6_ending/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (23 Nov, +2): Hardened profile, both options shown, the deal could not be taken; a 2 Dec comment (+1) reports the same with both leads Professional."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.finale-deal-offered",
+    "impact": 2
+  },
+  {
+    "id": "community.ch5-opening-no-manual-save",
+    "text": "One player reports that after Sunset the story runs on through compulsory missions with no manual save until Taking Liberties is done.",
+    "detail": "It does not say when the Chapter 5 title card shows or what the pause menu reads in between.",
+    "action": null,
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 2,
+    "chapter_from": 5,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "saves",
+      "chapter-transition"
+    ],
+    "entities": [
+      "mission:sunset",
+      "mission:taking-liberties"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ya2bas/end_of_chapter_4_beginning_of_chapter_5_save_issue/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (1 Dec, +1): no manual save after Sunset until Taking Liberties; tells the Chapter 5 opening autosave apart from that later save."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.ch4-gym-mission-strength-full",
+    "text": "One player observes that Lucia's Strength is full after Making Gainz, whichever way the choice in it goes.",
+    "detail": null,
+    "action": null,
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "stats"
+    ],
+    "entities": [
+      "mission:making-gainz",
+      "stat:strength"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1yctqbm/correcting_online_game_guides/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The author's own observation (4 Dec, +1) in a post correcting guides."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-04",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,

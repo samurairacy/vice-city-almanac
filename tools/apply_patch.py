@@ -39,7 +39,7 @@ CLAIM_EDIT_FIELDS = {"set", "audiences_add", "audiences_remove", "tags_add", "ta
                      "entities_add", "entities_remove", "why"}
 CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
                     "status", "dispute", "text", "detail", "kind", "first_seen", "last_checked", "patched_by", "version",
-                    "related"}
+                    "related", "asks"}
 SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher"}
 CLAIM_SOURCE_FIELDS = {"claim", "url", "stance", "access", "basis", "note"}
 NEEDS_WHY = {"text", "status", "spoiler"}
@@ -53,6 +53,8 @@ SOURCE_FIELDS = set(SOURCE_ORDER) | {"domain"}
 # one row of a location's `valuables` attr (the location_valuable table)
 VALUABLE_FIELDS = {"ordinal", "item", "label", "where", "opens_by", "code", "code_varies", "code_clue",
                    "value_low", "value_high", "value_basis", "value_claim", "value_note_kind", "is_key", "claim"}
+# declared long-tail facts, filled from data/vocab.json fact_attribute at start-up
+FACT_ATTRS = {}
 # the attrs tools/build.py loads, per entity type (missable is allowed on every type)
 ATTRS = {
     "chapter": {"number", "ends_with"},
@@ -141,6 +143,7 @@ class Patcher:
         self.d, self.v = data, vocab
         self.errors = []
         self.valuables_to_check = []        # (where, location key, rows): references wait until the patch is in
+        self.fact_claims_to_check = []      # (where, claim key): likewise
 
     def err(self, where, msg):
         self.errors.append(f"{where}: {msg}")
@@ -240,8 +243,37 @@ class Patcher:
             self.valuables_to_check.append((where, key, rows))
         return ok
 
+    def facts_shape(self, where, etype, attrs):
+        """Declared facts (vocab.json fact_attribute): a value, or {"value", "claim"}."""
+        ok = True
+        for a, raw in attrs.items():
+            fa = FACT_ATTRS.get(a)
+            if fa is None or fa.get("entity_type") not in (None, etype) or raw is None:
+                continue
+            val, ck = (raw.get("value"), raw.get("claim")) if isinstance(raw, dict) else (raw, None)
+            if isinstance(raw, dict) and set(raw) - {"value", "claim"}:
+                self.err(where, f"attrs.{a}: a fact is a value, or an object with value and claim")
+                ok = False
+                continue
+            vt = fa.get("value_type")
+            good = ((vt == "number" and isinstance(val, (int, float)) and not isinstance(val, bool))
+                    or (vt == "boolean" and isinstance(val, bool))
+                    or (vt == "text" and isinstance(val, str) and val.strip()))
+            if not good:
+                self.err(where, f"attrs.{a}: {val!r} is not a {vt}")
+                ok = False
+            elif ck is not None:
+                if not isinstance(ck, str):
+                    self.err(where, f"attrs.{a}.claim: not a note key")
+                    ok = False
+                else:
+                    self.fact_claims_to_check.append((f"{where}.attrs.{a}.claim", ck))
+        return ok
+
     def valuables_refs(self):
         """Each row's claim must exist and name the site, and the item when there is one."""
+        for where, ck in self.fact_claims_to_check:
+            self.claim_exists(ck, where)
         for where, key, rows in self.valuables_to_check:
             for i, v in enumerate(rows):
                 wi = f"{where}.valuables[{i}]"
@@ -273,6 +305,8 @@ class Patcher:
             "summary": lambda: isinstance(v, str) and v.strip(), "name": lambda: isinstance(v, str) and v.strip(),
             "first_seen": lambda: v is None or is_date(v), "last_checked": lambda: is_date(v),
             "version": lambda: v is None or isinstance(v, str),
+            "asks": lambda: v is None or (isinstance(v, list) and len(v) <= 8 and all(
+                isinstance(a, str) and 4 <= len(a.strip()) <= 120 for a in v)),
             "patched_by": lambda: v is None or (isinstance(v, list) and all(
                 isinstance(x, dict) and set(x) <= {"patch", "effect", "note"}
                 and self.entity_exists(x.get("patch"), where, {"patch"}) for x in v)),
@@ -339,6 +373,8 @@ class Patcher:
             if not self.unknown(wi + ".attrs", attrs, ATTRS[m.group(1)] | {"missable"}):
                 continue
             if attrs.get("valuables") is not None and not self.valuables_shape(wi, key, attrs["valuables"]):
+                continue
+            if not self.facts_shape(wi, m.group(1), attrs):
                 continue
             row = {"id": key, "type": m.group(1), "name": e["name"], "summary": e["summary"], "spoiler": e["spoiler"],
                    "chapter": e.get("chapter"), "aliases": e.get("aliases") or [], "attrs": attrs,
@@ -528,6 +564,8 @@ class Patcher:
                 continue
             if attrs.get("valuables") is not None and not self.valuables_shape(wi, e["id"], attrs["valuables"]):
                 continue
+            if not self.facts_shape(wi, e["type"], attrs):
+                continue
             mis = attrs.get("missable")
             if isinstance(mis, dict):
                 if not self.unknown(wi + ".attrs.missable", mis, MISSABLE_FIELDS):
@@ -708,7 +746,14 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="check and summarise; write nothing")
     args = ap.parse_args(argv)
     vocab = codes()
-    vocab["owners"] = json.loads((DATA / "vocab.json").read_text(encoding="utf-8")).get("entity_owner", {})
+    vfile = json.loads((DATA / "vocab.json").read_text(encoding="utf-8"))
+    vocab["owners"] = vfile.get("entity_owner", {})
+    for fa in vfile.get("fact_attribute") or []:
+        if fa["code"] in ("territory", "giver_name"):      # filled by the build from other fields
+            continue
+        FACT_ATTRS[fa["code"]] = fa
+        for t in ([fa["entity_type"]] if fa.get("entity_type") else list(ATTRS)):
+            ATTRS.setdefault(t, set()).add(fa["code"])
     data = Data()
     p = Patcher(data, vocab)
     for name in args.patches:

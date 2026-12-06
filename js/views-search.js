@@ -107,6 +107,11 @@
     return r;
   }
 
+  // A guide or checklist as the visibility rule grades it: its grade and the
+  // last chapter it covers (D-043 places it there). Its own rows hold
+  // themselves, so no row chapter is passed.
+  function asItem(o) { return { spoiler: o.spoiler || 0, chapterTo: o.chapterTo == null ? null : o.chapterTo }; }
+
   // What the reader may see of one hit: the object and whether it is open.
   function hitView(h) {
     var s = store(), v = vis();
@@ -117,10 +122,10 @@
       return { obj: o, open: !!r.open, partial: !r.open && !!r.action };
     }
     if (h.kind === 'entity') { o = s.entity(h.key); return o ? { obj: o, open: !!v.entity(o).open } : null; }
-    if (h.kind === 'guide') { o = s.guide(h.key); return o ? { obj: o, open: !!v.item({ spoiler: o.spoiler || 0 }).open } : null; }
+    if (h.kind === 'guide') { o = s.guide(h.key); return o ? { obj: o, open: !!v.item(asItem(o)).open } : null; }
     if (h.kind === 'checklist') {
       o = s.checklist ? s.checklist(h.key) : null;
-      return o ? { obj: o, open: !!v.item({ spoiler: o.spoiler || 0 }).open } : null;
+      return o ? { obj: o, open: !!v.item(asItem(o)).open } : null;
     }
     if (h.kind === 'source') { o = s.source(h.key); return o ? { obj: o, open: !!v.source(o).open } : null; }
     if (h.kind === 'dispute') {
@@ -185,7 +190,7 @@
       var gheld = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
       var gopen = [];
       keys.map(kind === 'guide' ? s.guide : s.checklist).filter(Boolean).forEach(function (g) {
-        var v = vis().item({ spoiler: g.spoiler || 0 }, { scope: scope });
+        var v = vis().item(asItem(g), { scope: scope });
         if (v.open) gopen.push(g); else { gheld.total++; gheld[v.reason || 'spoiler']++; gheld.items.push(g); }
       });
       body = gopen.slice(0, n).map(function (g) {
@@ -197,6 +202,18 @@
   }
 
   // The best answer the reader can see, shown in full above the lists.
+  // A note on a big entry (more than 24 notes, so its page is paged): a
+  // quieter second link that lands on the note there (?note=, the reference
+  // pages' address). Only when that entry is open to the reader, and named
+  // by the visibility rule. The note's own link stays the main one.
+  var HUB_NOTES = 24;
+  function onHub(c, scope) {
+    var s = store(), e = s.entity((c.entities || [])[0]);
+    if (!e || e.isStub || (e.claims || []).length <= HUB_NOTES) return '';
+    if (!vis().entity(e, { scope: scope }).open) return '';
+    return '<p class="muted search-hub">' + link(href('entity', e.key, { note: c.key }), esc('On ' + vis().name(e, { scope: scope }) + '’s page')) + '</p>';
+  }
+
   function bestMatch(best, shownHits, r) {
     var u = ui(), s = store();
     if (!best) return { html: '', used: {} };
@@ -205,7 +222,7 @@
     var full = best.h.matched && r.terms.length ? best.h.matched.length === r.terms.length : true;
     var body = '';
     if (best.h.kind === 'claim') {
-      body = u.claimCard(best.obj, { showEntities: true, scope: 'search:best' });
+      body = u.claimCard(best.obj, { showEntities: true, scope: 'search:best' }) + onHub(best.obj, 'search:best');
     } else if (best.h.kind === 'entity') {
       body = u.entityCard(best.obj, { scope: 'search:best' });
       // Notes about this entry that also answer the question, up to three.
@@ -243,8 +260,21 @@
     return ui().btn(label || 'Stuck? Known problems by symptom', { href: href('page', 'stuck'), kind: 'ghost', icon: 'chev' });
   }
 
+  // An honest-empty page: the best note the reader can open covers less than
+  // half of what was asked (by the words' weight), or leaves out a word that
+  // nothing open to the reader mentions at all. The page then says nothing
+  // documented answers it and drops the "best match" framing; what shares
+  // some of the words is still listed below, plainly as near misses.
+  var WEAK_COVER = 0.5;
+  function weakPage(r, shownHits, grouped) {
+    if (grouped || !shownHits.length || (r.terms || []).length < 2) return false;
+    var top = 0;
+    shownHits.forEach(function (x) { if (typeof x.h.cov === 'number' && x.h.cov > top) top = x.h.cov; });
+    return top < WEAK_COVER;
+  }
+
   // Remarks above the results: what was searched for, a corrected spelling,
-  // words nothing visible mentions. All from shown results only.
+  // words nothing the reader can open mentions anywhere in the Almanac.
   function searchRemarks(r, shownHits, grouped) {
     var u = ui();
     var terms = r.terms || [];
@@ -273,12 +303,22 @@
       }) + '</p>');
     }
 
-    var absent = terms.filter(function (t, ti) { return !seenTerm[ti]; }).map(function (t) { return t.word; });
+    // A word is "not mentioned" only if nothing this reader can open holds
+    // it, not merely nothing among these results.
+    var absent = terms.filter(function (t, ti) {
+      if (seenTerm[ti]) return false;
+      var s = store();
+      if (typeof s.mentions !== 'function' || !t.stems) return true;
+      return !s.mentions(t.stems).some(function (d) { var v = hitView(d); return v && (v.open || v.partial); });
+    }).map(function (t) { return t.word; });
     var anyFull = shownHits.some(function (x) { return (x.h.matched || []).length === terms.length; });
     if (!grouped && shownHits.length && terms.length > 1 && !anyFull) {
+      var weak = weakPage(r, shownHits, grouped);
       lines.push('<p class="search-note">' + typed(function () {
-        return 'No single entry you can see matches every word, so these come closest.' +
-          (absent.length ? ' Nothing you can see mentions ' + absent.map(function (w) { return '“' + esc(w) + '”'; }).join(' or ') + '.' : '') +
+        return (weak
+          ? 'Nothing documented yet answers all of that. These notes share some of its words; none is a direct answer.'
+          : 'No single entry you can see matches every word, so these come closest.') +
+          (absent.length ? ' Nothing documented that you can open mentions ' + absent.map(function (w) { return '“' + esc(w) + '”'; }).join(' or ') + '.' : '') +
           ' If something is not working, ' + link(href('page', 'stuck'), 'Stuck? lists known problems by symptom') + '.';
       }) + '</p>');
     }
@@ -300,7 +340,7 @@
     if (g.type === 'guide') return u.btn('All guides', { href: href('page', 'guides'), kind: 'ghost', icon: 'chev' });
     if (g.type === 'checklist') return u.btn('Track: every checklist', { href: href('page', 'track'), kind: 'ghost', icon: 'chev' });
     var cl = GROUP_CHECKLIST[g.type] && s.checklist ? s.checklist(GROUP_CHECKLIST[g.type]) : null;
-    if (cl && vis().item({ spoiler: cl.spoiler || 0 }).open) {
+    if (cl && vis().item(asItem(cl)).open) {
       out.push(u.btn('The ' + cl.title + ' checklist', { href: href('checklist', cl.key), kind: 'ghost', icon: 'track' }));
     }
     // The browse list, filtered the same way: Browse matches ?kind= against
@@ -326,7 +366,7 @@
         if (m.kind === 'entity') { var e = s.entity(m.key); if (e) ents.push(e); return; }
         var o = m.kind === 'guide' ? s.guide(m.key) : s.checklist(m.key);
         if (!o) return;
-        var v = vis().item({ spoiler: o.spoiler || 0 }, { scope: scope });
+        var v = vis().item(asItem(o), { scope: scope });
         if (v.open) pages.push({ kind: m.kind, obj: o });
         else { held.total++; held[v.reason || 'spoiler']++; held.items.push(o); }
       });
@@ -420,7 +460,7 @@
     // where their first visible result ranks.
     // A group answers the question by itself; its members are not repeated.
     var best = { html: '', used: {} };
-    if (!grp || r.group.afterBest) {
+    if ((!grp || r.group.afterBest) && !weakPage(r, shownHits, !!(grp && grp.shown))) {
       var lead = shownHits.filter(function (x) {
         return x.open && x.h.kind !== 'source' && x.h.kind !== 'dispute' &&
           !(grp && (r.group.members || []).some(function (m) { return m.kind === x.h.kind && m.key === x.h.key; }));

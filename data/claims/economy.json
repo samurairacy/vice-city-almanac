@@ -1991,7 +1991,7 @@
     "detail": "When it can be collected is unclear: GameBrief reports one creator saying Chapter 2 and another saying partway through Chapter 3. Deposit it at once, since carried cash is lost on death or arrest.",
     "kind": "hidden-feature",
     "status": "reported",
-    "spoiler": 3,
+    "spoiler": 2,
     "spoils_until": 1,
     "chapter_from": 2,
     "chapter_to": null,
@@ -4919,7 +4919,7 @@
   },
   {
     "id": "economy.taxi-fare",
-    "text": "A taxi fast-travel ride costs $100, more for long trips or undiscovered areas.",
+    "text": "A taxi fast-travel ride costs $100, more for longer trips, and it can take you to areas you have not found yet.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -4941,11 +4941,11 @@
         "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
         "stance": "supports",
         "access": "read",
-        "note": "$100 base."
+        "note": "$100 base, more for longer trips; undiscovered areas can be reached."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5214,7 +5214,9 @@
       "vehicles",
       "saves"
     ],
-    "entities": [],
+    "entities": [
+      "system:save-game"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
@@ -5515,7 +5517,8 @@
     ],
     "entities": [
       "term:red-barn-respawn-glitch",
-      "region:hamlet"
+      "region:hamlet",
+      "system:save-game"
     ],
     "sources": [
       {
@@ -5734,54 +5737,6 @@
         "stance": "supports",
         "access": "read",
         "note": "Stores: some store prices shown incorrectly."
-      }
-    ],
-    "first_seen": "2026-11-30",
-    "last_checked": "2026-12-07",
-    "version": "930.087.001",
-    "patched_by": [
-      {
-        "patch": "patch:title-update-930-087-001",
-        "effect": "invalidates"
-      }
-    ],
-    "dispute": null,
-    "impact": 1
-  },
-  {
-    "id": "economy.dye-pack-stash-bag-bug",
-    "text": "After holding an exploded dye pack you could be unable to pick up stash bags.",
-    "detail": null,
-    "kind": "bug",
-    "status": "patched",
-    "spoiler": 0,
-    "chapter_from": 3,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "patch",
-      "loot",
-      "symptom-money"
-    ],
-    "entities": [
-      "patch:title-update-930-087-001",
-      "gear:stash-bag"
-    ],
-    "sources": [
-      {
-        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
-        "stance": "supports",
-        "access": "read",
-        "note": "Listed as fixed in 930.087.001."
-      },
-      {
-        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
-        "stance": "supports",
-        "access": "read",
-        "note": "Player: stash bags not pickable after holding an exploded dye pack."
       }
     ],
     "first_seen": "2026-11-30",
@@ -6591,7 +6546,8 @@
       "term:fence",
       "character:donnie",
       "character:dunk",
-      "activity:illegal-operation-raid"
+      "activity:illegal-operation-raid",
+      "character:yasmani"
     ],
     "sources": [
       {

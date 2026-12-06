@@ -1,0 +1,69 @@
+{
+ "run": {
+  "key": "run-2026-12-07-robberies-defects",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "law-crime",
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "law-crime.six-stars-cannot-be-evaded",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised: 'only' removed. Dexerto (re-read 7 Dec) reports a streamer clearing six stars through the portal easter egg; GTABase (read earlier, refused the fetch today) gives the portal and the bunker. The no-tricks point holds."
+  },
+  {
+   "claim": "law-crime.gang-raidable-operation-counts",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised detail: PowerPyx and KeenGamer (re-read 7 Dec) give all nine counts; only GTABase's three pages were missing."
+  },
+  {
+   "claim": "law-crime.eight-gangs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised: eight gangs plus Other Criminals make the nine groups Pest Control counts (PowerPyx, KeenGamer)."
+  },
+  {
+   "claim": "world-activities.basketball-hoops-by-county",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held as reported; the detail now says three counts come from a summary of the page's end."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.dexerto.com/gta/japanese-vtuber-actually-escapes-gta-6s-impossible-6-star-wanted-level-3431071/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/can-you-recover-from-a-6-star-wanted-level-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

@@ -147,7 +147,10 @@
       "vehicle:vapid-ganado",
       "character:wyman",
       "location:illegal-goods-store",
-      "vehicle:wymans-67-dominator-buggy"
+      "vehicle:wymans-67-dominator-buggy",
+      "location:electric-fang-tattoo",
+      "location:saras-unisex-salon",
+      "location:stock-305"
     ],
     "sources": [
       {
@@ -1656,23 +1659,26 @@
   },
   {
     "id": "meta-tech.launch-update-size",
-    "text": "The Launch Update was about 604 MB on PS5 and about 1.6 GB on Xbox Series X|S.",
-    "detail": null,
+    "text": "The 23 November Launch Update shows as 01.002.002 on PS5 and 1.0.2.2 on Xbox Series X|S; it was about 603 MB on PS5 and 1.6 GB on Xbox, and had to be installed before playing.",
+    "detail": "On PS5, highlight the game, press Options and choose Check for Update; on Xbox, look under Updates in My games & apps.",
     "kind": "meta",
-    "status": "anecdotal",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
     "audience": [
-      "curious"
+      "curious",
+      "optimiser"
     ],
     "tags": [
       "patch",
-      "download-size"
+      "download-size",
+      "version"
     ],
     "entities": [
-      "patch:launch-update-01-002-002"
+      "patch:launch-update-01-002-002",
+      "term:title-update"
     ],
     "sources": [
       {
@@ -1680,10 +1686,31 @@
         "stance": "supports",
         "access": "read",
         "note": "Player-reported sizes: PS5 about 600 MB, Xbox about 1.6 GB."
+      },
+      {
+        "url": "https://rockstarintel.com/first-gta-vi-patch-release-time-revealed-download-size-confirmed/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "603.8 MB PS5, 1.6 GB Xbox; 01.002.002 and 1.0.2.2; mandatory."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "603 MB PS5, 1.6 GB Xbox."
+      },
+      {
+        "url": "https://www.ggrecon.com/articles/gta-6-update-01-002-002/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "603 MB on PS5; 01.002.002."
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2182,19 +2209,23 @@
   },
   {
     "id": "meta-tech.bug-cannot-lose-wanted-level",
-    "text": "A bug could make a Wanted Level impossible to lose; the 23 November Launch Update fixed it.",
-    "detail": null,
+    "text": "A bug could leave you unable to lose a wanted level at all; the 23 November Launch Update fixed it.",
+    "detail": "If a wanted level never clears, update the game first.",
     "kind": "bug",
     "status": "patched",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
-    "audience": [],
+    "audience": [
+      "curious"
+    ],
     "tags": [
       "bug",
       "wanted-level",
-      "symptom-stuck-in-place"
+      "symptom-stuck-in-place",
+      "patch",
+      "wanted"
     ],
     "entities": [
       "patch:launch-update-01-002-002",
@@ -2212,6 +2243,18 @@
         "stance": "supports",
         "access": "read",
         "note": "Player unable to lose their Wanted Level."
+      },
+      {
+        "url": "https://fandomwire.com/gta-6-rockstar-fix-for-players-not-escape-cops/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://support.rockstargames.com/en-US/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the fix for being unable to lose a Wanted Level (23 Nov)."
       }
     ],
     "first_seen": "2026-11-23",
@@ -2416,18 +2459,22 @@
     "platform": null,
     "audience": [
       "optimiser",
-      "midgame"
+      "midgame",
+      "curious"
     ],
     "tags": [
       "bug",
       "partner",
       "fence",
       "money",
-      "symptom-money"
+      "symptom-money",
+      "patch",
+      "stash-bag"
     ],
     "entities": [
       "patch:launch-update-01-002-002",
-      "term:fence"
+      "term:fence",
+      "gear:stash-bag"
     ],
     "sources": [
       {
@@ -2700,7 +2747,8 @@
       "symptom-wont-start"
     ],
     "entities": [
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "system:time-of-day"
     ],
     "sources": [
       {
@@ -2847,7 +2895,8 @@
       "symptom-other"
     ],
     "entities": [
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "setting:minimap-and-compass"
     ],
     "sources": [
       {
@@ -3033,7 +3082,7 @@
   },
   {
     "id": "meta-tech.bug-stash-bag-after-dye-pack",
-    "text": "Stash bags could not be picked up after a dye pack exploded; 930.087.001 fixed it.",
+    "text": "Holding an exploded dye pack could stop you picking up stash bags; Title Update 930.087.001 fixed it.",
     "detail": null,
     "kind": "bug",
     "status": "patched",
@@ -3042,17 +3091,23 @@
     "chapter_to": null,
     "platform": null,
     "audience": [
-      "optimiser"
+      "optimiser",
+      "curious"
     ],
     "tags": [
       "bug",
       "money",
       "robbery",
-      "symptom-money"
+      "symptom-money",
+      "patch",
+      "dye-pack",
+      "stash-bag",
+      "loot"
     ],
     "entities": [
       "patch:title-update-930-087-001",
-      "gear:stash-bag"
+      "gear:stash-bag",
+      "term:marked-bills"
     ],
     "sources": [
       {
@@ -5176,60 +5231,6 @@
         "access": "read",
         "basis": null,
         "note": "Its list of updates starts at 01.002.002."
-      }
-    ],
-    "first_seen": "2026-11-23",
-    "last_checked": "2026-12-07",
-    "version": null,
-    "patched_by": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
-    "id": "meta-tech.launch-update-version-and-size",
-    "text": "The 23 November Launch Update shows as 01.002.002 on PS5 and 1.0.2.2 on Xbox Series X|S; it was about 603 MB on PS5 and 1.6 GB on Xbox, and had to be installed before playing.",
-    "detail": "On PS5, highlight the game, press Options and choose Check for Update; on Xbox, look under Updates in My games & apps.",
-    "action": null,
-    "action_spoiler": null,
-    "kind": "meta",
-    "status": "confirmed",
-    "spoiler": 0,
-    "spoils_until": null,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "patch",
-      "version"
-    ],
-    "entities": [
-      "patch:launch-update-01-002-002",
-      "term:title-update"
-    ],
-    "sources": [
-      {
-        "url": "https://rockstarintel.com/first-gta-vi-patch-release-time-revealed-download-size-confirmed/",
-        "stance": "supports",
-        "access": "read",
-        "basis": null,
-        "note": "603.8 MB PS5, 1.6 GB Xbox; 01.002.002 and 1.0.2.2; mandatory."
-      },
-      {
-        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
-        "stance": "supports",
-        "access": "read",
-        "basis": null,
-        "note": "603 MB PS5, 1.6 GB Xbox."
-      },
-      {
-        "url": "https://www.ggrecon.com/articles/gta-6-update-01-002-002/",
-        "stance": "supports",
-        "access": "read",
-        "basis": null,
-        "note": "603 MB on PS5; 01.002.002."
       }
     ],
     "first_seen": "2026-11-23",

@@ -578,6 +578,8 @@
   // A station's format, read from its description until media has a field
   // for it: "Music radio station: …", "Talk radio station, …", "Hidden …".
   function mediaFormat(e) {
+    var fv = factValue(e, 'format');
+    if (fv) return String(fv);
     var t = e.summary || '';
     var m = /^(Music|Talk) (?:radio )?station\b/i.exec(t);
     if (m) return m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase();
@@ -611,13 +613,16 @@
     weapon: [{ group: 'class', label: 'Class', get: function (e) { return e.sub.weaponClass; }, table: 'weapon_class' }],
     vehicle: [
       { group: 'class', label: 'Class', get: function (e) { return e.sub.vehicleClass; }, table: 'vehicle_class' },
-      { group: 'set', label: 'Standout set', get: function (e) { return setOfVehicle(e); } }
+      { group: 'set', label: 'Standout set', get: function (e) { return setOfVehicle(e); } },
+      { group: 'tracker', label: 'Tracker', get: function (e) { return factValue(e, 'tracker'); } }
     ],
     'collectible-set': [{ group: 'hundred', label: '100% checklist', get: function (e) { return onHundred(e) ? 'line' : 'no-line'; },
       name: function (v) { return v === 'line' ? 'A line of its own' : 'Not a line of its own'; } }],
     control: [{ group: 'context', label: 'Context', get: function (e) { return e.sub.context; }, table: 'control_context' }],
     trophy: [{ group: 'grade', label: 'Grade', get: function (e) { return e.sub.grade; }, table: 'trophy_grade' }],
-    location: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'location_kind' }],
+    location: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'location_kind' },
+      { group: 'slots', label: 'Vehicle slots', get: function (e) { return factValue(e, 'slots'); },
+        name: function (v) { return plural(Number(v), 'slot'); } }],
     activity: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'activity_kind' }],
     gear: [{ group: 'category', label: 'Category', get: function (e) { return e.sub.category; }, table: 'gear_category' }],
     item: [{ group: 'category', label: 'Category', get: function (e) { return e.sub.category; }, table: 'item_category' }],
@@ -919,11 +924,58 @@
       case 'cheat': return cheatsBody(t.list, scope, find);
       case 'trophy': return trophiesBody(t.list, scope, query, find);
       case 'term': return termsBody(t.list, scope, find);
+      case 'location':
+      case 'vehicle': {
+        var fs = factSorted(type, t.list, scope, query, find);
+        if (fs) return fs;
+      }
+      // falls through
       default:
         return entitiesPaged(t.list, scope, int(query.n, 60), 60, {
           find: find, empty: filtered ? filteredEmpty(t, info) : 'No ' + info.many + ' documented yet.'
         });
     }
+  }
+
+  // Sorting a list by a declared fact (price, slots, sale value). The tabs
+  // appear only when two or more entries in the list carry the fact where
+  // the reader may see it; a held fact never orders a list. Entries without
+  // the fact follow, in name order, and the line says how many.
+  var FACT_SORTS = {
+    location: [{ key: 'price', label: 'Cheapest first', attr: 'price', dir: 1 }, { key: 'slots', label: 'Most slots', attr: 'slots', dir: -1 }],
+    vehicle: [{ key: 'sale', label: 'Best sale value', attr: 'sale_value', dir: -1 }, { key: 'register', label: 'Cheapest to register', attr: 'register_price', dir: 1 }]
+  };
+  function factSorted(type, list, scope, query, find) {
+    var u = ui();
+    var avail = (FACT_SORTS[type] || []).filter(function (d) {
+      return list.filter(function (e) { return typeof factValue(e, d.attr) === 'number'; }).length >= 2;
+    });
+    if (!avail.length) return '';
+    var cur = avail.filter(function (d) { return d.key === query.sort; })[0] || null;
+    var tabs = u.tabs([{ key: 'list', label: 'As listed', href: href('type', type, withQ(query, { sort: null, n: null })) }].concat(avail.map(function (d) {
+      return { key: d.key, label: d.label, href: href('type', type, withQ(query, { sort: d.key, n: null })) };
+    })), cur ? cur.key : 'list');
+    if (!cur || find) return tabs + entitiesPaged(list, scope, int(query.n, 60), 60, { find: find });
+    return tabs + openly(scope + ':sort', function () {
+      var split = vis().split(list, { scope: scope });
+      var withV = [], without = [];
+      split.shown.forEach(function (e) { var v = factValue(e, cur.attr); (typeof v === 'number' ? withV : without).push({ e: e, v: v }); });
+      withV.sort(function (a, b) { return cur.dir * (a.v - b.v) || cmp(a.e.name, b.e.name); });
+      without.sort(function (a, b) { return cmp(a.e.name, b.e.name); });
+      var f0 = withV[0] && factOf(withV[0].e, cur.attr);
+      var money$ = f0 && f0.unit === '$';
+      var colLabel = f0 ? f0.label : cur.label;
+      var rows = withV.concat(without).map(function (x) {
+        return {
+          e: u.entityChip(x.e, { scope: scope }),
+          v: x.v !== null && x.v !== undefined ? esc(money$ ? money(x.v) : fmt(x.v))
+            : hasFact(x.e, cur.attr) ? '<span class="muted">Held back at your place in the story</span>' : '<span class="muted">Not recorded</span>'
+        };
+      });
+      var line = plural(withV.length, 'entry has', 'entries have') + ' this recorded where you can see it' + (without.length ? '; ' + fmt(without.length) + ' without it follow, A to Z.' : '.');
+      return muted(line) + '<div class="hub-vals">' + u.table([{ key: 'e', label: 'Entry', html: true }, { key: 'v', label: colLabel, html: true }], rows) + '</div>' +
+        u.veil(split.held, scope);
+    });
   }
 
   // The part of a type page that the filter box redraws as the reader types.
@@ -1174,19 +1226,32 @@
       shown.forEach(function (c) { groups[noteGroup(c)].push(c); });
       var many = shown.length > 4;
       var paged = !showAll && shown.length > NOTES_PAGE + 4;
-      var budget = paged ? NOTES_PAGE : Infinity;
       var allHref = href('entity', e.key, withQ(query, { notes: 'all', note: null }));
+      // The first page: notes that name this entry first, from every group
+      // in group order, then the rest in group order, to NOTES_PAGE. Leads
+      // stay (folded away under each group). Each group keeps its order.
+      var picked = {};
+      NOTE_GROUPS.forEach(function (g) { groups[g[0]] = ownFirst(groups[g[0]], e.key); });
+      if (paged) {
+        var room = NOTES_PAGE;
+        [true, false].forEach(function (ownPass) {
+          NOTE_GROUPS.forEach(function (g) {
+            groups[g[0]].forEach(function (c) {
+              if (room <= 0 || picked[c.key] || c.status === 'lead') return;
+              if (ownPass && (c.entities || [])[0] !== e.key) return;
+              picked[c.key] = true; room--;
+            });
+          });
+        });
+      }
       var out = NOTE_GROUPS.map(function (g) {
         var items = groups[g[0]];
         if (!items.length) return '';
-        var cards = items.filter(function (c) { return c.status !== 'lead'; }).length;
-        if (paged && budget <= 0) {
-          return section(u.sectionHead(g[1], { level: 3, count: items.length }) +
-            '<p class="more"><a href="' + esc(allHref) + '">' + esc(plural(items.length, 'note') + ' here, shown with all notes') + '</a></p>');
-        }
-        var lim = paged ? budget : 0;
-        budget -= cards;
-        var listHtml = u.claimList(ownFirst(items, e.key), Object.assign({ scope: scope, limit: lim, moreHref: paged ? allHref : null, sort: 'none' }, card));
+        var onFirst = paged ? items.filter(function (c) { return picked[c.key] || c.status === 'lead'; }) : items;
+        var rest = items.length - onFirst.length;
+        var moreLine = rest ? '<p class="more"><a href="' + esc(allHref) + '">' + esc(plural(rest, 'more note') + ' here, shown with all notes') + '</a></p>' : '';
+        if (!onFirst.length) return section(u.sectionHead(g[1], { level: 3, count: items.length }) + moreLine);
+        var listHtml = u.claimList(onFirst, Object.assign({ scope: scope, sort: 'none' }, card)) + moreLine;
         // A bug here is one of many: the Stuck page groups them by symptom.
         if (g[0] === 'trouble' && items.some(function (c) { return c.kind === 'bug'; })) {
           listHtml += '<p class="muted">' + link(href('page', 'stuck'), 'More known problems') + ', grouped by what goes wrong.</p>';
@@ -1854,14 +1919,17 @@
         (x.note ? ' <span class="muted">·</span> ' + statusLink(x.note) : '') +
         (c.shown.length ? '<br><span class="muted">Others with an entry here:</span> ' + c.html : '') });
     });
-    var noReg = firstMatch(texts, NO_REGISTER), tr = firstMatch(texts, TRACKER);
-    var reg = noReg ? null : firstMatch(texts, REGISTER), sale = firstMatch(texts, SALE);
+    // A declared fact wins over a figure read from a note: the fact table
+    // shows it, so the note-read row is not added.
+    var fTr = hasFact(e, 'tracker'), fReg = hasFact(e, 'register_price'), fSale = hasFact(e, 'sale_value');
+    var noReg = firstMatch(texts, NO_REGISTER), tr = fTr ? null : firstMatch(texts, TRACKER);
+    var reg = noReg || fReg ? null : firstMatch(texts, REGISTER), sale = fSale ? null : firstMatch(texts, SALE);
     if (tr) rows.push(figureRow('Tracker', tr, esc(TRACKER_WORD[tr.m[1].toLowerCase()])));
     if (noReg) rows.push(figureRow('Keep it', noReg, '<b>Cannot be registered</b>, so it cannot be kept'));
     else if (reg) rows.push(figureRow('Register it for', reg, '<b>' + esc(money(dollars(reg.m[1]))) + '</b>'));
     if (sale) rows.push(figureRow('Sells for', sale, '<b>' + esc((/for (?:over|more than) \$/i.test(sale.m[0]) ? 'Over ' : '') +
       money(dollars(sale.m[1])) + (sale.m[2] ? ' to ' + money(dollars(sale.m[2])) : '')) + '</b>'));
-    if (!tr && !reg && !noReg && !sale) {
+    if (!tr && !reg && !noReg && !sale && !fTr && !fReg && !fSale) {
       var any = REGISTER.concat(SALE, TRACKER, NO_REGISTER);
       var held = heldGives(e, null, h.scope, function (t) { return any.some(function (re) { return re.test(t); }); });
       rows.push({ k: 'Keep or sell', v: '<span class="muted">' + (held ? HELD_FIGURE + '.' : 'Not documented yet: no note gives its tracker, register cost or sale value.') + '</span>' });
@@ -1872,21 +1940,37 @@
   // A place's services list carries a few figures as words ("1 slot",
   // "$15,000", "$12,000 with BuckMe Gold", "membership: $600"). Those become
   // rows of their own; the rest stay a list.
+  // [pattern, label, value, the declared fact that replaces it]
   var SERVICE_FIELDS = [
-    [/^\$\s?([\d,]+)$/, 'Price', function (m) { return money(dollars(m[1])); }],
-    [/^\$\s?([\d,]+) with BuckMe Gold$/i, 'With BuckMe Gold', function (m) { return money(dollars(m[1])); }],
-    [/^(\d+) slots?$/i, 'Vehicle slots', function (m) { return m[1]; }],
-    [/^membership:\s*(.+)$/i, 'Membership', function (m) { return cap(m[1]); }],
-    [/^stock tier:\s*(.+)$/i, 'Stock tier', function (m) { return cap(m[1]); }]
+    [/^\$\s?([\d,]+)$/, 'Price', function (m) { return money(dollars(m[1])); }, 'price'],
+    [/^\$\s?([\d,]+) with BuckMe Gold$/i, 'With BuckMe Gold', function (m) { return money(dollars(m[1])); }, 'price_gold'],
+    [/^(\d+) slots?$/i, 'Vehicle slots', function (m) { return m[1]; }, 'slots'],
+    [/^membership:\s*(.+)$/i, 'Membership', function (m) { return cap(m[1]); }, 'membership'],
+    [/^stock tier:\s*(.+)$/i, 'Stock tier', function (m) { return cap(m[1]); }, 'stock_tier']
   ];
+  // A declared fact (e.facts, from entity_fact) and whether the reader may
+  // see it: a fact whose note is held is not used for a figure, a sort or a
+  // filter. ui.factTable prints facts, held ones as held.
+  function factOf(e, attr) {
+    return (e && e.facts || []).filter(function (f) { return f.attribute === attr; })[0] || null;
+  }
+  function hasFact(e, attr) { return !!factOf(e, attr); }
+  function factValue(e, attr) {
+    var f = factOf(e, attr);
+    if (!f || f.value === null || f.value === undefined || f.value === '') return null;
+    var c = f.claim ? store().claim(f.claim) : null;
+    return c && !vis().claim(c).open ? null : f.value;
+  }
   function serviceParts(e) {
     var sv = e.sub && e.sub.services;
     sv = Array.isArray(sv) ? sv : sv ? [sv] : [];
     var rows = [], rest = [];
     sv.forEach(function (x) {
       var hit = null, t = String(x).trim();
-      SERVICE_FIELDS.forEach(function (f) { var m = !hit && f[0].exec(t); if (m) hit = { k: f[1], v: esc(f[2](m)) }; });
-      if (hit) rows.push(hit); else if (t) rest.push(cap(t));
+      SERVICE_FIELDS.forEach(function (f) { var m = !hit && f[0].exec(t); if (m) hit = { k: f[1], v: esc(f[2](m)), fact: f[3] }; });
+      // The same figure as a declared fact: the fact table shows it (or holds
+      // it back), so the words are not shown a second time.
+      if (hit) { if (!hasFact(e, hit.fact)) rows.push(hit); } else if (t) rest.push(cap(t));
     });
     return { rows: rows, rest: rest };
   }
@@ -2373,7 +2457,7 @@
     return page(parts.join(''));
     }
     var out = { title: vis().name(e, { scope: scope }), html: v.peeked && vis().reveal ? vis().reveal(render) : render() };
-    if (query.note) out.after = function (root) { landOnNote(root, query.note); };
+    if (query.note) out.after = function (root) { return landOnNote(root, query.note); };
     return out;
   }
 
@@ -2387,13 +2471,15 @@
       if (links[i].getAttribute('href') === want || links[i].getAttribute('data-claim') === key) el = links[i];
     }
     var card = el && el.closest ? el.closest('article, .pos') || el : el;
-    if (!card) return;
+    if (!card) return false;
     var d = card.closest ? card.closest('details') : null;
     if (d) d.open = true;
     card.classList.add('is-target');
     if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '-1');
     card.scrollIntoView({ block: 'start' });
     if (card.focus) card.focus({ preventScroll: true });
+    // The reader is placed: the router leaves the scroll where it is.
+    return true;
   }
 
   /* ================================================================
@@ -2460,7 +2546,17 @@
     }
     var report = '<p class="muted">' + link(href('page', 'about/corrections', { c: c.key }), 'Something wrong? Report this note') + '</p>';
     var full = v.peeked && vis().reveal ? vis().reveal(function () { return u.claimFull(c); }) : u.claimFull(c);
-    return { title: VCA.vis.title(c.text, 70), html: page(head + full + claimAbout(c, scope) + extra + report) };
+    return { title: VCA.vis.title(c.text, 70), html: page(head + full + inContext(c, scope) + claimAbout(c, scope) + extra + report) };
+  }
+
+  // The note among the others on the entry it is about (its first entry):
+  // a link that lands on it there (?note=), even past the first 20. Only
+  // when that entry is open at the reader's place and holds other notes.
+  function inContext(c, scope) {
+    var e = ent((c.entities || [])[0]);
+    if (!e || e.isStub || (e.claims || []).length < 2) return '';
+    if (!vis().entity(e, { scope: scope }).open) return '';
+    return '<p class="muted">' + link(href('entity', e.key, { note: c.key }), esc('See it among the ' + fmt(e.claims.length) + ' notes on ' + vis().name(e, { scope: scope }))) + '</p>';
   }
 
   /* ================================================================

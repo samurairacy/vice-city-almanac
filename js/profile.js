@@ -492,22 +492,33 @@
   }
 
   // What holds a claim: its own grade, or the link that raises it.
+  // 'unplaced' (round six): a name or timing held at limit 0 only because
+  // nothing records its chapter, so no position will ever reach it. When
+  // one cause has a chapter ahead and another has none, it says 'names'.
   function claimKind(c) {
     if ((c.spoiler || 0) > state.ceiling && (c.spoiler || 0) >= 2) return 'story';
+    var ahead = false, none = false, ch = noteChapter(c);
+    if (limitGrade(c.spoiler || 0, ch) > state.ceiling) { if (ch) ahead = true; else none = true; }
     for (var i = 0; i < c.entities.length; i++) {
       var e = store.entity(c.entities[i]);
       if (!e || e.type === 'trophy' || entityPassed(e)) continue;
       if (entityLimitGrade(e) <= state.ceiling || (isNavigation(e) && standsIn(c, e))) continue;
       if (entityKind(e) === 'story') return 'story';
+      if (chapterOf(e)) ahead = true; else none = true;
     }
-    return 'names';
+    return none && !ahead ? 'unplaced' : 'names';
+  }
+
+  function heldKind(e) {
+    var k = entityKind(e);
+    return k === 'names' && !chapterOf(e) ? 'unplaced' : k;
   }
 
   function visEntity(e, opts) {
     opts = opts || {};
     if (opts.peek || (opts.scope && peeked[opts.scope])) return { open: true, reason: null, peeked: true };
     var g = effectiveSpoiler(e), lg = limitGrade(g, chapterOf(e));
-    if (lg > state.ceiling && !entityPassed(e)) return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', entityKind(e), lg, e.chapter);
+    if (lg > state.ceiling && !entityPassed(e)) return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', heldKind(e), lg, e.chapter);
     if (!opts.ignoreHorizon && g > 0 && e.chapter && e.chapter > horizonLimit()) return withWhy({ open: false, reason: 'horizon' }, 'horizon', null, g, e.chapter);
     return { open: true, reason: null };
   }
@@ -522,7 +533,7 @@
     // covers. One that runs on with no end, or has none, is treated as ahead.
     var ig = limitGrade(item.spoiler || 0, item.chapter || item.chapterTo || null);
     if (ig > state.ceiling && !(e && entityPassed(e)) && state.stage !== 'finished') {
-      return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', ig >= 2 ? 'story' : 'names', ig, item.chapter || null);
+      return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', ig >= 2 ? 'story' : (item.chapter || item.chapterTo) ? 'names' : 'unplaced', ig, item.chapter || null);
     }
     // The horizon, as for an entry: a graded row from a chapter past it is
     // held whatever the limit (round five). Only the row's own chapter counts;
@@ -542,7 +553,7 @@
 
   function split(items, opts) {
     var shown = [], held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [],
-      byKind: { story: 0, names: 0, ahead: 0, floor: 0 }, unset: positionUnset() };
+      byKind: { story: 0, names: 0, unplaced: 0, ahead: 0, floor: 0 }, unset: positionUnset() };
     (items || []).forEach(function (x) {
       if (!x) return;
       var v = isClaim(x) ? visClaim(x, opts) : (x.checklist && x.key ? visItem(x, opts) : visEntity(x, opts));
@@ -703,6 +714,10 @@
   function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function wordsOf(n) { return n.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean); }
   function bareOf(n) { return n.replace(/^(the|a|an)\s+/i, ''); }
+  // A name the redactor can tell apart in prose: four characters or more,
+  // or a short one that starts with a capital (round six: "M7", "PTT",
+  // "Mia" were never redacted, so a gang heading printed a held name).
+  function nameLongEnough(n) { return n.length >= 4 || (n.length >= 2 && /^[A-Z]/.test(n)); }
 
   function buildRedactor() {
     var openNames = Object.create(null), veiled = Object.create(null), held = [];
@@ -711,10 +726,10 @@
       var isOpen = visEntity(e).open;
       // Concept names ("Cheats", "Switching") are ordinary words; only the
       // names of people, places, story beats and things are redacted in prose.
-      if (!REDACT_TYPES[e.type]) { if (isOpen) namesOf(e).forEach(function (n) { if (n && n.length >= 4) openNames[n.toLowerCase()] = n; }); return; }
+      if (!REDACT_TYPES[e.type]) { if (isOpen) namesOf(e).forEach(function (n) { if (n && nameLongEnough(n)) openNames[n.toLowerCase()] = n; }); return; }
       namesOf(e).forEach(function (n, i) {
         n = (n || '').trim();
-        if (n.length < 4) return;
+        if (!nameLongEnough(n)) return;
         if (isOpen) { openNames[n.toLowerCase()] = n; return; }
         if (!veiled[n.toLowerCase()]) veiled[n.toLowerCase()] = { name: n, entity: e, alias: i > 0 && !(e.type === 'chapter' && i === 1) };
       });
@@ -919,7 +934,7 @@
 
   function redactInfo(text) {
     var info = { text: text, changed: false, standIns: 0, held: 0, sentences: 0, onlyStandIns: false, spans: [] };
-    if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 4) return info;
+    if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 2) return info;
     ensure();
     if (!redactor.re && !redactor.nameRe) return info;
     var units = findUnits(text);
@@ -998,7 +1013,7 @@
   }
 
   function redact(text) {
-    if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 4) return text;
+    if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 2) return text;
     ensure();
     if (!redactor.re && !redactor.nameRe) return text;
     redactor.re && (redactor.re.lastIndex = 0);

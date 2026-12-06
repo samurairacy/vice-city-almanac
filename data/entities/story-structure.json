@@ -3630,7 +3630,7 @@
     "id": "mission:pool-day",
     "type": "mission",
     "name": "Pool Day",
-    "summary": "Short Chapter 4 scene at the Y Hotel pool, played as Jason; it starts by itself after Another Life.",
+    "summary": "Short Chapter 4 scene at the Y Hotel pool, played as Jason after Another Life; Lucia invites him from the hotel balcony.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
@@ -3643,9 +3643,9 @@
       "missable": {
         "cutoff": "mission:sunset",
         "recovery": "unknown",
-        "claim": "story-structure.ch4-o1-required",
+        "claim": "community.ch4-balcony-invite-missed",
         "stakes": "unknown",
-        "note": "Probably not missable: PowerPyx and VGC show it starts by itself after Another Life and gates Company Cars and Lawyer Up. Only GTABase tags it missable."
+        "note": "Players report missing it by leaving the hotel room without talking to Lucia on the balcony, or by declining her; guides say it starts by itself and she calls you back. Go to her on the balcony and accept."
       },
       "unlocks": [
         "mission:attend-eddie-acostas-party",
@@ -4121,7 +4121,7 @@
     "name": "Shayna",
     "summary": "Old friend of Lucia's with a time-limited request.",
     "spoiler": 1,
-    "chapter": null,
+    "chapter": 3,
     "aliases": [],
     "attrs": {
       "role": "contact",
@@ -4209,8 +4209,8 @@
     "type": "character",
     "name": "Valentina",
     "summary": "Banker.",
-    "spoiler": 2,
-    "chapter": null,
+    "spoiler": 1,
+    "chapter": 3,
     "aliases": [],
     "attrs": {
       "role": null,
@@ -4473,13 +4473,13 @@
     "name": "Maritime Dispute",
     "summary": "Mission in Kenton's dive-site strand; the last two of his seven dive sites unlock after it.",
     "spoiler": 1,
-    "chapter": null,
+    "chapter": 3,
     "aliases": [],
     "attrs": {
-      "kind": null,
+      "kind": "side",
       "order": null,
       "protagonist": null,
-      "giver": null,
+      "giver": "character:kenton-rees",
       "point_of_no_return": null,
       "missable": null,
       "unlocks": []

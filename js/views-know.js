@@ -176,11 +176,8 @@
     t.focus({ preventScroll: true });
   });
 
-  // Guides and checklists are graded like entries: a spoiler grade and a
-  // chapter window. vis.split takes them through this neutral stand-in.
-  function graded(x) {
-    return VCA.ui.gradedGuide(x);
-  }
+  // Guides and checklists are graded through VCA.ui.visGuide / splitGuides:
+  // the limit at their last chapter, the horizon at their first (round six).
 
   /* ================================================================
      Guides
@@ -236,8 +233,8 @@
         list = list.slice().sort(function (a, b) { return (a.chapterFrom || 9) - (b.chapterFrom || 9) || a.title.localeCompare(b.title); });
       }
       var scope = 'guides:' + st.key;
-      var split = vis().split(list.map(graded), { scope: scope });
-      var rows = split.shown.map(function (p) { return guideRow(p._of); }).join('');
+      var split = VCA.ui.splitGuides(list, { scope: scope });
+      var rows = split.shown.map(function (p) { return guideRow(p); }).join('');
       body += section(u.sectionHead(st.title, { count: list.length }) + para(st.lede, 'muted') + rows + u.veil(split.held, scope));
     });
     return { title: 'Guides', html: wrap(head, body) };
@@ -270,7 +267,7 @@
         var cl = b.checklist ? store().checklist(b.checklist) : null;
         if (!cl) return b.prose ? u.prose(b.prose) : '';
         var scope = 'checklist:' + cl.key;
-        var split = vis().split([graded(cl)], { scope: scope });
+        var split = VCA.ui.splitGuides([cl], { scope: scope });
         if (!split.shown.length) return u.veil(split.held, scope);
         if (u.checklistRow) return (b.prose ? u.prose(b.prose) : '') + u.checklistRow(cl);
         return '<div class="stack">' + (b.prose ? u.prose(b.prose) : '') +
@@ -289,7 +286,7 @@
       return notFound('Guide not found', 'Guide', 'There is no guide at this address. It may have been renamed.', crumbs, { label: 'All guides', href: '#/guides' });
     }
     var scope = 'guide:' + g.key;
-    var v = vis().split([graded(g)], { scope: scope });
+    var v = VCA.ui.splitGuides([g], { scope: scope });
     if (!v.shown.length) {
       return {
         title: 'A guide held back',

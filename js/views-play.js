@@ -641,7 +641,7 @@
 
     var nc0 = views().nextClosing ? views().nextClosing() : null;
     var at = pr.isSet() ? pr.bookmarkOrder() : 0, nextOrder = nc0 ? nc0.order : null;
-    var split = vis().split(cls.map(function (cl) { return Object.assign({}, cl, { chapter: cl.chapterTo || null }); }), { scope: 'track-lists' });
+    var split = ui().splitGuides(cls, { scope: 'track-lists' });
     function closesSoon(cl) {
       return nextOrder !== null && cl.items.some(function (it) {
         var m = it.cutoff ? s.entity(it.cutoff) : null, o = orderOf(m);
@@ -679,7 +679,7 @@
       return { title: 'Checklist', html: page(u.pageHead('Checklist') +
         u.empty('none', 'There is no checklist at this address. It may have been renamed.', { action: { label: 'All checklists', href: href('page', 'track') } })) };
     }
-    var lv = vis().entity(Object.assign({}, cl, { chapter: cl.chapterTo || null }), { scope: 'list:' + cl.key });
+    var lv = ui().visGuide(cl, { scope: 'list:' + cl.key });
     // A list with no recorded chapter is held as if ahead, but nothing says
     // it is later in the story (round five: Illegal Operations, any time).
     var title = lv.open ? cl.title : cl.chapterTo ? 'A checklist for later in the story' : 'A checklist held back';
@@ -713,7 +713,16 @@
       if (!byGroup[g]) { byGroup[g] = []; groups.push(g); }
       byGroup[g].push(it);
     });
+    // A long list (round six: unique weapons grew to 135 rows in eight
+    // groups) opens the groups holding a row that can still close, or the
+    // first group when none does, and folds the rest under their names.
+    // Short lists keep every group open.
+    var LONG = 40;
+    var foldGroups = groups.length > 2 && todo.length > LONG;
+    var urgent = groups.filter(function (g) { return byGroup[g].some(function (it) { return it.cutoff && it.isMissable; }); });
+    if (!urgent.length) urgent = groups.slice(0, 1);
     var todoHtml = groups.map(function (g) {
+      if (foldGroups && g && urgent.indexOf(g) < 0) return u.fold(g, u.checkList(byGroup[g], opts), { count: byGroup[g].length });
       return (g ? u.sectionHead(g, { level: 3, count: byGroup[g].length }) : '') + u.checkList(byGroup[g], opts);
     }).join('');
     out += section(u.sectionHead('To do', { count: todo.length || null }) +

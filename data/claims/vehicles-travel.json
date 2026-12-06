@@ -470,7 +470,10 @@
     ],
     "tags": [
       "ownership",
-      "trunk"
+      "trunk",
+      "keep-mission-car",
+      "mission-car",
+      "keep-a-car"
     ],
     "entities": [
       "system:vehicle-registration",
@@ -497,7 +500,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -973,7 +976,8 @@
       "location:ne-15th-street-garage",
       "location:pegassi-residences-garage",
       "region:port-gellhorn",
-      "mission:daily-driver"
+      "mission:daily-driver",
+      "location:port-gellhorn-station"
     ],
     "sources": [
       {
@@ -1762,7 +1766,8 @@
     ],
     "entities": [
       "character:randy",
-      "vehicle:declasse-mamba-gt"
+      "vehicle:declasse-mamba-gt",
+      "activity:randy-wish-list"
     ],
     "sources": [
       {
@@ -2892,7 +2897,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -3453,7 +3458,8 @@
       "saving"
     ],
     "entities": [
-      "system:vehicle-damage"
+      "system:vehicle-damage",
+      "system:save-game"
     ],
     "sources": [
       {
@@ -4099,7 +4105,7 @@
   {
     "id": "vehicles-travel.pns-respray-loses-heat",
     "text": "Once out of the search area, a respray at a Pay 'n' Spray stops police recognising your car.",
-    "detail": null,
+    "detail": "It does not clear the stars themselves: every guide read on 7 December (KeenGamer, Red Bull Gaming, GAMES.GG, GTA BOOM, Dexerto) describes a respray only as making the car unknown. Break line of sight first. A car with a tracker can still be followed, and some shops refuse tracked cars.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -4128,10 +4134,28 @@
         "stance": "supports",
         "access": "read",
         "note": "A quick respray can stop police recognising your car; some vehicles refused by tracker."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-lose-the-cops-and-clear-your-wanted-level/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Repainting at a Pay 'n' Spray deals with the vehicle Heat icon."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "supports",
+        "access": "read",
+        "note": "A Pay 'n' Spray changes the car's colour to avoid a new pursuit after breaking line of sight."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-wanted-levels-how-to-lose-the-police/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The new paint means police no longer recognise the vehicle description."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6099,7 +6123,8 @@
       "vehicle:bravado-banshee",
       "vehicle:invetero-coquette-d10",
       "vehicle:pfister-growler",
-      "vehicle:pfister-neon"
+      "vehicle:pfister-neon",
+      "vehicle:declasse-mamba-gt"
     ],
     "sources": [
       {
@@ -6793,7 +6818,10 @@
     ],
     "tags": [
       "vehicles",
-      "vehicle-classes"
+      "vehicle-classes",
+      "how-many-cars",
+      "total-vehicles",
+      "car-count"
     ],
     "entities": [],
     "sources": [
@@ -8714,7 +8742,7 @@
   },
   {
     "id": "vehicles-travel.fighter-jet-mile-zero",
-    "text": "P-996 Lazer fighter jets are parked at Mile Zero Air Station on Goose Key, to the right of the large building beside the tanks.",
+    "text": "P-996 Lazer fighter jets are parked at Mile Zero Air Station, to the right of the large building beside the tanks.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -8732,7 +8760,9 @@
     "tags": [
       "vehicles",
       "military",
-      "aircraft"
+      "aircraft",
+      "fighter-jet",
+      "steal-a-jet"
     ],
     "entities": [
       "vehicle:hauners-p-996-lazer",
@@ -8744,14 +8774,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "A jet to the right of the large building, tanks to its left; no model named."
       },
       {
         "url": "https://www.gtabase.com/gta-6/vehicles/p-996-lazer",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "The P-996 Lazer's own page; it names the model."
       }
     ],
     "first_seen": "2026-11-22",
@@ -13235,7 +13265,8 @@
     "entities": [
       "location:hog-stars-garage",
       "vehicle:bravado-devils-rope-gauntlet",
-      "region:ambrosia"
+      "region:ambrosia",
+      "faction:final-chapter-mc"
     ],
     "sources": [
       {
@@ -14252,7 +14283,8 @@
       "location:diablo-roofing",
       "location:southside-storage",
       "term:gta-plus",
-      "term:ultimate-edition"
+      "term:ultimate-edition",
+      "location:domestic-timbers"
     ],
     "sources": [
       {
@@ -14573,7 +14605,8 @@
       "region:salton",
       "region:vice-city",
       "vehicle:wish-list-reward-car",
-      "mission:ch4-balsero-reward-garage"
+      "mission:ch4-balsero-reward-garage",
+      "mission:ch4-balsero-export-convoy"
     ],
     "sources": [
       {
@@ -14966,7 +14999,8 @@
       "region:grassrivers",
       "region:key-lento",
       "region:mariana-county",
-      "region:watson-bay"
+      "region:watson-bay",
+      "region:southwind"
     ],
     "sources": [
       {
@@ -15069,7 +15103,8 @@
     ],
     "entities": [
       "location:pay-n-spray",
-      "region:waning-sands"
+      "region:waning-sands",
+      "region:leonard-county"
     ],
     "sources": [
       {
@@ -15117,7 +15152,8 @@
     "entities": [
       "location:pay-n-spray",
       "region:ambrosia",
-      "region:port-gellhorn"
+      "region:port-gellhorn",
+      "region:kelly-county"
     ],
     "sources": [
       {
@@ -15165,7 +15201,8 @@
     "entities": [
       "location:pay-n-spray",
       "region:lummox-county",
-      "region:millport"
+      "region:millport",
+      "region:grayson"
     ],
     "sources": [
       {
@@ -15251,7 +15288,8 @@
       "wanted"
     ],
     "entities": [
-      "location:pay-n-spray"
+      "location:pay-n-spray",
+      "system:wanted-level"
     ],
     "sources": [
       {
@@ -15287,7 +15325,13 @@
     "entities": [
       "location:ron-car-wash",
       "location:xero-car-wash",
-      "location:park-n-glow"
+      "location:park-n-glow",
+      "region:balsero",
+      "region:bayside",
+      "region:la-perle",
+      "region:salton",
+      "region:southside",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -15328,7 +15372,13 @@
       "location:vice-city-arts-center-station",
       "location:crosstown-station",
       "location:vice-city-airport-village-station",
-      "location:vice-city-airport-central-station"
+      "location:vice-city-airport-central-station",
+      "region:crosstown",
+      "region:downtown",
+      "region:rockridge",
+      "region:tequesta",
+      "region:vice-city",
+      "system:public-transport"
     ],
     "sources": [
       {
@@ -15371,7 +15421,12 @@
       "location:port-gellhorn-station",
       "location:ambrosia-station",
       "location:millport-station",
-      "location:waning-sands-station"
+      "location:waning-sands-station",
+      "region:ambrosia",
+      "region:millport",
+      "region:port-gellhorn",
+      "region:vice-city",
+      "region:waning-sands"
     ],
     "sources": [
       {
@@ -15410,7 +15465,8 @@
       "transit"
     ],
     "entities": [
-      "location:port-gellhorn-station"
+      "location:port-gellhorn-station",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -15448,7 +15504,8 @@
       "hud"
     ],
     "entities": [
-      "system:fuel"
+      "system:fuel",
+      "character:joey"
     ],
     "sources": [
       {
@@ -15465,5 +15522,612 @@
     "patched_by": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "vehicles-travel.lustrous-toros-casanova-garage",
+    "text": "The gold Lustrous Toros, the Urus look-alike, is in the large garage of a yellow mansion on southern Casanova Island, one of the Rialto Islands; you need the Key Cloner to start it.",
+    "detail": "Dexerto and AlcastHQ say only a residence in the Rialto Islands; Insider Gaming and GAMES.GG name the yellow mansion on Casanova Island.\nHop the gate and break open the big garage; one or two other cars may stand on the driveway.\nArrive by taxi so you do not have to fetch your own car afterwards, then register the Toros to keep it.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "standouts",
+      "gold-cars",
+      "blinged-up"
+    ],
+    "entities": [
+      "vehicle:pegassi-lustrous-toros",
+      "system:standout-vehicles"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/where-to-find-the-gold-pegassi-lustrous-toros-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Yellow mansion on Casanova Island; clone its key."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/where-to-find-gold-pegassi-lustrous-toros-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The mansion's main garage on southern Casanova Island; Key Cloner."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/blinged-up/lustrous-toros/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "A residence in the Rialto Islands."
+      },
+      {
+        "url": "https://alcasthq.com/?p=87929",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "At a residence in Rialto Islands."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "vehicles-travel.penumbra-ff-vespucci-garage",
+    "text": "The Paul Walker car, a green Eclipse look-alike (the '97 Maibatsu Penumbra FF), sits in a villa garage in the middle of Vespucci Island: break in, switch off the alarm, then take it.",
+    "detail": "No mission and no Key Cloner: it is there once free roam opens. Use a Slim Jim or break the window.\nRegister it (from Chapter 2) to keep it.\nSome players found the garage empty on a first visit and had to come back later.\nOpening its boot sets off a snake, a Toy Story nod.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "easter-egg",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "easter-eggs",
+      "fast-and-furious",
+      "free-cars"
+    ],
+    "entities": [
+      "vehicle:maibatsu-penumbra-ff",
+      "region:vespucci-island"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-find-steal-paul-walkers-car-fast-furious/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Mansion garage north of the island's central crossroads; entrance on the west side; no Key Cloner."
+      },
+      {
+        "url": "https://www.jalopnik.com/2322396/gta-6-grand-theft-auto-paul-walker-fast-and-furious-toyota-supra-turbo-tribute/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "House in the middle of Vespucci Island, on the left heading towards Vice Beach."
+      },
+      {
+        "url": "https://insider-gaming.com/paul-walker-gta-6-easter-egg/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Villa garage on Vespucci Island, from the start of free roam."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "vehicles-travel.elegy-skyline-gellhorn-raceway",
+    "text": "The Skyline look-alike in Port Gellhorn is an Annis Elegy in a garage bay on the north side of Gellhorn International Raceway: open the shutters and use a Slim Jim so the window stays whole.",
+    "detail": "Gfinity calls it the '90 Annis Elegy; AlcastHQ and GamesFuze list the Drifter Elegy Standout at the raceway.\nGfinity: registering it costs $14,250 at a Pay 'n' Spray, or it sells for $4,235.\nAnother Elegy, the Pixel Elegy Standout, is in a SCOOP container at a south Capri building site, opened with the cut-off tool from Chapter 3.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "standouts",
+      "fast-and-furious",
+      "street-racer"
+    ],
+    "entities": [
+      "vehicle:annis-drifter-elegy",
+      "location:gellhorn-international-raceway",
+      "region:port-gellhorn",
+      "system:standout-vehicles"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-to-get-the-fast-furious-nissan-skyline-annis-elegy-90",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Garage bay in the northern outfield of the raceway; shutters; Slim Jim."
+      },
+      {
+        "url": "https://alcasthq.com/?p=87929",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The Drifter Elegy, in a garage at Gellhorn International Raceway."
+      },
+      {
+        "url": "https://gamesfuze.com/locations/gta-6-best-rare-car-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The Drifter Elegy, in the Qwick-Fix Autocare garage north of the raceway."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "vehicles-travel.first-flight-gone-fishing",
+    "text": "You first fly in Gone Fishing, Jason's first mission: after the Kingfishers' camp you take Donnie's seaplane over the Keys and land it at Brian's marina.",
+    "detail": "Land on the water by slowing down with L2 (LT).\nAfter that nothing locks flying: there is no licence, and the P-996 Lazer jets at Mile Zero Air Station can be taken from the start.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "aircraft",
+      "flying"
+    ],
+    "entities": [
+      "mission:gone-fishing",
+      "character:donnie",
+      "location:mile-zero-air-station"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Get in the seaplane, fly to Brian's Marina, slow down to land on the water."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-gone-fishing-mission-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Fly over the Keys, then land at Brian's Marina."
+      },
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-tank-rhino/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Mile Zero's jets and tanks can be taken from the start."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "vehicles-travel.vehicle-counts-which-is-which",
+    "text": "Vehicle counts measure different things: 557 entries in the vehicle log (277 base models and 280 Standouts), 200 base models for 100%, and garage space, a separate figure guides still dispute.",
+    "detail": "Standouts: PowerPyx counts 280; GTABase and AlcastHQ 281, counting the GTA+ Venturas BLVD Elegy.\nBy class: 157 cars, 29 bikes, 28 watercraft, 16 aircraft and 47 service vehicles (PowerPyx); each class has its own note.\nGarage space is a different question: guides give 18, 19 or 26 vehicles, and the count is disputed.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "vehicle-count",
+      "standouts",
+      "completion",
+      "how-many-cars",
+      "total-vehicles",
+      "car-count",
+      "garage-space",
+      "max-vehicles"
+    ],
+    "entities": [
+      "collectible-set:vehicle-discoveries",
+      "system:standout-vehicles"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "557 in all: 277 base models and 280 Standouts; 200 base models for 100%."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/vehicles/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "281 Standouts including the GTA+ car."
+      },
+      {
+        "url": "https://alcasthq.com/?p=87929",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "281 Standouts in 25 sets."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "vehicles-travel.standout-spots-where-to-look",
+    "text": "Each Standout sits at a fixed spot or is a reward: AlcastHQ gives a place for each of its 281, set by set, and Dexerto's map pins 284 spawns. Some spots are not always filled, so leave and come back.",
+    "detail": "Standouts never drive in traffic, so searching parked spots is the only way.\nThe in-game log under Progress > Vehicles > Standout shows which ones you have driven, not where the rest are.\nNotes here give the spots for the most asked-about ones: the gold Tempesta and Lustrous Toros, the Skyline-style Elegy, the fastest ten.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "standouts",
+      "locations",
+      "standout-missing",
+      "not-spawning",
+      "car-missing"
+    ],
+    "entities": [
+      "system:standout-vehicles"
+    ],
+    "sources": [
+      {
+        "url": "https://alcasthq.com/?p=87929",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "One place for each of 281 Standouts, by set."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/standout-vehicle-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "An interactive map pinning 284 Standout spawns."
+      },
+      {
+        "url": "https://www.itechpost.com/articles/237904/20261127/where-find-all-12-standout-vehicles-grand-theft-auto-6s-key-lento.htm",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Some Key Lento spots are not permanent spawns; return later."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "vehicles-travel.getaway-car-picks",
+    "text": "Guides' getaway picks agree on the Canis Gunrunner Kamacho, a tough off-road pickup from the back garage of the Leonida Carrier warehouse in West Vice City; FandomWire puts an upgraded Karin Contender first.",
+    "detail": "FandomWire: Contender (upgraded, holds six loot bags), Kamacho, Truth & Justice Caracara, Toros, and the Stanier G2 for small early jobs.\nTechWiser: the Charred Toros first, since it has no tracker or alarm; then the Pink Licorice Astron, with six bag slots.\nGamesFuze: the Kamacho and the Caracara 4x4 for off-road escapes.\nThese are opinions. An unlocked ordinary car is often the quicker grab, since keyless ignitions and alarms cost time.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "getaway",
+      "robberies",
+      "vehicles",
+      "robbery-car",
+      "heist-car",
+      "best-getaway-car"
+    ],
+    "entities": [
+      "vehicle:canis-gunrunner-kamacho",
+      "vehicle:pegassi-charred-toros",
+      "location:leonida-carrier-warehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://fandomwire.com/best-robbery-cars-in-gta-6-nearly-indestructible-ranked/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Contender first, Kamacho second, for strength and loot space."
+      },
+      {
+        "url": "https://techwiser.com/best-robbery-cars-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Kamacho third, behind the Charred Toros and the Pink Licorice Astron."
+      },
+      {
+        "url": "https://gamesfuze.com/guides/gta-6-best-getaway-cars-for-robberies-speed-handling-storage/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Kamacho first, with the Caracara 4x4."
+      }
+    ],
+    "first_seen": "2026-11-29",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "vehicles-travel.missable-cars-overview",
+    "text": "Cars you can miss: Standouts stay at fixed spots or come as rewards, but some story gifts and pickups are gone once their chapter ends, with no mission replay. Keep a manual save from before each chapter's last mission.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "warning",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "missables",
+      "vehicles",
+      "missable-cars",
+      "missable-vehicles",
+      "lose-forever"
+    ],
+    "entities": [
+      "system:standout-vehicles"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Standouts sit at fixed spots or are rewards."
+      },
+      {
+        "url": "https://beebom.com/gta-6-chapter-3-missables-items/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Vehicles to take before Chapter 3 ends."
+      },
+      {
+        "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Vehicles to take before Chapter 4 ends."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "vehicles-travel.missable-cars-chapter-3",
+    "text": "Cars to take before Chapter 3 ends: Vanessa's pink Growler with its free La Perle garage, and the high-value cars in the Y Hotel driveway, which go once you move in.",
+    "detail": "The Growler needs the laptop puzzle in the Bayside apartment; one player reports collecting the car itself later.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "warning",
+    "status": "confirmed",
+    "spoiler": 2,
+    "spoils_until": null,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "missables",
+      "vehicles"
+    ],
+    "entities": [
+      "vehicle:vanessas-pink-growler",
+      "vehicle:y-hotel-driveway-cars",
+      "chapter:chapter-3"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-chapter-3-missables-items/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Both, with their deadlines."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The Growler and its garage."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "vehicles-travel.missable-cars-chapter-4",
+    "text": "Vehicles to take before Chapter 4 ends: the free cars at Status Auto Imports early on, Dre'Quan's gift SFB 1000 race bike in a La Perle alley, and Randy's Mamba GT and Thrax jobs.",
+    "detail": "Register the bike to keep it (Beebom: $3,150).",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "warning",
+    "status": "reported",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "missables",
+      "vehicles"
+    ],
+    "entities": [
+      "activity:status-auto-free-cars",
+      "character:dre-quan-priest",
+      "activity:randy-wish-list",
+      "chapter:chapter-4"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "All four, each before Chapter 4 ends."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The free cars in Company Cars."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The SFB 1000 in the alley."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "vehicles-travel.ganado-back-after-story",
+    "text": "After the story, Jason's '70 Ganado, lost at the end of Chapter 1, waits in Brian's lock-up garage behind Big Shots on Palmetto Avenue in Hamlet.",
+    "detail": "Any other Ganado you find during the story is a different car, without Jason's mods.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 2,
+    "spoils_until": null,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "ganado",
+      "post-game"
+    ],
+    "entities": [
+      "vehicle:vapid-ganado",
+      "location:big-shots",
+      "region:hamlet",
+      "character:brian-heder"
+    ],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/can-you-recover-jason-s-car-back-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Recover the original Ganado after the story, from the garage behind Big Shots in Hamlet."
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 2
   }
 ]

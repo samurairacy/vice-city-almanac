@@ -1129,7 +1129,11 @@
       "location:port-gellhorn-station",
       "location:draper-island-station",
       "location:grayson-station",
-      "location:millport-station"
+      "location:millport-station",
+      "region:ambrosia",
+      "region:capri",
+      "region:millport",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -1622,16 +1626,17 @@
   },
   {
     "id": "world-activities.snapmatic-browse-only",
-    "text": "Jason and Lucia can browse, follow and like on Snapmatic but cannot publish their own posts.",
+    "text": "Snapmatic lets you browse the feed, follow accounts, like, comment and visit profiles, but Jason and Lucia cannot post their own photos.",
     "detail": null,
     "kind": "fact",
-    "status": "anecdotal",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
     "audience": [
-      "curious"
+      "curious",
+      "casual"
     ],
     "tags": [
       "phone"
@@ -1651,10 +1656,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Browse, follow, comment, like; no posting. Tier 4."
+      },
+      {
+        "url": "https://beebom.com/all-gta-6-phone-apps/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every app with what it does and when it arrives; updated 2026-11-22, no first date shown."
       }
     ],
     "first_seen": "2026-10-09",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2355,7 +2366,8 @@
       "media:the-sniper-of-la-perle",
       "location:jack-of-hearts",
       "app:waink",
-      "collectible-set:unique-playlists"
+      "collectible-set:unique-playlists",
+      "location:twa-ponya-tattoo"
     ],
     "sources": [
       {
@@ -3085,7 +3097,11 @@
       "collectible-set:unique-snapmatic-animals",
       "character:bret-vogel",
       "collectible-set:brets-target-decks",
-      "trophy:fair-game"
+      "trophy:fair-game",
+      "app:snapmatic",
+      "location:leaf-links",
+      "region:cottonmouth-lake",
+      "region:wetman-bay"
     ],
     "sources": [
       {
@@ -3822,7 +3838,9 @@
       "location:boone-speedway",
       "location:ambrosia-raceway",
       "location:thrillbilly-mud-club",
-      "trophy:earn-cash-not-kudos"
+      "trophy:earn-cash-not-kudos",
+      "region:hamlet",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -4360,7 +4378,8 @@
       "location:griffin-shooting-range",
       "location:rodgers-ranch-shooting-range",
       "trophy:the-shootist",
-      "region:vice-city"
+      "region:vice-city",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -5108,7 +5127,8 @@
       "character:tequesta-diner-inventor",
       "character:lake-leonida-bunker-prepper",
       "character:ch2-gellhorn-poster-contact",
-      "character:ocean-beach-stuntman"
+      "character:ocean-beach-stuntman",
+      "character:mud-club-biker-leader"
     ],
     "sources": [
       {
@@ -5281,7 +5301,8 @@
       "region:vice-city",
       "faction:dodos-rising",
       "mission:southside-river-boat-sanctuary-raid",
-      "mission:catalan-key-oceanarium-night-job"
+      "mission:catalan-key-oceanarium-night-job",
+      "location:vice-city-international-airport"
     ],
     "sources": [
       {
@@ -7896,7 +7917,7 @@
   },
   {
     "id": "world-activities.contact-tyrone-russo",
-    "text": "Tyrone Russo is added in Here, Kitty Kitty in Chapter 3; Jason alone takes his jobs destroying synthetic-drug labs, and he buys narcotics.",
+    "text": "Tyrone Russo is added in Here, Kitty Kitty in Chapter 3; Jason alone takes his jobs destroying synthetic-drug labs.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -8289,7 +8310,8 @@
       "region:rialto-islands",
       "region:vice-city",
       "region:vice-beach",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:casanova-island"
     ],
     "sources": [
       {
@@ -8763,7 +8785,19 @@
       "location:electric-fang-tattoo",
       "location:black-spot-tattoo",
       "location:blood-sugar-tattoo",
-      "location:freedom-tattoo"
+      "location:freedom-tattoo",
+      "region:ambrosia",
+      "region:downtown",
+      "region:hamlet",
+      "region:kelly-county",
+      "region:key-lento",
+      "region:mariana-county",
+      "region:ocean-beach",
+      "region:port-gellhorn",
+      "region:stockyard",
+      "region:vice-city",
+      "region:vice-dale-county",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -8806,7 +8840,12 @@
     ],
     "entities": [
       "location:black-spot-tattoo",
-      "location:dominion-ink"
+      "location:dominion-ink",
+      "app:buckme",
+      "location:cross-my-heart-tattoos",
+      "location:hyper-ink",
+      "location:layin-ink",
+      "location:the-inked-mermaid"
     ],
     "sources": [
       {
@@ -8893,7 +8932,25 @@
       "location:gabriel-wexler",
       "location:a-better-you",
       "location:pearl-house-hair-salon",
-      "location:captain-starlings-barber-shop"
+      "location:captain-starlings-barber-shop",
+      "region:ambrosia",
+      "region:balsero",
+      "region:belville",
+      "region:capri",
+      "region:crosstown",
+      "region:decor-district",
+      "region:hamlet",
+      "region:key-lento",
+      "region:little-cuba",
+      "region:mariana-county",
+      "region:ocean-beach",
+      "region:peacock-bay",
+      "region:port-gellhorn",
+      "region:rockridge",
+      "region:stockyard",
+      "region:washington-beach",
+      "region:watson-bay",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -9061,7 +9118,8 @@
       "location:captain-starlings-barber-shop",
       "location:crosstown-cutz",
       "location:clip-and-fade",
-      "location:salon-perez"
+      "location:salon-perez",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -9101,7 +9159,8 @@
       "region:ocean-beach",
       "region:peacock-bay",
       "region:southside",
-      "region:tequesta"
+      "region:tequesta",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9143,7 +9202,8 @@
     "entities": [
       "location:this-that",
       "region:decor-district",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9184,7 +9244,8 @@
     ],
     "entities": [
       "location:this-that",
-      "region:waning-sands"
+      "region:waning-sands",
+      "region:leonard-county"
     ],
     "sources": [
       {
@@ -9225,7 +9286,8 @@
     ],
     "entities": [
       "location:mid",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9266,7 +9328,8 @@
     ],
     "entities": [
       "location:mid",
-      "region:waning-sands"
+      "region:waning-sands",
+      "region:leonard-county"
     ],
     "sources": [
       {
@@ -9308,7 +9371,8 @@
     "entities": [
       "location:alpha-sports",
       "region:downtown",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9349,7 +9413,8 @@
     ],
     "entities": [
       "location:alpha-sports",
-      "region:waning-sands"
+      "region:waning-sands",
+      "region:leonard-county"
     ],
     "sources": [
       {
@@ -9392,7 +9457,8 @@
       "location:endzone",
       "region:downtown",
       "region:ocean-beach",
-      "region:washington-beach"
+      "region:washington-beach",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9433,7 +9499,8 @@
     ],
     "entities": [
       "location:nola",
-      "region:capri"
+      "region:capri",
+      "region:mariana-county"
     ],
     "sources": [
       {
@@ -9476,7 +9543,8 @@
       "location:nola",
       "region:decor-district",
       "region:ocean-beach",
-      "region:peacock-bay"
+      "region:peacock-bay",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9517,7 +9585,8 @@
     ],
     "entities": [
       "location:ferruccio-tucci",
-      "region:capri"
+      "region:capri",
+      "region:mariana-county"
     ],
     "sources": [
       {
@@ -9559,7 +9628,8 @@
     "entities": [
       "location:ferruccio-tucci",
       "region:decor-district",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9600,7 +9670,8 @@
     ],
     "entities": [
       "location:ferruccio-tucci",
-      "region:waning-sands"
+      "region:waning-sands",
+      "region:leonard-county"
     ],
     "sources": [
       {
@@ -9645,7 +9716,8 @@
       "region:downtown",
       "region:ocean-beach",
       "region:southside",
-      "region:tequesta"
+      "region:tequesta",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9687,7 +9759,8 @@
     ],
     "entities": [
       "location:podium-sports",
-      "region:waning-sands"
+      "region:waning-sands",
+      "region:leonard-county"
     ],
     "sources": [
       {
@@ -9729,7 +9802,8 @@
     ],
     "entities": [
       "location:callus",
-      "region:capri"
+      "region:capri",
+      "region:mariana-county"
     ],
     "sources": [
       {
@@ -9772,7 +9846,8 @@
     "entities": [
       "location:callus",
       "region:decor-district",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9814,7 +9889,8 @@
     ],
     "entities": [
       "location:callus",
-      "region:waning-sands"
+      "region:waning-sands",
+      "region:leonard-county"
     ],
     "sources": [
       {
@@ -9858,7 +9934,8 @@
       "location:whs",
       "region:downtown",
       "region:little-cuba",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9900,7 +9977,8 @@
     ],
     "entities": [
       "location:whs",
-      "region:port-gellhorn"
+      "region:port-gellhorn",
+      "region:kelly-county"
     ],
     "sources": [
       {
@@ -9942,7 +10020,8 @@
     "entities": [
       "location:tech-point",
       "region:ocean-beach",
-      "region:tequesta"
+      "region:tequesta",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -9985,7 +10064,8 @@
       "location:ron-car-wash",
       "region:balsero",
       "region:bayside",
-      "region:salton"
+      "region:salton",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -10021,7 +10101,8 @@
     "entities": [
       "location:xero-car-wash",
       "region:la-perle",
-      "region:southside"
+      "region:southside",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -10064,7 +10145,12 @@
       "location:nola",
       "location:ferruccio-tucci",
       "location:bargain-world",
-      "location:eris"
+      "location:eris",
+      "location:illegal-sneaker-trade",
+      "location:stock-305",
+      "location:suburban",
+      "location:urban-legendz",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -10277,7 +10363,14 @@
       "location:larrys-lagoon",
       "location:waves",
       "location:gifts-a-gogo",
-      "location:beach-please"
+      "location:beach-please",
+      "region:balsero",
+      "region:capri",
+      "region:downtown",
+      "region:key-lento",
+      "region:little-cuba",
+      "region:ocean-beach",
+      "region:vice-beach"
     ],
     "sources": [
       {
@@ -10322,7 +10415,11 @@
       "location:hamlet-thrift",
       "location:alines-thrift-store",
       "location:dr-froogal",
-      "location:bargain-world"
+      "location:bargain-world",
+      "region:key-lento",
+      "region:la-perle",
+      "region:port-gellhorn",
+      "region:stockyard"
     ],
     "sources": [
       {
@@ -10365,7 +10462,12 @@
       "location:suburban",
       "location:urban-legendz",
       "location:stock-305",
-      "location:illegal-sneaker-trade"
+      "location:illegal-sneaker-trade",
+      "region:crosstown",
+      "region:downtown",
+      "region:la-perle",
+      "region:stockyard",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -10410,7 +10512,12 @@
       "location:electric-fang-tattoo",
       "location:saras-unisex-salon",
       "location:rideout-customs",
-      "location:one-eyed-willies-auto-shop"
+      "location:one-eyed-willies-auto-shop",
+      "location:the-wonder-whale",
+      "region:hamlet",
+      "region:key-lento",
+      "region:stockyard",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -10478,7 +10585,9 @@
       "location:podium-sports",
       "location:callus",
       "location:whs",
-      "location:flip-flop-house"
+      "location:flip-flop-house",
+      "region:key-lento",
+      "region:ocean-beach"
     ],
     "sources": [
       {
@@ -10531,7 +10640,18 @@
       "location:acpc",
       "location:aural-expert",
       "location:empowered-electronics",
-      "location:game-horde"
+      "location:game-horde",
+      "region:belville",
+      "region:crosstown",
+      "region:downtown",
+      "region:hamlet",
+      "region:key-lento",
+      "region:la-perle",
+      "region:little-cuba",
+      "region:ocean-beach",
+      "region:port-gellhorn",
+      "region:tequesta",
+      "region:vice-dale-county"
     ],
     "sources": [
       {
@@ -10614,7 +10734,8 @@
       "prices"
     ],
     "entities": [
-      "location:zekes-gadgets"
+      "location:zekes-gadgets",
+      "region:hamlet"
     ],
     "sources": [
       {
@@ -10653,7 +10774,8 @@
       "region:la-perle",
       "region:ocean-beach",
       "region:vice-city",
-      "mission:dealers-choice"
+      "mission:dealers-choice",
+      "region:gloriana-key"
     ],
     "sources": [
       {
@@ -10701,7 +10823,9 @@
     "entities": [
       "activity:unique-races",
       "region:lummox-county",
-      "region:mariana-county"
+      "region:mariana-county",
+      "region:big-pine",
+      "region:grayson"
     ],
     "sources": [
       {
@@ -10928,7 +11052,8 @@
     ],
     "entities": [
       "activity:race-challenges",
-      "location:ambrosia-raceway"
+      "location:ambrosia-raceway",
+      "region:ambrosia"
     ],
     "sources": [
       {
@@ -11011,7 +11136,8 @@
     ],
     "entities": [
       "activity:race-challenges",
-      "location:boone-speedway"
+      "location:boone-speedway",
+      "region:hamlet"
     ],
     "sources": [
       {
@@ -11052,7 +11178,8 @@
     ],
     "entities": [
       "activity:race-challenges",
-      "location:gellhorn-international-raceway"
+      "location:gellhorn-international-raceway",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -11465,7 +11592,8 @@
     "entities": [
       "activity:race-challenges",
       "location:two-wheel-fury-motorsport",
-      "location:dirt-merchants"
+      "location:dirt-merchants",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -11500,7 +11628,9 @@
     "entities": [
       "location:griffin-shooting-range",
       "region:balsero",
-      "location:black-eagle"
+      "location:black-eagle",
+      "location:ammu-nation-stores",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -12368,7 +12498,8 @@
     ],
     "entities": [
       "activity:video-games",
-      "location:bargain-world"
+      "location:bargain-world",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -12387,7 +12518,7 @@
   {
     "id": "world-activities.basketball-hoops-by-county",
     "text": "Basketball hoops by county: Mariana 18, Vice-Dale 49, Leonard 14, Kelly 14, Lummox 5. The guide's numbering starts in Mariana.",
-    "detail": null,
+    "detail": "The Leonard, Kelly and Lummox counts come from a summary of the end of PowerPyx's page, not its own words; the five counts add up to the confirmed total of 100.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -12407,7 +12538,8 @@
       "region:vice-dale-county",
       "region:leonard-county",
       "region:kelly-county",
-      "region:lummox-county"
+      "region:lummox-county",
+      "collectible-set:basketball-hoops"
     ],
     "sources": [
       {
@@ -12586,7 +12718,9 @@
     ],
     "entities": [
       "activity:knife-flights",
-      "region:vice-city"
+      "region:vice-city",
+      "region:peacock-bay",
+      "region:tequesta"
     ],
     "sources": [
       {
@@ -12669,8 +12803,8 @@
     ],
     "entities": [
       "activity:gloriana-key-kraken-wreck",
-      "region:leonida-keys",
-      "gear:scuba-gear"
+      "gear:scuba-gear",
+      "region:gloriana-key"
     ],
     "sources": [
       {
@@ -12706,9 +12840,9 @@
     "entities": [
       "activity:st-lucia-lighthouse-ghost-ship",
       "weapon:cursed-knife",
-      "region:leonard-county",
       "gear:scuba-gear",
-      "gear:binoculars"
+      "gear:binoculars",
+      "region:little-hardin-island"
     ],
     "sources": [
       {
@@ -12898,7 +13032,8 @@
     "entities": [
       "activity:bobcat-key-sea-skeleton",
       "region:bobcat-key",
-      "gear:scuba-gear"
+      "gear:scuba-gear",
+      "region:southwind"
     ],
     "sources": [
       {
@@ -12939,7 +13074,7 @@
     ],
     "entities": [
       "activity:gambit-bay-jet-ski-dog",
-      "region:key-lento"
+      "region:gambit-bay"
     ],
     "sources": [
       {
@@ -13021,7 +13156,9 @@
     ],
     "entities": [
       "activity:crosstown-marbelle-hotel-fog",
-      "region:crosstown"
+      "region:crosstown",
+      "region:vice-city",
+      "system:character-switching"
     ],
     "sources": [
       {
@@ -13058,7 +13195,8 @@
       "activity:gullet-marsh-outpost-crab",
       "region:gullet-marsh",
       "region:pelican-valley",
-      "weapon:crabshack-vf5"
+      "weapon:crabshack-vf5",
+      "region:leonida-keys"
     ],
     "sources": [
       {
@@ -13094,7 +13232,8 @@
     ],
     "entities": [
       "activity:night-road-haunted-car",
-      "activity:random-events"
+      "activity:random-events",
+      "system:criminal-profile"
     ],
     "sources": [
       {
@@ -13203,7 +13342,8 @@
     "entities": [
       "activity:decor-district-doll-warehouse",
       "region:decor-district",
-      "collectible-set:collectible-cards"
+      "collectible-set:collectible-cards",
+      "location:stockyard-speedshop"
     ],
     "sources": [
       {
@@ -13279,8 +13419,8 @@
     ],
     "entities": [
       "activity:bluegrass-tower-egg-nest",
-      "region:vice-dale-county",
-      "region:hamlet"
+      "region:hamlet",
+      "region:bluegrass"
     ],
     "sources": [
       {
@@ -13363,7 +13503,8 @@
     ],
     "entities": [
       "activity:paper-mill-floating-box",
-      "region:mount-kalaga-national-park"
+      "region:mount-kalaga-national-park",
+      "region:moreau"
     ],
     "sources": [
       {
@@ -13400,7 +13541,10 @@
       "activity:millport-turtles-and-rat",
       "region:millport",
       "region:tallaloko",
-      "gear:binoculars"
+      "gear:binoculars",
+      "app:waink",
+      "region:leonard-county",
+      "region:lummox-county"
     ],
     "sources": [
       {
@@ -13476,7 +13620,7 @@
     ],
     "entities": [
       "activity:bluegrass-pineapple-bus-stop",
-      "region:vice-dale-county"
+      "region:bluegrass"
     ],
     "sources": [
       {
@@ -13686,7 +13830,8 @@
     ],
     "entities": [
       "activity:washington-island-dexter-flat",
-      "region:vice-city"
+      "region:key-lento",
+      "region:washington-island"
     ],
     "sources": [
       {
@@ -13720,8 +13865,9 @@
       "easter-egg"
     ],
     "entities": [
-      "region:lummox-county",
-      "collectible-set:waink-curiosities"
+      "collectible-set:waink-curiosities",
+      "app:waink",
+      "region:grayson"
     ],
     "sources": [
       {
@@ -13866,7 +14012,14 @@
       "activity:ocean-beach-elevator-clown",
       "activity:crosstown-marbelle-hotel-fog",
       "activity:washington-island-dexter-flat",
-      "activity:millport-turtles-and-rat"
+      "activity:millport-turtles-and-rat",
+      "region:grayson",
+      "region:key-lento",
+      "region:leonard-county",
+      "region:millport",
+      "region:ocean-beach",
+      "region:vespucci-island",
+      "region:washington-island"
     ],
     "sources": [
       {
@@ -13972,7 +14125,8 @@
       "random-events"
     ],
     "entities": [
-      "activity:random-events"
+      "activity:random-events",
+      "activity:gambit-bay-jet-ski-dog"
     ],
     "sources": [
       {
@@ -14040,7 +14194,9 @@
       "random-events"
     ],
     "entities": [
-      "activity:random-events"
+      "activity:random-events",
+      "character:shirley",
+      "mission:by-invitation-only"
     ],
     "sources": [
       {
@@ -14074,7 +14230,9 @@
       "random-events"
     ],
     "entities": [
-      "activity:random-events"
+      "activity:random-events",
+      "activity:cottonmouth-swamp-witch",
+      "mission:crosstown-night-police-standoff"
     ],
     "sources": [
       {
@@ -14108,7 +14266,11 @@
       "random-events"
     ],
     "entities": [
-      "activity:random-events"
+      "activity:random-events",
+      "activity:belville-cane-field-voice",
+      "activity:bobcat-key-sea-skeleton",
+      "character:grayson-roadside-medium",
+      "mission:grayson-second-reading"
     ],
     "sources": [
       {
@@ -14142,7 +14304,10 @@
       "random-events"
     ],
     "entities": [
-      "activity:random-events"
+      "activity:random-events",
+      "character:dumpster-encounter-man",
+      "mission:missing-tourists",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -14210,7 +14375,8 @@
       "random-events"
     ],
     "entities": [
-      "activity:random-events"
+      "activity:random-events",
+      "location:the-wonder-whale"
     ],
     "sources": [
       {
@@ -14600,46 +14766,6 @@
         "stance": "mentions",
         "access": "read",
         "note": "Hourly, two days ahead, and sunset time."
-      }
-    ],
-    "first_seen": "2026-12-07",
-    "last_checked": "2026-12-07",
-    "version": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
-    "id": "world-activities.app-snapmatic-browse",
-    "text": "Snapmatic lets you browse the feed, follow accounts, like, comment and visit profiles, but Jason and Lucia cannot post their own photos.",
-    "detail": null,
-    "kind": "fact",
-    "status": "reported",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "curious",
-      "casual"
-    ],
-    "tags": [
-      "phone"
-    ],
-    "entities": [
-      "app:snapmatic"
-    ],
-    "sources": [
-      {
-        "url": "https://beebom.com/all-gta-6-phone-apps/",
-        "stance": "supports",
-        "access": "read",
-        "note": "Every app with what it does and when it arrives; updated 2026-11-22, no first date shown."
-      },
-      {
-        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
-        "stance": "mentions",
-        "access": "read",
-        "note": "Camera photos never become public posts."
       }
     ],
     "first_seen": "2026-12-07",
@@ -16174,7 +16300,8 @@
       "character:bret-vogel",
       "weapon:shrewsbury-sm-69",
       "region:mariana-county",
-      "region:capri"
+      "region:capri",
+      "app:snapmatic"
     ],
     "sources": [
       {
@@ -16214,7 +16341,8 @@
       "character:bret-vogel",
       "weapon:hawk-little-mediator",
       "region:belville",
-      "region:leonard-county"
+      "region:leonard-county",
+      "app:snapmatic"
     ],
     "sources": [
       {
@@ -16254,7 +16382,8 @@
       "character:bret-vogel",
       "weapon:hawk-little-mediator",
       "region:emerald-springs",
-      "region:kelly-county"
+      "region:kelly-county",
+      "app:snapmatic"
     ],
     "sources": [
       {
@@ -16405,7 +16534,8 @@
       "region:wetman-bay",
       "region:cottonmouth-lake",
       "region:mariana-county",
-      "weapon:shrewsbury-sm-69"
+      "weapon:shrewsbury-sm-69",
+      "app:snapmatic"
     ],
     "sources": [
       {
@@ -16674,7 +16804,8 @@
       "character:bret-vogel",
       "activity:hunting",
       "region:lummox-county",
-      "weapon:shrewsbury-sm-69"
+      "weapon:shrewsbury-sm-69",
+      "region:grayson"
     ],
     "sources": [
       {
@@ -17474,7 +17605,10 @@
       "activity:fishing",
       "region:key-lento",
       "region:leonida-keys",
-      "region:mariana-county"
+      "region:mariana-county",
+      "location:mile-zero-air-station",
+      "region:shoeless-keys",
+      "region:southwind"
     ],
     "sources": [
       {
@@ -17620,7 +17754,17 @@
       "fishing"
     ],
     "entities": [
-      "activity:fishing"
+      "activity:fishing",
+      "location:mile-zero-air-station",
+      "location:the-wonder-whale",
+      "region:grassrivers",
+      "region:hamlet",
+      "region:mariana-county",
+      "region:port-gellhorn",
+      "region:southwind",
+      "region:vice-beach",
+      "region:vice-dale-county",
+      "region:waxman-island"
     ],
     "sources": [
       {
@@ -17665,7 +17809,8 @@
       "fishing"
     ],
     "entities": [
-      "activity:fishing"
+      "activity:fishing",
+      "region:lake-leonida"
     ],
     "sources": [
       {
@@ -17782,7 +17927,8 @@
     "entities": [
       "activity:fishing",
       "location:chucks-tackle-and-shot",
-      "location:ammu-nation-stores"
+      "location:ammu-nation-stores",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -17817,7 +17963,9 @@
     "entities": [
       "activity:fishing",
       "region:ambrosia",
-      "region:kelly-county"
+      "region:kelly-county",
+      "region:lake-leonida",
+      "region:mariana-county"
     ],
     "sources": [
       {
@@ -17851,7 +17999,9 @@
     ],
     "entities": [
       "activity:fishing",
-      "region:key-lento"
+      "region:key-lento",
+      "location:jasons-house",
+      "system:loadout"
     ],
     "sources": [
       {
@@ -17931,7 +18081,10 @@
     "entities": [
       "activity:fishing",
       "region:key-lento",
-      "region:port-gellhorn"
+      "region:port-gellhorn",
+      "location:billies-key-lento-gift-shop",
+      "location:jasons-house",
+      "location:wasteland-off-road"
     ],
     "sources": [
       {
@@ -18004,7 +18157,9 @@
       "money"
     ],
     "entities": [
-      "location:griffin-shooting-range"
+      "location:griffin-shooting-range",
+      "activity:strangers-and-freaks",
+      "trophy:strangers-and-freaks"
     ],
     "sources": [
       {
@@ -18040,7 +18195,8 @@
     ],
     "entities": [
       "character:dumpster-encounter-man",
-      "region:vice-city"
+      "region:vice-city",
+      "item:zombix"
     ],
     "sources": [
       {
@@ -18051,6 +18207,397 @@
       }
     ],
     "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.rusty-anchor-what-is-there",
+    "text": "The Rusty Anchor, a tavern in Key Lento, has a pool table whose challenger counts toward 100%, and Nine1Nine Dancers card No. 1 (Aimie, Pink) on the men's room toilet.",
+    "detail": "If the pool player is not there, come back later.\nTwo fan guides put Message in a Bottle no. 4 a short way north-east, on the shore.\nThe bar also figures in early story and side jobs; those notes show once you reach them.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "collectibles",
+      "pool",
+      "bars"
+    ],
+    "entities": [
+      "location:the-rusty-anchor",
+      "region:key-lento",
+      "activity:pool",
+      "collectible-set:cards-nine1nine-dancers"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The Rusty Anchor is one of the seven bars with a pool challenger."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the pool challengers for 100%."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-nine1nine-dancers-collectible-card-set-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Card No. 1 Aimie (Pink) on the men's room toilet."
+      },
+      {
+        "url": "https://helpergta6.com/gta-6-messages-in-a-bottle-guide/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Message in a Bottle no. 4 washes up close by."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.gloriana-key-where",
+    "text": "Gloriana Key is a barrier island of Vice City, in Vice-Dale County, with Aqua Stadium.",
+    "detail": "gta.wiki places it in Catalan Bay.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:gloriana-key",
+      "region:vice-city",
+      "region:vice-dale-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Files Gloriana Key under Vice City."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Lists Gloriana Key in Vice-Dale County."
+      },
+      {
+        "url": "https://gta.wiki/w/Gloriana_Key",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Barrier island in Catalan Bay; Aqua Stadium."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.catalan-key-where",
+    "text": "Catalan Key is an island of Vice City, in Vice-Dale County, given over to sport and tourism, with the Vice City Oceanarium.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:catalan-key",
+      "region:vice-city",
+      "region:vice-dale-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Files Catalan Key under Vice City."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Lists Catalan Key in Vice-Dale County."
+      },
+      {
+        "url": "https://gta.wiki/w/Catalan_Key",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Island in Catalan Bay; tennis complex and Oceanarium."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.corsair-key-where",
+    "text": "Corsair Key is an island of the Leonida Keys, in Mariana County, on State Route 1A between Catalan Key and Key Lento.",
+    "detail": "PowerPyx files it under Key Lento; gta.wiki treats it as a key of its own.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:corsair-key",
+      "region:leonida-keys",
+      "region:mariana-county",
+      "region:key-lento",
+      "region:catalan-key"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Files Corsair Key under Key Lento."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Lists Corsair Key in Mariana County."
+      },
+      {
+        "url": "https://gta.wiki/w/Corsair_Key",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "An island of the Leonida Keys; State Route 1A runs from Catalan Key across it to Key Lento."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.bluegrass-where",
+    "text": "Bluegrass is a farming town in Vice-Dale County.",
+    "detail": "PowerPyx's map list leaves it out.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:bluegrass",
+      "region:vice-dale-county"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Lists Bluegrass in Vice-Dale County."
+      },
+      {
+        "url": "https://gta.wiki/w/Bluegrass",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Farming town in Vice-Dale County."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.little-hardin-island-where",
+    "text": "Little Hardin Island is a barrier island off the east coast of Leonard County, with the St. Lucia Lighthouse.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:little-hardin-island",
+      "region:leonard-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Files Little Hardin Island under North Leonard County."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Lists Little Hardin Island in Leonard County."
+      },
+      {
+        "url": "https://gta.wiki/w/Little_Hardin_Island",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Barrier island off Leonard County's east coast; St. Lucia Lighthouse."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.big-pine-where",
+    "text": "Big Pine is in North Mariana County.",
+    "detail": "No guide read describes the place itself, and PowerPyx's map list leaves it out.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:big-pine",
+      "region:mariana-county"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Lists Big Pine in Mariana County."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Puts the second bunker near Big Pine, North Mariana County."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.sharktooth-island-where",
+    "text": "Sharktooth Island is a small island north of Waning Sands, reached by boat or by swimming.",
+    "detail": "No source read gives its county. Waning Sands is in Leonard County.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "map",
+      "regions"
+    ],
+    "entities": [
+      "region:sharktooth-island",
+      "region:waning-sands"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "A small island north of Waning Sands; the first bunker is on its north shore."
+      },
+      {
+        "url": "https://detonated.com/gta-6-weapon-variant-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Puts Russo's bunker on Sharktooth Island, north of Waning Sands."
+      }
+    ],
+    "first_seen": "2026-11-20",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
