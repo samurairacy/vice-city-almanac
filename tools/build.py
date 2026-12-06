@@ -124,7 +124,7 @@ def read_json(path, rel):
 
 
 VALUABLE_FIELDS = {"ordinal", "item", "label", "where", "opens_by", "code", "code_varies", "code_clue",
-                   "value_low", "value_high", "is_key", "claim"}
+                   "value_low", "value_high", "value_basis", "value_claim", "value_note_kind", "is_key", "claim"}
 
 
 def text_or_none(v):
@@ -764,6 +764,9 @@ def map_entity(model, e):
                   code=code, code_varies=varies, code_clue=text_or_none(v.get("code_clue")),
                   value_low=as_int(v.get("value_low"), f"{wv}.value_low", lo=0),
                   value_high=as_int(v.get("value_high"), f"{wv}.value_high", lo=0),
+                  value_basis=model.code("valuable_value_basis", v.get("value_basis"), f"{wv}.value_basis"),
+                  value_claim=v.get("value_claim"),
+                  value_note_kind=model.code("valuable_note_kind", v.get("value_note_kind"), f"{wv}.value_note_kind"),
                   is_key=1 if v.get("is_key") is None else as_bool(v.get("is_key"), f"{wv}.is_key"),
                   claim=v.get("claim"))
     elif t == "weapon":
@@ -1178,6 +1181,16 @@ def load_claims(model, files):
                 eff = pb.get("effect", "invalidates")
                 if pk and eff in model.lookups["patch_effect_kind"]:
                     model.patch_effects[(key, pk)] = {"effect": eff, "run": run, "note": text_or_none(pb.get("note"))}
+            # "related": [{"type": "works-around", "claim": "<key>", "note": ...}]: this note, to that one.
+            for i, rel in enumerate(as_list(c.get("related")), 1):
+                if not isinstance(rel, dict) or set(rel) - {"type", "claim", "note"}:
+                    R.add("Values not understood", f"{where}.related[{i}]: needs type and claim (and an optional note); dropped")
+                    continue
+                if rel.get("type") not in model.lookups["claim_relation_type"]:
+                    R.add("Unknown vocabulary", f"{where}.related[{i}]: type {rel.get('type')!r}; dropped")
+                    continue
+                model.claim_relations.append({"from": key, "type": rel["type"], "to": rel.get("claim"),
+                                              "note": text_or_none(rel.get("note")), "where": f"{where}.related[{i}]"})
     load_disputes(model)
 
 
@@ -1343,6 +1356,9 @@ def check_inline_links(model, text, where, guide):
     sec = "Fatal" if guide["state"] == "published" else "Unresolved links in draft guides"
     for m in INLINE_RE.finditer(text):
         kind, key = m.group(1), m.group(2).strip()
+        if not key:
+            R.add(sec, f"{where}: [[{kind}:]] has no key")
+            continue
         if kind == "claim":
             if key in model.claim_redirects:
                 R.add("References to retired keys", f"{where}: [[claim:{key}]] is retired; link to `{model.claim_redirects[key]['new']}`")
@@ -1873,7 +1889,7 @@ def write_db(model, db):
                 r[f"{table}_id"] = i
         for r in rows:
             row = {col: ent_id[r[fk]]}
-            row.update({c: v for c, v in r.items() if c not in (fk, "claim", "item")})
+            row.update({c: v for c, v in r.items() if c not in (fk, "claim", "item", "value_claim")})
             if table == "setting_recommendation":
                 ck = model.claim_ref(r.get("claim"), f"setting recommendation on `{r[fk]}`")
                 row["claim_id"] = claim_id.get(ck)
@@ -1881,6 +1897,9 @@ def write_db(model, db):
                 ck = model.claim_ref(r.get("claim"), f"valuable {r['ordinal']} at `{r[fk]}`")
                 row["claim_id"] = claim_id.get(ck)
                 row["item_entity_id"] = ent_id.get(r.get("item")) if r.get("item") else None
+                if r.get("value_claim"):
+                    vk = model.claim_ref(r["value_claim"], f"valuable {r['ordinal']} at `{r[fk]}` (value_claim)")
+                    row["value_claim_id"] = claim_id.get(vk)
             W.ins(table, row, r[fk])
     for (frm, rel, to), ed in model.relations.items():
         if frm not in ent_id or to not in ent_id:
@@ -1952,6 +1971,18 @@ def write_db(model, db):
         if ck in ok_claims and pk in ent_id:
             W.ins("claim_patch_effect", {"claim_id": claim_id[ck], "patch_id": ent_id[pk], "effect": pe["effect"],
                                          "run_id": run_id[pe["run"]], "note": pe["note"]}, f"{ck} {pk}")
+    seen_rel = set()
+    for cr in model.claim_relations:
+        to = model.claim_ref(cr["to"], cr["where"])
+        if cr["from"] not in ok_claims or to not in ok_claims:
+            R.add("Fatal", f"{cr['where']}: `{cr['to']}` is not a note in the Almanac")
+            continue
+        if to == cr["from"] or (cr["from"], cr["type"], to) in seen_rel:
+            R.add("Values not understood", f"{cr['where']}: a note related to itself, or the same link twice; dropped")
+            continue
+        seen_rel.add((cr["from"], cr["type"], to))
+        W.ins("claim_relation", {"from_claim_id": claim_id[cr["from"]], "relation_type": cr["type"],
+                                 "to_claim_id": claim_id[to], "note": cr["note"]}, cr["where"])
     # redirects
     for old, r in sorted(model.entity_redirects.items()):
         if r["new"] in ent_id:

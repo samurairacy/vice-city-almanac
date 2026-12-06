@@ -163,6 +163,10 @@
       ordinal: r.ordinal, item: item ? item.key : null, label: r.label || null, where: r.where_text || null,
       opensBy: r.opens_by || null, code: r.code || null, codeVaries: !!r.code_varies, codeClue: r.code_clue || null,
       valueLow: r.value_low == null ? null : r.value_low, valueHigh: r.value_high == null ? null : r.value_high,
+      // What the figure is a figure of (container, item), and the note that states it when that is not the row's own.
+      valueBasis: r.value_basis || null, valueClaim: r.value_claim_id ? claimKeyOf(r.value_claim_id) : null,
+      // A row with no figure: what the figure in valueClaim's note is (site-estimate, other-row, combined).
+      valueNoteKind: r.value_note_kind || null,
       isKey: !!r.is_key, claim: claimKeyOf(r.claim_id)
     };
   });
@@ -971,6 +975,8 @@
 
     claimList.forEach(function (c) {
       var d = addDoc('claim', c.key, (STATUS_PRIOR[c.status] || 0.85) * (0.96 + 0.02 * (c.impact || 1)));
+      // A note that states a moment: a chapter, "after" a mission, what unlocks or opens.
+      d.timing = TIMING_TEXT.test(c.text);
       field(d, c.text, 3);
       field(d, c.detail, 1.5);
       field(d, c.action, 1.2);
@@ -991,6 +997,7 @@
       if (e.type === 'chapter') field(d, e.name.replace(/^Chapter\s+\d+\s*[:.\-–—]\s*/i, ''), 5, { name: true });
       e.aliases.forEach(function (a) { field(d, a, 5, { name: true }); });
       field(d, label('entity_type', e.type), 1.5);
+      d.kindStems = words(label('entity_type', e.type)).map(function (x) { return x.s; });
       field(d, e.summary, 2);
       subText(e, d);
       e.facts.forEach(function (f) { field(d, f.label + ' ' + (f.value === null ? '' : f.value) + ' ' + (f.unit || ''), 1.2); });
@@ -1132,15 +1139,26 @@
   // The reader's words, as terms. Each term has alternatives: the word
   // itself, words it is the start of, synonyms, and (only when nothing else
   // matches) the nearest spelling in the index.
-  function parse(q) {
+  function parse(q, here) {
     var text = ' ' + norm(q) + ' ';
-    var intent = { count: /\bhow (many|much)\b|\b(cost|costs|price|pay|pays|worth|limit|cap)\b/.test(text) };
+    // "this chapter" is the reader's own, when the page says which that is
+    // (opts.chapter, 1 to 5); nothing else about the reader reaches search.
+    if (here >= 1 && here <= 5) {
+      text = text.replace(/ (this|current|my) chapter /g, ' chapter ' + here + ' ');
+      if (here < 5) text = text.replace(/ next chapter /g, ' chapter ' + (here + 1) + ' ');
+    }
+    var intent = { count: /\bhow (many|much)\b|\b(cost|costs|price|pay|pays|worth|limit|cap)\b/.test(text),
+      // "when can I buy a garage": the note that gives the moment.
+      when: /^\s*when\b|\bwhen (can|do|does|did|will|is|are|should|would)\b|\bhow (soon|early)\b|\bwhat chapter\b|\bwhich chapter\b/.test(text) };
     REWRITES.forEach(function (r) {
       var before = text;
       text = text.replace(r[0], r[1]);
       if (TRACE && text !== before) TRACE.push('rewrite\t' + (r[2] || String(r[0].source).replace(/^\\b\(\?:|\)\\b$|^\\b|\\b$/g, '')));
     });
-    var raw = text.split(' ').filter(Boolean).map(function (w) { return CANON[w] || w; });
+    // One-letter words ("a", "i") count for nothing, here as in a phrase
+    // row, so "keep a car" matches the row "keep a car".
+    var raw = text.split(' ').filter(Boolean).map(function (w) { return CANON[w] || w; })
+      .filter(function (w) { return w.length > 1 || /\d/.test(w); });
     var terms = [], ignored = [];
 
     var i = 0;
@@ -1267,7 +1285,7 @@
   function query(q, opts) {
     opts = opts || {};
     if (!IX) IX = buildIndex();
-    var P = parse(q);
+    var P = parse(q, opts.chapter);
     var T = P.terms, nT = T.length, N = IX.docs.length;
     var empty = { q: q, terms: [], hits: [], mode: 'none', missing: [], corrected: [], ignored: P.ignored };
     if (!nT) return empty;
@@ -1341,9 +1359,21 @@
       // A bare name wants the entry; a question that happens to be a name
       // ("how many trophies are there") wants the note that answers it.
       if (exactName) score += P.natural ? 8 : 30;
+      // Asked for by its kind, with every other word answered.
+      var byKind = false;
+      // One thing ("a trophy"), not a list ("which trophies", "how many").
+      if (KIND_BOOST && doc.kindStems && P.natural && !P.intent.count && !exactName && !named && cov > 0.999 && matched.length >= 2) {
+        for (var ki = 0; ki < nT && !byKind; ki++) {
+          if (/s$/.test(T[ki].surface) && T[ki].surface !== T[ki].stem) continue;
+          for (var ka = 0; ka < T[ki].alts.length; ka++) {
+            if (T[ki].alts[ka].how === 'exact' && doc.kindStems.indexOf(T[ki].alts[ka].s) >= 0) { byKind = true; break; }
+          }
+        }
+      }
       // An entry that only shares a word with the query ("Back Country
       // Radio" for "radio stations") is not what was asked for.
-      if (doc.names.length) score *= 0.55 + 0.45 * namePrec;
+      if (doc.names.length && !byKind) score *= 0.55 + 0.45 * namePrec;
+      if (byKind) score *= KIND_BOOST;
       // An entry the question names in full is about it; a note that
       // mentions the name is not, unless it answers the rest too.
       // A question about something going wrong ("Lucia never called") is
@@ -1358,6 +1388,7 @@
           }
         }
         if (P.natural) score *= 1.25;
+        if (P.intent.when && doc.timing) score *= WHEN_BOOST;
       } else if (doc.kind === 'source' && P.natural) {
         score *= 0.6;
       }
@@ -1366,7 +1397,7 @@
     }
 
     // Keep what covers a fair share of the best coverage reached.
-    var floor = maxCov * 0.6;
+    var floor = maxCov * COVER_FLOOR;
     var hits = scored.filter(function (h) { return h.cov >= floor - 1e-9; });
     hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
     hits.forEach(function (h) { h.score = Math.round(h.score * 100) / 100; });
@@ -1426,13 +1457,16 @@
         hits.unshift(lead);
       }
       group.lead = lead ? lead.key : null;
-      group.afterBest = !!(P.intent.count || lead);
+      group.afterBest = !!(P.intent.count || lead || group.buying);
       // "best sniper rifle": when the best match is a note about one of the
       // members, the notes that rank them answer it and the list would only
       // push them down; when it is a note that only shares the words ("best
       // smg"), the list answers it.
       var top = hits[0] && hits[0].kind === 'claim' ? claimByKey.get(hits[0].key) : null;
       if (group.ranked && top && top.entities.some(function (k) { return group.keys.indexOf(k) >= 0; })) group = null;
+      // "best fence": the group's own entry leads, and the notes that rank
+      // its members follow it; the whole list would push them down.
+      else if (group.ranked && lead) group = null;
     }
 
     var anyMatch = new Array(nT);
@@ -1483,6 +1517,10 @@
   // Words that may stand beside a group word without changing the question.
   var GROUP_EXTRA = setOf('all every list full whole complete nearest near closest location locations where map ' +
     'number count many total available different types kinds which');
+  // "which garages can I buy": buying is what the list is for. The best match
+  // still goes above the list, since "buy boat" is answered by the note that
+  // boats cannot be bought.
+  var GROUP_BUY = 'buy buyable purchasable purchase own';
 
   var groupList = null;
   function groups() {
@@ -1502,13 +1540,19 @@
     if (CLASS_GROUPS) rows('weapon_class').forEach(function (c) {
       var lab = String(c.label || c.code);
       [lab.toLowerCase(), String(c.code).replace(/-/g, ' ')].forEach(function (term) {
-        list.push({ term: term, label: classLabel(lab), type: 'weapon', kind: c.code, param: 'class' });
+        list.push({ term: term, label: classLabel(lab), type: 'weapon', kind: c.code, param: 'class', field: 'weaponClass' });
       });
+    });
+    // And each class of vehicle ("boats", "bikes", "aircraft").
+    if (CLASS_GROUPS) rows('vehicle_class').forEach(function (c) {
+      if (c.code === 'other') return;
+      var lab = String(c.label || c.code);
+      list.push({ term: lab.toLowerCase(), label: /craft$/i.test(lab) ? lab : pluralLabel(lab), type: 'vehicle', kind: c.code, param: 'class', field: 'vehicleClass' });
     });
     var seen = Object.create(null);
     groupList = list.map(function (g) {
       var st = words(g.term).map(function (x) { return x.s; });
-      return { term: g.term, label: g.label, type: g.type, kind: g.kind, param: g.param || null, stems: st };
+      return { term: g.term, label: g.label, type: g.type, kind: g.kind, param: g.param || null, field: g.field || null, stems: st };
     }).filter(function (g) {
       var id = g.stems.join(' ');
       if (!g.stems.length || seen[id]) return false;
@@ -1535,9 +1579,12 @@
     REWRITES.forEach(function (r) { text = text.replace(r[0], r[1]); });
     // The reader's own words first: a rewrite may turn a word that changes
     // nothing ("complete") into one that would.
+    // "when can I buy a garage", "how do I get a boat": a question about
+    // doing something, not a request for the list.
+    if (/\b(when|why)\b|\bhow (do|does|did|can|long|soon|come)\b/.test(raw)) return null;
     var tries = [raw, text].map(function (t) { return words(t).map(function (x) { return x.s; }); });
     var extra = groupExtra();
-    var best = null, ranked = false;
+    var best = null, ranked = false, buying = false;
     tries.forEach(function (qs) {
       if (!qs.length) return;
       groups().forEach(function (g) {
@@ -1546,21 +1593,36 @@
         if (rest.length > 2) return;
         // "best smg", "cheapest sniper rifle": the group, with the best
         // single match above it.
-        var sup = false;
+        var sup = false, buy = false;
         if (!rest.every(function (s) {
           if (extra.plain[s]) return true;
+          if (extra.buy[s]) { buy = true; return true; }
           if (extra.most[s]) { sup = true; return true; }
-          return g.param === 'class' && extra.weapon[s];
+          return (g.field === 'weaponClass' && extra.weapon[s]) || (g.field === 'vehicleClass' && extra.vehicle[s]);
         })) return;
-        if (!best || g.stems.length > best.stems.length) { best = g; ranked = sup; }
+        if (!best || g.stems.length > best.stems.length) { best = g; ranked = sup; buying = buy; }
       });
     });
+    // "which safehouses do I still have after the story": a question that
+    // opens on a kind in the plural asks for the list, whatever follows;
+    // the best single match goes above it.
+    var opened = false;
+    if (!best && LIST_OPENER) {
+      // ...about the kind or the reader ("which safehouses do I", "what
+      // boats are there"), not about someone else ("what cars does Moses want").
+      var m = /^ (?:which|what) (?:are |were )?(?:the |all )*([a-z]+s) (?:are|were|is|can|could|do|did|should|will|would|have|has|there|to|i|you) /.exec(raw);
+      if (m && stem(m[1]) !== m[1]) {
+        var ms = stem(m[1]);
+        groups().forEach(function (g) { if (!best && g.stems.length === 1 && g.stems[0] === ms) best = g; });
+        opened = !!best;
+      }
+    }
     if (!best) return null;
     var members = groupMembers(best);
     if (!members.length) return null;
     return {
       term: best.term, label: best.label, type: best.type, kind: best.kind, param: best.param,
-      stems: best.stems, ranked: ranked,
+      stems: best.stems, ranked: ranked, buying: buying || opened,
       keys: members.map(function (m) { return m.key; }), members: members
     };
   }
@@ -1572,7 +1634,7 @@
   function groupExtra() {
     if (extraStems) return extraStems;
     function st(list) { var o = Object.create(null); list.split(' ').forEach(function (w) { o[w] = true; o[stem(w)] = true; }); return o; }
-    extraStems = { plain: st(Object.keys(GROUP_EXTRA).join(' ')), most: st(SUPERLATIVES), weapon: st('weapon weapons gun guns') };
+    extraStems = { plain: st(Object.keys(GROUP_EXTRA).join(' ')), most: st(SUPERLATIVES), buy: st(GROUP_BUY), weapon: st('weapon weapons gun guns'), vehicle: st('vehicle vehicles') };
     return extraStems;
   }
 
@@ -1587,7 +1649,7 @@
       if (e.isStub) return false;
       if (!want) return true;
       if (String(e.sub.kind || '').toLowerCase() === want) return true;
-      if (g.param === 'class') return String(e.sub.weaponClass || '') === g.kind;
+      if (g.field) return String(e.sub[g.field] || '') === g.kind;
       var sv = e.sub.services;
       sv = Array.isArray(sv) ? sv : String(sv || '').split(/[,;]\s*/);
       return sv.some(function (x) { return String(x).toLowerCase() === want; });
@@ -1616,6 +1678,19 @@
   var GROUP_FILL = true;
   // How much an entry the question names in full lifts itself (1 turns it off).
   var NAMED_BOOST = 2.5;
+  // An entry asked for by its kind and what it is ("the trophy for 100%
+  // completion", "the mission where you rob the bank"): the reader does not
+  // know its name, so it is not cut for a name that shares no word with the
+  // question, and lifts by this much (0 turns the rule off).
+  var KIND_BOOST = 2.5;
+  // A result must cover this share of the best coverage any result reaches.
+  var COVER_FLOOR = 0.6;
+  // A question opening on a kind in the plural lists it (false turns it off).
+  var LIST_OPENER = true;
+  // A "when" question lifts notes that state a moment (1 turns it off).
+  var WHEN_BOOST = 1;
+  // A moment: a chapter, a named mission ("after Daily Driver"), an unlock.
+  var TIMING_TEXT = /\b([Cc]hapter \d|[Cc]h ?\d|[Pp]rologue|[Uu]nlocks?|[Uu]nlocked|opens up|from the start)\b|\b[Aa]fter (the )?[A-Z][a-z]/;
   var NEGATION_Q = /\b(not|never|no|wont|cant|cannot|didnt|doesnt|isnt|dont|wasnt|arent|havent|stopped|missing|broken|bug|bugged|glitch|stuck)\b/;
   var PLACE_Q = /\b(at|in|near|around|inside|on)\b/;
   // "what does Chuck's sell": a shop's own page lists what it stocks (null turns it off).

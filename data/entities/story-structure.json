@@ -173,7 +173,7 @@
       "kind": "main",
       "order": 3,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:ch1-key-lento-gun-shop-owner",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -3422,7 +3422,7 @@
     "id": "mission:thrillbillies",
     "type": "mission",
     "name": "Thrillbillies",
-    "summary": "Strangers & Freaks style side mission available in Chapter 2.",
+    "summary": "First of Billy's five jobs, in Chapter 2: it introduces the Thrillbilly Mud Club and its off-road races.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
@@ -3430,10 +3430,12 @@
       "kind": "stranger",
       "order": null,
       "protagonist": null,
-      "giver": null,
+      "giver": "character:mud-club-biker-leader",
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [
+        "mission:twist-wrist-smash-grab"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3455,10 +3457,12 @@
       "kind": "stranger",
       "order": null,
       "protagonist": null,
-      "giver": null,
+      "giver": "character:mud-club-biker-leader",
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [
+        "mission:ch3-ocean-beach-mall-job"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3571,8 +3575,8 @@
     "attrs": {
       "kind": "stranger",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:yago",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:the-cartel-heist",
@@ -3720,7 +3724,7 @@
       "kind": "side",
       "order": null,
       "protagonist": null,
-      "giver": null,
+      "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:power-play",
@@ -3741,18 +3745,19 @@
     "id": "mission:thats-where-the-money-is",
     "type": "mission",
     "name": "That's Where the Money Is",
-    "summary": "Strangers & Freaks style side mission available in Chapter 4.",
+    "summary": "Yasmani's job after VCIA Takedown in Chapter 4: tail a security van from Cafe Orquidea in Ocean Beach to its bank and rob the vault.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [
       "That's Where the Money Is...",
-      "Where the Money Is"
+      "Where the Money Is",
+      "Wait at the Cafe"
     ],
     "attrs": {
       "kind": "stranger",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:yasmani",
       "point_of_no_return": false,
       "missable": null,
       "unlocks": [
@@ -3772,7 +3777,8 @@
     "spoiler": 0,
     "chapter": 1,
     "aliases": [
-      "Jason"
+      "Jason",
+      "Jay"
     ],
     "attrs": {
       "role": "protagonist",
@@ -3825,8 +3831,8 @@
     "type": "character",
     "name": "Brian Heder",
     "summary": "Veteran drug runner in the Leonida Keys who also runs a boat yard.",
-    "spoiler": 0,
-    "chapter": null,
+    "spoiler": 1,
+    "chapter": 1,
     "aliases": [
       "Brian"
     ],
@@ -4222,8 +4228,7 @@
     "spoiler": 3,
     "chapter": null,
     "aliases": [
-      "Tomas",
-      "Tommy"
+      "Tomas"
     ],
     "attrs": {
       "role": null,
@@ -4294,7 +4299,7 @@
     "type": "system",
     "name": "Endings",
     "summary": "The set of final outcomes selected by late-story choices and the player's standing.",
-    "spoiler": 3,
+    "spoiler": 2,
     "chapter": 5,
     "aliases": [],
     "attrs": {
@@ -4326,16 +4331,18 @@
     "id": "mission:brother-to-brother",
     "type": "mission",
     "name": "Brother to Brother",
-    "summary": "Mission from Yago, unlocked by Race Against Yago.",
+    "summary": "Last of Yago's four missions, for Jason in Chapter 3: from the back door of El Rincón Notorio in Little Cuba; opened only by winning Race Against Yago.",
     "spoiler": 1,
-    "chapter": null,
-    "aliases": [],
+    "chapter": 3,
+    "aliases": [
+      "Back Up Yago"
+    ],
     "attrs": {
-      "kind": null,
+      "kind": "stranger",
       "order": null,
-      "protagonist": null,
-      "giver": null,
-      "point_of_no_return": null,
+      "protagonist": "jason",
+      "giver": "character:yago",
+      "point_of_no_return": false,
       "missable": null,
       "unlocks": []
     },
@@ -4389,12 +4396,14 @@
     "id": "mission:by-invitation-only",
     "type": "mission",
     "name": "By Invitation Only",
-    "summary": "Secret mission in Capri during which the CPD Moreland 850 can be taken.",
+    "summary": "Hidden mission in Capri: get arrested and do not resist, then escape the corrupt officers' holding site; the CPD Moreland 850 is in a police car's trunk there.",
     "spoiler": 1,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "Capri Cops"
+    ],
     "attrs": {
-      "kind": null,
+      "kind": "stranger",
       "order": null,
       "protagonist": null,
       "giver": null,
@@ -4442,7 +4451,7 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "kind": "optional",
+      "kind": "stranger",
       "order": null,
       "protagonist": "jason",
       "giver": null,
@@ -4450,7 +4459,7 @@
       "missable": null,
       "unlocks": [
         "activity:unique-races",
-        "mission:race-against-yago"
+        "mission:ch3-little-cuba-race-mentoring"
       ]
     },
     "sources": [
@@ -4608,15 +4617,19 @@
     "spoiler": 1,
     "chapter": 4,
     "aliases": [
-      "Pilot Pete's questline"
+      "Pilot Pete's questline",
+      "The Last Mile: Passing the Torch",
+      "Recover Pete's Plane"
     ],
     "attrs": {
       "kind": "stranger",
       "order": null,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:pete-wozniak",
       "point_of_no_return": false,
-      "unlocks": [],
+      "unlocks": [
+        "mission:ch4-wild-hog-seaplane-run"
+      ],
       "missable": {
         "cutoff": "mission:sunset",
         "recovery": "unknown",
@@ -4636,7 +4649,9 @@
     "summary": "Contact who invites Jason and Lucia on a day out in Chapter 1 and later offers them a job.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Mattia Tauro"
+    ],
     "attrs": {
       "role": "contact",
       "first_chapter": 1
@@ -4707,7 +4722,10 @@
     "summary": "Contact who asks Lucia, by phone, to send her money in Chapter 3.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Lorena Caminos",
+      "Aunt Lorena"
+    ],
     "attrs": {
       "role": "contact",
       "first_chapter": 3
@@ -4789,7 +4807,9 @@
     "summary": "Bodybuilder at the Ajax Gym who gives Lucia jobs in Chapter 4.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Nate Bozer"
+    ],
     "attrs": {
       "role": "contact",
       "first_chapter": 4
@@ -4805,7 +4825,9 @@
     "summary": "Head of a bodybuilding crew at the Ajax Gym whom Lucia meets in Chapter 4.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Kordell Grant"
+    ],
     "attrs": {
       "role": "contact",
       "first_chapter": 4
@@ -4822,7 +4844,8 @@
     "spoiler": 1,
     "chapter": 4,
     "aliases": [
-      "Cisco"
+      "Cisco",
+      "Francisco Delgado"
     ],
     "attrs": {
       "role": "contact",
@@ -4840,7 +4863,9 @@
     "spoiler": 1,
     "chapter": 4,
     "aliases": [
-      "Andres"
+      "Andres",
+      "Andrés de León",
+      "Andres de Leon"
     ],
     "attrs": {
       "role": "contact",
@@ -4934,7 +4959,9 @@
     "summary": "Pilot met in Chapter 3 who offers drug delivery jobs by phone from Chapter 4.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Pilot Pete"
+    ],
     "attrs": {
       "role": "contact",
       "first_chapter": 3
@@ -5280,6 +5307,1386 @@
     "sources": [
       "https://www.gtabase.com/gta-6/strangers/manhunt-hyde-island",
       "https://www.videogameschronicle.com/guide/gta-6-manhunt-mission-how-to-find-hyde-island-and-kill-the-hunter/"
+    ]
+  },
+  {
+    "id": "system:time-of-day",
+    "type": "system",
+    "name": "Time of day and weather",
+    "summary": "The in-game clock, where a full day takes 2 hours 24 minutes of real time, and the weather that changes with it; sleeping or skipping a ride moves the clock on.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "day and night cycle",
+      "day night cycle",
+      "in-game time",
+      "in-game clock",
+      "time of day",
+      "weather"
+    ],
+    "attrs": {
+      "levels": null
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-how-long-is-1-day-in-game-time/"
+    ]
+  },
+  {
+    "id": "system:cutscenes",
+    "type": "system",
+    "name": "Cutscenes",
+    "summary": "The story's cinematic scenes: hold Cross or A to skip one; there is no option to rewatch a scene once it has played.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "cinematics",
+      "cutscene skip",
+      "skip cutscene"
+    ],
+    "attrs": {
+      "levels": null
+    },
+    "sources": [
+      "https://beebom.com/how-to-skip-cutscenes-in-gta-6/"
+    ]
+  },
+  {
+    "id": "system:mission-checkpoints",
+    "type": "system",
+    "name": "Mission retries and checkpoints",
+    "summary": "What the pause menu and fail screen offer inside a mission: Retry Checkpoint, Restart Mission, Quit Mission, and Skip Checkpoint after a fail.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "retry checkpoint",
+      "restart mission",
+      "skip checkpoint",
+      "quit mission",
+      "checkpoints"
+    ],
+    "attrs": {
+      "levels": null
+    },
+    "sources": [
+      "https://beebom.com/gta-6-cancel-or-restart-mission/"
+    ]
+  },
+  {
+    "id": "mission:ch3-little-cuba-race-mentoring",
+    "type": "mission",
+    "name": "Bumper to Bumper",
+    "summary": "Second of Yago's four missions for Jason in Chapter 3: Yago pays for a racing build and nitrous at a Little Cuba mod shop, then a night race for $500.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Mentor Yago"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "jason",
+      "giver": "character:yago",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:race-against-yago"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-bumper-to-bumper-mentor-yago-walkthrough/",
+      "https://www.pushsquare.com/guides/gta-6-bumper-to-bumper-yago-mentor-yago-walkthrough",
+      "https://finalboss.io/gta-6-yago-questline"
+    ]
+  },
+  {
+    "id": "character:mud-club-biker-leader",
+    "type": "character",
+    "name": "Billy",
+    "summary": "Leader of the Thrillbilly biker crew, met at the Thrillbilly Mud Club in Kelly County; his five jobs run from Chapter 2 into Chapter 3.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 2
+    },
+    "sources": [
+      "https://www.powerpyx.com/?p=376187",
+      "https://finalboss.io/gta-6-billy-questline",
+      "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:ch3-ocean-beach-mall-job",
+    "type": "mission",
+    "name": "Mall Rats",
+    "summary": "Third of Billy's jobs, in Chapter 3: ride with his crew into an Ocean Beach mall and rob a jewellery store, for $12,000.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:mud-club-biker-leader",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-ambrosia-impound-theft"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-mall-rats-walkthrough/",
+      "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-mall-rats-mission-walkthrough-and-payout/",
+      "https://finalboss.io/gta-6-billy-questline"
+    ]
+  },
+  {
+    "id": "mission:ch3-ambrosia-impound-theft",
+    "type": "mission",
+    "name": "The Impaler",
+    "summary": "Fourth of Billy's jobs: steal a police Impaler from the Ambrosia impound in Kelly County and leave it in a rail tunnel; it pays nothing.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Steal the Impaler"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:mud-club-biker-leader",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-mud-club-last-job"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/",
+      "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-impaler-mission-walkthrough/",
+      "https://finalboss.io/gta-6-billy-questline"
+    ]
+  },
+  {
+    "id": "mission:ch3-mud-club-last-job",
+    "type": "mission",
+    "name": "Hometown Heroes",
+    "summary": "Last of Billy's jobs, from the Thrillbilly Mud Club with both protagonists: $10,000 and a trophy of its own.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:mud-club-biker-leader",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-hometown-heroes-walkthrough/",
+      "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-hometown-heroes-mission-walkthrough/",
+      "https://finalboss.io/gta-6-billy-questline"
+    ]
+  },
+  {
+    "id": "character:belville-vape-company-head",
+    "type": "character",
+    "name": "Cecilia",
+    "summary": "Head of the Cellerica vape company in Belville, met in Andy's strand; she sends Lucia its last two jobs.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-peach-join-the-cellerica-initiation-walkthrough/",
+      "https://www.powerpyx.com/gta-6-read-the-label-retrieve-the-cellerica-van-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-andys-cellerica-missions-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:ch3-belville-new-house-deliveries",
+    "type": "mission",
+    "name": "Climbing the Cellerichain",
+    "summary": "First of Andy's five missions, for Lucia in Chapter 3: three package deliveries from Andy's new house in Belville, Leonard County.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Visit Andy's New House"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "lucia",
+      "giver": "character:andy",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-belville-joining-fee"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/",
+      "https://www.pushsquare.com/guides/gta-6-climbing-the-cellerichain-andy-visit-andys-new-house-walkthrough",
+      "https://www.keengamer.com/articles/guides/gta-6-all-andys-cellerica-missions-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:ch3-belville-joining-fee",
+    "type": "mission",
+    "name": "Pay the Cellerica Fee",
+    "summary": "Second of Andy's missions: pay her $5,000 through BuckMe on the phone; nothing to travel to.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "lucia",
+      "giver": "character:andy",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-belville-initiation"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-pay-the-cellerica-fee-walkthrough/",
+      "https://www.pushsquare.com/guides/gta-6-pay-the-cellerica-fee-andy-walkthrough",
+      "https://www.keengamer.com/articles/guides/gta-6-all-andys-cellerica-missions-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:ch3-belville-initiation",
+    "type": "mission",
+    "name": "Peach!",
+    "summary": "Third of Andy's missions: an initiation session at the company compound in Belville; the choices change only the dialogue, and it pays nothing.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Join the Cellerica Initiation",
+      "Peach"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "lucia",
+      "giver": "character:andy",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-north-vice-city-van-recovery"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-peach-join-the-cellerica-initiation-walkthrough/",
+      "https://www.pushsquare.com/guides/gta-6-peach-andy-join-the-cellerica-initiation-walkthrough",
+      "https://www.keengamer.com/articles/guides/gta-6-all-andys-cellerica-missions-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:ch3-north-vice-city-van-recovery",
+    "type": "mission",
+    "name": "Read the Label",
+    "summary": "Fourth of Andy's missions: take a company van back in north Vice City and drive it to the Belville warehouse, for $1,800.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Retrieve the Cellerica Van"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "lucia",
+      "giver": "character:belville-vape-company-head",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-belville-warehouse-meeting"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-read-the-label-retrieve-the-cellerica-van-walkthrough/",
+      "https://screenrant.com/gta-6-cash-vape-pen-read-the-label/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-andys-cellerica-missions-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:ch3-belville-warehouse-meeting",
+    "type": "mission",
+    "name": "Puff Puff Pass",
+    "summary": "Last of Andy's missions, from the Belville warehouse: $10,000, the joining fee back, and a trophy of its own.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Meet at the Warehouse"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "lucia",
+      "giver": "character:belville-vape-company-head",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-puff-puff-pass-meet-at-the-warehouse-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-andys-cellerica-missions-walkthrough/",
+      "https://finalboss.io/gta-6-andy-cellerica"
+    ]
+  },
+  {
+    "id": "faction:dodos-rising",
+    "type": "faction",
+    "name": "Dodos Rising",
+    "summary": "Animal-rights activist group whose four missions start from protests by the airport and outside the Vice City Oceanarium.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Dodos"
+    ],
+    "attrs": {
+      "territory": "Vice City"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-bring-out-the-chimp-help-save-the-chimps-walkthrough/",
+      "https://www.powerpyx.com/gta-6-sisters-of-the-sea-help-free-the-orca-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:southside-river-boat-sanctuary-raid",
+    "type": "mission",
+    "name": "Bring Out the Chimp",
+    "summary": "Dodos Rising mission from the protest south of the airport: a night boat raid on an animal sanctuary with Noah; either protagonist; no pay.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Help Save the Chimps"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": null,
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:watson-bay-fracking-site"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-bring-out-the-chimp-help-save-the-chimps-walkthrough/",
+      "https://www.theclick.gg/?p=134437",
+      "https://insider-gaming.com/how-to-escape-chimp-enclosure-gta-6/"
+    ]
+  },
+  {
+    "id": "mission:catalan-key-oceanarium-night-job",
+    "type": "mission",
+    "name": "Sisters of the Sea",
+    "summary": "Dodos Rising mission from the protest outside the Vice City Oceanarium on Catalan Key: steal the truck carrying the orca with Rosebud; either protagonist; no cash.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Help Free the Orca",
+      "Sister of the Sea"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": null,
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:watson-bay-fracking-site"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-sisters-of-the-sea-help-free-the-orca-walkthrough/",
+      "https://gamerant.com/how-join-dodos-rising-protest-group-sister-of-the-sea-walkthrough/",
+      "https://www.theclick.gg/?p=134438"
+    ]
+  },
+  {
+    "id": "mission:watson-bay-fracking-site",
+    "type": "mission",
+    "name": "Twin Flames",
+    "summary": "Third Dodos Rising mission, from Tyler at a Watson Bay gas station once the first two are done: shut down a fracking site; no reward.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Shut Down the Fracking Site"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": null,
+      "giver": null,
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:emerald-springs-zoo-egg"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-twin-flames-shut-down-the-fracking-site-walkthrough/",
+      "https://gamerant.com/gta-6-all-correct-valves-pipes-twin-flames-mission/",
+      "https://www.theclick.gg/?p=134441"
+    ]
+  },
+  {
+    "id": "mission:emerald-springs-zoo-egg",
+    "type": "mission",
+    "name": "Dodo, Rise!",
+    "summary": "Last Dodos Rising mission, for Lucia: take an egg from the Emerald Springs zoo to the group's contact; $5,000 arrives later by text.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Meet with the Dodos Contact",
+      "Dodo Rise"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "lucia",
+      "giver": null,
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-dodo-rise-meet-with-the-dodos-contact-walkthrough/",
+      "https://www.theclick.gg/?p=134442"
+    ]
+  },
+  {
+    "id": "mission:ch3-rockridge-necklace-tip",
+    "type": "mission",
+    "name": "Steal the Gold Blammer",
+    "summary": "Yasmani's tip after a Payday Loans job for him: find a gold necklace in one of four Rockridge stores and sell it to him for $15,000; it can be skipped.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:yasmani",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-yasmani-steal-the-gold-blammer-walkthrough/",
+      "https://xboxplay.games/gta-6/gta-6-how-to-steal-the-gold-blammer-location-guide-77673"
+    ]
+  },
+  {
+    "id": "mission:ch3-grayson-motel-lab-raid",
+    "type": "mission",
+    "name": "Spin On This",
+    "summary": "Tyrone's last lab job, once enough Kitty Litter labs are destroyed: from a diner outside Grayson, Lummox County, hit the main lab with him; Jason only; $10,000.",
+    "spoiler": 2,
+    "chapter": 3,
+    "aliases": [
+      "Shut Down the Labs"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "jason",
+      "giver": "character:tyrone",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-spin-on-this-shut-down-the-labs-walkthrough/",
+      "https://beebom.com/gta-6-tyrone-russo/"
+    ]
+  },
+  {
+    "id": "activity:dunk-robbery-tips",
+    "type": "activity",
+    "name": "Dunk's Robbery Tips",
+    "summary": "Three drug-stash robberies near Port Gellhorn that Dunk sends after Slam Dunk; the third, at a gas station, appears after the two trailer parks.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "Dunk robbery tips"
+    ],
+    "attrs": {
+      "kind": "robbery",
+      "repeatable": false,
+      "duo": null,
+      "trains": [],
+      "rewards": "Stolen drugs to sell to Dunk; no fixed pay"
+    },
+    "sources": [
+      "https://www.theclick.gg/?p=121544",
+      "https://www.gtaboom.com/gta-6-dunk-robbery-guide-ce47",
+      "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:ch4-waxman-island-yard-car",
+    "type": "mission",
+    "name": "Steal the Coquette D10",
+    "summary": "Randy's Chapter 4 request: take a gold Coquette D10 from a guarded storage yard on Waxman Island, for $8,500 plus the condition bonus.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:randy",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-steal-the-coquette-d10-walkthrough/",
+      "https://insider-gaming.com/where-to-find-the-invetero-coquette-d10-in-gta-6/"
+    ]
+  },
+  {
+    "id": "mission:ch4-dalton-island-club-car",
+    "type": "mission",
+    "name": "Mansion Thrax",
+    "summary": "Randy's last list car, once every other one is in: take the Truffade Thrax from the Dalton Island club, escape on the ferry and drop it at a marked garage.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Steal the Truffade Thrax"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:randy",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch4-balsero-export-convoy"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-mansion-thrax-steal-the-truffade-thrax-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-randys-wish-list-car-locations-and-rewards/",
+      "https://games.gg/grand-theft-auto-vi/guides/steal-the-truffade-thrax-grand-theft-auto-6-randys-final-job-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:ch4-balsero-export-convoy",
+    "type": "mission",
+    "name": "Delivery Day",
+    "summary": "After the last list car, Randy calls for help exporting two of them from his Balsero showroom; both protagonists; $25,000 and a trophy.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Meet Randy"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:randy",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch4-balsero-reward-garage"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-delivery-day-meet-randy-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-randys-wish-list-car-locations-and-rewards/",
+      "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations"
+    ]
+  },
+  {
+    "id": "mission:ch4-balsero-reward-garage",
+    "type": "mission",
+    "name": "Collect the Tempesta",
+    "summary": "After the export job, Randy leaves a Pegassi Tempesta for you in a one-car garage at Domestic Timbers in Balsero.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:randy",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-randys-wish-list-car-locations-and-rewards/"
+    ]
+  },
+  {
+    "id": "mission:ch4-wild-hog-seaplane-run",
+    "type": "mission",
+    "name": "Backseat Pilot",
+    "summary": "Pete's second job for Jason in Chapter 4: pick up a seaplane at Wild Hog Airfield, Kelly County, and drop seven packages against the clock, for $20,000.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "The Last Mile: Backseat Pilot"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "jason",
+      "giver": "character:pete-wozniak",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch4-mariana-field-delivery-run",
+        "mission:ch4-kelly-county-water-pickup-run"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-the-last-mile-backseat-pilot-deliver-packages-walkthrough/",
+      "https://gamerant.com/gta-6-backseat-pilot-best-route-grand-theft-auto-6/",
+      "https://finalboss.io/gta-6-pilot-pete-the-last-mile"
+    ]
+  },
+  {
+    "id": "mission:ch4-mariana-field-delivery-run",
+    "type": "mission",
+    "name": "Pete's Deliveries: Southpoint Airfield",
+    "summary": "One of Pete's two Chapter 4 runs offered together: land at a supplier's field in Mariana County, grab the bag and drop seven packages before 20:00, for $20,000.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Southpoint Airfield"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "jason",
+      "giver": "character:pete-wozniak",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch4-leonard-county-final-run"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/",
+      "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-petes-deliveries-missions-time-limits-rewards/",
+      "https://finalboss.io/gta-6-pilot-pete-the-last-mile"
+    ]
+  },
+  {
+    "id": "mission:ch4-kelly-county-water-pickup-run",
+    "type": "mission",
+    "name": "Pete's Deliveries: Avery Allen & Co.",
+    "summary": "One of Pete's two Chapter 4 runs offered together: set the seaplane down by a supplier on the water in Kelly County and drop seven packages before 14:00, for $20,000.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Avery Allen & Co.",
+      "Avery Allen and Co"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "jason",
+      "giver": "character:pete-wozniak",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch4-leonard-county-final-run"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/",
+      "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-petes-deliveries-missions-time-limits-rewards/",
+      "https://finalboss.io/gta-6-pilot-pete-the-last-mile"
+    ]
+  },
+  {
+    "id": "mission:ch4-leonard-county-final-run",
+    "type": "mission",
+    "name": "Deliver Packages",
+    "summary": "Pete's last run, a couple of days after the other two: a Leonard County field pickup and seven drops before 08:00, for $20,000; it completes his strand.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "The Leonard County Run"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "jason",
+      "giver": "character:pete-wozniak",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/",
+      "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-petes-deliveries-missions-time-limits-rewards/",
+      "https://finalboss.io/gta-6-pilot-pete-the-last-mile"
+    ]
+  },
+  {
+    "id": "character:ocean-beach-stuntman",
+    "type": "character",
+    "name": "Papa Audacity",
+    "summary": "Stuntman selling a crypto coin, met at a stunt show in south Ocean Beach; his six missions fall in Chapter 3 and count for Strangers & Freaks.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-the-unknown-stuntman-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/",
+      "https://www.theclick.gg/?p=134458"
+    ]
+  },
+  {
+    "id": "mission:ch3-ocean-beach-stunt-show",
+    "type": "mission",
+    "name": "The Unknown Stuntman",
+    "summary": "First Papa Audacity mission, from a poster in the Bayside apartment lobby: help at a stunt show in south Ocean Beach; no reward.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Unknown Stuntman"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:ocean-beach-stuntman",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-la-perle-garage-bike-tests"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-the-unknown-stuntman-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/",
+      "https://www.theclick.gg/?p=134458"
+    ]
+  },
+  {
+    "id": "mission:ch3-la-perle-garage-bike-tests",
+    "type": "mission",
+    "name": "Trial by Tire",
+    "summary": "Three dirt-bike tests for the AudaCity engineer in a La Perle parking garage, by the protagonist who did the first mission; no reward.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Meet the AudaCity Engineer"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:ocean-beach-stuntman",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-condo-helipad-skydive"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-trial-by-tire-meet-the-audacity-engineer-walkthrough/",
+      "https://www.theclick.gg/?p=134459",
+      "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/"
+    ]
+  },
+  {
+    "id": "mission:ch3-condo-helipad-skydive",
+    "type": "mission",
+    "name": "Quit Your Job, Sell Your House",
+    "summary": "From the Peacock Bay Condominiums helipad with both protagonists: a skydive stunt into a stadium; the AudaCity Sandking is yours to keep.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Quit Your Job Sell Your House"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:ocean-beach-stuntman",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-sponsored-stunt-events"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/",
+      "https://www.theclick.gg/?p=134460",
+      "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/"
+    ]
+  },
+  {
+    "id": "mission:ch3-sponsored-stunt-events",
+    "type": "mission",
+    "name": "AudaCity Stunts",
+    "summary": "Seven sponsored stunt events on AudaCity's bikes: five jumps, then a Downtown parachute course and an airport bike run; no reward.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "AudaCity Stunt Jumps"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:ocean-beach-stuntman",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-sundown-airfield-flight"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/",
+      "https://www.theclick.gg/gta-6-audacity-stunt-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/"
+    ]
+  },
+  {
+    "id": "mission:ch3-sundown-airfield-flight",
+    "type": "mission",
+    "name": "Catching a Whale",
+    "summary": "Fly Papa's plane past six landmarks from Sundown Airfield in Waning Sands, then parachute onto a yacht; either protagonist; no reward.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:ocean-beach-stuntman",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch3-tequesta-launch-party"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-catching-a-whale-help-papa-audacity-walkthrough/",
+      "https://www.theclick.gg/?p=134463",
+      "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/"
+    ]
+  },
+  {
+    "id": "mission:ch3-tequesta-launch-party",
+    "type": "mission",
+    "name": "The Audacity",
+    "summary": "Last Papa Audacity mission, the coin launch party at Neo Paloma Apartments in Tequesta; selling your DacityCoin there is the strand's only pay.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Attend the Launch Party"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:ocean-beach-stuntman",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-the-audacity-attend-the-launch-party-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/",
+      "https://www.theclick.gg/?p=134464"
+    ]
+  },
+  {
+    "id": "vehicle:audacity-sandking",
+    "type": "vehicle",
+    "name": "AudaCity Sandking",
+    "summary": "Custom pickup you drive in Papa Audacity's skydive mission and keep afterwards; it sells for over $10,000.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Papa Audacity's skydive mission, Chapter 3"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/",
+      "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/",
+      "https://www.theclick.gg/?p=134460"
+    ]
+  },
+  {
+    "id": "character:downtown-memorial-old-man",
+    "type": "character",
+    "name": "Jose Bermudez",
+    "summary": "Old man at the Friends of Freedom memorial in Downtown Vice City who starts the President Russo bunker trail.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/",
+      "https://games.gg/grand-theft-auto-vi/guides/president-russo-brainwash-missions-grand-theft-auto-6-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:downtown-memorial-bunker-trail",
+    "type": "mission",
+    "name": "President Russo's Bunkers",
+    "summary": "Unmarked trail from the Downtown memorial to two hidden bunkers, on Sharktooth Island and near Big Pine; it gives Russo's 1922, the Cold War 556 and a tank.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "The President's Bunker",
+      "Mystery Bunker"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:downtown-memorial-old-man",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:project-rumba"
+      ]
+    },
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/",
+      "https://www.thegamer.com/grand-theft-auto-6-president-russo-brainwashing-puzzle-bunker-safe-code-location-how-to-solve-guide/",
+      "https://games.gg/grand-theft-auto-vi/guides/president-russo-brainwash-missions-grand-theft-auto-6-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:crosstown-night-police-standoff",
+    "type": "mission",
+    "name": "No Paws Clause",
+    "summary": "Night encounter on Miramar Drive, Crosstown, from Chapter 3: drive a man in a fox costume away from the police; it pays the Furry DW-9 or cash.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Furry Manhunt"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": null,
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://beebom.com/gta-6-furry-mission-location-furry-dw-9-reward/",
+      "https://www.dexerto.com/wikis/gta-6/npc-encounters/cults-and-weirdos/no-paws-clause/"
+    ]
+  },
+  {
+    "id": "character:prologue-prison-counselor",
+    "type": "character",
+    "name": "Stefanie Gates",
+    "summary": "The counselor at Lucia's prison in the Prologue, who handles her early release.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Counselor Stefanie Gates",
+      "Stefania Gates",
+      "Gates"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 1
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-stefanie-gates-character/",
+      "https://screenrant.com/gta-6-cast-voice-actors/",
+      "https://beebom.com/gta-6-voice-actors-cast/"
+    ]
+  },
+  {
+    "id": "character:ch1-heder-wife",
+    "type": "character",
+    "name": "Lori Heder",
+    "summary": "Brian Heder's wife, often at his side in cutscenes from the end of Hey Arnold! in Chapter 1.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Lori"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 1
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-lori-heder-character/",
+      "https://screenrant.com/gta-6-cast-voice-actors/",
+      "https://beebom.com/gta-6-voice-actors-cast/"
+    ]
+  },
+  {
+    "id": "character:ch1-rusty-anchor-cellmate",
+    "type": "character",
+    "name": "Kat",
+    "summary": "Lucia's former cellmate and Mattia's partner, first met at the Rusty Anchor in Key Lento in Chapter 1.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Katerina Rosselli",
+      "Kat Rosselli",
+      "Katerina"
+    ],
+    "attrs": {
+      "role": "ally",
+      "first_chapter": 1
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-kat-character/",
+      "https://screenrant.com/gta-6-cast-voice-actors/",
+      "https://beebom.com/gta-6-voice-actors-cast/"
+    ]
+  },
+  {
+    "id": "character:ch1-key-lento-gun-shop-owner",
+    "type": "character",
+    "name": "Andrew",
+    "summary": "The man behind the gun counter at Chuck's in Key Lento, who phones after Gone Fishing and sends Jason to buy a gun in Gear Up.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Andrew from Chuck's",
+      "Chuck's Gun Shop"
+    ],
+    "attrs": {
+      "role": "vendor",
+      "first_chapter": 1
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-andrew-chucks-gun-shop-character/",
+      "https://screenrant.com/gta-6-cast-voice-actors/"
+    ]
+  },
+  {
+    "id": "character:ch1-docks-drug-broker",
+    "type": "character",
+    "name": "Arnold",
+    "summary": "A drug boss Brian calls his longtime broker, whom Jason meets at the docks in Chapter 1.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 1
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-arnold-character/"
+    ]
+  },
+  {
+    "id": "character:ch2-cabaret-owner",
+    "type": "character",
+    "name": "Frankie Delight",
+    "summary": "Owner of the Delights Cabaret strip club in Port Gellhorn and Vicki's boss; first seen in Girl's Trip in Chapter 2.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "Frankie"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 2
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-frankie-delight-character/"
+    ]
+  },
+  {
+    "id": "character:ch3-street-racing-crew-member",
+    "type": "character",
+    "name": "Manuel",
+    "summary": "A street racer in the Hit 'n' Run VC crew who also deals for the Guardia Brothers; met through the Chapter 3 street races.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-manuel-character/"
+    ]
+  },
+  {
+    "id": "character:ch3-street-race-organiser",
+    "type": "character",
+    "name": "Santiago",
+    "summary": "Organiser of the Chapter 3 street-race meets, who texts invitations to later races after the first one.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-santiago-character/"
+    ]
+  },
+  {
+    "id": "character:ch3-capri-antique-dealer",
+    "type": "character",
+    "name": "Benedict Halifax",
+    "summary": "An art dealer at an antique shop in Capri, met in Dubious Provenance in Chapter 3; he leaves his card for a later call.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Halifax"
+    ],
+    "attrs": {
+      "role": "vendor",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-benedict-halifax-character/"
+    ]
+  },
+  {
+    "id": "character:ch3-hamlet-m7-member",
+    "type": "character",
+    "name": "Viper",
+    "summary": "A leading M7 member in Hamlet who lives near the house Lucia and her mother are doing up; first met in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-viper-character/"
+    ]
+  },
+  {
+    "id": "character:ch3-hamlet-m7-boss",
+    "type": "character",
+    "name": "Terro",
+    "summary": "The leader of M7 in Hamlet, who tours houses with Lucia's mother in South Leonida Real Estate in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-terro-character/",
+      "https://www.powerpyx.com/gta-6-bones-character/"
+    ]
+  },
+  {
+    "id": "character:ch3-vape-shop-contact",
+    "type": "character",
+    "name": "Nico",
+    "summary": "The Vape & Smoke Shop contact Yasmani puts you in touch with in Chapter 3; for a fee he collects stolen goods from your garages.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Vape & Smoke Shop",
+      "Vape and Smoke Shop"
+    ],
+    "attrs": {
+      "role": "vendor",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-nico-vape-smoke-shop-character/"
+    ]
+  },
+  {
+    "id": "character:ch3-rival-rapper",
+    "type": "character",
+    "name": "DWNPLY",
+    "summary": "A rapper and rival of the Real Dimez, first met backstage in Top Billing in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-dwnply-character/",
+      "https://screenrant.com/gta-6-cast-voice-actors/",
+      "https://beebom.com/gta-6-voice-actors-cast/"
+    ]
+  },
+  {
+    "id": "character:ch3-heist-crew-driver",
+    "type": "character",
+    "name": "Felipe",
+    "summary": "The driver in Raul's crew, met at the crew's garage in Credit Check in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "ally",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-felipe-character/"
+    ]
+  },
+  {
+    "id": "character:ch3-villa-film-producer",
+    "type": "character",
+    "name": "Gil Reynolds",
+    "summary": "An adult-film producer, founder of Booty Bang, whose villa Safe Word takes you to in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Gil"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-gil-reynolds-character/"
+    ]
+  },
+  {
+    "id": "character:ch3-polilla-negra-hideout-boss",
+    "type": "character",
+    "name": "Monty",
+    "summary": "The man in charge at a La Polilla Negra hideout that Lucia and Andrea visit in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Monterossa"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-monty-monterossa-character/"
+    ]
+  },
+  {
+    "id": "character:ch4-ajax-gym-lifter",
+    "type": "character",
+    "name": "Raina Koleva",
+    "summary": "A Russian bodybuilder in Kordell Grant's crew at Ajax Gym, first met in Heavy Lifting in Chapter 4.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Raina"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 4
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-raina-koleva-character/"
+    ]
+  },
+  {
+    "id": "character:ch4-ajax-gym-manager",
+    "type": "character",
+    "name": "J-Wang",
+    "summary": "A manager at Ajax Gym who shows Jason round in Heavy Lifting in Chapter 4.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Jalen",
+      "Jalen Wang",
+      "J Wang"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 4
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-j-wang-jalen-character/"
+    ]
+  },
+  {
+    "id": "character:ch4-fight-club-organiser",
+    "type": "character",
+    "name": "Arlo",
+    "summary": "Runs a secret fight club and knows Kordell; Lucia meets him in Team Building in Chapter 4.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 4
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-arlo-character/",
+      "https://screenrant.com/gta-6-cast-voice-actors/",
+      "https://beebom.com/gta-6-voice-actors-cast/"
+    ]
+  },
+  {
+    "id": "character:leonida-politician",
+    "type": "character",
+    "name": "Camila Fuentes",
+    "summary": "A Leonida politician seen only in cutscenes, never met in person; she first appears late in Chapter 4.",
+    "spoiler": 2,
+    "chapter": 4,
+    "aliases": [
+      "Senator Camila Fuentes",
+      "Governor Camila Fuentes"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 4
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-camila-fuentes-character/",
+      "https://screenrant.com/gta-6-cast-voice-actors/"
+    ]
+  },
+  {
+    "id": "character:dumpster-encounter-man",
+    "type": "character",
+    "name": "Dumpster Man",
+    "summary": "A man met at random in dumpsters around Vice City, often during a police chase, who says he is a lawyer and asks for Zombix.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Dumpster Lawyer"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": null
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-dumpster-man-dumpster-lawyer-character/"
     ]
   }
 ]

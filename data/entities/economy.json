@@ -284,7 +284,7 @@
       "Brian"
     ],
     "attrs": {
-      "role": "vendor",
+      "role": "contact",
       "first_chapter": 1
     },
     "sources": [
@@ -300,7 +300,7 @@
     "chapter": 1,
     "aliases": [],
     "attrs": {
-      "role": "vendor",
+      "role": "contact",
       "first_chapter": 1
     },
     "sources": [
@@ -334,7 +334,7 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "role": "vendor",
+      "role": "contact",
       "first_chapter": 3
     },
     "sources": [
@@ -350,7 +350,7 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "role": "vendor",
+      "role": "contact",
       "first_chapter": 3
     },
     "sources": [
@@ -366,7 +366,7 @@
     "chapter": 2,
     "aliases": [],
     "attrs": {
-      "role": "vendor",
+      "role": "contact",
       "first_chapter": 2
     },
     "sources": [
@@ -382,7 +382,7 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "role": "vendor",
+      "role": "contact",
       "first_chapter": 3
     },
     "sources": [
@@ -539,7 +539,9 @@
     "spoiler": 1,
     "chapter": 3,
     "aliases": [
-      "Payday Loans robbery"
+      "Payday Loans robbery",
+      "Yasmani's Payday Loan Jobs",
+      "Yasmani's Payday Loans Jobs"
     ],
     "attrs": {
       "kind": "robbery",
@@ -561,7 +563,9 @@
     "summary": "Fourteen bank robberies (cash drawer and safe) opened by Credit Check.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Yasmani's Bank Jobs"
+    ],
     "attrs": {
       "kind": "robbery",
       "repeatable": null,
@@ -581,7 +585,9 @@
     "summary": "Eight vault robberies opened by an optional mission at the end of Chapter 4.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Tail the Security Van"
+    ],
     "attrs": {
       "kind": "robbery",
       "repeatable": true,
@@ -757,13 +763,7 @@
     "attrs": {
       "version": "01.002.002",
       "date": "2026-11-23",
-      "platform": null,
-      "highlights": [
-        "crash fixes",
-        "weather",
-        "autosave",
-        "phone"
-      ]
+      "platform": null
     },
     "sources": [
       "https://comicbook.com/gaming/news/gta-6-money-infinite-glitch-bug-update/",
@@ -781,13 +781,7 @@
     "attrs": {
       "version": "930.087.001",
       "date": "2026-11-30",
-      "platform": null,
-      "highlights": [
-        "progression blockers across all chapters",
-        "BuckMe interest payments unblocked",
-        "robbed store closing times",
-        "store prices"
-      ]
+      "platform": null
     },
     "sources": [
       "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
@@ -892,6 +886,68 @@
     },
     "sources": [
       "https://beebom.com/gta-6-chapter-4-missables-items/"
+    ]
+  },
+  {
+    "id": "patch:pre-launch-update-01-002-000",
+    "type": "patch",
+    "name": "Pre-launch update 01.002.000",
+    "summary": "The first update, six days before launch: about 1 GB on PS5, rolled out in waves, with no patch notes.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "1.002.000",
+      "update 1.002",
+      "pre-launch update"
+    ],
+    "attrs": {
+      "version": "01.002.000",
+      "date": "2026-11-13",
+      "platform": "ps5",
+      "highlights": [
+        "No patch notes published",
+        "About 1.07 GB on PS5, released to players in waves"
+      ],
+      "versions": [
+        {
+          "label": "01.002.000",
+          "platform": "ps5"
+        }
+      ]
+    },
+    "sources": [
+      "https://www.ggrecon.com/articles/gta-6-update-1-002-before-launch/",
+      "https://mp1st.com/news/gta-6-receives-update-1-002-it-looks-like-rockstar-might-rolling-out-patches-waves"
+    ]
+  },
+  {
+    "id": "patch:pre-launch-update-01-002-001",
+    "type": "patch",
+    "name": "Pre-launch update 01.002.001",
+    "summary": "The second update before launch, about 600 MB on PS5 on 16 November, with no patch notes; the game launched on this version.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "1.002.001",
+      "second pre-launch update"
+    ],
+    "attrs": {
+      "version": "01.002.001",
+      "date": "2026-11-16",
+      "platform": "ps5",
+      "highlights": [
+        "No patch notes published",
+        "About 600 MB on PS5"
+      ],
+      "versions": [
+        {
+          "label": "01.002.001",
+          "platform": "ps5"
+        }
+      ]
+    },
+    "sources": [
+      "https://mp1st.com/news/gta-6-update-1-002-001-released-homebrew-community-gains-ground-latest-ps5-firmware"
     ]
   }
 ]

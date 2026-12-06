@@ -38,7 +38,8 @@ CHECKLIST_ITEM_SET_FIELDS = {"label", "note", "group"}
 CLAIM_EDIT_FIELDS = {"set", "audiences_add", "audiences_remove", "tags_add", "tags_remove",
                      "entities_add", "entities_remove", "why"}
 CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
-                    "status", "dispute", "text", "detail", "kind", "first_seen", "last_checked", "patched_by", "version"}
+                    "status", "dispute", "text", "detail", "kind", "first_seen", "last_checked", "patched_by", "version",
+                    "related"}
 SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher"}
 CLAIM_SOURCE_FIELDS = {"claim", "url", "stance", "access", "basis", "note"}
 NEEDS_WHY = {"text", "status", "spoiler"}
@@ -51,7 +52,7 @@ ENTITY_FIELDS = set(ENTITY_ORDER) | {"domain"}
 SOURCE_FIELDS = set(SOURCE_ORDER) | {"domain"}
 # one row of a location's `valuables` attr (the location_valuable table)
 VALUABLE_FIELDS = {"ordinal", "item", "label", "where", "opens_by", "code", "code_varies", "code_clue",
-                   "value_low", "value_high", "is_key", "claim"}
+                   "value_low", "value_high", "value_basis", "value_claim", "value_note_kind", "is_key", "claim"}
 # the attrs tools/build.py loads, per entity type (missable is allowed on every type)
 ATTRS = {
     "chapter": {"number", "ends_with"},
@@ -89,7 +90,8 @@ def codes():
             "recovery": get("miss_recovery"), "relation": get("relation_type"), "stance": get("stance"),
             "access": get("access_mode"), "source_kind": get("source_kind"),
             "stakes": get("miss_stakes"), "basis": get("evidence_basis"),
-            "entity_type": get("entity_type"), "open_method": get("valuable_open_method")}
+            "entity_type": get("entity_type"), "open_method": get("valuable_open_method"),
+            "value_basis": get("valuable_value_basis"), "value_note_kind": get("valuable_note_kind"), "claim_relation": get("claim_relation_type")}
 
 
 class Data:
@@ -215,6 +217,21 @@ class Patcher:
             if isinstance(lo, int) and isinstance(hi, int) and hi < lo:
                 self.err(wi, "value_high is below value_low")
                 ok = False
+            vb, has = v.get("value_basis"), lo is not None or hi is not None
+            if has and vb not in self.v["value_basis"]:
+                self.err(wi, f"a figure needs value_basis, one of {sorted(self.v['value_basis'])}: "
+                             "what the figure is a figure of (a whole-site estimate does not go on a row)")
+                ok = False
+            nk = v.get("value_note_kind")
+            if nk is not None and (has or nk not in self.v["value_note_kind"] or not v.get("value_claim")):
+                self.err(wi, f"value_note_kind is for a row with no figure; it needs value_claim and one of {sorted(self.v['value_note_kind'])}")
+                ok = False
+            if not has and (vb is not None or (v.get("value_claim") is not None and nk is None)):
+                self.err(wi, "value_basis and value_claim need a figure (value_low, value_high), or value_note_kind on a row with none")
+                ok = False
+            if v.get("value_claim") is not None and not isinstance(v["value_claim"], str):
+                self.err(wi, "value_claim must be a claim key")
+                ok = False
             for f in ("where", "code_clue", "label"):
                 if v.get(f) is not None and not isinstance(v[f], str):
                     self.err(wi, f"{f} must be text")
@@ -236,6 +253,11 @@ class Patcher:
                 for need in [key] + ([v["item"]] if v.get("item") else []):
                     if need not in linked:
                         self.err(wi, f"claim `{v['claim']}` does not name `{need}` (add it to the claim's entities)")
+                vc = v.get("value_claim")
+                if vc and self.claim_exists(vc, wi + ".value_claim"):
+                    about = set(self.d.claims()[vc][1].get("entities") or [])
+                    if not v.get("value_note_kind") and not ({key, v.get("item")} & about):
+                        self.err(wi, f"value_claim `{vc}` names neither the item nor the site")
 
     def check_value(self, where, field, v):
         chapters = self.d.chapters()
@@ -254,6 +276,9 @@ class Patcher:
             "patched_by": lambda: v is None or (isinstance(v, list) and all(
                 isinstance(x, dict) and set(x) <= {"patch", "effect", "note"}
                 and self.entity_exists(x.get("patch"), where, {"patch"}) for x in v)),
+            "related": lambda: v is None or (isinstance(v, list) and all(
+                isinstance(x, dict) and set(x) <= {"type", "claim", "note"} and x.get("type") in self.v["claim_relation"]
+                and isinstance(x.get("claim"), str) and self.claim_exists(x["claim"], where) for x in v)),
             "spoils_until": lambda: v is None or v in chapters or (isinstance(v, str) and v.startswith(("mission:", "chapter:"))
                                                                      and self.entity_exists(v, where, {"mission", "chapter"})),
         }[field]()

@@ -1361,8 +1361,16 @@ textarea.field-ctl { resize: vertical; font-family: var(--font-mono); font-size:
 .bulk { gap: var(--s-2); }
 .bulk .btn { white-space: normal; text-align: left; }
 
+/* a row kept on a list though probably not missable: information, not a warning (round four) */
+.due.is-calm { font-weight: 400; border-style: dotted; color: var(--ink-2); }
+.due.is-calm .ico { color: var(--ink-3); }
+
+/* Stuck page: problems that are not faults */
+.stuck-nf > li { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.stuck-nf .prose p { margin: 0; }
+
 @media (forced-colors: active) {
-  .peeked, .peeked-flag { border-color: CanvasText; }
+  .peeked, .peeked-flag, .due.is-calm { border-color: CanvasText; }
 }
 
 /* ================================================================
@@ -1446,3 +1454,28 @@ textarea.field-ctl { resize: vertical; font-family: var(--font-mono); font-size:
   .hub-vals .tbl tbody th { grid-template-columns: minmax(0, 1fr); }
   .hub-vals .tbl td::before { content: attr(data-label); font-size: var(--t-sm); color: var(--ink-3); font-weight: 600; }
 }
+
+/* A note's detail in lines and areas (ui.detailHtml): one area per line,
+   its name first, its spots after; a long list reads down, not across. */
+div.claim-detail { display: grid; gap: var(--s-2); }
+div.claim-detail > p { margin: 0; }
+.cd-areas { display: grid; gap: var(--s-2); margin: 0; }
+.cd-areas > div { display: grid; gap: 2px; padding-left: var(--s-3); border-left: 2px solid var(--rule); }
+.cd-areas dt { font-weight: 600; color: var(--ink); }
+.cd-areas dd { margin: 0; overflow-wrap: break-word; }
+.cd-areas ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+
+/* An entry page reached with ?note=<key>: the note it lands on, marked
+   until the reader moves on. Notes paging: the line before "Show all". */
+.claim.is-target, .is-target { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-1, 6px); scroll-margin-top: var(--s-6, 48px); }
+.notes-more { align-items: center; }
+.notes-more > p { margin: 0; }
+
+/* Challenges by category: one closed group per category, its challenges
+   a plain list; a name and its task wrap, never run sideways. */
+.hub-group { border: 1px solid var(--rule); border-radius: var(--r-2); padding: var(--s-2) var(--s-3); }
+.hub-group > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: var(--s-1); flex-wrap: wrap; }
+.hub-group > p { margin: var(--s-1) 0; }
+.hub-list { margin: var(--s-2) 0 0; padding-left: 1.1em; display: grid; gap: var(--s-2); }
+.hub-list li { overflow-wrap: break-word; }
+.hub-list li > .muted { display: block; }

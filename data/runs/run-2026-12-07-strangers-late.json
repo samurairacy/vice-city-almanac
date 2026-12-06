@@ -1,0 +1,1433 @@
+{
+ "run": {
+  "key": "run-2026-12-07-strangers-late",
+  "kind": "sweep",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "arsenal",
+   "law-crime",
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "story-structure.ch3-yago-strand-four-parts",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-salton-first-race-jason-only",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it confirmed."
+  },
+  {
+   "claim": "story-structure.ch3-salton-first-race-either",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it reported."
+  },
+  {
+   "claim": "story-structure.ch3-salton-first-race-rentals",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-little-cuba-mentor-race-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-little-cuba-mentor-race-pay",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-little-cuba-last-yago-job-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-yago-car-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-yago-last-choice",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch2-mud-club-crew-strand",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-ocean-beach-mall-job-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-ocean-beach-mall-job-pay",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-mall-job-gloves-glitch",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-ambrosia-impound-job-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-mud-club-last-job-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-mud-club-last-job-pay",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-mud-club-last-job-trophy",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-mud-club-crew-fixed",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-belville-first-deliveries",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-belville-fake-homeowner",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-belville-fee-mission",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-belville-initiation-choices",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-north-vice-city-van-job",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-van-job-text-choice",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-belville-warehouse-last-job",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-belville-friend-after-story",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.activist-strand-order",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.activist-strand-any-chapter",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it reported."
+  },
+  {
+   "claim": "story-structure.activist-strand-chapter-1",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it reported."
+  },
+  {
+   "claim": "story-structure.activist-strand-chapter-3",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it reported."
+  },
+  {
+   "claim": "story-structure.airport-protest-raid-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.sanctuary-enclosure-trap",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.oceanarium-job-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.oceanarium-job-no-cash",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.oceanarium-job-extras",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.watson-bay-fracking-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.watson-bay-fracking-lucia",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it reported."
+  },
+  {
+   "claim": "story-structure.watson-bay-fracking-jason",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it reported."
+  },
+  {
+   "claim": "story-structure.watson-bay-valve-order",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.emerald-springs-zoo-job",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.activist-strand-not-in-trophy-list",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-yasmani-tip-order",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-rockridge-necklace-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-yasmani-skippable-tips",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-ocean-beach-cafe-van-job",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-ocean-beach-cafe-van-job-pay",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-van-tip-vault-method",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-grayson-motel-lab-job",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-tyrone-yasmani-not-counted",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-stash-tips",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-stash-selling",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-stash-way-in",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-gas-station-tip-missing",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-waxman-island-yard-car",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-leaf-links-mansion-car-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-dalton-island-club-car-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-randy-last-cars-deadline",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-balsero-export-convoy-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-balsero-export-convoy-trophy",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-reward-car-separate-pickup",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-randy-not-counted",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-sundown-hangar-first-job",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-wild-hog-seaplane-run",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-seaplane-run-return-plane",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-delivery-red-circles",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-two-delivery-runs-either-order",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch4-leonard-county-last-run",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-ocean-beach-stunt-show-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-stunt-strand-same-protagonist",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-la-perle-bike-tests",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-condo-helipad-skydive",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-audacity-stunt-events",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-sundown-airfield-flight",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-tequesta-launch-party-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-dacitycoin-sell-at-ramp",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-dacitycoin-worthless-after-jump",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.downtown-memorial-bunker-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.memorial-bunker-codes",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.memorial-bunker-sites",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.memorial-bunker-rewards",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.memorial-bunker-second-part",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.crosstown-night-standoff-start",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.crosstown-standoff-cash-12500",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it reported."
+  },
+  {
+   "claim": "story-structure.crosstown-standoff-cash-15000",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it reported."
+  },
+  {
+   "claim": "story-structure.crosstown-standoff-hideout",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.capri-arrest-trigger",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.capri-holding-site-shotgun",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.capri-street-performer-hurry",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it reported."
+  },
+  {
+   "claim": "story-structure.capri-street-performer-no-rush",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run; the evidence alone would make it anecdotal."
+  },
+  {
+   "claim": "story-structure.ch3-la-perle-lab-strand-gift",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "lead",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-la-perle-lab-strand-tips",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "lead",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "story-structure.ch3-salton-race-expiry-race-only",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Push Square's trophy guide adds support: time-limited missions do not count toward trophies. The dispute stays open."
+  },
+  {
+   "claim": "story-structure.ch3-salton-race-expiry-blocks-next-part",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "KeenGamer's side-mission page adds support: all four Yago missions are needed. The dispute stays open."
+  },
+  {
+   "claim": "story-structure.ch3-belville-friend-strand-fee",
+   "checked_on": "2026-12-07",
+   "outcome": "strengthened",
+   "status": "confirmed",
+   "was": "anecdotal",
+   "note": "KeenGamer and Game Rant (tier 2) now support the refund; The Click agrees."
+  },
+  {
+   "claim": "world-activities.dodos-rising-strand",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "reported",
+   "note": "It places the strand in Chapter 3; PowerPyx says any chapter and Game Rant Chapter 1. Now part of that dispute."
+  },
+  {
+   "claim": "law-crime.yasmani-bank-safe-tips",
+   "checked_on": "2026-12-07",
+   "outcome": "strengthened",
+   "status": "confirmed",
+   "was": "reported",
+   "note": "PowerPyx's Bank Jobs page agrees: a second tier 2 publisher."
+  },
+  {
+   "claim": "law-crime.yasmani-van-tip-after-vault-mission",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "PowerPyx's van-tip page supports this side; the dispute stays open."
+  },
+  {
+   "claim": "arsenal.ch4-airfield-hangar-kz-59",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "The Click agrees on where the rifle is."
+  },
+  {
+   "claim": "law-crime.kitty-litter-fifteen",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC agrees on fifteen labs."
+  },
+  {
+   "claim": "law-crime.bank-target-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Screen Rant agrees."
+  },
+  {
+   "claim": "story-structure.ch4-side-mission-choice",
+   "checked_on": "2026-12-07",
+   "outcome": "strengthened",
+   "status": "confirmed",
+   "was": "reported",
+   "note": "Game Rant now counts at tier 2: Beebom and Game Rant, two tier 2 publishers."
+  },
+  {
+   "claim": "story-structure.ch5-m07-commit",
+   "checked_on": "2026-12-07",
+   "outcome": "strengthened",
+   "status": "confirmed",
+   "was": "reported",
+   "note": "Game Rant now counts at tier 2: PowerPyx and Game Rant, two tier 2 publishers."
+  },
+  {
+   "claim": "story-structure.ch5-m07-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "strengthened",
+   "status": "confirmed",
+   "was": "reported",
+   "note": "Game Rant now counts at tier 2: PowerPyx and Game Rant, two tier 2 publishers."
+  },
+  {
+   "claim": "vehicles-travel.vice-vinyl-district",
+   "checked_on": "2026-12-07",
+   "outcome": "strengthened",
+   "status": "confirmed",
+   "was": "reported",
+   "note": "Game Rant now counts at tier 2: KeenGamer and Game Rant, two tier 2 publishers."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-join-a-street-race-yago-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-yago-questline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-all-strangers-freaks-missions-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-bumper-to-bumper-mentor-yago-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-bumper-to-bumper-yago-mentor-yago-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-brother-to-brother-back-up-yago-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-save-leave-yago-brother-to-brother/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-chapter-3-missable-items-quests-weapons/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-3-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-mall-rats-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-billy-questline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-mall-rats-mission-walkthrough-and-payout/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-how-get-black-gloves-glitch/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-impaler-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-hometown-heroes-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-save-ricky-sam-brittney-billys-crew-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-hometown-heroes-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.thegamer.com/grand-theft-auto-6-gta-6-achievement-trophy-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=376187",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-andys-cellerica-missions-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-andy-cellerica",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=120360",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-climbing-the-cellerichain-andy-visit-andys-new-house-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-cellerica-box-package-junkie-porch-pirate-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-pay-the-cellerica-fee-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-pay-the-cellerica-fee-andy-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-pay-cellerica-initiation-fee-5000-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-peach-join-the-cellerica-initiation-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-peach-andy-join-the-cellerica-initiation-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-cellerica-truth-exchange-choices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-read-the-label-retrieve-the-cellerica-van-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-cash-vape-pen-read-the-label/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-puff-puff-pass-meet-at-the-warehouse-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-bring-out-the-chimp-help-save-the-chimps-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/how-to-escape-chimp-enclosure-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-escape-chimp-enclosure-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134437",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-sisters-of-the-sea-help-free-the-orca-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/how-join-dodos-rising-protest-group-sister-of-the-sea-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134438",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-twin-flames-shut-down-the-fracking-site-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-all-correct-valves-pipes-twin-flames-mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134441",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-dodo-rise-meet-with-the-dodos-contact-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134442",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-yasmani-steal-the-gold-blammer-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://xboxplay.games/gta-6/gta-6-how-to-steal-the-gold-blammer-location-guide-77673",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-yasmanis-bank-jobs-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-rob-banks-most-money-not-get-caught/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-thats-where-the-money-is-mission-bank-vault-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-yasmani-tail-the-security-van-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-spin-on-this-shut-down-the-labs-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-tyrone-russo/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-kitty-litter-lab-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=121544",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-dunk-robbery-guide-ce47",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://nerdschalk.com/use-dunks-robbery-tips-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-all-contacts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-randys-wish-list-car-locations-and-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-randys-wish-list-car-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-steal-the-coquette-d10-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/where-to-find-the-invetero-coquette-d10-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-dale-mamba-steal-the-declasse-mamba-gt-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-mansion-thrax-steal-the-truffade-thrax-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/steal-the-truffade-thrax-grand-theft-auto-6-randys-final-job-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-delivery-day-meet-randy-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-last-mile-passing-the-torch-recover-petes-plane-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-pilot-pete-the-last-mile",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-last-mile-missions-pilot-pete-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=129738",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/?p=377087",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-last-mile-backseat-pilot-deliver-packages-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-backseat-pilot-best-route-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-petes-deliveries-missions-time-limits-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-sell-audacity-coin-profit/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-unknown-stuntman-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134458",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-trial-by-tire-meet-the-audacity-engineer-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134459",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134460",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/gta-6-audacity-stunt-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-catching-a-whale-help-papa-audacity-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134463",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-audacity-attend-the-launch-party-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134464",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.thegamer.com/grand-theft-auto-6-president-russo-brainwashing-puzzle-bunker-safe-code-location-how-to-solve-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/president-russo-brainwash-missions-grand-theft-auto-6-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-furry-mission-location-furry-dw-9-reward/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/npc-encounters/cults-and-weirdos/no-paws-clause/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-secret-mission-in-capri-how-to-find-and-complete-the-hidden-mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://holdtoreset.com/how-to-find-the-secret-capri-cops-mission-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/collect-tyrones-gift",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/tyrones-robbery-tips",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  }
+ ]
+}

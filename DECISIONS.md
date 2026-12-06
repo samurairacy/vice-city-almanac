@@ -829,3 +829,96 @@ still 0, the leak hunt still clean.
 through linked entries, at limit 1; the smoke test and both judges re-run
 after it. D-040's loop continues: fix by cause, re-judge, and publish only
 when the targets hold twice running.
+
+## D-044 · 2026-12-07 · Wave 4 rulings: the limit rule landed, a correction, and the judged bank changes role
+
+**Decision.** Wave 4 is applied: the spoiler-limit rule of D-043, the link
+audit of wave 3, and seventeen research patches, each recorded as a dated run.
+The data went from 2,894 notes to 3,554, from 1,316 entries to 1,524 and from
+1,625 sources to 2,039. Entries with no note fell from 118 to 37; entries
+whose fields disagreed between domain files fell from 30 to 0. The gate
+passes: build, 6,230 page renders at ten reader positions with no held name,
+the seed bank at 93.8% and 88.6%, the packages bank at 85.3% and 78.3%.
+
+**A correction to D-043.** D-043 said Pool Day is "probably not missable".
+The Reddit relay (record 18) has two first-hand reports of missing it: one
+player left the hotel without speaking on the balcony, another declined
+after a reload and was never asked again. Two guides still say the story
+waits for it. Its checklist row stays a missable; the row's note will say
+both. The free cars at Status Auto keep "probably not missable": the story
+mission gives them. A second relayed thread turned out to be a wiki's
+promotion, so the note it carried becomes a lead.
+
+**Where the measure stands.** On today's data, with the two judges' labels
+merged (`docs/qa/judges/labels-agreed.json`: settled entries as settled, the
+stricter verdict where they still differ):
+
+| | Wave 3 (A / B) | Wave 4, agreed labels | Target |
+| :-- | --: | --: | --: |
+| Main phrasing answered in the top three | 66.1% / 67.0% | 70.7% | 95% |
+| Variants answered in the top three | 58.0% / 62.8% | 66.7% | 85% |
+| Pages that withheld the answer | 105 / 101 | 28 (none judged wrong) | 0 wrongly |
+| Shown ahead of the reader | 0 / 0 | 0 | 0 |
+| Readers in mid-story, main phrasing | 32% / 34% | 71.4% | |
+
+Of the main-phrasing pages that miss, 73 miss by ranking, 54 by wording, 5
+because the words are only in a guide's lines, 5 are held and 11 are noisy.
+The targets are **not** met. Nothing is published.
+
+**Options considered for the gap.** The banks the search is tuned on pass at
+94%; the judged bank, which the search engineer has never read, passes at
+71%. (a) Keep tuning blind: five rounds of it moved the judged bank a few
+points. (b) Lower the targets: no. (c) Let the engineers read the judged
+bank's failures, and prove the targets on questions nobody has tuned to:
+chosen.
+
+**The ruling.** The 488 judged questions become the **development bank**:
+engineers may read the questions, the agreed labels and each run's misses.
+The judges write a new **test bank** (120 questions each, blind, before
+reading wave 4 data; `docs/qa/test-bank/`), label it independently, and
+report its failures to the overseer by code and topic only. No engineer and
+no researcher reads it. The D-040 targets must hold **on the test bank** on
+two consecutive runs before anything is published. A fix must be a rule that
+serves readers in general (an alias, a synonym group, a weight, a link);
+`--vocab-usage` guards against rows that serve one phrasing.
+
+"Answerable" is now read strictly: answered, or honestly "nobody knows". A
+question the data answers in part does not count toward the 80%.
+
+**Failure codes.** One primary code per failed question, tested in the order
+X, V, C, L, R, P, Q (Judge A's table, computed where it can be), with three
+rules from Judge B: X also covers two shown notes that contradict each other
+with no dispute between them; a hold is V only when it is why the page
+misses; R and L are never both primary. Near misses on a page for something
+not documented are counted by the harness as noise, not coded P.
+
+**The fact-check.** A second reader drew 60 notes at random across statuses
+and checked each against its first source: 42 supported as written, 17
+supported with a detail the first source does not carry, 1 wrong (95%
+interval for wrong: 0.3% to 8.9%). The wrong note (the Professional bonus in
+The Missing Link) was re-read against its second source and corrected; two
+others were reworded. The 17 go to the link auditor: a detail must be
+traceable to the source link that carries it. Recorded as
+`run-2026-12-07-fact-check`.
+
+| Area | Ruling |
+| :-- | :-- |
+| Limit rule | `js/profile.js` implements D-043 with one test (`limitGrade`). A reader has a chapter of their own only once a position is set and play has started. A grade 1 note with no chapter is placed at the latest chapter of the story missions it links, when each has one. A guide or checklist is placed at the last chapter it covers |
+| Keys | The build's key rule knows D-043. One published key spelled a hidden trophy's name and was renamed with a redirect; a redirect's old key lives in the export like every other name, and is never printed |
+| Cash rows | A figure on a valuables row is the row's own or it is not on the row. `value_basis` says what it is (cash inside, sells for) and is required; `value_claim` names the note that states it. 33 rows carry a figure. 60 rows have none and instead point at the note with a nearby figure and say what it is (whole site, another item, combined) |
+| Notes linked to notes | A note can author a link to another note (`related`), first used for "works around". No link was written: no note says in its own words that it fixes one listed problem, and a guess is worse than a tag |
+| Stuck page | 70 problem notes carry a symptom tag, so the page stops guessing from wording |
+| Folding notes | `tools/merge_claims.py` folds a duplicate into the note kept and moves its sources, links, references and ledger rows. Four pairs folded. The published key of a pair is the one kept, and takes the fuller wording |
+| Duplicates left apart | Where two notes answer different questions (what you must do, what it costs) they stay apart and are cross-linked |
+| Regions | Twelve places added with a source, a parent and a "where" note. Southwind sits under the Leonida Keys. Whether the Permit Keys are part of it is an open dispute |
+| Publishers | PlayStation Support at tier 1 for facts about its own service; HDTVTest at tier 2 (it measures); Aftermath, MP1st, RockstarINTEL, GIGA and U7BUY at tier 4 |
+| Structures not built | Challenges (80) and animals stay notes, not entry types: no reader question has yet failed for want of a page. Track may offer challenges as a list; the play-pages engineer is to propose the shape |
+| People | New people are keyed by chapter and role, never by name. About 55 seen in one mission are named in that mission's note, not given entries. Roles for three grade 2 people stay empty: a role says something about the story |
+| Endings | "How many endings" is grade 2 and has no chapter window. What each ending needs is grade 3 and disputed between three guides |
+| Softlocks | Two softlock notes are not marked patched: a fix is listed, and players still report the fault on the new version |
+| Left for the next round | Entry fields for garage and vehicle figures the page now reads from words; 51 or more grade 1 entries with no chapter; five guides with no chapter; the Tomas entry; Monty's pistol (1922 or 1992, with the relay); five places where new sources disagree with the data; the export's size (4.07 MB, 919 KB compressed) |
+
+**Consequences.** The judges re-label the development bank on wave 4 data,
+write and label the test bank, and run both. The search engineer works from
+the development bank's misses. D-040's loop continues, now with a test that
+the fixes cannot have been fitted to.

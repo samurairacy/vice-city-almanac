@@ -359,6 +359,14 @@ An open entry renders, in order:
 
 [[guide:<key>]] and [[guide:<key>|label]] in guide prose link one guide to another; the build checks the key, and a held guide prints as "a guide held back", never as a link.
 
+### Note details and figures (round three)
+
+- **Note details.** `ui.detailHtml(text)` prints every note detail. A newline starts a line. A line "Name —" opens an area, and the "- " lines after it are its spots. Details with two or more inline "Name — …" areas are shown one area per line. Views never print `c.detail` themselves.
+- **Figures read from notes** (until the data has fields): a figure comes only from a note the reader may see, that names this entry and no other of its type, and is not debunked or a lead. It is shown with that note's status, linked. When only a held note gives it, the page says "A note gives it; held back at your place in the story", with no figure and no link. "Not documented yet" means no note gives it at all.
+- **Valuables, the Cash cell.** A figure says what it is, from `valuable_value_basis` ("Cash inside: $900", "Sells for $5,855"). A figure stated by another note (`valueClaim`) shows only when the visibility rule shows that note; held, the cell says so with no figure and no link, and the note is counted in the block's veil. A row with no figure and a `valueNoteKind` links the note and says what its figure is, from `valuable_note_kind`.
+- **Entry page per type, added:** vehicle: Standout set, Tracker, Register it for, Sells for, Keep it. Location: Price, With BuckMe Gold, Vehicle slots, Membership, Stock tier, Unlocked by, Opens after. Fence place, fence character and `term:fence`: "What fences pay". Collectible set: Counts for 100%, and "By district" when the set has two or more `located-in` links. Side, stranger or optional mission whose giver gives two or more: "The strand".
+- **Filters added:** `#/browse/vehicle?set=<Standout set name>`, `#/browse/collectible-set?hundred=line|no-line`. `?region=` counts every `located-in` link of an entry, not only the first.
+
 ## Who owns what
 
 | File | Owner |

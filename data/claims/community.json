@@ -615,10 +615,16 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120950",
+        "stance": "supports",
+        "access": "read",
+        "note": "A guide says the same: radio and podcasts on foot with headphones or earbuds."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2268,7 +2274,9 @@
       "mystery",
       "unsolved"
     ],
-    "entities": [],
+    "entities": [
+      "region:moreau"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y35g30/gliding_man_mt_kalaga_mystery_everything_i_found/",
@@ -2309,7 +2317,9 @@
     "tags": [
       "tv-reference"
     ],
-    "entities": [],
+    "entities": [
+      "activity:washington-island-dexter-flat"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/Dexter/comments/1y0ayr5/all_dexters_easter_eggs_in_gta_vi/",
@@ -2738,10 +2748,16 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7alu8/why_isnt_vanessas_garage_coming_up/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A 4 Dec comment agrees: the garage and car could still be had in Chapters 4 and 5 with the code. Linked as mentions because the thread is dated 28 Nov, before this note's first sighting."
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3315,7 +3331,8 @@
     ],
     "entities": [
       "gear:metal-detector",
-      "collectible-set:doubloons"
+      "collectible-set:doubloons",
+      "collectible-set:meteorites"
     ],
     "sources": [
       {
@@ -3497,7 +3514,8 @@
     "tags": [
       "bug",
       "clothing",
-      "ultimate-edition"
+      "ultimate-edition",
+      "symptom-vanished"
     ],
     "entities": [
       "term:ultimate-edition"
@@ -3526,7 +3544,7 @@
       }
     ],
     "first_seen": null,
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "dispute": null,
     "impact": 2
@@ -3652,10 +3670,17 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3xla2/going_back_to_the_chapter_1_safehouse/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: money deposited in Chapter 1 was gone on return."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -4731,7 +4756,7 @@
       }
     ],
     "first_seen": "2026-11-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "dispute": null,
     "impact": 2
@@ -6233,7 +6258,8 @@
     ],
     "tags": [
       "focus",
-      "stats"
+      "stats",
+      "symptom-other"
     ],
     "entities": [
       "stat:focus"
@@ -6252,7 +6278,7 @@
       }
     ],
     "first_seen": "2026-12-02",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6774,7 +6800,9 @@
       {
         "url": "https://www.reddit.com/r/GTAGameIntel/comments/1yc38fc/gta_6_has_unique_weapons_you_can_permanently_miss/",
         "stance": "supports",
-        "access": "relay"
+        "access": "relay",
+        "basis": "assertion",
+        "note": "Promotional post for the GTAGameIntel weapons catalogue; no testing claimed (relay 18, X1)."
       },
       {
         "url": "https://www.reddit.com/r/grandtheftauto/comments/1y4wojm/all_unique_and_legendary_weapons_in_gta_6/",
@@ -6800,7 +6828,7 @@
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -6980,7 +7008,8 @@
     "tags": [
       "weapons",
       "unique-weapons",
-      "bug"
+      "bug",
+      "symptom-vanished"
     ],
     "entities": [],
     "sources": [
@@ -7017,7 +7046,7 @@
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.unique-weapon-permanence",
     "impact": 2
@@ -7201,10 +7230,10 @@
   },
   {
     "id": "community.cpd-moreland-by-invitation-only",
-    "text": "The CPD Moreland 850 can be taken during the secret Capri mission By Invitation Only and is missable.",
-    "detail": null,
+    "text": "A promotional post for an outside weapons wiki says the CPD Moreland 850 is tied to the mission By Invitation Only and can be missed; it gives no test, and no player confirms it.",
+    "detail": "The post and the wiki it promotes are one source. Space4Games places the shotgun in crooked police officers' property in Capri without naming a mission. A commenter under the post could not trigger the Capri police mission.",
     "kind": "warning",
-    "status": "anecdotal",
+    "status": "lead",
     "spoiler": 1,
     "chapter_from": null,
     "chapter_to": null,
@@ -7226,7 +7255,9 @@
       {
         "url": "https://www.reddit.com/r/GTAGameIntel/comments/1yc38fc/gta_6_has_unique_weapons_you_can_permanently_miss/",
         "stance": "supports",
-        "access": "relay"
+        "access": "relay",
+        "basis": "assertion",
+        "note": "Promotional post for the GTAGameIntel weapons catalogue; no testing claimed, nobody credited (relay 18, X1)."
       },
       {
         "url": "https://chatgpt.com/c/6b141f3b-28a8-83ec-8e3f-3dc6f13a3601",
@@ -7245,20 +7276,26 @@
         "stance": "mentions",
         "access": "relay",
         "note": "A second promotional post (2 Dec) repeats it; no player test."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that checked the post (X1)."
       }
     ],
     "first_seen": "2026-12-03",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "community.petes-kz59-chapter4",
-    "text": "Pete's KZ-59 is a Jason-only Chapter 4 collectible linked to Pilot Pete at Sundown Private Airfield, reportedly missable.",
-    "detail": null,
+    "text": "Pete's KZ-59 is tied to Pilot Pete at Sundown Private Airfield in Chapter 4, as Jason; a promotional post says it can be missed, and no player confirms it.",
+    "detail": "The same promotional post as the CPD Moreland 850's note; it claims no testing. The guides we read place the gun but do not call it missable.",
     "kind": "warning",
-    "status": "anecdotal",
+    "status": "lead",
     "spoiler": 1,
     "chapter_from": 4,
     "chapter_to": 4,
@@ -7278,7 +7315,9 @@
       {
         "url": "https://www.reddit.com/r/GTAGameIntel/comments/1yc38fc/gta_6_has_unique_weapons_you_can_permanently_miss/",
         "stance": "supports",
-        "access": "relay"
+        "access": "relay",
+        "basis": "assertion",
+        "note": "Promotional post for the GTAGameIntel weapons catalogue; no testing claimed (relay 18, X1)."
       },
       {
         "url": "https://chatgpt.com/c/6b141f3b-28a8-83ec-8e3f-3dc6f13a3601",
@@ -7315,10 +7354,16 @@
         "stance": "mentions",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that checked the post (X1)."
       }
     ],
     "first_seen": "2026-12-03",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7612,7 +7657,8 @@
     "tags": [
       "vehicles",
       "bug",
-      "workaround"
+      "workaround",
+      "symptom-other"
     ],
     "entities": [
       "app:rydeme",
@@ -7987,7 +8033,8 @@
     "tags": [
       "vehicles",
       "bug",
-      "registration"
+      "registration",
+      "symptom-vanished"
     ],
     "entities": [],
     "sources": [
@@ -8010,7 +8057,7 @@
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -8145,7 +8192,7 @@
     "text": "Tourist Trap is the Chapter 1 point of no return; keep a manual save after Recalibration and before it.",
     "detail": null,
     "kind": "warning",
-    "status": "anecdotal",
+    "status": "disputed",
     "spoiler": 1,
     "chapter_from": 1,
     "chapter_to": 1,
@@ -8192,9 +8239,9 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.ch1-lock-in-start",
     "impact": 3
   },
   {
@@ -8215,7 +8262,9 @@
       "saves",
       "mission-replay"
     ],
-    "entities": [],
+    "entities": [
+      "system:mission-checkpoints"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0ide1/how_do_you_100_if_theres_missables_and_you_cant/",
@@ -9311,7 +9360,7 @@
   {
     "id": "community.ch3-character-switch-softlock",
     "text": "In Chapter 3, after Missing Persons (Missing Tourists in the patch notes), some players got stuck as Lucia when the next mission needed Jason.",
-    "detail": "At least five players confirmed; loading an earlier save helped one. The 30 Nov update lists a fix.",
+    "detail": "Title Update 930.087.001 (30 Nov) lists a fix. It freed some saves; others were still stuck on 2 Dec.\nWhat helped some: a console restart (on Xbox, with Quick Resume off), sometimes with the story calls coming through after it; loading a save from before the last warehouse meeting and redoing it.\nWhat did not help: clearing the cache, rebuilding the PS5 database.",
     "kind": "bug",
     "status": "anecdotal",
     "spoiler": 1,
@@ -9324,10 +9373,12 @@
     "tags": [
       "bug",
       "softlock",
-      "patch"
+      "patch",
+      "symptom-wont-start"
     ],
     "entities": [
-      "mission:missing-tourists"
+      "mission:missing-tourists",
+      "mission:ch2-gellhorn-warehouse-return"
     ],
     "sources": [
       {
@@ -9345,10 +9396,38 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1yandh2/game_still_softlocked_after_nov_30th_update/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Still stuck after the 30 Nov update; cache, database rebuild and an older save did not help."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y99e90/chapter_3_softlock_fixed/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Fixed by the update for the poster, not for a commenter."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2j55q/warning_you_can_softlock_your_game_at_chapter_3/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Comments: a restart plus calls, or an older save, restored switching; one still stuck after the patch."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
     "version": "01.002.002",
     "dispute": null,
     "impact": 3
@@ -9368,7 +9447,8 @@
     ],
     "tags": [
       "bug",
-      "softlock"
+      "softlock",
+      "symptom-stuck-in-place"
     ],
     "entities": [
       "mission:meet-the-heders"
@@ -9387,7 +9467,7 @@
       }
     ],
     "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -9407,7 +9487,8 @@
     ],
     "tags": [
       "bug",
-      "softlock"
+      "softlock",
+      "symptom-wont-start"
     ],
     "entities": [
       "mission:making-gainz",
@@ -9427,7 +9508,7 @@
       }
     ],
     "first_seen": "2026-12-02",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "dispute": null,
     "impact": 3
@@ -9448,10 +9529,12 @@
     "tags": [
       "bug",
       "crash",
-      "saves"
+      "saves",
+      "symptom-crash-save"
     ],
     "entities": [
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "system:save-game"
     ],
     "sources": [
       {
@@ -9482,7 +9565,7 @@
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -9502,7 +9585,8 @@
     ],
     "tags": [
       "bug",
-      "vehicles"
+      "vehicles",
+      "symptom-vanished"
     ],
     "entities": [
       "mission:company-cars"
@@ -9521,7 +9605,7 @@
       }
     ],
     "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "dispute": null,
     "impact": 2
@@ -9543,7 +9627,8 @@
     "tags": [
       "bug",
       "graphics",
-      "patch"
+      "patch",
+      "symptom-other"
     ],
     "entities": [],
     "sources": [
@@ -9575,7 +9660,7 @@
       }
     ],
     "first_seen": "2026-12-03",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "dispute": null,
     "impact": 2
@@ -9664,10 +9749,12 @@
     "tags": [
       "bug",
       "weather",
-      "patch"
+      "patch",
+      "symptom-other"
     ],
     "entities": [
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "system:time-of-day"
     ],
     "sources": [
       {
@@ -9695,7 +9782,7 @@
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "dispute": null,
     "impact": 2
@@ -9752,7 +9839,8 @@
     "tags": [
       "bug",
       "garages",
-      "workaround"
+      "workaround",
+      "symptom-vanished"
     ],
     "entities": [],
     "sources": [
@@ -9774,7 +9862,7 @@
       }
     ],
     "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -9986,10 +10074,13 @@
     ],
     "tags": [
       "saves",
-      "softlock"
+      "softlock",
+      "symptom-wont-start",
+      "workaround"
     ],
     "entities": [
-      "term:progress-blocker"
+      "term:progress-blocker",
+      "system:save-game"
     ],
     "sources": [
       {
@@ -10301,7 +10392,9 @@
       "point-of-no-return",
       "pacing"
     ],
-    "entities": [],
+    "entities": [
+      "location:y-hotel"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9b3gd/about_end_of_chapter_4_and_start_of_chapter_5/",
@@ -11690,7 +11783,8 @@
     ],
     "tags": [
       "robberies",
-      "illegal-operations"
+      "illegal-operations",
+      "symptom-money"
     ],
     "entities": [
       "location:casa-guardia",
@@ -11946,7 +12040,8 @@
     "tags": [
       "robberies",
       "vehicles",
-      "bugs"
+      "bugs",
+      "symptom-vanished"
     ],
     "entities": [
       "patch:title-update-930-087-001",
@@ -12311,7 +12406,8 @@
     ],
     "tags": [
       "weapons",
-      "unique-weapons"
+      "unique-weapons",
+      "symptom-other"
     ],
     "entities": [
       "term:unique-variant",
@@ -12368,7 +12464,8 @@
     "entities": [
       "weapon:dwnplys-k17",
       "mission:headliners",
-      "term:unique-variant"
+      "term:unique-variant",
+      "character:ch3-rival-rapper"
     ],
     "sources": [
       {
@@ -12412,7 +12509,9 @@
     "entities": [
       "weapon:furry-dw-9",
       "activity:random-events",
-      "region:vice-city"
+      "region:vice-city",
+      "region:crosstown",
+      "region:starfish-island"
     ],
     "sources": [
       {
@@ -12523,7 +12622,8 @@
       "weapon:hunters-laird-350",
       "activity:random-events",
       "region:hamlet",
-      "region:ambrosia"
+      "region:ambrosia",
+      "region:kelly-county"
     ],
     "sources": [
       {
@@ -12652,7 +12752,8 @@
       "unique-weapons"
     ],
     "entities": [
-      "weapon:gutterball-moreland-850"
+      "weapon:gutterball-moreland-850",
+      "location:kingpin-bowling"
     ],
     "sources": [
       {
@@ -12819,7 +12920,8 @@
     ],
     "tags": [
       "weapons",
-      "unique-weapons"
+      "unique-weapons",
+      "symptom-vanished"
     ],
     "entities": [
       "term:unique-variant",
@@ -12827,7 +12929,9 @@
       "weapon:gutterball-moreland-850",
       "weapon:furry-dw-9",
       "term:ultimate-edition",
-      "system:loadout"
+      "system:loadout",
+      "location:kingpin-bowling",
+      "weapon:donnies-hl-38"
     ],
     "sources": [
       {
@@ -13159,7 +13263,8 @@
       "completion"
     ],
     "entities": [
-      "activity:store-robbery"
+      "activity:store-robbery",
+      "system:progress-database"
     ],
     "sources": [
       {
@@ -13197,7 +13302,8 @@
     ],
     "tags": [
       "robberies",
-      "stick-ups"
+      "stick-ups",
+      "symptom-money"
     ],
     "entities": [
       "activity:store-robbery",
@@ -13244,7 +13350,9 @@
     ],
     "entities": [
       "activity:large-bank-vaults",
-      "character:yasmani"
+      "character:yasmani",
+      "region:vice-beach",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -13334,12 +13442,14 @@
     "tags": [
       "robberies",
       "weapons",
-      "bugs"
+      "bugs",
+      "symptom-other"
     ],
     "entities": [
       "weapon:gutterball-moreland-850",
       "location:kingpin-bowling",
-      "term:weapon-locker"
+      "term:weapon-locker",
+      "mission:checking-out"
     ],
     "sources": [
       {
@@ -13434,7 +13544,9 @@
       "smash-n-grab"
     ],
     "entities": [
-      "activity:smash-n-grab"
+      "activity:smash-n-grab",
+      "activity:jewelry-jobs",
+      "mission:yasmanis-jewelry-jobs"
     ],
     "sources": [
       {
@@ -13464,6 +13576,1172 @@
       }
     ],
     "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.jasons-house-after-ch1",
+    "text": "Players report you can go back to Jason's house after Chapter 1 and still take the family photographs and the separate $5,000 fund; one found money they had deposited there gone.",
+    "detail": "One comment puts the visit at about Chapter 3. Whether you can still save, sleep or change there is not said. The money lost is the Chapter 1 checking balance, which other players also report gone.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 2,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "properties",
+      "safehouses",
+      "money"
+    ],
+    "entities": [
+      "location:jasons-house",
+      "item:rainy-day-fund"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y2raei/make_sure_to_go_back_to_jasons_house_after/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (22 Nov, +1,751): took the photographs and the $5,000 fund; had left no money of their own to test."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3xla2/going_back_to_the_chapter_1_safehouse/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (23 Nov): took the photographs and about $5,000; money deposited in Chapter 1 was gone."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.bayside-apartment-after-ch3",
+    "text": "One player reports you cannot get back into the Bayside apartment once Chapter 3 is over, but the Del Rio Boulevard Garage and Vanessa's Growler could still be had in Chapters 4 and 5 with the laptop code.",
+    "detail": "Single voice. The code has to be taken from the laptop while the apartment is still open. No other item at the apartment was named as lost.",
+    "kind": "mechanic",
+    "status": "lead",
+    "spoiler": 2,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "properties",
+      "safehouses",
+      "garages"
+    ],
+    "entities": [
+      "location:bayside-apartment",
+      "location:del-rio-boulevard-garage",
+      "vehicle:vanessas-pink-growler"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7alu8/why_isnt_vanessas_garage_coming_up/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 4 Dec comment (+1), claimed first-hand, on the latest patch."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.del-rio-garage-after-growler-sold",
+    "text": "One player found the Del Rio Boulevard Garage still opened but stopped taking vehicles after they sold Vanessa's Growler.",
+    "detail": "Single voice. If you want the slot, keep the car.",
+    "kind": "bug",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "properties",
+      "garages",
+      "bug",
+      "symptom-other"
+    ],
+    "entities": [
+      "location:del-rio-boulevard-garage",
+      "vehicle:vanessas-pink-growler"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7alu8/why_isnt_vanessas_garage_coming_up/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The thread's poster."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.max-vehicles-27-estimate",
+    "text": "One player has 24 vehicles registered and puts the most cars you can own at 27: 25 with the Ultimate Edition and GTA+ garages, plus one each for McClane and the street-art garage.",
+    "detail": "The 27 is an estimate, not a full inventory: the commenter had missed the 1010 Cheetah garage. Earlier comments in the thread gave 21 and 22.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "garages",
+      "vehicles"
+    ],
+    "entities": [
+      "system:vehicle-registration",
+      "location:mcclane-garage",
+      "location:diablo-roofing"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y7euna/is_there_a_way_to_get_more_car_storage/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Comments: 21 (28 Nov), 22 (30 Nov), then 24 registered first-hand (3 Dec) with the estimate raised from 25 to 27."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.max-vehicle-slots",
+    "impact": 1
+  },
+  {
+    "id": "community.mcclane-garage-shut-in-ch5",
+    "text": "One player found McClane Garage still shut in Chapter 5, with no way to buy or open it; others count it among the garages had after the story.",
+    "detail": "Single first-hand voice. It agrees with KeenGamer (after Chapter 5) rather than PowerPyx (Chapter 2). No thread on whether it is the garage where Brian's 1922 turns up.",
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 5,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "properties",
+      "garages"
+    ],
+    "entities": [
+      "location:mcclane-garage"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7bgzh/unknown_garages/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The poster, in a comment, first-hand; the poster's update (source not given) says it opens after the story."
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y7euna/is_there_a_way_to_get_more_car_storage/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A commenter counts McClane as one slot, had after the story."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.store-n-bolt-missing",
+    "text": "If Store n' Bolt is missing from the real-estate app, players report two ways it appeared: handing Halifax the outstanding statue in Chapter 3, or scanning the garage's sale sign with WAiNK.",
+    "detail": "Two single voices, one for each way. The statue hand-over is part of Halifax's antiques jobs.",
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "properties",
+      "garages"
+    ],
+    "entities": [
+      "location:store-n-bolt",
+      "activity:halifax-follow-ups",
+      "app:waink",
+      "app:vice-city-real-estate"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4urve/missing_one_garage_to_purchase/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 28 Nov first-hand comment: it unlocked with its achievement after the statue handover."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y67x41/has_anyone_had_trouble_buying_the_store_n_bolt/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 28 Nov comment, claimed first-hand: the listing appeared after the sale-sign scan."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1yc51to/store_n_bolt_garage_not_available/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One comment ties it to the statue job from something read elsewhere; another says it is in the app from Chapter 2, untested."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.ahol-all-scans-diablo-roofing",
+    "text": "One player who scanned all 112 Ahol street-art pieces got the Diablo Roofing garage free, with a customised Dinka '85 Blista inside; it took about two hours with an interactive map.",
+    "detail": "Bears on the 112 or 113 count: 112 was enough for this player. It also agrees with PowerPyx on the reward.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "properties",
+      "garages",
+      "collectibles"
+    ],
+    "entities": [
+      "location:diablo-roofing",
+      "collectible-set:ahol-street-art"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9u0yg/ahol_street_art/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (1 Dec). Other threads repeating it cite an AI overview and are not counted."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.ahol-street-art-count",
+    "impact": 1
+  },
+  {
+    "id": "community.garages-missing-until-restart",
+    "text": "Owned garages can drop out of the map and the real-estate app, or show as unavailable, for a while; players got them back by reloading a save or restarting the game or console, and the cars inside were still there.",
+    "detail": "Scooter Bros delivery to the garage showed as unavailable meanwhile. A display fault, not lost ownership: none of the players lost a garage for good. Save first, then restart.",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "properties",
+      "garages",
+      "bug",
+      "symptom-vanished"
+    ],
+    "entities": [
+      "app:vice-city-real-estate",
+      "app:scooter-bros",
+      "location:shore-court-garage"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y266rn/gta_garage_disappeared/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "21 Nov (+9), with 22 Nov comments: listings and owned counts came back after a restart or reload."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4nk6f/shore_court_garage_not_showing_up_on_the_map/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Two players: on entering Chapter 4 the pre-order garage's marker went, the car stayed inside and Scooter Bros delivery was unavailable."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7alu8/why_isnt_vanessas_garage_coming_up/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 28 Nov comment, PS5: an owner of 14 garages saw only the eight bought in the app until saving and restarting the console."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.fence-tutorial-names-donnie",
+    "text": "One player saw a tutorial message use Donnie's name while showing Dunk's property, which may explain guides that mix up the two fences.",
+    "detail": null,
+    "kind": "bug",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "properties",
+      "fences",
+      "bug",
+      "symptom-other"
+    ],
+    "entities": [
+      "character:donnie",
+      "character:dunk",
+      "location:dunks-fence",
+      "location:donnies-trailer-fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yapj0k/why_did_my_companion_sell_to_dunk_over_tyrone/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 2 Dec first-hand comment, from two patches before; whether it is fixed is unknown."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-02",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.partner-fence-pays-less",
+    "text": "Sending your partner to fence a bag can pay far less than selling it yourself, because the partner may pick a worse fence; one player got about $20,000 for loot worth about $100,000.",
+    "detail": "Whether the loss is the fence the partner picks or a separate cut is not separated. For big hauls, drive the bag over yourself.",
+    "kind": "warning",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "fences",
+      "money"
+    ],
+    "entities": [
+      "gear:stash-bag",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y7asz6/when_you_send_partners_to_fence_loot_they_should/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (28 Nov, +540): Lucia took it to Dunk, not Yasmani; a comment (+24) says both leads kept using Tyrone."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yb8mw6/fencing_loot/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, Chapter 3: less than selling in person."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.partner-fence-waypoint",
+    "text": "To make your partner sell at the right fence, set that fence as a waypoint before sending them; one player tested it and it worked, but not for another.",
+    "detail": null,
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "fences"
+    ],
+    "entities": [
+      "gear:stash-bag",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y50zh0/psa_you_can_send_your_partner_to_fence_loot_for/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 26 Nov comment; a 6 Dec comment (+1) tested it and it worked; another player's attempt did not."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.garage-pickup-fee-20",
+    "text": "One player says garage pick-up of loot opens once a fence trusts you from earlier sales, and takes a 20% fee; another says the garage drop boxes come in Chapter 3.",
+    "detail": "Nothing relayed supports 'right after meeting Yasmani' or 'after two Payday Loans jobs'. One comment, not a test, ties the garage stash box to the jewelry jobs.",
+    "kind": "mechanic",
+    "status": "disputed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "properties",
+      "fences",
+      "money"
+    ],
+    "entities": [
+      "character:yasmani",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y8ctc3/not_many_fences_in_the_game/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "29 Nov comments: the trust and 20% fee, part first-hand, the commenter had Tyrone's; another (+2) says Chapter 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y98pbi/how_does_the_chapter_3_fence_system_work_with/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "First-hand, late Chapter 3: collection from the character in person, apart from garage pick-up, at reduced proceeds."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.garage-pickup-unlock",
+    "impact": 1
+  },
+  {
+    "id": "community.dunk-payments-late",
+    "text": "Some players report Dunk not paying for a fenced bag, or paying late, even with room in their account.",
+    "detail": "Check your checking room first: a $40,000 payment was held back for one player whose account had only $20,000 of room, which is the account limit, not the fence.",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "properties",
+      "fences",
+      "money",
+      "bug",
+      "symptom-money"
+    ],
+    "entities": [
+      "character:dunk",
+      "location:dunks-fence",
+      "term:pending-payment"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yd69fp/question_dunk_didnt_buck_for_this_job_is_this/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Comments of 5 Dec, beside one player whose payment was held by the account limit."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.wyman-car-hunt-faults-persist",
+    "text": "Wyman's car hunt still breaks for some Ultimate Edition players as of 6 December: a ready message or BuckMe payment request never comes, at different chapters, and the 30 November update fixed it only for some.",
+    "detail": "What players report:\nNo payment request after the wreck scans, or no ready message after paying.\nWyman skipping the Riata.\nWhat helped some: a full close of the game and a console restart (the request came within five minutes for one Chapter 4 player); the 30 Nov update brought back a missing wreck for one player, and rescanning fixed another.\nWhat did not help: sleeping, switching characters, clearing the cache, an older save.\nOne owner finished the hunt after the story, so a late start is not always fatal.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "wyman",
+      "bug",
+      "ultimate-edition",
+      "car-hunt"
+    ],
+    "entities": [
+      "character:wyman",
+      "collectible-set:wymans-cars",
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6dts8/wayman_ultimate_edition_missions_bugged/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Late Chapter 4, PS5: no BuckMe request after the scans; comments to 6 Dec."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yde7mz/wyman_not_responding/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "After the story: requests still missing on 5 Dec."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1ydltai/they_need_to_fix_the_wyman_bug_asap/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Waited about an in-game month for the Transgressor's ready message."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1yavul4/wyman_wont_call/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "All three Riata parts in Chapter 4, no request; another car worked."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yayh81/wyman_car_glitched_out/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Two players had Wyman skip the Riata."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3hvxd/how_to_trigger_the_wyman_classic_cars_quest/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Buggy collected in Chapter 4, no messages followed."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.ue-buggy-and-paradise-garage-together",
+    "text": "On one PS5 Ultimate Edition save, finishing Daily Driver in Chapter 2 brought Wyman's message and opened the Dominator Buggy and the Paradise Garage at the same time.",
+    "detail": "It ties the two unlocks together but does not say whether the Buggy waits at the Paradise Garage itself; that is still the open question in dispute.dominator-buggy-garage.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "wyman",
+      "ultimate-edition",
+      "garages"
+    ],
+    "entities": [
+      "vehicle:wymans-67-dominator-buggy",
+      "location:paradise-garage",
+      "mission:daily-driver",
+      "term:ultimate-edition",
+      "character:wyman"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1rsxs/wyman_hasnt_texted/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, 24 Nov comment, PS5, Ultimate Edition."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.wish-list-sales-not-counted",
+    "text": "Some players report cars they meant for Randy's Wish List being bought as ordinary sales, without the list's counter going down.",
+    "detail": "No figures were given. Check the Wish List under Map > Robberies before delivering, and look for the Wish List prompt at the drop-off.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "wish-list",
+      "bug",
+      "randy"
+    ],
+    "entities": [
+      "activity:randy-wish-list",
+      "character:randy"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y82hyu/randys_car_list_glitching/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, 29 Nov: the counter did not move."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-29",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.luxury-watch-tally-34-on-screen",
+    "text": "Players' screens count luxury watches out of 34: one saw 34 to collect at a pickup, and two collectors stood at 33 of 34.",
+    "detail": "Bears on the 34 or 37 count: no relayed player reports a total other than 34. Whether the watches that are robbery valuables (Kingpin Bowling, Watson Bay Safehouse) are among the 34 is not said.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "collectibles"
+    ],
+    "entities": [
+      "collectible-set:luxury-watches"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2j7x3/luxury_watches/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: the game showed 34 to collect (22 Nov)."
+      },
+      {
+        "url": "https://www.reddit.com/r/Watches/comments/1y5a1w7/discuss_current_watches_found_in_gta_vi/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Two first-hand comments at 33 of 34 (29 and 30 Nov)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.luxury-watch-count",
+    "impact": 2
+  },
+  {
+    "id": "community.ark-royal-quantum-often-last-watch",
+    "text": "Two collectors stuck at 33 of 34 luxury watches were both missing the red B&G Ark Royal Quantum and could not make it appear; one had searched near Dolphin Drive in Key Lento.",
+    "detail": "The guides we read list two: one is a key valuable in the Watson Bay Safehouse robbery, by the monitors; a variant is in Vice-Dale County. Which of them is the red one is not said. Dolphin Drive is one player's guess, not a find.",
+    "action": "If the B&G Ark Royal Quantum is your last watch, check the Watson Bay Safehouse robbery: our guides put one by its monitors.",
+    "action_spoiler": 0,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "collectibles"
+    ],
+    "entities": [
+      "collectible-set:luxury-watches",
+      "collectible:bg-ark-royal-quantum",
+      "region:key-lento"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/Watches/comments/1y5a1w7/discuss_current_watches_found_in_gta_vi/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Two first-hand comments (29 and 30 Nov); the Key Lento search is one of them (30 Nov, +1)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.watch-on-list-not-in-wardrobe",
+    "text": "One player's Gold Crowex, taken at a gang site in Little Cuba, counted on the watch collection but was missing from the wardrobe; a commenter says watches belong to the character who picked them up.",
+    "detail": "Single voice. It also shows a robbery-site watch counting toward the collection, for this player at least.",
+    "action": "Check the other protagonist's wardrobe before reporting a watch as lost.",
+    "action_spoiler": 0,
+    "kind": "bug",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "collectibles",
+      "symptom-vanished"
+    ],
+    "entities": [
+      "collectible-set:luxury-watches",
+      "region:little-cuba"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1ydmwat/luxury_watch_not_saving_to_wardrobe_crowex/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (5 Dec, +3); the other-character idea is a commenter's suggestion (+4), not a test."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.watch-lost-on-death",
+    "text": "One player lost a luxury watch by dying just after picking it up, and it had not come back days later.",
+    "detail": "Single voice. Nobody reports whether reloading an earlier save brings the watch back.",
+    "kind": "bug",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "collectibles",
+      "symptom-vanished"
+    ],
+    "entities": [
+      "collectible-set:luxury-watches"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2j7x3/luxury_watches/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand comments of 24 and 28 Nov (+1 each)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.underwater-treasures-challenge-not-unlocking",
+    "text": "Three players say the Underwater Treasures challenge did not unlock after 51 of Kenton's treasure items and 41 Gold Doubloons; whether that is a fault or the challenge counts only one kind is not settled.",
+    "detail": "The challenge asks for 85 underwater treasures. 51 and 41 make 92, so if both kinds counted it should have unlocked. Nobody reports what finally made it tick, or whether the 30 November update touched it.",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "collectibles",
+      "challenges",
+      "symptom-other"
+    ],
+    "entities": [
+      "collectible-set:doubloons",
+      "collectible-set:kenton-sets"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yc45hw/underwater_treasures_challenge/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The poster (3 Dec) and two more players (4 and 5 Dec, +1 each)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.flamingo-two-half-bricks",
+    "text": "One player who broke about 60 cocaine flamingos usually got two half-bricks from each, sometimes one or three.",
+    "detail": "Single voice. No figure for what a half-brick fetches.",
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "optimiser"
+    ],
+    "tags": [
+      "collectibles",
+      "money"
+    ],
+    "entities": [
+      "collectible-set:cocaine-flamingos"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1ye5yuv/gta_6s_pink_lawn_flamingos_can_hide_cocaine/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand comment (6 Dec, +1)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-06",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.flamingo-loot-best-fence",
+    "text": "One player says Tyrone pays more than other fences for the drugs from cocaine flamingos; no sums are given.",
+    "detail": "Single voice. Tyrone is already recorded as the best rate for narcotics; this adds nothing measured for flamingo packages.",
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "collectibles",
+      "money",
+      "fences"
+    ],
+    "entities": [
+      "collectible-set:cocaine-flamingos",
+      "character:tyrone"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yd2nyv/only_found_about_these_now/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "assertion",
+        "note": "The poster (4 Dec, +6); no amounts."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.tallaloko-card-quest-gated",
+    "text": "A collectible card in a building in Tallaloko is not missable: players who have it say the building opens through an easter-egg quest, which one player had not found even after the story.",
+    "detail": "The thread names neither the card nor the quest. Besides the Starlet Motel's, no card was reported lost to a chapter.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "collectibles",
+      "missables"
+    ],
+    "entities": [
+      "region:tallaloko",
+      "collectible-set:collectible-cards"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/Trophies/comments/1y71unl/gta6_collector_card_missing/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Several commenters had the card and give the quest as the way in."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-07",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,

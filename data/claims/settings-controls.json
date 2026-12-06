@@ -4,7 +4,7 @@
     "text": "Settings are split into Control Scheme, Controller, Gameplay, Display, UI, Camera, Audio and Account tabs, with Restore Default and Restore All at the bottom.",
     "detail": "Both sources are tier 4; tab names are consistent with the menu paths in Beebom, GTABase and Red Bull.",
     "kind": "fact",
-    "status": "anecdotal",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -31,10 +31,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Dumps every tab with the same names."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rockstar names the same eight tabs and both restore buttons."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -200,7 +206,8 @@
     ],
     "tags": [
       "patch",
-      "accessibility"
+      "accessibility",
+      "symptom-other"
     ],
     "entities": [
       "setting:reduced-vehicle-damage",
@@ -221,7 +228,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "patched_by": [
       {
@@ -1606,7 +1613,8 @@
     "tags": [
       "controller",
       "deadzone",
-      "driving"
+      "driving",
+      "symptom-other"
     ],
     "entities": [
       "setting:right-stick-deadzone",
@@ -1627,7 +1635,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2119,7 +2127,8 @@
     "tags": [
       "performance",
       "patch",
-      "quick-resume"
+      "quick-resume",
+      "symptom-other"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -2139,7 +2148,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "patched_by": [
       {
@@ -2340,7 +2349,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2789,7 +2798,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3159,7 +3168,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "patched_by": [
       {
@@ -3199,7 +3208,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "dispute": null,
     "impact": 1
@@ -3436,7 +3445,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3456,7 +3465,8 @@
     ],
     "tags": [
       "camera",
-      "patch"
+      "patch",
+      "symptom-other"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -3476,7 +3486,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "patched_by": [
       {
@@ -3539,7 +3549,7 @@
     "text": "Double-tapping Triangle (Y) at a boat's helm lets you leave the controls while the boat holds a straight course.",
     "detail": null,
     "kind": "hidden-feature",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -3561,10 +3571,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Keep boat moving."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read in a browser tab 2026-12-07: a double tap leaves the helm and the boat keeps sailing straight."
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4997,7 +5013,8 @@
       "audio"
     ],
     "entities": [
-      "setting:screen-narration"
+      "setting:screen-narration",
+      "system:cutscenes"
     ],
     "sources": [
       {
@@ -5222,6 +5239,715 @@
     ],
     "first_seen": "2026-11-23",
     "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.restore-defaults-how",
+    "text": "To put settings back, open the Pause Menu, choose Settings and use Restore Default or Restore All at the bottom of the screen.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "menus"
+    ],
+    "entities": [
+      "setting:restore-defaults"
+    ],
+    "sources": [
+      {
+        "url": "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+        "stance": "supports",
+        "access": "read",
+        "note": "Names both buttons at the bottom of the Settings screen for undoing changes."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.updates-no-settings-change-listed",
+    "text": "Neither the 23 November launch update nor Title Update 930.087.001 lists any change to settings; no guide read reports an update resetting them or settings not saving.",
+    "detail": "If something feels different after an update, open Pause > Settings and check the tab it lives on.\nPlayers' reports of settings resetting are being asked for; none is recorded yet.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "menus",
+      "patches"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001",
+      "setting:restore-defaults"
+    ],
+    "sources": [
+      {
+        "url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "Seven fixes, none to settings."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read in full 2026-12-07: no settings item; one HDR item concerns audio indicators."
+      },
+      {
+        "url": "https://dexerto.com/gta/gta-6-players-say-simple-ps5-settings-trick-fixes-graphics-downgrade-after-first-patch-3431987",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Players' reports after the 23 November patch and their console workaround; says nothing of settings being reset; no comment from Rockstar."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.ps5-look-after-first-patch",
+    "text": "Some PS5 players said the game looked worse after the 23 November patch; a reported workaround is HDR off and 1080p on the console, restart, then switch both back.",
+    "detail": "Close the game fully.\nIn the console's settings turn HDR off and set 1080p.\nRestart the console.\nTurn HDR back on and restore the resolution, then start the game.\nPlayers are split: some saw no change, and Rockstar had not commented by 29 November.",
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "display",
+      "patches"
+    ],
+    "entities": [
+      "setting:brightness-calibration"
+    ],
+    "sources": [
+      {
+        "url": "https://dexerto.com/gta/gta-6-players-say-simple-ps5-settings-trick-fixes-graphics-downgrade-after-first-patch-3431987",
+        "stance": "supports",
+        "access": "read",
+        "note": "Players' reports after the 23 November patch and their console workaround; says nothing of settings being reset; no comment from Rockstar."
+      }
+    ],
+    "first_seen": "2026-11-29",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.subtitles-reset-not-documented",
+    "text": "No patch note or guide read records subtitles switching off by themselves; check the Subtitles option under Settings > UI > Subtitles & Captions.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "subtitles",
+      "accessibility"
+    ],
+    "entities": [
+      "setting:subtitles"
+    ],
+    "sources": [
+      {
+        "url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "No subtitle item."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read in full 2026-12-07: no subtitle item."
+      },
+      {
+        "url": "https://nerdschalk.com/grand-theft-auto-vi-ui-settings/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Shows Subtitles with three options, Mission Only among them."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Places Subtitles & Captions in the UI tab."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.hdr-sliders-and-defaults",
+    "text": "HDR is set by three sliders, Max Brightness, Black Levels and Paper White (600, 50 and 50 by default); the game ignores the console's own HDR calibration.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "display",
+      "hdr"
+    ],
+    "entities": [
+      "setting:brightness-calibration"
+    ],
+    "sources": [
+      {
+        "url": "https://www.hdtvtest.co.uk/news/is-gta-6-hdr-looking-flat-here-s-the-quick-fix",
+        "stance": "supports",
+        "access": "read",
+        "note": "Vincent Teoh's measurements: the game ignores console HDR calibration; slider behaviour; a baseline for 1,000-nit displays."
+      },
+      {
+        "url": "https://www.hdtvtest.co.uk/news/gta-6-in-hdr-appears-too-dark-but-is-it-broken-or-not",
+        "stance": "supports",
+        "access": "read",
+        "note": "HDR against SDR side by side: the darkness is the game's own exposure, not broken HDR; defaults 600/50/50."
+      },
+      {
+        "url": "https://wccftech.com/grand-theft-auto-vi-hdr-calibration-broken-hdtvtest-vincent-teoh/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Reports the same test; it adds no measurement of its own."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.hdr-baseline-1000-nit",
+    "text": "For a TV of 1,000 nits or more, HDTVTest suggests Max Brightness 2,000, Black Levels about 20 and Paper White 35, then fine-tuning in play.",
+    "detail": "Turn the room lights off first.\nSet Max Brightness to 2,000: at 1,000 the in-game sun only reaches about 600 nits.\nSet Black Levels to 0, then raise it until the checkerboard just shows (about 20 on HDTVTest's monitor).\nSet Paper White to 35: the default 50 makes menus and fades too bright and flattens the picture.\nBelow 50 Paper White also lowers peak brightness and makes Black Levels lift the blacks, so adjust them together.\nCheck cutscenes, menus and bright skies, and fine-tune for your own TV.",
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "display",
+      "hdr"
+    ],
+    "entities": [
+      "setting:brightness-calibration"
+    ],
+    "sources": [
+      {
+        "url": "https://www.hdtvtest.co.uk/news/is-gta-6-hdr-looking-flat-here-s-the-quick-fix",
+        "stance": "supports",
+        "access": "read",
+        "note": "Vincent Teoh's measurements: the game ignores console HDR calibration; slider behaviour; a baseline for 1,000-nit displays."
+      },
+      {
+        "url": "https://www.hdtvtest.co.uk/news/gta-6-in-hdr-appears-too-dark-but-is-it-broken-or-not",
+        "stance": "supports",
+        "access": "read",
+        "note": "HDR against SDR side by side: the darkness is the game's own exposure, not broken HDR; defaults 600/50/50."
+      },
+      {
+        "url": "https://wccftech.com/grand-theft-auto-vi-hdr-calibration-broken-hdtvtest-vincent-teoh/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Reports the same baseline from the same test."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.hdr-dark-is-by-design",
+    "text": "HDTVTest found the darkness is not broken HDR: SDR looks the same side by side, and an in-game exposure effect darkens some scenes.",
+    "detail": "Also check that the console and TV agree on RGB range (Limited or Full): a mismatch crushes blacks.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "curious"
+    ],
+    "tags": [
+      "display",
+      "hdr"
+    ],
+    "entities": [
+      "setting:brightness-calibration"
+    ],
+    "sources": [
+      {
+        "url": "https://www.hdtvtest.co.uk/news/gta-6-in-hdr-appears-too-dark-but-is-it-broken-or-not",
+        "stance": "supports",
+        "access": "read",
+        "note": "HDR against SDR side by side: the darkness is the game's own exposure, not broken HDR; defaults 600/50/50."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.dialogue-over-music",
+    "text": "Audio > Volume has separate sliders for Master, SFX, UI, Dialogue, Music and Media; if voices are too quiet over the music, raise Dialogue and lower Music.",
+    "detail": "No source lists a dialogue boost or dynamic-range option.\nThe Setup section holds Mono Audio, Tinnitus Reduction, Controller Speaker, GPS Voice, Mute Licensed Music and Vehicle Radio.",
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "audio"
+    ],
+    "entities": [
+      "setting:volume-sliders"
+    ],
+    "sources": [
+      {
+        "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+        "stance": "supports",
+        "access": "read",
+        "note": "Volume can be adjusted per sound category, such as SFX, UI and dialogue."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-best-sound-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Names the six volume bars and the Setup items; no dialogue boost."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.no-handling-setting",
+    "text": "There is no handling or driving-assist setting: nothing changes how cars handle. You can change the vehicle camera, stick deadzones, trigger resistance and the speed limiter.",
+    "detail": "Title Update 930.087.001 fixed vehicles having the wrong weight, so make sure the game is updated.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "driving"
+    ],
+    "entities": [
+      "setting:vehicle-camera-follow",
+      "setting:left-stick-deadzone",
+      "setting:adaptive-triggers-resistance",
+      "setting:adaptive-speed-limiter"
+    ],
+    "sources": [
+      {
+        "url": "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists every tab and section; none is for handling."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the controller, camera-follow and Auto Drive options; no handling option."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Recommends deadzone 2 and adaptive triggers and speed limiter off; no handling setting."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "Vehicle physics: fixed an issue that gave vehicles incorrect weight."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.no-single-hud-switch",
+    "text": "There is no single switch to hide the whole HUD: Rockstar describes many separate toggles. Turn the parts off one by one under Settings > UI.",
+    "detail": "Navigation: set Minimap and Compass to Off.\nHUD Notifications and Progress Notifications: switch each type off.\nReticle, Combat, Player & Vehicle Status, Prompt and Activities: each has its own toggles.\nCinematic Mode while driving is said to hide the HUD; that is not yet confirmed.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "hud",
+      "menus"
+    ],
+    "entities": [
+      "setting:minimap-and-compass",
+      "setting:hud-notifications",
+      "setting:reticle-shape"
+    ],
+    "sources": [
+      {
+        "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+        "stance": "supports",
+        "access": "read",
+        "note": "HUD visibility: many separate settings to show or hide parts of the HUD."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+        "stance": "supports",
+        "access": "read",
+        "note": "The UI tab's sections, from Navigation to Activities."
+      },
+      {
+        "url": "https://nerdschalk.com/grand-theft-auto-vi-ui-settings/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Lists the UI tab item by item; no whole-HUD switch."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "The minimap can be switched off in the HUD settings."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.swim-and-dive-buttons",
+    "text": "In water, R1 (RB) dives and Cross (A) surfaces; L3 swims faster. At the water's edge Cross (A) dives in, and holding it does a trick dive.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "controls",
+      "swimming"
+    ],
+    "entities": [
+      "control:swim-dive",
+      "control:swim-surface",
+      "control:swim-faster",
+      "control:dive-in-water"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read in a browser tab 2026-12-07: dive R1/RB, surface X/A, trick dive by holding X/A."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Swimming table: Dive R1, Surface Cross, Swim Faster L3."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-to-scuba-dive",
+        "stance": "supports",
+        "access": "read",
+        "note": "R1/RB to dive, X/A to swim up."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Hold Cross/A at the edge for a trick dive."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.oxygen-meter-and-scuba",
+    "text": "Underwater an oxygen meter shows at the top left; with scuba gear on, air should not run out (Rockstar fixed a bug that drained it). No source gives breath time or a depth limit.",
+    "detail": "How long a breath lasts without gear, and how deep you can dive, are being asked of players.",
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "swimming",
+      "scuba"
+    ],
+    "entities": [
+      "gear:scuba-gear",
+      "control:swim-dive"
+    ],
+    "sources": [
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "Gameplay fixes: running out of oxygen despite wearing scuba gear."
+      },
+      {
+        "url": "https://www.gtabase.com/side-missions/gta-6/scuba-diving",
+        "stance": "supports",
+        "access": "read",
+        "note": "Players watch an oxygen meter while diving."
+      },
+      {
+        "url": "https://beebom.com/gta-6-icons-meters-meanings-explained/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The oxygen meter sits top left and only shows underwater."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.scuba-gear-where-ch1",
+    "text": "Scuba gear is picked up at the Key Lento dive shop and from the small boat at the protagonists' pier, once the Chapter 1 diving job has started.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "swimming",
+      "scuba"
+    ],
+    "entities": [
+      "gear:scuba-gear"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-to-scuba-dive",
+        "stance": "supports",
+        "access": "read",
+        "note": "Kenton's shop and the small boat at the house pier, after the first diving mission."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.basic-controls-ps5-xbox",
+    "text": "Basic controls (Default scheme): left stick moves, L3 runs, Cross (A) jumps, L2 (LT) aims, R2 (RT) shoots, Triangle (Y) interacts, D-pad Up opens the phone.",
+    "detail": "Each line: PS5 / Xbox.\nMove and look: left and right sticks\nRun: Click L3 / Click Left Stick\nJump or climb: Cross / A\nCrouch: Circle / B\nTake cover: R1 / RB\nInteract: Triangle / Y\nAim: Hold L2 / Hold LT\nShoot: R2 / RT\nMelee: Square / X\nLoadout: Hold L1 / Hold LB\nFocus: L3 + R3 / Left Stick + Right Stick\nPhone: D-pad Up\nMap: Touch Pad / View\nPause: Options / Menu\nShow HUD and objective: D-pad Down\nDrive: accelerate R2 / RT, brake or reverse L2 / LT\nHandbrake: Cross / A\nGet in or out: Triangle / Y\nSettings > Control Scheme previews every layout; Classic moves Run back to Cross (A).",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "controls"
+    ],
+    "entities": [
+      "control:run",
+      "control:aim",
+      "control:shoot",
+      "control:phone",
+      "setting:control-scheme"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read in a browser tab 2026-12-07: the full Default layout for both consoles."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "The Default PS5 layout, table by table."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.boats-use-car-controls",
+    "text": "To drive a boat, use the car controls: left stick steers, R2 (RT) throttles, L2 (LT) brakes and reverses. Double-tap Triangle (Y) to leave the helm under way.",
+    "detail": "Hold Triangle (Y) to stop first and then step off.\nShooting a hull lets water in, and enough damage sinks the boat (KeenGamer).",
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "controls",
+      "boats"
+    ],
+    "entities": [
+      "control:accelerate",
+      "control:brake-reverse",
+      "control:leave-engine-running"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "supports",
+        "access": "read",
+        "note": "One table for cars, motorcycles and boats; a boat keeps sailing straight after the double tap."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "One table for land and water vehicles."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Boat autopilot by double tap; shot hulls take on water."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.boat-vehicle-menu-extras",
+    "text": "A boat's Vehicle Menu (hold D-pad Left) adds Underglow and Anchor; the anchor keeps the boat still while you dive.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "boats"
+    ],
+    "entities": [
+      "system:vehicle-menu"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-car-bike-boat-systems/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Boats: fewer options than cars, plus Underglow and Anchor."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1

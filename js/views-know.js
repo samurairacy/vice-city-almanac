@@ -179,7 +179,7 @@
   // Guides and checklists are graded like entries: a spoiler grade and a
   // chapter window. vis.split takes them through this neutral stand-in.
   function graded(x) {
-    return { key: x.key, type: 'guide', spoiler: x.spoiler || 0, chapter: x.chapterFrom || null, sub: {}, _of: x };
+    return VCA.ui.gradedGuide(x);
   }
 
   /* ================================================================
@@ -889,6 +889,17 @@
       body += u.empty('none', 'No game update is recorded yet.');
     }
 
+    // "The update will not install": the space the game needs, then each
+    // update's download size first among its notes (round four, judges'
+    // stuck-028: the page had neither).
+    var space = s.claims().filter(function (c) { return c.tags.indexOf('install-size') >= 0 && c.status !== 'debunked'; });
+    if (space.length) {
+      body += section(u.sectionHead('Space you need', { level: 2 }) +
+        u.claimList(space, { scope: 'patches:space', compact: true, sort: 'impact', limit: 2 }), 'Space you need');
+    }
+    function isSize(x) { var c = typeof x === 'string' ? s.claim(x) : x; return c && c.tags.indexOf('download-size') >= 0 ? 0 : 1; }
+    function sizeFirst(a, b) { return isSize(a) - isSize(b); }
+
     var effectsByPatch = {};
     s.claims().forEach(function (c) {
       c.patchEffects.forEach(function (pe) {
@@ -917,12 +928,14 @@
         if (!list || !list.length) return;
         anyEffect = true;
         html += u.sectionHead(ef[1], { level: 3, count: list.length }) +
-          u.claimList(list, { scope: scope + ':' + ef[0], compact: true, sort: 'impact' });
+          // Three first, the rest folded (round five: one update's 45 fixes
+          // made the page 13,000px tall at 320px).
+          u.claimList(list, { scope: scope + ':' + ef[0], compact: true, sort: 'impact', limit: 3, foldRest: true });
       });
       if (!anyEffect) html += para('No note records yet what this update did to it.', 'muted');
       if (p.claims.length) {
         html += u.sectionHead('Notes about this update', { level: 3, count: p.claims.length }) +
-          u.claimList(p.claims, { scope: scope, compact: true, limit: 5, moreHref: href('entity', p.key) });
+          u.claimList(p.claims.slice().sort(sizeFirst), { scope: scope, compact: true, sort: 'none', limit: 5, moreHref: href('entity', p.key) });
       }
       body += section(html);
     });
@@ -1253,7 +1266,7 @@
     html += section(u.sectionHead('Spoiler grades', { level: 2 }) +
       u.table([{ key: 'grade', label: 'Grade', html: true, num: true }, { key: 'name', label: 'Name', html: true }, { key: 'what', label: 'Covers', html: true }], gradeRows) +
       ps([
-        'Every note and every entry is graded, and tied to the chapter where it starts to matter. You set a ceiling, how far ahead you are willing to look, and the weakest evidence you want shown open. Anything that does not fit is replaced by a line that counts it and says why, with a way to look anyway for this visit.',
+        'Every note and every entry is graded, and tied to the chapter where it starts to matter. You set a ceiling, how far ahead you are willing to look, and the weakest evidence you want shown open. The ceiling is about what is ahead of you: names and timing from your own chapter and earlier are always shown once you have said where you are, because the game has already shown them; story events are held until you have played past them. Anything that does not fit is replaced by a line that counts it and says why, with a way to look anyway for this visit.',
         'Names of things still ahead of you (a later mission, a character you have not met) are replaced by a neutral stand-in. Some warnings are safe to act on long before their reason is safe to read, so a note can show its instruction alone (“make a manual save first”) while its reason stays held back.',
         '<a href="' + esc(page('me')) + '">Change what you see</a>'
       ]));

@@ -109,8 +109,11 @@
     return list.sort(function (a, b) { return a.order - b.order; });
   }
 
+  // Rows a list keeps though they are probably not missable (ui.unlikelyMissable)
+  // are not counted as things closing: they would read as a warning.
   function openAt(point) {
-    return point.items.filter(function (it) { return track().state(it.key) === 'open'; });
+    var u = ui();
+    return point.items.filter(function (it) { return track().state(it.key) === 'open' && !(u.unlikelyMissable && u.unlikelyMissable(it)); });
   }
 
   // The closing points still ahead of the reader that matter: a point of no
@@ -402,7 +405,12 @@
 
   function spoilerWords(p) {
     if (p.stage === 'finished' && p.ceiling >= 3) return 'Nothing is held back.';
-    return 'Spoilers up to grade ' + p.ceiling + '.';
+    // D-043 wording (spoiler-rule engineer, round four). A reader with no
+    // position, or not started, has no chapter of their own yet: at grade 0
+    // that means no names at all, so the line says so.
+    if (p.ceiling === 0 && !p.set) return 'No names until you say where you are.';
+    if (p.ceiling === 0 && p.stage === 'before') return 'No names until you start playing.';
+    return p.ceiling === 0 ? 'Nothing ahead of where you are.' : 'Spoilers ahead of you up to grade ' + p.ceiling + '.';
   }
 
   function positionLine(p) {
@@ -485,7 +493,8 @@
     }
     var guides = s.guides().filter(guideFilter);
     if (guides.length) {
-      var gs = vis().split(guides, { scope: 'today-guides' });
+      var gsg = vis().split(guides.map(u.gradedGuide), { scope: 'today-guides' });
+      var gs = { shown: gsg.shown.map(function (x) { return x._of; }), held: gsg.held };
       out += section(u.sectionHead('Guides for where you are', { href: href('page', 'guides'), linkLabel: 'All guides' }) +
         (gs.shown.length ? '<ul class="stack">' + gs.shown.map(function (g) {
           return '<li><a href="' + esc(href('guide', g.key)) + '">' + esc(g.title) + '</a>' + (g.summary ? ' <span class="muted">' + esc(g.summary) + '</span>' : '') + '</li>';
@@ -724,9 +733,9 @@
   }
 
   var GRADES = [
-    ['Grade 0: none', 'How things work and nothing else: settings, controls, menus, prices.'],
-    ['Grade 1: light (suggested)', 'Names and timing: what a mission is called, roughly when a tool or service unlocks.'],
-    ['Grade 2: moderate', 'Story events hinted: that a chapter change costs you something, that someone becomes available later.'],
+    ['Grade 0: nothing ahead', 'How things work, plus the names and timing of what you have already reached: your own chapter and earlier. Nothing from later chapters. Until you say where you are, no names at all.'],
+    ['Grade 1: light (suggested)', 'Names and timing from anywhere in the game: what a later mission is called, roughly when a tool or service unlocks. Story events stay held.'],
+    ['Grade 2: moderate', 'Story events ahead of you, hinted: that a chapter change costs you something, that someone becomes available later. Events you have already played past show at every grade.'],
     ['Grade 3: heavy', 'Plot outcomes, who is still around at the end, the endings. No example here, because an example would be one.']
   ];
   var HORIZONS = [

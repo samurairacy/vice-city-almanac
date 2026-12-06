@@ -33,7 +33,7 @@ rewritten in the canonical form below. The build remains the real gate.
 UTF-8 with non-ASCII unescaped, and fixed key order (claims: `id text
 detail action action_spoiler kind status spoiler spoils_until chapter_from
 chapter_to platform audience tags entities sources first_seen last_checked
-version patched_by dispute impact`; entities: `id type name summary spoiler
+version patched_by related dispute impact`; entities: `id type name summary spoiler
 chapter aliases attrs sources`). v2-only claim fields are omitted when empty.
 
 The stdout summary gives row counts, stubs, rejected rows, status above
@@ -248,12 +248,13 @@ is stored as NULL and listed under *Unknown vocabulary*.
 | mission protagonist | `jason`/`lucia`/`both` | character id or list of ids |
 | claim version | `"01.002.002"` | `"ps5 1.02"` or `{"label", "platform"}` |
 | claim patch | (in `detail`) | `patched_by: {"patch": id, "effect": …}` or a list |
+| a note linked to another note | (none) | `related: [{"type": "works-around", "claim": key, "note": text}]` on the note the link starts from (types: `claim_relation_type`; for `works-around`, the workaround points at the problem). Loaded into `claim_relation`. A target that is not a note fails the build |
 | claim spoiler point | none | `spoils_until`: chapter number, `chapter:` id or `mission:` id; `action`, `action_spoiler` |
 | source copy | none | `copy_of`: URL |
 | how a source knows | none | `sources[].basis`: `official tested observed testimony inference assertion` (lookup `evidence_basis`, stored on `claim_source.basis`; null means not recorded, as for the whole first run). Separate from the tier: the tier rates the publisher, the basis rates this passage's evidence |
 | disputes | key only | `data/disputes.json`: `[{key, question, settle_by, opened_on, resolved_on, resolution, resolved_run}]` (also accepted: `{"disputes": [...]}` or an object keyed by dispute key) |
 | recommendation evidence | none | `recommended[].claim`: claim key |
-| what a robbery site holds | (in claims only) | `valuables` on a location: `[{"ordinal", "item": entity key or "label": text, "where", "opens_by": "code/break-open/explosive/snap-gun/staff/none", "code": "0300" (a string of digits), "code_varies": true when the game draws it per save (then no code), "code_clue": where the game shows it, "value_low", "value_high", "is_key", "claim": key}]`. Loaded into `location_valuable`. Every row needs its claim, and the claim must name the site and the item (`chk_valuable_claim_not_linked`); a row is a reading of its claim, never a second source. A row on a lead or debunked claim fails the build |
+| what a robbery site holds | (in claims only) | `valuables` on a location: `[{"ordinal", "item": entity key or "label": text, "where", "opens_by": "code/break-open/explosive/snap-gun/staff/none", "code": "0300" (a string of digits), "code_varies": true when the game draws it per save (then no code), "code_clue": where the game shows it, "value_low", "value_high", "value_basis": "container/item", "value_claim": key, "is_key", "claim": key}]`. Loaded into `location_valuable`. A figure is the row's own or it is not on the row: `value_basis` says what it is a figure of (`container`: cash found inside; `item`: what the item sells for) and is required with a figure (`chk_valuable_value_basis`); a whole-site estimate stays in the site's notes. `value_claim` names the note that states the figure when the row's own claim does not; it must name the item or the site and be at least reported (`chk_valuable_value_claim`). A row with no figure may carry `value_claim` with `value_note_kind` (`site-estimate`, `other-row`, `combined`): the note that gives a figure nearby and what that figure is, so the page can say so without passing it off as the row's. Every row needs its claim, and the claim must name the site and the item (`chk_valuable_claim_not_linked`); a row is a reading of its claim, never a second source. A row on a lead or debunked claim fails the build |
 | patch versions | `version` + numeric aliases | `versions: [{"label": "01.003.000", "platform": "ps5"}, …]`: every number the update shows as, per platform (`null`: the same everywhere). A claim version without a platform resolves to the one platform that shows that number |
 
 ### v2 side files

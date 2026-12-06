@@ -255,7 +255,7 @@
       if (!e) continue;
       var so = store.storyOrder(e);
       if (so !== null) { if (so > at) return false; story++; }
-      else if (e.spoiler > state.ceiling && !entityPassed(e)) return false;
+      else if (entityLimitGrade(e) > state.ceiling && !entityPassed(e)) return false;
     }
     return story > 0;
   }
@@ -278,10 +278,48 @@
   function effectiveSpoiler(e) {
     var g = e.spoiler || 0;
     if (state.stage === 'finished') return g;
-    var ch = e.type === 'chapter' ? (e.sub.number || e.chapter) : e.chapter;
+    var ch = chapterOf(e);
     if (STORY_TYPES[e.type] && ch && ch > chapterNow()) return Math.max(g, 2);
     if (e.type === 'mission' && e.sub.isPointOfNoReturn && ch === chapterNow()) return 0;
     return g;
+  }
+
+  function chapterOf(e) { return e.type === 'chapter' ? (e.sub.number || e.chapter) : e.chapter; }
+
+  // The spoiler limit governs what is ahead of the reader (D-043). A name or
+  // a timing (grade 1) that belongs to the reader's own chapter or an
+  // earlier one is not held by the limit: the game has shown it, or is
+  // showing it now. Grades 2 and 3 are unchanged: held until passed on
+  // evidence, or finished. A thing with no chapter is treated as ahead.
+  //
+  // Only a reader who has said where they are and is playing has a chapter
+  // of their own. A first visit (nothing set) and a reader who has not
+  // started have been shown nothing, so grade 1 stays held for them at
+  // limit 0. A bookmark inside the chapter changes nothing: mission order
+  // varies, and readers ask about the mission they are on.
+  function ownChapter() { return state.set && state.stage === 'playing' ? (state.chapter || 0) : 0; }
+  function inReach(ch) { return !!ch && ch <= ownChapter(); }
+  function limitGrade(g, ch) { return g === 1 && inReach(ch) ? 0 : g; }
+
+  // The grade the limit is tested against: the effective grade, less a
+  // grade 1 name from the reader's own chapter or before.
+  function entityLimitGrade(e) { return limitGrade(effectiveSpoiler(e), chapterOf(e)); }
+
+  // Where a note belongs: its chapter_from; with none, the latest chapter of
+  // the story missions it links, when it links any and each has a chapter.
+  // A note placed by neither is treated as ahead.
+  var placed = Object.create(null);
+  function noteChapter(c) {
+    if (c.chapterFrom) return c.chapterFrom;
+    if (c.key in placed) return placed[c.key];
+    var ch = 0;
+    for (var i = 0; i < c.entities.length && ch !== null; i++) {
+      var e = store.entity(c.entities[i]);
+      if (!e || e.type !== 'mission' || store.storyOrder(e) === null) continue;
+      ch = e.chapter ? Math.max(ch, e.chapter) : null;
+    }
+    placed[c.key] = ch || null;
+    return placed[c.key];
   }
 
   // A claim is at least as spoilery as the things it names. Research agents
@@ -308,6 +346,23 @@
       var e = store.entity(c.entities[i]);
       if (!e || e.type === 'trophy' || entityPassed(e)) continue;
       var eg = effectiveSpoiler(e);
+      if (eg <= g) continue;
+      if (isNavigation(e) && standsIn(c, e)) continue;
+      g = eg;
+    }
+    return g;
+  }
+
+  // The same, as the limit sees it (D-043): the note's own grade 1 is not
+  // held in its chapter or after, nor is a link's grade 1 in the linked
+  // thing's chapter or after. claimGrade stays the grade a tag prints.
+  function claimLimitGrade(c) {
+    var g = limitGrade(c.spoiler || 0, noteChapter(c));
+    if (state.stage === 'finished') return g;
+    for (var i = 0; i < c.entities.length; i++) {
+      var e = store.entity(c.entities[i]);
+      if (!e || e.type === 'trophy' || entityPassed(e)) continue;
+      var eg = entityLimitGrade(e);
       if (eg <= g) continue;
       if (isNavigation(e) && standsIn(c, e)) continue;
       g = eg;
@@ -365,19 +420,34 @@
     opts = opts || {};
     if (opts.peek || (opts.scope && peeked[opts.scope])) return { open: true, reason: null, action: false, peeked: true };
     var reason = null;
-    if (claimGrade(c) > state.ceiling && !claimPassed(c)) {
+    var lg = claimLimitGrade(c);
+    if (lg > state.ceiling && !claimPassed(c)) {
       reason = 'spoiler';
     } else if (!opts.ignoreHorizon && claimGrade(c) > 0 && c.chapterFrom && c.chapterFrom > horizonLimit()) {
       reason = 'horizon';
     } else if (!opts.ignoreFloor && FLOOR_RANK[c.status] && FLOOR_RANK[c.status] < FLOOR_RANK[state.floor]) {
       reason = 'floor';
     }
+    // A note's key is printed in its address. A note whose key spells a name
+    // still held from this reader stays held with it, whatever its grades say
+    // (the build's key rule should have caught it; this is the backstop).
+    if (!reason && keySpellsHeld(c)) {
+      return withWhy({ open: false, reason: 'spoiler', action: false }, 'spoiler', 'names', Math.max(lg, 1), c.chapterFrom || noteChapter(c));
+    }
     if (!reason) return { open: true, reason: null, action: false };
     // Instruction before reason: the action may be safe when the claim is not.
-    var action = reason === 'spoiler' && !!c.action && (c.actionSpoiler || 0) <= state.ceiling &&
+    var action = reason === 'spoiler' && !!c.action && limitGrade(c.actionSpoiler || 0, noteChapter(c)) <= state.ceiling &&
       (!FLOOR_RANK[c.status] || FLOOR_RANK[c.status] >= FLOOR_RANK[state.floor]) && actionReadable(c);
     return withWhy({ open: false, reason: reason, action: action }, reason,
-      reason === 'spoiler' ? claimKind(c) : null, claimGrade(c), c.chapterFrom);
+      reason === 'spoiler' ? claimKind(c) : null, reason === 'spoiler' ? lg : claimGrade(c), c.chapterFrom || noteChapter(c));
+  }
+
+  var keyCache = { stamp: -1, map: null };
+  function keySpellsHeld(c) {
+    if (state.stage === 'finished') return false;
+    if (keyCache.stamp !== stamp) keyCache = { stamp: stamp, map: Object.create(null) };
+    if (!(c.key in keyCache.map)) keyCache.map[c.key] = !!spellsHeld(String(c.key).replace(/^[^.]*\./, ''));
+    return keyCache.map[c.key];
   }
 
   // An action line that names two things still ahead of the reader would
@@ -427,7 +497,7 @@
     for (var i = 0; i < c.entities.length; i++) {
       var e = store.entity(c.entities[i]);
       if (!e || e.type === 'trophy' || entityPassed(e)) continue;
-      if (effectiveSpoiler(e) <= state.ceiling || (isNavigation(e) && standsIn(c, e))) continue;
+      if (entityLimitGrade(e) <= state.ceiling || (isNavigation(e) && standsIn(c, e))) continue;
       if (entityKind(e) === 'story') return 'story';
     }
     return 'names';
@@ -436,8 +506,8 @@
   function visEntity(e, opts) {
     opts = opts || {};
     if (opts.peek || (opts.scope && peeked[opts.scope])) return { open: true, reason: null, peeked: true };
-    var g = effectiveSpoiler(e);
-    if (g > state.ceiling && !entityPassed(e)) return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', entityKind(e), g, e.chapter);
+    var g = effectiveSpoiler(e), lg = limitGrade(g, chapterOf(e));
+    if (lg > state.ceiling && !entityPassed(e)) return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', entityKind(e), lg, e.chapter);
     if (!opts.ignoreHorizon && g > 0 && e.chapter && e.chapter > horizonLimit()) return withWhy({ open: false, reason: 'horizon' }, 'horizon', null, g, e.chapter);
     return { open: true, reason: null };
   }
@@ -448,8 +518,19 @@
     if (opts.peek || (opts.scope && peeked[opts.scope])) return { open: true, reason: null, peeked: true };
     var e = item.entity ? store.entity(item.entity) : null;
     if (e && !item.labelIsOwn) return visEntity(e, opts);
-    if ((item.spoiler || 0) > state.ceiling && !(e && entityPassed(e)) && state.stage !== 'finished') {
-      return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', (item.spoiler || 0) >= 2 ? 'story' : 'names', item.spoiler || 0, null);
+    // Its place: the row's chapter, or the last chapter a guide or list
+    // covers. One that runs on with no end, or has none, is treated as ahead.
+    var ig = limitGrade(item.spoiler || 0, item.chapter || item.chapterTo || null);
+    if (ig > state.ceiling && !(e && entityPassed(e)) && state.stage !== 'finished') {
+      return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', ig >= 2 ? 'story' : 'names', ig, item.chapter || null);
+    }
+    // The horizon, as for an entry: a graded row from a chapter past it is
+    // held whatever the limit (round five). Only the row's own chapter counts;
+    // a guide or list as a whole starts to matter at its first chapter, and
+    // each of its rows and notes holds itself.
+    var hz = item.chapter || null;
+    if (!opts.ignoreHorizon && (item.spoiler || 0) > 0 && hz && hz > horizonLimit() && !(e && entityPassed(e))) {
+      return withWhy({ open: false, reason: 'horizon' }, 'horizon', null, item.spoiler || 0, hz);
     }
     // A row with its own label can be shown while the entry it points at is
     // still held. `link` says whether the row may link to that entry: its
@@ -1234,6 +1315,11 @@
       return !!c && visClaim(c, opts).open;
     },
     claimGrade: claimGrade,
+    // D-043: the grade the spoiler limit is tested against, and the
+    // reader's own chapter (0 until a position is set and play started).
+    claimLimitGrade: claimLimitGrade,
+    entityLimitGrade: entityLimitGrade,
+    ownChapter: ownChapter,
     entity: visEntity,
     item: visItem,
     source: visSource,

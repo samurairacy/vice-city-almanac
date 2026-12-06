@@ -434,8 +434,8 @@
     "type": "location",
     "name": "Ajax Gym (Lawton Theater)",
     "summary": "Vice City gym; membership listed at $1,800.",
-    "spoiler": 0,
-    "chapter": null,
+    "spoiler": 1,
+    "chapter": 3,
     "aliases": [
       "Ajax Gym",
       "Lawton Theater"
@@ -1402,7 +1402,10 @@
     "spoiler": 0,
     "chapter": null,
     "aliases": [
-      "random encounters"
+      "random encounters",
+      "world encounters",
+      "NPC encounters",
+      "strangers on the road"
     ],
     "attrs": {
       "kind": "world-event",
@@ -1510,9 +1513,10 @@
     "attrs": {
       "functions": [
         "messages",
-        "attachments"
+        "attachments",
+        "mission starts"
       ],
-      "unlock_how": null
+      "unlock_how": "From the start"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1529,9 +1533,11 @@
     "aliases": [],
     "attrs": {
       "functions": [
-        "calls"
+        "calls",
+        "service numbers such as Paradise Taxi",
+        "voicemail"
       ],
-      "unlock_how": null
+      "unlock_how": "From the start"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1550,9 +1556,10 @@
     "attrs": {
       "functions": [
         "photos",
-        "selfies"
+        "selfies with poses and expressions",
+        "filters, zoom, grid and flashlight"
       ],
-      "unlock_how": null
+      "unlock_how": "From the start"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1569,9 +1576,10 @@
     "aliases": [],
     "attrs": {
       "functions": [
-        "photo storage"
+        "photo storage",
+        "received and mission photos"
       ],
-      "unlock_how": null
+      "unlock_how": "From the start"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1588,9 +1596,10 @@
     "aliases": [],
     "attrs": {
       "functions": [
-        "social feed"
+        "browse, follow, like and comment",
+        "no posting"
       ],
-      "unlock_how": null
+      "unlock_how": "From the start"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1608,9 +1617,10 @@
     "aliases": [],
     "attrs": {
       "functions": [
-        "news"
+        "Leonida news",
+        "stories about your own crimes"
       ],
-      "unlock_how": null
+      "unlock_how": "From the start"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1628,9 +1638,10 @@
     "aliases": [],
     "attrs": {
       "functions": [
+        "current conditions",
         "forecast"
       ],
-      "unlock_how": null
+      "unlock_how": "From the start"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1647,9 +1658,11 @@
     "aliases": [],
     "attrs": {
       "functions": [
-        "workout tracking"
+        "Strength, Cardio and Focus",
+        "nutrition and calorie balance",
+        "sleep and tiredness"
       ],
-      "unlock_how": null
+      "unlock_how": "From the start"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1688,9 +1701,10 @@
       "functions": [
         "wallpaper",
         "ringtone",
-        "plugins"
+        "phone display",
+        "third-party plugins"
       ],
-      "unlock_how": null
+      "unlock_how": "From the start"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1729,7 +1743,7 @@
       "functions": [
         "police scanner"
       ],
-      "unlock_how": "Story unlock (unspecified)"
+      "unlock_how": "A Chapter 1 story reward; installed under Settings as a plugin"
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-phone-apps-fb38",
@@ -1740,7 +1754,7 @@
     "id": "media:afrobank-fm",
     "type": "media",
     "name": "AfroBank FM",
-    "summary": "Music radio station: African music.",
+    "summary": "Music radio station: African music old and new, from classics to amapiano. Hosted by Burna Boy and Palms Trax (on air as Burna and Palmsy).",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1756,7 +1770,7 @@
     "id": "media:back-country-radio",
     "type": "media",
     "name": "Back Country Radio",
-    "summary": "Music radio station: Country.",
+    "summary": "Music radio station: renegade country. Hosted by Morgan Wallen and Lana Del Rey (MW and Delta Dawn), with Jeremy Dufrene as a swamp weatherman.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1772,7 +1786,7 @@
     "id": "media:the-chamber-106-6",
     "type": "media",
     "name": "The Chamber 106.6",
-    "summary": "Music radio station: Metal.",
+    "summary": "Music radio station: metal from the 1980s on. Hosted by Slayer's Kerry King and Tom Araya.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1788,7 +1802,7 @@
     "id": "media:circoloco-records-radio",
     "type": "media",
     "name": "CircoLoco Records Radio",
-    "summary": "Music radio station: Electronic and dance.",
+    "summary": "Music radio station: electronic dance music. Hosted by Seth Troxler and Antonio Carbonaro.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1804,7 +1818,7 @@
     "id": "media:cocoteo-fm",
     "type": "media",
     "name": "Cocoteo FM",
-    "summary": "Music radio station: Latin and reggaeton.",
+    "summary": "Music radio station: modern Latin music, reggaeton to bachata. Hosted by Bad Bunny and RaiNao (El Martillo and La Gata).",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1820,7 +1834,7 @@
     "id": "media:dirty-south-classics",
     "type": "media",
     "name": "Dirty South Classics",
-    "summary": "Music radio station: Southern rap.",
+    "summary": "Music radio station: classic Southern rap. Hosted by Trick Daddy and Trina.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1836,7 +1850,7 @@
     "id": "media:emotion-98-3",
     "type": "media",
     "name": "Emotion 98.3",
-    "summary": "Music radio station: Power ballads.",
+    "summary": "Music radio station: romantic 1980s songs and ballads. Hosted by Doug Stanhope (as Doug Van Dyke).",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1852,7 +1866,7 @@
     "id": "media:flash-fm",
     "type": "media",
     "name": "Flash FM",
-    "summary": "Music radio station: Pop.",
+    "summary": "Music radio station: pop and dance. Hosted by Robyn and Alex Consani.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1868,7 +1882,7 @@
     "id": "media:gloriana-blues-radio",
     "type": "media",
     "name": "Gloriana Blues Radio",
-    "summary": "Music radio station: Blues.",
+    "summary": "Music radio station: blues, old and new. Hosted by Buddy Guy and Keith Richards.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1884,7 +1898,7 @@
     "id": "media:honey-fm",
     "type": "media",
     "name": "Honey FM",
-    "summary": "Music radio station: R&B.",
+    "summary": "Music radio station: R&B from the 1990s and 2000s. Hosted by Chilli and T-Boz of TLC.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1900,7 +1914,7 @@
     "id": "media:kaleidoscope-fm",
     "type": "media",
     "name": "Kaleidoscope FM",
-    "summary": "Music radio station: Synth pop and dance.",
+    "summary": "Music radio station: music from around the world, pop covers included. Hosted by Jeremy Irons (as DJ Dicky).",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1916,7 +1930,7 @@
     "id": "media:leonida-jazz-radio",
     "type": "media",
     "name": "Leonida Jazz Radio",
-    "summary": "Music radio station: Jazz.",
+    "summary": "Music radio station: smooth jazz. Hosted by Randy Brecker and Stanley Clarke.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1932,10 +1946,12 @@
     "id": "media:radio-la-ola",
     "type": "media",
     "name": "Radio La Ola",
-    "summary": "Music radio station: Salsa.",
+    "summary": "Music radio station: Latin music. Hosted by Gloria and Emilio Estefan.",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "La Ola"
+    ],
     "attrs": {
       "kind": "radio"
     },
@@ -1948,7 +1964,7 @@
     "id": "media:radio-on-u",
     "type": "media",
     "name": "Radio On-U",
-    "summary": "Music radio station: Reggae.",
+    "summary": "Music radio station: reggae, dub and lovers rock. Hosted by Adrian Sherwood.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1964,7 +1980,7 @@
     "id": "media:stockyard-fm",
     "type": "media",
     "name": "Stockyard FM",
-    "summary": "Music radio station: Party and electronica.",
+    "summary": "Music radio station: electronic, indie and upbeat dance. Hosted by PinkPantheress and The Dare.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1980,7 +1996,7 @@
     "id": "media:symphony-fm",
     "type": "media",
     "name": "Symphony FM",
-    "summary": "Music radio station: Classical.",
+    "summary": "Music radio station: classical music. Hosted by pianist Yuja Wang.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1996,10 +2012,12 @@
     "id": "media:vcrr",
     "type": "media",
     "name": "VCRR",
-    "summary": "Music radio station: Trap and hip hop.",
+    "summary": "Music radio station: hip-hop and rap (Vice City Rap Radio). Hosted by JT and Stevie J.",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "Vice City Rap Radio"
+    ],
     "attrs": {
       "kind": "radio"
     },
@@ -2012,7 +2030,7 @@
     "id": "media:vice-city-fm",
     "type": "media",
     "name": "Vice City FM",
-    "summary": "Music radio station: 1980s.",
+    "summary": "Music radio station: 1980s pop. Hosted by \"Weird Al\" Yankovic and Brigitte Nielsen.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -2028,7 +2046,7 @@
     "id": "media:v-rock",
     "type": "media",
     "name": "V-Rock",
-    "summary": "Music radio station: Rock.",
+    "summary": "Music radio station: classic and soft rock. Hosted by Lindsey Buckingham and Michael McDonald.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -2044,7 +2062,7 @@
     "id": "media:worldwide-fm",
     "type": "media",
     "name": "Worldwide FM",
-    "summary": "Music radio station: House, jazz and worldbeat.",
+    "summary": "Music radio station: jazz, funk and global sounds. Hosted by Gilles Peterson.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -2060,7 +2078,7 @@
     "id": "media:the-wipe",
     "type": "media",
     "name": "The Wipe",
-    "summary": "Talk radio station (discussion).",
+    "summary": "Talk radio station, no music; presented by Anitta, John Leguizamo and Janelle James in character.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -2075,7 +2093,7 @@
     "id": "media:wktt",
     "type": "media",
     "name": "WKTT",
-    "summary": "Talk radio station (commentary).",
+    "summary": "Talk radio station, no music; presented by Jason Sudeikis and Stavros Halkias in character.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -2156,7 +2174,11 @@
     "summary": "The map's left-hand list and category filters (story, activities, vehicles, food and drink, exploration) for finding and tracking places.",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "map legend",
+      "map icons",
+      "map symbols"
+    ],
     "attrs": {},
     "sources": [
       "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
@@ -2230,7 +2252,8 @@
           "is_key": true,
           "claim": "law-crime.la-cascara-safe",
           "value_low": 5000,
-          "value_high": 5000
+          "value_high": 5000,
+          "value_basis": "container"
         },
         {
           "ordinal": 2,
@@ -2238,14 +2261,18 @@
           "where": "Weapon case in the room next to the safe",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.la-cascara-valuables"
+          "claim": "law-crime.la-cascara-valuables",
+          "value_claim": "arsenal.scrapper-vf5c-location",
+          "value_note_kind": "combined"
         },
         {
           "ordinal": 3,
           "item": "vehicle:vapid-firebug-dominator",
           "where": "Parked out front",
           "is_key": true,
-          "claim": "law-crime.la-cascara-valuables"
+          "claim": "law-crime.la-cascara-valuables",
+          "value_claim": "arsenal.scrapper-vf5c-location",
+          "value_note_kind": "combined"
         }
       ]
     },
@@ -2272,7 +2299,9 @@
           "ordinal": 1,
           "item": "weapon:kingfishers-laird-350",
           "is_key": true,
-          "claim": "arsenal.kingfishers-laird-location"
+          "claim": "arsenal.kingfishers-laird-location",
+          "value_claim": "law-crime.kingfishers-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 2,
@@ -2527,7 +2556,8 @@
           "is_key": true,
           "claim": "law-crime.kingpin-bowling-safe-code",
           "value_low": 3000,
-          "value_high": 7000
+          "value_high": 7000,
+          "value_basis": "container"
         }
       ]
     },
@@ -2567,7 +2597,9 @@
           "code": "6823",
           "code_clue": "Upstairs wall map in the workers' building; also the notebook in the Stash House safe",
           "is_key": true,
-          "claim": "law-crime.brooks-boatworks-safe-code"
+          "claim": "law-crime.brooks-boatworks-safe-code",
+          "value_claim": "law-crime.kingpin-bowling-safe-code",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 3,
@@ -2575,7 +2607,11 @@
           "where": "Sit in it for it to count",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.brooks-boatworks-caracara-sit-in"
+          "claim": "law-crime.brooks-boatworks-caracara-sit-in",
+          "value_low": 5855,
+          "value_high": 5855,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-smuggler-caracara"
         },
         {
           "ordinal": 4,
@@ -2583,7 +2619,9 @@
           "where": "A back office",
           "opens_by": "break-open",
           "is_key": false,
-          "claim": "law-crime.brooks-boatworks-four-valuables"
+          "claim": "law-crime.brooks-boatworks-four-valuables",
+          "value_claim": "law-crime.kingpin-bowling-safe-code",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 5,
@@ -2620,7 +2658,9 @@
           "where": "Garage back wall, by the fridge",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.june-warehouse-valuables"
+          "claim": "law-crime.june-warehouse-valuables",
+          "value_claim": "law-crime.kolt-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 2,
@@ -2634,7 +2674,11 @@
           "item": "vehicle:vapid-truth-and-justice-caracara",
           "where": "East of the garage",
           "is_key": true,
-          "claim": "law-crime.june-warehouse-valuables"
+          "claim": "law-crime.june-warehouse-valuables",
+          "value_low": 6490,
+          "value_high": 6490,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-truth-justice-caracara"
         }
       ]
     },
@@ -2665,7 +2709,9 @@
           "where": "Kitchen counter (absent in the police-raid version)",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.stash-house-loot"
+          "claim": "law-crime.stash-house-loot",
+          "value_claim": "law-crime.kolt-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 2,
@@ -2720,7 +2766,8 @@
           "is_key": true,
           "claim": "law-crime.backroom-weed-front-loot",
           "value_low": 900,
-          "value_high": 900
+          "value_high": 900,
+          "value_basis": "container"
         },
         {
           "ordinal": 2,
@@ -2729,7 +2776,8 @@
           "is_key": false,
           "claim": "law-crime.backroom-weed-front-loot",
           "value_low": 500,
-          "value_high": 500
+          "value_high": 500,
+          "value_basis": "item"
         }
       ]
     },
@@ -2775,7 +2823,7 @@
       ]
     },
     "sources": [
-      "https://www.powerpyx.com/?p=372039",
+      "https://www.powerpyx.com/gta-6-hit-avery-pawn-walkthrough/",
       "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/"
     ]
   },
@@ -2803,7 +2851,8 @@
           "value_low": 1000,
           "value_high": 1400,
           "is_key": true,
-          "claim": "law-crime.exotic-animals-front-parrot-stash"
+          "claim": "law-crime.exotic-animals-front-parrot-stash",
+          "value_basis": "container"
         },
         {
           "ordinal": 2,
@@ -2812,7 +2861,8 @@
           "value_low": 900,
           "value_high": 1000,
           "is_key": true,
-          "claim": "law-crime.exotic-animals-front-parrot-stash"
+          "claim": "law-crime.exotic-animals-front-parrot-stash",
+          "value_basis": "container"
         }
       ]
     },
@@ -2842,7 +2892,9 @@
           "where": "In one of the stilt shacks",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.fishing-shacks-location"
+          "claim": "law-crime.fishing-shacks-location",
+          "value_claim": "law-crime.kingfishers-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -2872,7 +2924,9 @@
           "where": "Case on the bed in the middle trailer",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.sunrise-rv-park-akulus"
+          "claim": "law-crime.sunrise-rv-park-akulus",
+          "value_claim": "law-crime.kingfishers-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 2,
@@ -2882,21 +2936,27 @@
           "code": "6769",
           "code_clue": "Notepad in the central cabin with the park sign",
           "is_key": true,
-          "claim": "law-crime.sunrise-rv-park-code"
+          "claim": "law-crime.sunrise-rv-park-code",
+          "value_claim": "law-crime.sunrise-rv-park-safes",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 3,
           "label": "Small safe (central cabin)",
           "where": "Central cabin",
           "is_key": true,
-          "claim": "law-crime.sunrise-rv-park-safes"
+          "claim": "law-crime.sunrise-rv-park-safes",
+          "value_claim": "law-crime.sunrise-rv-park-safes",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 4,
           "label": "Small safe (middle trailer)",
           "where": "Middle trailer",
           "is_key": true,
-          "claim": "law-crime.sunrise-rv-park-safes"
+          "claim": "law-crime.sunrise-rv-park-safes",
+          "value_claim": "law-crime.sunrise-rv-park-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -2943,7 +3003,11 @@
           "item": "vehicle:albany-teniente-manana",
           "where": "Garage",
           "is_key": true,
-          "claim": "law-crime.nova-auto-junkyard-valuables"
+          "claim": "law-crime.nova-auto-junkyard-valuables",
+          "value_low": 3795,
+          "value_high": 3795,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-teniente-manana"
         }
       ]
     },
@@ -2974,7 +3038,9 @@
           "where": "Right-hand office",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.m7-weed-grow-valuables"
+          "claim": "law-crime.m7-weed-grow-valuables",
+          "value_claim": "law-crime.m7-weed-grow-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 2,
@@ -2984,14 +3050,17 @@
           "is_key": true,
           "claim": "law-crime.m7-weed-grow-valuables",
           "value_low": 3500,
-          "value_high": 3500
+          "value_high": 3500,
+          "value_basis": "container"
         },
         {
           "ordinal": 3,
           "item": "vehicle:albany-verdant-buccaneer",
           "where": "Out front",
           "is_key": true,
-          "claim": "law-crime.m7-weed-grow-valuables"
+          "claim": "law-crime.m7-weed-grow-valuables",
+          "value_claim": "law-crime.m7-weed-grow-valuables",
+          "value_note_kind": "other-row"
         }
       ]
     },
@@ -3019,7 +3088,9 @@
           "where": "Upstairs, by the windows",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.palmer-fishing-valuables"
+          "claim": "law-crime.palmer-fishing-valuables",
+          "value_claim": "law-crime.palmer-fishing-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 2,
@@ -3027,7 +3098,9 @@
           "where": "Upstairs, between the sofas",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.palmer-fishing-valuables"
+          "claim": "law-crime.palmer-fishing-valuables",
+          "value_claim": "law-crime.palmer-fishing-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 3,
@@ -3038,7 +3111,8 @@
           "is_key": true,
           "claim": "law-crime.palmer-fishing-code",
           "value_low": 3000,
-          "value_high": 3700
+          "value_high": 3700,
+          "value_basis": "container"
         }
       ]
     },
@@ -3066,7 +3140,9 @@
           "where": "Off the kitchen",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.watson-bay-safehouse-valuables"
+          "claim": "law-crime.watson-bay-safehouse-valuables",
+          "value_claim": "law-crime.watson-bay-safehouse-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 2,
@@ -3077,7 +3153,8 @@
           "is_key": true,
           "claim": "law-crime.watson-bay-safehouse-code",
           "value_low": 3000,
-          "value_high": 9800
+          "value_high": 9800,
+          "value_basis": "container"
         },
         {
           "ordinal": 3,
@@ -3085,7 +3162,9 @@
           "where": "By the monitors",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.watson-bay-safehouse-valuables"
+          "claim": "law-crime.watson-bay-safehouse-valuables",
+          "value_claim": "law-crime.watson-bay-safehouse-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 4,
@@ -3094,7 +3173,8 @@
           "is_key": true,
           "claim": "law-crime.watson-bay-safehouse-valuables",
           "value_low": 16315,
-          "value_high": 16315
+          "value_high": 16315,
+          "value_basis": "item"
         }
       ]
     },
@@ -3140,7 +3220,11 @@
           "item": "vehicle:western-searing-zombie-bobber",
           "where": "Garage",
           "is_key": true,
-          "claim": "law-crime.farm-fix-valuables"
+          "claim": "law-crime.farm-fix-valuables",
+          "value_low": 9625,
+          "value_high": 9625,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-searing-zombie-bobber"
         }
       ]
     },
@@ -3171,7 +3255,9 @@
           "where": "Under the Final Chapter flag",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.biker-hideout-valuables"
+          "claim": "law-crime.biker-hideout-valuables",
+          "value_claim": "law-crime.biker-hideout-valuables",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 2,
@@ -3180,13 +3266,17 @@
           "code": "1982",
           "code_clue": "The founding year on the Final Chapter flag by the back exit",
           "is_key": true,
-          "claim": "law-crime.biker-hideout-code"
+          "claim": "law-crime.biker-hideout-code",
+          "value_claim": "law-crime.biker-hideout-valuables",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 3,
           "item": "vehicle:lcc-monarch-avarus",
           "is_key": true,
-          "claim": "law-crime.biker-hideout-valuables"
+          "claim": "law-crime.biker-hideout-valuables",
+          "value_claim": "law-crime.biker-hideout-valuables",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -3214,7 +3304,9 @@
           "where": "By the lounge sofas",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.hog-stars-valuables"
+          "claim": "law-crime.hog-stars-valuables",
+          "value_claim": "law-crime.hog-stars-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 2,
@@ -3223,7 +3315,8 @@
           "value_low": 5000,
           "value_high": 5000,
           "is_key": true,
-          "claim": "law-crime.hog-stars-valuables"
+          "claim": "law-crime.hog-stars-valuables",
+          "value_basis": "container"
         },
         {
           "ordinal": 3,
@@ -3231,7 +3324,8 @@
           "is_key": true,
           "claim": "law-crime.hog-stars-valuables",
           "value_low": 19665,
-          "value_high": 19665
+          "value_high": 19665,
+          "value_basis": "item"
         }
       ]
     },
@@ -3258,7 +3352,9 @@
           "item": "weapon:final-chapter-kvga-12",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.irons-valuables"
+          "claim": "law-crime.irons-valuables",
+          "value_claim": "law-crime.final-chapter-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 2,
@@ -3293,13 +3389,17 @@
           "where": "Past reception",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.sound4sound-valuables"
+          "claim": "law-crime.sound4sound-valuables",
+          "value_claim": "law-crime.sound4sound-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 2,
           "item": "vehicle:buckingham-bourbon-windsor",
           "is_key": true,
-          "claim": "law-crime.sound4sound-valuables"
+          "claim": "law-crime.sound4sound-valuables",
+          "value_claim": "law-crime.sound4sound-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 3,
@@ -3308,7 +3408,8 @@
           "opens_by": "break-open",
           "is_key": true,
           "claim": "law-crime.sound4sound-valuables",
-          "value_low": 5000
+          "value_low": 5000,
+          "value_basis": "container"
         }
       ]
     },
@@ -3335,7 +3436,9 @@
           "where": "On the bedroom bed",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.la-perle-trap-house-valuables"
+          "claim": "law-crime.la-perle-trap-house-valuables",
+          "value_claim": "law-crime.la-perle-trap-house-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 2,
@@ -3344,7 +3447,8 @@
           "is_key": true,
           "claim": "law-crime.la-perle-trap-house-valuables",
           "value_low": 20195,
-          "value_high": 20195
+          "value_high": 20195,
+          "value_basis": "item"
         }
       ]
     },
@@ -3376,7 +3480,8 @@
           "is_key": true,
           "claim": "law-crime.illegal-sneaker-trade-code",
           "value_low": 1600,
-          "value_high": 5100
+          "value_high": 5100,
+          "value_basis": "container"
         },
         {
           "ordinal": 2,
@@ -3388,7 +3493,8 @@
           "is_key": true,
           "claim": "law-crime.illegal-sneaker-trade-code",
           "value_low": 2000,
-          "value_high": 2300
+          "value_high": 2300,
+          "value_basis": "container"
         }
       ]
     },
@@ -3416,7 +3522,9 @@
           "where": "By the TV",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.janjaks-garage-valuables"
+          "claim": "law-crime.janjaks-garage-valuables",
+          "value_claim": "law-crime.san4san-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 2,
@@ -3433,7 +3541,11 @@
           "item": "vehicle:declasse-gin-tulip",
           "where": "Take it last: driving off in it does not collect the rest",
           "is_key": true,
-          "claim": "law-crime.janjaks-garage-valuables"
+          "claim": "law-crime.janjaks-garage-valuables",
+          "value_low": 6325,
+          "value_high": 6325,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-pink-gin-tulip"
         }
       ]
     },
@@ -3461,7 +3573,9 @@
           "where": "Gun case on the kitchen counter",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.parlor-apartments-valuables"
+          "claim": "law-crime.parlor-apartments-valuables",
+          "value_claim": "law-crime.san4san-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 2,
@@ -3524,7 +3638,9 @@
           "where": "Kitchen counter",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.kamar-devon-valuables"
+          "claim": "law-crime.kamar-devon-valuables",
+          "value_claim": "law-crime.ptt-youngins-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 2,
@@ -3564,7 +3680,11 @@
           "ordinal": 2,
           "item": "vehicle:maibatsu-tropical-manchez",
           "is_key": true,
-          "claim": "law-crime.illegal-goods-store-loot"
+          "claim": "law-crime.illegal-goods-store-loot",
+          "value_low": 2090,
+          "value_high": 2090,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-tropical-manchez"
         },
         {
           "ordinal": 3,
@@ -3605,7 +3725,9 @@
           "ordinal": 2,
           "item": "weapon:guardia-brothers-vf5",
           "is_key": true,
-          "claim": "law-crime.saber-facility-valuables"
+          "claim": "law-crime.saber-facility-valuables",
+          "value_claim": "law-crime.guardia-brothers-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 3,
@@ -3655,7 +3777,11 @@
           "ordinal": 3,
           "item": "vehicle:dundreary-cherry-bomb-chino",
           "is_key": true,
-          "claim": "law-crime.saber-yard-valuables"
+          "claim": "law-crime.saber-yard-valuables",
+          "value_low": 13695,
+          "value_high": 13695,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-cherry-bomb-chino"
         }
       ]
     },
@@ -3699,14 +3825,20 @@
           "item": "weapon:guardia-brothers-fra",
           "where": "Caged area",
           "is_key": true,
-          "claim": "law-crime.casa-guardia-valuables"
+          "claim": "law-crime.casa-guardia-valuables",
+          "value_claim": "law-crime.guardia-brothers-hideouts-by-take",
+          "value_note_kind": "site-estimate"
         },
         {
           "ordinal": 4,
           "item": "vehicle:benefactor-nightlight-schafter",
           "where": "Parked out back",
           "is_key": false,
-          "claim": "law-crime.casa-guardia-valuables"
+          "claim": "law-crime.casa-guardia-valuables",
+          "value_low": 9350,
+          "value_high": 9350,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-nightlight-schafter"
         }
       ]
     },
@@ -3774,7 +3906,9 @@
           "item": "weapon:chronic-vatra",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.industrial-weed-grow-valuables"
+          "claim": "law-crime.industrial-weed-grow-valuables",
+          "value_claim": "law-crime.industrial-weed-grow-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 2,
@@ -3783,13 +3917,16 @@
           "value_low": 5000,
           "value_high": 5000,
           "is_key": true,
-          "claim": "law-crime.industrial-weed-grow-valuables"
+          "claim": "law-crime.industrial-weed-grow-valuables",
+          "value_basis": "container"
         },
         {
           "ordinal": 3,
           "item": "vehicle:vapid-cultivator-sandking",
           "is_key": true,
-          "claim": "law-crime.industrial-weed-grow-valuables"
+          "claim": "law-crime.industrial-weed-grow-valuables",
+          "value_claim": "law-crime.industrial-weed-grow-valuables",
+          "value_note_kind": "other-row"
         }
       ]
     },
@@ -3818,7 +3955,11 @@
           "item": "vehicle:imponte-bloodbath-phoenix",
           "where": "Shed opposite a decoy car",
           "is_key": true,
-          "claim": "law-crime.slator-towing-valuables"
+          "claim": "law-crime.slator-towing-valuables",
+          "value_low": 9185,
+          "value_high": 9185,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-bloodbath-phoenix"
         },
         {
           "ordinal": 2,
@@ -3874,7 +4015,11 @@
           "ordinal": 4,
           "item": "vehicle:canis-gunrunner-kamacho",
           "is_key": true,
-          "claim": "law-crime.leonida-carrier-valuables"
+          "claim": "law-crime.leonida-carrier-valuables",
+          "value_low": 16140,
+          "value_high": 16140,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-gunrunner-kamacho"
         }
       ]
     },
@@ -3906,7 +4051,8 @@
           "is_key": true,
           "claim": "law-crime.cigar-import-front-entry",
           "value_low": 4510,
-          "value_high": 4510
+          "value_high": 4510,
+          "value_basis": "container"
         }
       ]
     },
@@ -3952,7 +4098,11 @@
           "item": "vehicle:progen-purple-drank-emerus",
           "where": "Blue container by the crane",
           "is_key": true,
-          "claim": "law-crime.chatfield-valuables"
+          "claim": "law-crime.chatfield-valuables",
+          "value_low": 33000,
+          "value_high": 33000,
+          "value_basis": "item",
+          "value_claim": "vehicles-travel.robbery-car-value-purple-drank-emerus"
         }
       ]
     },
@@ -4016,7 +4166,9 @@
           "where": "Upstairs armory",
           "opens_by": "break-open",
           "is_key": true,
-          "claim": "law-crime.vespucci-mansion-valuables"
+          "claim": "law-crime.vespucci-mansion-valuables",
+          "value_claim": "law-crime.vespucci-mansion-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 2,
@@ -4024,7 +4176,9 @@
           "where": "Upstairs armory; easy to miss",
           "opens_by": "break-open",
           "is_key": true,
-          "claim": "law-crime.vespucci-mansion-valuables"
+          "claim": "law-crime.vespucci-mansion-valuables",
+          "value_claim": "law-crime.vespucci-mansion-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 3,
@@ -4032,7 +4186,9 @@
           "where": "Armory wall",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.vespucci-mansion-valuables"
+          "claim": "law-crime.vespucci-mansion-valuables",
+          "value_claim": "law-crime.vespucci-mansion-valuables",
+          "value_note_kind": "other-row"
         },
         {
           "ordinal": 4,
@@ -4040,7 +4196,8 @@
           "is_key": true,
           "claim": "law-crime.vespucci-mansion-valuables",
           "value_low": 30000,
-          "value_high": 30000
+          "value_high": 30000,
+          "value_basis": "item"
         }
       ]
     },
@@ -4072,7 +4229,8 @@
           "value_low": 4400,
           "value_high": 4400,
           "is_key": true,
-          "claim": "law-crime.gas-station-meth-front-valuable"
+          "claim": "law-crime.gas-station-meth-front-valuable",
+          "value_basis": "container"
         }
       ]
     },
@@ -4101,7 +4259,8 @@
           "value_low": 4465,
           "value_high": 4465,
           "is_key": true,
-          "claim": "law-crime.walker-farm-valuable"
+          "claim": "law-crime.walker-farm-valuable",
+          "value_basis": "container"
         }
       ]
     },
@@ -4132,7 +4291,8 @@
           "is_key": true,
           "claim": "law-crime.carter-mining-code-varies",
           "value_low": 13000,
-          "value_high": 14000
+          "value_high": 14000,
+          "value_basis": "container"
         },
         {
           "ordinal": 2,
@@ -4142,7 +4302,9 @@
           "code_varies": true,
           "code_clue": "Green note in the basement stash room",
           "is_key": false,
-          "claim": "law-crime.carter-mining-two-safes"
+          "claim": "law-crime.carter-mining-two-safes",
+          "value_claim": "law-crime.carter-mining-code-varies",
+          "value_note_kind": "other-row"
         }
       ]
     },
@@ -4606,14 +4768,17 @@
     "id": "location:bargain-world",
     "type": "location",
     "name": "Bargain World",
-    "summary": "Port Gellhorn store with a promo-outfit mannequin inside and an arcade cabinet outside.",
+    "summary": "Thrift store in southern Port Gellhorn, the one clothing store in Kelly County; a promo-outfit mannequin inside, an arcade cabinet outside.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
     "attrs": {
       "region": "region:port-gellhorn",
       "kind": "shop",
-      "services": []
+      "services": [
+        "clothing",
+        "thrift"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"
@@ -4835,7 +5000,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-pawn-shop-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -4864,7 +5031,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-pawn-shop-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -4925,7 +5094,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -4955,7 +5126,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-pawn-shop-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -4986,7 +5159,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5018,7 +5193,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5048,7 +5225,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5078,7 +5257,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5108,7 +5289,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-pawn-shop-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5137,7 +5320,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5167,7 +5352,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5197,7 +5384,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-pawn-shop-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5228,7 +5417,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-pawn-shop-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5259,7 +5450,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-pawn-shop-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5288,7 +5481,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-pawn-shop-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5317,7 +5512,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-pawn-shop-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5348,7 +5545,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5378,7 +5577,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -5408,7 +5609,9 @@
           "code_varies": true,
           "code_clue": "A threatened clerk gives it up, or it is on a note on site",
           "is_key": true,
-          "claim": "law-crime.smash-n-grab-needs-back-safe"
+          "claim": "law-crime.smash-n-grab-needs-back-safe",
+          "value_claim": "law-crime.vice-city-jewelry-store-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -6253,7 +6456,9 @@
           "label": "Back-room safe",
           "where": "Back room behind the counter (Snap Gun for a locked door)",
           "is_key": true,
-          "claim": "law-crime.payday-counts-with-safe"
+          "claim": "law-crime.payday-counts-with-safe",
+          "value_claim": "law-crime.vice-city-payday-loans-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -6282,7 +6487,9 @@
           "label": "Back-room safe",
           "where": "Back room behind the counter (Snap Gun for a locked door)",
           "is_key": true,
-          "claim": "law-crime.payday-counts-with-safe"
+          "claim": "law-crime.payday-counts-with-safe",
+          "value_claim": "law-crime.vice-city-payday-loans-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -6311,7 +6518,9 @@
           "label": "Back-room safe",
           "where": "Back room behind the counter (Snap Gun for a locked door)",
           "is_key": true,
-          "claim": "law-crime.payday-counts-with-safe"
+          "claim": "law-crime.payday-counts-with-safe",
+          "value_claim": "law-crime.vice-city-payday-loans-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -6338,7 +6547,9 @@
           "label": "Back-room safe",
           "where": "Back room behind the counter (Snap Gun for a locked door)",
           "is_key": true,
-          "claim": "law-crime.payday-counts-with-safe"
+          "claim": "law-crime.payday-counts-with-safe",
+          "value_claim": "law-crime.vice-city-payday-loans-safes",
+          "value_note_kind": "site-estimate"
         }
       ]
     },
@@ -6739,6 +6950,2940 @@
       "https://www.gameleap.com/articles/gta-6-safehouses-properties",
       "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
       "https://fandomwire.com/gta-6-safehouses-and-garages-explained/"
+    ]
+  },
+  {
+    "id": "region:southwind",
+    "type": "region",
+    "name": "Southwind",
+    "summary": "Town at the south-western end of the Leonida Keys, beside Mile Zero Air Station.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:leonida-keys"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Southwind"
+    ]
+  },
+  {
+    "id": "region:shoeless-keys",
+    "type": "region",
+    "name": "Shoeless Keys",
+    "summary": "Small keys by Key Lento, in the Leonida Keys.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Shoreless Keys"
+    ],
+    "attrs": {
+      "parent": "region:key-lento"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Leonida_Keys"
+    ]
+  },
+  {
+    "id": "region:gambit-bay",
+    "type": "region",
+    "name": "Gambit Bay",
+    "summary": "Bay by Key Lento, in the Leonida Keys; saltwater fishing water.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:key-lento"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Gambit_Bay"
+    ]
+  },
+  {
+    "id": "region:lake-leonida",
+    "type": "region",
+    "name": "Lake Leonida",
+    "summary": "Large lake in the north of Leonard County.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:leonard-county"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Lake_Leonida"
+    ]
+  },
+  {
+    "id": "region:rialto-islands",
+    "type": "region",
+    "name": "Rialto Islands",
+    "summary": "Chain of man-made islands in Catalan Bay, between the Vice City mainland and Vice Beach.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Rialto"
+    ],
+    "attrs": {
+      "parent": "region:vice-city"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Rialto_Islands"
+    ]
+  },
+  {
+    "id": "region:casanova-island",
+    "type": "region",
+    "name": "Casanova Island",
+    "summary": "One of the Rialto Islands in Catalan Bay.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:rialto-islands"
+    },
+    "sources": [
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Rialto_Islands"
+    ]
+  },
+  {
+    "id": "region:starfish-island",
+    "type": "region",
+    "name": "Starfish Island",
+    "summary": "Oval island of mansions in Catalan Bay, south of the Rialto Islands.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:vice-city"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Starfish_Island"
+    ]
+  },
+  {
+    "id": "region:peacock-estates",
+    "type": "region",
+    "name": "Peacock Estates",
+    "summary": "Area of mansions in Peacock Bay, Vice City.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:peacock-bay"
+    },
+    "sources": [
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Peacock_Bay"
+    ]
+  },
+  {
+    "id": "region:washington-island",
+    "type": "region",
+    "name": "Washington Island",
+    "summary": "One of the small islands of Washington Beach, Vice Beach.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:washington-beach"
+    },
+    "sources": [
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Washington_Beach"
+    ]
+  },
+  {
+    "id": "region:grayson",
+    "type": "region",
+    "name": "Grayson",
+    "summary": "Mountainside town in Lummox County, above San Malo Bay, with a train station.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:lummox-county"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Grayson",
+      "https://gta.wiki/w/Lummox_County"
+    ]
+  },
+  {
+    "id": "region:moreau",
+    "type": "region",
+    "name": "Moreau",
+    "summary": "Stretch of Lummox County's north coast between Mount Kalaga National Park and Bonanza.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:lummox-county"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Moreau",
+      "https://gta.wiki/w/Lummox_County"
+    ]
+  },
+  {
+    "id": "region:hyde-island",
+    "type": "region",
+    "name": "Hyde Island",
+    "summary": "Crescent-shaped island off the north coast of Lummox County, reached by boat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:lummox-county"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://insider-gaming.com/gta-6-map-location-poi",
+      "https://gta.wiki/w/Hyde_Island",
+      "https://gta.wiki/w/Lummox_County"
+    ]
+  },
+  {
+    "id": "location:the-inked-mermaid",
+    "type": "location",
+    "name": "The Inked Mermaid",
+    "summary": "Tattoo studio in Key Lento (Mariana County) whose own designs are in the American Traditional style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "American Traditional style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:layin-ink",
+    "type": "location",
+    "name": "Layin' Ink",
+    "summary": "Tattoo studio in Hamlet (Vice-Dale County) whose own designs are in the Black & Gray style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:hamlet",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "Black & Gray style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:dominion-ink",
+    "type": "location",
+    "name": "Dominion Ink",
+    "summary": "Tattoo studio in Downtown (Vice-Dale County) whose own designs are in the Anime style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "Anime style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:hyper-ink",
+    "type": "location",
+    "name": "Hyper Ink",
+    "summary": "Tattoo studio in Vice City (Vice-Dale County) whose own designs are in the Illustrative style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "Illustrative style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:cross-my-heart-tattoos",
+    "type": "location",
+    "name": "Cross My Heart Tattoos",
+    "summary": "Tattoo studio in Vice City, north of Panos Plaza, whose own designs are in the New School style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Cross My Heart"
+    ],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "New School style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:inkomplete-tattoo-co",
+    "type": "location",
+    "name": "Inkomplete Tattoo Co.",
+    "summary": "Tattoo studio in Vice City (Vice-Dale County) whose own designs are in the Old School style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "Old School style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:twa-ponya-tattoo",
+    "type": "location",
+    "name": "Twa Ponya Tattoo",
+    "summary": "Tattoo studio in Vice City (Vice-Dale County) whose own designs are in the Neo-Traditional style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "Neo-Traditional style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:electric-fang-tattoo",
+    "type": "location",
+    "name": "Electric Fang Tattoo",
+    "summary": "Tattoo studio in Stockyard, Vice City, that opens only with the Ultimate Edition; over 50 designs, New School style.",
+    "spoiler": 0,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "region": "region:stockyard",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "New School style",
+        "Ultimate Edition"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:black-spot-tattoo",
+    "type": "location",
+    "name": "Black Spot Tattoo",
+    "summary": "Tattoo studio in Ocean Beach (Vice-Dale County) whose own designs are in the Geometric & Blackwork style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ocean-beach",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "Geometric & Blackwork style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:blood-sugar-tattoo",
+    "type": "location",
+    "name": "Blood Sugar Tattoo",
+    "summary": "Tattoo studio in Ambrosia (Kelly County) whose own designs are in the Lettering style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ambrosia",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "Lettering style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:freedom-tattoo",
+    "type": "location",
+    "name": "Freedom Tattoo",
+    "summary": "Tattoo studio in Port Gellhorn (Kelly County) whose own designs are in the Stick & Poke style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:port-gellhorn",
+      "kind": "shop",
+      "services": [
+        "tattoos",
+        "Stick & Poke style"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/"
+    ]
+  },
+  {
+    "id": "location:barnacle-beauties",
+    "type": "location",
+    "name": "Barnacle Beauties",
+    "summary": "Unisex hair salon in Key Lento (Mariana County); Jason's standard facial hair.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "unisex salon",
+        "facial hair"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:lori-scott-hair-and-beauty",
+    "type": "location",
+    "name": "Lori Scott Hair & Beauty",
+    "summary": "Unisex hair salon in Watson Bay (Mariana County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:watson-bay",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "unisex salon"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:hair-by-clair",
+    "type": "location",
+    "name": "Hair By Clair",
+    "summary": "Beauty salon in Capri (Mariana County); nails.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:capri",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "beauty salon",
+        "nails"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:kurts-barber-shop",
+    "type": "location",
+    "name": "Kurt's Barber Shop",
+    "summary": "Barber shop in Hamlet (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:hamlet",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "barber salon"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:saras-unisex-salon",
+    "type": "location",
+    "name": "Sara's Unisex Salon",
+    "summary": "Beauty salon in Hamlet that opens only with the Ultimate Edition: extra hairstyles, facial hair, makeup and nails.",
+    "spoiler": 0,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "region": "region:hamlet",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "beauty salon",
+        "nails",
+        "facial hair",
+        "makeup",
+        "Ultimate Edition"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:au-courant",
+    "type": "location",
+    "name": "AU Courant",
+    "summary": "Unisex hair salon in Peacock Bay (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:peacock-bay",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "unisex salon"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:salon-perez",
+    "type": "location",
+    "name": "Salon Pérez",
+    "summary": "Barber shop in Little Cuba (Vice-Dale County); signature facial hair.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Salon Perez"
+    ],
+    "attrs": {
+      "region": "region:little-cuba",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "barber salon",
+        "facial hair"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:bellissima-hair-salon",
+    "type": "location",
+    "name": "Bellissima Hair Salon",
+    "summary": "Unisex hair salon in Balsero (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:balsero",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "unisex salon"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:salon-belle",
+    "type": "location",
+    "name": "Salon Belle",
+    "summary": "Beauty salon in Rockridge (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:rockridge",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "beauty salon"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:fabiolas-unisex-salon",
+    "type": "location",
+    "name": "Fabiola's Unisex Salon",
+    "summary": "Beauty salon in Rockridge (Vice-Dale County); braids for Lucia.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:rockridge",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "beauty salon"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:crosstown-cutz",
+    "type": "location",
+    "name": "Crosstown Cutz",
+    "summary": "Barber shop in Crosstown (Vice-Dale County); signature facial hair.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:crosstown",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "barber salon",
+        "facial hair"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:clip-and-fade",
+    "type": "location",
+    "name": "Clip & Fade",
+    "summary": "Barber shop in Stockyard (Vice-Dale County); coloured designs; signature facial hair.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:stockyard",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "barber salon",
+        "facial hair"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:onyx-salon",
+    "type": "location",
+    "name": "Onyx Salon",
+    "summary": "Beauty salon in Decor District (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:decor-district",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "beauty salon"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:oomph",
+    "type": "location",
+    "name": "Oomph!",
+    "summary": "Beauty salon in Washington Beach (Vice-Dale County); nails.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:washington-beach",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "beauty salon",
+        "nails"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:gabriel-wexler",
+    "type": "location",
+    "name": "Gabriel Wexler",
+    "summary": "Beauty salon in Ocean Beach (Vice-Dale County); nails.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ocean-beach",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "beauty salon",
+        "nails"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:a-better-you",
+    "type": "location",
+    "name": "A Better You",
+    "summary": "Beauty salon in Belville (Leonard County); nails.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:belville",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "beauty salon",
+        "nails"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:pearl-house-hair-salon",
+    "type": "location",
+    "name": "Pearl House Hair Salon",
+    "summary": "Unisex hair salon in Port Gellhorn (Kelly County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:port-gellhorn",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "unisex salon"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:captain-starlings-barber-shop",
+    "type": "location",
+    "name": "Captain Starlings Barber Shop",
+    "summary": "Unisex salon in Ambrosia (Kelly County), despite the name; signature facial hair for Jason.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ambrosia",
+      "kind": "shop",
+      "services": [
+        "haircuts",
+        "unisex salon",
+        "facial hair"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"
+    ]
+  },
+  {
+    "id": "location:slinger",
+    "type": "location",
+    "name": "Slinger",
+    "summary": "Clothing chain (casual and street clothing) with 6 branches, all in Vice-Dale County.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-dale-county",
+      "kind": "shop",
+      "services": [
+        "casual and street clothing"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:this-that",
+    "type": "location",
+    "name": "This / That",
+    "summary": "Clothing chain (casual and street clothing) with 4 branches across Vice-Dale and Leonard counties.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "This That",
+      "This/That"
+    ],
+    "attrs": {
+      "region": null,
+      "kind": "shop",
+      "services": [
+        "casual and street clothing"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:mid",
+    "type": "location",
+    "name": "Mid",
+    "summary": "Clothing chain (casual and street clothing) with 3 branches across Vice-Dale and Leonard counties.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": null,
+      "kind": "shop",
+      "services": [
+        "casual and street clothing"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:alpha-sports",
+    "type": "location",
+    "name": "Alpha Sports",
+    "summary": "Clothing chain (sportswear clothing) with 6 branches across Vice-Dale and Leonard counties.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": null,
+      "kind": "shop",
+      "services": [
+        "sportswear clothing"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:endzone",
+    "type": "location",
+    "name": "Endzone",
+    "summary": "Clothing chain (sportswear clothing) with 4 branches, all in Vice-Dale County.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-dale-county",
+      "kind": "shop",
+      "services": [
+        "sportswear clothing"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:nola",
+    "type": "location",
+    "name": "Nola",
+    "summary": "Clothing chain (formal clothing) with 5 branches across Mariana and Vice-Dale counties.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": null,
+      "kind": "shop",
+      "services": [
+        "formal clothing"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:ferruccio-tucci",
+    "type": "location",
+    "name": "Ferruccio Tucci",
+    "summary": "Clothing chain (formal clothing) with 5 branches across Mariana, Vice-Dale and Leonard counties.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": null,
+      "kind": "shop",
+      "services": [
+        "formal clothing"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:podium-sports",
+    "type": "location",
+    "name": "Podium Sports",
+    "summary": "Shoe shop chain (sneakers and sportswear accessories) with 6 branches across Vice-Dale and Leonard counties.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": null,
+      "kind": "shop",
+      "services": [
+        "sneakers and sportswear accessories"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-footwear-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:callus",
+    "type": "location",
+    "name": "Callus",
+    "summary": "Shoe shop chain (shoes) with 5 branches across Mariana, Vice-Dale and Leonard counties.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": null,
+      "kind": "shop",
+      "services": [
+        "shoes"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-footwear-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:whs",
+    "type": "location",
+    "name": "WHS",
+    "summary": "Shoe shop chain (discount shoes, boots and sandals) with 5 branches across Vice-Dale and Kelly counties.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": null,
+      "kind": "shop",
+      "services": [
+        "discount shoes, boots and sandals"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-footwear-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:tech-point",
+    "type": "location",
+    "name": "Tech Point",
+    "summary": "Electronics store chain (electronics) with 2 branches, all in Vice-Dale County.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-dale-county",
+      "kind": "shop",
+      "services": [
+        "electronics"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:ron-car-wash",
+    "type": "location",
+    "name": "RON Car Wash",
+    "summary": "Car wash chain (car wash) with 3 branches, all in Vice-Dale County.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Ron Car Wash"
+    ],
+    "attrs": {
+      "region": "region:vice-dale-county",
+      "kind": "service",
+      "services": [
+        "car wash"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-car-washes-locations/"
+    ]
+  },
+  {
+    "id": "location:xero-car-wash",
+    "type": "location",
+    "name": "Xero Car Wash",
+    "summary": "Car wash chain (car wash) with 2 branches, all in Vice-Dale County.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-dale-county",
+      "kind": "service",
+      "services": [
+        "car wash"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-car-washes-locations/"
+    ]
+  },
+  {
+    "id": "location:suburban",
+    "type": "location",
+    "name": "Suburban",
+    "summary": "Casual and streetwear clothing store in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "casual and street"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:urban-legendz",
+    "type": "location",
+    "name": "Urban Legendz",
+    "summary": "Casual and streetwear clothing store in Crosstown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:crosstown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "casual and street"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:stock-305",
+    "type": "location",
+    "name": "Stock 305",
+    "summary": "Casual and streetwear clothing store in Stockyard that opens only with the Ultimate Edition, from Chapter 1.",
+    "spoiler": 0,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "region": "region:stockyard",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "casual and street",
+        "Ultimate Edition"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:eris",
+    "type": "location",
+    "name": "Eris",
+    "summary": "Sportswear store by the Sahara Arena in Vice City.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "sportswear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:leroys",
+    "type": "location",
+    "name": "Leroy's",
+    "summary": "Souvenir and swimwear shop in Key Lento (Mariana County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:the-wonder-whale",
+    "type": "location",
+    "name": "The Wonder Whale",
+    "summary": "Souvenir and swimwear shop in Key Lento (Mariana County). Its Goodtime Gear line needs the Ultimate Edition.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:billies-key-lento-gift-shop",
+    "type": "location",
+    "name": "Billie's Key Lento Gift Shop",
+    "summary": "Souvenir and swimwear shop in Key Lento (Mariana County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:key-lento-kahuna",
+    "type": "location",
+    "name": "Key Lento Kahuna",
+    "summary": "Souvenir and swimwear shop in Key Lento (Mariana County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:lost-mines-souvenirs",
+    "type": "location",
+    "name": "Lost Mines Souvenirs",
+    "summary": "Souvenir and swimwear shop in Capri (Mariana County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:capri",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:souvenir-shop",
+    "type": "location",
+    "name": "Souvenir Shop",
+    "summary": "Souvenir and swimwear shop in Balsero (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:balsero",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:dollar-domain",
+    "type": "location",
+    "name": "Dollar Domain",
+    "summary": "Souvenir and swimwear shop in Balsero (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:balsero",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:little-cuba-souvenir-store",
+    "type": "location",
+    "name": "Little Cuba Souvenir Store",
+    "summary": "Souvenir and swimwear shop in Little Cuba (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:little-cuba",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:telegraphe",
+    "type": "location",
+    "name": "Telegraphe",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:sea-swell-gifts",
+    "type": "location",
+    "name": "Sea Swell Gifts",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:starboard-souvenirs",
+    "type": "location",
+    "name": "Starboard Souvenirs",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:vice-style",
+    "type": "location",
+    "name": "Vice Style",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:sunshine-sallys",
+    "type": "location",
+    "name": "Sunshine Sally's",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:dock-ring-souvenirs",
+    "type": "location",
+    "name": "Dock Ring Souvenirs",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:coquina-box",
+    "type": "location",
+    "name": "Coquina Box",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:knick-knack-paddle-shack",
+    "type": "location",
+    "name": "Knick Knack Paddle Shack",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:island-gifts",
+    "type": "location",
+    "name": "Island Gifts",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:washed-ashore-souvenirs",
+    "type": "location",
+    "name": "Washed Ashore Souvenirs",
+    "summary": "Souvenir and swimwear shop in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:coastal-souvenirs",
+    "type": "location",
+    "name": "Coastal Souvenirs",
+    "summary": "Souvenir and swimwear shop in Ocean Beach (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ocean-beach",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:deluge-swimwear",
+    "type": "location",
+    "name": "De'luge Swimwear",
+    "summary": "Swimwear shop in Ocean Beach (Vice-Dale County). Swimwear, bikinis for Lucia among it.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Deluge Swimwear"
+    ],
+    "attrs": {
+      "region": "region:ocean-beach",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:larrys-lagoon",
+    "type": "location",
+    "name": "Larry's Lagoon",
+    "summary": "Souvenir and swimwear shop in Vice Beach (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-beach",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:waves",
+    "type": "location",
+    "name": "Waves",
+    "summary": "Souvenir and swimwear shop in Vice Beach (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-beach",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:gifts-a-gogo",
+    "type": "location",
+    "name": "Gifts A GoGo",
+    "summary": "Souvenir and swimwear shop in Vice Beach (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-beach",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:beach-please",
+    "type": "location",
+    "name": "Beach Please",
+    "summary": "Souvenir and swimwear shop in Vice Beach (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-beach",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "souvenir and swimwear"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:nifty-threads-island-wear",
+    "type": "location",
+    "name": "Nifty Threads Island Wear",
+    "summary": "Thrift store in Key Lento (Mariana County). A cheap first stop in Chapter 1.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "thrift"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:hamlet-thrift",
+    "type": "location",
+    "name": "Hamlet Thrift",
+    "summary": "Thrift store in Hamlet (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:hamlet",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "thrift"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:alines-thrift-store",
+    "type": "location",
+    "name": "Aline's Thrift Store",
+    "summary": "Thrift store in La Perle (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:la-perle",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "thrift"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:dr-froogal",
+    "type": "location",
+    "name": "Dr Froogal",
+    "summary": "Thrift store in Stockyard (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Dr Frugal",
+      "Dr. Froogal"
+    ],
+    "attrs": {
+      "region": "region:stockyard",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "thrift"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:flip-flop-house",
+    "type": "location",
+    "name": "Flip Flop House",
+    "summary": "Shoe shop on the Sunbelt Highway in Key Lento: cheap footwear and accessories, the one near the start.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "shop",
+      "services": [
+        "shoes"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-footwear-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/"
+    ]
+  },
+  {
+    "id": "location:zekes-gadgets",
+    "type": "location",
+    "name": "Zekes Gadgets",
+    "summary": "Electronics store in Hamlet, the nearest to Key Lento: headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Zeke's Gadgets"
+    ],
+    "attrs": {
+      "region": "region:hamlet",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:electronick",
+    "type": "location",
+    "name": "Electronick",
+    "summary": "Electronics store in Downtown (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:simply-sound",
+    "type": "location",
+    "name": "Simply Sound",
+    "summary": "Electronics store in Downtown (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:super-friki-inc",
+    "type": "location",
+    "name": "Super Friki Inc.",
+    "summary": "Electronics store in Little Cuba (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:little-cuba",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:cell-phone-zone",
+    "type": "location",
+    "name": "Cell Phone Zone",
+    "summary": "Electronics store in Crosstown (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:crosstown",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:electric-boulevard",
+    "type": "location",
+    "name": "Electric Boulevard",
+    "summary": "Electronics store in Crosstown (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:crosstown",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:best-priced-electrical-supplies",
+    "type": "location",
+    "name": "Best Priced Electrical Supplies",
+    "summary": "Electronics store in La Perle (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:la-perle",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:beta-audio-and-electronics",
+    "type": "location",
+    "name": "Beta Audio and Electronics",
+    "summary": "Electronics store in Ocean Beach (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ocean-beach",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:easy-electronics",
+    "type": "location",
+    "name": "Easy Electronics",
+    "summary": "Electronics store in Ocean Beach (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ocean-beach",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:acpc",
+    "type": "location",
+    "name": "ACPC",
+    "summary": "Electronics store in Ocean Beach (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ocean-beach",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:aural-expert",
+    "type": "location",
+    "name": "Aural Expert",
+    "summary": "Electronics store in Ocean Beach (Vice-Dale County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ocean-beach",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:empowered-electronics",
+    "type": "location",
+    "name": "Empowered Electronics",
+    "summary": "Electronics store in Belville (Leonard County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:belville",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:game-horde",
+    "type": "location",
+    "name": "Game Horde",
+    "summary": "Electronics store in Port Gellhorn (Kelly County): headphones, earbuds and phone cases.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:port-gellhorn",
+      "kind": "shop",
+      "services": [
+        "headphones",
+        "earbuds",
+        "phone cases"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+      "https://www.theclick.gg/?p=120950"
+    ]
+  },
+  {
+    "id": "location:park-n-glow",
+    "type": "location",
+    "name": "Park N Glow",
+    "summary": "Car wash in Vice City, one of six; the others are RON and Xero branches.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "service",
+      "services": [
+        "car wash"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-car-washes-locations/"
+    ]
+  },
+  {
+    "id": "location:capri-station",
+    "type": "location",
+    "name": "Capri Station",
+    "summary": "Train station in Capri (Mariana County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:capri",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/"
+    ]
+  },
+  {
+    "id": "location:tequesta-station",
+    "type": "location",
+    "name": "Tequesta Station",
+    "summary": "Train station in Tequesta (Vice-Dale County) on the Mule City Line.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:tequesta",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:downtown-station",
+    "type": "location",
+    "name": "Downtown Station",
+    "summary": "Train station in Downtown (Vice-Dale County) on the Mule City Line.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:shoreline-park-station",
+    "type": "location",
+    "name": "Shoreline Park Station",
+    "summary": "Train station in Vice City (Vice-Dale County) on the Mule City Line.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:downtown-north-station",
+    "type": "location",
+    "name": "Downtown North Station",
+    "summary": "Train station in Downtown (Vice-Dale County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/"
+    ]
+  },
+  {
+    "id": "location:courthouse-station",
+    "type": "location",
+    "name": "Courthouse Station",
+    "summary": "Train station in Vice City (Vice-Dale County) on the Mule City Line.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:vice-city-arts-center-station",
+    "type": "location",
+    "name": "Vice City Arts Center Station",
+    "summary": "Train station in Vice City (Vice-Dale County) on the Mule City Line.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:crosstown-station",
+    "type": "location",
+    "name": "Crosstown Station",
+    "summary": "Train station in Crosstown (Vice-Dale County) on the Mule City Line.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:crosstown",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:vice-city-airport-village-station",
+    "type": "location",
+    "name": "Vice City Airport Village Station",
+    "summary": "Train station in Vice City (Vice-Dale County) on the Mule Airport Line.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:vice-city-central-station",
+    "type": "location",
+    "name": "Vice City Central Station",
+    "summary": "Train station in Vice City (Salton, by one guide) where the Amloco regional rail line stops.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:vice-city-airport-central-station",
+    "type": "location",
+    "name": "Vice City Airport Central Station",
+    "summary": "Train station in Vice City (Vice-Dale County) on the Central Line and Mule Airport Line.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:waning-sands-station",
+    "type": "location",
+    "name": "Waning Sands Station",
+    "summary": "Train station in Waning Sands (Leonard County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:waning-sands",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/"
+    ]
+  },
+  {
+    "id": "location:ambrosia-station",
+    "type": "location",
+    "name": "Ambrosia Station",
+    "summary": "Train station in Ambrosia (Kelly County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ambrosia",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/"
+    ]
+  },
+  {
+    "id": "location:port-gellhorn-station",
+    "type": "location",
+    "name": "Port Gellhorn Station",
+    "summary": "Train station in Port Gellhorn (Kelly County) on the Amloco regional rail.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:port-gellhorn",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+      "https://finalboss.io/gta-6-transit-map"
+    ]
+  },
+  {
+    "id": "location:draper-island-station",
+    "type": "location",
+    "name": "Draper Island Station",
+    "summary": "Train station in Draper Island (Kelly County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:draper-island",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/"
+    ]
+  },
+  {
+    "id": "location:grayson-station",
+    "type": "location",
+    "name": "Grayson Station",
+    "summary": "Train station in Grayson (Lummox County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:lummox-county",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/"
+    ]
+  },
+  {
+    "id": "location:millport-station",
+    "type": "location",
+    "name": "Millport Station",
+    "summary": "Train station in Millport (Lummox County).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:millport",
+      "kind": "service",
+      "services": [
+        "train"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-train-stations-locations/"
+    ]
+  },
+  {
+    "id": "activity:gloriana-key-kraken-wreck",
+    "type": "activity",
+    "name": "Kraken wreck",
+    "summary": "A giant sea-monster model wrapped round a sunken ship, deep off Gloriana Key in the Leonida Keys; scuba gear needed.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Kraken",
+      "Kraken easter egg",
+      "sea monster"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/kraken-easter-egg/"
+    ]
+  },
+  {
+    "id": "activity:st-lucia-lighthouse-ghost-ship",
+    "type": "activity",
+    "name": "Ghost ship",
+    "summary": "Night-time puzzle at the St. Lucia lighthouse on Little Hardin Island, Leonard County, ending in a dive for the Cursed Knife.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Ghost Ship easter egg",
+      "lighthouse ghosts",
+      "haunted lighthouse"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Cursed Knife"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/ghost-ship/",
+      "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+    ]
+  },
+  {
+    "id": "activity:tallaloko-container-mushroom",
+    "type": "activity",
+    "name": "Mushroom maze",
+    "summary": "A mystery snack in a shipping container at a building site on Lake Tallaloko that sends whoever eats it through a maze.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Mushroom easter egg",
+      "mushroom trip",
+      "magic mushroom"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Permanent maximum stamina; a tattoo design"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/mushroom-easter-egg/"
+    ]
+  },
+  {
+    "id": "activity:cottonmouth-swamp-witch",
+    "type": "activity",
+    "name": "The Swamp Witch",
+    "summary": "A woman met at night on the eastern road through the Cottonmouth Lake swamp, over three meetings.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Swamp Witch",
+      "Witch of the Swamp"
+    ],
+    "attrs": {
+      "kind": "world-event",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/npc-encounters/cults-and-weirdos/the-swamp-witch/"
+    ]
+  },
+  {
+    "id": "activity:belville-cane-field-voice",
+    "type": "activity",
+    "name": "The Voice in the Tall Grass",
+    "summary": "A child's voice calling from a cane field north of Belville before dawn, which turns hostile.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "cane field voice",
+      "voice in the cane field",
+      "tall grass voice"
+    ],
+    "attrs": {
+      "kind": "world-event",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/npc-encounters/supernatural-and-cryptids/the-voice-in-the-tall-grass/"
+    ]
+  },
+  {
+    "id": "activity:bobcat-key-sea-skeleton",
+    "type": "activity",
+    "name": "The Leviathan",
+    "summary": "A huge sea-monster skeleton on the seabed west of Bobcat Key, Mariana County.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Leviathan skeleton",
+      "sea monster skeleton"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/npc-encounters/supernatural-and-cryptids/the-leviathan/",
+      "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+    ]
+  },
+  {
+    "id": "activity:gambit-bay-jet-ski-dog",
+    "type": "activity",
+    "name": "Cool Dog (jet ski dog)",
+    "summary": "A dog on a jet ski that picks you up from the water in Gambit Bay and leads you to a beach.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Jet Ski Dog",
+      "Cool Dog",
+      "dog on a jet ski"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "A wallet with $1,218"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/jet-ski-dog/",
+      "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+    ]
+  },
+  {
+    "id": "activity:ocean-beach-elevator-clown",
+    "type": "activity",
+    "name": "Haymarket elevator clown",
+    "summary": "A killer-clown scare in a lift of the Haymarket building, Ocean Beach, nodding to Stephen King's IT.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Pennywise",
+      "Pennywise easter egg",
+      "killer clown"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/pennywise-killer-clown-easter-egg/",
+      "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+    ]
+  },
+  {
+    "id": "activity:crosstown-marbelle-hotel-fog",
+    "type": "activity",
+    "name": "Marbelle Hotel fog",
+    "summary": "A Silent Hill-style haunting on the stairs of the Marbelle Hotel in Crosstown that ends with the city under fog.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Silent Hill easter egg",
+      "Marbelle Hotel"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "A safe with cash and a watch; a collectible card"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/marbelle-hotel--silent-hill-easter-egg/"
+    ]
+  },
+  {
+    "id": "activity:gullet-marsh-outpost-crab",
+    "type": "activity",
+    "name": "Giant crab",
+    "summary": "An unkillable giant crab that ambushes you in an abandoned research outpost in Gullet Marsh.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Giant Crab easter egg",
+      "mutant crab"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Cash from a safe; the Crabshack VF5"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/giant-crab-easter-egg/"
+    ]
+  },
+  {
+    "id": "activity:night-road-haunted-car",
+    "type": "activity",
+    "name": "Haunted car",
+    "summary": "A ghostly woman met on lonely roads at night who then haunts your car.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Haunted Car easter egg",
+      "ghost in the car"
+    ],
+    "attrs": {
+      "kind": "world-event",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/haunted-car/"
+    ]
+  },
+  {
+    "id": "activity:key-lento-isle-merman",
+    "type": "activity",
+    "name": "Merman",
+    "summary": "A man in a mermaid tail filming himself on a small island north-west of Key Lento.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Merman easter egg"
+    ],
+    "attrs": {
+      "kind": "world-event",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/merman-easter-egg/"
+    ]
+  },
+  {
+    "id": "activity:key-lento-deck-watcher",
+    "type": "activity",
+    "name": "Immortal Man",
+    "summary": "A man on a house deck in south Key Lento who notices you through a scope and comes after you.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Immortal Man easter egg",
+      "self-aware man"
+    ],
+    "attrs": {
+      "kind": "world-event",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/immortal-man-easter-egg/"
+    ]
+  },
+  {
+    "id": "activity:decor-district-doll-warehouse",
+    "type": "activity",
+    "name": "Robot doll warehouse",
+    "summary": "A Decor District warehouse where recalled animatronic dolls come to life at night.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Robot warehouse",
+      "Vice Noveltease"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "A collectible card"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/robot-doll-warehouse/",
+      "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+    ]
+  },
+  {
+    "id": "activity:ambrosia-rooftop-ufo-house",
+    "type": "activity",
+    "name": "UFO house",
+    "summary": "A house in west Ambrosia with a home-made shuttle on the roof, where a UFO flies past at night.",
+    "spoiler": 2,
+    "chapter": null,
+    "aliases": [
+      "UFO house easter egg"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/ufo-house-easter-egg/"
+    ]
+  },
+  {
+    "id": "activity:bluegrass-tower-egg-nest",
+    "type": "activity",
+    "name": "Easter egg nest",
+    "summary": "A nest at the top of a radio tower in Bluegrass, north of Hamlet; throwing an egg plays a short scene.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Easter egg inside an easter egg"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/easter-egg-nest-easter-egg/",
+      "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+    ]
+  },
+  {
+    "id": "activity:paper-mill-floating-box",
+    "type": "activity",
+    "name": "Floating box (Mario nod)",
+    "summary": "A box floating above the ruins of a paper mill in Moreau that you hit from below, like a Mario block.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Super Mario easter egg",
+      "Mario block",
+      "Mario hats"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Caps marked J and L"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/super-mario-bros/",
+      "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+    ]
+  },
+  {
+    "id": "activity:millport-turtles-and-rat",
+    "type": "activity",
+    "name": "Turtles and a rat (Ninja Turtles nod)",
+    "summary": "Four turtles and a rat by pizza boxes near the water north of Millport, seen at dusk or night.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Ninja Turtles easter egg",
+      "TMNT",
+      "Teenage Mutant Ninja Turtles"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/teenage-mutant-ninja-turtles/",
+      "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+    ]
+  },
+  {
+    "id": "activity:belville-conspiracy-garage",
+    "type": "activity",
+    "name": "Self-aware NPC house",
+    "summary": "A Belville house whose garage holds a conspiracy board about the game world itself.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "San Andreas house",
+      "self-aware NPC"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/self-aware-npc-easter-egg-san-andreas-house/"
+    ]
+  },
+  {
+    "id": "activity:bluegrass-pineapple-bus-stop",
+    "type": "activity",
+    "name": "Pineapple bus stop",
+    "summary": "A bus stop shaped like SpongeBob's pineapple house on Cicada Avenue near Bluegrass.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "SpongeBob's house",
+      "SpongeBob easter egg"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/spongebobs-house-easter-egg/"
+    ]
+  },
+  {
+    "id": "activity:decor-district-painted-tunnel",
+    "type": "activity",
+    "name": "Painted tunnel",
+    "summary": "A mural of a road tunnel in the Decor District that is a solid wall, after the Road Runner cartoons.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Looney Tunes easter egg",
+      "Wile E. Coyote tunnel"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/looney-tunes-easter-egg/"
+    ]
+  },
+  {
+    "id": "activity:washington-island-dexter-flat",
+    "type": "activity",
+    "name": "Dexter's apartment",
+    "summary": "A recreation of Dexter Morgan's apartment block on Washington Island, Vice City, with his kit on the roof and his boat nearby.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Dexter easter egg",
+      "Dexter kill room"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "A knife, $68 and a drivable boat"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/easter-eggs/dexter-easter-eggs/",
+      "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
     ]
   }
 ]

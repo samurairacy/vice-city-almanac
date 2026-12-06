@@ -174,6 +174,7 @@ const STATES = [
   { name: 'chapter 1 start, ceiling 0', setup: () => { profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0, horizon: 'chapter' }); } },
   { name: 'chapter 1 start, defaults', setup: () => { profile.reset(); profile.placeAt({ chapter: 1 }); } },
   { name: 'mid chapter 3, xbox', setup: () => { profile.reset(); profile.placeAt({ mission: midCh3 ? midCh3.key : null, chapter: 3 }); profile.set({ platform: 'xbox', lenses: ['completionist'] }); } },
+  { name: 'chapter 3 start, ceiling 0, no bookmark', setup: () => { profile.reset(); profile.placeAt({ chapter: 3 }); profile.set({ ceiling: 0 }); } },
   { name: 'chapter 3 start, ceiling 1', setup: () => { profile.reset(); profile.placeAt({ chapter: 3 }); profile.set({ ceiling: 1 }); } },
   { name: 'chapter 4 start, ceiling 0', setup: () => { profile.reset(); profile.placeAt({ chapter: 4 }); profile.set({ ceiling: 0 }); } },
   { name: 'chapter 5, ceiling 3, leads shown', setup: () => { profile.reset(); profile.placeAt({ chapter: 5 }); profile.set({ ceiling: 3, horizon: 'all', floor: 'lead' }); } },

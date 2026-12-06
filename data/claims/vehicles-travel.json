@@ -414,7 +414,7 @@
     "text": "There are 19 Pay 'n' Spray locations spread across five counties.",
     "detail": null,
     "kind": "fact",
-    "status": "lead",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -434,10 +434,22 @@
         "stance": "supports",
         "access": "snippet",
         "note": "Search summary only."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-pay-n-spray-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "19 Pay 'n' Sprays, listed by county."
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120866",
+        "stance": "supports",
+        "access": "read",
+        "note": "The same 19, ten of them in Vice-Dale County."
       }
     ],
     "first_seen": null,
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -838,7 +850,8 @@
       "location:wyatt-motors",
       "location:vela-rota-driver-garage",
       "location:bonita-court-garage",
-      "location:atlantic-court-garage"
+      "location:atlantic-court-garage",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -1039,7 +1052,9 @@
       "garages"
     ],
     "entities": [
-      "system:vehicle-registration"
+      "system:vehicle-registration",
+      "location:southside-storage",
+      "term:gta-plus"
     ],
     "sources": [
       {
@@ -1108,7 +1123,7 @@
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.max-vehicle-slots",
     "impact": 2
@@ -1758,7 +1773,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.randy-wish-list-size",
     "impact": 1
@@ -3455,7 +3470,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4435,7 +4450,8 @@
       "time"
     ],
     "entities": [
-      "system:fast-travel"
+      "system:fast-travel",
+      "system:time-of-day"
     ],
     "sources": [
       {
@@ -5039,7 +5055,8 @@
       "police"
     ],
     "entities": [
-      "location:vice-city-international-airport"
+      "location:vice-city-international-airport",
+      "vehicle:hauners-p-996-lazer"
     ],
     "sources": [
       {
@@ -5247,7 +5264,7 @@
     "text": "Anchor a boat by holding D-pad Left for the Vehicle Menu, moving to the VEHICLE tab and selecting ANCHOR; opening the throttle raises it again.",
     "detail": null,
     "kind": "mechanic",
-    "status": "anecdotal",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -5274,10 +5291,16 @@
         "stance": "mentions",
         "access": "relay",
         "note": "Lead from the first research summary (a ChatGPT report)."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-car-bike-boat-systems/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Boats' Vehicle Menu has an Anchor that keeps the boat stable while diving; it does not say how the anchor is raised."
       }
     ],
-    "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5523,7 +5546,7 @@
   },
   {
     "id": "vehicles-travel.standouts-not-100-percent",
-    "text": "Standout vehicles do not count toward 100% completion; scanning 200 base models does.",
+    "text": "For 100% you need any 200 of the 277 base models logged; a model counts once scanned with WAiNK or driven. Standouts do not count.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -5536,7 +5559,9 @@
     ],
     "tags": [
       "rare-vehicles",
-      "completion"
+      "completion",
+      "vehicles",
+      "100-percent"
     ],
     "entities": [
       "system:standout-vehicles",
@@ -5556,9 +5581,16 @@
         "access": "read",
         "basis": null,
         "note": "Any 200 of 277 base models; Standouts not needed."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/vehicles/p-996-lazer",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": null
       }
     ],
-    "first_seen": "2026-11-25",
+    "first_seen": "2026-11-24",
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": null,
@@ -5791,7 +5823,12 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink",
+      "vehicle:ascot-paragon",
+      "vehicle:buckingham-windsor-drop",
+      "vehicle:karin-futo"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-coupes/",
@@ -5843,7 +5880,15 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink",
+      "vehicle:bravado-gauntlet-hellfire",
+      "vehicle:declasse-vamos",
+      "vehicle:schyster-born-free-deviant",
+      "vehicle:sirius-axanthic-transgressor",
+      "vehicle:vapid-ganado",
+      "vehicle:vintage-pack-vapid-stanier"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-muscle-cars/",
@@ -5888,7 +5933,11 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink",
+      "vehicle:bf-bandito",
+      "vehicle:wymans-67-dominator-buggy"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-off-road-vehicles/",
@@ -5940,7 +5989,10 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink",
+      "vehicle:declasse-yosemite-1500"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-pickups-pickup-trucks/",
@@ -5992,7 +6044,11 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink",
+      "vehicle:ocelot-jugular",
+      "vehicle:vintage-pack-vapid-stanier"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-sedans/",
@@ -6037,7 +6093,14 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink",
+      "region:ocean-beach",
+      "vehicle:bravado-banshee",
+      "vehicle:invetero-coquette-d10",
+      "vehicle:pfister-growler",
+      "vehicle:pfister-neon"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-sports-cars/",
@@ -6096,7 +6159,9 @@
       "vehicle:grotti-itali-rsx",
       "vehicle:piccia-furia",
       "vehicle:granforma-zorrusso",
-      "vehicle:truffade-thrax"
+      "vehicle:truffade-thrax",
+      "app:waink",
+      "region:ocean-beach"
     ],
     "sources": [
       {
@@ -6149,7 +6214,14 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink",
+      "vehicle:annis-hellion",
+      "vehicle:benefactor-dubsta",
+      "vehicle:buckingham-jubilee",
+      "vehicle:gallivanter-baller-st-d",
+      "vehicle:pegassi-toros"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-suvs/",
@@ -6194,7 +6266,9 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-vans/",
@@ -6239,7 +6313,11 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink",
+      "vehicle:jasons-dinka-enduro",
+      "vehicle:western-nightblade"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-bikes-motorcycles/",
@@ -6287,7 +6365,9 @@
     "entities": [
       "vehicle:shitzu-squalo",
       "vehicle:jasons-crest-kayak",
-      "vehicle:jasons-jet-ski"
+      "vehicle:jasons-jet-ski",
+      "app:waink",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -6341,7 +6421,8 @@
       "vehicle-classes"
     ],
     "entities": [
-      "vehicle:bottcher-duster"
+      "vehicle:bottcher-duster",
+      "app:waink"
     ],
     "sources": [
       {
@@ -6394,7 +6475,9 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-service-trucks/",
@@ -6446,7 +6529,9 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-utility-vehicles/",
@@ -6498,7 +6583,9 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-emergency-vehicles/",
@@ -6553,7 +6640,8 @@
     "entities": [
       "vehicle:hauners-rhino-tank",
       "vehicle:hauners-p-996-lazer",
-      "location:mile-zero-air-station"
+      "location:mile-zero-air-station",
+      "app:waink"
     ],
     "sources": [
       {
@@ -6606,7 +6694,9 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-industrial-vehicles/",
@@ -6658,7 +6748,9 @@
       "vehicles",
       "vehicle-classes"
     ],
-    "entities": [],
+    "entities": [
+      "app:waink"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-transport-vehicles/",
@@ -6728,52 +6820,6 @@
     "impact": 1
   },
   {
-    "id": "vehicles-travel.base-models-200-for-100",
-    "text": "For 100% you need any 200 of the 277 base models logged; a model counts once scanned with WAiNK or driven. Standouts do not count.",
-    "detail": null,
-    "action": null,
-    "action_spoiler": null,
-    "kind": "fact",
-    "status": "confirmed",
-    "spoiler": 0,
-    "spoils_until": null,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "completionist"
-    ],
-    "tags": [
-      "vehicles",
-      "100-percent"
-    ],
-    "entities": [
-      "system:standout-vehicles"
-    ],
-    "sources": [
-      {
-        "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
-        "stance": "supports",
-        "access": "read",
-        "basis": null,
-        "note": null
-      },
-      {
-        "url": "https://www.gtabase.com/gta-6/vehicles/p-996-lazer",
-        "stance": "supports",
-        "access": "read",
-        "basis": null,
-        "note": null
-      }
-    ],
-    "first_seen": "2026-11-24",
-    "last_checked": "2026-12-07",
-    "version": null,
-    "patched_by": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
     "id": "vehicles-travel.where-base-models-spawn",
     "text": "Base models have home turf: high-end cars around Ocean Beach, trucks and off-roaders in the countryside, helicopters on rooftop helipads, planes at airstrips, boats in Vice City harbour.",
     "detail": "PowerPyx also puts military vehicles at Mile Zero Air Station (or arriving at a high wanted level) and service vehicles at construction and industrial sites.",
@@ -6796,7 +6842,8 @@
     ],
     "entities": [
       "location:mile-zero-air-station",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -6953,7 +7000,9 @@
       "vehicle:1010-cheetah",
       "vehicle:andrew-nodes-thrax",
       "vehicle:progen-purple-drank-emerus",
-      "vehicle:progen-royal-ruby-emerus"
+      "vehicle:progen-royal-ruby-emerus",
+      "vehicle:grotti-dolce-vita-rsx",
+      "vehicle:pegassi-dantes-vitello"
     ],
     "sources": [
       {
@@ -7011,7 +7060,8 @@
       "vehicle:moses-sultan",
       "vehicle:annis-venturas-blvd-elegy",
       "vehicle:black-widow-emerus",
-      "vehicle:benefactor-nightlight-schafter"
+      "vehicle:benefactor-nightlight-schafter",
+      "term:gta-plus"
     ],
     "sources": [
       {
@@ -7065,7 +7115,9 @@
       "standouts"
     ],
     "entities": [
-      "system:standout-vehicles"
+      "system:standout-vehicles",
+      "vehicle:grotti-status-rsx",
+      "vehicle:progen-seaspray-emerus"
     ],
     "sources": [
       {
@@ -7174,7 +7226,8 @@
       "standouts"
     ],
     "entities": [
-      "system:standout-vehicles"
+      "system:standout-vehicles",
+      "activity:demolition-derby"
     ],
     "sources": [
       {
@@ -7455,7 +7508,8 @@
       "vehicle:imponte-bloodbath-phoenix",
       "vehicle:bravado-devils-rope-gauntlet",
       "vehicle:vapid-firebug-dominator",
-      "vehicle:dundreary-cherry-bomb-chino"
+      "vehicle:dundreary-cherry-bomb-chino",
+      "vehicle:vapid-ganado"
     ],
     "sources": [
       {
@@ -7511,7 +7565,8 @@
     "entities": [
       "system:standout-vehicles",
       "vehicle:declasse-endurance-mamba-gt",
-      "vehicle:reynolds-revival-kit-car"
+      "vehicle:reynolds-revival-kit-car",
+      "vehicle:pfister-class-act-comet"
     ],
     "sources": [
       {
@@ -7734,7 +7789,8 @@
       "standouts"
     ],
     "entities": [
-      "system:standout-vehicles"
+      "system:standout-vehicles",
+      "vehicle:vapid-ganado"
     ],
     "sources": [
       {
@@ -7788,7 +7844,8 @@
       "standouts"
     ],
     "entities": [
-      "system:standout-vehicles"
+      "system:standout-vehicles",
+      "vehicle:pegassi-gold-rush-tempesta"
     ],
     "sources": [
       {
@@ -8060,7 +8117,8 @@
       "standouts"
     ],
     "entities": [
-      "system:standout-vehicles"
+      "system:standout-vehicles",
+      "vehicle:pegassi-splattered-vitello"
     ],
     "sources": [
       {
@@ -8332,7 +8390,9 @@
     "entities": [
       "vehicle:pegassi-vitello",
       "vehicle:bravado-gauntlet-hellfire",
-      "vehicle:piccia-furia"
+      "vehicle:piccia-furia",
+      "system:standout-vehicles",
+      "vehicle:andrew-nodes-thrax"
     ],
     "sources": [
       {
@@ -8480,7 +8540,8 @@
       "wanted"
     ],
     "entities": [
-      "vehicle:hauners-rhino-tank"
+      "vehicle:hauners-rhino-tank",
+      "location:mile-zero-air-station"
     ],
     "sources": [
       {
@@ -8590,6 +8651,18 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Says to shoot some enemies from inside the tank until it unlocks."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Says to take out enemies from inside the tank until it unlocks."
       }
     ],
     "first_seen": "2026-11-18",
@@ -8735,7 +8808,7 @@
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8753,7 +8826,8 @@
       "vehicle:hauners-rhino-tank",
       "vehicle:hauners-p-996-lazer",
       "cheat:hauners-rhino-tank",
-      "cheat:hauners-p-996-lazer"
+      "cheat:hauners-p-996-lazer",
+      "system:challenges"
     ],
     "sources": [
       {
@@ -8762,6 +8836,12 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://alcasthq.com/gta-6-challenges/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rhino tank for all 10 Survival challenges; P-996 Lazer for all 80."
       }
     ],
     "first_seen": "2026-11-18",
@@ -8795,7 +8875,9 @@
     "entities": [
       "region:mariana-county",
       "region:kelly-county",
-      "location:key-lento-airstrip"
+      "location:key-lento-airstrip",
+      "region:key-lento",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -8838,7 +8920,8 @@
       "vehicle:jasons-dinka-enduro",
       "vehicle:jasons-crest-kayak",
       "term:ultimate-edition",
-      "region:key-lento"
+      "region:key-lento",
+      "location:jasons-house"
     ],
     "sources": [
       {
@@ -8918,7 +9001,9 @@
     "entities": [
       "vehicle:wymans-67-dominator-buggy",
       "region:grassrivers",
-      "mission:thrillbillies"
+      "mission:thrillbillies",
+      "region:mariana-county",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -8959,7 +9044,9 @@
     "entities": [
       "vehicle:wymans-67-dominator-buggy",
       "location:paradise-garage",
-      "region:watson-bay"
+      "region:watson-bay",
+      "region:mariana-county",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -9009,7 +9096,8 @@
     "entities": [
       "vehicle:wymans-67-dominator-buggy",
       "collectible-set:wymans-cars",
-      "character:wyman"
+      "character:wyman",
+      "vehicle:sirius-axanthic-transgressor"
     ],
     "sources": [
       {
@@ -9062,7 +9150,8 @@
       "stats"
     ],
     "entities": [
-      "vehicle:wymans-67-dominator-buggy"
+      "vehicle:wymans-67-dominator-buggy",
+      "character:wyman"
     ],
     "sources": [
       {
@@ -9110,7 +9199,9 @@
     "entities": [
       "vehicle:vintage-pack-vapid-stanier",
       "region:ocean-beach",
-      "mission:welcome-to-vice-city"
+      "mission:welcome-to-vice-city",
+      "term:ultimate-edition",
+      "term:vintage-vice-city-pack"
     ],
     "sources": [
       {
@@ -9297,7 +9388,8 @@
     ],
     "entities": [
       "collectible-set:wymans-cars",
-      "term:ultimate-edition"
+      "term:ultimate-edition",
+      "character:wyman"
     ],
     "sources": [
       {
@@ -9339,7 +9431,10 @@
     "entities": [
       "vehicle:sirius-axanthic-transgressor",
       "collectible-set:wymans-cars",
-      "region:port-gellhorn"
+      "region:port-gellhorn",
+      "app:buckme",
+      "app:waink",
+      "region:capri"
     ],
     "sources": [
       {
@@ -9374,7 +9469,7 @@
   {
     "id": "vehicles-travel.wyman-riata",
     "text": "Wyman's Riata: scan three '70 Riata wrecks in Mariana County (Key Lento's Sunset Dr, Southwind, and behind an old gas station north of Grassrivers Cafe & Deli).",
-    "detail": "Push Square: under a house on Sunset Dr opposite the Key Lento police impound; a carport at the end of Cangrejo St, Southwind; behind the abandoned gas station on Old Fort Rd, Shoreless Keys. Fee $1,500 (Push Square). Its stats lean off-road (7.2).",
+    "detail": "Push Square: under a house on Sunset Dr opposite the Key Lento police impound; a carport at the end of Cangrejo St, Southwind; behind the abandoned gas station on Old Fort Rd, Shoeless Keys. Fee $1,500 (Push Square). Its stats lean off-road (7.2).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9396,7 +9491,10 @@
       "vehicle:vapid-survivor-riata",
       "collectible-set:wymans-cars",
       "region:mariana-county",
-      "region:key-lento"
+      "region:key-lento",
+      "region:grassrivers",
+      "region:shoeless-keys",
+      "region:southwind"
     ],
     "sources": [
       {
@@ -9454,7 +9552,8 @@
       "collectible-set:wymans-cars",
       "region:kelly-county",
       "region:ambrosia",
-      "location:thrillbilly-mud-club"
+      "location:thrillbilly-mud-club",
+      "region:moreau"
     ],
     "sources": [
       {
@@ -9512,7 +9611,8 @@
       "collectible-set:wymans-cars",
       "region:salton",
       "region:watson-bay",
-      "region:capri"
+      "region:capri",
+      "region:casanova-island"
     ],
     "sources": [
       {
@@ -9568,7 +9668,10 @@
     ],
     "entities": [
       "vehicle:schyster-born-free-deviant",
-      "collectible-set:wymans-cars"
+      "collectible-set:wymans-cars",
+      "app:buckme",
+      "character:wyman",
+      "vehicle:reynolds-revival-kit-car"
     ],
     "sources": [
       {
@@ -9623,7 +9726,8 @@
     ],
     "entities": [
       "vehicle:schyster-born-free-deviant",
-      "collectible-set:wymans-cars"
+      "collectible-set:wymans-cars",
+      "character:wyman"
     ],
     "sources": [
       {
@@ -9684,7 +9788,8 @@
       "vehicle:vapid-survivor-riata",
       "vehicle:declasse-endurance-mamba-gt",
       "vehicle:reynolds-revival-kit-car",
-      "vehicle:schyster-born-free-deviant"
+      "vehicle:schyster-born-free-deviant",
+      "character:wyman"
     ],
     "sources": [
       {
@@ -9730,11 +9835,13 @@
       "vehicles",
       "wyman",
       "bug",
-      "missable"
+      "missable",
+      "symptom-wont-start"
     ],
     "entities": [
       "vehicle:wymans-67-dominator-buggy",
-      "collectible-set:wymans-cars"
+      "collectible-set:wymans-cars",
+      "character:wyman"
     ],
     "sources": [
       {
@@ -9743,9 +9850,23 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3hvxd/how_to_trigger_the_wyman_classic_cars_quest/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Buggy collected in Chapter 4, no messages followed."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-12-02",
+    "first_seen": "2026-11-23",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -9776,7 +9897,8 @@
     "entities": [
       "vehicle:declasse-endurance-mamba-gt",
       "vehicle:reynolds-revival-kit-car",
-      "vehicle:vapid-survivor-riata"
+      "vehicle:vapid-survivor-riata",
+      "character:wyman"
     ],
     "sources": [
       {
@@ -9824,7 +9946,8 @@
       "vehicle:declasse-endurance-mamba-gt",
       "vehicle:reynolds-revival-kit-car",
       "vehicle:schyster-born-free-deviant",
-      "vehicle:wymans-67-dominator-buggy"
+      "vehicle:wymans-67-dominator-buggy",
+      "character:wyman"
     ],
     "sources": [
       {
@@ -9870,7 +9993,8 @@
       "wish-list"
     ],
     "entities": [
-      "activity:randy-wish-list"
+      "activity:randy-wish-list",
+      "vehicle:declasse-mamba-gt"
     ],
     "sources": [
       {
@@ -9910,7 +10034,8 @@
     ],
     "entities": [
       "activity:randy-wish-list",
-      "vehicle:pfister-neon"
+      "vehicle:pfister-neon",
+      "vehicle:declasse-mamba-gt"
     ],
     "sources": [
       {
@@ -9951,7 +10076,8 @@
     ],
     "entities": [
       "activity:randy-wish-list",
-      "location:leonida-auto-world"
+      "location:leonida-auto-world",
+      "character:randy"
     ],
     "sources": [
       {
@@ -9998,7 +10124,8 @@
       "wish-list"
     ],
     "entities": [
-      "activity:randy-wish-list"
+      "activity:randy-wish-list",
+      "character:randy"
     ],
     "sources": [
       {
@@ -10047,7 +10174,8 @@
     ],
     "entities": [
       "activity:randy-wish-list",
-      "location:leonida-auto-world"
+      "location:leonida-auto-world",
+      "character:randy"
     ],
     "sources": [
       {
@@ -10304,7 +10432,8 @@
       "vehicle:pfister-growler",
       "vehicle:bravado-banshee",
       "vehicle:gallivanter-baller-st-d",
-      "vehicle:pfister-neon"
+      "vehicle:pfister-neon",
+      "character:randy"
     ],
     "sources": [
       {
@@ -10380,7 +10509,8 @@
       "money"
     ],
     "entities": [
-      "activity:randy-wish-list"
+      "activity:randy-wish-list",
+      "character:randy"
     ],
     "sources": [
       {
@@ -10534,7 +10664,9 @@
     "entities": [
       "activity:randy-wish-list",
       "vehicle:buckingham-windsor-drop",
-      "region:bayside"
+      "region:bayside",
+      "region:capri",
+      "region:tallaloko"
     ],
     "sources": [
       {
@@ -10632,7 +10764,8 @@
     "entities": [
       "activity:randy-wish-list",
       "vehicle:grotti-itali-rsx",
-      "region:bayside"
+      "region:bayside",
+      "region:capri"
     ],
     "sources": [
       {
@@ -10731,7 +10864,9 @@
       "activity:randy-wish-list",
       "vehicle:pegassi-tempesta",
       "region:vespucci-island",
-      "region:tallaloko"
+      "region:tallaloko",
+      "character:randy",
+      "region:lummox-county"
     ],
     "sources": [
       {
@@ -10781,7 +10916,8 @@
       "activity:randy-wish-list",
       "vehicle:ascot-paragon",
       "region:bayside",
-      "region:belville"
+      "region:belville",
+      "character:randy"
     ],
     "sources": [
       {
@@ -10831,7 +10967,9 @@
       "activity:randy-wish-list",
       "vehicle:piccia-furia",
       "region:vespucci-island",
-      "region:vice-city"
+      "region:vice-city",
+      "character:randy",
+      "region:peacock-estates"
     ],
     "sources": [
       {
@@ -10881,7 +11019,8 @@
       "activity:randy-wish-list",
       "vehicle:bravado-gauntlet-hellfire",
       "region:capri",
-      "region:hamlet"
+      "region:hamlet",
+      "character:randy"
     ],
     "sources": [
       {
@@ -10938,7 +11077,9 @@
       "activity:randy-wish-list",
       "vehicle:pegassi-toros",
       "region:southside",
-      "region:tequesta"
+      "region:tequesta",
+      "region:capri",
+      "region:kelly-county"
     ],
     "sources": [
       {
@@ -10988,7 +11129,9 @@
       "activity:randy-wish-list",
       "vehicle:buckingham-jubilee",
       "region:bayside",
-      "region:belville"
+      "region:belville",
+      "region:rialto-islands",
+      "region:starfish-island"
     ],
     "sources": [
       {
@@ -11088,7 +11231,9 @@
       "activity:randy-wish-list",
       "vehicle:benefactor-dubsta",
       "region:bayside",
-      "region:downtown"
+      "region:downtown",
+      "region:rialto-islands",
+      "region:starfish-island"
     ],
     "sources": [
       {
@@ -11138,7 +11283,10 @@
       "activity:randy-wish-list",
       "vehicle:gallivanter-baller-st-d",
       "region:vice-city",
-      "region:southside"
+      "region:southside",
+      "region:casanova-island",
+      "region:rialto-islands",
+      "region:starfish-island"
     ],
     "sources": [
       {
@@ -11187,7 +11335,8 @@
     "entities": [
       "activity:randy-wish-list",
       "vehicle:pfister-neon",
-      "region:belville"
+      "region:belville",
+      "region:peacock-estates"
     ],
     "sources": [
       {
@@ -11236,7 +11385,8 @@
       "activity:randy-wish-list",
       "vehicle:granforma-zorrusso",
       "mission:clonin-keys-makin-gs",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "gear:key-cloner"
     ],
     "sources": [
       {
@@ -11340,7 +11490,9 @@
       "activity:randy-wish-list",
       "vehicle:invetero-coquette-d10",
       "location:chatfield-storage-logistics",
-      "region:waxman-island"
+      "region:waxman-island",
+      "character:randy",
+      "mission:ch4-waxman-island-yard-car"
     ],
     "sources": [
       {
@@ -11397,7 +11549,9 @@
       "activity:randy-wish-list",
       "vehicle:declasse-mamba-gt",
       "mission:dale-mamba",
-      "location:leaf-links"
+      "location:leaf-links",
+      "character:randy",
+      "location:leonida-auto-world"
     ],
     "sources": [
       {
@@ -11447,7 +11601,8 @@
       "activity:randy-wish-list",
       "vehicle:truffade-thrax",
       "region:dalton-island",
-      "location:dalton-island-ferry"
+      "location:dalton-island-ferry",
+      "mission:ch4-dalton-island-club-car"
     ],
     "sources": [
       {
@@ -11497,7 +11652,9 @@
       "activity:randy-wish-list",
       "vehicle:declasse-mamba-gt",
       "vehicle:truffade-thrax",
-      "region:millport"
+      "region:millport",
+      "character:randy",
+      "mission:ch4-balsero-export-convoy"
     ],
     "sources": [
       {
@@ -11546,7 +11703,9 @@
     "entities": [
       "activity:randy-wish-list",
       "vehicle:wish-list-reward-car",
-      "region:balsero"
+      "region:balsero",
+      "location:domestic-timbers",
+      "mission:ch4-balsero-reward-garage"
     ],
     "sources": [
       {
@@ -11600,7 +11759,8 @@
       "ownership"
     ],
     "entities": [
-      "vehicle:wish-list-reward-car"
+      "vehicle:wish-list-reward-car",
+      "mission:ch4-balsero-reward-garage"
     ],
     "sources": [
       {
@@ -11647,7 +11807,8 @@
       "ownership"
     ],
     "entities": [
-      "vehicle:wish-list-reward-car"
+      "vehicle:wish-list-reward-car",
+      "mission:ch4-balsero-reward-garage"
     ],
     "sources": [
       {
@@ -11966,7 +12127,8 @@
     "entities": [
       "mission:steal-vehicles-for-moses",
       "vehicle:declasse-vamos",
-      "location:moses-garage"
+      "location:moses-garage",
+      "region:grayson"
     ],
     "sources": [
       {
@@ -12023,7 +12185,8 @@
       "mission:steal-vehicles-for-moses",
       "vehicle:western-nightblade",
       "location:moses-garage",
-      "region:ambrosia"
+      "region:ambrosia",
+      "faction:final-chapter-mc"
     ],
     "sources": [
       {
@@ -12084,7 +12247,9 @@
       "vehicle:annis-hellion",
       "vehicle:bf-bandito",
       "vehicle:declasse-vamos",
-      "vehicle:western-nightblade"
+      "vehicle:western-nightblade",
+      "mission:daily-driver",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -12124,7 +12289,13 @@
     ],
     "entities": [
       "vehicle:ambrosia-impound-job-car",
-      "region:ambrosia"
+      "region:ambrosia",
+      "character:wyman",
+      "location:thrillbilly-mud-club",
+      "mission:thrillbillies",
+      "system:vehicle-impound",
+      "mission:ch3-ambrosia-impound-theft",
+      "character:mud-club-biker-leader"
     ],
     "sources": [
       {
@@ -12291,9 +12462,23 @@
         "access": "snippet",
         "basis": null,
         "note": "Snippet: the reliable spawn is the upper-level car park of a Vice Beach building with a rooftop helipad."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTASyndicate/comments/1y8erm5/you_can_get_a_free_solid_gold_tempesta_outside_a/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A post promoting the author's map, plus one first-hand comment: outside a Washington Beach hotel, reached by a ramp."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-12-02",
+    "first_seen": "2026-11-29",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -12325,7 +12510,8 @@
     ],
     "entities": [
       "vehicle:pegassi-gold-rush-tempesta",
-      "gear:key-cloner"
+      "gear:key-cloner",
+      "system:vehicle-trackers"
     ],
     "sources": [
       {
@@ -12396,7 +12582,14 @@
       "vehicle:progen-royal-ruby-emerus",
       "vehicle:pfister-class-act-comet",
       "vehicle:progen-purple-drank-emerus",
-      "vehicle:pegassi-splattered-vitello"
+      "vehicle:pegassi-splattered-vitello",
+      "collectible-set:scoop-containers",
+      "location:gellhorn-international-raceway",
+      "region:capri",
+      "region:rialto-islands",
+      "region:starfish-island",
+      "region:waxman-island",
+      "system:standout-vehicles"
     ],
     "sources": [
       {
@@ -12479,7 +12672,9 @@
       "ownership"
     ],
     "entities": [
-      "vehicle:andrew-nodes-thrax"
+      "vehicle:andrew-nodes-thrax",
+      "gear:key-cloner",
+      "region:starfish-island"
     ],
     "sources": [
       {
@@ -12574,7 +12769,8 @@
       "standouts"
     ],
     "entities": [
-      "vehicle:black-widow-emerus"
+      "vehicle:black-widow-emerus",
+      "system:standout-vehicles"
     ],
     "sources": [
       {
@@ -12629,7 +12825,8 @@
     ],
     "entities": [
       "vehicle:progen-seaspray-emerus",
-      "region:capri"
+      "region:capri",
+      "system:standout-vehicles"
     ],
     "sources": [
       {
@@ -12685,7 +12882,9 @@
     "entities": [
       "vehicle:grotti-status-rsx",
       "region:port-gellhorn",
-      "location:gellhorn-international-raceway"
+      "location:gellhorn-international-raceway",
+      "gear:key-cloner",
+      "system:standout-vehicles"
     ],
     "sources": [
       {
@@ -12739,7 +12938,9 @@
       "standouts"
     ],
     "entities": [
-      "vehicle:pegassi-dantes-vitello"
+      "vehicle:pegassi-dantes-vitello",
+      "region:starfish-island",
+      "system:standout-vehicles"
     ],
     "sources": [
       {
@@ -12793,7 +12994,9 @@
       "standouts"
     ],
     "entities": [
-      "vehicle:grotti-dolce-vita-rsx"
+      "vehicle:grotti-dolce-vita-rsx",
+      "region:rialto-islands",
+      "system:standout-vehicles"
     ],
     "sources": [
       {
@@ -12847,7 +13050,9 @@
       "standouts"
     ],
     "entities": [
-      "vehicle:pfister-class-act-comet"
+      "vehicle:pfister-class-act-comet",
+      "region:starfish-island",
+      "system:standout-vehicles"
     ],
     "sources": [
       {
@@ -12902,7 +13107,8 @@
     ],
     "entities": [
       "vehicle:pegassi-splattered-vitello",
-      "region:capri"
+      "region:capri",
+      "system:standout-vehicles"
     ],
     "sources": [
       {
@@ -12964,7 +13170,9 @@
       "vehicle:pegassi-vitello",
       "vehicle:progen-royal-ruby-emerus",
       "vehicle:pegassi-gold-rush-tempesta",
-      "system:standout-vehicles"
+      "system:standout-vehicles",
+      "character:wyman",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -13848,7 +14056,8 @@
     ],
     "entities": [
       "vehicle:progen-royal-ruby-emerus",
-      "location:vespucci-mansion"
+      "location:vespucci-mansion",
+      "vehicle:black-widow-emerus"
     ],
     "sources": [
       {
@@ -13889,7 +14098,9 @@
     "entities": [
       "vehicle:bravado-devils-rope-gauntlet",
       "vehicle:pegassi-charred-toros",
-      "vehicle:granforma-zorrusso"
+      "vehicle:granforma-zorrusso",
+      "system:standout-vehicles",
+      "vehicle:black-widow-emerus"
     ],
     "sources": [
       {
@@ -13939,7 +14150,7 @@
     "id": "vehicles-travel.vice-vinyl-district",
     "text": "Vice Vinyl, the vinyl-wrap shop, is in southern Stockyard, Vice City.",
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -13952,7 +14163,8 @@
     ],
     "entities": [
       "location:vice-vinyl",
-      "region:stockyard"
+      "region:stockyard",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -13992,7 +14204,11 @@
       "properties"
     ],
     "entities": [
-      "system:vehicle-registration"
+      "system:vehicle-registration",
+      "location:diablo-roofing",
+      "location:domestic-timbers",
+      "location:southside-storage",
+      "term:gta-plus"
     ],
     "sources": [
       {
@@ -14000,6 +14216,12 @@
         "stance": "supports",
         "access": "read",
         "note": "24 garage slots plus 2 personal vehicles."
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y7euna/is_there_a_way_to_get_more_car_storage/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One player has 24 registered and estimates 27, counting McClane and the street-art garage at one slot each."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14026,7 +14248,11 @@
       "properties"
     ],
     "entities": [
-      "app:vice-city-real-estate"
+      "app:vice-city-real-estate",
+      "location:diablo-roofing",
+      "location:southside-storage",
+      "term:gta-plus",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -14079,7 +14305,18 @@
       "location:wyatt-motors",
       "location:vela-rota-driver-garage",
       "location:bonita-court-garage",
-      "location:atlantic-court-garage"
+      "location:atlantic-court-garage",
+      "location:y-hotel",
+      "region:ambrosia",
+      "region:belville",
+      "region:capri",
+      "region:frogswater",
+      "region:kelly-county",
+      "region:ocean-beach",
+      "region:port-gellhorn",
+      "region:salton",
+      "region:tequesta",
+      "region:washington-island"
     ],
     "sources": [
       {
@@ -14133,6 +14370,13 @@
         "stance": "supports",
         "access": "read",
         "note": "App or WAiNK scan of the sign."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y67x41/has_anyone_had_trouble_buying_the_store_n_bolt/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "One player made the Store n' Bolt listing appear by scanning its sale sign."
       }
     ],
     "first_seen": "2026-11-24",
@@ -14180,6 +14424,25 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Available after Daily Driver with the other seven."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4urve/missing_one_garage_to_purchase/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "One player unlocked it after handing Halifax the statue in Chapter 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1yc51to/store_n_bolt_garage_not_available/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Second-hand and untested comments both ways."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-24",
@@ -14255,7 +14518,8 @@
       "location:mcclane-garage",
       "vehicle:vapid-ganado",
       "weapon:brians-1922",
-      "mission:unwanted-attention"
+      "mission:unwanted-attention",
+      "region:hamlet"
     ],
     "sources": [
       {
@@ -14269,6 +14533,13 @@
         "stance": "supports",
         "access": "read",
         "note": "The Ganado and Brian's 1922; open it during Unwanted Attention or later, else after Chapter 5."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7bgzh/unknown_garages/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "One player could not open it in Chapter 5; the poster's update says after the story."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14280,7 +14551,7 @@
   {
     "id": "vehicles-travel.domestic-timbers-reward",
     "text": "Domestic Timbers is a one-car garage you get for finishing Randy's car questline, which ends with Delivery Day; a Tempesta waits inside.",
-    "detail": "KeenGamer puts it in Balsero, where Randy's lot is; LibertyCity in Salton. Filed under Vice City until settled.",
+    "detail": "KeenGamer and the Wish List reward pages put it in Balsero, where Randy's lot is; LibertyCity puts it in Salton.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -14297,7 +14568,12 @@
     "entities": [
       "location:domestic-timbers",
       "character:randy",
-      "activity:randy-wish-list"
+      "activity:randy-wish-list",
+      "region:balsero",
+      "region:salton",
+      "region:vice-city",
+      "vehicle:wish-list-reward-car",
+      "mission:ch4-balsero-reward-garage"
     ],
     "sources": [
       {
@@ -14344,7 +14620,8 @@
     "entities": [
       "location:diablo-roofing",
       "collectible-set:ahol-street-art",
-      "app:waink"
+      "app:waink",
+      "region:salton"
     ],
     "sources": [
       {
@@ -14370,6 +14647,19 @@
         "stance": "mentions",
         "access": "read",
         "note": "112 pieces; names no reward."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9u0yg/ahol_street_art/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: all 112 scans gave the garage free, with a customised Dinka '85 Blista."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14448,7 +14738,8 @@
       "location:scuttlebutt-drive-garage",
       "character:cal-hampton",
       "region:key-lento",
-      "activity:fishing"
+      "activity:fishing",
+      "location:coastal-auto-care"
     ],
     "sources": [
       {
@@ -14462,6 +14753,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Key Lento."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7bgzh/unknown_garages/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "The poster's update names it as the fishing reward; not first-hand."
       }
     ],
     "first_seen": "2026-12-02",
@@ -14491,7 +14788,9 @@
       "location:crosstown-garage",
       "term:gta-plus",
       "vehicle:annis-venturas-blvd-elegy",
-      "term:weapon-locker"
+      "term:weapon-locker",
+      "region:crosstown",
+      "region:la-perle"
     ],
     "sources": [
       {
@@ -14545,7 +14844,8 @@
       "location:shore-court-garage",
       "term:vintage-vice-city-pack",
       "region:ocean-beach",
-      "term:weapon-locker"
+      "term:weapon-locker",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -14565,6 +14865,26 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Ties Shore Court to a VC Retro pack in the Ultimate Edition."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6_playbook/comments/1ybcwxx/the_55_stanier_is_parked_right_outside_the_ocean/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "PS5, first-hand: among Lucia's Vintage Vice City Pack rewards, with the '55 Stanier outside the Ocean View Hotel."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4nk6f/shore_court_garage_not_showing_up_on_the_map/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: the poster's Vintage Vice City Pack garage."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-19",
@@ -14593,7 +14913,10 @@
       "location:paradise-garage",
       "mission:thrillbillies",
       "term:ultimate-edition",
-      "character:wyman"
+      "character:wyman",
+      "region:grassrivers",
+      "region:watson-bay",
+      "vehicle:wymans-67-dominator-buggy"
     ],
     "sources": [
       {
@@ -14618,6 +14941,528 @@
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.pay-n-spray-branches-mariana",
+    "text": "Pay 'n' Sprays (repair and respray) in Mariana County (4): Southwind, Key Lento, Watson Bay, Grassrivers.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "vehicles"
+    ],
+    "entities": [
+      "location:pay-n-spray",
+      "region:grassrivers",
+      "region:key-lento",
+      "region:mariana-county",
+      "region:watson-bay"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-pay-n-spray-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120866",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/pay-n-spray-guide-grand-theft-auto-6-locations-services/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.pay-n-spray-branches-vice-dale",
+    "text": "Pay 'n' Sprays (repair and respray) in Vice-Dale County (10): Hamlet, Salton, West Vice-Dale County, Downtown, Balsero, La Perle, Stockyard, Waxman Island, Ocean Beach, Washington Beach.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "vehicles"
+    ],
+    "entities": [
+      "location:pay-n-spray",
+      "region:balsero",
+      "region:downtown",
+      "region:hamlet",
+      "region:la-perle",
+      "region:ocean-beach",
+      "region:salton",
+      "region:stockyard",
+      "region:vice-dale-county",
+      "region:washington-beach",
+      "region:waxman-island"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-pay-n-spray-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120866",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/pay-n-spray-guide-grand-theft-auto-6-locations-services/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.pay-n-spray-branches-leonard",
+    "text": "Pay 'n' Sprays (repair and respray) in Leonard County (1): Waning Sands.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "vehicles"
+    ],
+    "entities": [
+      "location:pay-n-spray",
+      "region:waning-sands"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-pay-n-spray-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120866",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/pay-n-spray-guide-grand-theft-auto-6-locations-services/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.pay-n-spray-branches-kelly",
+    "text": "Pay 'n' Sprays (repair and respray) in Kelly County (2): Port Gellhorn, Ambrosia.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "vehicles"
+    ],
+    "entities": [
+      "location:pay-n-spray",
+      "region:ambrosia",
+      "region:port-gellhorn"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-pay-n-spray-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120866",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/pay-n-spray-guide-grand-theft-auto-6-locations-services/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.pay-n-spray-branches-lummox",
+    "text": "Pay 'n' Sprays (repair and respray) in Lummox County (2): Grayson, Millport.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "vehicles"
+    ],
+    "entities": [
+      "location:pay-n-spray",
+      "region:lummox-county",
+      "region:millport"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-pay-n-spray-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120866",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/pay-n-spray-guide-grand-theft-auto-6-locations-services/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.pay-n-spray-repair-cleans",
+    "text": "A repair at a Pay 'n' Spray also washes the car, so you do not need a car wash after one.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "vehicles"
+    ],
+    "entities": [
+      "location:pay-n-spray",
+      "location:ron-car-wash"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-car-washes-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120866",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.respray-heat-not-stars",
+    "text": "A Pay 'n' Spray respray clears the heat on your car, not your wanted stars or how police know your clothes. Get clear of any chase before you drive in, and pick a clearly different colour.",
+    "detail": null,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "wanted"
+    ],
+    "entities": [
+      "location:pay-n-spray"
+    ],
+    "sources": [
+      {
+        "url": "https://www.theclick.gg/?p=120866",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.car-washes-6",
+    "text": "There are six car washes, all in Vice City: RON in Salton, Balsero and Bayside, Xero in Southside and La Perle, and Park N Glow. Washing is optional.",
+    "detail": "Map > Vehicles > Car Washes lists them; the icon is a blue car. No price is given by any page read.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "shops",
+      "vehicles"
+    ],
+    "entities": [
+      "location:ron-car-wash",
+      "location:xero-car-wash",
+      "location:park-n-glow"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-car-washes-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.vice-city-metro-lines",
+    "text": "Vice City's metro runs three named lines: the Mule City Line (Downtown, Courthouse, Shoreline Park, Arts Center, Crosstown, Tequesta), the Mule Airport Line and the Central Line.",
+    "detail": "The Central Line and the Mule Airport Line meet at Vice City Airport Central; the Central Line also stops by the Manatees Stadium in Rockridge.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "transit"
+    ],
+    "entities": [
+      "location:tequesta-station",
+      "location:downtown-station",
+      "location:shoreline-park-station",
+      "location:courthouse-station",
+      "location:vice-city-arts-center-station",
+      "location:crosstown-station",
+      "location:vice-city-airport-village-station",
+      "location:vice-city-airport-central-station"
+    ],
+    "sources": [
+      {
+        "url": "https://finalboss.io/gta-6-transit-map",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Names the lines only as station labels."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.amloco-regional-rail",
+    "text": "The Amloco regional railway runs a large loop through the counties, from Vice City Central out to Port Gellhorn, with a branch between Ambrosia and Millport or Waning Sands.",
+    "detail": "A separate freight line runs from Port Gellhorn to Vice City by way of Ambrosia.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "transit"
+    ],
+    "entities": [
+      "location:vice-city-central-station",
+      "location:port-gellhorn-station",
+      "location:ambrosia-station",
+      "location:millport-station",
+      "location:waning-sands-station"
+    ],
+    "sources": [
+      {
+        "url": "https://finalboss.io/gta-6-transit-map",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://aftermath.site/take-the-train-in-gta-vi",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.train-skip-cost",
+    "text": "Train cost: once aboard, skipping to your stop costs a few dollars (about $3 on one ride to Port Gellhorn); or stay on and watch, or jump off between stations.",
+    "detail": null,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "transit"
+    ],
+    "entities": [
+      "location:port-gellhorn-station"
+    ],
+    "sources": [
+      {
+        "url": "https://aftermath.site/take-the-train-in-gta-vi",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.fuel-hud-levels",
+    "text": "Fuel shows on the HUD only when it runs low, with its own icon for gas and electric; to see how much fuel you have, hold D-pad Left while driving.",
+    "detail": "There is no fuel gauge on screen all the time. Running out of gas stops the vehicle: push it, take another, or call Joey to deliver a personal vehicle.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "mechanic",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "fuel",
+      "hud"
+    ],
+    "entities": [
+      "system:fuel"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-fuel-system-explained-how-vehicle-refuelling-works",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Icons for high, low and empty, gas and electric; low-fuel warning."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
     "dispute": null,
     "impact": 1
   }

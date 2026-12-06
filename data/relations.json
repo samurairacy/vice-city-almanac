@@ -170,17 +170,20 @@
   {
     "from": "faction:kolt-and-associates",
     "relation": "operates-in",
-    "to": "location:brooks-boatworks"
+    "to": "location:brooks-boatworks",
+    "claim": "law-crime.kolt-territory"
   },
   {
     "from": "faction:kolt-and-associates",
     "relation": "operates-in",
-    "to": "location:june-warehouse"
+    "to": "location:june-warehouse",
+    "claim": "law-crime.kolt-territory"
   },
   {
     "from": "faction:kolt-and-associates",
     "relation": "operates-in",
-    "to": "location:kolt-stash-house"
+    "to": "location:kolt-stash-house",
+    "claim": "law-crime.kolt-territory"
   },
   {
     "from": "faction:kingfishers",
@@ -191,7 +194,8 @@
   {
     "from": "faction:kingfishers",
     "relation": "operates-in",
-    "to": "location:sunrise-rv-park"
+    "to": "location:sunrise-rv-park",
+    "claim": "law-crime.kingfishers-territory"
   },
   {
     "from": "faction:m7",
@@ -202,22 +206,26 @@
   {
     "from": "faction:m7",
     "relation": "operates-in",
-    "to": "location:m7-weed-grow"
+    "to": "location:m7-weed-grow",
+    "claim": "law-crime.m7-territory"
   },
   {
     "from": "faction:la-polilla-negra",
     "relation": "operates-in",
-    "to": "location:palmer-fishing-warehouse"
+    "to": "location:palmer-fishing-warehouse",
+    "claim": "law-crime.la-polilla-negra-territory"
   },
   {
     "from": "faction:la-polilla-negra",
     "relation": "operates-in",
-    "to": "location:watson-bay-safehouse"
+    "to": "location:watson-bay-safehouse",
+    "claim": "law-crime.la-polilla-negra-territory"
   },
   {
     "from": "faction:final-chapter-mc",
     "relation": "operates-in",
-    "to": "location:farm-fix-meth-lab"
+    "to": "location:farm-fix-meth-lab",
+    "claim": "law-crime.final-chapter-territory"
   },
   {
     "from": "faction:final-chapter-mc",
@@ -228,72 +236,86 @@
   {
     "from": "faction:final-chapter-mc",
     "relation": "operates-in",
-    "to": "location:hog-stars-garage"
+    "to": "location:hog-stars-garage",
+    "claim": "law-crime.final-chapter-territory"
   },
   {
     "from": "faction:final-chapter-mc",
     "relation": "operates-in",
-    "to": "location:irons-building-supply"
+    "to": "location:irons-building-supply",
+    "claim": "law-crime.final-chapter-territory"
   },
   {
     "from": "faction:san4san",
     "relation": "operates-in",
-    "to": "location:sound4sound-studio"
+    "to": "location:sound4sound-studio",
+    "claim": "law-crime.san4san-territory"
   },
   {
     "from": "faction:san4san",
     "relation": "operates-in",
-    "to": "location:la-perle-trap-house"
+    "to": "location:la-perle-trap-house",
+    "claim": "law-crime.san4san-territory"
   },
   {
     "from": "faction:san4san",
     "relation": "operates-in",
-    "to": "location:illegal-sneaker-trade"
+    "to": "location:illegal-sneaker-trade",
+    "claim": "law-crime.san4san-territory"
   },
   {
     "from": "faction:san4san",
     "relation": "operates-in",
-    "to": "location:janjaks-garage"
+    "to": "location:janjaks-garage",
+    "claim": "law-crime.san4san-territory"
   },
   {
     "from": "faction:san4san",
     "relation": "operates-in",
-    "to": "location:parlor-apartments"
+    "to": "location:parlor-apartments",
+    "claim": "law-crime.san4san-territory"
   },
   {
     "from": "faction:ptt-youngins",
     "relation": "operates-in",
-    "to": "location:southside-trap-house"
+    "to": "location:southside-trap-house",
+    "claim": "law-crime.ptt-youngins-territory"
   },
   {
     "from": "faction:ptt-youngins",
     "relation": "operates-in",
-    "to": "location:kamar-devon-community-center"
+    "to": "location:kamar-devon-community-center",
+    "claim": "law-crime.ptt-youngins-territory"
   },
   {
     "from": "faction:ptt-youngins",
     "relation": "operates-in",
-    "to": "location:illegal-goods-store"
+    "to": "location:illegal-goods-store",
+    "claim": "law-crime.ptt-youngins-territory"
   },
   {
     "from": "faction:the-guardia-brothers",
     "relation": "operates-in",
-    "to": "location:saber-shipping-facility"
+    "to": "location:saber-shipping-facility",
+    "claim": "law-crime.guardia-brothers-territory"
   },
   {
     "from": "faction:the-guardia-brothers",
     "relation": "operates-in",
-    "to": "location:saber-shipping-yard"
+    "to": "location:saber-shipping-yard",
+    "claim": "law-crime.guardia-brothers-territory"
   },
   {
     "from": "faction:the-guardia-brothers",
     "relation": "operates-in",
-    "to": "location:casa-guardia"
+    "to": "location:casa-guardia",
+    "claim": "law-crime.guardia-brothers-territory"
   },
   {
     "from": "faction:kolt-and-associates",
     "relation": "operates-in",
-    "to": "location:la-cascara-motel"
+    "to": "location:la-cascara-motel",
+    "claim": "law-crime.kolt-territory"
   },
   {
     "from": "faction:kingfishers",
@@ -1402,12 +1424,6 @@
     "claim": "arsenal.deadringer-1922-where"
   },
   {
-    "from": "weapon:marthas-1922",
-    "relation": "located-in",
-    "to": "region:lummox-county",
-    "claim": "arsenal.marthas-1922-where"
-  },
-  {
     "from": "weapon:money-bag-1922",
     "relation": "located-in",
     "to": "region:lummox-county",
@@ -1688,12 +1704,6 @@
     "relation": "located-in",
     "to": "region:vice-city",
     "claim": "arsenal.iaa-sms-01-where"
-  },
-  {
-    "from": "weapon:redneck-w-22",
-    "relation": "located-in",
-    "to": "region:lummox-county",
-    "claim": "arsenal.redneck-w-22-where"
   },
   {
     "from": "weapon:mercenary-lmg-6",
@@ -2832,5 +2842,845 @@
     "relation": "located-in",
     "to": "region:lummox-county",
     "claim": "completion.waink-sculptures-lummox"
+  },
+  {
+    "from": "mission:afternoon-delight",
+    "relation": "located-in",
+    "to": "location:delights-cabaret",
+    "claim": "story-structure.afternoon-delight-start"
+  },
+  {
+    "from": "mission:ambulance-chaser",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.ambulance-chaser-start"
+  },
+  {
+    "from": "mission:behind-on-payments",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.behind-on-payments-start"
+  },
+  {
+    "from": "mission:boobie-time",
+    "relation": "located-in",
+    "to": "location:jack-of-hearts",
+    "claim": "story-structure.boobie-time-start"
+  },
+  {
+    "from": "mission:bricked-up",
+    "relation": "located-in",
+    "to": "location:bayside-apartment",
+    "claim": "story-structure.bricked-up-start"
+  },
+  {
+    "from": "mission:buck-me",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.buck-me-start"
+  },
+  {
+    "from": "mission:building-a-life",
+    "relation": "located-in",
+    "to": "location:jasons-house",
+    "claim": "story-structure.building-a-life-start"
+  },
+  {
+    "from": "mission:buy-flowers",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.buy-flowers-start"
+  },
+  {
+    "from": "mission:buy-lucia-a-necklace",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.buy-lucia-a-necklace-start"
+  },
+  {
+    "from": "mission:car-service",
+    "relation": "located-in",
+    "to": "region:salton",
+    "claim": "story-structure.car-service-start"
+  },
+  {
+    "from": "mission:caught-slipping",
+    "relation": "located-in",
+    "to": "location:bayside-apartment",
+    "claim": "story-structure.caught-slipping-start"
+  },
+  {
+    "from": "mission:ocean-beach",
+    "relation": "located-in",
+    "to": "location:bayside-apartment",
+    "claim": "story-structure.ch4-m01-start"
+  },
+  {
+    "from": "mission:company-cars",
+    "relation": "located-in",
+    "to": "location:y-hotel",
+    "claim": "story-structure.ch4-m03-start"
+  },
+  {
+    "from": "mission:lawyer-up",
+    "relation": "located-in",
+    "to": "region:downtown",
+    "claim": "story-structure.ch4-m04-start"
+  },
+  {
+    "from": "mission:party-hard",
+    "relation": "located-in",
+    "to": "location:vice-city-international-airport",
+    "claim": "story-structure.ch4-m05-start"
+  },
+  {
+    "from": "mission:heavy-lifting",
+    "relation": "located-in",
+    "to": "region:crosstown",
+    "claim": "story-structure.ch4-m06-start"
+  },
+  {
+    "from": "mission:photo-shoot",
+    "relation": "located-in",
+    "to": "region:tequesta",
+    "claim": "story-structure.ch4-m07-start"
+  },
+  {
+    "from": "mission:making-gainz",
+    "relation": "located-in",
+    "to": "region:stockyard",
+    "claim": "story-structure.ch4-m08-start"
+  },
+  {
+    "from": "mission:blood-sweat-and-gear",
+    "relation": "located-in",
+    "to": "location:ajax-gym",
+    "claim": "story-structure.ch4-m09-start"
+  },
+  {
+    "from": "mission:watch-it",
+    "relation": "located-in",
+    "to": "region:washington-beach",
+    "claim": "story-structure.ch4-m11-start"
+  },
+  {
+    "from": "mission:cash-injections",
+    "relation": "located-in",
+    "to": "region:ocean-beach",
+    "claim": "story-structure.ch4-m12-start"
+  },
+  {
+    "from": "mission:amateur-hour",
+    "relation": "located-in",
+    "to": "location:ajax-gym",
+    "claim": "story-structure.ch4-m13-start"
+  },
+  {
+    "from": "mission:dirty-work",
+    "relation": "located-in",
+    "to": "region:stockyard",
+    "claim": "story-structure.ch4-m14-start"
+  },
+  {
+    "from": "mission:adventures-in-babysitting",
+    "relation": "located-in",
+    "to": "region:starfish-island",
+    "claim": "story-structure.ch4-m15-start"
+  },
+  {
+    "from": "mission:fresh-evidence",
+    "relation": "located-in",
+    "to": "location:jack-of-hearts",
+    "claim": "story-structure.ch4-m16-start"
+  },
+  {
+    "from": "mission:power-play",
+    "relation": "located-in",
+    "to": "region:salton",
+    "claim": "story-structure.ch4-m17-start"
+  },
+  {
+    "from": "mission:childs-play",
+    "relation": "located-in",
+    "to": "region:downtown",
+    "claim": "story-structure.ch4-m18-start"
+  },
+  {
+    "from": "mission:headliners",
+    "relation": "located-in",
+    "to": "region:washington-beach",
+    "claim": "story-structure.ch4-m19-start"
+  },
+  {
+    "from": "mission:close-surveillance",
+    "relation": "located-in",
+    "to": "region:ocean-beach",
+    "claim": "story-structure.ch4-m20-start"
+  },
+  {
+    "from": "mission:team-building",
+    "relation": "located-in",
+    "to": "location:ajax-gym",
+    "claim": "story-structure.ch4-m22-start"
+  },
+  {
+    "from": "mission:sunset",
+    "relation": "located-in",
+    "to": "location:y-hotel",
+    "claim": "story-structure.ch4-y-hotel-note-trigger"
+  },
+  {
+    "from": "mission:starting-from-zero",
+    "relation": "located-in",
+    "to": "region:southside",
+    "claim": "story-structure.ch4-m27-start"
+  },
+  {
+    "from": "mission:its-a-date",
+    "relation": "located-in",
+    "to": "region:stockyard",
+    "claim": "story-structure.ch4-o2-start"
+  },
+  {
+    "from": "mission:bird-in-the-hand",
+    "relation": "located-in",
+    "to": "region:tequesta",
+    "claim": "story-structure.ch5-m01-start"
+  },
+  {
+    "from": "mission:honest-abe",
+    "relation": "located-in",
+    "to": "region:downtown",
+    "claim": "story-structure.ch5-m06-start"
+  },
+  {
+    "from": "mission:protective-custody",
+    "relation": "located-in",
+    "to": "region:downtown",
+    "claim": "story-structure.ch5-m08-start"
+  },
+  {
+    "from": "mission:the-end-of-the-road",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.ch5-m09-start"
+  },
+  {
+    "from": "mission:checking-out",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.checking-out-start"
+  },
+  {
+    "from": "mission:clear-skies",
+    "relation": "located-in",
+    "to": "region:southwind",
+    "claim": "story-structure.clear-skies-start"
+  },
+  {
+    "from": "mission:clock-out",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.clock-out-start"
+  },
+  {
+    "from": "mission:coffee-break",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.coffee-break-start"
+  },
+  {
+    "from": "mission:coming-home",
+    "relation": "located-in",
+    "to": "region:hamlet",
+    "claim": "story-structure.coming-home-start"
+  },
+  {
+    "from": "mission:company-property",
+    "relation": "located-in",
+    "to": "location:skeeters",
+    "claim": "story-structure.company-property-start"
+  },
+  {
+    "from": "mission:cooties",
+    "relation": "located-in",
+    "to": "region:crosstown",
+    "claim": "story-structure.cooties-start"
+  },
+  {
+    "from": "mission:daily-driver",
+    "relation": "located-in",
+    "to": "region:port-gellhorn",
+    "claim": "story-structure.daily-driver-start"
+  },
+  {
+    "from": "mission:day-release",
+    "relation": "located-in",
+    "to": "location:the-rusty-anchor",
+    "claim": "story-structure.day-release-start"
+  },
+  {
+    "from": "mission:dealers-choice",
+    "relation": "located-in",
+    "to": "location:jack-of-hearts",
+    "claim": "story-structure.dealers-choice-start"
+  },
+  {
+    "from": "mission:discharge-time",
+    "relation": "located-in",
+    "to": "region:vice-city",
+    "claim": "story-structure.discharge-time-start"
+  },
+  {
+    "from": "mission:don-gone",
+    "relation": "located-in",
+    "to": "location:donnies-trailer-fence",
+    "claim": "story-structure.don-gone-start"
+  },
+  {
+    "from": "mission:donnies-lost-drugs",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.donnies-lost-drugs-start"
+  },
+  {
+    "from": "mission:down-to-earth",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.down-to-earth-start"
+  },
+  {
+    "from": "mission:dubious-provenance",
+    "relation": "located-in",
+    "to": "location:bayside-apartment",
+    "claim": "story-structure.dubious-provenance-start"
+  },
+  {
+    "from": "mission:feng-shui",
+    "relation": "located-in",
+    "to": "location:jasons-house",
+    "claim": "story-structure.feng-shui-start"
+  },
+  {
+    "from": "mission:find-the-lost-drugs",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "story-structure.find-the-lost-drugs-start"
+  },
+  {
+    "from": "mission:first-impressions",
+    "relation": "located-in",
+    "to": "region:waxman-island",
+    "claim": "story-structure.first-impressions-start"
+  },
+  {
+    "from": "mission:gear-up",
+    "relation": "located-in",
+    "to": "location:jasons-house",
+    "claim": "story-structure.gear-up-start"
+  },
+  {
+    "from": "mission:get-lucias-clothes",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.get-lucias-clothes-start"
+  },
+  {
+    "from": "mission:get-the-chop",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.get-the-chop-start"
+  },
+  {
+    "from": "mission:girls-trip",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.girls-trip-start"
+  },
+  {
+    "from": "mission:gone-fishing",
+    "relation": "located-in",
+    "to": "region:leonida-keys",
+    "claim": "story-structure.gone-fishing-start"
+  },
+  {
+    "from": "mission:here-kitty-kitty",
+    "relation": "located-in",
+    "to": "region:la-perle",
+    "claim": "story-structure.here-kitty-kitty-start"
+  },
+  {
+    "from": "mission:hey-arnold",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.hey-arnold-start"
+  },
+  {
+    "from": "mission:hidden-charges",
+    "relation": "located-in",
+    "to": "region:stockyard",
+    "claim": "story-structure.hidden-charges-start"
+  },
+  {
+    "from": "mission:home-sweet-home",
+    "relation": "located-in",
+    "to": "location:jasons-house",
+    "claim": "story-structure.home-sweet-home-start"
+  },
+  {
+    "from": "mission:how-do-i-look",
+    "relation": "located-in",
+    "to": "location:bargain-world",
+    "claim": "story-structure.how-do-i-look-start"
+  },
+  {
+    "from": "mission:impounded-vehicle",
+    "relation": "located-in",
+    "to": "location:port-gellhorn-police-impound",
+    "claim": "story-structure.impounded-vehicle-start"
+  },
+  {
+    "from": "mission:island-dreams",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.island-dreams-start"
+  },
+  {
+    "from": "mission:join-a-street-race",
+    "relation": "located-in",
+    "to": "region:salton",
+    "claim": "story-structure.join-a-street-race-start"
+  },
+  {
+    "from": "mission:just-a-scratch",
+    "relation": "located-in",
+    "to": "location:coastal-auto-care",
+    "claim": "story-structure.just-a-scratch-start"
+  },
+  {
+    "from": "mission:just-moved-in",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.just-moved-in-start"
+  },
+  {
+    "from": "mission:lab-fees",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.lab-fees-start"
+  },
+  {
+    "from": "mission:meet-the-heders",
+    "relation": "located-in",
+    "to": "location:bayside-apartment",
+    "claim": "story-structure.meet-the-heders-start"
+  },
+  {
+    "from": "mission:moses",
+    "relation": "located-in",
+    "to": "location:moses-garage",
+    "claim": "story-structure.moses-start"
+  },
+  {
+    "from": "mission:new-look",
+    "relation": "located-in",
+    "to": "region:port-gellhorn",
+    "claim": "story-structure.new-look-start"
+  },
+  {
+    "from": "mission:overnight-charges",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.overnight-charges-start"
+  },
+  {
+    "from": "mission:pick-up-a-gun",
+    "relation": "located-in",
+    "to": "location:gellhorn-outfitters",
+    "claim": "story-structure.pick-up-a-gun-start"
+  },
+  {
+    "from": "mission:pick-up-groceries",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.pick-up-groceries-start"
+  },
+  {
+    "from": "mission:pipework",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.pipework-start"
+  },
+  {
+    "from": "mission:prepare-for-vice-city",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.prepare-for-vice-city-start"
+  },
+  {
+    "from": "mission:ride-or-die",
+    "relation": "located-in",
+    "to": "location:jack-of-hearts",
+    "claim": "story-structure.ride-or-die-start"
+  },
+  {
+    "from": "mission:safe-word",
+    "relation": "located-in",
+    "to": "region:stockyard",
+    "claim": "story-structure.safe-word-start"
+  },
+  {
+    "from": "mission:sinfrontera-national-bank",
+    "relation": "located-in",
+    "to": "region:tequesta",
+    "claim": "story-structure.sinfrontera-national-bank-start"
+  },
+  {
+    "from": "mission:slam-dunk",
+    "relation": "located-in",
+    "to": "location:dunks-fence",
+    "claim": "story-structure.slam-dunk-start"
+  },
+  {
+    "from": "mission:south-leonida-real-estate",
+    "relation": "located-in",
+    "to": "region:hamlet",
+    "claim": "story-structure.south-leonida-real-estate-start"
+  },
+  {
+    "from": "mission:swamped",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.swamped-start"
+  },
+  {
+    "from": "mission:the-cartel-heist",
+    "relation": "located-in",
+    "to": "region:stockyard",
+    "claim": "story-structure.the-cartel-heist-start"
+  },
+  {
+    "from": "mission:the-missing-link",
+    "relation": "located-in",
+    "to": "region:watson-bay",
+    "claim": "story-structure.the-missing-link-start"
+  },
+  {
+    "from": "mission:top-billing",
+    "relation": "located-in",
+    "to": "location:jack-of-hearts",
+    "claim": "story-structure.top-billing-start"
+  },
+  {
+    "from": "mission:tourist-trap",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.tourist-trap-start"
+  },
+  {
+    "from": "mission:tyrone",
+    "relation": "located-in",
+    "to": "region:la-perle",
+    "claim": "story-structure.tyrone-start"
+  },
+  {
+    "from": "mission:unwanted-attention",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "story-structure.unwanted-attention-start"
+  },
+  {
+    "from": "mission:welcome-to-vice-city",
+    "relation": "located-in",
+    "to": "location:jack-of-hearts",
+    "claim": "story-structure.welcome-to-vice-city-start"
+  },
+  {
+    "from": "mission:whats-in-the-bag",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.whats-in-the-bag-start"
+  },
+  {
+    "from": "mission:catch-a-bigger-fish",
+    "relation": "located-in",
+    "to": "region:gambit-bay",
+    "claim": "story-structure.ch1-cal-parrotfish-start"
+  },
+  {
+    "from": "mission:hyde-island-hunt",
+    "relation": "located-in",
+    "to": "region:hyde-island",
+    "claim": "story-structure.hyde-island-start"
+  },
+  {
+    "from": "mission:grayson-second-reading",
+    "relation": "located-in",
+    "to": "region:grayson",
+    "claim": "story-structure.grayson-reading-start"
+  },
+  {
+    "from": "mission:ch2-cottonmouth-lake-night-search",
+    "relation": "located-in",
+    "to": "region:cottonmouth-lake",
+    "claim": "story-structure.ch2-cottonmouth-start"
+  },
+  {
+    "from": "mission:ch1-hamlet-flyer-night-hunt",
+    "relation": "located-in",
+    "to": "location:skeeters",
+    "claim": "story-structure.ch1-cryptid-strand-start"
+  },
+  {
+    "from": "mission:ch2-crop-dusting-flyer-job",
+    "relation": "located-in",
+    "to": "location:starlet-motel",
+    "claim": "story-structure.ch2-farm-strand-start"
+  },
+  {
+    "from": "mission:missing-tourists",
+    "relation": "located-in",
+    "to": "region:port-gellhorn",
+    "claim": "story-structure.ch2-gellhorn-posters-start"
+  },
+  {
+    "from": "mission:get-shirleys-rum",
+    "relation": "located-in",
+    "to": "location:three-sheets-liquor",
+    "claim": "story-structure.ch1-shirley-rum-start"
+  },
+  {
+    "from": "mission:lake-leonida-bunker-retest",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "story-structure.lake-leonida-bunker-unlock"
+  },
+  {
+    "from": "mission:mushroom-trip",
+    "relation": "located-in",
+    "to": "region:tallaloko",
+    "claim": "progression.mushroom-trip"
+  },
+  {
+    "from": "vehicle:andrew-nodes-thrax",
+    "relation": "located-in",
+    "to": "region:starfish-island",
+    "claim": "vehicles-travel.thrax-standout-starfish-mansion"
+  },
+  {
+    "from": "vehicle:pegassi-dantes-vitello",
+    "relation": "located-in",
+    "to": "region:starfish-island",
+    "claim": "vehicles-travel.standout-where-dantes-vitello"
+  },
+  {
+    "from": "vehicle:pfister-class-act-comet",
+    "relation": "located-in",
+    "to": "region:starfish-island",
+    "claim": "vehicles-travel.standout-where-class-act-comet"
+  },
+  {
+    "from": "vehicle:grotti-dolce-vita-rsx",
+    "relation": "located-in",
+    "to": "region:rialto-islands",
+    "claim": "vehicles-travel.standout-where-dolce-vita-rsx"
+  },
+  {
+    "from": "vehicle:wish-list-reward-car",
+    "relation": "located-in",
+    "to": "location:domestic-timbers",
+    "claim": "vehicles-travel.wish-list-reward-tempesta"
+  },
+  {
+    "from": "weapon:candy-suxxx-bat",
+    "relation": "located-in",
+    "to": "region:peacock-estates",
+    "claim": "arsenal.candy-suxxx-bat-where"
+  },
+  {
+    "from": "weapon:island-poacher-ff-50",
+    "relation": "located-in",
+    "to": "region:hyde-island",
+    "claim": "arsenal.island-poacher-ff-50-where"
+  },
+  {
+    "from": "weapon:marthas-1922",
+    "relation": "located-in",
+    "to": "region:moreau",
+    "claim": "arsenal.marthas-1922-where"
+  },
+  {
+    "from": "weapon:redneck-w-22",
+    "relation": "located-in",
+    "to": "region:moreau",
+    "claim": "arsenal.redneck-w-22-where"
+  },
+  {
+    "from": "collectible-set:jasons-magazine-styles",
+    "relation": "member-of",
+    "to": "collectible-set:discovered-styles",
+    "claim": "completion.discovered-styles-tracker"
+  },
+  {
+    "from": "collectible-set:lucias-magazine-styles",
+    "relation": "member-of",
+    "to": "collectible-set:discovered-styles",
+    "claim": "completion.discovered-styles-tracker"
+  },
+  {
+    "from": "collectible-set:magazine-tattoos",
+    "relation": "member-of",
+    "to": "collectible-set:discovered-styles",
+    "claim": "completion.discovered-styles-tracker"
+  },
+  {
+    "from": "faction:kingfishers",
+    "relation": "operates-in",
+    "to": "region:grassrivers",
+    "claim": "law-crime.kingfishers-territory"
+  },
+  {
+    "from": "faction:kolt-and-associates",
+    "relation": "operates-in",
+    "to": "region:port-gellhorn",
+    "claim": "law-crime.kolt-territory"
+  },
+  {
+    "from": "faction:m7",
+    "relation": "operates-in",
+    "to": "region:hamlet",
+    "claim": "law-crime.m7-territory"
+  },
+  {
+    "from": "faction:la-polilla-negra",
+    "relation": "operates-in",
+    "to": "region:watson-bay",
+    "claim": "law-crime.la-polilla-negra-territory"
+  },
+  {
+    "from": "faction:final-chapter-mc",
+    "relation": "operates-in",
+    "to": "region:ambrosia",
+    "claim": "law-crime.final-chapter-territory"
+  },
+  {
+    "from": "faction:san4san",
+    "relation": "operates-in",
+    "to": "region:la-perle",
+    "claim": "law-crime.san4san-territory"
+  },
+  {
+    "from": "faction:ptt-youngins",
+    "relation": "operates-in",
+    "to": "region:southside",
+    "claim": "law-crime.ptt-youngins-territory"
+  },
+  {
+    "from": "faction:the-guardia-brothers",
+    "relation": "operates-in",
+    "to": "region:vice-city",
+    "claim": "law-crime.guardia-brothers-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:exotic-animals-front",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:mill-station-radar-base",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:industrial-weed-grow",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:slator-towing",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:leonida-carrier-warehouse",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:cigar-import-front",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:chatfield-storage-logistics",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:ocean-beach-lab",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:vespucci-mansion",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:gas-station-meth-front",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:walker-farm",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:backroom-weed-front",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "faction:other-criminals",
+    "relation": "operates-in",
+    "to": "location:carter-mining-boathouse",
+    "claim": "law-crime.other-criminals-territory"
+  },
+  {
+    "from": "character:ch3-hamlet-m7-boss",
+    "relation": "member-of",
+    "to": "faction:m7",
+    "claim": "story-structure.ch3-hamlet-m7-boss-who"
+  },
+  {
+    "from": "character:ch3-hamlet-m7-member",
+    "relation": "member-of",
+    "to": "faction:m7",
+    "claim": "story-structure.ch3-hamlet-m7-member-who"
+  },
+  {
+    "from": "character:ch3-polilla-negra-hideout-boss",
+    "relation": "member-of",
+    "to": "faction:la-polilla-negra",
+    "claim": "story-structure.ch3-polilla-negra-hideout-boss-who"
+  },
+  {
+    "from": "character:ch3-street-racing-crew-member",
+    "relation": "member-of",
+    "to": "faction:the-guardia-brothers",
+    "claim": "story-structure.ch3-street-racing-crew-member-who"
   }
 ]

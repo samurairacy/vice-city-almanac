@@ -94,13 +94,16 @@
 
   // One search per address: the live box, the status line and the results
   // all ask for the same query, so it is answered once.
-  var lastRun = { q: null, r: null };
+  // The reader's chapter goes along only so "this chapter" can be read as
+  // a number; search ranks the same for every reader otherwise.
+  var lastRun = { q: null, here: null, r: null };
   function runQuery(q) {
-    if (lastRun.q === q && lastRun.r) return lastRun.r;
+    var p = VCA.profile, here = p && typeof p.chapterNow === 'function' ? p.chapterNow() : null;
+    if (lastRun.q === q && lastRun.here === here && lastRun.r) return lastRun.r;
     var s = store();
-    var r = typeof s.query === 'function' ? s.query(q)
+    var r = typeof s.query === 'function' ? s.query(q, { chapter: here })
       : { q: q, terms: [], hits: s.search(q), total: 0, mode: 'all', missing: [], corrected: [], ignored: [] };
-    lastRun = { q: q, r: r };
+    lastRun = { q: q, here: here, r: r };
     return r;
   }
 

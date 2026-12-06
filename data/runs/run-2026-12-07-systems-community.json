@@ -1,0 +1,103 @@
+{
+ "run": {
+  "key": "run-2026-12-07-systems-community",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "community",
+   "completion",
+   "economy",
+   "story-structure"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "community.ch3-character-switch-softlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "930.087.001 lists a fix, but players still report the switching softlock after it (relayed, 2 Dec)."
+  },
+  {
+   "claim": "completion.missing-persons-softlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "930.087.001 lists a fix, but players still report the switching softlock after it (relayed, 2 Dec)."
+  },
+  {
+   "claim": "story-structure.post-credits-state",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held; a relayed player was back in free roam after the credits with money in savings and checking."
+  },
+  {
+   "claim": "economy.pending-payments-when-full",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held; a relayed player had a $40,000 payment held while the account had $20,000 of room."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://chatgpt.com/c/6b157ded-0c5c-83ec-98ae-8397faab644b",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1yandh2/game_still_softlocked_after_nov_30th_update/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y99e90/chapter_3_softlock_fixed/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2j55q/warning_you_can_softlock_your_game_at_chapter_3/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ye4n14/does_gta_6_have_the_most_frustrating_ending_ever/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yd69fp/question_dunk_didnt_buck_for_this_job_is_this/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ],
+ "patch_effects": [
+  {
+   "claim": "community.ch3-character-switch-softlock",
+   "patch": "patch:title-update-930-087-001",
+   "effect": "survives",
+   "note": "Fix listed in 930.087.001; it freed some saves and not others (relayed, 30 Nov to 2 Dec)."
+  },
+  {
+   "claim": "completion.missing-persons-softlock",
+   "patch": "patch:title-update-930-087-001",
+   "effect": "survives",
+   "note": "Fix listed in 930.087.001; it freed some saves and not others (relayed, 30 Nov to 2 Dec)."
+  }
+ ]
+}

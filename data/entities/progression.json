@@ -413,13 +413,12 @@
       "Market Range"
     ],
     "attrs": {
-      "kind": "minigame",
+      "kind": "shooting",
       "repeatable": true,
       "duo": null,
       "trains": [
         "stat:focus"
-      ],
-      "rewards": "Focus progress (about 4% per attempt per Beebom)"
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
@@ -437,9 +436,9 @@
       "Meditation spots"
     ],
     "attrs": {
-      "kind": "minigame",
+      "kind": "wellness",
       "repeatable": false,
-      "duo": false,
+      "duo": true,
       "trains": [
         "stat:focus"
       ],
@@ -482,7 +481,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "kind": "minigame",
+      "kind": "bar-game",
       "repeatable": true,
       "duo": true,
       "trains": [
@@ -504,13 +503,12 @@
     "chapter": 1,
     "aliases": [],
     "attrs": {
-      "kind": "minigame",
+      "kind": "sport",
       "repeatable": true,
       "duo": null,
       "trains": [
         "stat:focus"
-      ],
-      "rewards": "Focus (about 5% per Beebom)"
+      ]
     },
     "sources": [
       "https://beebom.com/how-to-increase-stats-in-gta-6/",
@@ -526,7 +524,7 @@
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "kind": "minigame",
+      "kind": "sport",
       "repeatable": true,
       "duo": true,
       "trains": [
@@ -873,7 +871,6 @@
     "aliases": [],
     "attrs": {
       "category": "consumable",
-      "effect": "Refills and slows drain of health, stamina and Focus",
       "price": null
     },
     "sources": [
@@ -891,7 +888,6 @@
     "aliases": [],
     "attrs": {
       "category": "consumable",
-      "effect": "Heals, to half health at most",
       "price": null
     },
     "sources": [
@@ -1105,7 +1101,7 @@
     "attrs": {
       "kind": "side",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": null,

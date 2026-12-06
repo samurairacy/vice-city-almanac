@@ -628,7 +628,7 @@ function runSearch(q) {
   const t0 = now();
   let hits, meta = null;
   if (typeof store.query === 'function') {
-    const r = store.query(q);
+    const r = store.query(q, { chapter: profile.chapterNow ? profile.chapterNow() : null });
     const ms = now() - t0;
     hits = pageOrder(r);
     meta = {

@@ -2360,7 +2360,7 @@
       }
     ],
     "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2380,7 +2380,8 @@
     ],
     "tags": [
       "patch",
-      "wanted"
+      "wanted",
+      "symptom-stuck-in-place"
     ],
     "entities": [
       "system:wanted-level",
@@ -2407,7 +2408,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": [
       {
@@ -2434,7 +2435,8 @@
     "tags": [
       "patch",
       "wanted",
-      "witnesses"
+      "witnesses",
+      "symptom-other"
     ],
     "entities": [
       "system:wanted-level",
@@ -2455,7 +2457,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "patched_by": [
       {
@@ -2483,7 +2485,8 @@
     "tags": [
       "patch",
       "cctv",
-      "robbery"
+      "robbery",
+      "symptom-money"
     ],
     "entities": [
       "system:heat",
@@ -2505,7 +2508,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "patched_by": [
       {
@@ -2532,7 +2535,8 @@
     ],
     "tags": [
       "patch",
-      "robbery"
+      "robbery",
+      "symptom-money"
     ],
     "entities": [
       "activity:store-robbery",
@@ -2553,7 +2557,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "patched_by": [
       {
@@ -2580,7 +2584,8 @@
     "tags": [
       "patch",
       "dye-pack",
-      "stash-bag"
+      "stash-bag",
+      "symptom-money"
     ],
     "entities": [
       "gear:stash-bag",
@@ -2602,7 +2607,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "930.087.001",
     "patched_by": [
       {
@@ -2629,7 +2634,8 @@
     "tags": [
       "patch",
       "stash-bag",
-      "fence"
+      "fence",
+      "symptom-money"
     ],
     "entities": [
       "gear:stash-bag",
@@ -2651,7 +2657,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": [
       {
@@ -3121,6 +3127,25 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Gives the partner option on the left of the D-pad."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y8ctc3/not_many_fences_in_the_game/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Hold D-pad Right; given as an instruction, not a test."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y7asz6/when_you_send_partners_to_fence_loot_they_should/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: the partner's sale paid far less."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -3758,10 +3783,16 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://screenrant.com/gta-6-rob-banks-most-money-not-get-caught/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Small banks from Credit Check; the vault mission late in Chapter 4."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -3989,10 +4020,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Sold once the Chapter 4 vault robberies open."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-yasmani-tail-the-security-van-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Finish the cafe van job, then pay Yasmani $10,000 for a van tip."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.yasmani-van-tip-unlock",
     "impact": 2
@@ -4765,7 +4802,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.randy-wish-list-size",
     "impact": 3
@@ -4950,7 +4987,8 @@
       "faction:final-chapter-mc",
       "faction:san4san",
       "faction:ptt-youngins",
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "faction:other-criminals"
     ],
     "sources": [
       {
@@ -5009,7 +5047,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5331,7 +5369,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5523,7 +5561,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7154,7 +7192,7 @@
         "note": null
       },
       {
-        "url": "https://www.powerpyx.com/?p=372039",
+        "url": "https://www.powerpyx.com/gta-6-hit-avery-pawn-walkthrough/",
         "stance": "supports",
         "access": "read",
         "note": null
@@ -7245,7 +7283,7 @@
     ],
     "sources": [
       {
-        "url": "https://www.powerpyx.com/?p=372039",
+        "url": "https://www.powerpyx.com/gta-6-hit-avery-pawn-walkthrough/",
         "stance": "supports",
         "access": "read",
         "note": null
@@ -10885,7 +10923,7 @@
       }
     ],
     "first_seen": "2026-11-26",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.stolen-car-sale-values",
     "impact": 1
@@ -13498,10 +13536,22 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Agrees on the Snap Gun and the alarm; says to destroy the security footage in the back room."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Agrees on the Snap Gun and the back door."
       }
     ],
     "first_seen": null,
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -15157,7 +15207,7 @@
     "text": "In Chapter 4 Yasmani also sells tips with small-bank safe combinations.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 4,
     "chapter_to": null,
@@ -15180,10 +15230,16 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-yasmanis-bank-jobs-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "note": "From Chapter 4 Yasmani's paid bank tip includes the safe code; about $20,000 per safe."
       }
     ],
-    "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -15946,7 +16002,8 @@
       "activity:payday-loans",
       "mission:yasmanis-jewelry-jobs",
       "mission:credit-check",
-      "location:yasmanis-fence"
+      "location:yasmanis-fence",
+      "mission:ch3-rockridge-necklace-tip"
     ],
     "sources": [
       {
@@ -16034,7 +16091,9 @@
       "region:mariana-county",
       "region:capri",
       "region:grassrivers",
-      "region:key-lento"
+      "region:key-lento",
+      "character:randy",
+      "region:southwind"
     ],
     "sources": [
       {
@@ -16948,7 +17007,7 @@
     "text": "Two challenges use stick-ups: Stick Ups (rob 3 stores in one day without dying or arrest) and Stick Up Spree (2 stores in each of the 5 counties within 20 minutes).",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -16963,7 +17022,9 @@
     ],
     "entities": [
       "activity:store-robbery",
-      "system:challenges"
+      "system:challenges",
+      "cheat:maibatsu-sanchez",
+      "cheat:western-zombie-bobber"
     ],
     "sources": [
       {
@@ -16977,10 +17038,17 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://alcasthq.com/gta-6-challenges/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Same requirement, with the category's cheats."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -17981,7 +18049,8 @@
       "character:tyrone",
       "trophy:spin-on-this",
       "region:balsero",
-      "region:salton"
+      "region:salton",
+      "mission:ch3-grayson-motel-lab-raid"
     ],
     "sources": [
       {
@@ -18013,6 +18082,12 @@
         "stance": "mentions",
         "access": "relay",
         "note": "A commenter puts the call at about 17 to 18 labs."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-kitty-litter-lab-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Fifteen labs bring Tyrone's call."
       }
     ],
     "first_seen": "2026-11-20",
@@ -18080,7 +18155,8 @@
     ],
     "entities": [
       "activity:take-out-kitty-litter",
-      "character:tyrone"
+      "character:tyrone",
+      "mission:ch3-grayson-motel-lab-raid"
     ],
     "sources": [
       {
@@ -18458,7 +18534,17 @@
       "location:la-cascara-motel",
       "location:m7-weed-grow",
       "location:kingpin-bowling",
-      "location:industrial-weed-grow"
+      "location:industrial-weed-grow",
+      "location:backroom-weed-front",
+      "location:biker-hideout",
+      "location:carter-mining-boathouse",
+      "location:casa-guardia",
+      "location:fishing-shacks",
+      "location:janjaks-garage",
+      "location:manatee-motel",
+      "location:mill-station-radar-base",
+      "location:nova-auto-junkyard",
+      "location:sunrise-rv-park"
     ],
     "sources": [
       {
@@ -18741,7 +18827,8 @@
       "faction:ptt-youngins",
       "location:kamar-devon-community-center",
       "location:southside-trap-house",
-      "location:illegal-goods-store"
+      "location:illegal-goods-store",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -18866,7 +18953,9 @@
       "location:chatfield-storage-logistics",
       "location:leonida-carrier-warehouse",
       "location:cigar-import-front",
-      "location:slator-towing"
+      "location:slator-towing",
+      "region:vice-beach",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -18953,7 +19042,10 @@
       "location:pawn-city",
       "location:pawn-stash",
       "location:vice-city-pawn",
-      "location:white-sands-jewelry-pawn"
+      "location:white-sands-jewelry-pawn",
+      "location:casa-de-empeno",
+      "location:hamlet-pawn",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -19011,7 +19103,17 @@
       "location:plush-jewelers",
       "location:richardson-jewelry-and-diamonds",
       "location:roval-jewelry",
-      "location:the-jewelry-place"
+      "location:the-jewelry-place",
+      "activity:jewelry-jobs",
+      "location:akoya-jewelers",
+      "location:donovan-banks-and-co",
+      "location:legendary-custom-jewelry",
+      "location:marshals-jewelers",
+      "location:rococo-rich",
+      "mission:yasmanis-jewelry-jobs",
+      "region:peacock-bay",
+      "region:vice-beach",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -19063,7 +19165,12 @@
       "location:payday-loans-little-cuba",
       "location:payday-loans-rockridge",
       "location:payday-loans-southside",
-      "location:quick-buck-la-perle"
+      "location:quick-buck-la-perle",
+      "gear:snap-gun",
+      "mission:credit-check",
+      "region:hamlet",
+      "region:port-gellhorn",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -19083,6 +19190,585 @@
         "stance": "supports",
         "access": "read",
         "note": "Counter and safe."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kingfishers-territory",
+    "text": "The Kingfishers work the Grassrivers swamps. Their three operations are the Fishing Shacks at Wetman Bay, the Manatee Motel near Pelican Valley and Sunrise RV Park north of Cottonmouth Lake.",
+    "detail": "Gone Fishing's camp is Sunrise RV Park (KeenGamer).",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "locations"
+    ],
+    "entities": [
+      "faction:kingfishers",
+      "region:grassrivers",
+      "location:fishing-shacks",
+      "location:manatee-motel",
+      "location:sunrise-rv-park"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A place for every operation, by gang."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Centres the gang on Pelican Valley in the Grassrivers."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Grassrivers and South Leonida."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the three sites, no places."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kolt-territory",
+    "text": "Kolt & Associates, the Port Gellhorn gang, hold the town in Kelly County: Kingpin Bowling, June Warehouse, La Cascara Motel, Brooks Boatworks and a Stash House, all in or just north of the town.",
+    "detail": "Some guides print the name Kolts & Associates, and Insider Gaming calls the motel La Cascara Hotel.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "locations"
+    ],
+    "entities": [
+      "faction:kolt-and-associates",
+      "region:port-gellhorn",
+      "region:kelly-county",
+      "location:kingpin-bowling",
+      "location:june-warehouse",
+      "location:la-cascara-motel",
+      "location:brooks-boatworks",
+      "location:kolt-stash-house"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A place for every operation, by gang."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Each gang's home area and some of its sites; Pest Control."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Profiles of the eight gangs with their home areas; no sites."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every operation by gang, nine groups; no regions."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/illegal-operation-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Brooks Boatworks in Port Gellhorn, docks for shipping prescription drugs."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.m7-territory",
+    "text": "M7 are based in Hamlet, where their compound is the Nova Auto Junkyard; their one other operation is a Weed Grow, which Insider Gaming places in east Lummox County.",
+    "detail": "PowerPyx and KeenGamer call the compound M7 Compound. M7 also turn up in Lucia's Chapter 3 house missions with Mia.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "locations"
+    ],
+    "entities": [
+      "faction:m7",
+      "region:hamlet",
+      "location:nova-auto-junkyard",
+      "location:m7-weed-grow"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A place for every operation, by gang."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Profiles of the eight gangs with their home areas; no sites."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every operation by gang, nine groups; no regions."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.la-polilla-negra-territory",
+    "text": "La Polilla Negra, a Colombian cartel using Leonida as its way into the US, run two operations, both around Watson Bay: the Palmer Fishing Warehouse and the Watson Bay Safehouse.",
+    "detail": "Insider Gaming and KeenGamer place the Palmer Fishing Warehouse at Watson Bay; this almanac's entry for it says Bobcat Key.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "locations"
+    ],
+    "entities": [
+      "faction:la-polilla-negra",
+      "region:watson-bay",
+      "location:palmer-fishing-warehouse",
+      "location:watson-bay-safehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A place for every operation, by gang."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Each gang's home area and some of its sites; Pest Control."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every operation by gang, nine groups; no regions."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Profiles of the eight gangs with their home areas; no sites."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.final-chapter-territory",
+    "text": "Final Chapter MC centre on Ambrosia: Hog Stars Garage and Irons Building Supply are in the town, and the Farm Fix Meth Lab and Biker Hideout lie east of it in Leonard County.",
+    "detail": "Dexerto puts the Biker Hideout in Belville; Insider Gaming says east of Ambrosia. Insider also files the two town sites under Kelly County.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "locations"
+    ],
+    "entities": [
+      "faction:final-chapter-mc",
+      "region:ambrosia",
+      "region:leonard-county",
+      "location:hog-stars-garage",
+      "location:irons-building-supply",
+      "location:farm-fix-meth-lab",
+      "location:biker-hideout"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A place for every operation, by gang."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Each gang's home area and some of its sites; Pest Control."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every operation by gang, nine groups; no regions."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/illegal-operation-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Puts the Biker Hideout in Belville."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.san4san-territory",
+    "text": "San4San, a Haitian street gang, hold La Perle in north Vice City: Sound4Sound Studio, La Perle Trap House, Illegal Sneaker Trade and JanJak's Garage, plus Parlor Apartments elsewhere in the city.",
+    "detail": "PowerPyx and KeenGamer spell the studio Sound4Sond.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "locations"
+    ],
+    "entities": [
+      "faction:san4san",
+      "region:la-perle",
+      "location:sound4sound-studio",
+      "location:la-perle-trap-house",
+      "location:illegal-sneaker-trade",
+      "location:janjaks-garage",
+      "location:parlor-apartments"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A place for every operation, by gang."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Each gang's home area and some of its sites; Pest Control."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every operation by gang, nine groups; no regions."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Profiles of the eight gangs with their home areas; no sites."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.ptt-youngins-territory",
+    "text": "PTT Youngin$ run Southside in south Vice City: the Southside Trap House and the Kamar Devon Community Center, plus the Illegal Goods Store, which is Ultimate Edition only and not needed for 100%.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "locations"
+    ],
+    "entities": [
+      "faction:ptt-youngins",
+      "region:southside",
+      "location:southside-trap-house",
+      "location:kamar-devon-community-center",
+      "location:illegal-goods-store"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A place for every operation, by gang."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Each gang's home area and some of its sites; Pest Control."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every operation by gang, nine groups; no regions."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Profiles of the eight gangs with their home areas; no sites."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.guardia-brothers-territory",
+    "text": "The Guardia Brothers, a Cuban mob family, work across Vice City: Casa Guardia, which Dexerto places in Little Cuba, the Saber Shipping Yard and the Saber Shipping Facility.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "locations"
+    ],
+    "entities": [
+      "faction:the-guardia-brothers",
+      "region:vice-city",
+      "region:little-cuba",
+      "location:casa-guardia",
+      "location:saber-shipping-yard",
+      "location:saber-shipping-facility"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A place for every operation, by gang."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Profiles of the eight gangs with their home areas; no sites."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every operation by gang, nine groups; no regions."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/illegal-operation-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Casa Guardia, Little Cuba."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.other-criminals-territory",
+    "text": "Besides the eight named gangs, thirteen illegal operations belong to no gang; the map files them as Other Criminals. They are spread from Key Lento and Port Gellhorn to Vice City, Mariana County and northern Lummox County.",
+    "detail": "Dexerto labels them Independent. They count as one of the nine groups for Pest Control.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "locations"
+    ],
+    "entities": [
+      "faction:other-criminals",
+      "location:exotic-animals-front",
+      "location:mill-station-radar-base",
+      "location:industrial-weed-grow",
+      "location:slator-towing",
+      "location:leonida-carrier-warehouse",
+      "location:cigar-import-front",
+      "location:chatfield-storage-logistics",
+      "location:ocean-beach-lab",
+      "location:vespucci-mansion",
+      "location:gas-station-meth-front",
+      "location:walker-farm",
+      "location:backroom-weed-front",
+      "location:carter-mining-boathouse"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every operation by gang, nine groups; no regions."
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A place for every operation, by gang."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Each gang's home area and some of its sites; Pest Control."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/illegal-operation-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Labels the Carter Mining Boathouse Independent."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.pest-control-nine-groups",
+    "text": "Pest Control needs one illegal operation robbed from each of nine groups, Other Criminals included; a site counts only once all its key valuables are taken.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "gangs",
+      "illegal-operations",
+      "trophies"
+    ],
+    "entities": [
+      "faction:other-criminals",
+      "trophy:pest-control"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Every operation by gang, nine groups; no regions."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Each gang's home area and some of its sites; Pest Control."
       }
     ],
     "first_seen": "2026-11-18",

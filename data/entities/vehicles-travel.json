@@ -48,28 +48,7 @@
       "advanced tracker",
       "GPS tracker"
     ],
-    "attrs": {
-      "levels": [
-        {
-          "ordinal": 1,
-          "name": "None",
-          "threshold": null,
-          "effect": "Moses can register or buy it from Chapter 2"
-        },
-        {
-          "ordinal": 2,
-          "name": "Standard (yellow icon)",
-          "threshold": null,
-          "effect": "No mods until registered; Pay 'n' Spray from Chapter 3"
-        },
-        {
-          "ordinal": 3,
-          "name": "Advanced (red icon)",
-          "threshold": null,
-          "effect": "Reports location to police when slow; needs Randy's unlock"
-        }
-      ]
-    },
+    "attrs": {},
     "sources": [
       "https://www.shacknews.com/article/151427/disable-vehicle-trackers-gta6",
       "https://beebom.com/gta-6-vehicle-trackers/"
@@ -87,7 +66,26 @@
       "gas"
     ],
     "attrs": {
-      "levels": null
+      "levels": [
+        {
+          "ordinal": 1,
+          "name": "High",
+          "threshold": null,
+          "effect": "No warning on the HUD; hold D-pad Left while driving to see the level"
+        },
+        {
+          "ordinal": 2,
+          "name": "Low",
+          "threshold": null,
+          "effect": "A fuel icon (gas or electric) appears on the HUD as a warning"
+        },
+        {
+          "ordinal": 3,
+          "name": "Empty",
+          "threshold": null,
+          "effect": "The vehicle stops; push it, take another, or have Joey deliver a personal vehicle"
+        }
+      ]
     },
     "sources": [
       "https://www.gtabase.com/articles/gta-6/gta-6-fuel-system-explained-how-vehicle-refuelling-works"
@@ -426,7 +424,7 @@
       "Moses Watkins"
     ],
     "attrs": {
-      "role": "vendor",
+      "role": "contact",
       "first_chapter": 2
     },
     "sources": [
@@ -798,7 +796,7 @@
       "One-Eyed Willie's"
     ],
     "attrs": {
-      "region": "region:leonard-county",
+      "region": "region:lake-leonida",
       "kind": "shop",
       "services": [
         "mods",
@@ -1555,14 +1553,14 @@
     "name": "¡Dale Mamba!",
     "summary": "Job from Randy: steal the '64 Mamba GT at Leaf Links and deliver it to Leonida Auto World.",
     "spoiler": 1,
-    "chapter": null,
+    "chapter": 4,
     "aliases": [
       "Mamba GT mission"
     ],
     "attrs": {
       "kind": "side",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": "character:randy",
       "point_of_no_return": false,
       "missable": null,
@@ -2866,7 +2864,7 @@
       "Domestic Timbers Garage"
     ],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:balsero",
       "kind": "garage",
       "services": [
         "1 slot"

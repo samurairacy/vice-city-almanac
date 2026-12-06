@@ -650,7 +650,8 @@
   // Why something is held, in plain words (round three, 2). profile.js names
   // the kind of each withheld thing (vis: `kind`, and `byKind` on a split):
   //   story  a story event ahead of the reader
-  //   names  a name or timing above the reader's spoiler limit
+  //   names  a name or timing from further on than the reader (D-043: the
+  //          limit no longer holds one from their own chapter or before)
   //   ahead  from a later chapter than the reader looks ahead to
   //   floor  weaker evidence than the reader chose to see
   // and `unset` while the reader has not said where they are. Older reason
@@ -658,13 +659,17 @@
   // does not know is still counted and said, never folded into "spoiler".
   var REASONS = {
     story: { one: 'story event you have not reached', many: 'story events you have not reached', short: 'a story event you have not reached' },
-    names: { one: 'name or timing above your spoiler limit', many: 'names or timings above your spoiler limit', short: 'a name or timing above your spoiler limit' },
+    names: { one: 'name or timing from further on than you are', many: 'names or timings from further on than you are', short: 'a name or timing from further on than you are' },
     ahead: { one: 'from a later chapter than you look ahead to', many: 'from later chapters than you look ahead to', short: 'from a later chapter than you look ahead to' },
     floor: { one: 'with weaker evidence than you chose to see', many: 'with weaker evidence than you chose to see', short: 'weaker evidence than you chose to see' },
-    spoiler: { one: 'story spoiler above your spoiler limit', many: 'story spoilers above your spoiler limit', short: 'story spoiler' }
+    // unplaced: a name or timing graded 1 whose chapter is not recorded, so
+    // the rule treats it as ahead (D-043). Said as what is known (round five);
+    // read as soon as profile.js names this kind.
+    unplaced: { one: 'name not yet placed in the story', many: 'names not yet placed in the story', short: 'a name not yet placed in the story' },
+    spoiler: { one: 'spoiler from further on than you are', many: 'spoilers from further on than you are', short: 'story spoiler' }
   };
   REASONS.horizon = REASONS.ahead;
-  var KIND_ORDER = ['story', 'names', 'ahead', 'floor'];
+  var KIND_ORDER = ['story', 'names', 'unplaced', 'ahead', 'floor'];
   var REASON_ORDER = ['spoiler', 'horizon', 'floor'];
   var NOT_REASONS = { total: 1, items: 1, byKind: 1, unset: 1 };
 
@@ -730,7 +735,7 @@
       '<a class="veil-link" href="' + esc(pageHref('me')) + '">Change what I see</a>';
     return '<div class="veil" role="note">' +
       '<p class="veil-text">' + icon('veil') + '<span><b>' + esc(what) + '</b>' + (parts.length ? ': ' + esc(parts.join(', ')) : '') +
-      (unset ? esc('. You have not said where you are in the story, so the Almanac counts you at the start of Chapter 1.') : '') + '</span></p>' +
+      (unset ? esc('. You have not said where you are in the story, so the Almanac treats you as just starting it.') : '') + '</span></p>' +
       '<div class="veil-acts">' +
       '<button type="button" class="veil-btn" data-act="peek" data-scope="' + esc(scope || 'page') + '">' + icon('eye') + '<span>Peek for this visit</span></button>' +
       place + '</div></div>';
@@ -865,6 +870,59 @@
   // claimCard(claim, {compact, showEntities, context, scope, dismissable})
   // context: an entity key the card is shown on (its chip is left out).
   // The full (non-compact) card carries the one-line "why this status".
+  // detailHtml(text): a note's detail as readers see it (reference pages,
+  // round three). A newline starts a new paragraph. A line "Area —" opens
+  // that area, and the lines after it that start "- " are its spots, one
+  // each. Details written before that form put areas inline ("… Hamlet —
+  // spot. Salton — spot."): with two or more such areas, each gets a line.
+  var DETAIL_LINK_WORD = /^(of|the|and|de|del|la|el|&|on|at|in|du)$/;
+  function detailAreaName(name) {
+    var words = name.split(/\s+/);
+    return !!name && name.length <= 40 && words.length <= 6 &&
+      words.every(function (w) { return /^[A-Z0-9'’]/.test(w) || DETAIL_LINK_WORD.test(w); });
+  }
+  function detailAreasInline(t) {
+    var parts = t.split(' — ');
+    if (parts.length < 3) return null;
+    var names = [], bodies = [];
+    for (var i = 0; i < parts.length - 1; i++) {
+      var m = /^([\s\S]*[.!?:;)])\s+([^.!?:;]+)$/.exec(parts[i]) || (i === 0 ? [null, '', parts[i]] : null);
+      if (!m || !detailAreaName(m[2].trim())) return null;
+      names.push(m[2].trim()); bodies.push(m[1].trim());
+    }
+    bodies.push(parts[parts.length - 1].trim());
+    return { intro: bodies[0], areas: names.map(function (n, j) { return { name: n, body: bodies[j + 1], spots: [] }; }) };
+  }
+  function detailAreasLines(t) {
+    var intro = [], areas = [], cur = null;
+    t.split(/\n+/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      var spot = /^[-•]\s+(.+)$/.exec(line);
+      var area = /^(.{1,40}?)\s+—\s*(.*)$/.exec(line);
+      if (spot && cur) cur.spots.push(spot[1]);
+      else if (area && detailAreaName(area[1])) areas.push(cur = { name: area[1], body: area[2], spots: [] });
+      else if (cur) cur.spots.push(spot ? spot[1] : line);
+      else intro.push(spot ? spot[1] : line);
+    });
+    return { introLines: intro, areas: areas };
+  }
+  function detailHtml(text) {
+    var t = String(text || '').trim();
+    if (!t) return '';
+    var d = /\n/.test(t) ? detailAreasLines(t) : detailAreasInline(t);
+    if (!d) return '<p class="claim-detail">' + esc(t) + '</p>';
+    var lines = d.introLines || (d.intro ? [d.intro] : []);
+    var out = lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
+    if (d.areas.length) {
+      out += '<dl class="cd-areas">' + d.areas.map(function (a) {
+        return '<div><dt>' + esc(a.name) + '</dt><dd>' + (a.body ? esc(a.body) : '') +
+          (a.spots.length ? '<ul>' + a.spots.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</dd></div>';
+      }).join('') + '</dl>';
+    }
+    return '<div class="claim-detail">' + out + '</div>';
+  }
+
   function claimCard(claim, opts) {
     opts = opts || {};
     var c = claimOf(claim);
@@ -894,7 +952,7 @@
     } else {
       body = '<p class="claim-text"><a class="claim-link" href="' + esc(href('claim', c.key)) + '">' + esc(c.text) + '</a></p>';
     }
-    if (!compact && c.detail) body += '<p class="claim-detail">' + esc(c.detail) + '</p>';
+    if (!compact && c.detail) body += detailHtml(c.detail);
     if (!compact && c.action && s !== 'debunked') body += '<p class="claim-action">' + icon('noreturn') + '<span><b>Do this:</b> ' + esc(c.action) + '</span></p>';
     if (opts.showEntities) body += entityChips(c.entities, opts.context, opts.scope);
     return '<article class="claim' + (compact ? ' claim--compact' : '') + '" data-s="' + s + '" data-kind="' + esc(c.kind || '') + '">' +
@@ -946,7 +1004,14 @@
       var v = visClaim(c, { scope: scope });
       return v.open ? claimCard(c, Object.assign({ _open: true }, cardOpts)) : (c.action ? actionCard(c, scope, cardOpts) : '');
     }).join('');
-    if (cut) {
+    if (cut && opts.foldRest) {
+      // opts.foldRest (round five): the rest stay on the page, folded, for a
+      // page whose lists have no page of their own to send "more" to.
+      html += fold(cut === 1 ? 'One more note' : 'The other notes', main.slice(limit).map(function (c) {
+        var v = visClaim(c, { scope: scope });
+        return v.open ? claimCard(c, Object.assign({ _open: true }, cardOpts)) : (c.action ? actionCard(c, scope, cardOpts) : '');
+      }).join(''), { count: cut });
+    } else if (cut) {
       html += '<p class="more">' + (opts.moreHref
         ? '<a href="' + esc(opts.moreHref) + '">' + esc(plural(cut, 'more note')) + icon('chev') + '</a>'
         : esc(plural(cut, 'more note')) + ' not shown here') + '</p>';
@@ -991,11 +1056,11 @@
       var t = truthOf(c);
       out += '<p class="claim-false claim-big"><span class="claim-lbl">Myth</span><s>' + esc(c.text) + '</s></p>' +
         '<p class="claim-true claim-big"><span class="claim-lbl">In fact</span><span>' + (t ? t.html : 'This was checked and does not hold.') + '</span></p>';
-      if (c.detail && !(t && t.usedDetail)) out += '<p class="claim-detail">' + esc(c.detail) + '</p>';
+      if (c.detail && !(t && t.usedDetail)) out += detailHtml(c.detail);
     } else {
       out += '<p class="claim-big">' + (s === 'patched' ? '<s>' + esc(c.text) + '</s>' : esc(c.text)) + '</p>';
       if (s === 'patched') out += patchLine(c);
-      if (c.detail) out += '<p class="claim-detail">' + esc(c.detail) + '</p>';
+      if (c.detail) out += detailHtml(c.detail);
     }
     if (c.action) out += '<p class="claim-action">' + icon('noreturn') + '<span><b>Do this:</b> ' + esc(c.action) + '</span></p>';
     if (s === 'disputed' && c.dispute) {
@@ -1095,7 +1160,7 @@
         '<p class="pos-lbl"><svg aria-hidden="true" focusable="false"><use href="#' + glyph + '"></use></svg>Position ' + letter +
         (c.status !== 'disputed' ? statusChip(c.status, { quiet: true }) : '') + '</p>' +
         '<p class="pos-txt"><a class="claim-link" href="' + esc(href('claim', c.key)) + '">' + esc(c.text) + '</a></p>' +
-        (opts.full && c.detail ? '<p class="claim-detail">' + esc(c.detail) + '</p>' : '') +
+        (opts.full && c.detail ? detailHtml(c.detail) : '') +
         '<div class="pos-src">' + (srcs || '<span class="muted">No source in support</span>') + extra + '</div>' +
         (c.firstSeen ? '<p class="pos-date">since ' + timeTag(c.firstSeen) + '</p>' : '') + '</section>';
     });
@@ -1517,6 +1582,24 @@
   }
   function peekedFlag() { return '<span class="peeked-flag">' + icon('eye') + 'Peeked</span>'; }
 
+  // A guide or checklist as the visibility rule sees it (round four, D-043):
+  // graded like an entry, placed at the LAST chapter it covers, since its
+  // names run to there. One with no end chapter is treated as ahead (the
+  // rule's own default for a thing with no chapter). Every page that veils
+  // a guide or a list goes through this, so they cannot disagree.
+  function gradedGuide(x) {
+    return { key: x.key, type: 'guide', spoiler: x.spoiler || 0, chapter: x.chapterTo || null, sub: {}, _of: x };
+  }
+
+  // A row a list keeps although it is probably not missable (D-043: the free
+  // cars): the row's own flag says so, and only the flag. A note's wording
+  // never decides it, so a row whose evidence turns (Pool Day, round five)
+  // warns the moment its flag says missable. It reads as information, never
+  // as a warning, and the counts of things closing leave it out.
+  function unlikelyMissable(item) {
+    return !!(item && item.cutoff && item.isMissable === false);
+  }
+
   // checkItem(item, {checklist, next}) → one <li> of a <ul class="checks">.
   // The main box toggles done/open; once the cutoff has passed (or the reader
   // has answered), the row offers Done · Missed · Not sure.
@@ -1538,14 +1621,20 @@
     var cut = item.cutoff ? entityOf(item.cutoff) : null;
     var isNext = !!(opts.next && item.cutoff && opts.next === item.cutoff);
     var meta = [];
-    if (v.open && item.note) meta.push(esc(item.note));
+    // A note opening "Probably not missable:" says what the calm tag says; the tag keeps it.
+    var noteText = item.note && unlikelyMissable(item) ? item.note.replace(/^probably not missable\b[:;,.]?\s*/i, '') : item.note;
+    if (noteText && noteText !== item.note) noteText = noteText.charAt(0).toUpperCase() + noteText.slice(1);
+    if (v.open && noteText) meta.push(esc(noteText));
     if (item.chapter) meta.push('Ch ' + esc(item.chapter));
     if (item.platform) meta.push(esc(item.platform === 'ps5' ? 'PS5 only' : 'Xbox only'));
     var tags = '';
-    if (cut && state === 'open' && !closed) {
+    var calm = unlikelyMissable(item);
+    if (calm && state === 'open') {
+      tags += '<span class="due is-calm">' + icon('info') + (closed ? 'Probably done in the story already. Did you get it?' : 'Probably not missable') + '</span>';
+    } else if (cut && state === 'open' && !closed) {
       tags += '<span class="due' + (isNext ? ' is-next' : '') + '">' + icon('noreturn') + 'Gone once you start ' + esc(cutoffPhrase(cut, opts.scope)) + '</span>';
     }
-    if (closed && state === 'open') tags += '<span class="due is-closed">' + icon('warn') + 'Closed' + (cut ? ' at ' + esc(cutoffPhrase(cut, opts.scope)) : '') + '. What happened?</span>';
+    if (closed && state === 'open' && !calm) tags += '<span class="due is-closed">' + icon('warn') + 'Closed' + (cut ? ' at ' + esc(cutoffPhrase(cut, opts.scope)) : '') + '. What happened?</span>';
     if (state === 'missed') {
       var rec = ent && ent.missable && v.open ? label('miss_recovery', ent.missable.recovery) : null;
       tags += '<span class="tag-state" data-state="missed">' + icon('cross') + 'Missed' + (rec ? ' · ' + esc(rec) : '') + '</span>';
@@ -1775,7 +1864,7 @@
   function guideLink(key, text) {
     var g = call(S(), 'guide', key);
     if (!g) return esc(text || 'another guide');
-    var v = visEntity({ key: g.key, type: 'guide', spoiler: g.spoiler || 0, chapter: g.chapterFrom || null, sub: {} }, { scope: sid('guide', g.key) });
+    var v = visEntity(gradedGuide(g), { scope: sid('guide', g.key) });
     if (!v.open) return '<span class="clink is-veiled">' + icon('veil') + 'a guide held back</span>';
     return '<a class="glink" href="' + esc(href('guide', g.key)) + '">' + esc(text || g.title) + '</a>';
   }
@@ -1900,7 +1989,7 @@
     sourceRow: sourceRow, sourceCard: sourceCard,
     checkItem: checkItem, checkList: checkList, progress: progress,
     pin: pin, clearPins: clearPins, placeState: placeState, cutoffPhrase: cutoffPhrase, peekedLine: peekedLine,
-    itemToken: itemToken, itemFromToken: itemFromToken,
+    itemToken: itemToken, itemFromToken: itemFromToken, unlikelyMissable: unlikelyMissable, gradedGuide: gradedGuide,
     ponrPanel: ponrPanel, figure: figure, figures: figures,
     sectionHead: sectionHead, pageHead: pageHead,
     facets: facets, tabs: tabs, table: table,

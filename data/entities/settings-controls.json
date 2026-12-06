@@ -1225,19 +1225,30 @@
   "id": "setting:brightness-calibration",
   "type": "setting",
   "name": "Brightness / HDR Calibration",
-  "summary": "Display calibration screens for brightness and HDR, plus safe zone.",
+  "summary": "Display calibration screens, including HDR's three sliders: Max Brightness, Black Levels and Paper White.",
   "spoiler": 0,
   "chapter": null,
-  "aliases": [],
+  "aliases": [
+   "HDR",
+   "HDR settings",
+   "Paper White",
+   "Black Levels"
+  ],
   "attrs": {
    "menu_path": "Pause > Settings > Display",
    "options": null,
-   "default": null,
+   "default": "Max Brightness 600, Black Levels 50, Paper White 50",
    "recommended": [
     {
      "audience": "beginner",
      "value": "Calibrate on your own TV",
      "why": "Copied numbers do not transfer between screens; raise it if nights are too dark (PowerPyx, Red Bull)."
+    },
+    {
+     "audience": "optimiser",
+     "value": "Max Brightness 2,000, Black Levels 20, Paper White 35 (TVs of 1,000 nits or more)",
+     "why": "HDTVTest measured the sliders: the defaults flatten the picture (HDTVTest).",
+     "claim": "settings-controls.hdr-baseline-1000-nit"
     }
    ]
   },
@@ -1474,7 +1485,10 @@
   "summary": "Whether dialogue is subtitled: never, only in missions, or everywhere.",
   "spoiler": 0,
   "chapter": null,
-  "aliases": [],
+  "aliases": [
+   "subs",
+   "subtitle settings"
+  ],
   "attrs": {
    "menu_path": "Pause > Settings > UI > Subtitles & Captions",
    "options": [
@@ -1526,7 +1540,10 @@
   "summary": "Shows the minimap and compass always, dynamically, or never.",
   "spoiler": 0,
   "chapter": null,
-  "aliases": [],
+  "aliases": [
+   "radar",
+   "minimap"
+  ],
   "attrs": {
    "menu_path": "Pause > Settings > UI > Navigation",
    "options": [
@@ -2080,7 +2097,12 @@
   "summary": "Separate volume sliders.",
   "spoiler": 0,
   "chapter": null,
-  "aliases": [],
+  "aliases": [
+   "audio mix",
+   "sound settings",
+   "dialogue volume",
+   "audio settings"
+  ],
   "attrs": {
    "menu_path": "Pause > Settings > Audio > Volume",
    "options": "1-10",
@@ -2127,7 +2149,11 @@
   "summary": "Buttons at the bottom of Settings that undo changes for one option or for everything.",
   "spoiler": 0,
   "chapter": null,
-  "aliases": [],
+  "aliases": [
+   "reset settings",
+   "factory reset",
+   "reset to default"
+  ],
   "attrs": {
    "menu_path": "Pause > Settings (bottom)",
    "options": null,
@@ -3466,7 +3492,9 @@
   "summary": "Accelerate: R2 on PS5, RT on Xbox (Default scheme).",
   "spoiler": 0,
   "chapter": null,
-  "aliases": [],
+  "aliases": [
+   "boat throttle"
+  ],
   "attrs": {
    "context": "vehicle",
    "action": "Accelerate",
@@ -3493,7 +3521,10 @@
   "summary": "Brake / reverse: L2 on PS5, LT on Xbox (Default scheme).",
   "spoiler": 0,
   "chapter": null,
-  "aliases": [],
+  "aliases": [
+   "stop a boat",
+   "reverse a boat"
+  ],
   "attrs": {
    "context": "vehicle",
    "action": "Brake / reverse",
@@ -4128,6 +4159,92 @@
   "sources": [
    "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
    "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+  ]
+ },
+ {
+  "id": "control:swim-surface",
+  "type": "control",
+  "name": "Surface from underwater",
+  "summary": "Surface from underwater: Cross on PS5, A on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "swim up",
+   "come up for air"
+  ],
+  "attrs": {
+   "context": "swimming",
+   "action": "Surface from underwater",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Cross"
+    },
+    {
+     "platform": "xbox",
+     "input": "A"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.gfinityesports.com/article/gta-6-how-to-scuba-dive"
+  ]
+ },
+ {
+  "id": "control:swim-faster",
+  "type": "control",
+  "name": "Swim faster",
+  "summary": "Swim faster: L3 on PS5 (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "swim sprint"
+  ],
+  "attrs": {
+   "context": "swimming",
+   "action": "Swim faster",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "L3"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout"
+  ]
+ },
+ {
+  "id": "control:dive-in-water",
+  "type": "control",
+  "name": "Dive in from the water's edge (hold for a trick dive)",
+  "summary": "Dive in from the water's edge (hold for a trick dive): Cross (hold for a trick) on PS5, A (hold for a trick) on Xbox (Default scheme).",
+  "spoiler": 0,
+  "chapter": null,
+  "aliases": [
+   "trick dive",
+   "jump into water"
+  ],
+  "attrs": {
+   "context": "on-foot",
+   "action": "Dive in from the water's edge (hold for a trick dive)",
+   "bindings": [
+    {
+     "platform": "ps5",
+     "input": "Cross (hold for a trick)"
+    },
+    {
+     "platform": "xbox",
+     "input": "A (hold for a trick)"
+    }
+   ]
+  },
+  "sources": [
+   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/"
   ]
  }
 ]

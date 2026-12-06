@@ -1635,7 +1635,8 @@
    "location:dynamix-fitness",
    "location:y-hotel-fitness-club",
    "location:aichi-condominiums-outdoor-gym",
-   "region:ocean-beach"
+   "region:ocean-beach",
+   "location:y-hotel"
   ],
   "sources": [
    {
@@ -1967,7 +1968,7 @@
   "impact": 1
  },
  {
-  "id": "progression.personal-best-trophy",
+  "id": "progression.max-strength-both-trophy",
   "text": "The Personal Best trophy needs maximum Strength on Jason and Lucia at the same time; partner gym sessions are the efficient route.",
   "detail": "Because missed windows lower Strength, keep both characters on a training rhythm until the trophy pops.",
   "kind": "tip",
@@ -2007,7 +2008,7 @@
   "text": "The Strength Regime and Cardio Regime challenges need both characters at Level 4 in that stat for five consecutive in-game days.",
   "detail": null,
   "kind": "fact",
-  "status": "reported",
+  "status": "confirmed",
   "spoiler": 0,
   "chapter_from": 2,
   "chapter_to": null,
@@ -2021,7 +2022,9 @@
   "entities": [
    "stat:strength",
    "stat:cardio",
-   "system:challenges"
+   "system:challenges",
+   "cheat:tuff-bmx",
+   "cheat:65-vapid-dominator"
   ],
   "sources": [
    {
@@ -2029,10 +2032,23 @@
     "stance": "supports",
     "access": "read",
     "note": "States the requirement."
+   },
+   {
+    "url": "https://alcasthq.com/gta-6-challenges/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Same requirement, with the category's cheats."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Same requirement."
    }
   ],
-  "first_seen": null,
-  "last_checked": "2026-12-06",
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -3015,7 +3031,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -3778,10 +3794,16 @@
     "stance": "mentions",
     "access": "relay",
     "note": "Players disagree on retrying after a death: some restarted at the campsite, others found the prompt gone."
+   },
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/satan-easter-egg/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Dexerto: Chapter 2, alone, midnight to 4 AM (the note says from 10 PM); health, tattoo, top and shotgun."
    }
   ],
   "first_seen": "2026-11-29",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -4048,7 +4070,8 @@
   "entities": [
    "mission:making-gainz",
    "stat:strength",
-   "location:ajax-gym"
+   "location:ajax-gym",
+   "character:nate"
   ],
   "sources": [
    {
@@ -6710,5 +6733,54 @@
   "version": null,
   "dispute": "dispute.farm-strawberry-boost-duration",
   "impact": 3
+ },
+ {
+  "id": "progression.stats-drop-only-in-play",
+  "text": "Fitness only slips when workout windows pass unused: the windows run on the in-game clock, and missing them regularly is what lowers a level.",
+  "detail": "No source reports stats falling during time away from the game: every drop described comes from in-game windows going by while you play. Each window opens about one in-game day after the last workout.",
+  "action": null,
+  "action_spoiler": null,
+  "kind": "mechanic",
+  "status": "confirmed",
+  "spoiler": 0,
+  "spoils_until": null,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "beginner"
+  ],
+  "tags": [
+   "fitness",
+   "decay",
+   "stats-drop-while-away"
+  ],
+  "entities": [
+   "stat:strength",
+   "stat:cardio"
+  ],
+  "sources": [
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/workout-guide/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Missing windows regularly can drop fitness levels."
+   },
+   {
+    "url": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Lose progress if you do not exercise before the window's timer ends."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "patched_by": null,
+  "dispute": null,
+  "impact": 2
  }
 ]

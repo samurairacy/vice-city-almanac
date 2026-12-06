@@ -194,8 +194,7 @@
     var p = paged(list, scope, n, opts.find);
     var none = opts.find && !p.matched ? u.empty('none', 'Nothing here matches “' + opts.find + '”.') : '';
     if (!p.shown.length && !p.held.total) return none || u.empty('none', opts.empty || 'None documented yet.');
-    // Cards print sub.kind through the mission table; hand them labelled copies.
-    return none + (p.shown.length ? u.entityList(p.shown.map(labelled), { scope: scope }) : '') +
+    return none + (p.shown.length ? u.entityList(p.shown, { scope: scope }) : '') +
       u.veil(p.held, scope) + moreControl(p.rest, opts.param || 'n', n + step, step, ['more entry', 'more entries']);
   }
 
@@ -373,7 +372,18 @@
     return null;
   }
 
-  function inRegion(e, set) { var r = regionOf(e); return !!(r && set[r]); }
+  // In a region when its own region is, or any place it is linked to as
+  // "located in" lies there: a set spread over five counties is in each.
+  function inRegion(e, set) {
+    var r = regionOf(e);
+    if (r && set[r]) return true;
+    return (e.out || []).some(function (x) {
+      if (x.relation !== 'located-in') return false;
+      var p = ent(x.to);
+      var pr = p ? (p.type === 'region' ? p.key : p.sub && p.sub.region) : null;
+      return !!(pr && set[pr]);
+    });
+  }
 
   /* ---------- kinds: the membership rule search's group words use ---------- */
 
@@ -492,20 +502,6 @@
     return a + b;
   }
 
-  // ui.factTable prints a few codes raw ("hideout", "assault-rifle"). Hand
-  // it a copy with the lookup labels in their place; the entry is not changed.
-  var RAW_CODES = {
-    location: [['kind', 'location_kind']], activity: [['kind', 'activity_kind']], media: [['kind', 'media_kind']], weapon: [['weaponClass', 'weapon_class']], vehicle: [['vehicleClass', 'vehicle_class']],
-    item: [['category', 'item_category']], trophy: [['grade', 'trophy_grade']], control: [['context', 'control_context']]
-  };
-  function labelled(e) {
-    var fields = RAW_CODES[e.type];
-    if (!fields) return e;
-    var sub = Object.assign({}, e.sub);
-    fields.forEach(function (f) { if (sub[f[0]] !== null && sub[f[0]] !== undefined && sub[f[0]] !== '') sub[f[0]] = label(f[1], sub[f[0]]); });
-    return Object.assign({}, e, { sub: sub });
-  }
-
   /* ================================================================
      #/browse — the index
      ================================================================ */
@@ -579,6 +575,16 @@
     return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : 'Other';
   }
 
+  // A station's format, read from its description until media has a field
+  // for it: "Music radio station: …", "Talk radio station, …", "Hidden …".
+  function mediaFormat(e) {
+    var t = e.summary || '';
+    var m = /^(Music|Talk) (?:radio )?station\b/i.exec(t);
+    if (m) return m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase();
+    if (/^Hidden\b/i.test(t)) return 'Hidden, unlocked in play';
+    return 'Other';
+  }
+
   function cheatUnlock(e) {
     if (e.sub.unlockRequirement) return e.sub.unlockRequirement;
     var m = /Unlock:\s*(.+)$/i.exec(e.summary || '');
@@ -603,14 +609,20 @@
       { group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'mission_kind' }
     ],
     weapon: [{ group: 'class', label: 'Class', get: function (e) { return e.sub.weaponClass; }, table: 'weapon_class' }],
-    vehicle: [{ group: 'class', label: 'Class', get: function (e) { return e.sub.vehicleClass; }, table: 'vehicle_class' }],
+    vehicle: [
+      { group: 'class', label: 'Class', get: function (e) { return e.sub.vehicleClass; }, table: 'vehicle_class' },
+      { group: 'set', label: 'Standout set', get: function (e) { return setOfVehicle(e); } }
+    ],
+    'collectible-set': [{ group: 'hundred', label: '100% checklist', get: function (e) { return onHundred(e) ? 'line' : 'no-line'; },
+      name: function (v) { return v === 'line' ? 'A line of its own' : 'Not a line of its own'; } }],
     control: [{ group: 'context', label: 'Context', get: function (e) { return e.sub.context; }, table: 'control_context' }],
     trophy: [{ group: 'grade', label: 'Grade', get: function (e) { return e.sub.grade; }, table: 'trophy_grade' }],
     location: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'location_kind' }],
     activity: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'activity_kind' }],
     gear: [{ group: 'category', label: 'Category', get: function (e) { return e.sub.category; }, table: 'gear_category' }],
     item: [{ group: 'category', label: 'Category', get: function (e) { return e.sub.category; }, table: 'item_category' }],
-    media: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'media_kind' }],
+    media: [{ group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'media_kind' },
+      { group: 'format', label: 'Format', get: mediaFormat }],
     cheat: [{ group: 'kind', label: 'Kind', get: cheatKind }],
     setting: [{ group: 'menu', label: 'Menu', get: settingSection }]
   };
@@ -1066,7 +1078,7 @@
       var b = bullets(items);
       if (b) out += section(u.sectionHead(title, { level: 3, count: items.length }) + b);
     }
-    if (e.type === 'location') block('Services', s.services);
+    if (e.type === 'location') block('Services', serviceParts(e).rest);
     if (e.type === 'app') block('What it does', s.functions);
     if (e.type === 'activity') block('Rewards', s.rewards);
     if (e.type === 'patch') block('Highlights', s.highlights);
@@ -1078,7 +1090,7 @@
     var u = ui(), s = store(), out = '';
     var scope = sid('e', e.key);
     if (e.type === 'character') {
-      var given = s.entities('mission').filter(function (m) { return m.sub.giver === e.key; });
+      var given = strandOrder(s.entities('mission').filter(function (m) { return m.sub.giver === e.key; }));
       if (given.length) out += section(u.sectionHead('Missions given', { count: given.length }) + openly(scope + ':given', function () { return u.entityList(given, { scope: scope + ':given' }); }));
     }
     if (e.type === 'patch') {
@@ -1148,18 +1160,33 @@
       if (query.status) list = all.filter(function (c) { return c.status === query.status; });
     }
     var card = { showEntities: true, context: e.key };
+    // A big hub shows its first NOTES_PAGE notes (the groups in order, each
+    // group's own order) and a "Show all" in the address. ?note=<key> lands
+    // on one note: the whole list is shown, and after() scrolls to it.
+    var showAll = query.notes === 'all' || (!!query.note && e.claims.indexOf(query.note) >= 0);
     // One split for the whole list, one veil at the end: the groups below
     // hold only what the reader may see, so a group's heading never hints
     // at a held note. Every group uses the same scope, so one Peek opens all.
+    // The veil counts the whole set, never only the notes on the first page.
     var body = openly(scope, function () {
       var split = vis().split(list, { scope: scope });
       var shown = split.shown, groups = { act: [], context: [], trouble: [] };
       shown.forEach(function (c) { groups[noteGroup(c)].push(c); });
       var many = shown.length > 4;
+      var paged = !showAll && shown.length > NOTES_PAGE + 4;
+      var budget = paged ? NOTES_PAGE : Infinity;
+      var allHref = href('entity', e.key, withQ(query, { notes: 'all', note: null }));
       var out = NOTE_GROUPS.map(function (g) {
         var items = groups[g[0]];
         if (!items.length) return '';
-        var listHtml = u.claimList(items, Object.assign({ scope: scope }, card));
+        var cards = items.filter(function (c) { return c.status !== 'lead'; }).length;
+        if (paged && budget <= 0) {
+          return section(u.sectionHead(g[1], { level: 3, count: items.length }) +
+            '<p class="more"><a href="' + esc(allHref) + '">' + esc(plural(items.length, 'note') + ' here, shown with all notes') + '</a></p>');
+        }
+        var lim = paged ? budget : 0;
+        budget -= cards;
+        var listHtml = u.claimList(ownFirst(items, e.key), Object.assign({ scope: scope, limit: lim, moreHref: paged ? allHref : null, sort: 'none' }, card));
         // A bug here is one of many: the Stuck page groups them by symptom.
         if (g[0] === 'trouble' && items.some(function (c) { return c.kind === 'bug'; })) {
           listHtml += '<p class="muted">' + link(href('page', 'stuck'), 'More known problems') + ', grouped by what goes wrong.</p>';
@@ -1167,7 +1194,11 @@
         return many ? section(u.sectionHead(g[1], { level: 3, count: items.length }) + listHtml) : listHtml;
       }).join('');
       if (!shown.length && !split.held.total) out = u.empty('none', 'No notes with this status.');
-      return out + u.veil(split.held, scope);
+      var more = paged
+        ? '<div class="cluster notes-more"><p class="muted">' + esc('The first ' + fmt(NOTES_PAGE) + ' of the ' + fmt(shown.length) + ' notes you can see.') + '</p>' +
+          u.btn('Show all ' + fmt(shown.length) + ' notes', { act: 'ref-more', data: { param: 'notes', value: 'all' }, kind: 'ghost', icon: 'chev' }) + '</div>'
+        : '';
+      return out + more + u.veil(split.held, scope);
     });
     return section(head + facets + body);
   }
@@ -1175,6 +1206,18 @@
   // Notes a reader acts on come first (where, how, codes, prices, steps),
   // then context, then what is broken or argued over. Presentation only:
   // which notes may be seen is decided by VCA.vis before this runs.
+  var NOTES_PAGE = 20;
+  // Within a group: notes that name this entry first (it is what they are
+  // about) before notes that mention it among others; then the order every
+  // list uses (impact, then status, then the latest check).
+  var LIST_RANK = { confirmed: 6, reported: 5, disputed: 4, anecdotal: 3, patched: 2, lead: 1, debunked: 0 };
+  function ownFirst(list, key) {
+    return list.slice().sort(function (x, y) {
+      return ((x.entities || [])[0] === key ? 0 : 1) - ((y.entities || [])[0] === key ? 0 : 1) ||
+        (y.impact || 0) - (x.impact || 0) || ((LIST_RANK[y.status] || 0) - (LIST_RANK[x.status] || 0)) ||
+        (y.lastChecked || '').localeCompare(x.lastChecked || '');
+    });
+  }
   var NOTE_GROUPS = [['act', 'Where, how and what to do'], ['context', 'Background'], ['trouble', 'Bugs and disputes']];
   var ACT_KINDS = { tip: 1, strategy: 1, recommendation: 1, warning: 1, 'hidden-feature': 1, exploit: 1 };
   var ACT_WORDS = /\$\s?\d|\b\d{3,}\b|\bcodes?\b|\bprices?\b|\bcosts?\b|\b(north|south|east|west)(-?(east|west))?\b|\blocated\b|\b(is|are|lies|sits) (in|on|at|behind|beside|near|inside|under|upstairs|downstairs)\b|\bfound (in|on|at)\b|\b(press|hold|tap)\b|\bunlock/i;
@@ -1256,35 +1299,47 @@
   /* ---------- robbery venue: what is there to take ---------- */
 
   function money(n) { return '$' + fmt(n); }
-  // No range in the row: if a note the reader may see gives a figure (the
-  // row's own note, or a note on this venue that names the item), say so
-  // and link it. The figure is not copied in: notes mix per-item takes with
-  // whole-site estimates, and only the data can say which this is.
-  var HAS_FIGURE = /\$\s?\d/;
-  function cashNote(v, e, scope) {
-    var own = v.claim ? openNote(v.claim, scope) : null;
-    if (own && HAS_FIGURE.test(own.text + ' ' + (own.detail || ''))) return own;
-    var it = v.item ? ent(v.item) : null;
-    var words = String(v.label || (it ? vis().name(it) : '')).toLowerCase().split(/[^a-z0-9']+/).filter(function (w) { return w.length > 3; });
-    if (!words.length) return null;
-    var cs = (e.claims || []).map(function (k) { return openNote(k, scope); });
-    for (var i = 0; i < cs.length; i++) {
-      var t = cs[i] ? (cs[i].text + ' ' + (cs[i].detail || '')) : '';
-      if (t && HAS_FIGURE.test(t) && words.some(function (w) { return t.toLowerCase().indexOf(w) >= 0; })) return cs[i];
-    }
-    return null;
+  // What the figure is a figure of, from the lookup: "Cash inside: $900",
+  // "Sells for $5,855". A label ending in a linking word takes no colon.
+  function cashFigure(v) {
+    var lo = v.valueLow, hi = v.valueHigh;
+    var fig = lo !== null && hi !== null ? (lo === hi ? money(lo) : money(lo) + '–' + money(hi)) : 'about ' + money(lo !== null ? lo : hi);
+    if (!v.valueBasis) return fig.charAt(0).toUpperCase() + fig.slice(1);
+    var l = label('valuable_value_basis', v.valueBasis);
+    return l + (/\b(for|at|of|to|by)$/i.test(l) ? ' ' : ': ') + fig;
   }
 
-  function cashCell(v, e, scope) {
+  // A note the row points at, through the visibility rule. Shown: a link
+  // with words of the caller's; held: counted into figHeld for the block's
+  // veil, and the cell says so with no figure and no link.
+  function figureNote(key, scope, figHeld, shown, heldWords) {
+    var fc = key ? store().claim(key) : null;
+    if (!fc) return null;
+    var vv = vis().claim(fc, { scope: scope });
+    if (!vv.open) {
+      if (figHeld) { figHeld.total++; figHeld[vv.reason] = (figHeld[vv.reason] || 0) + 1; figHeld.items.push(fc); }
+      return '<span class="muted">' + esc(heldWords + ' held back at your place in the story') + '</span>';
+    }
+    return '<a href="' + esc(href('claim', fc.key)) + '">' + ui().statusMark(fc.status) + ' ' + esc(shown) + '</a>';
+  }
+
+  // figHeld (optional) collects the notes behind figures the reader is not
+  // shown, for the block's veil.
+  function cashCell(v, e, scope, figHeld) {
     var lo = v.valueLow, hi = v.valueHigh;
     if (lo === null && hi === null) {
-      var c = e ? cashNote(v, e, scope) : null;
-      return c
-        ? '<span class="hub-cell">Not in the table yet. <a href="' + esc(href('claim', c.key)) + '">A note gives a figure</a></span>'
-        : '<span class="muted">Not recorded</span>';
+      // No figure of its own: the row may point at the note that gives one
+      // nearby, and say what that figure is (valuable_note_kind).
+      if (!v.valueClaim) return '<span class="muted">Not recorded</span>';
+      var words = v.valueNoteKind ? label('valuable_note_kind', v.valueNoteKind) : 'A note on this place gives a figure for the whole site or another item';
+      var cell = figureNote(v.valueClaim, scope, figHeld, words, 'A note gives a figure nearby; it is');
+      return cell ? '<span class="hub-cell">Not in the table yet. ' + cell + '</span>' : '<span class="muted">Not recorded</span>';
     }
-    if (lo !== null && hi !== null) return esc(lo === hi ? money(lo) : money(lo) + '–' + money(hi));
-    return esc('About ' + money(lo !== null ? lo : hi));
+    // The figure rests on the row's own note (already shown) unless the row
+    // names another note: then the visibility rule decides on that note.
+    if (!v.valueClaim || v.valueClaim === v.claim || !store().claim(v.valueClaim)) return esc(cashFigure(v));
+    return figureNote(v.valueClaim, scope, figHeld, cashFigure(v),
+      (v.valueBasis ? label('valuable_value_basis', v.valueBasis) + ': figure' : 'Figure'));
   }
 
   function codeCell(v) {
@@ -1314,6 +1369,7 @@
         rows.push({ v: v, c: c });
       });
       var keyN = rows.filter(function (r) { return r.v.isKey; }).length;
+      var figHeld = noHeld();
       var cols = [
         { key: 'w', label: 'What', html: true }, { key: 'p', label: 'Where', html: true },
         { key: 'o', label: 'How it opens', html: true }, { key: 'k', label: 'Code', html: true },
@@ -1328,15 +1384,22 @@
           p: v.where ? esc(v.where) : '<span class="muted">Not recorded</span>',
           o: v.opensBy ? esc(label('valuable_open_method', v.opensBy)) : '<span class="muted">Not recorded</span>',
           k: codeCell(v),
-          m: cashCell(v, e, scope),
+          m: cashCell(v, e, scope, figHeld),
           n: '<a href="' + esc(href('claim', c.key)) + '">' + u.statusMark(c.status) + ' ' + esc(label('claim_status', c.status)) + '</a>'
         };
       })) : '';
       var line = rows.length
         ? plural(rows.length, 'valuable') + ' documented here, ' + fmt(keyN) + ' of them key. In the order a guide walks them.'
         : 'None of the valuables documented here can be shown at your setting.';
-      return section(u.sectionHead('What is there to take', { kicker: 'Valuables', count: rows.length + held.total }) +
-        muted(line) + (body ? '<div class="hub-vals">' + body + '</div>' : '') + u.veil(heldBits(held), scope) +
+      // One veil for the block: rows held, and notes behind a figure held.
+      var figLine = figHeld.total
+        ? muted(figHeld.total === 1 ? 'One figure in the table rests on a note of its own, held back at your place in the story.'
+          : fmt(figHeld.total) + ' figures in the table rest on notes of their own, held back at your place in the story.')
+        : '';
+      var count = rows.length + held.total;
+      var veilHeld = addHeld(heldBits(held), figHeld);
+      return section(u.sectionHead('What is there to take', { kicker: 'Valuables', count: count }) +
+        muted(line) + (body ? '<div class="hub-vals">' + body + '</div>' : '') + figLine + u.veil(veilHeld, scope) +
         (unsourced ? muted(plural(unsourced, 'row has', 'rows have') + ' no note behind it yet, so it is not shown.') : ''));
     });
   }
@@ -1583,9 +1646,29 @@
     return c && vis().claim(c, { scope: scope }).open ? c : null;
   }
   function aboutOnly(c, w) {
-    var ws = (c.entities || []).filter(function (k) { return k.indexOf('weapon:') === 0; });
+    var ws = (c.entities || []).filter(function (k) { return k.indexOf(w.type + ':') === 0; });
     return ws.length === 1 && ws[0] === w.key;
   }
+  // A figure the reader is not shown: some note about this entry alone gives
+  // it, but that note is held at their place in the story. The page then says
+  // so instead of "not documented", and shows nothing of the note.
+  var HELD_FIGURE = 'A note gives it; held back at your place in the story';
+  function heldGives(e, keys, scope, test) {
+    return (keys || e.claims || []).some(function (k) {
+      var c = store().claim(k);
+      if (!c || NOT_A_FIGURE[c.status] || vis().claim(c, { scope: scope }).open || !aboutOnly(c, e)) return false;
+      return test((c.text || '') + ' ' + (c.detail || ''));
+    });
+  }
+  function priceKeys(w) {
+    var keys = [];
+    w.out.forEach(function (r) { if (r.relation === 'sold-at' && r.claim) keys.push(r.claim); });
+    (w.claims || []).forEach(function (k) { if (/-price$/.test(k) && keys.indexOf(k) < 0) keys.push(k); });
+    return keys;
+  }
+  function priceHeld(w, scope) { return heldGives(w, priceKeys(w), scope, function (t) { return /\$\s?\d/.test(t); }); }
+  function statsHeld(w, scope) { return heldGives(w, null, scope, function (t) { return STAT_SLASH.test(t) || STAT_WORDS.test(t); }); }
+
   function statusLink(c) {
     return '<a href="' + esc(href('claim', c.key)) + '">' + ui().statusMark(c.status) + ' ' + esc(label('claim_status', c.status)) + '</a>';
   }
@@ -1593,22 +1676,28 @@
   // The price: the note behind a "sold at" link first, then a note keyed
   // as the price. The first dollar figure in its statement.
   function weaponPrice(w, scope) {
-    var keys = [];
-    w.out.forEach(function (r) { if (r.relation === 'sold-at' && r.claim) keys.push(r.claim); });
-    (w.claims || []).forEach(function (k) { if (/-price$/.test(k) && keys.indexOf(k) < 0) keys.push(k); });
+    var keys = priceKeys(w);
     for (var i = 0; i < keys.length; i++) {
       var c = openNote(keys[i], scope);
-      if (!c || !aboutOnly(c, w)) continue;
+      if (!c || NOT_A_FIGURE[c.status] || !aboutOnly(c, w)) continue;
       // Several figures in one statement ("six knives: $125 … $315") are a
       // range, not a price; say so rather than pick one.
-      var all = [], m;
-      PRICE.lastIndex = 0;
-      while ((m = PRICE.exec(c.text || ''))) all.push(Number(m[1].replace(/,/g, '')));
+      // The statement first; when it gives none, its detail (where guides
+      // that disagree give their figures: shown as the range they span).
+      var all = figuresIn(c.text);
+      if (!all.length) all = figuresIn(c.detail);
       if (!all.length) continue;
       var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
       return { amount: lo, high: hi > lo ? hi : null, claim: c };
     }
     return null;
+  }
+
+  function figuresIn(t) {
+    var all = [], m;
+    PRICE.lastIndex = 0;
+    while ((m = PRICE.exec(t || ''))) all.push(Number(m[1].replace(/,/g, '')));
+    return all;
   }
 
   function priceText(p) { return p.high ? money(p.amount) + ' to ' + money(p.high) : money(p.amount); }
@@ -1617,7 +1706,7 @@
     var cs = (w.claims || []).map(function (k) { return openNote(k, scope); });
     for (var i = 0; i < cs.length; i++) {
       var c = cs[i];
-      if (!c || !aboutOnly(c, w)) continue;
+      if (!c || NOT_A_FIGURE[c.status] || !aboutOnly(c, w)) continue;
       var t = (c.text || '') + ' ' + (c.detail || '');
       var m = STAT_SLASH.exec(t) || STAT_WORDS.exec(t);
       if (!m) continue;
@@ -1654,7 +1743,7 @@
     if (shops.length) rows.push(h.row('Sold at', shops, 'out:sold-at'));
     rows.push({ k: 'Price', v: price
       ? '<b>' + esc(priceText(price)) + '</b> <span class="muted">·</span> ' + statusLink(price.claim)
-      : '<span class="muted">' + (shops.length ? 'Not documented yet' : 'No shop documented: see How to get it') + '</span>' });
+      : '<span class="muted">' + (priceHeld(e, scope) ? HELD_FIGURE : shops.length ? 'Not documented yet' : 'No shop documented: see How to get it') + '</span>' });
 
     // A variant's siblings: the other variants of the same base.
     var base = e.sub && e.sub.baseWeapon;
@@ -1666,7 +1755,7 @@
     var st = weaponStats(e, scope);
     var html = section(u.sectionHead('Stat bars', { kicker: 'Out of 10, as the game shows them' }) + (st
       ? statBars(st) + '<p class="muted">' + esc((st.magazine ? 'Magazine: ' + st.magazine + ' rounds. ' : '') + 'From a note: ') + statusLink(st.claim) + '</p>'
-      : muted('Not documented yet for this weapon.' + (base ? ' Variants can differ from their base, so the base\'s bars are not copied here.' : ''))));
+      : muted((statsHeld(e, scope) ? HELD_FIGURE + '.' : 'Not documented yet for this weapon.') + (base ? ' Variants can differ from their base, so the base\'s bars are not copied here.' : ''))));
 
     var variants = s.entities('weapon').filter(function (w) { return w.sub && w.sub.baseWeapon === e.key; });
     if (variants.length) {
@@ -1674,6 +1763,381 @@
         entitiesPaged(variants, sid('e', e.key) + ':variants', 24, 24, { param: 'variants' }));
     }
     return { rows: rows, html: html };
+  }
+
+  /* ---------- round three: vehicles, priced places, fences, sets, strands ---------- */
+
+  function dollars(s) { return Number(String(s).replace(/[$,\s]/g, '')); }
+  var NOTE_RANK = { confirmed: 1, reported: 2, disputed: 3, anecdotal: 4, patched: 5 };
+  var NOT_A_FIGURE = { debunked: 1, lead: 1 };
+
+  // What the reader may read about this entry alone: open notes that name it
+  // and no other entry of its type, strongest first, then its own
+  // description. Figures are read from these, never from a held note.
+  function ownTexts(e, scope) {
+    var out = [];
+    (e.claims || []).forEach(function (k) {
+      var c = openNote(k, scope);
+      if (c && !NOT_A_FIGURE[c.status] && aboutOnly(c, e)) out.push({ text: (c.text || '') + ' ' + (c.detail || ''), claim: c });
+    });
+    out.sort(function (a, b) { return (NOTE_RANK[a.claim.status] || 9) - (NOTE_RANK[b.claim.status] || 9); });
+    if (e.summary) out.push({ text: e.summary, claim: null });
+    return out;
+  }
+  function firstMatch(texts, res) {
+    for (var i = 0; i < texts.length; i++) {
+      for (var j = 0; j < res.length; j++) {
+        var m = res[j].exec(texts[i].text);
+        if (m) return { m: m, claim: texts[i].claim };
+      }
+    }
+    return null;
+  }
+  function figureRow(k, f, valueHtml) {
+    return { k: k, v: valueHtml + ' <span class="muted">·</span> ' + (f.claim ? statusLink(f.claim) : '<span class="muted">from its description</span>') };
+  }
+
+  // A vehicle: can it be kept, what it costs to keep and what it sells for,
+  // and which Standout set it belongs to. The data has no fields for these
+  // yet, so they are read from notes about this vehicle alone (round three).
+  var REGISTER = [/\$\s?([\d,]+) to register/i, /regist\w*(?: it| one)? (?:costs |for )(?:about )?\$\s?([\d,]+)/i];
+  var SALE = [/sale value (?:of )?\$\s?([\d,]+)(?: to \$\s?([\d,]+))?/i, /sells? for (?:about )?\$\s?([\d,]+)/i, /pays (?:about )?\$\s?([\d,]+) for it/i,
+    /\bsell(?: it)? for (?:over|more than) \$\s?([\d,]+)/i];
+  var TRACKER = [/\b(no|standard|advanced) tracker\b/i];
+  var NO_REGISTER = [/cannot be registered/i];
+  var TRACKER_WORD = { no: 'None', standard: 'Standard', advanced: 'Advanced: registering waits until that tier opens' };
+  var STANDOUT = /^(?:Ultimate Edition )?([A-Z][\w'’-]*(?: [A-Z][\w'’-]*){0,2}) Standout\b/;
+
+  var SET_NOTE = /^The (.+?) Standout set has (\d+)/;
+  function standoutSet(v) { var m = STANDOUT.exec((v && v.summary) || ''); return m ? m[1] : null; }
+  // The Browse chip: a vehicle's set from the notes the reader may read on
+  // the list page, worked out once per reader position.
+  var setCache = { stamp: null, map: null };
+  function setOfVehicle(v) {
+    var stamp = JSON.stringify(VCA.profile && VCA.profile.get ? VCA.profile.get() : null);
+    if (setCache.stamp !== stamp) {
+      var map = {}, sets = standoutSets('type:vehicle');
+      Object.keys(sets).sort().forEach(function (n) { Object.keys(sets[n].members).forEach(function (k) { if (!map[k]) map[k] = n; }); });
+      setCache = { stamp: stamp, map: map };
+    }
+    return setCache.map[v.key] || null;
+  }
+  function onHundred(e) {
+    var cl = (store().checklists ? store().checklists() : []).filter(function (x) { return x.key === 'hundred-percent'; })[0];
+    return !!(cl && cl.items.some(function (i) { return i.entity === e.key; }));
+  }
+  // The Standout sets the reader may read about: name -> { note, count,
+  // members }, from the open "The X Standout set has N vehicles" notes and
+  // the vehicles whose own description names the set.
+  function standoutSets(scope) {
+    var out = {};
+    function get(n) { return out[n] || (out[n] = { name: n, note: null, count: null, members: {} }); }
+    store().claims().forEach(function (c) {
+      var m = SET_NOTE.exec(c.text || '');
+      if (!m || !openNote(c.key, scope)) return;
+      var x = get(m[1]);
+      x.note = c; x.count = Number(m[2]);
+      (c.entities || []).forEach(function (k) { if (k.indexOf('vehicle:') === 0) x.members[k] = true; });
+    });
+    store().entities('vehicle').forEach(function (v) { var n = standoutSet(v); if (n) get(n).members[v.key] = true; });
+    return out;
+  }
+
+  function vehicleHub(e, h) {
+    var rows = [], texts = ownTexts(e, h.scope);
+    var sets = standoutSets(h.scope);
+    Object.keys(sets).filter(function (n) { return sets[n].members[e.key]; }).forEach(function (n) {
+      var x = sets[n];
+      var c = h.chips(Object.keys(x.members).filter(function (k) { return k !== e.key; }));
+      rows.push({ k: 'Standout set', v: '<b>' + esc(x.name) + '</b>' +
+        (x.count ? ' <span class="muted">·</span> ' + esc(plural(x.count, 'vehicle')) + ' in all' : '') +
+        (x.note ? ' <span class="muted">·</span> ' + statusLink(x.note) : '') +
+        (c.shown.length ? '<br><span class="muted">Others with an entry here:</span> ' + c.html : '') });
+    });
+    var noReg = firstMatch(texts, NO_REGISTER), tr = firstMatch(texts, TRACKER);
+    var reg = noReg ? null : firstMatch(texts, REGISTER), sale = firstMatch(texts, SALE);
+    if (tr) rows.push(figureRow('Tracker', tr, esc(TRACKER_WORD[tr.m[1].toLowerCase()])));
+    if (noReg) rows.push(figureRow('Keep it', noReg, '<b>Cannot be registered</b>, so it cannot be kept'));
+    else if (reg) rows.push(figureRow('Register it for', reg, '<b>' + esc(money(dollars(reg.m[1]))) + '</b>'));
+    if (sale) rows.push(figureRow('Sells for', sale, '<b>' + esc((/for (?:over|more than) \$/i.test(sale.m[0]) ? 'Over ' : '') +
+      money(dollars(sale.m[1])) + (sale.m[2] ? ' to ' + money(dollars(sale.m[2])) : '')) + '</b>'));
+    if (!tr && !reg && !noReg && !sale) {
+      var any = REGISTER.concat(SALE, TRACKER, NO_REGISTER);
+      var held = heldGives(e, null, h.scope, function (t) { return any.some(function (re) { return re.test(t); }); });
+      rows.push({ k: 'Keep or sell', v: '<span class="muted">' + (held ? HELD_FIGURE + '.' : 'Not documented yet: no note gives its tracker, register cost or sale value.') + '</span>' });
+    }
+    return rows;
+  }
+
+  // A place's services list carries a few figures as words ("1 slot",
+  // "$15,000", "$12,000 with BuckMe Gold", "membership: $600"). Those become
+  // rows of their own; the rest stay a list.
+  var SERVICE_FIELDS = [
+    [/^\$\s?([\d,]+)$/, 'Price', function (m) { return money(dollars(m[1])); }],
+    [/^\$\s?([\d,]+) with BuckMe Gold$/i, 'With BuckMe Gold', function (m) { return money(dollars(m[1])); }],
+    [/^(\d+) slots?$/i, 'Vehicle slots', function (m) { return m[1]; }],
+    [/^membership:\s*(.+)$/i, 'Membership', function (m) { return cap(m[1]); }],
+    [/^stock tier:\s*(.+)$/i, 'Stock tier', function (m) { return cap(m[1]); }]
+  ];
+  function serviceParts(e) {
+    var sv = e.sub && e.sub.services;
+    sv = Array.isArray(sv) ? sv : sv ? [sv] : [];
+    var rows = [], rest = [];
+    sv.forEach(function (x) {
+      var hit = null, t = String(x).trim();
+      SERVICE_FIELDS.forEach(function (f) { var m = !hit && f[0].exec(t); if (m) hit = { k: f[1], v: esc(f[2](m)) }; });
+      if (hit) rows.push(hit); else if (t) rest.push(cap(t));
+    });
+    return { rows: rows, rest: rest };
+  }
+
+  // Fences: the note that tabulates what each one pays ("Narcotics / jewelry
+  // / marked bills: Brian very low / very low / very low; …"), on the page
+  // of every fence it names, every place that fences, and the term.
+  var RATE = /^(very low|low|medium|high|very high)$/i;
+  function parseRates(text) {
+    var m = /(?:^|[.:;]\s+)((?:[A-Za-z ]+ \/ )+[A-Za-z ]+):\s*([^.]+)\./.exec(text || '');
+    if (!m) return null;
+    var heads = m[1].split(' / ').map(function (x) { return x.trim(); });
+    var rows = [];
+    m[2].split(/;\s*/).forEach(function (part) {
+      var r = /^([A-Z][\w'’.-]*(?: [A-Z][\w'’.-]*)*)\s+(.+)$/.exec(part.trim());
+      if (!r) return;
+      var vals = r[2].split(/\s*\/\s*/);
+      if (vals.length === heads.length && vals.every(function (v) { return RATE.test(v.trim()); })) rows.push({ name: r[1], vals: vals });
+    });
+    return rows.length >= 2 ? { heads: heads, rows: rows } : null;
+  }
+  function firstWord(s) { return lc(String(s || '').split(/\s+/)[0]).replace(/['’]s$/, ''); }
+  function fenceRates(scope) {
+    var t = ent('term:fence');
+    var keys = t ? t.claims || [] : [];
+    var held = null;
+    for (var i = 0; i < keys.length; i++) {
+      var any = store().claim(keys[i]);
+      if (!any || NOT_A_FIGURE[any.status] || !(parseRates(any.detail) || parseRates(any.text))) continue;
+      var c = openNote(keys[i], scope);
+      if (!c) { held = held || any; continue; }
+      var p = parseRates(c.detail) || parseRates(c.text);
+      var people = (c.entities || []).map(ent).filter(function (x) { return x && x.type === 'character'; });
+      p.rows.forEach(function (r) {
+        var who = people.filter(function (x) { return firstWord(x.name) === lc(r.name); })[0];
+        r.key = who ? who.key : null;
+      });
+      p.claim = c;
+      return p;
+    }
+    return held ? { held: held } : null;
+  }
+  function fenceBlock(e) {
+    var isFence = e.key === 'term:fence' ||
+      (e.type === 'location' && (Array.isArray(e.sub.services) ? e.sub.services : []).some(function (x) { return lc(x) === 'fence'; }));
+    var scope = sid('e', e.key) + ':rates';
+    return openly(scope, function () {
+      var p = fenceRates(scope);
+      if (!p) return '';
+      if (p.held) {
+        // The table is in a note this reader is not shown: say so, once.
+        if (!isFence) return '';
+        return section(ui().sectionHead('What fences pay', { kicker: 'Rate tiers, very low to very high' }) +
+          ui().veil(vis().split([p.held], { scope: scope }).held, scope));
+      }
+      var mine = null;
+      p.rows.forEach(function (r) {
+        if (r.key && r.key === e.key) mine = r;
+        else if (e.type === 'location' && firstWord(e.name) === lc(r.name)) mine = r;
+      });
+      if (!isFence && !mine) return '';
+      var u = ui();
+      var people = p.rows.map(function (r) { return r.key ? ent(r.key) : null; }).filter(Boolean);
+      var split = vis().split(people, { scope: scope });
+      var shown = {};
+      split.shown.forEach(function (x) { shown[x.key] = true; });
+      var rows = p.rows.filter(function (r) { return !r.key || shown[r.key]; }).map(function (r) {
+        var row = { who: (r.key ? u.entityChip(r.key, { scope: scope }) : esc(vis().redact(r.name))) + (r === mine ? ' <span class="muted">(this one)</span>' : '') };
+        p.heads.forEach(function (hd, i) { row['r' + i] = (r === mine ? '<b>' : '') + esc(cap(r.vals[i].trim().toLowerCase())) + (r === mine ? '</b>' : ''); });
+        return row;
+      });
+      var cols = [{ key: 'who', label: 'Fence', html: true }].concat(p.heads.map(function (hd, i) { return { key: 'r' + i, label: cap(hd), html: true }; }));
+      return section(u.sectionHead('What fences pay', { kicker: 'Rate tiers, very low to very high' }) +
+        '<div class="hub-vals">' + u.table(cols, rows) + '</div>' + u.veil(split.held, scope) +
+        '<p class="muted">From a note: ' + statusLink(p.claim) + '. The game shows tiers, not dollar figures.</p>');
+    });
+  }
+
+  // A collectible set: how many in each district (the "located in" links
+  // carry the note that places them), and whether it is a line on the 100%
+  // checklist.
+  function setDistricts(e) {
+    var rels = (e.out || []).filter(function (r) { return r.relation === 'located-in' && r.claim && store().claim(r.claim); });
+    if (rels.length < 2) return '';
+    var u = ui(), scope = sid('e', e.key) + ':districts';
+    return openly(scope, function () {
+      var notes = rels.map(function (r) { return store().claim(r.claim); });
+      var split = vis().split(notes, { scope: scope });
+      var open = {};
+      split.shown.forEach(function (c) { open[c.key] = true; });
+      var placed = 0, total = e.sub && e.sub.totalCount;
+      var rows = rels.filter(function (r) { return open[r.claim]; }).map(function (r) {
+        var c = store().claim(r.claim);
+        var m = /:\s*(\d+) of (\d+)/.exec(c.text || '');
+        if (m) placed += Number(m[1]);
+        return { n: m ? Number(m[1]) : -1, row: {
+          d: u.entityChip(r.to, { scope: scope }),
+          c: m ? esc(m[1]) : '<span class="muted">Not given</span>',
+          w: '<a href="' + esc(href('claim', c.key)) + '">Each one’s spot</a> <span class="muted">·</span> ' + u.statusMark(c.status) + ' ' + esc(label('claim_status', c.status))
+        } };
+      }).sort(function (a, b) { return b.n - a.n; }).map(function (x) { return x.row; });
+      var line = placed ? fmt(placed) + (total ? ' of the ' + fmt(total) : '') + ' placed district by district in the notes linked here.' : '';
+      return section(u.sectionHead('By district', { count: rels.length, kicker: 'Where they are' }) + (line ? muted(line) : '') +
+        (rows.length ? '<div class="hub-vals">' + u.table([{ key: 'd', label: 'District', html: true }, { key: 'c', label: 'How many', html: true }, { key: 'w', label: 'Where', html: true }], rows) + '</div>' : '') +
+        u.veil(split.held, scope));
+    });
+  }
+  // A chain (one entry, many branches): one note per county says how many
+  // branches and in which districts, and links those districts. Read until
+  // the chain has a located-in link per district with its count.
+  var BRANCH_NOTE = /\bin ([A-Z][\w'’-]*(?: [A-Z][\w'’-]*){0,2} County):\s*(\d+) branch(?:es)?\b/;
+  function chainBranches(e) {
+    if (e.type !== 'location') return '';
+    var s = store(), u = ui();
+    var notes = (e.claims || []).map(s.claim).filter(function (c) {
+      return c && BRANCH_NOTE.test(c.text || '') && aboutOnly(c, e) && !NOT_A_FIGURE[c.status];
+    });
+    if (!notes.length) return '';
+    var scope = sid('e', e.key) + ':branches';
+    return openly(scope, function () {
+      var split = vis().split(notes, { scope: scope });
+      var total = 0;
+      var rows = split.shown.filter(function (c) { return vis().claim(c, { scope: scope }).open; }).map(function (c) {
+        var m = BRANCH_NOTE.exec(c.text);
+        var n = Number(m[2]);
+        total += n;
+        var at = (c.entities || []).filter(function (k) { return k.indexOf('region:') === 0; });
+        return { n: n, row: {
+          c: esc(m[1]),
+          b: esc(fmt(n)),
+          // "Ocean Beach (4)": the count after a district's own name (matched,
+          // never printed: the chip prints the name).
+          w: at.length ? at.map(function (k) {
+            var r = ent(k), nm = r && r.name ? r.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : null;
+            var cm = nm ? new RegExp(nm + '\\s*\\((\\d+)\\)').exec(c.text) : null;
+            return u.entityChip(k, { scope: scope }) + (cm ? ' <span class="muted">×' + esc(cm[1]) + '</span>' : '');
+          }).join(' ') : '<span class="muted">Not linked yet</span>',
+          s: '<a href="' + esc(href('claim', c.key)) + '">' + u.statusMark(c.status) + ' ' + esc(label('claim_status', c.status)) + '</a>'
+        } };
+      }).sort(function (a, b) { return b.n - a.n; }).map(function (x) { return x.row; });
+      var line = rows.length ? plural(total, 'branch', 'branches') + ' placed county by county in the notes linked here. A district with more than one says how many.' : '';
+      return section(u.sectionHead('Branches', { count: notes.length, kicker: 'Where it is' }) + (line ? muted(line) : '') +
+        (rows.length ? '<div class="hub-vals">' + u.table([{ key: 'c', label: 'County', html: true }, { key: 'b', label: 'Branches', html: true },
+          { key: 'w', label: 'Districts', html: true }, { key: 's', label: 'Note', html: true }], rows) + '</div>' : '') +
+        u.veil(split.held, scope));
+    });
+  }
+
+  // Challenges by the category the game files them under, read from the
+  // notes' own form "Name (Category challenge): what to do", with the note
+  // that says what a category's challenges unlock ("Combat challenge
+  // rewards: …"). Shown on an entry with six or more such notes, until
+  // challenges have a field of their own.
+  var CHALLENGE_NOTE = /^(.+?) \(([A-Z][\w-]*(?: [A-Z][\w-]*)?) challenge\):\s*(.+)$/;
+  var CHALLENGE_REWARD = /^([A-Z][\w-]*(?: [A-Z][\w-]*)?) challenge rewards:/;
+  function challengeBlock(e) {
+    var s = store(), u = ui();
+    var all = (e.claims || []).map(s.claim).filter(Boolean);
+    var notes = all.filter(function (c) { return CHALLENGE_NOTE.test(c.text || '') && !NOT_A_FIGURE[c.status]; });
+    if (notes.length < 6) return '';
+    var scope = sid('e', e.key) + ':challenges';
+    return openly(scope, function () {
+      var split = vis().split(notes, { scope: scope });
+      var cats = {}, names = [];
+      split.shown.filter(function (c) { return vis().claim(c, { scope: scope }).open; }).forEach(function (c) {
+        var m = CHALLENGE_NOTE.exec(vis().redact(c.text));
+        if (!m) return;
+        if (!cats[m[2]]) { cats[m[2]] = []; names.push(m[2]); }
+        cats[m[2]].push({ c: c, name: m[1], task: m[3] });
+      });
+      var rewards = {};
+      all.forEach(function (c) {
+        var m = CHALLENGE_REWARD.exec(c.text || '');
+        if (m && vis().claim(c, { scope: scope }).open) rewards[m[1]] = c;
+      });
+      names.sort(cmp);
+      var groups = names.map(function (n) {
+        var items = cats[n].sort(function (a, b) { return cmp(a.name, b.name); });
+        var rw = rewards[n];
+        return '<details class="hub-group"><summary><b>' + esc(n) + '</b> <span class="muted">· ' + esc(plural(items.length, 'challenge')) + '</span></summary>' +
+          (rw ? '<p class="muted">' + link(href('claim', rw.key), 'What finishing them unlocks') + ' · ' + u.statusMark(rw.status) + ' ' + esc(label('claim_status', rw.status)) + '</p>' : '') +
+          '<ul class="hub-list">' + items.map(function (x) {
+            return '<li><a href="' + esc(href('claim', x.c.key)) + '">' + u.statusMark(x.c.status) + ' <b>' + esc(x.name) + '</b></a> <span class="muted">' + esc(x.task) + '</span></li>';
+          }).join('') + '</ul></details>';
+      }).join('');
+      var shownN = names.reduce(function (t, n) { return t + cats[n].length; }, 0);
+      var line = shownN ? fmt(shownN) + ' challenges in the notes, in ' + plural(names.length, 'category', 'categories') + '. Open a category to see each one and what it asks.' : '';
+      return section(u.sectionHead('Challenges by category', { kicker: 'Challenges', count: notes.length }) + (line ? muted(line) : '') +
+        (groups ? '<div class="stack">' + groups + '</div>' : '') + u.veil(split.held, scope));
+    });
+  }
+
+  function hundredRow(e, scope) {
+    var cl = (store().checklists ? store().checklists() : []).filter(function (x) { return x.key === 'hundred-percent'; })[0];
+    if (!cl) return null;
+    var item = cl.items.filter(function (i) { return i.entity === e.key; })[0];
+    var to = link(href('checklist', cl.key), 'The 100% checklist');
+    if (!item) {
+      var how = /100%/.test(String(e.sub && e.sub.reward || '')) ? ' The reward above says how it counts.' : '';
+      return { k: 'Counts for 100%', v: '<span class="muted">Not a line of its own on the 100% checklist.' + how + '</span> ' + to };
+    }
+    if (!vis().item(item, { scope: scope }).open) return { k: 'Counts for 100%', v: '<span class="muted">Held back at your place in the story.</span>' };
+    return { k: 'Counts for 100%', v: '<b>Yes:</b> ' + esc(vis().redact(item.label)) + ' <span class="muted">·</span> ' + to };
+  }
+
+  // A strand: the side missions one person gives, in the order the unlock
+  // links run (parts with no link go by chapter), and where each starts.
+  var STRAND_KINDS = { stranger: 1, side: 1, optional: 1 };
+  function strandOrder(list) {
+    var inSet = {}, indeg = {}, out = [], done = {};
+    list.forEach(function (m) { inSet[m.key] = m; indeg[m.key] = 0; });
+    list.forEach(function (m) { (m.out || []).forEach(function (r) { if (r.relation === 'unlocks' && inSet[r.to]) indeg[r.to]++; }); });
+    function so(m) { var o = store().storyOrder(m); return o === null || o === undefined ? 999 : o; }
+    function before(a, b) { return (a.chapter || 99) - (b.chapter || 99) || so(a) - so(b) || cmp(lc(a.name), lc(b.name)); }
+    var ready = list.filter(function (m) { return !indeg[m.key]; });
+    while (ready.length) {
+      ready.sort(before);
+      var m = ready.shift();
+      if (done[m.key]) continue;
+      done[m.key] = true; out.push(m);
+      (m.out || []).forEach(function (r) { if (r.relation === 'unlocks' && inSet[r.to] && --indeg[r.to] === 0) ready.push(inSet[r.to]); });
+    }
+    list.slice().sort(before).forEach(function (m) { if (!done[m.key]) out.push(m); });
+    return out;
+  }
+  function strandBlock(e) {
+    var g = e.sub && e.sub.giver;
+    if (!g || !STRAND_KINDS[e.sub.kind]) return '';
+    var list = store().entities('mission').filter(function (m) { return m.sub && m.sub.giver === g && STRAND_KINDS[m.sub.kind]; });
+    if (list.length < 2) return '';
+    list = strandOrder(list);
+    var u = ui(), scope = sid('e', e.key) + ':strand';
+    return openly(scope, function () {
+      var split = vis().split(list, { scope: scope });
+      var open = {};
+      split.shown.forEach(function (m) { open[m.key] = true; });
+      var rows = list.map(function (m, i) {
+        if (!open[m.key]) return null;
+        var at = relKeys(m, 'out', 'located-in');
+        return {
+          n: String(i + 1),
+          m: u.entityChip(m, { scope: scope }) + (m.key === e.key ? ' <span class="muted">(this one)</span>' : ''),
+          ch: m.chapter ? link(href('chapter', m.chapter), 'Chapter ' + esc(m.chapter)) : '<span class="muted">Any</span>',
+          at: at.length ? at.map(function (k) { return u.entityChip(k, { scope: scope }); }).join(' ') : '<span class="muted">Not in the data yet</span>'
+        };
+      }).filter(Boolean);
+      return section(u.sectionHead('The strand', { count: list.length, kicker: 'Side jobs from the same person, in order' }) +
+        '<div class="hub-vals">' + u.table([{ key: 'n', label: 'Part', html: true }, { key: 'm', label: 'Mission', html: true }, { key: 'ch', label: 'Chapter', html: true }, { key: 'at', label: 'Starts at', html: true }], rows) + '</div>' +
+        u.veil(split.held, scope) +
+        muted('The order follows the unlock links in the data; a part with no link is placed by its chapter.'));
+    });
   }
 
   /* ---------- shop: what it stocks ---------- */
@@ -1710,8 +2174,8 @@
         return {
           w: u.entityChip(x, { scope: scope }),
           c: esc(x.type === 'weapon' && x.sub.weaponClass ? label('weapon_class', x.sub.weaponClass) : label('entity_type', x.type)),
-          p: r.price ? esc(priceText(r.price)) : '<span class="muted">Not documented yet</span>',
-          s: r.stats ? statLine(r.stats) : '<span class="muted">Not documented yet</span>',
+          p: r.price ? esc(priceText(r.price)) : '<span class="muted">' + (x.type === 'weapon' && priceHeld(x, scope) ? 'Held back' : 'Not documented yet') + '</span>',
+          s: r.stats ? statLine(r.stats) : '<span class="muted">' + (x.type === 'weapon' && statsHeld(x, scope) ? 'Held back' : 'Not documented yet') + '</span>',
           n: r.claim ? statusLink(r.claim) : '<span class="muted">No note yet</span>'
         };
       })) : '';
@@ -1846,9 +2310,7 @@
 
     // A peeked entry renders without redaction: the reader chose to see it.
     function render() {
-    // ui.entityHeader reads sub.kind through the mission table; a labelled
-    // copy keeps "Robbery site" from printing as "hideout".
-    var parts = [u.entityHeader(labelled(e))];
+    var parts = [u.entityHeader(e)];
 
     if (e.type === 'mission' && e.sub.isPointOfNoReturn) {
       parts.push(u.note('warn', '<b>Point of no return.</b> Starting this mission closes things for good. ' +
@@ -1860,14 +2322,28 @@
 
     // What it is: the ledger, then the type's own hub.
     var h = hubCtx(e, 'hub');
-    var rows = [whereRow(e, h)], hubHtml = '';
-    if (e.type === 'mission') { var mh = missionHub(e, h); rows = rows.concat(mh.rows); hubHtml = mh.html; }
+    // A set found in several districts lists them in its own table.
+    var districts = e.type === 'collectible-set' ? setDistricts(e) : '';
+    if (districts) h.used['out:located-in'] = true;
+    var rows = [districts ? null : whereRow(e, h)], hubHtml = '';
+    if (e.type === 'mission') { var mh = missionHub(e, h); rows = rows.concat(mh.rows); hubHtml = mh.html + strandBlock(e); }
+    if (e.type === 'vehicle') rows = rows.concat(vehicleHub(e, h));
+    if (e.type === 'location') {
+      rows = rows.concat(serviceParts(e).rows);
+      rows.push(h.row('Unlocked by', relKeys(e, 'in', 'unlocks'), 'in:unlocks'));
+      rows.push(h.row('Opens after', relKeys(e, 'out', 'available-after'), 'out:available-after'));
+    }
+    // The fact table leaves out a count it does not have: say so, never skip it.
+    if (e.type === 'collectible-set' && (e.sub.totalCount === null || e.sub.totalCount === undefined)) {
+      rows.push({ k: 'How many', v: '<span class="muted">Not recorded yet. A note below may give a count.</span>' });
+    }
+    if (e.type === 'collectible-set') rows.push(hundredRow(e, h.scope));
     if (e.type === 'weapon') { var wh = weaponHub(e, h); rows = rows.concat(wh.rows); hubHtml = wh.html; }
     if (e.type === 'trophy') rows.push(h.row('What it needs', relKeys(e, 'out', 'requires'), 'out:requires'));
-    if (e.type === 'collectible-set') hubHtml = setHub(e);
+    if (e.type === 'collectible-set') hubHtml = districts + setHub(e);
     if (e.type === 'chapter') hubHtml = chapterHub(e);
     if (e.type === 'region') hubHtml = regionHub(e, query);
-    var plain = labelled(e);
+    var plain = e;
     if (e.type === 'location' || e.type === 'collectible') {
       // The "Where" row names the place and its regions; drop the bare chip.
       plain = Object.assign({}, plain, { sub: Object.assign({}, plain.sub, { region: null, location: null }) });
@@ -1878,6 +2354,9 @@
     if (glance) parts.push(section(u.sectionHead('At a glance', { kicker: label('entity_type', e.type) }) + glance));
     parts.push(valuablesBlock(e));
     parts.push(stockBlock(e, h, query));
+    if (e.type === 'location' || e.type === 'character' || e.type === 'term') parts.push(fenceBlock(e));
+    if (e.type === 'location') parts.push(chainBranches(e));
+    parts.push(challengeBlock(e));
     parts.push(hubHtml);
     parts.push(listsFor(e));
     var lv = u.levels(e);
@@ -1893,7 +2372,28 @@
 
     return page(parts.join(''));
     }
-    return { title: vis().name(e, { scope: scope }), html: v.peeked && vis().reveal ? vis().reveal(render) : render() };
+    var out = { title: vis().name(e, { scope: scope }), html: v.peeked && vis().reveal ? vis().reveal(render) : render() };
+    if (query.note) out.after = function (root) { landOnNote(root, query.note); };
+    return out;
+  }
+
+  // ?note=<key> on an entry page: scroll to that note's card. A note the
+  // reader may not see has no card, so nothing moves and nothing is said
+  // about it; the page's veil already counts it.
+  function landOnNote(root, key) {
+    var links = (root || document).querySelectorAll('a.claim-link, [data-claim]');
+    var want = href('claim', key), el = null;
+    for (var i = 0; i < links.length && !el; i++) {
+      if (links[i].getAttribute('href') === want || links[i].getAttribute('data-claim') === key) el = links[i];
+    }
+    var card = el && el.closest ? el.closest('article, .pos') || el : el;
+    if (!card) return;
+    var d = card.closest ? card.closest('details') : null;
+    if (d) d.open = true;
+    card.classList.add('is-target');
+    if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '-1');
+    card.scrollIntoView({ block: 'start' });
+    if (card.focus) card.focus({ preventScroll: true });
   }
 
   /* ================================================================

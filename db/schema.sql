@@ -256,10 +256,10 @@ CREATE TABLE spoiler_grade (
 ) STRICT;
 
 INSERT INTO spoiler_grade (code, label, sort_order, note) VALUES
-  (0, 'None',     0, 'Pure mechanics, settings'),
-  (1, 'Light',    1, 'Mission names, when something unlocks'),
-  (2, 'Moderate', 2, 'A story event is implied'),
-  (3, 'Heavy',    3, 'Plot outcomes, deaths, endings');
+  (0, 'None',     0, 'How things work: mechanics, settings, prices. Nothing is named'),
+  (1, 'Light',    1, 'A name or a timing: what a mission is called, when something unlocks. Shown at every limit once the reader has reached its chapter'),
+  (2, 'Moderate', 2, 'A story event is implied. Held until the reader has played past it'),
+  (3, 'Heavy',    3, 'Plot outcomes, deaths, endings. Held until the reader has finished');
 
 CREATE TABLE impact_level (
   code       INTEGER PRIMARY KEY CHECK (code BETWEEN 1 AND 3),
@@ -346,7 +346,7 @@ INSERT INTO claim_relation_type (code, label, sort_order, note) VALUES
   ('refines',    'Refines',     2, 'Adds conditions or numbers to a broader claim'),
   ('duplicates', 'Duplicates',  3, 'Same statement found twice; the target is canonical'),
   ('depends-on', 'Depends on',  4, 'Only true if the target is true'),
-  ('works-around', 'Works around', 5, 'A workaround or fix for the problem the target reports');
+  ('works-around', 'Works around', 5, 'A step that gets past the problem in the target note; the source note is the workaround, the target is the problem');
 
 CREATE TABLE patch_effect_kind (
   code       TEXT PRIMARY KEY CHECK (code NOT GLOB '*[^a-z0-9-]*' AND code <> ''),
@@ -823,6 +823,29 @@ INSERT INTO valuable_open_method (code, label, sort_order, note) VALUES
   ('staff',      'Threaten staff',  5, 'Someone on site gives up the code or opens it.'),
   ('none',       'Nothing needed',  6, 'In the open; pick it up.');
 
+-- What a figure on a row is a figure of. A row carries a figure only when
+-- it is that row's own: the cash found inside this container, or what this
+-- item sells for. A whole-site estimate belongs to the site's notes.
+CREATE TABLE valuable_value_basis (
+  code TEXT PRIMARY KEY CHECK (code NOT GLOB '*[^a-z0-9-]*' AND code <> ''),
+  label TEXT NOT NULL, sort_order INTEGER NOT NULL UNIQUE, note TEXT
+) STRICT;
+INSERT INTO valuable_value_basis (code, label, sort_order, note) VALUES
+  ('container', 'Cash inside', 1, 'Cash found in this safe, box or stash.'),
+  ('item',      'Sells for',   2, 'What this item or vehicle sells for.');
+
+-- A row with no figure of its own can still point at the note that gives a
+-- figure nearby, and say what that figure is, so the page never passes a
+-- whole-site estimate off as the row's.
+CREATE TABLE valuable_note_kind (
+  code TEXT PRIMARY KEY CHECK (code NOT GLOB '*[^a-z0-9-]*' AND code <> ''),
+  label TEXT NOT NULL, sort_order INTEGER NOT NULL UNIQUE, note TEXT
+) STRICT;
+INSERT INTO valuable_note_kind (code, label, sort_order, note) VALUES
+  ('site-estimate', 'A note gives a figure for the whole site', 1, 'A map take or a job payout for the whole place.'),
+  ('other-row',     'A note gives another item''s figure',      2, 'The note prices a different valuable at this place.'),
+  ('combined',      'A note gives a combined figure',           3, 'One figure for this and another valuable together.');
+
 CREATE TABLE location_valuable (
   location_id    INTEGER NOT NULL REFERENCES location (entity_id) ON DELETE CASCADE,
   ordinal        INTEGER NOT NULL CHECK (ordinal > 0),
@@ -835,6 +858,9 @@ CREATE TABLE location_valuable (
   code_clue      TEXT,                                    -- where the game shows the code
   value_low      INTEGER CHECK (value_low IS NULL OR value_low >= 0),
   value_high     INTEGER CHECK (value_high IS NULL OR value_high >= 0),
+  value_basis    TEXT REFERENCES valuable_value_basis (code),   -- what the figure is a figure of
+  value_claim_id INTEGER REFERENCES claim (claim_id),           -- the note that states the figure, when not the row's own
+  value_note_kind TEXT REFERENCES valuable_note_kind (code),    -- no figure on the row: what the figure in value_claim's note is
   is_key         INTEGER NOT NULL DEFAULT 1 CHECK (is_key IN (0, 1)),
   claim_id       INTEGER NOT NULL REFERENCES claim (claim_id),
   PRIMARY KEY (location_id, ordinal),
@@ -1999,13 +2025,32 @@ SELECT s.url, s.tier, p.name AS publisher, p.default_tier
 FROM source AS s JOIN publisher AS p ON p.publisher_id = s.publisher_id
 WHERE p.default_tier IS NOT NULL AND p.default_tier <> s.tier;
 
--- A claim card that names an entity more spoilery than the claim.
+-- A note graded below an entry it links, where the link raises the note
+-- (js/profile.js claimGrade). Not listed:
+--   a trophy, which never raises a note (D-041);
+--   a navigation link (round three): an entry graded 0 or 1, of a type the
+--   page redactor stands in for, other than a chapter or a main, intro or
+--   unkinded mission, whose key the note's own key does not spell. The page
+--   prints a stand-in for its name, so it gives nothing away.
+-- A navigation link the redactor cannot stand in for (the note would print
+-- only stand-ins, or a held line) still raises the note in the page; that
+-- needs the redactor, and the leak hunt (tools/smoke.js) checks it.
 CREATE VIEW warn_claim_spoiler_below_entity AS
 SELECT c.key AS claim_key, c.spoiler, e.key AS entity_key, e.spoiler AS entity_spoiler
 FROM claim_entity AS ce
 JOIN claim  AS c ON c.claim_id = ce.claim_id
 JOIN entity AS e ON e.entity_id = ce.entity_id
-WHERE e.spoiler > c.spoiler;
+LEFT JOIN mission AS m ON m.entity_id = e.entity_id
+WHERE e.spoiler > c.spoiler
+  AND e.entity_type <> 'trophy'
+  AND NOT (
+    e.spoiler <= 1
+    AND e.entity_type IN ('mission', 'character', 'faction', 'location', 'region', 'collectible',
+                          'weapon', 'vehicle', 'activity', 'media', 'item', 'gear')
+    AND NOT (e.entity_type = 'mission' AND (m.kind IS NULL OR m.kind IN ('main', 'intro')))
+    AND instr('-' || substr(c.key, instr(c.key, '.') + 1) || '-',
+              '-' || substr(e.key, instr(e.key, ':') + 1) || '-') = 0
+  );
 
 -- A guide block that exceeds its guide's spoiler ceiling.
 CREATE VIEW warn_guide_block_above_guide AS
@@ -2078,6 +2123,35 @@ FROM location_valuable AS lv
 JOIN entity AS l ON l.entity_id = lv.location_id
 JOIN claim  AS c ON c.claim_id = lv.claim_id
 WHERE c.status IN ('lead', 'debunked');
+
+-- A figure on a row says what it is a figure of; a basis or a figure's note
+-- with no figure is a slip.
+CREATE VIEW chk_valuable_value_basis AS
+SELECT l.key AS location_key, lv.ordinal,
+       CASE WHEN lv.value_basis IS NULL THEN 'a figure with no value_basis'
+            WHEN lv.value_low IS NULL AND lv.value_high IS NULL AND lv.value_basis IS NOT NULL THEN 'a value_basis with no figure'
+            WHEN lv.value_note_kind IS NOT NULL AND (lv.value_low IS NOT NULL OR lv.value_high IS NOT NULL) THEN 'a value_note_kind on a row that has its own figure'
+            WHEN lv.value_note_kind IS NOT NULL THEN 'a value_note_kind with no value_claim'
+            ELSE 'a value_claim with no figure and no value_note_kind' END AS problem
+FROM location_valuable AS lv
+JOIN entity AS l ON l.entity_id = lv.location_id
+WHERE ((lv.value_low IS NOT NULL OR lv.value_high IS NOT NULL) AND (lv.value_basis IS NULL OR lv.value_note_kind IS NOT NULL))
+   OR (lv.value_low IS NULL AND lv.value_high IS NULL AND
+       (lv.value_basis IS NOT NULL OR (lv.value_claim_id IS NULL) <> (lv.value_note_kind IS NULL)));
+
+-- The note a figure comes from must be about this row: it names the item,
+-- or the site when the row has no item. A lead or a debunked note cannot
+-- carry a figure.
+CREATE VIEW chk_valuable_value_claim AS
+SELECT l.key AS location_key, lv.ordinal, c.key AS claim_key,
+       CASE WHEN c.status IN ('lead', 'debunked') THEN 'the figure rests on a ' || c.status
+            ELSE 'the figure''s note does not name the item or the site' END AS problem
+FROM location_valuable AS lv
+JOIN entity AS l ON l.entity_id = lv.location_id
+JOIN claim  AS c ON c.claim_id = lv.value_claim_id
+WHERE c.status IN ('lead', 'debunked')
+   OR (lv.value_note_kind IS NULL AND NOT EXISTS (SELECT 1 FROM claim_entity AS ce WHERE ce.claim_id = lv.value_claim_id
+                  AND ce.entity_id IN (lv.location_id, COALESCE(lv.item_entity_id, lv.location_id))));
 
 -- A code with no way in recorded, or a way in that is not a code.
 CREATE VIEW warn_valuable_code_without_method AS

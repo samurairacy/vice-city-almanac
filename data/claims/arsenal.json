@@ -1911,7 +1911,8 @@
     ],
     "entities": [
       "weapon:crabshack-vf5",
-      "region:pelican-valley"
+      "region:pelican-valley",
+      "activity:gullet-marsh-outpost-crab"
     ],
     "sources": [
       {
@@ -3623,7 +3624,8 @@
     "entities": [
       "location:chucks-tackle-and-shot",
       "mission:gear-up",
-      "region:key-lento"
+      "region:key-lento",
+      "character:ch1-key-lento-gun-shop-owner"
     ],
     "sources": [
       {
@@ -3653,64 +3655,6 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
-    "id": "arsenal.gear-up-discount",
-    "text": "During Gear Up, Chuck's Tackle & Shot discounts the Moreland 850 shotgun and Mediator rifle.",
-    "detail": null,
-    "kind": "tip",
-    "status": "reported",
-    "spoiler": 1,
-    "chapter_from": 1,
-    "chapter_to": 1,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "ammu-nation",
-      "early-game",
-      "discount"
-    ],
-    "entities": [
-      "location:chucks-tackle-and-shot",
-      "mission:gear-up",
-      "weapon:fortune-son-moreland-850",
-      "weapon:hawk-little-mediator"
-    ],
-    "sources": [
-      {
-        "url": "https://finalboss.io/gta-6-ammu-nation-locations",
-        "stance": "supports",
-        "access": "read",
-        "note": ""
-      },
-      {
-        "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weapons",
-        "stance": "mentions",
-        "access": "read",
-        "note": "Saw a tactical rifle cut from $900 to $450 on a first visit."
-      },
-      {
-        "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
-        "stance": "supports",
-        "access": "read",
-        "basis": null,
-        "note": "Both discounted during Gear Up."
-      },
-      {
-        "url": "https://allthings.how/?p=362357",
-        "stance": "supports",
-        "access": "read",
-        "basis": null,
-        "note": "Moreland charged $350 against $700."
-      }
-    ],
-    "first_seen": "2026-11-20",
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": null,
@@ -4814,7 +4758,7 @@
     "text": "Headphones are bought at electronics stores and let you play radio, playlists and podcasts on foot.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -4847,10 +4791,22 @@
         "stance": "mentions",
         "access": "relay",
         "note": ""
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Electronics stores sell headphones."
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120950",
+        "stance": "supports",
+        "access": "read",
+        "note": "Headphones and earbuds let you listen to the radio and podcasts on foot."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5840,7 +5796,8 @@
     ],
     "tags": [
       "focus",
-      "vehicles"
+      "vehicles",
+      "symptom-other"
     ],
     "entities": [
       "stat:focus"
@@ -5854,7 +5811,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -9685,22 +9642,26 @@
   {
     "id": "arsenal.gear-up-longarm",
     "text": "In Gear Up you must buy a longarm at Chuck's Tackle & Shot: the Moreland 850 shotgun or the Mediator tactical rifle.",
-    "detail": "AllThingsHow's run: $407 on arrival, the Moreland for $350 against $700, $57 left.",
+    "detail": "The shop discounts both guns during Gear Up.\nAllThingsHow's run: $407 on arrival, the Moreland for $350 against $700, $57 left.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
     "spoils_until": null,
-    "chapter_from": null,
-    "chapter_to": null,
+    "chapter_from": 1,
+    "chapter_to": 1,
     "platform": null,
     "audience": [
-      "beginner"
+      "beginner",
+      "optimiser"
     ],
     "tags": [
       "weapons",
-      "gun-stores"
+      "gun-stores",
+      "discount",
+      "ammu-nation",
+      "early-game"
     ],
     "entities": [
       "weapon:fortune-son-moreland-850",
@@ -9722,6 +9683,24 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://finalboss.io/gta-6-ammu-nation-locations",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Discounts both guns during Gear Up."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Both discounted during Gear Up."
+      },
+      {
+        "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weapons",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Saw a tactical rifle cut from $900 to $450 on a first visit."
       }
     ],
     "first_seen": "2026-11-18",
@@ -9755,7 +9734,8 @@
     "entities": [
       "weapon:wortham-w-22",
       "location:guns-aplenty",
-      "location:rusty-willis-jr-hunting-supplies"
+      "location:rusty-willis-jr-hunting-supplies",
+      "character:bret-vogel"
     ],
     "sources": [
       {
@@ -11226,7 +11206,8 @@
     "entities": [
       "location:barrage-gun-supply",
       "location:ammu-nation-stores",
-      "weapon:mossy-mediator"
+      "weapon:mossy-mediator",
+      "region:southwind"
     ],
     "sources": [
       {
@@ -12455,7 +12436,8 @@
       "gear:masks",
       "location:chucks-tackle-and-shot",
       "location:ammu-nation-stores",
-      "region:key-lento"
+      "region:key-lento",
+      "mission:gear-up"
     ],
     "sources": [
       {
@@ -13013,7 +12995,8 @@
       "weapon:duval-signature-es9",
       "character:jason-duval",
       "location:ammu-nation-stores",
-      "term:ultimate-edition"
+      "term:ultimate-edition",
+      "mission:gear-up"
     ],
     "sources": [
       {
@@ -13148,7 +13131,8 @@
     ],
     "entities": [
       "weapon:dwnplys-k17",
-      "mission:headliners"
+      "mission:headliners",
+      "character:ch3-rival-rapper"
     ],
     "sources": [
       {
@@ -13306,7 +13290,8 @@
       "unique-weapons"
     ],
     "entities": [
-      "weapon:dumpster-k17-mcd"
+      "weapon:dumpster-k17-mcd",
+      "character:dumpster-encounter-man"
     ],
     "sources": [
       {
@@ -13708,7 +13693,8 @@
     ],
     "entities": [
       "weapon:marthas-1922",
-      "region:lummox-county"
+      "region:lummox-county",
+      "region:moreau"
     ],
     "sources": [
       {
@@ -13881,7 +13867,8 @@
     "entities": [
       "weapon:russos-1922",
       "mission:project-rumba",
-      "region:waning-sands"
+      "region:waning-sands",
+      "mission:downtown-memorial-bunker-trail"
     ],
     "sources": [
       {
@@ -14546,7 +14533,7 @@
     "text": "The Pocketblast DSG is sold only at Griffin Shooting Range in Balsero, listed at $2,840.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -14583,10 +14570,16 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-shooting-range-locations-and-gold-medals/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Sold at Griffin for $2,840 once all 18 Griffin golds are won."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -14669,7 +14662,8 @@
       "weapon:furry-dw-9",
       "activity:random-events",
       "region:vice-city",
-      "region:crosstown"
+      "region:crosstown",
+      "region:starfish-island"
     ],
     "sources": [
       {
@@ -16081,10 +16075,16 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-shooting-range-locations-and-gold-medals/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Sold at Rodgers Ranch for $2,630 once all 24 Rodgers golds are won."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -16143,10 +16143,16 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.theclick.gg/?p=129738",
+        "stance": "supports",
+        "access": "read",
+        "note": "The rifle is in the hangar's back room; take it before boarding."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -16174,7 +16180,8 @@
       "weapon:mossy-mediator",
       "location:barrage-gun-supply",
       "region:mariana-county",
-      "location:mile-zero-air-station"
+      "location:mile-zero-air-station",
+      "region:southwind"
     ],
     "sources": [
       {
@@ -16411,7 +16418,8 @@
     ],
     "entities": [
       "weapon:island-poacher-ff-50",
-      "activity:random-events"
+      "activity:random-events",
+      "region:hyde-island"
     ],
     "sources": [
       {
@@ -17010,7 +17018,8 @@
     ],
     "entities": [
       "weapon:redneck-w-22",
-      "region:lummox-county"
+      "region:lummox-county",
+      "region:moreau"
     ],
     "sources": [
       {
@@ -17292,7 +17301,8 @@
       "unique-weapons"
     ],
     "entities": [
-      "weapon:candy-suxxx-bat"
+      "weapon:candy-suxxx-bat",
+      "region:peacock-estates"
     ],
     "sources": [
       {
@@ -17330,7 +17340,8 @@
       "weapon:cursed-knife",
       "region:leonard-county",
       "activity:random-events",
-      "weapon:knife"
+      "weapon:knife",
+      "activity:st-lucia-lighthouse-ghost-ship"
     ],
     "sources": [
       {
@@ -17996,7 +18007,8 @@
       "mission:project-rumba",
       "weapon:russos-1922",
       "weapon:brainwasher-1922",
-      "weapon:cold-war-556"
+      "weapon:cold-war-556",
+      "mission:downtown-memorial-bunker-trail"
     ],
     "sources": [
       {

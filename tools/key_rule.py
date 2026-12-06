@@ -90,7 +90,37 @@ def spoilery_keys(model):
         ch = 1 if c.get("action") else (c.get("chapter_from") or 1)
         return g, ch
 
-    def check(kind, key, tail, g, ch, claim_links, passes_base):
+    def placed(c, key):
+        # D-043: where a note belongs. Its chapter_from; with none, the latest
+        # chapter of the story missions it links, when it links any and each
+        # has a chapter (js/profile.js noteChapter does the same).
+        if c.get("chapter_from"):
+            return c["chapter_from"]
+        chs = [(model.entities.get(x) or {}).get("chapter") for x in links.get(key, []) if story_ordered(x)]
+        if not chs or not all(chs):
+            return None
+        return max(chs)
+
+    def check(kind, key, tail, g, ch, claim_links, passes_base, pch=None):
+        # D-043: a grade 1 note placed in a chapter shows at limit 0 there,
+        # beside grade 1 things of that chapter or earlier; a grade 1 thing
+        # with no chapter, or a later one, is still held at that limit.
+        lim = 0 if (g == 1 and pch) else g
+
+        def shown(e2):
+            g2 = e2.get("spoiler") or 0
+            if g2 <= lim:
+                return True
+            return bool(lim == 0 and pch and g2 == 1 and e2.get("chapter") and e2["chapter"] <= pch)
+
+        def kept(s, ek, tail, ok):
+            # Not flagged: a name inside a longer name the page may print, or
+            # a name shared with an entry (not a mission or chapter) it may print.
+            if any(s2 != s and s in s2 and ok(e2) and _spells(tail, s2) for _, e2, s2, _ in names):
+                return True
+            return any(s2 == s and k2 != ek and ok(e2) and not e2["type"] in ("mission", "chapter")
+                       for k2, e2, s2, _ in names)
+
         hits = []
         for ek, e, s, n in names:
             if not _spells(tail, s):
@@ -99,15 +129,14 @@ def spoilery_keys(model):
             later = e["type"] == "mission" and (e.get("chapter") or 0) > ch
             passes = passes_base or (any(story_ordered(x) for x in claim_links) and ek not in claim_links)
             never_passes = e["type"] not in ("mission", "chapter") and eg >= 1
-            if not (eg > g or later or (passes and never_passes)):
-                continue
-            if any(s2 != s and s in s2 and (e2.get("spoiler") or 0) <= g and _spells(tail, s2)
-                   for _, e2, s2, _ in names):
-                continue
-            # The same name on something graded no higher ("Ocean Beach", a
-            # region and a mission): the page prints the name as that thing's.
-            if any(s2 == s and k2 != ek and (e2.get("spoiler") or 0) <= g and not e2["type"] in ("mission", "chapter")
-                   for k2, e2, s2, _ in names):
+            by_grade = (eg > g or later or (passes and never_passes)) and not kept(s, ek, tail, lambda x: (x.get("spoiler") or 0) <= g)
+            # D-043: shown at limit 0 in its chapter while this name is held.
+            # A linked entry other than a trophy raises the note to its own
+            # grade when the key spells its name (js/profile.js printsWithout),
+            # so the note is held with it; a trophy never raises (D-041).
+            by_place = (lim == 0 and pch and not shown(e) and (ek not in claim_links or e["type"] == "trophy")
+                        and not kept(s, ek, tail, shown))
+            if not (by_grade or by_place):
                 continue
             hit = f"{n} ({ek}, grade {eg}" + (f", chapter {e['chapter']}" if e.get("chapter") else "") + ")"
             if hit not in hits:
@@ -117,12 +146,13 @@ def spoilery_keys(model):
     out = []
     by_dispute = {}
     for key in sorted(model.claims):
-        c = model.claims[key]
+        c = dict(model.claims[key], _key=key)
         if c.get("dispute"):
             by_dispute.setdefault(c["dispute"], []).append(c)
         g, ch = floor_of(c)
         passes_base = c.get("spoils_until_mission") is not None or c.get("spoils_until_chapter") is not None
-        hits = check("claim", key, key.split(".", 1)[1] if "." in key else key, g, ch, links.get(key, []), passes_base)
+        hits = check("claim", key, key.split(".", 1)[1] if "." in key else key, g, ch, links.get(key, []), passes_base,
+                     placed(c, key))
         if hits:
             out.append(("claim", key, hits))
     for key in sorted(model.disputes):
@@ -130,8 +160,10 @@ def spoilery_keys(model):
         floors = [floor_of(c) for c in cs] or [(0, 1)]
         g = min(f[0] for f in floors)
         ch = min(f[1] for f in floors)
+        pchs = [placed(c, c["_key"]) for c in cs if floor_of(c)[0] == 1 and c.get("_key")]
+        pchs = [p for p in pchs if p]
         tail = key[len("dispute."):] if key.startswith("dispute.") else key
-        hits = check("dispute", key, tail, g, ch, [], False)
+        hits = check("dispute", key, tail, g, ch, [], False, min(pchs) if pchs else None)
         if hits:
             out.append(("dispute", key, hits))
     return out

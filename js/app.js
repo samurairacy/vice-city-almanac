@@ -259,8 +259,8 @@
       'you-chapter': chapter,
       'you-chapter-label': chapterLabel,
       'you-ceiling': '≤' + p.ceiling,
-      'you-ceiling-label': 'Spoilers up to grade ' + p.ceiling,
-      'you-label': chapterLabel + ', spoilers up to grade ' + p.ceiling,
+      'you-ceiling-label': 'Spoilers ahead of you up to grade ' + p.ceiling,
+      'you-label': chapterLabel + ', spoilers ahead of you up to grade ' + p.ceiling,
       'edition': meta.dataAsOf ? 'Edition of ' + shortDate(meta.dataAsOf) : 'Edition not built',
       'data-as-of': meta.dataAsOf ? shortDate(meta.dataAsOf) : ''
     };

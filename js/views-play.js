@@ -280,12 +280,15 @@
     function row(p) {
       var m = p.mission, open = vis().entity(m).open;
       var openN = views().openAt ? views().openAt(p).length : 0;
+      // Open rows that are probably not missable are not counted as open
+      // (views-home openAt) but are said, so the sum still adds up.
+      var calmN = p.items.filter(function (it) { return track().state(it.key) === 'open' && u.unlikelyMissable && u.unlikelyMissable(it); }).length;
       var state = !set ? '' : p.order <= at ? 'Behind you' : nc && nc.mission.key === m.key ? 'Next' : 'Ahead';
       return {
         mission: (open ? u.entityChip(m) : esc(cap(u.cutoffPhrase(m)))) +
           (open && p.order > at ? ' <a href="' + esc(href('before', m.key)) + '">' + esc('Prepare') + '</a>' : ''),
         what: esc(p.ponr ? 'Point of no return' : 'Things close') + '<br><span class="muted">' +
-          esc(p.items.length ? plural(p.items.length, 'tracked thing') + (set && p.order > at ? ', ' + openN + ' open' : '') : 'nothing tracked yet') + '</span>',
+          esc(p.items.length ? plural(p.items.length, 'tracked thing') + (set && p.order > at ? ', ' + openN + ' open' + (calmN ? ', ' + calmN + ' probably not missable' : '') : '') : 'nothing tracked yet') + '</span>',
         chapter: m.chapter ? 'Chapter ' + m.chapter : '',
         state: state
       };
@@ -380,7 +383,7 @@
     bulkSets = {};
     var at = pr.bookmarkOrder(), ch = pr.chapterNow();
     var nc = views().nextClosing ? views().nextClosing() : null;
-    var piles = { soon: [], recover: [], gone: [], unsure: [], nocut: [] };
+    var piles = { soon: [], recover: [], gone: [], unsure: [], nocut: [], calm: [] };
     var done = 0;
     trackedItems().forEach(function (it) {
       // Sort by the state the row had when the reader arrived, so a tick
@@ -390,6 +393,12 @@
       var co = cut ? orderOf(cut) : null;
       if (st === 'done') { done++; return; }
       var closed = co !== null && co <= at;
+      // Probably not missable (D-043): kept apart, quietly, unless the reader
+      // said they missed it.
+      if (st !== 'missed' && u.unlikelyMissable && u.unlikelyMissable(it)) {
+        if (closed || st === 'unsure') piles.calm.push(it);
+        return;
+      }
       if (!closed && st === 'open') {
         // Closing soon: before this chapter ends, or at the next closing point.
         if (co !== null && ((cut.chapter && cut.chapter <= ch) || (nc && co <= nc.order))) piles.soon.push(it);
@@ -439,13 +448,19 @@
       groups.sort(function (a, b) { return a.order - b.order; });
       var body = '<p class="muted">' + esc('Closed and not answered, or answered “Not sure”. Grouped by the story mission where each one closed.') + '</p>';
       if (groups.length > 1) body += '<p>' + esc('All ' + items.length + ' at once:') + '</p>' + bulkButtons(items, 'Answer all ' + items.length);
-      // The first two groups are open; the rest are folded so a long pile
-      // (a finished reader can have 50 and more) stays one screen of choices.
+      // Groups that closed in the reader's own chapter are open; older ones
+      // are folded so a long pile (a finished reader can have 50 and more)
+      // stays one screen of choices (round five). With nothing from this
+      // chapter, the most recent group is open.
+      var mineN = groups.filter(function (g) { return g.cut && g.cut.chapter === ch; }).length;
+      var lastCut = groups.map(function (g) { return !!g.cut; }).lastIndexOf(true);
+      if (lastCut < 0) lastCut = groups.length - 1;
+      function isOpen(g, i) { return mineN ? !!(g.cut && g.cut.chapter === ch) : i === lastCut; }
       body += groups.map(function (g, i) {
         var head = g.cut ? 'Closed at ' + u.cutoffPhrase(g.cut) : 'No recorded closing mission';
         head = head.charAt(0).toUpperCase() + head.slice(1);
         var scope = 'catchup-unsure:' + i;
-        if (i >= 2) return u.fold(head, bulkButtons(g.items, head) + list(g.items, scope), { count: g.items.length });
+        if (!isOpen(g, i)) return u.fold(head, bulkButtons(g.items, head) + list(g.items, scope), { count: g.items.length });
         return '<div class="stack">' + u.sectionHead(head, { level: 3, count: g.items.length }) +
           bulkButtons(g.items, head) + list(g.items, scope) + '</div>';
       }).join('');
@@ -457,6 +472,12 @@
     out += pile('Missed, but recoverable', 'Each says how to get it back.', piles.recover, 'catchup-recover',
       piles.unsure.length ? 'Nothing is marked missed and recoverable yet. Answer the rows above, and anything you missed that can be got back moves here with how.' : 'Nothing you marked missed can be recovered.');
     out += pile('Missed for good', 'Gone for this save. Worth knowing, not worth worrying about.', piles.gone, 'catchup-gone', 'Nothing marked missed for good.');
+
+    if (piles.calm.length) {
+      out += section(u.fold('Probably done in the story already',
+        '<p class="muted">' + esc('Some guides list these as missable, but the story most likely gave them to you. Tick them if you can, or leave them: nothing here is a warning.') + '</p>' +
+        bulkButtons(piles.calm, 'Answer these ' + piles.calm.length) + list(piles.calm, 'catchup-calm'), { count: piles.calm.length }), 'Probably done in the story');
+    }
 
     if (piles.nocut.length) {
       out += section(u.sectionHead('Missables with no recorded cutoff', { count: piles.nocut.length }) +
@@ -494,6 +515,12 @@
     var tabs = [];
     for (var i = 1; i <= 5; i++) tabs.push({ key: i, label: 'Ch ' + i, href: href('chapter', i) });
     var out = u.tabs(tabs, n) + u.pageHead(title, { kicker: rel || 'Chapter ' + n + ' of 5' });
+    // The chapter's own entry holds the notes about the chapter as a whole
+    // (round five: "how many missions until the end" had no path from here).
+    var ce = s.entity('chapter:chapter-' + n);
+    if (ce && vis().entity(ce, { scope: 'chapter-entry:' + n }).open) {
+      out += '<p class="muted">' + esc('Notes about the chapter as a whole are on its entry: ') + u.entityChip(ce, { scope: 'chapter-entry:' + n }) + '</p>';
+    }
 
     if (query.exact && you === n) {
       out += section(u.sectionHead('Find your exact place') +
@@ -614,7 +641,7 @@
 
     var nc0 = views().nextClosing ? views().nextClosing() : null;
     var at = pr.isSet() ? pr.bookmarkOrder() : 0, nextOrder = nc0 ? nc0.order : null;
-    var split = vis().split(cls.map(function (cl) { return Object.assign({}, cl, { chapter: cl.chapterFrom }); }), { scope: 'track-lists' });
+    var split = vis().split(cls.map(function (cl) { return Object.assign({}, cl, { chapter: cl.chapterTo || null }); }), { scope: 'track-lists' });
     function closesSoon(cl) {
       return nextOrder !== null && cl.items.some(function (it) {
         var m = it.cutoff ? s.entity(it.cutoff) : null, o = orderOf(m);
@@ -637,7 +664,11 @@
     if (anytime.length) out += section(u.sectionHead('Any time') + anytime.map(card).join(''), 'Any time');
     out += u.veil(split.held, 'track-lists');
     var loose = trackedItems().filter(function (it) { return it.checklist === 'missable'; });
-    if (loose.length) out += section(u.sectionHead('Missables not yet in a checklist') + documentedMissables('track-missables'), 'Other missables');
+    // Folded (round five): ten and more full rows pushed the lists' own
+    // page far below the lists.
+    if (loose.length) out += section(u.sectionHead('Missables not yet in a checklist', { count: loose.length }) +
+      '<p class="muted">' + esc('Documented as missable, but not yet on any list above. They can be ticked here.') + '</p>' +
+      u.fold('Show all ' + loose.length, documentedMissables('track-missables')), 'Other missables');
     return { title: 'Track', html: page(out) };
   }
 
@@ -648,8 +679,10 @@
       return { title: 'Checklist', html: page(u.pageHead('Checklist') +
         u.empty('none', 'There is no checklist at this address. It may have been renamed.', { action: { label: 'All checklists', href: href('page', 'track') } })) };
     }
-    var lv = vis().entity(Object.assign({}, cl, { chapter: cl.chapterFrom }), { scope: 'list:' + cl.key });
-    var title = lv.open ? cl.title : 'A checklist for later in the story';
+    var lv = vis().entity(Object.assign({}, cl, { chapter: cl.chapterTo || null }), { scope: 'list:' + cl.key });
+    // A list with no recorded chapter is held as if ahead, but nothing says
+    // it is later in the story (round five: Illegal Operations, any time).
+    var title = lv.open ? cl.title : cl.chapterTo ? 'A checklist for later in the story' : 'A checklist held back';
     var out = u.pageHead(title, { lede: lv.open ? cl.summary : null, crumbs: [{ label: 'Track', href: href('page', 'track') }, { label: title }] });
     if (!lv.open) {
       out += u.veil(u.heldOne(lv, []), 'list:' + cl.key);
@@ -771,8 +804,39 @@
     return ap - bp || ao - bo || (b.impact - a.impact) || (b.lastChecked || '').localeCompare(a.lastChecked || '') || (a.key < b.key ? -1 : 1);
   }
 
-  function stuck() {
+  // Problems that are not faults (round four: the judges' stuck readers asked
+  // about dark nights, swapped buttons, subtitles, a mission they keep
+  // failing, an update that will not install; none of it is a bug note, so
+  // the page had no path to it). Each line leads to where the answer lives.
+  // Guide links pass through ui.prose, which applies the visibility rule.
+  function notAFault() {
+    var u = ui(), pr = profile();
+    var ch = pr.isSet() && pr.get().stage === 'playing' ? pr.chapterNow() : null;
+    var rows = [
+      ['A setting looks wrong: too dark, subtitles gone, buttons in the wrong place',
+        'The settings and controls pages give each option, its menu path and its default. [[guide:before-you-start|Before you start]] has the values worth changing first, and [[guide:hidden-controls|Hidden controls]] the inputs the tutorial skips.',
+        [['Settings', href('type', 'setting')], ['Controls', href('type', 'control')]]],
+      ['A mission you keep failing',
+        'Tips are kept on each mission’s own page. ' + (ch ? 'Your chapter’s page lists its missions.' : 'Each chapter’s page lists its missions.'),
+        [[ch ? 'Chapter ' + ch + ' missions' : 'Chapters', ch ? href('chapter', ch) : href('page', 'browse')]]],
+      ['An update will not install, or you are not sure you have it',
+        'The patches page lists every update on record, with its version number for each console and what it fixed.',
+        [['Patches', href('page', 'patches')]]]
+    ];
+    var body = u.sectionHead('Not a fault?', { level: 2, id: 'stuck-not-fault' }) + '<ul class="stack stuck-nf">' + rows.map(function (r) {
+      return '<li><b>' + esc(r[0]) + '</b>' + u.prose(r[1]) + '<div class="cluster">' +
+        r[2].map(function (l) { return u.btn(l[0], { href: l[1], kind: 'ghost' }); }).join('') + '</div></li>';
+    }).join('') + '</ul>';
+    return section(body, 'Not a fault?');
+  }
+
+  // query.see names the symptom the reader picked (round five): that group is
+  // open and the others are folded; with no pick, the first two are open.
+  // The pick is in the address, so a reload keeps it.
+  function stuck(query) {
     var u = ui(), s = store();
+    query = query || {};
+    var arriving = !VCA.current || VCA.current().path !== '/stuck';
     var all = stuckClaims();
     var groups = {};
     all.forEach(function (c) { (groups[symptomOf(c)] = groups[symptomOf(c)] || []).push(c); });
@@ -788,21 +852,29 @@
       out += u.empty('gap', 'No known problems are documented yet. If something is wrong in your game, search for what you see.', { action: { label: 'Search', href: href('page', 'search'), kind: 'quiet' } });
       return { title: 'Stuck? Known problems', html: page(out) };
     }
+    var picked = present.some(function (sy) { return sy.key === query.see; }) ? query.see : null;
+    var openKeys = picked ? [picked] : present.slice(0, 2).map(function (sy) { return sy.key; });
     out += '<nav aria-label="Symptoms" class="stack">' + u.sectionHead('What are you seeing?', { level: 2 }) + '<ul class="stack">' +
       present.map(function (sy) {
-        var list = groups[sy.key];
+        // The same counts as the group's own heading: problems, then helps.
+        var list = groups[sy.key].filter(function (c) { return !isWorkaround(c); });
+        var helpN = groups[sy.key].length - list.length;
         var fixed = list.filter(function (c) { return c.status === 'patched'; }).length;
-        return '<li><a href="' + esc(href('page', 'stuck')) + '" data-act="stuck-jump" data-target="' + esc('stuck-' + sy.key) + '">' + esc(sy.title) + '</a> ' +
-          '<span class="muted">' + esc(plural(list.length, 'note') + (fixed ? ', ' + fixed + ' fixed by an update' : '')) + '</span></li>';
-      }).join('') + '</ul></nav>';
+        return '<li><a href="' + esc(href('page', 'stuck', { see: sy.key })) + '" data-act="stuck-jump" data-see="' + esc(sy.key) + '" data-target="' + esc('stuck-' + sy.key) + '"' +
+          (picked === sy.key ? ' aria-current="true"' : '') + '>' + esc(sy.title) + '</a> ' +
+          '<span class="muted">' + esc(plural(list.length, 'problem') + (fixed ? ', ' + fixed + ' fixed by an update' : '') + (helpN ? ', ' + helpN + ' that help' : '')) + '</span></li>';
+      }).join('') +
+      '<li><a href="' + esc(href('page', 'stuck')) + '" data-act="stuck-jump" data-target="stuck-not-fault">' + esc('A setting, a mission you keep failing, an update') + '</a> ' +
+      '<span class="muted">' + esc('not a fault') + '</span></li></ul></nav>';
+    out += notAFault();
     present.forEach(function (sy) {
       var all = groups[sy.key].slice().sort(stillFirst);
       var helps = all.filter(isWorkaround);
       var list = all.filter(function (c) { return !isWorkaround(c); });
       var still = list.filter(function (c) { return c.status !== 'patched'; });
       var fixed = list.filter(function (c) { return c.status === 'patched'; });
-      var body = u.sectionHead(sy.title, { id: 'stuck-' + sy.key, count: list.length }) + '<p class="muted">' + esc(sy.lede) + '</p>';
-      body += u.sectionHead('Still reported', { level: 3, count: still.length || null }) +
+      var head = u.sectionHead(sy.title, { id: 'stuck-' + sy.key, count: list.length }) + '<p class="muted">' + esc(sy.lede) + '</p>';
+      var body = u.sectionHead('Still reported', { level: 3, count: still.length || null }) +
         u.claimList(still, { scope: 'stuck-still:' + sy.key, sort: 'none', compact: true,
           empty: 'Nothing here is reported as still happening. Everything recorded was fixed by an update (below).' });
       if (helps.length) {
@@ -812,21 +884,45 @@
       if (fixed.length) {
         body += u.fold('Fixed by an update', u.claimList(fixed, { scope: 'stuck-fixed:' + sy.key, sort: 'none', compact: true }), { count: fixed.length });
       }
-      out += section(body, sy.title);
+      if (openKeys.indexOf(sy.key) < 0) {
+        // Folded: the heading and what it holds stay in view, the notes wait.
+        var what = [still.length ? still.length + ' still reported' : 'none still reported'];
+        if (helps.length) what.push(helps.length + ' that help');
+        if (fixed.length) what.push(fixed.length + ' fixed by an update');
+        body = u.fold('Show these notes: ' + what.join(', '), body);
+      }
+      out += section(head + body, sy.title);
     });
     out += section(u.sectionHead('Not here?') +
       '<p>' + esc('The Almanac holds only what a source has reported. If your problem is not listed, it is not documented yet: that is not the same as unknown. Search for what you see, in your own words.') + '</p>' +
+      // Round five (development bank: "official list of known bugs", "where do
+      // I report a bug"): Rockstar's own record, and an honest gap.
+      (s.entity('term:rockstar-support') ? '<p>' + esc('Rockstar’s own list of what each update fixed is in its patch notes on ') +
+        u.entityChip('term:rockstar-support') + '. ' +
+        (s.claim('meta-tech.patch-notes-live-on-support') ? '<a href="' + esc(href('claim', 'meta-tech.patch-notes-live-on-support')) + '">' + esc('Where to find them') + '</a>. ' : '') +
+        esc('The Almanac has no note yet on how to report a bug to Rockstar.') + '</p>' : '') +
       '<div class="cluster">' + u.btn('Search', { href: href('page', 'search'), kind: 'quiet' }) +
       u.btn('Where things close', { href: href('before'), kind: 'ghost' }) + '</div>', 'Not here?');
-    return { title: 'Stuck? Known problems', html: page(out) };
+    var res = { title: 'Stuck? Known problems', html: page(out) };
+    // Arriving by an address that names a pick (a reload, a shared link):
+    // go to that group once the shell has finished placing the page.
+    if (picked && arriving) res.after = function () { setTimeout(function () { jumpTo('stuck-' + picked); }, 0); };
+    return res;
   }
 
-  act('stuck-jump', function (el, ev, d) {
-    var t = d.target ? document.getElementById(d.target) : null;
+  function jumpTo(id) {
+    var t = id ? document.getElementById(id) : null;
     if (!t) return;
     t.scrollIntoView({ block: 'start' });
     t.setAttribute('tabindex', '-1');
     t.focus({ preventScroll: true });
+  }
+
+  act('stuck-jump', function (el, ev, d) {
+    // A symptom: remember the pick in the address (which opens its group and
+    // folds the rest), then go to it. "Not a fault" is only a jump.
+    if (d.see && VCA.setQuery) VCA.setQuery({ see: d.see });
+    jumpTo(d.target);
   });
 
   /* ================================================================
@@ -834,7 +930,7 @@
      ================================================================ */
 
   route('/before/:mission?', before);
-  route('/stuck', function () { return stuck(); });
+  route('/stuck', function (params, query) { return stuck(query); });
   route('/catch-up', function () { return catchUp(); });
   route('/chapter/:n', chapterPage);
   route('/track', function () { return trackIndex(); });
