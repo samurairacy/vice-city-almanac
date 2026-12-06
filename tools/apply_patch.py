@@ -305,7 +305,7 @@ class Patcher:
             "summary": lambda: isinstance(v, str) and v.strip(), "name": lambda: isinstance(v, str) and v.strip(),
             "first_seen": lambda: v is None or is_date(v), "last_checked": lambda: is_date(v),
             "version": lambda: v is None or isinstance(v, str),
-            "asks": lambda: v is None or (isinstance(v, list) and len(v) <= 8 and all(
+            "asks": lambda: v is None or (isinstance(v, list) and len(v) <= 16 and all(
                 isinstance(a, str) and 4 <= len(a.strip()) <= 120 for a in v)),
             "patched_by": lambda: v is None or (isinstance(v, list) and all(
                 isinstance(x, dict) and set(x) <= {"patch", "effect", "note"}

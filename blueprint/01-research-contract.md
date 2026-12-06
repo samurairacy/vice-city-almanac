@@ -76,10 +76,11 @@ release, patches, platforms).
   where not to look again. File a relay question for it. Never write one without reading at
   least two sources on the topic: an open question that a tier 1 or tier 2 page answers is a
   wrong note, and the fact-check counts it as one.
-- **`asks`** on a claim: up to eight short phrasings of how a reader would ask for the note,
+- **`asks`** on a claim: up to sixteen short phrasings of how a reader would ask for the note,
   in the words of someone who does not know the answer or the game's names for things (the
-  symptom, the goal, the everyday word). It is a search field and is never printed. Write it
-  from the note, never from a test question. It says no more than the note's text does at the
+  symptom, the goal, the everyday word). Most of them should bring a word the note's own text
+  does not use: an ask that reshuffles the note's words adds nothing to search. It is a search
+  field and is never printed. Write it from the note, never from a test question. It says no more than the note's text does at the
   note's grade, and never states a story outcome.
 
 ## Spoiler grades
