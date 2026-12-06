@@ -2263,6 +2263,25 @@ def table_counts(db):
     return out
 
 
+# ---- The prebuilt search index (search engineer, round eight) -------------
+# The one hook search owns in this file. After js/kb.js is written (or found
+# current by --check), tools/build_index.js builds the search index with
+# js/store.js's own builder and writes js/kb-index.js (or, with check, only
+# compares it). Without node the file is left alone and the page builds its
+# index itself, as it always could. Returns 0 when the file is current.
+def build_search_index(check):
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        print("WARN: node not found; js/kb-index.js not " + ("checked" if check else "written")
+              + " (the page builds the search index itself)")
+        return 0
+    cmd = [node, str(ROOT / "tools" / "build_index.js")] + (["--check"] if check else [])
+    return subprocess.run(cmd, cwd=ROOT).returncode
+# ---- end of the search index hook -------------------------------------------
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true", help="compare with committed generated files; write nothing")
@@ -2332,6 +2351,8 @@ def main(argv=None):
     if args.check:
         stale = [p.relative_to(ROOT).as_posix() for p, text in ((KB_JS, kb), (SCHEMA_JS, schema_js))
                  if not p.exists() or p.read_bytes() != text.encode("utf-8")]
+        if not stale and build_search_index(check=True):
+            stale.append("js/kb-index.js")
         for s in stale:
             print(f"STALE {s}: differs from what the build produces; run python tools/build.py")
         if fatal or stale:
@@ -2347,6 +2368,9 @@ def main(argv=None):
         p.parent.mkdir(parents=True, exist_ok=True)
         if not p.exists() or p.read_bytes() != text.encode("utf-8"):
             p.write_bytes(text.encode("utf-8"))
+    if build_search_index(check=False):
+        print("FAIL: js/kb-index.js could not be built (tools/build_index.js)")
+        return 1
     print(f"OK: wrote js/kb.js ({len(kb.encode('utf-8')) / 1e6:.2f} MB), js/kb-schema.js"
           + (f"; report {report_path.relative_to(ROOT).as_posix() if report_path.is_relative_to(ROOT) else report_path}" if report_path else ""))
     return 0

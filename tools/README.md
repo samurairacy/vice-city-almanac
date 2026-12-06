@@ -43,6 +43,11 @@ reading list**: every merge conflict, unknown value, dangling reference and
 normalisation, with file and row.
 
 **`js/kb.js` and `js/kb-schema.js` are generated. Never edit them by hand.**
+
+`js/kb-index.js` is generated too: `build.py` calls `tools/build_index.js` (node), which
+loads the export and `js/store.js` as the page does and writes the search index, stamped
+with the export it was built from. The page adopts it only when the stamp and a sample of
+documents match, and builds its own index otherwise. `build.py --check` fails a stale one.
 `--check` fails unless they are byte-identical to what the build produces.
 
 ## What the build does

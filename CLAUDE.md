@@ -20,6 +20,7 @@ css/app.css             tokens, base, components, pages
 assets/fonts/           the four open-licence type families, self-hosted, with licences
 js/kb.js                GENERATED database export. Never edit by hand
 js/kb-schema.js         GENERATED table definitions. Never edit by hand
+js/kb-index.js          GENERATED search index, built by the page's own search code. Never edit by hand
 js/store.js             export → objects and indexes; routes; registries
 js/profile.js           the reader's position; the visibility rule; freshness; ticks
 js/ui.js                every shared component, as functions returning HTML
@@ -33,6 +34,7 @@ tools/build.py          data/ + schema → SQLite → js/kb.js (stdlib Python)
 tools/check.py          the gate. Must pass before any push
 tools/ask.js            the question harness: asks the seed bank the way the search
                         page does, at four reader positions; part of the gate
+tools/build_index.js    writes js/kb-index.js; called by build.py (needs node)
 tools/apply_patch.py    applies an editor's patch file to data/ (checks first)
 tools/rename_keys.py    renames natural keys everywhere; --redirect once published
 tools/merge_entities.py merges a duplicate entity into the one kept, with a redirect
@@ -72,6 +74,8 @@ The page works from `file://` except the SQL console.
   every build and mean nothing outside it.
 - Keys appear in addresses. A key must not state a story outcome.
 - Edit authoring files under `data/`, then build. Never edit `js/kb.js`.
+  Commit `js/kb-index.js` with it: a change to data or to `js/store.js` makes
+  the index stale, and the gate fails a stale one.
 
 **Spoilers**
 

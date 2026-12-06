@@ -1344,7 +1344,7 @@
   // is built in idle slices as before. Postings, aliases, synonyms and
   // phrases are always made here from the documents. The file is local: no
   // request leaves the site, and a script tag works from file://.
-  var INDEX_FILE = 'js/kb-index.js', INDEX_FORMAT = 1, INDEX_SAMPLE = 64;
+  var INDEX_FILE = 'js/kb-index.js', INDEX_FORMAT = 2, INDEX_SAMPLE = 64;
   var DOC_FIELDS = { kind: 1, key: 1, prior: 1, w: 1, bi: 1, nb: 1, names: 1, digits: 1, timing: 1, askOnly: 1, askSets: 1, kindStems: 1 };
   var PRE = { state: 'none', data: null, checked: false, why: 'not requested' };
 
@@ -1380,14 +1380,20 @@
     if (d.askOnly) x.a = Array.from(d.askOnly, s);
     if (d.askSets) x.p = d.askSets.map(function (a) { return a.map(s); });
     if (d.kindStems) x.k = d.kindStems.map(s);
-    return [d.kind, d.key, d.prior, w, Array.from(d.bi, s), Array.from(d.nb, s),
+    // Word pairs as their two words (format 2): the pair strings were most
+    // of the file.
+    var bi = [];
+    d.bi.forEach(function (pair) { var sp = pair.indexOf(' '); bi.push(s(pair.slice(0, sp)), s(pair.slice(sp + 1))); });
+    return [d.kind, d.key, d.prior, w, bi, Array.from(d.nb, s),
       d.names.map(function (n) { return [s(n.s), n.n]; }), d.digits ? 1 : 0, x];
   }
   function decodeDoc(row, strings) {
     var S = function (i) { return strings[i]; };
     var w = new Map(), rw = row[3];
     for (var i = 0; i < rw.length; i += 2) w.set(strings[rw[i]], rw[i + 1]);
-    var d = { kind: row[0], key: row[1], prior: row[2], w: w, bi: new Set(row[4].map(S)), nb: new Set(row[5].map(S)),
+    var bi = new Set(), rb = row[4];
+    for (var j = 0; j < rb.length; j += 2) bi.add(strings[rb[j]] + ' ' + strings[rb[j + 1]]);
+    var d = { kind: row[0], key: row[1], prior: row[2], w: w, bi: bi, nb: new Set(row[5].map(S)),
       names: row[6].map(function (n) { return { s: strings[n[0]], n: n[1] }; }), digits: !!row[7] };
     var x = row[8] || {};
     if (x.t !== undefined) d.timing = !!x.t;
