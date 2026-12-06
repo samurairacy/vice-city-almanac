@@ -28,7 +28,10 @@
       "car shop story mode",
       "can i purchase a motorcycle",
       "keep a car i stole",
-      "dealership like gta online"
+      "dealership like gta online",
+      "can i buy cars",
+      "where do i buy a car",
+      "car purchase won't go through"
     ],
     "entities": [
       "system:vehicle-registration"
@@ -1928,7 +1931,9 @@
       "deliver stolen car without cops",
       "red tracker meaning",
       "drive slow get wanted",
-      "stolen car tracking tips"
+      "stolen car tracking tips",
+      "should i worry about a car tracker",
+      "what does a car tracker do"
     ],
     "entities": [
       "system:vehicle-trackers"
@@ -15932,7 +15937,9 @@
       "shore drive car",
       "gold rush tempesta",
       "find gold lambo spawn",
-      "gold sports car vice city"
+      "gold sports car vice city",
+      "where is the gold supercar",
+      "gold sports car location"
     ],
     "entities": [
       "vehicle:pegassi-gold-rush-tempesta",
@@ -20315,7 +20322,9 @@
       "unique cars locations",
       "how to find rare cars",
       "standout log",
-      "rare vehicles"
+      "rare vehicles",
+      "every standout vehicle location",
+      "all standout locations"
     ],
     "entities": [
       "system:standout-vehicles",
@@ -20390,7 +20399,9 @@
       "car that holds most loot",
       "best car to escape cops",
       "contender upgrade",
-      "toros no tracker"
+      "toros no tracker",
+      "best car for police chases",
+      "best car to outrun the cops"
     ],
     "entities": [
       "vehicle:canis-gunrunner-kamacho",
@@ -21802,7 +21813,7 @@
   {
     "id": "vehicles-travel.vanishing-garage-cars-patch-status",
     "text": "No update lists a fix for owned cars vanishing from garages: the Launch Update notes have no vehicle fixes, and 930.087.001 fixes traffic vanishing in front of you, not personal or garaged cars.",
-    "detail": "Players still reported missing cars and garages in December: see the community notes on vanishing company cars and missing garages.\nRead on 7 Dec: Shacknews's copies of both sets of notes, Game Informer's.",
+    "detail": "Players still report cars vanishing from garages after the update, on 1, 2 and 5 Dec: see the community notes on garage cars, company cars and missing garages.\nRead on 7 Dec: Shacknews's copies of both sets of notes, Game Informer's.",
     "action": null,
     "action_spoiler": null,
     "kind": "open-question",
@@ -21862,6 +21873,20 @@
         "access": "read",
         "basis": null,
         "note": "'Vehicles disappearing in front of the player': ambient vehicles, not owned ones."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9ux4g/missing_gta_car/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "1 Dec: still reported with the update installed."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-23",
@@ -21874,7 +21899,7 @@
   {
     "id": "vehicles-travel.traffic-variety-patch-status",
     "text": "No update has changed which cars appear in traffic: 930.087.001 fixes traffic popping in, vanishing and driving at the wrong speed, not the same models repeating. No source read says whether a change is planned.",
-    "detail": "Read on 7 Dec: Game Informer's and Shacknews's copies of the 930.087.001 notes. A relay question asks players.",
+    "detail": "Read on 7 Dec: Game Informer's and Shacknews's copies of the 930.087.001 notes.\nPlayers report traffic bunching one model and disagree on whether the updates made it worse: see the community note.",
     "action": null,
     "action_spoiler": null,
     "kind": "open-question",
@@ -21922,6 +21947,20 @@
         "access": "read",
         "basis": null,
         "note": "Same list: nothing on variety."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7c1iy/disappointed/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "28 Nov: the same cars keep appearing."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-30",
@@ -21934,7 +21973,7 @@
   {
     "id": "vehicles-travel.sheriff-bison-registerable",
     "text": "Police vehicles normally cannot be kept, but a Sheriff-equipped Construction Bison that sometimes spawns in Mariana County can: the game treats it as a plain Bison, so it registers with its livery and working sirens.",
-    "detail": "It can be modded like any car. If it spawns as the plain construction truck, switching between Jason and Lucia while they are far apart can change it.\nA respray removes the Sheriff livery for good, and the sirens do not make traffic pull over.\nComicBook.com calls it very likely a bug, so an update may remove it. Found by a Reddit user, reported on 28 Nov.",
+    "detail": "It can be modded like any car. If it spawns as the plain construction truck, switching between Jason and Lucia while they are far apart can change it.\nA respray removes the Sheriff livery for good, and the sirens do not make traffic pull over.\nComicBook.com calls it very likely a bug, so an update may remove it. Players first posted it on 21 Nov: it turns up across the highway from Richardson Hunting Supplies, near where Grassrivers meets North Mariana County, as a Sheriff or undercover Bison towing a construction trailer, and may take several visits. They registered it at a Pay 'n' Spray. No player has yet said it still works on 1.0.3.0, and none has kept an ambulance, a fire truck or a police boat.",
     "action": null,
     "action_spoiler": null,
     "kind": "exploit",
@@ -21981,9 +22020,37 @@
         "access": "read",
         "basis": null,
         "note": "The Sheriff Bison spawn, keeping it, the respray warning; likely a bug."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y27sgs/i_managed_to_glitch_a_police_car_into_a_personal/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "21 Nov, first-hand: the spawn spot and registration at a Pay 'n' Spray."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y4iazi/all_known_storable_police_cars_via_glitch_w/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "24 Nov, first-hand: may take repeated visits; possibly the same discoverer."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y724lq/neat_little_bug_theres_a_spot_in_mariana_county/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "27 Nov, first-hand: registered and modified; the livery cannot be bought back."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -22043,6 +22110,13 @@
         "access": "read",
         "basis": null,
         "note": "Registration rules; no armoured trucks."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-23",
@@ -22120,6 +22194,20 @@
         "access": "read",
         "basis": null,
         "note": "Seasharks listed, no spots."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y75h84/why_are_you_not_using_jet_skis_and_boats/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "27 Nov: recommends Jason's starting jet ski; no other spawn."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -22132,7 +22220,7 @@
   {
     "id": "vehicles-travel.car-armour-upgrade",
     "text": "No vehicle armour is documented: Gfinity lists mod-shop upgrades as cosmetics, bodywork, performance, wheels and interior, with no armour or bulletproofing. No source read says whether any car can be armoured.",
-    "detail": "Read on 7 Dec: Gfinity's mod-shop guide, GAMES.GG's Pay 'n' Spray guide (upgrades are a mod-shop job). A relay question asks players.",
+    "detail": "Read on 7 Dec: Gfinity's mod-shop guide, GAMES.GG's Pay 'n' Spray guide (upgrades are a mod-shop job). A relay question asks players.\nPlayers looked for bulletproof glass at Euroform in Little Cuba on two cars and found none. One felt that bumpers from an off-road workshop made a car tougher, without measuring it.",
     "action": null,
     "action_spoiler": null,
     "kind": "open-question",
@@ -22163,7 +22251,9 @@
       "make car survive gunfire",
       "armour upgrade like gta 5",
       "car tuning options",
-      "durability upgrade vehicle"
+      "durability upgrade vehicle",
+      "are there bulletproof tyres",
+      "bulletproof tires"
     ],
     "entities": [],
     "sources": [
@@ -22180,6 +22270,20 @@
         "access": "read",
         "basis": null,
         "note": "Upgrades go to mod shops; no armour at the Pay 'n' Spray."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y1r8v0/anyone_know_if_there_is_vehicle_armor_at_all_in/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "21 Nov thread, first-hand comments: no bulletproof glass at Euroform; off-road bumpers seemed tougher."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-19",
@@ -22245,6 +22349,13 @@
         "access": "read",
         "basis": null,
         "note": "Kotaku's runs: car 10 min 53 s, prop plane 5 min 51 s."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -22675,6 +22786,954 @@
         "claim": "vehicles-travel.bought-garage-places"
       }
     ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.what-you-can-register",
+    "text": "Only cars and motorcycles can be registered and kept. Police cars, ambulances, taxis and other service vehicles, military tanks and jets, boats and aircraft cannot: drive them, then leave them.",
+    "detail": "Game8's list: cop cars, ambulances and taxis; tanks and fighter jets, which belong to the military; boats and jet skis; planes. GTABase says the same of boats and aircraft, and ComicBook.com of police vehicles. Ambulances, taxis and tanks rest on Game8 alone.\nRead on 7 Dec: Game8; GTABase and ComicBook.com (held).",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "beginner",
+      "completionist"
+    ],
+    "tags": [
+      "registration",
+      "ownership",
+      "service-vehicles"
+    ],
+    "asks": [
+      "can i keep an ambulance",
+      "can i keep a fire truck",
+      "can i keep a bus or a taxi",
+      "can i keep the tank after beating the game",
+      "what vehicles can i register",
+      "can i store a helicopter in my garage",
+      "keep a boat",
+      "which vehicles can i own"
+    ],
+    "entities": [
+      "system:vehicle-registration"
+    ],
+    "sources": [
+      {
+        "url": "https://game8.co/games/GTA-6/archives/639415",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Only cars and motorcycles; the excluded types listed."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/can-you-buy-cars-in-gta-6-how-to-acquire-vehicles",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Boats and aircraft cannot be registered or bought."
+      },
+      {
+        "url": "https://comicbook.com/gaming/news/gta-6-secret-lets-you-own-a-police-car/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Police vehicles normally cannot be kept."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.fastest-motorcycles",
+    "text": "By the vehicle log's Speed stat the fastest motorcycle is the Burnished Alvino Standout (7.6), then Emilio's Lectro (7.4). Of ordinary bikes GAMES.GG puts the SFB 1000 (7.1) first; Dexerto's list lacks it and has the Alvino V1 (6.9).",
+    "detail": "GAMES.GG's ten: Burnished Alvino 7.6, Emilio's Lectro 7.4, SFB 1000 7.1 (a named SFB 1000 ties it), Smokescreen Carbon RS 7.0, Alvino V1 6.9, Hung Carbon RS and Carbon RS 6.7, Lectro 6.4, Double-T 6.3. The stat is a rating, not a measured speed.\nWhere: the Burnished Alvino is in a small garage off the courtyard of the middle house on Starfish Island's south side (no tracker, $1,830 to register). SFB 1000s can be parked under the interstate near Casa Guardia, south of Emilio's Auto Center, though not every time. The Hung Carbon RS hangs from a tree just north of Belville: shoot its two ropes.\nRead on 7 Dec: Dexerto's bike list and Burnished Alvino page, GAMES.GG.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "stats",
+      "motorcycles"
+    ],
+    "asks": [
+      "fastest motorcycle",
+      "fastest bike in the game",
+      "where can i find a fast motorbike early",
+      "best bike for speed",
+      "burnished alvino location",
+      "sfb 1000 location"
+    ],
+    "entities": [
+      "system:standout-vehicles"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/race-bikes/burnished-alvino/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Burnished Alvino, Speed 7.6."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/fastest-bikes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Base bikes: Alvino V1 6.9 first of 17."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/fastest-motorcycles-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The ten fastest with Standouts; where to find them."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.fastest-by-class",
+    "text": "Fastest by class on the vehicle log's Speed stat: car, Andrew Node's Thrax (9.2; of base models the Emerus, 8.3); motorcycle, the Burnished Alvino (7.6); service vehicle, the ambulance (3.0). Aircraft and boats have no stats.",
+    "detail": "Dexerto's service list ranks 18 vehicles: Declasse Ambulance 3.0, D7700 truck 2.9, Brute Rental Bus 2.7. Its tier lists leave out watercraft and aircraft because the log gives them no stats, so no guide read ranks planes, helicopters or boats. The stats are ratings out of 10: no guide read gives a measured top speed in mph or km/h.\nRead on 7 Dec: Dexerto's car, bike, service and off-road lists.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "stats",
+      "comparison"
+    ],
+    "asks": [
+      "fastest vehicle in each class",
+      "top speeds by class",
+      "fastest car bike and plane",
+      "fastest emergency vehicle",
+      "fastest vehicle in the game",
+      "top speed in mph",
+      "speed ranking by vehicle type"
+    ],
+    "entities": [
+      "vehicle:andrew-nodes-thrax",
+      "vehicle:progen-emerus",
+      "system:standout-vehicles"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/fastest-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Thrax 9.2 overall; Emerus 8.3 among base cars."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/race-bikes/burnished-alvino/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Burnished Alvino 7.6."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/fastest-service-vehicles/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Ambulance 3.0 first of 18 service vehicles."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-off-road-vehicles/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Watercraft and aircraft are unranked: no stats."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.fastest-plane-boat-unranked",
+    "text": "No source ranks the fastest plane, helicopter or boat: the vehicle log gives aircraft and watercraft no stats, so speed lists cover only cars, bikes and service vehicles. Nobody read has timed them either.",
+    "detail": "For crossing the map, Kotaku's prop plane took under 6 minutes against about 11 by car (in the travel-times note).\nRead on 7 Dec: Dexerto's off-road and bike lists, GAMES.GG's motorcycles. A relay question asks players.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "aircraft",
+      "boats",
+      "stats"
+    ],
+    "asks": [
+      "fastest plane",
+      "which helicopter is fastest",
+      "fastest boat",
+      "which boat is quickest",
+      "best plane to fly",
+      "top speed of planes and helicopters"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-off-road-vehicles/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Watercraft and aircraft are not ranked: no stats in the log."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/fastest-bikes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Tier lists cover cars, bikes, service vehicles and Standouts only."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.best-off-road-vehicles",
+    "text": "By the vehicle log's Off-Road Handling stat the best off-roaders are the Mer-Can Outlaw and the Truth & Justice Caracara (8.4), then the Black Moth Kamacho (8.3) and Love Buggy (8.2). Best off-road bikes: Manchez and Sanchez (7.7).",
+    "detail": "Dexerto ranks 335 vehicles; the '72 Western Cliffhanger and the Magma Cliffhanger also rate 7.7. At a mod shop, raised suspension and taller, deeper-tread tyres raise Off-Road Handling (NoobFeed).\nRead on 7 Dec: Dexerto, NoobFeed.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "stats",
+      "off-road"
+    ],
+    "asks": [
+      "best off road vehicle",
+      "best car for the swamps",
+      "best dirt bike",
+      "best 4x4",
+      "what car is best off road"
+    ],
+    "entities": [
+      "vehicle:vapid-truth-and-justice-caracara"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-off-road-vehicles/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Top ten by Off-Road Handling."
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-upgrade-vehicles",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Raising suspension and taller tyres help off-road."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.best-cars-to-sell",
+    "text": "By the sell value on each car's card, the best car to sell is the Black Widow Emerus ($30,000, about the $29,900 it costs to register), then the Pegassi Vitello ($17,150), Grotti Itali RSX ($16,600) and Status RSX ($16,475).",
+    "detail": "Dexerto's list covers the 121 cars it has recorded (4 Dec). Registration costs: Vitello $43,750, Itali RSX and Status RSX $40,650. Next come the Tempesta and Gold Rush Tempesta ($16,300) and the Jubilee ($15,650). A damaged car sells for less, so repair it first. The Black Widow is in a Port Vice City container opened with the cutter tool from Chapter 3.\nRead on 7 Dec: Dexerto.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "selling",
+      "comparison"
+    ],
+    "asks": [
+      "best car to sell for money",
+      "which car sells for the most",
+      "most valuable car to sell",
+      "highest sell price car",
+      "sell or register the black widow emerus"
+    ],
+    "entities": [
+      "vehicle:black-widow-emerus",
+      "vehicle:grotti-status-rsx",
+      "system:vehicle-selling"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-vehicles-to-sell/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "121 cars by sell value, with registration cost."
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.mod-shop-upgrades-what-they-do",
+    "text": "Mod-shop Performance parts are engine, intake, transmission and boost (nitrous, or a turbo or supercharger, by car). Lowering the suspension helps road handling and raising it off-road; exhausts and some spoilers add a little.",
+    "detail": "Each part moves the five stats (Speed, Acceleration, Asphalt Handling, Off-Road Handling, Strength), and the menu shows the change before you buy. Categories have several levels.\nTyre styles: Rally for mixed roads, Drag for straight-line pace, Track for grip on tarmac, plus Performance, Sport and Vintage, and All-Terrain, Extreme, Sand or Paddle where a car takes them. Bodywork is mostly looks; Pro Builds are packages, some with engine work.\nSpecialist shops sell parts others do not: lowrider suspension at Lowballers Customs, lift kits at Wasteland Off-Road. No guide lists armour or bulletproof tyres. A mod shop will not let you in while police are chasing you.\nRead on 7 Dec: NoobFeed, GamesFuze; Gfinity's category list (held).",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "mod-shop",
+      "upgrades",
+      "performance"
+    ],
+    "asks": [
+      "what does each car upgrade do",
+      "what does the engine upgrade do",
+      "turbo or nitrous",
+      "lower or raise suspension",
+      "what upgrades make my car faster",
+      "best tyres for off road",
+      "are there bulletproof tyres"
+    ],
+    "entities": [
+      "location:lowballers-customs",
+      "location:wasteland-off-road"
+    ],
+    "sources": [
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-upgrade-vehicles",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Performance parts, stats, suspension, exhausts and spoilers."
+      },
+      {
+        "url": "https://gamesfuze.com/guides/gta-6-car-tuning-guide-best-upgrades/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Engine, induction, transmission, boost; levels; tyre styles; specialist parts."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-mod-shops-guide-all-locations-upgrades-and-specialties",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Categories: cosmetics, bodywork, performance, wheels, interior."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.engine-upgrade-worth-it",
+    "text": "No guide measures what an engine or boost upgrade adds. The mod-shop menu shows each part's effect on the five stats before you pay; on Jason's Ganado a $280 exhaust added 0.1 Speed and Acceleration.",
+    "detail": "The advice differs. NoobFeed says build one or two cars, buying performance parts one at a time rather than Pro Builds; GamesFuze says fit every performance part available. Register a car before spending on it: an unregistered car is lost when abandoned.\nRead on 7 Dec: NoobFeed, GamesFuze. A relay question asks players.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "mod-shop",
+      "upgrades",
+      "performance"
+    ],
+    "asks": [
+      "is the engine upgrade worth it",
+      "are performance upgrades worth the money",
+      "worth upgrading my car",
+      "how much faster does the engine upgrade make it",
+      "should i buy pro builds"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-upgrade-vehicles",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The exhaust example; build one or two cars; parts singly."
+      },
+      {
+        "url": "https://gamesfuze.com/guides/gta-6-car-tuning-guide-best-upgrades/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Higher levels give more; fit every performance part."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.rare-spawns-no-odds",
+    "text": "No source gives spawn odds, names a rarest car or ties a car to night, day or weather. Standouts are one-offs at fixed spots or rewards, and base models keep to home areas.",
+    "detail": "GAMES.GG met a Coquette D10 in Vespucci Island traffic; its other finds there: a '97 Penumbra FF in a house garage (no tracker) and a Grotti Itali RSX in another (Key Cloner, advanced tracker). Dexerto's map pins 284 Standout spawns.\nRead on 7 Dec: GAMES.GG; Dexerto's Standout map (held). A relay question asks players.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "spawns",
+      "rare"
+    ],
+    "asks": [
+      "where do rare cars spawn",
+      "what is the rarest car",
+      "rare car spawn locations",
+      "are there cars that only appear at night",
+      "cars that only show up at certain times",
+      "rare cars in traffic",
+      "where to find rare cars"
+    ],
+    "entities": [
+      "system:standout-vehicles",
+      "vehicle:invetero-coquette-d10",
+      "vehicle:grotti-itali-rsx"
+    ],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/rare-car-locations-grand-theft-auto-6-three-finds/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Three finds; one in traffic; no odds."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/standout-vehicle-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Standouts at fixed, mapped spawns."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.cant-register-causes",
+    "text": "Can't register a car? The usual causes: it is still Chapter 1 (registering opens in Chapter 2), its tracker is too strong for where you are, every slot is full, or it is not a car or motorcycle.",
+    "detail": "Chapter 2: Moses takes only cars without a tracker. From early Chapter 3 any Pay 'n' Spray takes standard trackers too; advanced trackers come later in the story. A free owned-vehicle slot is needed each time: sell a registered car or add a garage. Police cars, ambulances, taxis, tanks, boats and aircraft never register.\nRead on 7 Dec: AlcastHQ, GAMES.GG, Game8.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "registration",
+      "trackers",
+      "garages"
+    ],
+    "asks": [
+      "why can't i register this car",
+      "register option not showing",
+      "pay n spray won't register my car",
+      "can't keep my stolen car",
+      "register not working"
+    ],
+    "entities": [
+      "system:vehicle-registration",
+      "system:vehicle-trackers"
+    ],
+    "sources": [
+      {
+        "url": "https://alcasthq.com/gta-6-register-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Stages by chapter; tracker rules; a free garage spot."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-how-to-own-more-vehicles-and-increase-slots/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Full slots: sell or add a garage first."
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/639415",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Only cars and motorcycles."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.standout-not-there-steps",
+    "text": "Standout not at its spot? Some spots are not permanent spawns, so leave and come back later. Since the 30 Nov update a few players found unique cars missing or moved; restarting the game brought one back.",
+    "detail": "Some Standouts have a second spot (the gold Tempesta has two). The Standout log shows which you have driven, not where the rest are.\nRead on 7 Dec: iTechPost (held); a relayed player thread (held).",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "standouts",
+      "spawns",
+      "bug"
+    ],
+    "asks": [
+      "standout car is not there",
+      "standout not spawning",
+      "unique car missing from its spot",
+      "rare car not at its location",
+      "standout gone after the update"
+    ],
+    "entities": [
+      "system:standout-vehicles"
+    ],
+    "sources": [
+      {
+        "url": "https://www.itechpost.com/articles/237904/20261127/where-find-all-12-standout-vehicles-grand-theft-auto-6s-key-lento.htm",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Some Key Lento spots are not permanent spawns; return later."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ybleze/constant_bugs_after_latest_update/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Unique vehicles missing or elsewhere after the update; a restart fixed one."
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.best-handling-and-acceleration",
+    "text": "Best road handling: the Purple Drank Emerus (8.8), then Dante's Vitello (8.6). Quickest off the line: Andrew Node's Thrax and Dante's Vitello (Acceleration 8.9). Of base cars the Emerus handles best (8.4).",
+    "detail": "Handling top ten: Purple Drank Emerus 8.8, Dante's Vitello 8.6, Black Widow, Progen, Royal Ruby and Seaspray Emerus 8.4, Lipgloss, Pegassi and Splattered Vitello 8.2, Burnished Alvino 7.9. Acceleration: Thrax and Dante's Vitello 8.9, Dolce Vita RSX and Status RSX 8.7, then five at 8.6. Off-road handling is in its own note.\nRead on 7 Dec: Dexerto's handling and acceleration lists.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "vehicles",
+      "stats",
+      "comparison"
+    ],
+    "asks": [
+      "best handling car",
+      "car with the best handling",
+      "best acceleration car",
+      "quickest car off the line",
+      "best cornering car"
+    ],
+    "entities": [
+      "vehicle:progen-purple-drank-emerus",
+      "vehicle:pegassi-dantes-vitello",
+      "vehicle:andrew-nodes-thrax",
+      "vehicle:progen-emerus"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-handling-vehicles/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Asphalt Handling top ten."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-acceleration-vehicles/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Acceleration top ten."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.customisation-what-and-cost",
+    "text": "A mod shop changes paint, wheels, bodywork, interior, plates, wraps and liveries, and sells Pro Builds. Sample prices: plate background from $55, plate mount from $95, interior stitching $225 on Jason's Ganado.",
+    "detail": "You cannot choose the plate number: registering a car gives it a random one, and that number stays. Pro Builds on the Ganado: Retro Build $1,535 (paint and interior, paid from the bank), $2,730 with a modded engine. A Standout's unique parts can be lost if you remove them. No guide read confirms chrome or other special paint finishes. Register a car before you spend on it.\nRead on 7 Dec: GAMES.GG's mod-shop and plate guides, GamesFuze; GTABase (held).",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "mod-shop",
+      "customisation",
+      "plates",
+      "paint"
+    ],
+    "asks": [
+      "what can i customise on my car",
+      "can i put a custom license plate on my car",
+      "are there special paint jobs like chrome",
+      "how much does customising a car cost",
+      "change my number plate",
+      "car paint and wraps"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-mod-shops-locations-specialties/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Categories; Pro Build and stitching prices."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-change-car-plates-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Plate prices; the number cannot be chosen."
+      },
+      {
+        "url": "https://gamesfuze.com/guides/gta-6-how-to-change-license-plates/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Plate designs change the look, not the number."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/gta-6-mod-shops-repairs-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Unique parts can be lost."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.full-upgrade-cost",
+    "text": "No guide totals a full upgrade. Sample prices on Jason's '70 Ganado: a $280 exhaust, a $1,535 Retro Build (paint and interior), or $2,730 with a modded engine. The menu shows each part's price before you buy.",
+    "detail": "Read on 7 Dec: NoobFeed, GAMES.GG's mod-shop guide. A relay question asks players.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "mod-shop",
+      "upgrades",
+      "prices"
+    ],
+    "asks": [
+      "how much does it cost to fully upgrade a car",
+      "how expensive are car upgrades",
+      "price of performance upgrades",
+      "how do i make my car faster",
+      "cost to max out a car"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-upgrade-vehicles",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The $280 exhaust."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-mod-shops-locations-specialties/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Pro Build prices."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.monster-truck-marshall",
+    "text": "The monster truck is the Vapid Marshall: standard tracker, alarmed, needs the Key Cloner. Standout versions: the Venomous Marshall in a barn in Mount Kalaga National Park and the Beer Monster Marshall at the Thrillbilly Mud Club.",
+    "detail": "A third, the Driveshaft Marshall, is in the Driveshaft Famous set. All rate 7.1 for Off-Road Handling.\nRead on 7 Dec: Dexerto's Marshall pages.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "vehicles",
+      "monster-truck",
+      "standouts"
+    ],
+    "asks": [
+      "where can i find a monster truck",
+      "is there a monster truck",
+      "monster truck location",
+      "venomous marshall location"
+    ],
+    "entities": [
+      "system:standout-vehicles"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/off-road-vehicles/vapid-marshall/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Monster truck; tracker, access, security; Standout versions."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/mudder/venomous-marshall/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The barn in Mount Kalaga National Park."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/patriot/beer-monster-marshall/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "At the Thrillbilly Mud Club."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.airboat-where",
+    "text": "For an airboat, go to Buckskin Swamp: the Will O' the Wisp Standout is at a dock and the Kowaachobee at a viewing platform. No guide read names an airboat ride or hire.",
+    "detail": "Both are in the Swamp Style Standout set, which has other airboats. After the story, five Survival challenges unlock the Airboat 09 spawn cheat (held note). Read on 7 Dec: Dexerto's two airboat pages.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "boats",
+      "airboat"
+    ],
+    "asks": [
+      "where can i find an airboat",
+      "where can i take an airboat ride",
+      "airboat location",
+      "swamp boat"
+    ],
+    "entities": [
+      "cheat:airboat-09"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/swamp-style/will-o-the-wisp-airboat/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "At a dock in Buckskin Swamp."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/swamp-style/kowaachobee-airboat/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "At a viewing platform in Buckskin Swamp."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
     "dispute": null,
     "impact": 1
   }

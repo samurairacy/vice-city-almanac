@@ -3554,7 +3554,9 @@
       "did the patch fix crashing",
       "no sound in cutscenes",
       "voice lines missing",
-      "crash fix update"
+      "crash fix update",
+      "did the update fix the audio",
+      "sound out of sync fixed"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -5975,7 +5977,10 @@
       "nightclub closed bug",
       "kayak people speeding away",
       "npc falling through ground",
-      "allies attacking me in mission"
+      "allies attacking me in mission",
+      "did the update fix the npc bugs",
+      "npcs standing still fixed",
+      "pedestrian bugs patched"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -6539,7 +6544,9 @@
       "car physics patch",
       "vehicle physics bug",
       "handling changed after update",
-      "car weight bug"
+      "car weight bug",
+      "did the update change car handling",
+      "driving feels different after the update"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -7314,7 +7321,9 @@
       "same song keeps playing in my car",
       "tracklist changed after patch",
       "like old gta songs pulled",
-      "original songs written for the game"
+      "original songs written for the game",
+      "did they fix the radio skipping songs",
+      "radio skipping songs"
     ],
     "entities": [
       "patch:title-update-930-087-001",
@@ -7556,6 +7565,13 @@
         "access": "read",
         "basis": null,
         "note": "The pre-load window is separate from the playable release; 212 GB."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-10",
@@ -7643,6 +7659,13 @@
         "stance": "supports",
         "access": "read",
         "note": "Rockstar did not say whether lost progress returns or whether missed calls arrive after the update."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-23",
@@ -8736,6 +8759,513 @@
         "claim": "economy.death-arrest-cost"
       }
     ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.controller-disconnects",
+    "text": "Controller keeps dropping out? No update notes mention it and Rockstar has said nothing. A fan bug tracker logs an unconfirmed Xbox Series report from 30 Nov; a USB cable worked for one player.",
+    "detail": "Also try a full charge or fresh batteries, updating the controller's firmware from the console's Accessories menu, moving other wireless devices away, and fully powering the console off (on Xbox, hold the button 10 seconds and unplug for a minute). On PS5 a DualSense can be reset with a pin in the hole by the Sony logo.",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "gamepad keeps disconnecting",
+      "controller losing connection mid game",
+      "xbox controller drops out",
+      "ps5 controller disconnects",
+      "bluetooth controller cutting out",
+      "pad stops responding",
+      "wireless controller keeps turning off",
+      "controller reconnecting over and over",
+      "input lag then disconnect",
+      "fix controller connection"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://gta6bugs.com/bugs/gta-6-controller-keeps-disconnecting-on-xbox-479",
+        "stance": "supports",
+        "access": "read",
+        "note": "Unconfirmed report, no fix as of 30 Nov; USB cable, full charge, firmware update and a full power cycle as workarounds."
+      },
+      {
+        "url": "https://thedroidguy.com/gta-6-controller-not-working-1293099",
+        "stance": "supports",
+        "access": "read",
+        "note": "Disconnects: charge it, update it, or play wired; on PS5 set the controller to use the USB cable; reset a DualSense with the pin hole."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.known-faults-status"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.updates-no-trophy-fixes",
+    "text": "Neither update lists a trophy or achievement fix: the Launch Update and Title Update 930.087.001 notes do not mention trophies at all.",
+    "detail": "Read on 7 Dec: Shacknews's copies of both sets of notes, Game Informer on both updates. A relay question asks players whether any trophy still fails to unlock.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "meta",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "updates",
+      "trophies",
+      "patch-notes"
+    ],
+    "asks": [
+      "did the update fix trophies",
+      "trophy not unlocking after the update",
+      "did the patch fix achievements",
+      "achievement fix in the update",
+      "trophies patched"
+    ],
+    "entities": [
+      "patch:launch-update-01-002-002",
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Launch Update notes: no trophy item."
+      },
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "930.087.001 notes: no trophy item."
+      },
+      {
+        "url": "https://gameinformer.com/2026/11/24/grand-theft-auto-vi-update-addresses-bugs-affecting-autosaving-weather-story-progression",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Launch Update summary: no trophy item."
+      },
+      {
+        "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "930.087.001 summary: no trophy item."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.ps5-automatic-updates",
+    "text": "To have GTA VI update itself on PS5, turn on Auto-Download or Auto-Install in Rest Mode under the console's Automatic Updates, and let rest mode stay connected to the internet.",
+    "detail": "The menu path is Settings > Saved Data and Game/App Settings > Automatic Updates. With only Auto-Download on, a suspended game is not closed: you choose whether to install when you resume. Starting the game also updates it to the newest version available.\nRead on 7 Dec: PlayStation Support.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "ps5",
+    "audience": [
+      "casual",
+      "beginner"
+    ],
+    "tags": [
+      "updates",
+      "ps5",
+      "auto-update"
+    ],
+    "asks": [
+      "how do i turn on automatic updates",
+      "auto update gta 6 ps5",
+      "update in rest mode",
+      "have gta 6 download patches by itself",
+      "turn on auto-install in rest mode"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/en-gb/support/hardware/automatic-updates-playstation/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The path, both options, rest-mode connection; games update when started."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.update-stuck-steps",
+    "text": "Update stuck or queued? Pause and resume it, cancel other downloads, free up storage, restart the console and router, then pick Check for Update on the game's tile. On PS5, rebuilding the database in Safe Mode is the last step.",
+    "detail": "On Xbox, hold the console's power button for about 10 seconds to restart it fully. The guide's causes: a weak connection, a full drive, or a stuck download queue.\nRead on 7 Dec: The Droid Guy.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "beginner"
+    ],
+    "tags": [
+      "updates",
+      "download",
+      "fix"
+    ],
+    "asks": [
+      "update stuck downloading",
+      "gta 6 update won't download",
+      "update stuck queued",
+      "update stuck at 0%",
+      "patch not installing"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://thedroidguy.com/gta-6-update-stuck-not-downloading-fix-1303006",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Steps for PS5 and Xbox, in this order."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.updates-no-checkpoint-changes",
+    "text": "Neither update adds checkpoints or changes how hard a mission is: 930.087.001 fixes progress blockers in every chapter, but no item in either set of notes touches checkpoints or difficulty.",
+    "detail": "Read on 7 Dec: Shacknews's copies of both sets of notes, Game Informer on both updates.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "meta",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "updates",
+      "missions",
+      "patch-notes"
+    ],
+    "asks": [
+      "did an update add more checkpoints to missions",
+      "did the update make missions easier",
+      "mission difficulty patched",
+      "checkpoint changes in the update"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Progress-blocker fixes; nothing on checkpoints or difficulty."
+      },
+      {
+        "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Nothing on checkpoints or difficulty."
+      },
+      {
+        "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No difficulty change."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.updates-no-vibration-fix",
+    "text": "Neither update lists a controller or vibration fix: no item in either set of notes mentions vibration, haptics or controllers.",
+    "detail": "On PS5 the haptics strength is a setting under accessibility. Read on 7 Dec: Shacknews's copies of both sets of notes, Game Informer.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "meta",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "updates",
+      "controller",
+      "patch-notes"
+    ],
+    "asks": [
+      "did they fix the controller vibration",
+      "vibration not working after the update",
+      "haptics fixed in the patch",
+      "controller rumble bug"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No controller or vibration item."
+      },
+      {
+        "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No controller or vibration item."
+      },
+      {
+        "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No controller item."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.updates-no-weapon-balance",
+    "text": "No update made a gun stronger or weaker. 930.087.001's weapon items are fixes: long-range shots doing no damage, guns that could not be equipped or bought, custom weapons barred from missions.",
+    "detail": "Read on 7 Dec: Shacknews's copies of both sets of notes, Game Informer.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "meta",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "updates",
+      "weapons",
+      "patch-notes"
+    ],
+    "asks": [
+      "were any guns made weaker or stronger in an update",
+      "did the update nerf any guns",
+      "weapon balance changes",
+      "did the patch buff weapons"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Weapon items are all fixes."
+      },
+      {
+        "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No weapon item."
+      },
+      {
+        "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Combat fixes, no rebalance."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.updates-no-driver-ramming-fix",
+    "text": "No update lists a fix for other drivers crashing into you. 930.087.001's traffic items cover wrong speeds, pop-in, clipping, detaching bumpers and trailers, and partners crashing while they drive.",
+    "detail": "Read on 7 Dec: Shacknews's copies of both sets of notes, Game Informer.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "meta",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "updates",
+      "traffic",
+      "patch-notes"
+    ],
+    "asks": [
+      "did the patch fix other drivers crashing into me",
+      "npc cars ramming me",
+      "traffic keeps hitting my car",
+      "ai drivers crash into me after update"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The traffic and partner-driving items."
+      },
+      {
+        "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No traffic item."
+      },
+      {
+        "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Traffic fixes summarised."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.updates-last-chapter-fixes",
+    "text": "No update's notes name a fix in the last chapter. 930.087.001 fixes progress blockers across all chapters and many crashes, but the missions it names are in Chapters 2 to 4.",
+    "detail": "The crash fixes in both updates are general, not tied to a chapter. Read on 7 Dec: Shacknews's copies of both sets of notes.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "meta",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "updates",
+      "crashes",
+      "patch-notes"
+    ],
+    "asks": [
+      "did an update fix anything in the final missions",
+      "did the patch fix the crashes in the last chapter",
+      "final chapter bugs fixed",
+      "late game crash fix"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "All-chapter blockers; named fixes in Chapters 2 and 3; general crash fixes."
+      },
+      {
+        "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "General crash fixes."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
     "dispute": null,
     "impact": 1
   }

@@ -363,6 +363,34 @@ function pageRemarks(html) {
   while ((m = em.exec(html))) out.push(plainText(m[1]));
   if (/Best match/.test(html)) out.push('[answer block: Best match]');
   else if (/Closest match/.test(html)) out.push('[answer block: Closest match]');
+  else if (/The entry you named/.test(html)) out.push('[answer block: The entry you named]');
+  return out;
+}
+
+// The answer block at the top of the page: its heading (best, closest,
+// open) and the key of what it shows first (a note, or the entry, guide,
+// checklist or page it links to), or null when the page has none.
+function bestBlock(html) {
+  const at = html.indexOf('<section class="stack search-best">');
+  if (at < 0) return null;
+  const next = html.indexOf('<section class="stack', at + 10);
+  const block = html.slice(at, next < 0 ? undefined : next);
+  const head = /What is known so far|>Open question</.test(block) ? 'open' : /Best match/.test(block) ? 'best' : /Closest match/.test(block) ? 'closest' : /The entry you named/.test(block) ? 'named' : '?';
+  const route = (h) => {
+    const parts = decode(h).split('/').map((s) => { try { return decodeURIComponent(s); } catch (e) { return s; } });
+    return parts[0] === 'e' && parts.length >= 3 ? parts[1] + ':' + parts.slice(2).join('/')
+      : parts[0] === 'c' ? parts[1] : parts[0] === 'disputes' ? 'dispute.' + parts[1]
+      : parts.length === 2 ? parts[1] : parts.join('/');
+  };
+  // Whichever comes first: a note card's own key (its save button; a note
+  // card may link its dispute first), or the link of what else is shown. A
+  // dispute shown in a note's place also gives the notes of its positions.
+  const f = /<article class="claim"[\s\S]*?data-claim="([^"]+)"|href="#\/([^"?]+)/.exec(block);
+  const key = !f ? null : f[1] ? decode(f[1]) : route(f[2]);
+  const out = { head, key };
+  if (/^dispute\./.test(key || '')) {
+    out.positions = [...block.matchAll(/class="claim-link" href="#\/c\/([^"?]+)/g)].map((x) => decode(x[1]));
+  }
   return out;
 }
 
@@ -729,7 +757,11 @@ function classify(q, hits) {
         rank: i + 1, visibleRank: s.shown ? visibleRank : null, kind: h.kind, key: h.key,
         score: Math.round((h.score || 0) * 10) / 10, cov: typeof h.cov === 'number' ? Math.round(h.cov * 100) / 100 : null, shown: s.shown, reason: s.reason || null,
         partial: s.partial || false, text: s.shown ? s.text : (s.reason ? '[held back: ' + s.reason + ']' : ''),
-        expected: isExpected
+        expected: isExpected,
+        // How it matched: one of its asks says the question (fit), the
+        // question names it (named, exact), all the words were found.
+        fit: h.fit || undefined, named: h.named || undefined, exact: h.exact || undefined,
+        all: Array.isArray(h.matched) ? h.matched.length : undefined
       });
     }
   });
@@ -1027,6 +1059,9 @@ function main() {
         // Whether the page says plainly that nothing documented answers it
         // (for counting false "nothing answers" on answered pages).
         if (pageHtml !== null) c.saysNothing = pageRemarks(pageHtml).some((t) => /nothing documented/i.test(t));
+        // The answer block: its heading, and what it shows first (for D-047,
+        // "Best match" never over a near miss).
+        if (pageHtml !== null) c.best = bestBlock(pageHtml);
         if (q.wantsEmpty) {
           // The honest answer is "nothing documented yet".
           const said = pageRemarks(pageHtml || '').some((t) => /nothing documented|Nothing you can see mentions|held back by your settings/i.test(t));
@@ -1063,7 +1098,7 @@ function main() {
           id: q.id, persona: q.persona || null, topic: q.topic || null, type: q.type || null,
           position: pos.name, variant: ph.variant, phrasing: ph.text, expect: q.expect || null,
           verdict: q.verdict || undefined, code: q.code || undefined, wantsEmpty: q.wantsEmpty || undefined,
-          outcome: c.outcome, saysNothing: c.saysNothing, answerRank: c.answerRank, total: c.total, visible: c.visible,
+          outcome: c.outcome, saysNothing: c.saysNothing, best: c.best, answerRank: c.answerRank, total: c.total, visible: c.visible,
           ms: Math.round(r.ms * 100) / 100, search: r.meta, leaks: leak, top: c.rows,
           cause: has('--why') ? (whyMissed(q, ph.text, c.outcome) || undefined) : undefined
         });

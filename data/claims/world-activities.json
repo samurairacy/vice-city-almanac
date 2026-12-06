@@ -8250,7 +8250,7 @@
   {
     "id": "world-activities.hamlet-county-vice-dale",
     "text": "PowerPyx, gta.wiki and dlcompare list Hamlet as part of Vice-Dale County.",
-    "detail": null,
+    "detail": "PowerPyx's own card guides split on Hamlet: seven sets, Los Santos Corkers among them, file their Hamlet cards under Vice-Dale County, while three file theirs under Mariana County.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 0,
@@ -8301,6 +8301,12 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-los-santos-corkers-collectible-card-set-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Files its Hamlet cards under Vice-Dale County."
       }
     ],
     "first_seen": "2026-11-18",
@@ -8312,7 +8318,7 @@
   {
     "id": "world-activities.hamlet-county-mariana",
     "text": "Insider Gaming's county list puts Hamlet, Boone Speedway and the T.H. Power Station in Mariana County.",
-    "detail": null,
+    "detail": "PowerPyx's own card guides split on Hamlet: Delights Dancers, Liberty City Swingers and Vice City Narcos file their Hamlet cards under Mariana County, while seven other sets file theirs under Vice-Dale County.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 0,
@@ -8358,6 +8364,18 @@
         "access": "read",
         "basis": null,
         "note": "says the Mariana label sits nearest Hamlet, Grassrivers, Watson Bay and Pelican Valley"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Files its Hamlet card under Mariana County."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-vice-city-narcos-collectible-card-set-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Files its Hamlet card under Mariana County."
       }
     ],
     "first_seen": "2026-11-19",
@@ -26277,6 +26295,63 @@
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.safehouse-upgrades-open",
+    "text": "No guide read describes upgrading or furnishing a safehouse: homes come with the story as they are. The only home improvements found are the repair jobs at Jason's house in the Keys.",
+    "detail": "Read 7 Dec 2026: GameBrief's and Timesaver's safehouse guides. GameBrief lists four free repair jobs at the Keys house (the front steps, the roof, the deck railing and a bedroom wall); the relationship notes say what doing them earns. Garages are the only property you can buy.",
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "upgrade my house",
+      "put new furniture in my place",
+      "decorate my apartment",
+      "improve the safehouse",
+      "customise my home",
+      "add rooms to the house",
+      "make the safehouse nicer",
+      "interior design",
+      "renovate my place",
+      "best home base"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.gamebrief.net/gta-6/gta-6-safehouses-properties-list",
+        "stance": "supports",
+        "access": "read",
+        "note": "Homes come with the story; no upgrades or furnishing described; four free repairs at the Keys house: front steps, roof, deck railing and a bedroom wall."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-safehouses",
+        "stance": "supports",
+        "access": "read",
+        "note": "Safehouses come with the story and cannot be bought; nothing on upgrades, furnishing or repairs."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.five-safehouses"
+      },
+      {
+        "type": "refines",
+        "claim": "progression.rel-house-repairs"
+      }
+    ],
     "dispute": null,
     "impact": 1
   }

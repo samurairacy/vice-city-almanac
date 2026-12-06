@@ -1,0 +1,60 @@
+{
+ "run": {
+  "key": "run-2026-12-07-contradictions-links-8",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "arsenal",
+   "community",
+   "world-activities"
+  ],
+  "note": "Two older contradictions reworded to say whose word each is; the card guides' split on Hamlet's county added to its dispute."
+ },
+ "checks": [
+  {
+   "claim": "arsenal.weapons-all-count-for-100",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "GTABase's flag is per page and reads yes on all 66; the checklist asks for any 50. Text now says so. GTABase refused an automated read (403), so the flag was not re-read."
+  },
+  {
+   "claim": "arsenal.checklist-50-of-66",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx's checklist, AlcastHQ and Output Lag still give any 50 of the 66."
+  },
+  {
+   "claim": "community.push-beached-jet-ski",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "L1 is now attributed to the player list it came from; GTABase and Beebom, which give R1, are linked as contradicting."
+  },
+  {
+   "claim": "settings-controls.push-jet-ski-r1",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "GTABase and Beebom give hold R1 (RB)."
+  },
+  {
+   "claim": "world-activities.hamlet-county-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "PowerPyx's own card guides split on Hamlet's county (three sets Mariana, seven Vice-Dale); added as evidence."
+  },
+  {
+   "claim": "world-activities.hamlet-county-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "As above; the dispute stays open."
+  }
+ ],
+ "retrievals": []
+}

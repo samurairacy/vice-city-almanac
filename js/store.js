@@ -891,6 +891,8 @@
     PAGES = PAGES.filter(function (p) { return p.key !== def.key; });
     PAGES.push(def);
     IX = null; building = null; pageCache = null; containerCache = null;   // a page registered late joins the next build
+    if (PRE.checked && PRE.why === 'adopted') PRE.why = 'a page registered after it was adopted';
+    PRE.data = null;   // made for the old pages
   }
   var STUCK_PAGES = {
     'wont-start': 'Stuck? A mission will not start, or the story stops moving',
@@ -951,7 +953,7 @@
   var SLICE_MS = 8;
   function index() {
     if (IX) return IX;
-    if (!building) building = indexBuilder();
+    if (!building) building = indexBuilder(prebuilt());
     building.step(null);
     IX = building.result();
     building = null;
@@ -961,7 +963,9 @@
     if (IX) return IX.ms;
     if (opts && opts.now) return index().ms;
     if (building) return null;
-    building = indexBuilder();
+    if (PRE.state === 'none') { requestPrebuilt(function () { warmSearch(); }); return null; }
+    if (PRE.state === 'loading') return null;
+    building = indexBuilder(prebuilt());
     var ric = typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback.bind(window) : null;
     var schedule = function () { if (ric) ric(slice, { timeout: 2000 }); else window.setTimeout(slice, 30); };
     function slice(deadline) {
@@ -1012,10 +1016,13 @@
   // The index, built a slice at a time: step(stop) works until stop() says
   // to (checked every few documents) or the build is done (null: run to the
   // end), and returns whether it is done; result() is the index.
-  function indexBuilder() {
+  function indexBuilder(pre) {
     loadVocab();
     var docs = [], post = new Map(), surface = new Map();
     var spent = 0;
+    // From a prebuilt index (js/kb-index.js): its documents and surface
+    // forms; everything else is made from them below.
+    if (pre) for (var si = 0; si < pre.surface.length; si += 2) surface.set(pre.strings[pre.surface[si]], pre.strings[pre.surface[si + 1]]);
 
     function addDoc(kind, key, prior, extra) {
       var d = { kind: kind, key: key, prior: prior, w: new Map(), bi: new Set(), nb: new Set(), names: [], digits: false };
@@ -1117,11 +1124,15 @@
       // printed, a little below the note's own words. The words only its
       // asks hold are remembered, so a held note found by them alone is
       // neither shown nor counted.
+      // A note about something going wrong: a tip, bug or open question
+      // whose text or asks carry a fault word answers the fault signal of a
+      // question (FAULT_SIGNAL, in query()).
+      if (FAULT_SIGNAL && !FAULT_SKIP[c.kind] && FAULT_TEXT.test(' ' + norm([c.text, c.detail].concat(c.asks || []).join(' ')) + ' ')) d.w.set(FAULT_STEM, 1);
       if (c.asks && c.asks.length) {
         var had = new Set(d.w.keys());
         c.asks.forEach(function (a) { field(d, a, ASK_WEIGHT); });
         // Each ask also as a whole phrasing (ASK_PHRASE, in query()).
-        if (ASK_PHRASE !== 1) d.askSets = c.asks.map(function (a) { return words(a).map(function (x) { return x.s; }); })
+        if (ASK_PHRASE !== 1 || ASK_OVER_ENTRIES) d.askSets = c.asks.map(function (a) { return words(a).map(function (x) { return x.s; }); })
           .filter(function (ws) { return ws.length; });
         d.w.forEach(function (w, s) { if (!had.has(s)) (d.askOnly || (d.askOnly = new Set())).add(s); });
       }
@@ -1134,6 +1145,9 @@
       e.aliases.forEach(function (a) { field(d, a, 5, { name: true }); });
       field(d, label('entity_type', e.type), 1.5);
       d.kindStems = words(label('entity_type', e.type)).map(function (x) { return x.s; });
+      // An entry about something going wrong ("Progress blocker") answers a
+      // fault question's signal too.
+      if (FAULT_SIGNAL && FAULT_TEXT.test(' ' + norm([e.name, e.summary].join(' ')) + ' ')) d.w.set(FAULT_STEM, 1);
       field(d, e.summary, 2);
       subText(e, d);
       e.facts.forEach(function (f) { field(d, f.label + ' ' + (f.value === null ? '' : f.value) + ' ' + (f.unit || ''), 1.2); });
@@ -1206,6 +1220,7 @@
       field(d, p.title, 5, { name: true });
       field(d, p.lede, 2);
       field(d, p.words, 1.5);
+      if (FAULT_SIGNAL && FAULT_TEXT.test(' ' + norm([p.title, p.lede, p.words].join(' ')) + ' ')) d.w.set(FAULT_STEM, 1);
       // Its notes' words are not its own: a page that gathers forty notes
       // would otherwise match any two words from two different notes. It
       // rises with the notes it holds instead (CONTAINER, in query()).
@@ -1241,7 +1256,26 @@
       });
     }
 
-    var jobs = [
+    // Every document's source, as 'kind key' → [build, item] (for a
+    // prebuilt index's check). By key, not position: the entries' order
+    // comes from a sort that is not a total order (missions by story order,
+    // the rest by name), and engines break its ties differently.
+    function docSources() {
+      var out = new Map();
+      var pub = function (x) { return x.state === 'published'; };
+      [['claim', claimList, claimDoc], ['entity', entList, entityDoc], ['guide', guideList.filter(pub), guideDoc],
+        ['checklist', checklistList.filter(pub), checklistDoc], ['dispute', disputeList, disputeDoc],
+        ['source', srcList, sourceDoc], ['page', pageList(), pageDoc]].forEach(function (j) {
+        j[1].forEach(function (x) { out.set(j[0] + ' ' + x.key, [j[2], x]); });
+      });
+      return out;
+    }
+
+    var jobs = pre ? [
+      [function () { return pre.docs; }, function (row) { docs.push(decodeDoc(row, pre.strings)); }],
+      [function () { return docs; }, postDoc],
+      [function () { return entList; }, aliasDoc]
+    ] : [
       [function () { return claimList; }, claimDoc],
       [function () { return entList; }, entityDoc],
       [function () { return guideList; }, guideDoc],
@@ -1277,13 +1311,149 @@
       Object.keys(SYNONYMS).forEach(function (k) {
         synonyms.set(stem(k), SYNONYMS[k].split(' ').map(stem));
       });
+      if (pre) PRE.data = null;   // adopted: the file's arrays are no longer needed
       var phrases = PHRASES.map(function (p) {
         return { words: words(p[0], true).map(function (x) { return x.w; }), alts: p[1].map(stem), text: p[0] };
       });
-      return { docs: docs, post: post, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, aliasOf: aliasOf, ms: 0 };
+      return { docs: docs, post: post, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, aliasOf: aliasOf, ms: 0, prebuilt: !!pre };
     }
 
-    return { step: step, result: function () { return result; } };
+    return {
+      step: step,
+      result: function () { return result; },
+      sources: docSources,
+      // A document as this build makes it, on its own (for the check).
+      make: function (kindKey, list) {
+        var src = (list || docSources()).get(kindKey);
+        if (!src) return null;
+        var n = docs.length;
+        src[0](src[1]);
+        return docs.length > n ? docs[docs.length - 1] : null;
+      }
+    };
+  }
+
+  // ---- A prebuilt index (round eight) ----
+  // tools/build_index.js runs this file's own builder over the export, as
+  // the page loads it, and writes js/kb-index.js: every document's words,
+  // pairs, names and marks, and the surface forms. When search warms up the
+  // page loads that file and adopts it only when it was made from this
+  // export (input_digest), by this builder (a hash of its source) and for
+  // these pages, and when a sample of documents rebuilt here comes out the
+  // same. Otherwise, or when the file is missing or fails to load, the index
+  // is built in idle slices as before. Postings, aliases, synonyms and
+  // phrases are always made here from the documents. The file is local: no
+  // request leaves the site, and a script tag works from file://.
+  var INDEX_FILE = 'js/kb-index.js', INDEX_FORMAT = 1, INDEX_SAMPLE = 64;
+  var DOC_FIELDS = { kind: 1, key: 1, prior: 1, w: 1, bi: 1, nb: 1, names: 1, digits: 1, timing: 1, askOnly: 1, askSets: 1, kindStems: 1 };
+  var PRE = { state: 'none', data: null, checked: false, why: 'not requested' };
+
+  function fnv(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+  function indexStamp() {
+    return {
+      format: INDEX_FORMAT,
+      digest: KB.input_digest || null,
+      code: fnv([indexBuilder, words, stem, norm, loadVocab, decodeDoc].map(String).join('\n')),
+      pages: fnv(pageList().map(function (p) { return [p.key, p.title, p.lede || '', p.words || ''].join('\t'); }).join('\n'))
+    };
+  }
+
+  function encodeIndex(ix) {
+    var strings = [], at = new Map();
+    var s = function (x) { var i = at.get(x); if (i === undefined) { i = strings.length; strings.push(x); at.set(x, i); } return i; };
+    var docs = ix.docs.map(function (d) { return docRow(d, s); });
+    var surface = [];
+    ix.surface.forEach(function (v, k) { surface.push(s(k), s(v)); });
+    return { stamp: indexStamp(), strings: strings, docs: docs, surface: surface };
+  }
+  // A document as a row; `s` turns a string into what the row holds.
+  function docRow(d, s) {
+    Object.keys(d).forEach(function (k) { if (!DOC_FIELDS[k]) throw new Error('index: a document field the prebuilt format does not carry: ' + k); });
+    var w = [];
+    d.w.forEach(function (v, k) { w.push(s(k), v); });
+    var x = {};
+    if (d.timing !== undefined) x.t = d.timing ? 1 : 0;
+    if (d.askOnly) x.a = Array.from(d.askOnly, s);
+    if (d.askSets) x.p = d.askSets.map(function (a) { return a.map(s); });
+    if (d.kindStems) x.k = d.kindStems.map(s);
+    return [d.kind, d.key, d.prior, w, Array.from(d.bi, s), Array.from(d.nb, s),
+      d.names.map(function (n) { return [s(n.s), n.n]; }), d.digits ? 1 : 0, x];
+  }
+  function decodeDoc(row, strings) {
+    var S = function (i) { return strings[i]; };
+    var w = new Map(), rw = row[3];
+    for (var i = 0; i < rw.length; i += 2) w.set(strings[rw[i]], rw[i + 1]);
+    var d = { kind: row[0], key: row[1], prior: row[2], w: w, bi: new Set(row[4].map(S)), nb: new Set(row[5].map(S)),
+      names: row[6].map(function (n) { return { s: strings[n[0]], n: n[1] }; }), digits: !!row[7] };
+    var x = row[8] || {};
+    if (x.t !== undefined) d.timing = !!x.t;
+    if (x.a) d.askOnly = new Set(x.a.map(S));
+    if (x.p) d.askSets = x.p.map(function (a) { return a.map(S); });
+    if (x.k) d.kindStems = x.k.map(S);
+    return d;
+  }
+
+  // Whether this prebuilt index may stand in for a build here.
+  function checkPrebuilt(pre) {
+    if (!pre || !pre.stamp || !Array.isArray(pre.docs) || !Array.isArray(pre.strings)) return 'not an index';
+    var st = indexStamp();
+    if (pre.stamp.format !== st.format) return 'format';
+    if (pre.stamp.digest !== st.digest) return 'made from another export';
+    if (pre.stamp.code !== st.code) return 'made by another builder';
+    if (pre.stamp.pages !== st.pages) return 'made for other pages';
+    var b = indexBuilder(null), list = b.sources();
+    if (list.size !== pre.docs.length) return 'document count';
+    for (var r = 0; r < pre.docs.length; r++) if (!list.has(pre.docs[r][0] + ' ' + pre.docs[r][1])) return 'a document this export does not have';
+    var same = function (i) {
+      var lit = function (x) { return x; };
+      var made = b.make(pre.docs[i][0] + ' ' + pre.docs[i][1], list);
+      return made && JSON.stringify(docRow(made, lit)) === JSON.stringify(docRow(decodeDoc(pre.docs[i], pre.strings), lit));
+    };
+    var n = pre.docs.length;
+    for (var k = 0; k < INDEX_SAMPLE; k++) if (!same(Math.floor((k + 0.5) * n / INDEX_SAMPLE))) return 'a sampled document differs';
+    for (var j = 0; j < n; j++) if (pre.docs[j][0] === 'page' && !same(j)) return 'a page document differs';
+    return null;
+  }
+  // The prebuilt index, checked once, or null.
+  function prebuilt() {
+    if (PRE.checked) return PRE.data;
+    var pre = window.VCA_KB_INDEX;
+    if (!pre) return null;               // not loaded (yet): build here
+    PRE.checked = true;
+    var why = null;
+    try { why = checkPrebuilt(pre); } catch (err) { why = 'check failed: ' + err.message; }
+    PRE.why = why || 'adopted';
+    PRE.data = why ? null : pre;
+    window.VCA_KB_INDEX = undefined;     // held here only while it is in use
+    return PRE.data;
+  }
+  function requestPrebuilt(done) {
+    PRE.state = 'loading';
+    var finish = function () { PRE.state = 'done'; done(); };
+    var doc = window.document;
+    if (window.VCA_KB_INDEX || !doc || !doc.createElement || !doc.head) { finish(); return; }
+    try {
+      var el = doc.createElement('script');
+      el.src = INDEX_FILE;
+      el.async = true;
+      el.onload = finish;
+      el.onerror = function () { PRE.why = 'file missing or failed to load'; finish(); };
+      doc.head.appendChild(el);
+    } catch (err) { finish(); }
+  }
+  // For tools/build_index.js: the index built here from the export, as the
+  // file holds it. And how the current index was made, for the harness.
+  function indexExport() {
+    var b = indexBuilder(null);
+    b.step(null);
+    return encodeIndex(b.result());
+  }
+  function indexInfo() {
+    return { built: !!IX, prebuilt: !!(IX && IX.prebuilt), why: PRE.why, ms: IX ? IX.ms : null };
   }
 
   function sharedRoot(a, b) {
@@ -1733,6 +1903,14 @@
         ut.concat(ft).forEach(function (t) { t.imp *= UPDATE_TERM; t.alts.forEach(function (a) { a.w *= UPDATE_TERM; }); });
       }
     }
+    // A fault question ("my car won't start", "the button is greyed out"):
+    // the negation is the content. It becomes one hidden term that matches
+    // the notes about something going wrong; the nouns do the selecting.
+    var nShown = nT;
+    if (FAULT_SIGNAL && IX.post.has(FAULT_STEM) && FAULT_TEXT.test(' ' + norm(q) + ' ')) {
+      T = T.concat([{ surface: '', word: '', stem: FAULT_STEM, imp: FAULT_W, hidden: true, alts: [{ s: FAULT_STEM, w: FAULT_W, how: 'fault' }] }]);
+      nT = T.length;
+    }
     T.forEach(function (t, ti) {
       var b = new Float32Array(N), h = new Array(N), from = new Array(N);
       t.alts.forEach(function (a) {
@@ -1769,8 +1947,9 @@
       // One of the note's asks says what the reader said: that single ask
       // holds most of the question's weight and the question holds most of
       // the ask. Words scattered over several asks do not count here.
+      var askFit = false;
       if (doc.askSets && matched.length >= 2) {
-        for (var ai = 0; ai < doc.askSets.length; ai++) {
+        for (var ai = 0; ai < doc.askSets.length && !askFit; ai++) {
           var aw = doc.askSets[ai], aImp = 0, aGot = Object.create(null), aN = 0;
           for (var at = 0; at < nT; at++) {
             if (!T[at].cover) continue;
@@ -1782,8 +1961,9 @@
             }
             if (inAsk) aImp += T[at].cover;
           }
-          if (impTotal && aImp / impTotal >= ASK_FIT_Q && aN / aw.length >= ASK_FIT_A) { score *= ASK_PHRASE; break; }
+          if (impTotal && aImp / impTotal >= ASK_FIT_Q && aN / aw.length >= ASK_FIT_A) askFit = true;
         }
+        if (askFit) score *= ASK_PHRASE;
       }
       // Words side by side in the document as in the query.
       for (var pi = 0; pi + 1 < nT; pi++) {
@@ -1852,7 +2032,7 @@
         score *= 0.6;
       }
       if (cov > maxCov) maxCov = cov;
-      scored.push({ kind: doc.kind, key: doc.key, score: score, cov: cov, matched: matched, via: vias, exact: exactName, named: named, asked: asked || undefined });
+      scored.push({ kind: doc.kind, key: doc.key, score: score, cov: cov, matched: nShown < nT ? matched.filter(function (x) { return x < nShown; }) : matched, via: vias, exact: exactName, named: named, asked: asked || undefined, fit: askFit || undefined });
     }
 
     var scoredBy = {};
@@ -1862,6 +2042,21 @@
     var floor = maxCov * COVER_FLOOR;
     var hits = scored.filter(function (h) { return h.cov >= floor - 1e-9; });
     hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
+    // A note one of whose asks says what the reader typed is not outranked
+    // by an entry, unless the reader typed that entry's exact name.
+    if (ASK_OVER_ENTRIES) {
+      var fitAt = -1;
+      for (var fi = 0; fi < Math.min(hits.length, ASK_OVER_TOP) && fitAt < 0; fi++) if (hits[fi].kind === 'claim' && hits[fi].fit) fitAt = fi;
+      if (fitAt > 0) {
+        var moved = false;
+        for (var ei = 0; ei < fitAt; ei++) {
+          var eh = hits[ei];
+          if (eh.kind === 'entity' && !eh.exact) { eh.score = hits[fitAt].score * 0.99; moved = true; }
+        }
+        if (moved) hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
+      }
+    }
+
     // A page that gathers notes (Stuck by symptom, Game updates, a
     // checklist) is offered with the best of them: when one of the first
     // CONTAINER_TOP notes is on it and its own words answer part of the
@@ -1887,13 +2082,20 @@
         });
       });
       // A page that answers a kind of question (its `answers`) is offered
-      // just below the best result when the question is of that kind:
-      // "did the update change X" offers Game updates.
+      // when the question is of that kind: "did the update change X" offers
+      // Game updates. It ranks just below the third result, not the first
+      // (UPDATE_PAGE_AT): placed second, it pushed the answering note out of
+      // the first three on 6 main and 11 variant phrasings of batches 1 and
+      // 2, and below the third it gains on both halves (round eight). The
+      // page marks it (`answers`) so it is still offered as a destination.
       if (upd && hits.length) {
+        var byScore = hits.slice().sort(function (a, b) { return b.score - a.score; });
+        var below = byScore[Math.min(UPDATE_PAGE_AT, byScore.length) - 1].score * CONTAINER;
         pageList().forEach(function (pg) {
           if (pg.answers !== 'update') return;
           var own = scoredBy['page ' + pg.key] || { kind: 'page', key: pg.key, score: 0, cov: 0, matched: [], via: {} };
-          var want = hits[0].score * CONTAINER;
+          own.answers = pg.answers;
+          var want = below;
           if (own.score >= want) return;
           own.score = want;
           if (hits.indexOf(own) < 0) hits.push(own);
@@ -1978,11 +2180,12 @@
       group: group,
       place: place,
       subject: subject ? subject.key : null,
-      terms: T.map(function (t) { return { word: t.surface, typo: t.typo, imp: t.imp, stems: t.alts.map(function (a) { return a.s; }) }; }),
+      terms: T.slice(0, nShown).map(function (t) { return { word: t.surface, typo: t.typo, imp: t.imp, stems: t.alts.map(function (a) { return a.s; }) }; }),
+      fault: nShown < nT || undefined,
       hits: opts.limit ? hits.slice(0, opts.limit) : hits,
       total: hits.length,
       mode: !hits.length ? 'none' : maxCov >= 0.999 ? 'all' : 'partial',
-      missing: T.filter(function (t, i) { return !anyMatch[i]; }).map(function (t) { return t.surface; }),
+      missing: T.slice(0, nShown).filter(function (t, i) { return !anyMatch[i]; }).map(function (t) { return t.surface; }),
       corrected: T.filter(function (t) { return t.typo; }).map(function (t) { return { typed: t.surface, used: t.typo }; }),
       ignored: P.ignored,
       indexMs: IX.ms
@@ -2185,6 +2388,9 @@
   // A page or checklist holding one of the first CONTAINER_TOP notes ranks
   // at CONTAINER times that note's score (0 turns it off).
   var CONTAINER = 0.9, CONTAINER_TOP = 3;
+  // A page that answers the kind of question asked (Game updates for an
+  // update question) ranks just below this many results (round eight).
+  var UPDATE_PAGE_AT = 3;
   // A note one of whose asks matches the question as a whole phrasing: at
   // least ASK_FIT_Q of the question's weight is in that one ask, and at
   // least ASK_FIT_A of the ask's words are in the question. Its score is
@@ -2192,6 +2398,20 @@
   // seven at x2 and x3, with asks at 2.5 and 1.5, it lowered the hold-out
   // (main 70.1 to 68.2-69.5) and a fresh list (70.0 to 66.7).
   var ASK_PHRASE = 1, ASK_FIT_Q = 0.75, ASK_FIT_A = 0.5;
+  // Such a note is not outranked by an entry found in the first
+  // ASK_OVER_TOP results, unless the reader typed the entry's exact name
+  // (false turns it off). Off: measured in round seven on the hold-out
+  // (ids ending 1 or 6), it lost two main questions and the dev half did
+  // not gain.
+  var ASK_OVER_ENTRIES = false, ASK_OVER_TOP = 20;
+  // A fault question's negation as one hidden term of weight FAULT_W,
+  // matching notes whose text or asks carry a fault word (false turns it
+  // off). Any note but a sentiment or rumour, any entry, any page: tips,
+  // bugs and open questions alone lost the plain how-to notes ("can't
+  // switch characters") and the update that fixed the fault.
+  var FAULT_SIGNAL = true, FAULT_W = 2, FAULT_STEM = '~fault';
+  var FAULT_SKIP = { sentiment: true, rumour: true };
+  var FAULT_TEXT = / (wont|won t|cant|can t|cannot|doesnt|does not|didnt|did not|isnt|is not|arent|not working|not showing|not appearing|no longer|never|greyed out|grayed out|stuck|missing|gone|disappeared|disappears|vanished|vanishes|broken|bugged|glitched|crash|crashes|crashed|freezes|frozen|fails|failed|blocked|softlock|softlocked|will not|would not|wouldnt) /;
   // An entry asked for by its kind and what it is ("the trophy for 100%
   // completion", "the mission where you rob the bank"): the reader does not
   // know its name, so it is not cut for a name that shares no word with the
@@ -2409,7 +2629,9 @@
     page: page,
     pages: pageList,
     mentions: mentions,
-    vocabTrace: vocabTrace
+    vocabTrace: vocabTrace,
+    indexExport: indexExport,
+    indexInfo: indexInfo
   };
 })();
 

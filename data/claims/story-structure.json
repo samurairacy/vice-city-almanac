@@ -46489,5 +46489,64 @@
   "version": null,
   "dispute": null,
   "impact": 1
+ },
+ {
+  "id": "story-structure.autosave-spinning-circle",
+  "text": "When the game autosaves, a small white spinning circle appears in the bottom-right corner. It does not always show, and the game never saves on a timer or partway through a mission.",
+  "detail": "Engadget says it saves after main missions, some larger side missions, expensive purchases, and when you die or are arrested; SVG says after most activities. Neither says how long the circle stays. To be sure, save by hand from the pause menu (Game > Save Game) before switching off.",
+  "kind": "mechanic",
+  "status": "confirmed",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [],
+  "asks": [
+   "saving icon bottom right",
+   "what is the circle in the corner",
+   "spinning wheel on screen",
+   "is it safe to turn off now",
+   "how do i know it saved",
+   "white loading symbol while playing",
+   "can i quit when the circle shows",
+   "did my game just save",
+   "save indicator",
+   "icon that spins in the corner"
+  ],
+  "entities": [
+   "system:save-game"
+  ],
+  "sources": [
+   {
+    "url": "https://www.engadget.com/2323929/why-you-shouldnt-rely-on-gta-6-auto-save/",
+    "stance": "supports",
+    "access": "read",
+    "note": "White spinning circle; not shown every time; no timer; never mid-mission."
+   },
+   {
+    "url": "https://www.svg.com/2321564/gta-6-how-save-game/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Spinning white circle at the bottom right of the screen."
+   }
+  ],
+  "first_seen": "2026-11-19",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "related": [
+   {
+    "type": "refines",
+    "claim": "story-structure.autosave-triggers"
+   },
+   {
+    "type": "refines",
+    "claim": "story-structure.save-menu-path"
+   }
+  ],
+  "dispute": null,
+  "impact": 1
  }
 ]

@@ -240,12 +240,20 @@
       ui().icon('chev', { cls: 'lrow-chev' }) + '</a>';
   }
 
+  // An open question (a note of kind open-question) says what is known and
+  // what no source documents. When it is the best match and covers most of
+  // what was asked, it is the honest answer, and the page says so plainly.
+  var OPEN_COVER = 0.75;
+  function isOpenQuestion(x) {
+    return !!x && x.h.kind === 'claim' && x.open && x.obj && x.obj.kind === 'open-question' &&
+      (typeof x.h.cov !== 'number' || x.h.cov >= OPEN_COVER);
+  }
+
   function bestMatch(best, shownHits, r) {
     var u = ui(), s = store();
     if (!best) return { html: '', used: {} };
     var used = {};
     used[best.h.kind + ' ' + best.h.key] = true;
-    var full = best.h.matched && r.terms.length ? best.h.matched.length === r.terms.length : true;
     var body = '';
     if (best.h.kind === 'claim') {
       body = u.claimCard(best.obj, { showEntities: true, scope: 'search:best', after: hubAfter('search:best') });
@@ -268,7 +276,19 @@
     } else {
       return { html: '', used: {} };
     }
-    var head = u.sectionHead(full ? 'Best match' : 'Closest match', { kicker: 'Answer' });
+    // D-047: "Best match" is never printed over a near miss. No bar on
+    // score, coverage, lead over the next result, an ask saying the question
+    // or a named entry held on both halves of the test questions (batch 1
+    // and batch 2, round eight), so nothing found by its words is called the
+    // answer. The heading says only what is true: the entry whose whole name
+    // was typed, or the closest result. An open question as the closest is
+    // marked as one (the remark above says what that means); "What is known
+    // so far" sat over a near miss on 14 of 33 batch-2 pages.
+    var head = isOpenQuestion(best)
+      ? u.sectionHead('Closest match', { kicker: 'Open question' })
+      : best.h.kind === 'entity' && best.h.exact
+      ? u.sectionHead('The entry you named', { kicker: 'Top result' })
+      : u.sectionHead('Closest match', { kicker: 'Top result' });
     return { html: '<section class="stack search-best">' + head + '<div class="stack">' + body + '</div></section>', used: used };
   }
 
@@ -332,7 +352,7 @@
 
   // Remarks above the results: what was searched for, a corrected spelling,
   // words nothing the reader can open mentions anywhere in the Almanac.
-  function searchRemarks(r, shownHits, grouped) {
+  function searchRemarks(r, shownHits, grouped, lead) {
     var u = ui();
     var terms = r.terms || [];
     if (!terms.length) return '';
@@ -370,7 +390,11 @@
     }).map(function (t) { return t.word; });
     var anyFull = shownHits.some(function (x) { return (x.h.matched || []).length === terms.length; });
     var why = weakWhy(r, shownHits, grouped);
-    if (why || (!grouped && shownHits.length && terms.length > 1 && !anyFull)) {
+    if (!why && isOpenQuestion(lead)) {
+      lines.push('<p class="search-note">' + typed(function () {
+        return 'Nothing documented yet answers this in full. The note below is an open question: what is known, and what no source read so far covers.';
+      }) + '</p>');
+    } else if (why || (!grouped && shownHits.length && terms.length > 1 && !anyFull)) {
       lines.push('<p class="search-note">' + typed(function () {
         return (why === 'fault'
           ? 'Nothing documented yet describes that problem. These notes share some of its words; none is about it going wrong.'
@@ -498,11 +522,19 @@
       if (by[k[0]].length) tabItems.push({ key: k[0], label: k[1], count: by[k[0]].length, href: href('search', q, { tag: tag, kind: k[0] }) });
     });
 
-    out += searchRemarks(r, shownHits, !!(grp && grp.shown));
+    // The best match, chosen as below, so the remarks can name an open question.
+    var firstLead = (!grp || r.group.afterBest) ? shownHits.filter(function (x) {
+      return x.open && x.h.kind !== 'source' && x.h.kind !== 'dispute' && x.h.kind !== 'page';
+    })[0] || null : null;
+    out += searchRemarks(r, shownHits, !!(grp && grp.shown), firstLead);
     // A page among the first three results is offered above them ("did the
     // update change X": Game updates; "mission won't start": that symptom on
-    // Stuck?). A specific Stuck? page stands in for the general link.
-    var offered = !tag && !kind ? shownHits.slice(0, 3).filter(function (x) { return x.h.kind === 'page' && x.open; }) : [];
+    // Stuck?). A specific Stuck? page stands in for the general link. A page
+    // that answers the kind of question asked (store: `answers`) ranks just
+    // below the first three and is offered from the first five.
+    var offered = !tag && !kind ? shownHits.slice(0, 5).filter(function (x, i) {
+      return x.h.kind === 'page' && x.open && (i < 3 || !!x.h.answers);
+    }) : [];
     var dest = offered.map(function (x) {
       return u.btn(x.obj.title, { href: VCA.href.apply(null, x.obj.route), kind: 'ghost', icon: 'chev' });
     });

@@ -13293,7 +13293,7 @@
   },
   {
     "id": "arsenal.weapons-all-count-for-100",
-    "text": "GTABase marks every standard gun, melee weapon and throwable as needed for 100% completion.",
+    "text": "GTABase's weapon pages each carry a 'Required for 100%' flag, set to yes on all 66 standard guns, melee weapons and throwables; the 100% checklist itself asks for any 50 of the 66.",
     "detail": "Each GTABase weapon page has a 'Required for 100%' field, and it reads yes on all 66. See also the claim on the quickest way to tick weapons off.",
     "action": null,
     "action_spoiler": null,
@@ -13356,6 +13356,12 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-100-completion-checklist/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "The checklist's Discovery group asks for 50 of the 66 standard weapons."
       }
     ],
     "first_seen": "2026-12-06",
@@ -23165,6 +23171,27 @@
         "access": "read",
         "basis": null,
         "note": "Witness, alarm or tracker; nothing on suppressors."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9z4fg/suppressor_difference/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "1 Dec: the question asked; commenters have not tested it."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3n4zm/not_being_able_to_add_mods_to_ultimate_edition/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "23 Nov: suppressors useful for quiet robberies; nothing measured."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-08-27",
@@ -23227,6 +23254,13 @@
         "access": "read",
         "basis": null,
         "note": "Pickups temporary, bought guns permanent; no selling."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-22",
@@ -23288,6 +23322,13 @@
         "access": "read",
         "basis": null,
         "note": "Fixed being unable to equip or use certain weapons; invisible or floating weapons."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-22",
@@ -23496,6 +23537,167 @@
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.shoot-while-partner-drives",
+    "text": "Your partner can drive while you shoot from the passenger seat. Story chases set this up; in free roam, once you can switch freely, the partner menu can offer to have them drive. Fire with R1 (RB) from any seat.",
+    "detail": "The Click gives no button for the drive command and says it depends on the scene: look for the partner prompt. Drive-By Assist (Settings > Gameplay > Combat) is on by default; Holster in Vehicle is Automatic. As the driver, R1 (RB) also fires, and R2 (RT) is the accelerator. One guide, so held at anecdotal.",
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "let lucia drive while i shoot",
+      "passenger shooting",
+      "shoot out the window",
+      "ride shotgun and fire",
+      "drive by as the passenger",
+      "can jason drive and lucia shoot",
+      "ai drives during a chase",
+      "co-op style car chase",
+      "gun from the car window",
+      "who shoots in car chases"
+    ],
+    "entities": [
+      "term:partner-menu",
+      "setting:drive-by-assist"
+    ],
+    "sources": [
+      {
+        "url": "https://www.theclick.gg/gta-6-how-to-shoot-while-driving/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Partner drives, you shoot from the passenger seat; the partner command depends on the scene; R1 (RB) fires; Drive-By Assist on by default."
+      },
+      {
+        "url": "https://allthings.how/gta-6-how-to-shoot-while-driving/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Same default buttons for shooting from a car; nothing on a partner driving."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "progression.partner-drives-you"
+      },
+      {
+        "type": "refines",
+        "claim": "settings-controls.shoot-r1-in-vehicles"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.ammo-carry-limit",
+    "text": "No guide read gives how much ammo you can carry or anything that raises it. Ammo is kept by type, and you carry two sidearms and two long guns; the rest stay in the trunk or the weapon locker.",
+    "detail": "Read on 7 Dec: Dexerto's ammo page (types only), AlcastHQ's weapons list.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "ammo",
+      "loadout"
+    ],
+    "asks": [
+      "how do i carry more ammo",
+      "ammo cap",
+      "ammo limit",
+      "how much ammo can i hold",
+      "increase ammo capacity"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/equipment/ammo/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Ammo by type; no capacity."
+      },
+      {
+        "url": "https://alcasthq.com/gta-6-weapons-list/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Two sidearms and two long guns."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.rarest-gun-unranked",
+    "text": "No guide names a rarest gun: weapon lists rank by stats or price. The closest are the unique variants, marked by a yellow gun icon: each is a one-off, cannot be modified, and once taken belongs to both characters.",
+    "detail": "Read on 7 Dec: Dexerto's best-weapons list, AlcastHQ's weapons list.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "uniques"
+    ],
+    "asks": [
+      "what's the rarest gun in the game",
+      "rarest weapon",
+      "hardest gun to get",
+      "most rare gun"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-weapons/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Ranks by stats; no rarity."
+      },
+      {
+        "url": "https://alcasthq.com/gta-6-weapons-list/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Unique variants described."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
     "dispute": null,
     "impact": 1
   }
