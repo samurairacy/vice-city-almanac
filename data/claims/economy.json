@@ -3069,7 +3069,7 @@
     ],
     "entities": [
       "activity:store-robbery",
-      "activity:illegal-operations",
+      "activity:illegal-operation-raid",
       "activity:treasure-diving"
     ],
     "sources": [
@@ -3184,7 +3184,7 @@
   },
   {
     "id": "economy.illegal-operations",
-    "text": "Gang hideouts (Illegal Operations) show as yellow map icons and hold cash and drugs; the Dexerto wiki counts 39 across Leonida.",
+    "text": "Gang hideouts (Illegal Operations) show as yellow map icons and hold cash and drugs; 39 count toward 100%, plus an Ultimate Edition store.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -3200,7 +3200,7 @@
       "robbery"
     ],
     "entities": [
-      "activity:illegal-operations"
+      "activity:illegal-operation-raid"
     ],
     "sources": [
       {
@@ -3246,7 +3246,7 @@
       "loot"
     ],
     "entities": [
-      "activity:illegal-operations"
+      "activity:illegal-operation-raid"
     ],
     "sources": [
       {
@@ -3267,7 +3267,7 @@
     "text": "An illegal animal operation behind the Three Sheets liquor store is a Chapter 1 hideout worth a few thousand dollars.",
     "detail": null,
     "kind": "tip",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 1,
     "chapter_to": 1,
@@ -3278,7 +3278,8 @@
       "chapter-1"
     ],
     "entities": [
-      "activity:illegal-operations"
+      "activity:illegal-operation-raid",
+      "location:exotic-animals-front"
     ],
     "sources": [
       {
@@ -3286,9 +3287,21 @@
         "stance": "supports",
         "access": "read",
         "note": "Names it as an early example."
+      },
+      {
+        "url": "https://insider-gaming.com/how-to-complete-strange-noises-in-gta-6-shirley-house-liquor-store-location-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "About $2,500 in all."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-early-money-the-three-sheets-liquor-parrot-stash-555d",
+        "stance": "supports",
+        "access": "read",
+        "note": "A little over $2,000."
       }
     ],
-    "first_seen": null,
+    "first_seen": "2026-11-19",
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": null,

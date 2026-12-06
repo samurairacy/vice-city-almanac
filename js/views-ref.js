@@ -1178,13 +1178,70 @@
   }
 
   /* ================================================================
-     #/search — claims, entries, guides, sources, disputes
+     #/search — answers first, then entries, notes, guides, checklists,
+     disputes and sources. store.query finds and ranks without knowing
+     the reader; everything printed here goes through the visibility
+     rule, and every remark about the search (closest matches, words
+     not found, a corrected spelling) is worked out from what the reader
+     can see, so it never confirms that something held back exists.
      ================================================================ */
 
   var SEARCH_KINDS = [
-    ['entity', 'Entries', 8], ['claim', 'Notes', 10], ['dispute', 'Disputes', 3], ['guide', 'Guides', 5], ['source', 'Sources', 6]
+    ['entity', 'Entries', 8], ['claim', 'Notes', 10], ['guide', 'Guides', 5], ['checklist', 'Checklists', 4],
+    ['dispute', 'Disputes', 3], ['source', 'Sources', 6]
   ];
   var PAGE = 40;
+  // Where a reader can tell us what the Almanac lacks. The query is not put
+  // in the address: it is the reader's to share or not.
+  var ASK_ISSUE = 'https://github.com/samurairacy/vice-city-almanac/issues/new/choose';
+
+  // One search per address: the live box, the status line and the results
+  // all ask for the same query, so it is answered once.
+  var lastRun = { q: null, r: null };
+  function runQuery(q) {
+    if (lastRun.q === q && lastRun.r) return lastRun.r;
+    var s = store();
+    var r = typeof s.query === 'function' ? s.query(q)
+      : { q: q, terms: [], hits: s.search(q), total: 0, mode: 'all', missing: [], corrected: [], ignored: [] };
+    lastRun = { q: q, r: r };
+    return r;
+  }
+
+  // What the reader may see of one hit: the object and whether it is open.
+  function hitView(h) {
+    var s = store(), v = vis();
+    var o, r;
+    if (h.kind === 'claim') {
+      o = s.claim(h.key); if (!o) return null;
+      r = v.claim(o);
+      return { obj: o, open: !!r.open, partial: !r.open && !!r.action };
+    }
+    if (h.kind === 'entity') { o = s.entity(h.key); return o ? { obj: o, open: !!v.entity(o).open } : null; }
+    if (h.kind === 'guide') { o = s.guide(h.key); return o ? { obj: o, open: !!v.item({ spoiler: o.spoiler || 0 }).open } : null; }
+    if (h.kind === 'checklist') {
+      o = s.checklist ? s.checklist(h.key) : null;
+      return o ? { obj: o, open: !!v.item({ spoiler: o.spoiler || 0 }).open } : null;
+    }
+    if (h.kind === 'source') { o = s.source(h.key); return o ? { obj: o, open: !!v.source(o).open } : null; }
+    if (h.kind === 'dispute') {
+      o = s.dispute(h.key); if (!o) return null;
+      return { obj: o, open: (o.claims || []).some(function (k) { var c = s.claim(k); return c && v.claim(c).open; }) };
+    }
+    return null;
+  }
+
+  // Words of names the reader is not shown, for checking a spelling fix.
+  function veiledWords() {
+    var set = Object.create(null);
+    (vis().veiledNames ? vis().veiledNames() : []).forEach(function (n) {
+      // Folded as the search folds words: accents off, apostrophes closed up.
+      var t = String(n).toLowerCase();
+      if (t.normalize) t = t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+      t.replace(/['\u2019]/g, '').split(/[^a-z0-9]+/).forEach(function (w) { if (w) set[w] = true; });
+      t.split(/[^a-z0-9]+/).forEach(function (w) { if (w) set[w] = true; });
+    });
+    return set;
+  }
 
   function searchGroup(kind, keys, q, query, single) {
     return openly('search:' + kind, function () { return searchGroupRaw(kind, keys, q, query, single); });
@@ -1223,32 +1280,113 @@
       var ds = keys.map(s.dispute).filter(Boolean);
       body = ds.slice(0, n).map(function (d) { return u.disputeBlock(d); }).join('');
       if (single) more = moreControl(ds.length - n, 'n', n + PAGE, PAGE, ['more dispute', 'more disputes']);
-    } else if (kind === 'guide') {
-      // No vis rule exists for guides; a guide is graded like a checklist row.
+    } else if (kind === 'guide' || kind === 'checklist') {
+      // No vis rule exists for guides or checklists; each is graded as an item.
       var gheld = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
       var gopen = [];
-      keys.map(s.guide).filter(Boolean).forEach(function (g) {
+      keys.map(kind === 'guide' ? s.guide : s.checklist).filter(Boolean).forEach(function (g) {
         var v = vis().item({ spoiler: g.spoiler || 0 }, { scope: scope });
         if (v.open) gopen.push(g); else { gheld.total++; gheld[v.reason || 'spoiler']++; gheld.items.push(g); }
       });
       body = gopen.slice(0, n).map(function (g) {
-        return u.guideRow(g);
+        return kind === 'guide' ? u.guideRow(g) : u.checklistRow(g);
       }).join('') + u.veil(gheld, scope);
+      if (single) more = moreControl(gopen.length - n, 'n', n + PAGE, PAGE, kind === 'guide' ? ['more guide', 'more guides'] : ['more checklist', 'more checklists']);
     }
     return section(head + '<div class="stack">' + body + '</div>' + more);
+  }
+
+  // The best answer the reader can see, shown in full above the lists.
+  function bestMatch(best, shownHits, r) {
+    var u = ui(), s = store();
+    if (!best) return { html: '', used: {} };
+    var used = {};
+    used[best.h.kind + ' ' + best.h.key] = true;
+    var full = best.h.matched && r.terms.length ? best.h.matched.length === r.terms.length : true;
+    var body = '';
+    if (best.h.kind === 'claim') {
+      body = u.claimCard(best.obj, { showEntities: true, scope: 'search:best' });
+    } else if (best.h.kind === 'entity') {
+      body = u.entityCard(best.obj, { scope: 'search:best' });
+      // Notes about this entry that also answer the question, up to three.
+      var about = shownHits.filter(function (x) {
+        return x.h.kind === 'claim' && x.open && (x.obj.entities || []).indexOf(best.obj.key) >= 0;
+      }).slice(0, 3);
+      if (about.length) {
+        about.forEach(function (x) { used['claim ' + x.h.key] = true; });
+        body += u.claimList(about.map(function (x) { return x.obj; }), { scope: 'search:best', sort: 'none', compact: true });
+      }
+    } else if (best.h.kind === 'guide') {
+      body = u.guideRow(best.obj);
+    } else if (best.h.kind === 'checklist') {
+      body = u.checklistRow(best.obj);
+    } else {
+      return { html: '', used: {} };
+    }
+    var head = u.sectionHead(full ? 'Best match' : 'Closest match', { kicker: 'Answer' });
+    return { html: '<section class="stack search-best">' + head + '<div class="stack">' + body + '</div></section>', used: used };
+  }
+
+  // Remarks above the results: what was searched for, a corrected spelling,
+  // words nothing visible mentions. All from shown results only.
+  function searchRemarks(r, shownHits) {
+    var u = ui();
+    var terms = r.terms || [];
+    if (!terms.length) return '';
+    var lines = [];
+    var seenTerm = {};
+    shownHits.forEach(function (x) { (x.h.matched || []).forEach(function (ti) { seenTerm[ti] = true; }); });
+
+    // A spelling fix is named only when a shown result rests on it and the
+    // word used is not part of any name held back from this reader.
+    var hidden = null;
+    var fixes = [];
+    terms.forEach(function (t, ti) {
+      if (!t.typo) return;
+      var rests = shownHits.some(function (x) { return x.h.via && x.h.via[ti] === 'typo'; });
+      if (!rests) return;
+      hidden = hidden || veiledWords();
+      var parts = String(t.typo).toLowerCase().split(/[^a-z0-9]+/);
+      if (parts.some(function (w) { return hidden[w]; })) return;
+      fixes.push({ typed: t.word, used: t.typo });
+    });
+    if (fixes.length) {
+      lines.push('<p class="search-fix">' + typed(function () {
+        return 'Showing results for ' + fixes.map(function (f) { return '<b>' + esc(f.used) + '</b>'; }).join(', ') +
+          ' <span class="muted">(you typed ' + fixes.map(function (f) { return '“' + esc(f.typed) + '”'; }).join(', ') + ')</span>';
+      }) + '</p>');
+    }
+
+    var absent = terms.filter(function (t, ti) { return !seenTerm[ti]; }).map(function (t) { return t.word; });
+    var anyFull = shownHits.some(function (x) { return (x.h.matched || []).length === terms.length; });
+    if (shownHits.length && terms.length > 1 && !anyFull) {
+      lines.push('<p class="search-note">' + typed(function () {
+        return 'No single entry you can see matches every word, so these come closest.' +
+          (absent.length ? ' Nothing you can see mentions ' + absent.map(function (w) { return '“' + esc(w) + '”'; }).join(' or ') + '.' : '');
+      }) + '</p>');
+    }
+
+    if (r.ignored && r.ignored.length && terms.length) {
+      lines.push('<p class="search-terms muted">' + typed(function () {
+        return 'Searched for ' + terms.map(function (t) { return '<span class="search-word">' + esc(t.word) + '</span>'; }).join(' ') +
+          '<span class="sr-only">; common words were left out</span>';
+      }) + '</p>');
+    }
+    return lines.length ? '<div class="search-remarks stack">' + lines.join('') + '</div>' : '';
   }
 
   function searchResults(q, query) {
     var u = ui(), s = store();
     var tag = query.tag || null;
     var kind = query.kind && SEARCH_KINDS.some(function (k) { return k[0] === query.kind; }) ? query.kind : null;
-    var by = { entity: [], claim: [], dispute: [], guide: [], source: [] };
-    s.search(q).forEach(function (h) { if (by[h.kind]) by[h.kind].push(h.key); });
+    var r = runQuery(q);
+    var hits = r.hits || [];
     if (tag) {
-      by.claim = by.claim.filter(function (k) { var c = s.claim(k); return c && c.tags.indexOf(tag) >= 0; });
+      hits = hits.filter(function (h) {
+        if (h.kind !== 'claim') return false;
+        var c = s.claim(h.key); return c && c.tags.indexOf(tag) >= 0;
+      });
     }
-    var total = 0;
-    SEARCH_KINDS.forEach(function (k) { total += by[k[0]].length; });
 
     var out = '';
     var tagObj = tag ? s.tag(tag) : null;
@@ -1259,22 +1397,62 @@
     var exact = !tag ? s.tag(String(q).trim().toLowerCase().replace(/\s+/g, '-')) : null;
     if (exact) out += '<p>' + link(href('tag', exact.key), 'Every note tagged #' + esc(exact.label) + ' (' + fmt(exact.count) + ')') + '</p>';
 
-    if (!total) {
-      return out + u.empty('none', 'Nothing matches “' + q + '”' + (tag ? ' among notes with that tag' : '') + '. Try fewer or shorter words.',
-        { action: { label: 'Browse instead', href: href('page', 'browse') } });
+    if (!hits.length) {
+      var gone = !(r.terms || []).length;
+      return out + u.empty('gap', gone
+        ? 'Those are all very common words. Name a thing in the game: a mission, a place, a setting.'
+        : 'The Almanac has nothing documented on “' + q + '” yet' + (tag ? ' among notes with that tag' : '') + '.',
+        { action: u.btn('Browse instead', { href: href('page', 'browse'), kind: 'ghost', icon: 'browse' }) +
+          (gone ? '' : u.btn('Tell us it is missing', { href: ASK_ISSUE, kind: 'ghost', icon: 'gap' })) });
     }
+
+    // Visibility, once per hit, in rank order.
+    var views = [];
+    hits.forEach(function (h) { var v = hitView(h); if (v) views.push({ h: h, obj: v.obj, open: v.open, partial: v.partial }); });
+    var shownHits = views.filter(function (x) { return x.open || x.partial; });
+
+    var by = {};
+    SEARCH_KINDS.forEach(function (k) { by[k[0]] = []; });
+    var total = 0;
+    views.forEach(function (x) { if (by[x.h.kind]) { by[x.h.kind].push(x.h.key); total++; } });
 
     var tabItems = [{ key: 'all', label: 'All', count: total, href: href('search', q, { tag: tag }) }];
     SEARCH_KINDS.forEach(function (k) {
       if (by[k[0]].length) tabItems.push({ key: k[0], label: k[1], count: by[k[0]].length, href: href('search', q, { tag: tag, kind: k[0] }) });
     });
+
+    out += searchRemarks(r, shownHits);
+
+    if (!shownHits.length) {
+      out += u.empty('held', 'Everything that matches is held back by your settings. Each group below says why.',
+        { action: { label: 'Change what I see', href: href('page', 'me'), kind: 'ghost' } });
+    }
+
     out += u.tabs(tabItems, kind || 'all');
 
-    var kinds = kind ? [kind] : SEARCH_KINDS.map(function (k) { return k[0]; });
-    out += kinds.filter(function (k) { return by[k].length; }).map(function (k) {
-      return searchGroup(k, by[k], q, query, !!kind);
-    }).join('');
-    if (kind && !by[kind].length) out += u.empty('none', 'None of that kind match.');
+    if (kind) {
+      if (!by[kind].length) return out + u.empty('none', 'None of that kind match.');
+      return out + searchGroup(kind, by[kind], q, query, true);
+    }
+
+    // Answer first: the strongest open hit, then the groups, ordered by
+    // where their first visible result ranks.
+    var lead = shownHits.filter(function (x) { return x.open && x.h.kind !== 'source' && x.h.kind !== 'dispute'; })[0] || null;
+    var best = bestMatch(lead, shownHits, r);
+    out += best.html;
+
+    var firstShown = {};
+    views.forEach(function (x, i) { if ((x.open || x.partial) && firstShown[x.h.kind] === undefined) firstShown[x.h.kind] = i; });
+    var order = SEARCH_KINDS.map(function (k) { return k[0]; }).filter(function (k) {
+      by[k] = by[k].filter(function (key) { return !best.used[k + ' ' + key]; });
+      return by[k].length;
+    });
+    order.sort(function (a, b) {
+      var fa = firstShown[a] === undefined ? 1e9 : firstShown[a];
+      var fb = firstShown[b] === undefined ? 1e9 : firstShown[b];
+      return fa - fb;
+    });
+    out += order.map(function (k) { return searchGroup(k, by[k], q, query, false); }).join('');
     return out;
   }
 
@@ -1309,8 +1487,8 @@
 
   function statusText(q, query) {
     if (!q) return '';
-    var n = store().search(q).length;
-    return n ? plural(n, 'result') + ' for ' + q : 'No results for ' + q;
+    var n = (runQuery(q).hits || []).length;
+    return n ? plural(n, 'result') + ' for ' + q : 'Nothing documented yet for ' + q;
   }
 
   function searchPage(params, query) {
@@ -1324,7 +1502,7 @@
       });
     }) + '</form>';
     var title = q ? 'Search: ' + q : query.tag ? 'Tag: #' + query.tag : 'Search';
-    var html = u.pageHead('Search', { kicker: 'Find', lede: 'Notes, entries, disputes and sources. Anything held back by your settings is counted, not shown.' }) +
+    var html = u.pageHead('Search', { kicker: 'Find', lede: 'Ask the way you would ask a friend. Anything held back by your settings is counted, not shown.' }) +
       form + '<p id="ref-status" class="sr-only" aria-live="polite">' + esc(statusText(q, query)) + '</p>' +
       '<div id="ref-results" class="stack">' + resultsFor(q, query) + '</div>';
     return {

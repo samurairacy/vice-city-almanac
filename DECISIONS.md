@@ -644,3 +644,33 @@ the design was drawn for.
 Android device the system stand-ins were the weakest part of it. The cost is
 twelve files (about 520 KB in the repository); a first visit fetches the six
 Latin ones (about 300 KB), once, from the same host as everything else.
+
+## D-040 · 2026-12-06 · Testing by questions: the Almanac is judged by whether readers get answers
+
+**Decision.** The owner asked the published site one ordinary question (the
+key valuables in a named robbery venue) and it failed four ways at once:
+natural wording found nothing, the one note that answers it was held back
+from a reader already past it, the venue had no entry, and the note itself
+was a single-source one-liner. The gate had tested rendering, spoiler leaks
+and layout, never the thing the Almanac is for. From now on it is tested by
+questions, and the work is done by named agents the owner can open.
+
+| Part | Ruling |
+| :-- | :-- |
+| What counts as a failure | Seven categories, used in every report: retrieval, linkage, visibility, coverage, answer quality, presentation, wrong. A category that recurs gets a systemic fix (search, a build rule, the schema, a research run), never a hand-patched row |
+| The test | A bank of 450+ questions written blind to the data, across ten reader types and several positions in the story, each with variants in the reader's own words. A harness runs them through the real search and the real visibility rule |
+| The targets | Held answers shown in the first three results: 95% on the main wording, 85% on every variant. Wrongly withheld: zero. Bank answerable at all: 80% after this effort. Answers that are direct, specific, sourced and dated: 90%. An independent re-read of a sample against its sources: nothing unsupported |
+| The loop | Diagnose, fix by category, re-run the whole bank, let the failure counts choose the next round. Publish when the targets hold on two consecutive runs |
+| Permanence | The question bank joins the gate with a pass-rate floor. Every knowledge run adds questions and may not lower the rate |
+| An honest miss | A search that finds nothing says the Almanac has nothing documented on that yet and offers a way to ask for it |
+| Agents | Each runs as its own session on Opus 5.5 at high effort, owns named files only, and reports to the overseer. The overseer keeps the data, the schema, the build, git, this log and the Reddit relay. Wave 1: reader panel, search engineer, link and grade auditor, coverage cartographer, robberies researcher, walkthrough tester |
+
+**Options.** (a) Fix the one question. (b) Fix search alone. (c) Treat the
+question as a sample of a class and build the test that would have caught it.
+(c): the same four faults will be hiding behind hundreds of other questions.
+
+**Why.** The owner's first brief asked for a companion for every kind of
+player. A companion is measured by answers, and nothing in the first build
+measured answers. The earlier sub-agents also ran inside the overseer's
+session, where the owner could not see or steer them; these do not.
+

@@ -1970,7 +1970,7 @@
     "entities": [
       "system:busted-and-wasted",
       "app:buckme",
-      "term:stash-bag"
+      "gear:stash-bag"
     ],
     "sources": [
       {
@@ -2566,7 +2566,7 @@
       "stash-bag"
     ],
     "entities": [
-      "term:stash-bag",
+      "gear:stash-bag",
       "term:marked-bills",
       "patch:title-update-930-087-001"
     ],
@@ -2615,7 +2615,7 @@
       "fence"
     ],
     "entities": [
-      "term:stash-bag",
+      "gear:stash-bag",
       "patch:launch-update-01-002-002"
     ],
     "sources": [
@@ -2992,7 +2992,7 @@
       "stash-bag"
     ],
     "entities": [
-      "term:stash-bag"
+      "gear:stash-bag"
     ],
     "sources": [
       {
@@ -3027,7 +3027,7 @@
       "controls"
     ],
     "entities": [
-      "term:stash-bag"
+      "gear:stash-bag"
     ],
     "sources": [
       {
@@ -3074,7 +3074,7 @@
       "fence"
     ],
     "entities": [
-      "term:stash-bag",
+      "gear:stash-bag",
       "term:fence"
     ],
     "sources": [
@@ -3110,7 +3110,7 @@
       "vehicle"
     ],
     "entities": [
-      "term:stash-bag"
+      "gear:stash-bag"
     ],
     "sources": [
       {
@@ -3153,7 +3153,7 @@
     ],
     "entities": [
       "term:fence",
-      "term:stash-bag"
+      "gear:stash-bag"
     ],
     "sources": [
       {
@@ -3623,7 +3623,7 @@
     ],
     "entities": [
       "activity:bank-robbery",
-      "activity:payday-loans-robbery",
+      "activity:payday-loans",
       "mission:credit-check",
       "mission:thats-where-the-money-is"
     ],
@@ -3772,7 +3772,7 @@
     ],
     "entities": [
       "activity:bank-robbery",
-      "term:stash-bag"
+      "gear:stash-bag"
     ],
     "sources": [
       {
@@ -3856,7 +3856,7 @@
     ],
     "entities": [
       "character:yasmani",
-      "activity:payday-loans-robbery"
+      "activity:payday-loans"
     ],
     "sources": [
       {
@@ -4496,7 +4496,7 @@
       "money"
     ],
     "entities": [
-      "activity:randys-wish-list",
+      "activity:randy-wish-list",
       "character:randy"
     ],
     "sources": [
@@ -4672,10 +4672,10 @@
   },
   {
     "id": "law-crime.gang-raidable-operation-counts",
-    "text": "Known raidable operations per gang: Kolt & Associates 5, Kingfishers 3, Guardia Brothers 3, M7 2, La Polilla Negra 2 (both in Watson Bay).",
+    "text": "39 Illegal Operations count: Kingfishers 3, Kolt & Associates 5, M7 2, La Polilla Negra 2, Final Chapter 4, San4San 5, PTT Youngin$ 2, Guardia Brothers 3, and 13 run by other criminals.",
     "detail": "GTABase pages for San4San, PTT Youngin$ and Final Chapter MC did not load, so their counts are unknown.",
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": null,
     "chapter_to": null,
@@ -4694,7 +4694,11 @@
       "faction:the-guardia-brothers",
       "faction:m7",
       "faction:la-polilla-negra",
-      "activity:illegal-operation-raid"
+      "activity:illegal-operation-raid",
+      "faction:final-chapter-mc",
+      "faction:san4san",
+      "faction:ptt-youngins",
+      "system:completion-checklist"
     ],
     "sources": [
       {
@@ -4726,9 +4730,33 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Per-gang counts, 39."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same counts."
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-all-illegal-operations",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
-    "first_seen": null,
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": null,
@@ -4877,6 +4905,5041 @@
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.illegal-ops-hover-and-icons",
+    "text": "An Illegal Operation shows a yellow icon once you enter its area; unvisited ones read Robbery Opportunity, and hovering the icon shows the key valuable count, security level and estimated take.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.illegal-ops-all-key-valuables",
+    "text": "An Illegal Operation only counts as done when every key valuable is taken; a message confirms it. Taking the safe alone is not enough.",
+    "detail": "Key valuables are usually a unique weapon variant, a luxury watch, a named car and one or more safes. Drugs and loose cash are extra loot, not key valuables. Progress > Gangs tracks each gang.",
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid",
+      "system:completion-checklist",
+      "trophy:pest-control"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-watson-bay-safehouse-walkthrough-safe-code-vf-g1-and-kamacho/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.illegal-ops-respawn",
+    "text": "Illegal Operations (gang hideouts) respawn: a finished site greys out and returns after a cooldown no guide times. Valuables missed on one visit still count later, and KeenGamer says the take grows as the story advances.",
+    "detail": "KeenGamer shows a 'gang temporarily disbanded' state before the site regroups. games.gg calls the wait long. Kingpin Bowling returns in Chapter 3 after a few in-game weeks (PowerPyx).",
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "respawn"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.illegal-ops-safe-opening",
+    "text": "Safes without a keypad open with Break Open (rotate the right stick). Keypad safes need the code; a Sticky Bomb also opens most, loudly, and can damage the contents.",
+    "detail": "KeenGamer: the Snap Gun cannot stand in for a code on reinforced keypad safes. Dexerto: explosives open any safe.",
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid"
+    ],
+    "sources": [
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.break-open-safe-list",
+    "text": "VICE lists no-code safes at June Warehouse, the Stash House, Backroom Weed, Exotic Animals, Slator Towing, Sound4Sound, Hog Stars, Irons, Industrial Weed, Manatee, Parlor, Vespucci (two), Cigar Import and the Illegal Goods Store.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:june-warehouse",
+      "location:kolt-stash-house",
+      "location:backroom-weed-front",
+      "location:exotic-animals-front",
+      "location:slator-towing",
+      "location:sound4sound-studio",
+      "location:hog-stars-garage",
+      "location:irons-building-supply",
+      "location:industrial-weed-grow",
+      "location:manatee-motel",
+      "location:parlor-apartments",
+      "location:vespucci-mansion",
+      "location:cigar-import-front",
+      "location:illegal-goods-store"
+    ],
+    "sources": [
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.illegal-ops-loot-lost-on-death",
+    "text": "Loot you are carrying from a robbery is lost if you die or are arrested before you sell it.",
+    "detail": null,
+    "kind": "warning",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid"
+    ],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.illegal-ops-count-forty-with-store",
+    "text": "Indexes that say 40 Illegal Operations include the Ultimate Edition Illegal Goods Store; the 39 others are what 100% and Pest Control need.",
+    "detail": "PowerPyx and NoobFeed list 39 plus the store; Insider Gaming and Dexerto list 40 with the store included.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid",
+      "location:illegal-goods-store",
+      "trophy:pest-control",
+      "system:completion-checklist"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-all-illegal-operations",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.safe-codes-fixed-per-game",
+    "text": "Gang hideout safe codes are the same in every game, so published codes work; Avery Pawn and Carter Mining are exceptions and Chatfield and Palmer may differ.",
+    "detail": "Every code list read (KeenGamer x2, VGC, Dexerto, IBTimes, VICE, Beebom) gives the same codes for the same sites; Kingpin's 0300 is universal.",
+    "kind": "mechanic",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.hideout-safe-codes-fixed",
+    "impact": 2
+  },
+  {
+    "id": "law-crime.safe-codes-randomised-per-game",
+    "text": "KeenGamer's Pest Control guide says hideout safe codes are randomised each game and must be found on site or on a downed guard.",
+    "detail": "A GTA BOOM loot page dated before release says the same; it is not used as evidence.",
+    "kind": "mechanic",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.hideout-safe-codes-fixed",
+    "impact": 2
+  },
+  {
+    "id": "law-crime.kingpin-bowling-location",
+    "text": "Kingpin Bowling is in south Port Gellhorn, behind Moses' garage and just south of the Pawn & Gun Ammu-Nation.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kingpin-bowling",
+      "location:moses-garage",
+      "location:pawn-and-gun-port-gellhorn"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-kingpin-bowling-alley-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kingpin-bowling-unlock",
+    "text": "Hit Kingpin Bowling is an optional Chapter 2 job from Lucia, marked after Coffee Break; Jason or Lucia can do it, and games.gg says the alley can be robbed before the job is given.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kingpin-bowling",
+      "mission:hit-kingpin-bowling",
+      "mission:coffee-break",
+      "character:lucia-caminos"
+    ],
+    "sources": [
+      {
+        "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-kingpin-bowling-alley-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kingpin-bowling-safe-code",
+    "text": "The Kingpin Bowling office safe code is 0300. The safe is in the small north-east office: go through Staff Only, then Storage, then Office.",
+    "detail": "Beebom describes the safe as on the south side; IBTimes as the back office near the pins. A notepad in front of the safe points to Brooks Boatworks.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kingpin-bowling",
+      "mission:hit-kingpin-bowling"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://beebom.com/gta-6-kingpin-bowling-alley-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.kingpin-bowling-code-clue",
+    "text": "The 0300 code is on the wall map upstairs in the Brooks Boatworks workers' building, which also gives the Brooks and La Cascara codes.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kingpin-bowling",
+      "location:brooks-boatworks",
+      "location:la-cascara-motel"
+    ],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-kingpin-bowling-alley-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://beebom.com/gta-6-kingpin-bowling-alley-safe-code/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Places the clue at the first watchtower, not the upstairs office."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kingpin-bowling-gutterball",
+    "text": "The Gutterball Moreland 850 is in a weapon case on the pool table in the north-east corner of Kingpin Bowling, through the door right of the ladder.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kingpin-bowling",
+      "weapon:gutterball-moreland-850"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-kingpin-bowling-alley-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kingpin-bowling-orca-watch",
+    "text": "The Crowex Octane Orca watch lies on a small table in an office by the lanes, on the south-east side of Kingpin Bowling.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kingpin-bowling",
+      "collectible:crowex-octane-orca"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-kingpin-bowling-alley-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kingpin-bowling-escape",
+    "text": "Leaving Kingpin Bowling with the loot brings a two-star wanted level; Let's Go Bowling unlocks shortly after you get away with all three valuables.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kingpin-bowling",
+      "trophy:lets-go-bowling"
+    ],
+    "sources": [
+      {
+        "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kingpin-bowling-not-missable",
+    "text": "Kingpin Bowling is not missable: its icon returns in Chapter 3 after a few in-game weeks, and valuables taken on an earlier visit still count.",
+    "detail": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kingpin-bowling",
+      "trophy:lets-go-bowling"
+    ],
+    "sources": [
+      {
+        "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.kingpin-bowling-safe-cash",
+    "text": "The Kingpin Bowling safe holds a few thousand dollars: games.gg found about $3,400 and Beebom $3,000 to $7,000.",
+    "detail": "Insider Gaming's map estimate for the whole site is $21,100 to $29,500, which includes the items. Pill bags on the centre tables sell to Dunk.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kingpin-bowling"
+    ],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://beebom.com/gta-6-kingpin-bowling-alley-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.brooks-boatworks-location",
+    "text": "Brooks Boatworks is on the north Port Gellhorn waterfront, just north of the Pay 'n' Spray. The gates are locked; get in through a break in the fence.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:brooks-boatworks"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/brooks-boatworks-key-assets/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.brooks-boatworks-safe-code",
+    "text": "The Brooks Boatworks keypad safe code is 6823. It is on the upstairs wall map (hold L2/LT to read it), and the notebook in the Stash House safe gives it too.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:brooks-boatworks",
+      "location:kolt-stash-house"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.brooks-boatworks-three-valuables",
+    "text": "Dexerto counts three key valuables at Brooks Boatworks: the Clunker 556, the main warehouse safe (6823) and the Vapid Smuggler Caracara. The green building's safe is extra loot.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:brooks-boatworks",
+      "weapon:clunker-556",
+      "vehicle:vapid-smuggler-caracara"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/brooks-boatworks-key-assets/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": null,
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.brooks-boatworks-valuable-count",
+    "impact": 1
+  },
+  {
+    "id": "law-crime.brooks-boatworks-four-valuables",
+    "text": "KeenGamer counts four key valuables at Brooks Boatworks: the Clunker 556, the keypad safe (6823), a second no-code safe in a back office, and the Vapid Smuggler Caracara.",
+    "detail": "GTA BOOM also describes two safes at Brooks but does not say which count.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:brooks-boatworks",
+      "weapon:clunker-556",
+      "vehicle:vapid-smuggler-caracara"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-kolt-associates-illegal-businesses-guide-e882",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.brooks-boatworks-valuable-count",
+    "impact": 1
+  },
+  {
+    "id": "law-crime.brooks-boatworks-caracara-sit-in",
+    "text": "The Vapid Smuggler Caracara pickup at Brooks Boatworks only counts as a key valuable once you sit in it.",
+    "detail": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:brooks-boatworks",
+      "vehicle:vapid-smuggler-caracara"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/brooks-boatworks-key-assets/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.brooks-boatworks-clunker",
+    "text": "The Clunker 556 is in the raised office building at Brooks Boatworks, on the desk near the whiteboard.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:brooks-boatworks",
+      "weapon:clunker-556"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/brooks-boatworks-key-assets/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.brooks-boatworks-launcher",
+    "text": "An H-AT rocket launcher lies on a workbench on the upper level of the Brooks Boatworks main warehouse. It is not a key valuable.",
+    "detail": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:brooks-boatworks",
+      "weapon:haunser-h-at"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/brooks-boatworks-key-assets/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.la-cascara-valuables",
+    "text": "La Cascara Motel's key valuables are the top-floor safe (code 6969), the Scrapper VF5C in a weapon case in the next room, and the Vapid Firebug Dominator parked out front.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:la-cascara-motel",
+      "weapon:scrapper-vf5c",
+      "vehicle:vapid-firebug-dominator"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-la-cascara-motel-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-kolt-associates-illegal-businesses-guide-e882",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.la-cascara-location",
+    "text": "La Cascara Motel is on the west Port Gellhorn waterfront, just south of the bridge to Draper Island. The Brooks wall map or the June Warehouse notepad reveals it.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:la-cascara-motel",
+      "location:brooks-boatworks",
+      "location:june-warehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-la-cascara-motel-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.la-cascara-safe",
+    "text": "The La Cascara safe is in a barred room on the top floor, behind a mesh door past the blue barrels. The code is 6969.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:la-cascara-motel"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-la-cascara-motel-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-kolt-associates-illegal-businesses-guide-e882",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.la-cascara-firebug-locked",
+    "text": "The Vapid Firebug Dominator at La Cascara is locked: break a window and hotwire it, or use a Slim Jim.",
+    "detail": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:la-cascara-motel",
+      "vehicle:vapid-firebug-dominator"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.june-warehouse-valuables",
+    "text": "June Warehouse's key valuables are the Kolt & Associates Vatra on the garage back wall by the fridge, a no-code garage safe, and the Vapid Truth & Justice Caracara east of the garage.",
+    "detail": "KeenGamer's Port Gellhorn page leaves out the safe; VICE lists it as a no-code safe.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:june-warehouse",
+      "weapon:kolt-associates-vatra",
+      "vehicle:vapid-truth-and-justice-caracara"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.june-warehouse-location",
+    "text": "June Warehouse is in south Port Gellhorn just west of the Delights strip club, off US-9 and Glenwood Avenue. Enter by the gap in the fence left of the north-west gate.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:june-warehouse",
+      "location:delights-cabaret"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.stash-house-location",
+    "text": "The Kolt Stash House is a residential house in north Port Gellhorn, north-west of Wasteland Off-Road and a few streets east of Brooks Boatworks.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kolt-stash-house",
+      "location:wasteland-off-road",
+      "location:brooks-boatworks"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.stash-house-two-scenarios",
+    "text": "The Stash House can play out with police raiding it or with the gang at home. In the police version the Kolt & Associates 556 and drug bags do not appear, so come back after it resets.",
+    "detail": null,
+    "kind": "warning",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kolt-stash-house",
+      "weapon:kolt-associates-556"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.stash-house-loot",
+    "text": "Stash House loot: the Kolt & Associates 556 on the kitchen counter, a no-code safe before the kitchen (cash, pills and a notebook with the Brooks code), cash in a living-room vent, and drug bags.",
+    "detail": "KeenGamer's two pages disagree on the count: the Kolt page names two key valuables, the Port Gellhorn page four. Shoot the vent at the base of the living-room wall.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kolt-stash-house",
+      "weapon:kolt-associates-556"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/kolt-associates-556/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.backroom-weed-front-location",
+    "text": "The Backroom Weed Front is behind the Pearl House Hair Salon on the east edge of Port Gellhorn. Overhear the deal in the salon early in Chapter 2, then come back.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:backroom-weed-front"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/pearl-salon-backroom-weed-front-robbery-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.backroom-weed-front-loot",
+    "text": "The Backroom Weed Front holds weed and a no-code safe; Insider Gaming took about $900 in cash and $500 in contraband from it.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:backroom-weed-front"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/pearl-salon-backroom-weed-front-robbery-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.avery-pawn-safe-code",
+    "text": "The Avery Pawn safe code is different each game: threaten the staff behind the counter until Safe Code? appears, or read the green note above the office calendar.",
+    "detail": "Writers saw 6499 (PowerPyx) and 3156 (VGC).",
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:avery-pawn",
+      "mission:hit-avery-pawn"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/?p=372039",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.avery-pawn-keep-staff-alive",
+    "text": "Killing or knocking out the Avery Pawn staff before they give the safe code loses it.",
+    "detail": null,
+    "kind": "warning",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:avery-pawn",
+      "mission:hit-avery-pawn"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.avery-pawn-job",
+    "text": "Hit Avery Pawn is an optional Chapter 2 job from Lucia, marked after Coffee Break: smash the cases, open the back safe, lose two stars and fence the goods with Dunk.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:avery-pawn",
+      "mission:hit-avery-pawn",
+      "mission:coffee-break",
+      "character:lucia-caminos",
+      "character:dunk"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/?p=372039",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.avery-pawn-safe-position",
+    "text": "The Avery Pawn safe stands beside the desk in the back office through the staff-only door; the CCTV and alarm controls are in the same room.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:avery-pawn"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.avery-pawn-take",
+    "text": "Avery Pawn's map card shows a take of $1,000 to $10,000, and the job helps toward the $15,000 needed for Vice City.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:avery-pawn",
+      "mission:prepare-for-vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.exotic-animals-front-location",
+    "text": "The Exotic Animals Front is in the pet lot behind the Three Sheets liquor store in Key Lento; get in through the alley right of the store and a broken fence.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:exotic-animals-front"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-early-money-the-three-sheets-liquor-parrot-stash-555d",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/how-to-complete-strange-noises-in-gta-6-shirley-house-liquor-store-location-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.exotic-animals-front-parrot-stash",
+    "text": "At the Exotic Animals Front the parrot gives away cash in the vent behind the generator (about $1,000 to $1,400); a small safe inside adds about $900 to $1,000.",
+    "detail": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:exotic-animals-front"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-early-money-the-three-sheets-liquor-parrot-stash-555d",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/how-to-complete-strange-noises-in-gta-6-shirley-house-liquor-store-location-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.exotic-animals-front-timing",
+    "text": "The Exotic Animals Front is open in Chapter 1 free roam. Insider Gaming saw it appear a few hours after Shirley's rum errand; GTA BOOM says it can be done before.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:exotic-animals-front",
+      "mission:get-shirleys-rum"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/how-to-complete-strange-noises-in-gta-6-shirley-house-liquor-store-location-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-early-money-the-three-sheets-liquor-parrot-stash-555d",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.fishing-shacks-location",
+    "text": "The Fishing Shacks are Kingfishers stilt shacks in Wetman Bay, south Grassrivers, north-west of Key Lento; the Kingfishers W-22 rifle is in one of them.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:fishing-shacks",
+      "weapon:kingfishers-w-22"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.magicgameworld.com/?p=151737",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.sunrise-rv-park-location",
+    "text": "Sunrise RV Park is at the end of Bushwack Road, north of Cottonmouth Lake: the Kingfishers camp from Gone Fishing. It opens in Chapter 2.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:sunrise-rv-park",
+      "mission:gone-fishing"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-sunrise-rv-park-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-sunrise-rv-park-robbery-guide-dc70",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.sunrise-rv-park-code",
+    "text": "The Sunrise RV Park code 6769 is on a notepad in the central cabin with the park sign; it opens the keypad safe at the far end of the dock warehouse.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:sunrise-rv-park"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-sunrise-rv-park-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-sunrise-rv-park-robbery-guide-dc70",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.sunrise-rv-park-akulus",
+    "text": "The Kingfishers Akulus scoped revolver lies in a case on the bed in the middle trailer at Sunrise RV Park.",
+    "detail": "Insider Gaming's venue guide spells it Akula.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:sunrise-rv-park",
+      "weapon:kingfishers-akulus"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-sunrise-rv-park-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-sunrise-rv-park-robbery-guide-dc70",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.sunrise-rv-park-safes",
+    "text": "Sunrise RV Park has three safes besides the revolver: small ones in the central cabin and the middle trailer, and the keypad safe in the dock warehouse.",
+    "detail": "Map take $10,700 to $17,900 (GTA BOOM). Leave by boat from the dock.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:sunrise-rv-park"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-sunrise-rv-park-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-sunrise-rv-park-robbery-guide-dc70",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.manatee-motel-area",
+    "text": "Insider Gaming places Manatee Motel east of Pelican Valley in east Grassrivers; games.gg files it under Mariana County. Its safe needs no code.",
+    "detail": "Insider spells it Manatee Hotel.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:manatee-motel"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.nova-auto-is-m7-compound",
+    "text": "M7 Compound and Nova Auto Junkyard are the same Illegal Operation, in Hamlet east of Layin' Ink.",
+    "detail": "PowerPyx and NoobFeed list M7 Compound; Insider Gaming lists Nova Auto Junkyard in its place.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:nova-auto-junkyard",
+      "faction:m7"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.nova-auto-junkyard-code",
+    "text": "The Nova Auto Junkyard safe code 7777 is written on the wall facing the safe, in the room off the south-east garage near the yellow school bus.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:nova-auto-junkyard"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://beebom.com/gta-6-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.nova-auto-junkyard-valuables",
+    "text": "Nova Auto Junkyard's key valuables are the safe, the Marabunta Grande KZ-59 on the north side of the yard and the Albany Teniente Manana in the garage.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:nova-auto-junkyard",
+      "weapon:marabunta-grande-kz-59",
+      "vehicle:albany-teniente-manana"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.m7-weed-grow-valuables",
+    "text": "The M7 Weed Grow at Tallaloko holds the Marabunta Grande Type 9 in the right-hand office, a no-code safe under the desk fan, and the Albany Verdant Buccaneer out front.",
+    "detail": "Safe about $3,500 (GTA BOOM).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:m7-weed-grow",
+      "weapon:marabunta-grande-type-9",
+      "vehicle:albany-verdant-buccaneer"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-m7-weed-grow-robbery-2132",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.palmer-fishing-location",
+    "text": "Palmer Fishing Warehouse is at the south end of Bobcat Key, across a bridge from Watson Bay.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:palmer-fishing-warehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-palmer-fishing-warehouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-palmer-fishing-warehouse-robbery-52a9",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.palmer-fishing-valuables",
+    "text": "Palmer Fishing Warehouse has three key valuables upstairs: the La Polilla Negra KZ-59 by the windows, the Crowex Octane Elite watch between the sofas, and the corner safe.",
+    "detail": "Safe $3,000 to $3,700 in cash and cheques (Beebom).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:palmer-fishing-warehouse",
+      "weapon:la-polilla-negra-kz-59",
+      "collectible:crowex-octane-elite"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-palmer-fishing-warehouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-palmer-fishing-warehouse-robbery-52a9",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.palmer-fishing-code",
+    "text": "The Palmer safe code shows on the ground-floor computer. Most guides read 1886; KeenGamer allows 1887 and VICE warns it can differ, so check the screen.",
+    "detail": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:palmer-fishing-warehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-palmer-fishing-warehouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-palmer-fishing-warehouse-robbery-52a9",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.watson-bay-safehouse-valuables",
+    "text": "Watson Bay Safehouse has four key valuables: the La Polilla Negra VF-G1 off the kitchen, the safe under the microwave, the B&G Ark Royal Quantum watch by the monitors, and the Canis Black Moth Kamacho in the garage.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:watson-bay-safehouse",
+      "weapon:la-polilla-negra-vf-g1",
+      "collectible:bg-ark-royal-quantum",
+      "vehicle:canis-black-moth-kamacho"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-watson-bay-safehouse-walkthrough-safe-code-vf-g1-and-kamacho/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://beebom.com/gta-6-watson-bay-safehouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-watson-bay-safehouse-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.watson-bay-safehouse-code",
+    "text": "The Watson Bay Safehouse safe code is 1819, the last line of an email on a computer; KeenGamer puts it by the kitchen window, Beebom by the security monitors.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:watson-bay-safehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-watson-bay-safehouse-walkthrough-safe-code-vf-g1-and-kamacho/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://beebom.com/gta-6-watson-bay-safehouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-watson-bay-safehouse-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.watson-bay-safehouse-entry",
+    "text": "Get into Watson Bay Safehouse over the fence spikes where a blue tarp covers them, left of the gate.",
+    "detail": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:watson-bay-safehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-watson-bay-safehouse-walkthrough-safe-code-vf-g1-and-kamacho/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://beebom.com/gta-6-watson-bay-safehouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-watson-bay-safehouse-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.black-moth-kamacho-value",
+    "text": "The Black Moth Kamacho from Watson Bay has no tracker; Moses pays about $16,315 for it or registers it for $6,700.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "vehicle:canis-black-moth-kamacho",
+      "location:watson-bay-safehouse",
+      "character:moses"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-watson-bay-safehouse-walkthrough-safe-code-vf-g1-and-kamacho/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://beebom.com/gta-6-watson-bay-safehouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.farm-fix-location",
+    "text": "Farm Fix Meth Lab is north of Belville in Leonard County, east of Ambrosia.",
+    "detail": "IBTimes calls the spot McKittrick Farm.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:farm-fix-meth-lab"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-farm-fix-meth-lab-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-farm-fix-meth-lab-robbery-8e1f",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.farm-fix-code",
+    "text": "The Farm Fix code 2121 is on a notepad in the storage room; it opens the big safe in the upstairs office.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:farm-fix-meth-lab"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-farm-fix-meth-lab-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-farm-fix-meth-lab-robbery-8e1f",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.farm-fix-valuables",
+    "text": "Farm Fix's key valuables are the Throttler Verro shotgun upstairs, the office safe and the Western Searing Zombie Bobber in the garage.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:farm-fix-meth-lab",
+      "weapon:throttler-verro",
+      "vehicle:western-searing-zombie-bobber"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-farm-fix-meth-lab-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-farm-fix-meth-lab-robbery-8e1f",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.farm-fix-kyle-side-missions",
+    "text": "If Kyle's Chapter 2 side missions are done, Kyle clears the Farm Fix lab himself, which changes the visit.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 2,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:farm-fix-meth-lab",
+      "character:kyle-mckittrick"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-farm-fix-meth-lab-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.biker-hideout-unlock",
+    "text": "The Biker Hideout opens after Afternoon Delight, when Vicki mentions it: the clubhouse behind The Thirsty Wolf bar on the road from Ambrosia to Waning Sands.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:biker-hideout",
+      "location:the-thirsty-wolf",
+      "mission:afternoon-delight"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-biker-hideout-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-biker-hideout-safe-code-walkthrough-dab6",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.biker-hideout-code",
+    "text": "The Biker Hideout safe code is 1982, the founding year on the Final Chapter flag by the back exit.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:biker-hideout"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-biker-hideout-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-biker-hideout-safe-code-walkthrough-dab6",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.biker-hideout-valuables",
+    "text": "Biker Hideout key valuables: the Ride Free H&L .38 revolver under the Final Chapter flag, the tall safe, and the LCC Monarch Avarus chopper.",
+    "detail": "Map take $10,100 to $11,100 (GTA BOOM).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:biker-hideout",
+      "weapon:ride-free-hl-38",
+      "vehicle:lcc-monarch-avarus"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-biker-hideout-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-biker-hideout-safe-code-walkthrough-dab6",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.hog-stars-valuables",
+    "text": "Hog Stars Garage in Ambrosia holds the Final Chapter Shortstraw shotgun by the lounge sofas, a no-code office safe (about $5,000) and the Bravado Devil's Rope Gauntlet.",
+    "detail": "GTA BOOM: the Gauntlet has no tracker, sells for $19,665 or registers for $8,500. Roof entry by the dumpster at the rear.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:hog-stars-garage",
+      "weapon:final-chapter-shortstraw",
+      "vehicle:bravado-devils-rope-gauntlet"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-hog-stars-garage-robbery-1f9d",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.irons-valuables",
+    "text": "Irons Building Supply in Ambrosia holds the Final Chapter KVGA-12 shotgun and a no-code safe; six bikers stand on its roof.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:irons-building-supply",
+      "weapon:final-chapter-kvga-12"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.sound4sound-valuables",
+    "text": "Sound4Sound Studio in Stockyard holds the San4San K17 past reception, the Buckingham Bourbon Windsor, and a small no-code safe in the recording-booth room.",
+    "detail": "Insider Gaming: there is no big safe. Enter from the back.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:sound4sound-studio",
+      "weapon:san4san-k17",
+      "vehicle:buckingham-bourbon-windsor"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-sound4sound-studio-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.la-perle-trap-house-valuables",
+    "text": "La Perle Trap House has no safe: its key valuables are the Chromium W-10 on the bedroom bed and the Pegassi Charred Toros parked by the house.",
+    "detail": "GTA BOOM: the Toros has no tracker, sells for $20,195 or registers for $8,950.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:la-perle-trap-house",
+      "weapon:chromium-w-10",
+      "vehicle:pegassi-charred-toros"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-la-perle-trap-house-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-la-perle-trap-house-robbery-2c7d",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.illegal-sneaker-trade-code",
+    "text": "The Illegal Sneaker Trade starts at Drip Drops in La Perle: its back-room safe needs no code and holds a note with 4124, which opens the safe in Room 12 across the alley.",
+    "detail": "Room 12 is up the exterior stairs, third door from the right; the safe is by the stove behind a red curtain.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:illegal-sneaker-trade"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-illegal-sneaker-trade-drip-drops-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-illegal-sneaker-trade-robbery-64cb",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.janjaks-garage-code",
+    "text": "The JanJak's Garage safe code 4444 is on a note on the fridge; the tall safe stands by the office desk.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:janjaks-garage"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-janjaks-garage-robbery-guide-f2fb",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.janjaks-garage-valuables",
+    "text": "JanJak's Garage key valuables are the San4San KZ-59 by the TV, the safe and the Declasse Gin Tulip; driving off in the car does not collect the others.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:janjaks-garage",
+      "weapon:san4san-kz-59",
+      "vehicle:declasse-gin-tulip"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-janjaks-garage-robbery-guide-f2fb",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.parlor-apartments-valuables",
+    "text": "Parlor Apartments in Rockridge hold the San4San Gorse 425 in a gun case on the kitchen counter and a no-code safe by the lounge couch.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:parlor-apartments",
+      "weapon:san4san-gorse-425"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.southside-trap-house-valuable",
+    "text": "Southside Trap House, beside the Xero car wash, has one key valuable and no safe: the B&G Ark Royal Ashore watch on the kitchen counter.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:southside-trap-house",
+      "collectible:bg-ark-royal-ashore"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-southside-trap-house-robbery-d8dd",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kamar-devon-valuables",
+    "text": "Kamar Devon Community Center has no safe: take the PTT Youngin$ K17 from the kitchen counter and the Novak Laurent Argonaut watch by the monitors.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:kamar-devon-community-center",
+      "weapon:ptt-youngins-k17",
+      "collectible:novak-laurent-argonaut"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-kamar-devon-community-center-robbery-260f",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-kamar-devon-community-center-valuable-locations-77548",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.illegal-goods-store-loot",
+    "text": "The Ultimate Edition Illegal Goods Store holds the Eris Fresh DSG, the Maibatsu Tropical Manchez and a no-code safe.",
+    "detail": "Insider Gaming names the weapon and bike; VICE names the safe. No venue guide was readable.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:illegal-goods-store",
+      "weapon:eris-fresh-dsg",
+      "vehicle:maibatsu-tropical-manchez"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.guardia-sites-raul-job",
+    "text": "Saber Shipping Facility, Saber Shipping Yard and Casa Guardia are a Chapter 3 job Raul gives Jason and Lucia.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:saber-shipping-facility",
+      "location:saber-shipping-yard",
+      "location:casa-guardia",
+      "character:raul-bautista"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-saber-shipping-facility-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-saber-shipping-yard-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.saber-facility-code-and-map",
+    "text": "The Saber Shipping Facility safe code is 1122; a map in its upstairs office gives the codes for Saber Shipping Yard and Casa Guardia.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:saber-shipping-facility",
+      "location:saber-shipping-yard",
+      "location:casa-guardia"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-saber-shipping-facility-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.saber-facility-valuables",
+    "text": "Saber Shipping Facility key valuables: the upstairs-office safe, the Guardia Brothers VF5 SMG and the B&G Ark Royal Ashore watch on the table opposite the computer.",
+    "detail": "KeenGamer and GTA BOOM also put an Ark Royal Ashore at Southside Trap House; both sites may hold one.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:saber-shipping-facility",
+      "weapon:guardia-brothers-vf5",
+      "collectible:bg-ark-royal-ashore"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-saber-shipping-facility-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.saber-facility-lobby-map",
+    "text": "A map in the Saber Shipping Facility lobby reveals two robbery sites in Mariana County; Insider Gaming names Watson Bay Safehouse as one.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:saber-shipping-facility",
+      "location:watson-bay-safehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-saber-shipping-facility-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-watson-bay-safehouse-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.saber-yard-code",
+    "text": "The Saber Shipping Yard office safe code is 8046.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:saber-shipping-yard"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-saber-shipping-yard-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.saber-yard-valuables",
+    "text": "Saber Shipping Yard, across the water from Little Cuba, holds the office safe, the Guardian ES18 in a weapon case and the Dundreary Cherry Bomb Chino.",
+    "detail": "Insider Gaming: come in from the water.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:saber-shipping-yard",
+      "weapon:guardian-es18",
+      "vehicle:dundreary-cherry-bomb-chino"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-saber-shipping-yard-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.casa-guardia-code",
+    "text": "The Casa Guardia safe code is 1965, from the map at Saber Shipping Facility.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:casa-guardia",
+      "location:saber-shipping-facility"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-casa-guardia-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.casa-guardia-valuables",
+    "text": "Casa Guardia's key valuables are the safe, the Crowex Ambassador watch upstairs and the Guardia Brothers FRA rifle in the caged area; a Benefactor Nightlight Schafter is parked out back.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:casa-guardia",
+      "collectible:crowex-ambassador",
+      "weapon:guardia-brothers-fra",
+      "vehicle:benefactor-nightlight-schafter"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-casa-guardia-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.casa-guardia-safe-hatch",
+    "text": "Insider Gaming puts the Casa Guardia safe at the bottom of the hatch ladder; by day it may be open with a guard filling it.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:casa-guardia"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-casa-guardia-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.casa-guardia-safe-position",
+    "impact": 1
+  },
+  {
+    "id": "law-crime.casa-guardia-safe-cash-desk",
+    "text": "GTA BOOM puts the Casa Guardia safe behind the cash desk downstairs.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:casa-guardia"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.casa-guardia-safe-position",
+    "impact": 1
+  },
+  {
+    "id": "law-crime.casa-guardia-safe-top-office",
+    "text": "KeenGamer puts the Casa Guardia safe in the top-floor office by the Cuban flag.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:casa-guardia"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.casa-guardia-safe-position",
+    "impact": 1
+  },
+  {
+    "id": "law-crime.mill-station-valuables",
+    "text": "Mill Station Radar Base, north of Watson Bay, holds the Hostile Super400 shotgun, a safe off the gun room, and an Experimental Drug that raises maximum health.",
+    "detail": "GTA BOOM: the drug is on a cart by the reclining chair in a side room near the east exit.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:mill-station-radar-base",
+      "weapon:hostile-super400"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-mill-station-radar-base-robbery-67f4",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.industrial-weed-grow-valuables",
+    "text": "The Industrial Weed Grow, in north Mariana County south of Capri, holds the Chronic Vatra, a no-code dial safe (about $5,000) and the Vapid Cultivator Sandking.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:industrial-weed-grow",
+      "weapon:chronic-vatra",
+      "vehicle:vapid-cultivator-sandking"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-industrial-weed-grow-robbery-chronic-vatra-sandking-092d",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-02",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.slator-towing-valuables",
+    "text": "Slator Towing, in south-west Tequesta by the airport, holds the Imponte Bloodbath Phoenix in the shed opposite a decoy car and a small no-code safe.",
+    "detail": "Insider Gaming: Tyrone's Kitty Litter Labs leads you there. Enter by the west wall.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:slator-towing",
+      "vehicle:imponte-bloodbath-phoenix"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-slator-towing-inc-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.leonida-carrier-code",
+    "text": "The Leonida Carrier Warehouse safe code 9256 is in an email on the office laptop; get in by the roof hatch.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:leonida-carrier-warehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-leonida-carrier-warehouse-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.leonida-carrier-valuables",
+    "text": "Leonida Carrier Warehouse key valuables: the safe, the Crowex Octane Midas watch by the laptop, the GRX 556 in the red-door room and the Canis Gunrunner Kamacho.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:leonida-carrier-warehouse",
+      "collectible:crowex-octane-midas",
+      "weapon:grx-556",
+      "vehicle:canis-gunrunner-kamacho"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-leonida-carrier-warehouse-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.cigar-import-front-entry",
+    "text": "The Cigar Import Front is in the back of Palmis Liquor in La Perle: the rear keypad door takes 1426 (or a Snap Gun), and the safe needs no code.",
+    "detail": "GTA BOOM's safe paid $4,510; map take $4,700 to $5,700.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:cigar-import-front",
+      "gear:snap-gun"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-cigar-import-front-robbery-e921",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.chatfield-code",
+    "text": "The Chatfield Storage & Logistics safe code is in an email on a laptop in a yard container. Guides read 5800; KeenGamer warns it may vary.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:chatfield-storage-logistics"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-chatfield-storage-logistics-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.chatfield-valuables",
+    "text": "Chatfield key valuables: the upstairs-office safe, the Quarter Mile ES9 in the same office, and the Progen Purple Drank Emerus in a blue container by the crane.",
+    "detail": "Insider Gaming: a Coquette D10 is extra if Randy's mission comes after this site. KeenGamer: the Emerus can be registered with Moses.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:chatfield-storage-logistics",
+      "weapon:quarter-mile-es9",
+      "vehicle:progen-purple-drank-emerus"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/gta-6-chatfield-storage-logistics-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.ocean-beach-lab-valuables",
+    "text": "The Ocean Beach Lab is behind a beauty salon off Atlantic Avenue: the Zodiac Nipper .38 is on the workbench inside the ground-floor entrance and a no-code safe is upstairs.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:ocean-beach-lab",
+      "weapon:zodiac-nipper-38"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-ocean-beach-lab-robbery-guide-ba6f",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.vespucci-mansion-valuables",
+    "text": "Vespucci Mansion on Neptune Circle has four key valuables: two no-code armory safes upstairs (the second is easy to miss), the Kingpin Heathen on the armory wall, and the Progen Royal Ruby Emerus.",
+    "detail": "Open the front gate on foot. Two guards on the roof; the spiral staircase leads up.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:vespucci-mansion",
+      "weapon:kingpin-heathen",
+      "vehicle:progen-royal-ruby-emerus"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-royal-ruby-emerus-location-and-vespucci-mansion-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.royal-ruby-emerus-value",
+    "text": "The Royal Ruby Emerus has no tracker; it sells for about $30,000 or registers for $29,900, and Moses can register it from Chapter 2.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "vehicle:progen-royal-ruby-emerus",
+      "character:moses"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-royal-ruby-emerus-location-and-vespucci-mansion-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.gas-station-meth-front-valuable",
+    "text": "The Gas Station Meth Front is the 247 station in Emerald Springs. Its key valuable is the storage-room deposit box (about $4,400), which needs the Snap Gun.",
+    "detail": "xboxplay: an office deposit box ($1,300) and meth packs are extra.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:gas-station-meth-front",
+      "gear:snap-gun"
+    ],
+    "sources": [
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-247-gas-station-meth-front-walkthrough-loot-77729",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.walker-farm-valuable",
+    "text": "Walker Farm in Frogswater has a single key valuable, the safe by the computer screens (about $4,465); the mushrooms are not key valuables.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:walker-farm"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtaboom.com/gta-6-walker-farm-robbery-safe-mushroom-stash-215b",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.carter-mining-location",
+    "text": "Carter Mining Boathouse is on the Okchiloha Bay waterfront at Bonanza, at the northern tip of Lummox County.",
+    "detail": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:carter-mining-boathouse"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-carter-mining-boathouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-carter-mining-boathouse-robbery-65f9",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/illegal-operation-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.carter-mining-code-varies",
+    "text": "The Carter Mining Boathouse safe code differs between games: read it from the note on the drug-packing table. Guides saw 0886, 9842, 2020 and 2132.",
+    "detail": null,
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:carter-mining-boathouse"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-carter-mining-boathouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-carter-mining-boathouse-robbery-65f9",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.carter-mining-one-safe",
+    "text": "Beebom and GTA BOOM say the Carter Mining safe is the boathouse's only key valuable; Beebom took about $13,000 to $14,000 from it.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:carter-mining-boathouse"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-carter-mining-boathouse-safe-code/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-carter-mining-boathouse-robbery-65f9",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.carter-mining-safe-count",
+    "impact": 1
+  },
+  {
+    "id": "law-crime.carter-mining-two-safes",
+    "text": "VICE says Carter Mining Boathouse has two safes, the second's code on a green note in the basement stash room.",
+    "detail": null,
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations"
+    ],
+    "entities": [
+      "location:carter-mining-boathouse"
+    ],
+    "sources": [
+      {
+        "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": "dispute.carter-mining-safe-count",
     "impact": 1
   }
 ]

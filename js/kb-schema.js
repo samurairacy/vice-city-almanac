@@ -520,7 +520,7 @@ window.VCA_SCHEMA = [
 "INSERT INTO location_kind (code, label, sort_order) VALUES",
 "  ('shop', 'Shop', 1), ('gym', 'Gym', 2), ('safehouse', 'Safehouse', 3), ('range', 'Range', 4),",
 "  ('garage', 'Garage', 5), ('poi', 'Point of interest', 6), ('interior', 'Interior', 7),",
-"  ('service', 'Service', 8);",
+"  ('service', 'Service', 8), ('hideout', 'Robbery site', 9);",
 "",
 "CREATE TABLE gear_category (",
 "  code TEXT PRIMARY KEY CHECK (code NOT GLOB '*[^a-z0-9-]*' AND code <> ''),",

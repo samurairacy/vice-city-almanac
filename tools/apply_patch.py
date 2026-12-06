@@ -31,7 +31,10 @@ from migrate_v2 import CLAIM_ORDER, ENTITY_ORDER, LINK_ORDER, SOURCE_ORDER, dump
 from build import CLAIM_KEY_RE, DISPUTE_KEY_RE, ENTITY_KEY_RE, SLUG_RE, is_date, norm_url  # noqa: E402
 
 TOP_FIELDS = {"claims", "entities", "sources", "claim_sources", "new_entities", "new_claims", "new_sources",
-              "relations", "notes"}
+              "new_disputes", "checklists", "relations", "notes"}
+DISPUTE_FIELDS = {"key", "question", "settle_by", "opened_on"}
+CHECKLIST_EDIT_FIELDS = {"items", "why"}
+CHECKLIST_ITEM_SET_FIELDS = {"label", "note", "group"}
 CLAIM_EDIT_FIELDS = {"set", "audiences_add", "audiences_remove", "tags_add", "tags_remove",
                      "entities_add", "entities_remove", "why"}
 CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
@@ -39,7 +42,7 @@ CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chap
 SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher"}
 CLAIM_SOURCE_FIELDS = {"claim", "url", "stance", "access", "basis", "note"}
 NEEDS_WHY = {"text", "status", "spoiler"}
-ENTITY_EDIT_FIELDS = {"set", "attrs", "aliases_add", "why"}
+ENTITY_EDIT_FIELDS = {"set", "attrs", "aliases_add", "aliases_remove", "why"}
 ENTITY_SET_FIELDS = {"spoiler", "chapter", "summary", "name"}
 MISSABLE_FIELDS = {"cutoff", "available_after", "recovery", "recover_how", "claim", "stakes", "replaceable_by", "note"}
 RELATION_FIELDS = {"from", "relation", "to", "claim", "note"}
@@ -97,6 +100,13 @@ class Data:
         rd = DATA / "redirects.json"
         red = json.loads(rd.read_text(encoding="utf-8")) if rd.exists() else {}
         self.redirect = {r["old"]: r["new"] for k in ("entities", "claims") for r in red.get(k, [])}
+        dp = DATA / "disputes.json"
+        self.disputes_doc = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else []
+        self.disputes = self.disputes_doc["disputes"] if isinstance(self.disputes_doc, dict) else self.disputes_doc
+        self.checklists = {}
+        for cp in sorted((DATA / "checklists").glob("*.json")):
+            doc = json.loads(cp.read_text(encoding="utf-8"))
+            self.checklists[doc.get("key", cp.stem)] = (cp, doc)
         self.touched = Counter()       # file -> changes
 
     def domains(self, kind):
@@ -440,6 +450,86 @@ class Patcher:
                     e["aliases"].append(a)
             if json.dumps(e, sort_keys=True) != before:
                 self.mark("entities", stem)
+            gone = [a for a in ed.get("aliases_remove") or [] if isinstance(a, str)]
+            if gone:
+                if not ed.get("why"):
+                    self.err(wi, "aliases_remove needs a why")
+                    continue
+                held = {a for _, x in rows for a in x.get("aliases") or []}
+                for a in gone:
+                    if a not in held:
+                        self.err(wi, f"aliases_remove: {a!r} is not an alias of this entity")
+                for dstem, x in rows:
+                    kept = [a for a in x.get("aliases") or [] if a not in gone]
+                    if kept != (x.get("aliases") or []):
+                        x["aliases"] = kept
+                        self.mark("entities", dstem)
+
+    def new_disputes(self, rows, w):
+        have = {d.get("key") for d in self.d.disputes}
+        for i, r in enumerate(rows):
+            wi = f"{w} new_disputes[{i}]"
+            if not isinstance(r, dict) or not self.unknown(wi, r, DISPUTE_FIELDS):
+                continue
+            key = r.get("key")
+            if not isinstance(key, str) or not DISPUTE_KEY_RE.match(key):
+                self.err(wi, f"key {key!r} is not a dispute key (dispute.<slug>)")
+                continue
+            if not (isinstance(r.get("question"), str) and r["question"].strip().endswith("?")):
+                self.err(wi, "question must be a question")
+                continue
+            if not (isinstance(r.get("settle_by"), str) and r["settle_by"].strip()):
+                self.err(wi, "settle_by is required: what observation would settle it")
+                continue
+            if not is_date(r.get("opened_on")):
+                self.err(wi, "opened_on must be a date (YYYY-MM-DD)")
+                continue
+            if key in have:
+                same = next(d for d in self.d.disputes if d.get("key") == key)
+                if any(same.get(f) != r.get(f) for f in ("question", "settle_by")):
+                    self.err(wi, "this dispute already exists with a different question or settle_by")
+                continue
+            self.d.disputes.append({"key": key, "question": r["question"], "settle_by": r["settle_by"],
+                                    "opened_on": r["opened_on"], "resolved_on": None, "resolution": None,
+                                    "resolved_run": None})
+            have.add(key)
+            self.d.touched["data/disputes.json"] += 1
+
+    def checklist_edits(self, edits, w):
+        for key, ed in sorted(edits.items()):
+            wi = f"{w} checklists[{key}]"
+            if not isinstance(ed, dict) or not self.unknown(wi, ed, CHECKLIST_EDIT_FIELDS):
+                continue
+            if key not in self.d.checklists:
+                self.err(wi, "no such checklist")
+                continue
+            if not ed.get("why"):
+                self.err(wi, "a checklist edit needs a why")
+                continue
+            path, doc = self.d.checklists[key]
+            items = {it.get("key"): it for it in doc.get("items") or []}
+            for ikey, ie in sorted((ed.get("items") or {}).items()):
+                wj = f"{wi}.items[{ikey}]"
+                if ikey not in items:
+                    self.err(wj, "no such item")
+                    continue
+                if not isinstance(ie, dict) or not self.unknown(wj, ie, {"set"}):
+                    continue
+                sets = ie.get("set") or {}
+                if not self.unknown(wj + ".set", sets, CHECKLIST_ITEM_SET_FIELDS):
+                    continue
+                if any(v is not None and not isinstance(v, str) for v in sets.values()):
+                    self.err(wj, "label, note and group are text or null")
+                    continue
+                it = items[ikey]
+                before = json.dumps(it, sort_keys=True)
+                for f, v in sets.items():
+                    if v is None:
+                        it.pop(f, None)
+                    else:
+                        it[f] = v
+                if json.dumps(it, sort_keys=True) != before:
+                    self.d.touched["data/checklists/" + path.name] += 1
 
     def relations(self, rows, w):
         for i, r in enumerate(rows):
@@ -471,11 +561,13 @@ class Patcher:
         # new objects first, so edits and relations in the same patch can use them
         self.new_sources(patch.get("new_sources") or [], w)
         self.new_entities(patch.get("new_entities") or [], w)
+        self.new_disputes(patch.get("new_disputes") or [], w)
         self.new_claims(patch.get("new_claims") or [], w)
         self.source_edits(patch.get("sources") or {}, w)
         self.claim_edits(patch.get("claims") or {}, w)
         self.claim_source_links(patch.get("claim_sources") or [], w)
         self.entity_edits(patch.get("entities") or {}, w)
+        self.checklist_edits(patch.get("checklists") or {}, w)
         self.relations(patch.get("relations") or [], w)
         for n in patch.get("notes") or []:
             print(f"NOTE {w}: {n}")
@@ -495,6 +587,11 @@ def write(data):
         out[DATA / kind / f"{stem}.json"] = dump(rows)
     if "data/relations.json" in data.touched:
         out[DATA / "relations.json"] = dump(data.relations)
+    if "data/disputes.json" in data.touched:
+        out[DATA / "disputes.json"] = json.dumps(data.disputes_doc, indent=1, ensure_ascii=False) + chr(10)
+    for path, doc in data.checklists.values():
+        if "data/checklists/" + path.name in data.touched:
+            out[path] = dump(doc)
     written = []
     for path, text in out.items():
         if not path.exists() or path.read_text(encoding="utf-8") != text:

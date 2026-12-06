@@ -566,64 +566,612 @@
 
   /* ---------- search ---------- */
 
-  // A small in-memory index: one lower-cased haystack per document, with the
-  // heading text kept apart so that a hit in a name outranks a hit in a body.
-  var searchDocs = null;
+  // Readers ask in their own words ("what are all the key valuables inside
+  // the Port Gellhorn bowling alley?"); the data uses its own ("Kingpin
+  // Bowling", "robbery", "vehicle"). This engine closes the gap:
+  //
+  //  - one normaliser for data and query alike: case, accents, apostrophes,
+  //    hyphens, "$5,000" and "5k", British spellings;
+  //  - filler and question words are dropped; a light stemmer folds plurals
+  //    and -ing/-ed; a small table of plain-word synonyms; prefixes for
+  //    words cut short; edit distance for typos in longer words;
+  //  - every document is indexed by what a reader would search it by: a
+  //    claim by its text, detail, tags and the names, aliases and region of
+  //    the entries it is linked to; an entry by its names, summary, facts,
+  //    type-specific fields and the names of what it is related to;
+  //  - ranking: field weight × rarity of the word, scaled by how much of the
+  //    query a document covers; adjacent words and exact names count extra;
+  //    status and impact break ties; a question favours a note that answers
+  //    it over an entry that is merely named in it.
+  //
+  // Search knows nothing about spoilers. It returns every match; the page
+  // passes each one through VCA.vis exactly as before, and decides what it
+  // may say about the query (words not found, corrections) from the results
+  // the reader can see. Nothing here prints anything.
 
-  function norm(s) {
-    return String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9$%]+/g, ' ').trim();
+  function setOf(list) {
+    var o = Object.create(null);
+    list.split(/\s+/).forEach(function (w) { if (w) o[w] = true; });
+    return o;
   }
 
-  function buildSearch() {
-    var docs = [];
+  // Filler and question words. A query made only of these keeps them.
+  var STOP = setOf(
+    'a an the and or of in inside into on onto at to from for with by about as is are was were be been being am ' +
+    'do does did done doing i im ive id me my mine myself you your youre yours we our us it its itself this that ' +
+    'these those there theres here what whats which who whom whose where wheres when whens why how hows ' +
+    'can could should would will shall may might must have has had having get gets got getting all any some ' +
+    'every each just really please tell know find show list let way then than so if but not dont doesnt didnt ' +
+    'cant cannot wont isnt arent many much gtavi grand theft percent per cent also anyone someone ' +
+    'thing things else there wanna gonna ones ever actually exactly go going goes ' +
+    'them they theyre their theirs he him his she her hers');
+
+  // British and American spellings, folded to one.
+  var CANON = {
+    armour: 'armor', armoured: 'armored', jewellery: 'jewelry', jeweller: 'jeweler', jewellers: 'jewelers',
+    colour: 'color', colours: 'colors', favour: 'favor', favours: 'favors', honour: 'honor', behaviour: 'behavior',
+    neighbour: 'neighbor', centre: 'center', theatre: 'theater', metre: 'meter', metres: 'meters', tyre: 'tire',
+    tyres: 'tires', grey: 'gray', defence: 'defense', licence: 'license', offence: 'offense', programme: 'program',
+    travelling: 'traveling', refuelling: 'refueling', cheque: 'check', aeroplane: 'airplane', organise: 'organize',
+    realise: 'realize', recognise: 'recognize', recognised: 'recognized', practise: 'practice', catalogue: 'catalog'
+  };
+
+  // Rewrites on the normalised query before it is split into words:
+  // abbreviations and phrases the data spells another way.
+  var REWRITES = [
+    [/\b(grand theft auto|gta)\s*(vi|6|six)\b/g, ' '],
+    [/\bgta6\b/g, ' '],
+    [/\bponr\b/g, 'point of no return'],
+    [/\bch\s?([1-5])\b/g, 'chapter $1'],
+    [/\b(frame rate|framerate|frames per second)\b/g, 'fps'],
+    [/\bads\b/g, 'aim down sights'],
+    [/\b1st person\b/g, 'first person'],
+    [/\b3rd person\b/g, 'third person'],
+    [/\b(one hundred|hundred) (percent|per cent)\b/g, '100 completion'],
+    [/\b100\s*(percent|per cent)\b/g, '100 completion'],
+    [/\bone hundred\b/g, '100'],
+    [/\bso far\b/g, ' '],
+    [/\b(after (the )?(story|credits|ending|main story)|post ?game|end ?game)\b/g, 'post story'],
+    [/\bslow mo\b/g, 'slow motion']
+  ];
+
+  // Phrases a reader uses for one thing the data names another way. The
+  // phrase becomes one word of the query, matched by any of the words given.
+  var PHRASES = [
+    ['bowling alley', ['bowling']],
+    ['aim assist', ['targeting', 'aim']],
+    ['easter egg', ['easter', 'secret']],
+    ['side mission', ['optional', 'side', 'strand']],
+    ['side missions', ['optional', 'side', 'strand']],
+    ['strip club', ['strip', 'cabaret']],
+    ['strip clubs', ['strip', 'cabaret']],
+    ['level up', ['level', 'raise', 'train']],
+    ['money glitch', ['glitch', 'dupe', 'duplication']],
+    ['make money', ['money', 'earn', 'income']], ['making money', ['money', 'earn', 'income']], ['earn money', ['money', 'earn', 'income']],
+    ['motion sickness', ['sickness', 'bob', 'shake']],
+    ['cheat code', ['cheat']],
+    ['cheat codes', ['cheat']],
+    ['jet ski', ['jetski', 'ski']],
+    ['save file', ['save']],
+    ['game over', ['wasted', 'busted']],
+    ['bullet time', ['focus', 'slow']],
+    ['wont start', ['blocker', 'block', 'trigger', 'start']],
+    ['doesnt start', ['blocker', 'block', 'trigger', 'start']],
+    ['not starting', ['blocker', 'block', 'trigger', 'start']],
+    ['wont take', ['refuse', 'reject', 'accept']],
+    ['doesnt take', ['refuse', 'reject', 'accept']],
+    ['wont buy', ['refuse', 'reject', 'buy']],
+    ['wont accept', ['refuse', 'reject', 'accept']],
+    ['turn off', ['off', 'disable']],
+    ['turn on', ['on', 'enable']]
+  ];
+
+  // Plain words for what the data calls something else. Each word also
+  // matches the words listed, a little less strongly than itself.
+  var SYNONYMS = {
+    cop: 'police officer', cops: 'police officer', police: 'cop', officer: 'police',
+    car: 'vehicle', vehicle: 'car', auto: 'vehicle car', truck: 'vehicle', ride: 'vehicle car',
+    bike: 'motorbike motorcycle bicycle', motorcycle: 'motorbike bike', motorbike: 'motorcycle bike',
+    gun: 'weapon firearm ammunation', weapon: 'gun', firearm: 'gun weapon', rifle: 'weapon',
+    shop: 'store', store: 'shop',
+    heist: 'robbery rob job raid vault', rob: 'robbery robb hold stick', robbery: 'rob robb heist', robb: 'robbery rob',
+    steal: 'theft stolen', stolen: 'steal theft', theft: 'steal stolen',
+    money: 'cash dollar earn income', cash: 'money', dollar: 'money cash', rich: 'money',
+    die: 'death wasted dead dying', death: 'die wasted dead', dead: 'die death wasted', dying: 'die wasted', killed: 'wasted death',
+    arrest: 'busted arrested', arrested: 'busted arrest', busted: 'arrest arrested', jail: 'busted arrest',
+    health: 'strength', hp: 'health strength', stamina: 'cardio', run: 'cardio sprint', sprint: 'cardio run',
+    price: 'cost', cost: 'price', expensive: 'cost price', cheap: 'cost price',
+    buy: 'purchase bought', purchase: 'buy', bought: 'buy',
+    sell: 'fence sale sold', sale: 'sell', sold: 'sell',
+    trophy: 'achievement', achievement: 'trophy', platinum: 'trophy',
+    quest: 'mission questline strand', questline: 'quest mission', mission: 'quest job',
+    secret: 'easter hidden', hidden: 'secret',
+    glitch: 'bug exploit dupe', bug: 'glitch issue broken fix', exploit: 'glitch', dupe: 'duplication duplicate glitch',
+    duplicate: 'dupe duplication', duplication: 'dupe duplicate', broken: 'bug fix', fix: 'bug fixed', fixed: 'fix bug',
+    patch: 'update tu', update: 'patch', tu: 'update patch',
+    fps: 'frame framerate', missable: 'miss missed lost cutoff', miss: 'missable missed', missed: 'missable miss',
+    teleport: 'travel', house: 'safehouse home', home: 'safehouse house', safehouse: 'house home',
+    gym: 'workout', workout: 'gym exercise training', exercise: 'workout', training: 'workout train', train: 'training workout',
+    clothes: 'outfit clothing wardrobe', outfit: 'clothes clothing', clothing: 'clothes outfit', wardrobe: 'clothes outfit',
+    phone: 'app', app: 'phone',
+    dog: 'pet animal', cat: 'pet animal', pet: 'animal', animal: 'pet',
+    boat: 'kayak jetski', plane: 'aircraft jet biplane airplane', airplane: 'plane aircraft', helicopter: 'heli aircraft', heli: 'helicopter',
+    subtitle: 'caption', caption: 'subtitle', captions: 'subtitle',
+    bigger: 'resize size larger', larger: 'resize size bigger', smaller: 'resize size', resize: 'size', size: 'resize',
+    multiplayer: 'online', crouch: 'stealth', stealth: 'crouch sneak', sneak: 'stealth crouch',
+    swim: 'dive underwater swimming', swimming: 'swim dive underwater', dive: 'diving underwater scuba', diving: 'dive underwater scuba', scuba: 'dive diving',
+    treasure: 'doubloon wreck', girlfriend: 'relationship partner', boyfriend: 'relationship partner', partner: 'relationship',
+    relationship: 'bond', bond: 'relationship', tow: 'impound', towed: 'impound', impounded: 'impound',
+    fence: 'buyer', jewelry: 'jewel jeweler', jewel: 'jewelry',
+    eat: 'food eating', food: 'eat', drink: 'drinking', ammo: 'ammunition', ammunition: 'ammo',
+    ending: 'endings end', endings: 'ending', grind: 'farm farming', farm: 'grind farming',
+    fastest: 'quickest fast', quickest: 'fastest fast', make: 'earn income', earn: 'make income', income: 'earn',
+    spot: 'location place', place: 'location spot', location: 'spot place', locations: 'location spot',
+    completion: '100', completionist: 'completion 100', checklist: '100',
+    lockout: 'blocker softlock', softlock: 'blocker stuck', stuck: 'softlock blocker',
+    disable: 'block off', disables: 'block off', block: 'disable', enable: 'on',
+    escape: 'evade lose', evade: 'escape lose', lose: 'loss lost escape', loss: 'lose lost',
+    raise: 'train increase boost', increase: 'raise boost', boost: 'raise increase', improve: 'raise increase',
+    history: 'timeline', latest: 'newest recent', newest: 'latest recent', recent: 'latest newest',
+    property: 'house garage safehouse business', business: 'property',
+    refuse: 'reject', reject: 'refuse', unfog: 'fog clear', fog: 'unfog'
+  };
+
+  // Light stemming: plurals, -ing, -ed, a final e. Applied to data and query alike.
+  function undouble(s) { return s.length >= 5 && /([bdfgkmnprt])\1$/.test(s) ? s.slice(0, -1) : s; }
+  function stem(w) {
+    if (w.length < 4 || /\d/.test(w)) return w;
+    var s = w;
+    if (s.length > 4 && /ies$/.test(s)) s = s.slice(0, -3) + 'y';
+    else if (/(ss|us|is)$/.test(s)) { /* glass, focus, this */ }
+    else if (/(sh|ch|x|z|ss)es$/.test(s)) s = s.slice(0, -2);
+    else if (/s$/.test(s)) s = s.slice(0, -1);
+    if (s.length > 5 && /ing$/.test(s)) s = undouble(s.slice(0, -3));
+    else if (s.length > 5 && /ed$/.test(s)) s = undouble(s.slice(0, -2));
+    if (s.length > 3 && /e$/.test(s)) s = s.slice(0, -1);
+    return s;
+  }
+
+  function norm(s) {
+    return String(s === null || s === undefined ? '' : s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+      .replace(/['‘’`´]/g, '')
+      .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+      .replace(/\$?(\d+(?:\.\d+)?)\s?k\b/g, function (_, n) { return String(Math.round(parseFloat(n) * 1000)); })
+      .replace(/\$(\d+(?:\.\d+)?)\s?(m|million)\b/g, function (_, n) { return String(Math.round(parseFloat(n) * 1000000)); })
+      .replace(/(\d)(fps|gb|hz)\b/g, '$1 $2')
+      .replace(/\bgta\s?(v|5|five)\b/g, 'gta5')
+      .replace(/\+/g, ' plus ').replace(/&/g, ' and ')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  // Words of a text, as index terms: stop words and stray letters dropped.
+  // Returns [{w: word as normalised, s: stem}].
+  function words(text, keepStops) {
+    var out = [];
+    norm(text).split(' ').forEach(function (w) {
+      if (!w) return;
+      w = CANON[w] || w;
+      if (w.length === 1 && !/\d/.test(w)) return;
+      if (!keepStops && STOP[w]) return;
+      out.push({ w: w, s: stem(w) });
+    });
+    return out;
+  }
+
+  var WEAK = setOf('need needs needed require required requirement requirements best good better way ways use used using ' +
+    'fastest quickest easiest fast quick easy put give keep add try see look ' +
+    'work works working happen happens mean means thing stuff help tip tips guide possible want make like ' +
+    'puts putting gives giving keeps kept keeping adds adding tries trying sees seeing looks looking helps wants wanting makes making');
+
+  // Weak words that say nothing about the subject ("the fastest way to
+  // make money" is about money): they rank, but a result need not have them.
+  var FILLER = setOf('best good better fastest quickest easiest fast quick easy way ways tip tips guide possible stuff help like');
+
+  var NUMBER_WORDS = setOf('two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand');
+
+  var IX = null;   // the index, built on the first search
+
+  function buildIndex() {
+    var docs = [], post = new Map(), surface = new Map();
+    var t0 = Date.now();
+
+    function addDoc(kind, key, prior, extra) {
+      var d = { kind: kind, key: key, prior: prior, w: new Map(), bi: new Set(), nb: new Set(), names: [], digits: false };
+      if (extra) Object.keys(extra).forEach(function (k) { d[k] = extra[k]; });
+      docs.push(d);
+      return d;
+    }
+
+    // One field of a document: each word at this weight (the best weight a
+    // word gets in any field counts), adjacent pairs remembered for phrases.
+    function field(d, text, weight, opts) {
+      if (text === null || text === undefined || text === '') return;
+      var ws = words(text);
+      if (!ws.length && opts && opts.name) ws = words(text, true);
+      for (var i = 0; i < ws.length; i++) {
+        var s = ws[i].s;
+        if ((d.w.get(s) || 0) < weight) d.w.set(s, weight);
+        if (!surface.has(s)) surface.set(s, ws[i].w);
+        if (i > 0) d.bi.add(ws[i - 1].s + ' ' + s);
+        // Words that follow a number ("22 stations", "two updates"): what a
+        // "how many" question is after.
+        var afterChapter = i > 0 && ws[i - 1].s === 'chapter';
+        if (i > 0 && !afterChapter && (/^\d+$/.test(ws[i - 1].s) || NUMBER_WORDS[ws[i - 1].s])) d.nb.add(s);
+        if (!afterChapter && (/\d/.test(s) || NUMBER_WORDS[s])) d.digits = true;
+      }
+      if (opts && opts.name) {
+        // The name as stems, and how many words it really has (a dropped
+        // letter still counts: "Radio On-U" is not just "radio").
+        var real = norm(text).split(' ').filter(function (x) { return x && !STOP[x]; }).length;
+        d.names.push({ s: ws.map(function (x) { return x.s; }).join(' '), n: Math.max(real, ws.length) });
+        // Run-together forms of short names: "Ammu-Nation" → ammunation,
+        // "Pay 'n' Spray" → paynspray, "Ryde Me" → rydeme.
+        var raw = norm(text).split(' ').filter(Boolean);
+        if (raw.length >= 2 && raw.length <= 4) {
+          var joined = raw.join('');
+          if ((d.w.get(joined) || 0) < weight) d.w.set(joined, weight);
+          if (!surface.has(joined)) surface.set(joined, joined);
+        }
+      }
+    }
+
+    function entityNames(key) {
+      var e = entByKey.get(key);
+      return e ? [e.name].concat(e.aliases) : [];
+    }
+
+    function subText(e, d) {
+      var s = e.sub || {};
+      Object.keys(s).forEach(function (k) {
+        var v = s[k];
+        (Array.isArray(v) ? v : [v]).forEach(function (x) {
+          if (x === null || x === undefined || typeof x === 'boolean') return;
+          if (typeof x === 'object') {
+            Object.keys(x).forEach(function (j) { if (typeof x[j] === 'string') field(d, x[j], 1.2); });
+          } else if (typeof x === 'string' && /^[a-z-]+:[a-z0-9-]+$/.test(x) && entByKey.has(x)) {
+            entityNames(x).forEach(function (n) { field(d, n, k === 'region' ? 1.5 : 1); });
+          } else if (typeof x === 'string' || typeof x === 'number') {
+            field(d, String(x), 1.2);
+          }
+        });
+      });
+    }
+
+    var STATUS_PRIOR = { confirmed: 1, reported: 0.97, anecdotal: 0.9, disputed: 0.92, lead: 0.78, patched: 0.85, debunked: 0.75 };
+    var domainLabel = function (code) { return code ? label('domain', code) : ''; };
+    var tagLabel = function (k) { var t = tagByKey.get(k); return t ? t.label : k; };
+
     claimList.forEach(function (c) {
-      docs.push({ kind: 'claim', key: c.key, head: norm(c.text), body: norm((c.detail || '') + ' ' + c.tags.join(' ') + ' ' + (c.action || '')), weight: c.impact });
+      var d = addDoc('claim', c.key, (STATUS_PRIOR[c.status] || 0.85) * (0.96 + 0.02 * (c.impact || 1)));
+      field(d, c.text, 3);
+      field(d, c.detail, 1.5);
+      field(d, c.action, 1.2);
+      field(d, c.tags.map(tagLabel).join(' '), 1.5);
+      c.entities.forEach(function (k) {
+        var e = entByKey.get(k);
+        if (!e) return;
+        entityNames(k).forEach(function (n) { field(d, n, 2); });
+        if (e.sub && e.sub.region) entityNames(e.sub.region).forEach(function (n) { field(d, n, 1); });
+      });
+      field(d, domainLabel(c.domain), 0.6);
+      if (c.chapterFrom) field(d, 'chapter ' + c.chapterFrom, 0.8);
     });
+
     entList.forEach(function (e) {
-      docs.push({ kind: 'entity', key: e.key, head: norm(e.name + ' ' + e.aliases.join(' ')), body: norm(e.summary || ''), weight: e.isStub ? 0 : 3 });
+      var d = addDoc('entity', e.key, e.isStub ? 0.7 : 1);
+      field(d, e.name, 6, { name: true });
+      if (e.type === 'chapter') field(d, e.name.replace(/^Chapter\s+\d+\s*[:.\-–—]\s*/i, ''), 5, { name: true });
+      e.aliases.forEach(function (a) { field(d, a, 5, { name: true }); });
+      field(d, label('entity_type', e.type), 1.5);
+      field(d, e.summary, 2);
+      subText(e, d);
+      e.facts.forEach(function (f) { field(d, f.label + ' ' + (f.value === null ? '' : f.value) + ' ' + (f.unit || ''), 1.2); });
+      e.levels.forEach(function (l) { field(d, (l.name || '') + ' ' + (l.effect || ''), 0.8); });
+      if (e.missable) field(d, 'missable ' + (e.missable.note || '') + ' ' + (e.missable.recoverHow || ''), 1);
+      e.out.forEach(function (r) { entityNames(r.to).forEach(function (n) { field(d, n, 0.8); }); });
+      e.in.forEach(function (r) { entityNames(r.from).forEach(function (n) { field(d, n, 0.8); }); });
+      if (e.chapter) field(d, 'chapter ' + e.chapter, 0.8);
+      // "the latest patch" is whichever patch is newest in this build.
+      if (patchList.length && patchList[0] === e) field(d, 'latest newest recent current update patch', 2);
     });
+
     guideList.forEach(function (g) {
       if (g.state !== 'published') return;
-      docs.push({ kind: 'guide', key: g.key, head: norm(g.title), body: norm(g.summary || ''), weight: 4 });
+      var d = addDoc('guide', g.key, 1);
+      field(d, g.title, 5, { name: true });
+      field(d, g.summary, 2);
+      g.sections.forEach(function (s) {
+        field(d, s.heading, 1.2);
+        s.blocks.forEach(function (b) { if (b.prose) field(d, b.prose, 0.8); });
+      });
     });
-    disputeList.forEach(function (d) {
-      docs.push({ kind: 'dispute', key: d.key, head: norm(d.question || d.key), body: norm(d.settleBy || ''), weight: 2 });
+
+    checklistList.forEach(function (cl) {
+      if (cl.state !== 'published') return;
+      var d = addDoc('checklist', cl.key, 1);
+      field(d, cl.title, 5, { name: true });
+      field(d, cl.summary, 2);
+      if (cl.chapterFrom && cl.chapterFrom === cl.chapterTo) field(d, 'chapter ' + cl.chapterFrom, 1);
     });
+
+    disputeList.forEach(function (dp) {
+      var d = addDoc('dispute', dp.key, 0.9);
+      field(d, dp.question || dp.key, 3);
+      field(d, dp.settleBy, 1);
+      field(d, dp.resolution, 1);
+    });
+
     srcList.forEach(function (s) {
-      docs.push({ kind: 'source', key: s.key, head: norm(s.title + ' ' + (s.publisher || '')), body: norm((s.author || '') + ' ' + (s.community ? s.community.name : '')), weight: 0 });
+      var d = addDoc('source', s.key, 0.4);
+      field(d, s.title, 2);
+      field(d, s.publisher, 2);
+      field(d, s.author, 1);
+      if (s.community) field(d, s.community.name, 1);
     });
-    return docs;
+
+    // Postings: word → [doc, weight, doc, weight, ...]
+    docs.forEach(function (d, i) {
+      d.w.forEach(function (weight, s) {
+        var p = post.get(s);
+        if (!p) post.set(s, (p = []));
+        p.push(i, weight);
+      });
+    });
+    var vocab = Array.from(post.keys());
+    var synonyms = new Map();
+    Object.keys(SYNONYMS).forEach(function (k) {
+      synonyms.set(stem(k), SYNONYMS[k].split(' ').map(stem));
+    });
+    var phrases = PHRASES.map(function (p) {
+      return { words: words(p[0], true).map(function (x) { return x.w; }), alts: p[1].map(stem), text: p[0] };
+    });
+    return { docs: docs, post: post, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, ms: Date.now() - t0 };
+  }
+
+  function sharedRoot(a, b) {
+    var n = Math.min(a.length, b.length), i = 0;
+    while (i < n && a.charAt(i) === b.charAt(i)) i++;
+    return i;
+  }
+
+  function idf(s) {
+    var p = IX.post.get(s);
+    return p ? Math.log(1 + IX.docs.length / (p.length / 2)) : 0;
+  }
+
+  // Bounded edit distance with adjacent transpositions; > max returns max + 1.
+  function editDistance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev2 = null, prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev.push(j);
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      var best = i;
+      for (j = 1; j <= b.length; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        var v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (prev2 && i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) v = Math.min(v, prev2[j - 2] + 1);
+        cur.push(v);
+        if (v < best) best = v;
+      }
+      if (best > max) return max + 1;
+      prev2 = prev; prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  // The reader's words, as terms. Each term has alternatives: the word
+  // itself, words it is the start of, synonyms, and (only when nothing else
+  // matches) the nearest spelling in the index.
+  function parse(q) {
+    var text = ' ' + norm(q) + ' ';
+    var intent = { count: /\bhow (many|much)\b|\b(cost|costs|price|pay|pays|worth|limit|cap)\b/.test(text) };
+    REWRITES.forEach(function (r) { text = text.replace(r[0], r[1]); });
+    var raw = text.split(' ').filter(Boolean).map(function (w) { return CANON[w] || w; });
+    var terms = [], ignored = [];
+
+    var i = 0;
+    while (i < raw.length) {
+      var ph = null;
+      for (var p = 0; p < IX.phrases.length && !ph; p++) {
+        var pw = IX.phrases[p].words;
+        if (pw.length && raw.slice(i, i + pw.length).join(' ') === pw.join(' ')) ph = IX.phrases[p];
+      }
+      if (ph) {
+        terms.push({ surface: ph.text, stem: ph.alts[0], phrase: ph.alts });
+        i += ph.words.length;
+        continue;
+      }
+      var w = raw[i++];
+      if (w.length === 1 && !/\d/.test(w)) continue;
+      if (STOP[w]) { ignored.push(w); continue; }
+      terms.push({ surface: w, stem: stem(w) });
+    }
+    if (!terms.length && ignored.length) {
+      ignored.forEach(function (w) { terms.push({ surface: w, stem: stem(w) }); });
+      ignored = [];
+    }
+    var seen = {};
+    terms = terms.filter(function (t) { if (seen[t.stem]) return false; seen[t.stem] = true; return true; });
+
+    terms.forEach(function (t) {
+      var alts = [], have = {};
+      function add(s, q, how) {
+        if (!IX.post.has(s)) return;
+        if (have[s] !== undefined && alts[have[s]].q >= q) return;
+        if (have[s] !== undefined) { alts[have[s]] = { s: s, q: q, how: how }; return; }
+        have[s] = alts.length;
+        alts.push({ s: s, q: q, how: how });
+      }
+      if (t.phrase) {
+        t.phrase.forEach(function (s, k) { add(s, k === 0 ? 1 : 0.85, 'phrase'); });
+      } else {
+        add(t.stem, 1, 'exact');
+        if (t.surface !== t.stem) add(t.surface, 1, 'exact');
+      }
+      var exact = alts.length > 0;
+      // A word cut short ("kingp" → kingpin), or a longer form of a word
+      // the stemmer does not fold ("register" → registration). Short words
+      // only when they are not indexed themselves, so "car" never means "cardio".
+      if (!t.phrase && !/^\d+$/.test(t.stem) && (exact ? t.stem.length >= 5 : t.stem.length >= 4)) {
+        var pref = [], root = t.stem.length >= 7 ? t.stem.slice(0, 6) : null;
+        for (var v = 0; v < IX.vocab.length; v++) {
+          var cand = IX.vocab[v];
+          if (cand.length > t.stem.length && cand.length <= t.stem.length + (exact ? 6 : 12) && cand.lastIndexOf(t.stem, 0) === 0) pref.push(cand);
+          // A shared root of six letters or more, most of the shorter word:
+          // register / registration, complete / completion, robbery / robber.
+          else if (root && cand !== t.stem && cand.lastIndexOf(root, 0) === 0 && sharedRoot(t.stem, cand) >= Math.max(6, 0.75 * Math.min(t.stem.length, cand.length))) pref.push(cand);
+        }
+        pref.sort(function (a, b) { return a.length - b.length; }).slice(0, 24).forEach(function (cand) {
+          var isPrefix = cand.lastIndexOf(t.stem, 0) === 0;
+          add(cand, isPrefix ? Math.max(0.5, (exact ? 0.78 : 0.85) - 0.04 * (cand.length - t.stem.length)) : 0.72, 'prefix');
+        });
+      }
+      (IX.synonyms.get(t.stem) || []).forEach(function (s) { add(s, 0.7, 'synonym'); });
+      // A phrase's synonyms never bring back the words the phrase folded away
+      // ("make money" does not match every "makes").
+      if (t.phrase) t.phrase.forEach(function (ps) {
+        (IX.synonyms.get(ps) || []).forEach(function (s) {
+          if (t.surface.split(' ').map(stem).indexOf(s) < 0) add(s, 0.6, 'synonym');
+        });
+      });
+      // A typo: nothing matched the word or its start; try the nearest
+      // spellings of a word of five letters or more.
+      t.typo = null;
+      if (!exact && !t.phrase && !alts.some(function (a) { return a.how === 'prefix' || a.how === 'synonym'; }) && t.surface.length >= 5 && !/\d/.test(t.surface)) {
+        var max = t.surface.length >= 8 ? 2 : 1, best = max + 1, found = [];
+        for (var x = 0; x < IX.vocab.length; x++) {
+          var c2 = IX.vocab[x];
+          if (Math.abs(c2.length - t.stem.length) > max || /\d/.test(c2)) continue;
+          var dist = editDistance(t.stem, c2, max);
+          if (dist < best) { best = dist; found = [c2]; } else if (dist === best && dist <= max) found.push(c2);
+        }
+        if (best <= max) {
+          found.sort(function (a, b) { return idf(a) - idf(b); }).slice(0, 3).forEach(function (s) { add(s, 0.62, 'typo'); });
+          var top = found[0];
+          t.typo = top ? (IX.surface.get(top) || top) : null;
+        }
+      }
+      t.alts = alts;
+      t.imp = exact ? idf(alts[0].s) : (alts.length ? Math.max.apply(null, alts.map(function (a) { return idf(a.s) * a.q; })) : Math.log(1 + IX.docs.length));
+      // A rare synonym must not outweigh the word the reader typed: no
+      // alternative counts as rarer than the word itself.
+      alts.forEach(function (a) { a.w = Math.min(idf(a.s), exact ? t.imp : idf(a.s)) * a.q; });
+      // Words that carry little of a question ("need", "best", "way") still
+      // score, but a result does not have to contain them.
+      // Matched on the word as typed: "wanted" (a wanted level) is not "want".
+      if (WEAK[t.surface]) { t.imp *= 0.3; t.weak = true; }
+    });
+    var natural = ignored.length >= 2 || /^\s*(what|where|how|when|which|who|why|is|are|can|do|does|should)\b/.test(norm(q));
+    return { terms: terms, ignored: ignored, intent: intent, natural: natural };
+  }
+
+  function query(q, opts) {
+    opts = opts || {};
+    if (!IX) IX = buildIndex();
+    var P = parse(q);
+    var T = P.terms, nT = T.length, N = IX.docs.length;
+    var empty = { q: q, terms: [], hits: [], mode: 'none', missing: [], corrected: [], ignored: P.ignored };
+    if (!nT) return empty;
+
+    // Best contribution of each term to each document, and how it matched.
+    var best = [], how = [], impTotal = 0;
+    T.forEach(function (t, ti) {
+      var b = new Float32Array(N), h = new Array(N);
+      t.alts.forEach(function (a) {
+        var p = IX.post.get(a.s), wIdf = a.w;
+        for (var k = 0; k < p.length; k += 2) {
+          var v = wIdf * p[k + 1];
+          if (v > b[p[k]]) { b[p[k]] = v; h[p[k]] = a.how; }
+        }
+      });
+      best.push(b); how.push(h);
+      t.cover = FILLER[t.surface] ? 0 : t.imp;
+      impTotal += t.cover;
+    });
+    var queryName = T.map(function (t) { return t.stem; }).join(' ');
+    var altSet = Object.create(null);
+    T.forEach(function (t) { t.alts.forEach(function (a) { altSet[a.s] = true; }); });
+
+    var scored = [], maxCov = 0;
+    for (var d = 0; d < N; d++) {
+      var doc = IX.docs[d];
+      if (opts.kind && doc.kind !== opts.kind) continue;
+      var sum = 0, cov = 0, matched = [], vias = {};
+      for (var ti = 0; ti < nT; ti++) {
+        var v = best[ti][d];
+        if (v > 0) { sum += v; cov += T[ti].cover; matched.push(ti); vias[ti] = how[ti][d]; }
+      }
+      if (!matched.length) continue;
+      cov = impTotal ? cov / impTotal : 1;
+      var score = sum * (0.15 + 0.85 * cov * cov);
+      // Words side by side in the document as in the query.
+      for (var pi = 0; pi + 1 < nT; pi++) {
+        if (!(best[pi][d] > 0 && best[pi + 1][d] > 0)) continue;
+        var hit = false;
+        for (var a1 = 0; a1 < T[pi].alts.length && !hit; a1++) {
+          for (var a2 = 0; a2 < T[pi + 1].alts.length && !hit; a2++) {
+            if (doc.bi.has(T[pi].alts[a1].s + ' ' + T[pi + 1].alts[a2].s)) hit = true;
+          }
+        }
+        if (hit) score += 1.5 * Math.min(T[pi].imp, T[pi + 1].imp);
+      }
+      // Exact names first; a name the question contains counts too.
+      var exactName = false, namePrec = 0;
+      for (var ni = 0; ni < doc.names.length; ni++) {
+        var nm = doc.names[ni];
+        if (!nm.s) continue;
+        if (nm.s === queryName) { exactName = true; namePrec = 1; break; }
+        var toks = nm.s.split(' '), got = 0;
+        for (var tk = 0; tk < toks.length; tk++) if (altSet[toks[tk]]) got++;
+        if (got / nm.n > namePrec) namePrec = got / nm.n;
+        if (toks.length === nm.n && (' ' + queryName + ' ').indexOf(' ' + nm.s + ' ') >= 0) score += 2.5 * toks.length;
+      }
+      // A bare name wants the entry; a question that happens to be a name
+      // ("how many trophies are there") wants the note that answers it.
+      if (exactName) score += P.natural ? 8 : 30;
+      // An entry that only shares a word with the query ("Back Country
+      // Radio" for "radio stations") is not what was asked for.
+      if (doc.names.length) score *= 0.55 + 0.45 * namePrec;
+      score *= doc.prior;
+      if (doc.kind === 'claim') {
+        if (P.intent.count && doc.digits) score *= 1.35;
+        if (P.intent.count) {
+          for (var ci = 0; ci < nT; ci++) {
+            if (T[ci].alts.some(function (a) { return doc.nb.has(a.s); })) { score *= 1.3; break; }
+          }
+        }
+        if (P.natural) score *= 1.25;
+      } else if (doc.kind === 'source' && P.natural) {
+        score *= 0.6;
+      }
+      if (cov > maxCov) maxCov = cov;
+      scored.push({ kind: doc.kind, key: doc.key, score: score, cov: cov, matched: matched, via: vias, exact: exactName });
+    }
+
+    // Keep what covers a fair share of the best coverage reached.
+    var floor = maxCov * 0.6;
+    var hits = scored.filter(function (h) { return h.cov >= floor - 1e-9; });
+    hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
+    hits.forEach(function (h) { h.score = Math.round(h.score * 100) / 100; });
+
+    var anyMatch = new Array(nT);
+    scored.forEach(function (h) { h.matched.forEach(function (ti) { anyMatch[ti] = true; }); });
+    return {
+      q: q,
+      terms: T.map(function (t) { return { word: t.surface, typo: t.typo, imp: t.imp }; }),
+      hits: opts.limit ? hits.slice(0, opts.limit) : hits,
+      total: hits.length,
+      mode: !hits.length ? 'none' : maxCov >= 0.999 ? 'all' : 'partial',
+      missing: T.filter(function (t, i) { return !anyMatch[i]; }).map(function (t) { return t.surface; }),
+      corrected: T.filter(function (t) { return t.typo; }).map(function (t) { return { typed: t.surface, used: t.typo }; }),
+      ignored: P.ignored,
+      indexMs: IX.ms
+    };
   }
 
   function search(q, opts) {
-    opts = opts || {};
-    var terms = norm(q).split(' ').filter(Boolean);
-    if (!terms.length) return [];
-    if (!searchDocs) searchDocs = buildSearch();
-    var phrase = terms.join(' ');
-    var hits = [];
-    for (var i = 0; i < searchDocs.length; i++) {
-      var d = searchDocs[i], score = 0, ok = true;
-      if (opts.kind && d.kind !== opts.kind) continue;
-      for (var t = 0; t < terms.length; t++) {
-        var term = terms[t];
-        var h = d.head.indexOf(term), b = h < 0 ? d.body.indexOf(term) : -1;
-        if (h < 0 && b < 0) { ok = false; break; }
-        if (h >= 0) {
-          score += 10;
-          if (h === 0 || d.head.charAt(h - 1) === ' ') score += 6;
-        } else {
-          score += 3;
-        }
-      }
-      if (!ok) continue;
-      if (terms.length > 1 && d.head.indexOf(phrase) >= 0) score += 12;
-      if (d.head === phrase) score += 30;
-      score += d.weight;
-      hits.push({ kind: d.kind, key: d.key, score: score });
-    }
-    hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
-    return opts.limit ? hits.slice(0, opts.limit) : hits;
+    return query(q, opts).hits;
   }
 
   /* ---------- counts ---------- */
@@ -787,7 +1335,8 @@
       }).filter(function (t) { return t.count > 0; });
     },
 
-    search: search
+    search: search,
+    query: query
   };
 })();
 

@@ -845,7 +845,8 @@
       "checklist-line"
     ],
     "entities": [
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "activity:illegal-operation-raid"
     ],
     "sources": [
       {
@@ -3061,7 +3062,8 @@
       "combat"
     ],
     "entities": [
-      "trophy:gunslinger"
+      "trophy:gunslinger",
+      "location:irons-building-supply"
     ],
     "sources": [
       {
@@ -3157,10 +3159,10 @@
   },
   {
     "id": "completion.kingpin-bowling-valuables",
-    "text": "Let's Go Bowling needs the three key valuables at Kingpin Bowling: the watch, the Gutterball shotgun and the office safe (code 0300), then escape.",
+    "text": "Let's Go Bowling needs the three key valuables at Kingpin Bowling: the Crowex Octane Orca watch, the Gutterball Moreland 850 shotgun and the office safe (code 0300), then escape.",
     "detail": "Marked during the Chapter 2 optional mission Hit Kingpin Bowling in Port Gellhorn. Items can be taken over several visits once the robbery icon respawns, which can take a long time.",
     "kind": "tip",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 2,
     "chapter_to": null,
@@ -3173,13 +3175,43 @@
       "robberies"
     ],
     "entities": [
-      "trophy:lets-go-bowling"
+      "trophy:lets-go-bowling",
+      "location:kingpin-bowling",
+      "mission:hit-kingpin-bowling",
+      "weapon:gutterball-moreland-850",
+      "collectible:crowex-octane-orca",
+      "faction:kolt-and-associates",
+      "activity:illegal-operation-raid"
     ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
         "stance": "supports",
         "access": "read"
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-kingpin-bowling-alley-all-key-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same three valuables."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same three valuables; code 0300."
+      },
+      {
+        "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "note": "Mission walkthrough."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Code 0300."
       }
     ],
     "first_seen": "2026-11-18",

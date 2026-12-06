@@ -275,12 +275,18 @@
   // A claim is at least as spoilery as the things it names. Research agents
   // graded statements; a grade 0 mechanic that names a chapter 3 mission
   // still gives that mission away to a reader in chapter 1.
+  //
+  // A trophy never raises a claim's grade (decision D-041). A trophy is
+  // graded for its own name and description, which the trophy list hides;
+  // a practical note about how to earn it carries its own grade. The
+  // trophy's name is still redacted in the note's text and its chip is
+  // still veiled one by one, so nothing the reader may not see is printed.
   function claimGrade(c) {
     var g = c.spoiler || 0;
     if (state.stage === 'finished') return g;
     for (var i = 0; i < c.entities.length; i++) {
       var e = store.entity(c.entities[i]);
-      if (!e || entityPassed(e)) continue;
+      if (!e || e.type === 'trophy' || entityPassed(e)) continue;
       var eg = effectiveSpoiler(e);
       if (eg > g) g = eg;
     }

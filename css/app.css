@@ -1305,3 +1305,25 @@ textarea.field-ctl { resize: vertical; font-family: var(--font-mono); font-size:
   .ponr-band, .find-disc, .tier[data-t="1"], .ponr-flag { forced-color-adjust: none; background: CanvasText; color: Canvas; }
   :focus-visible { outline-color: Highlight; }
 }
+
+/* ================================================================
+   19. Search page: the answer first, and what the search did
+   (classes made by the search section of js/views-ref.js)
+   ================================================================ */
+
+.search-remarks { gap: var(--s-1); font-size: var(--t-sm); }
+.search-remarks p { margin: 0; max-width: var(--measure); overflow-wrap: anywhere; }
+.search-fix b { color: var(--ink); }
+.search-terms { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1); }
+.search-word {
+  display: inline-block; max-width: 100%; overflow-wrap: anywhere;
+  padding: 0 var(--s-2); border: 1px solid var(--rule-2); border-radius: var(--r-pill);
+  font-size: var(--t-xs); color: var(--ink-2);
+}
+.search-best { min-width: 0; padding-left: var(--s-3); border-left: 3px solid var(--accent); }
+.search-best > .stack { min-width: 0; }
+
+@media (forced-colors: active) {
+  .search-best { border-left-color: Highlight; }
+  .search-word { border-color: CanvasText; }
+}

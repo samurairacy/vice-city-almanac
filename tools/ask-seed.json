@@ -1,0 +1,2016 @@
+{
+ "_about": "Seed questions for tools/ask.js, written by the search engineer before the real question bank existed. Same format as docs/qa/questions (id, persona, position, question, variants, type, topic, good_answer) plus expect: keys that count as the answer. Natural phrasing on purpose: question words, colloquial names, misspellings.",
+ "questions": [
+  {
+   "id": "seed-001",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "what are all the Key Valuables inside the Port Gellhorn bowling alley?",
+   "variants": [
+    "Port Gellhorn bowling alley",
+    "bowling alley key valuables",
+    "kingpin bowling valuables",
+    "bowling alley",
+    "bowling"
+   ],
+   "good_answer": "The watch, the Gutterball shotgun and the office safe (code 0300) at Kingpin Bowling.",
+   "expect": [
+    "completion.kingpin-bowling-valuables",
+    "location:kingpin-bowling"
+   ]
+  },
+  {
+   "id": "seed-002",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "money",
+   "question": "how much money can I put in family savings",
+   "variants": [
+    "family savings limit",
+    "savings cap chapter 1",
+    "how much can i save"
+   ],
+   "good_answer": "$5,000 through Chapter 1.",
+   "expect": [
+    "economy.first-savings-goal-5000",
+    "economy.ch1-transition-family-savings",
+    "system:family-savings"
+   ]
+  },
+  {
+   "id": "seed-003",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "is-missable",
+   "topic": "story",
+   "question": "what is the point of no return in chapter 1",
+   "variants": [
+    "chapter 1 point of no return",
+    "ponr ch1",
+    "when can't i go back chapter one"
+   ],
+   "good_answer": "Tourist Trap.",
+   "expect": [
+    "story-structure.ch1-ponr-tourist-trap",
+    "community.tourist-trap-ch1-cutoff",
+    "mission:tourist-trap"
+   ]
+  },
+  {
+   "id": "seed-004",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "travel",
+   "question": "is there fast travel?",
+   "variants": [
+    "how do I fast travel",
+    "teleport on the map",
+    "skip the taxi ride"
+   ],
+   "good_answer": "No map teleport; book a taxi, RydeMe, bus or train and skip the ride.",
+   "expect": [
+    "vehicles-travel.no-map-teleport",
+    "system:fast-travel",
+    "world-activities.paradise-taxi-fast-travel"
+   ]
+  },
+  {
+   "id": "seed-005",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "does-it-work",
+   "topic": "exploits",
+   "question": "does the money glitch still work after the update",
+   "variants": [
+    "stash bag dupe patched?",
+    "money glitch",
+    "duplication glitch 930"
+   ],
+   "good_answer": "The stash-bag duplication glitch still worked after Title Update 930.087.001.",
+   "expect": [
+    "economy.stash-dupe-survived-930",
+    "term:stash-bag-duplication-glitch",
+    "economy.stash-bag-duplication",
+    "community.money-glitch-status-confusion"
+   ]
+  },
+  {
+   "id": "seed-006",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "combat",
+   "question": "how do I put on body armor",
+   "variants": [
+    "body armour",
+    "equip armor",
+    "armour not working"
+   ],
+   "good_answer": "From the item side of the loadout: hold L1/LB, then R1/RB.",
+   "expect": [
+    "arsenal.armor-manual-equip",
+    "gear:body-armor"
+   ]
+  },
+  {
+   "id": "seed-007",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how-much",
+   "topic": "combat",
+   "question": "how much does armor cost",
+   "variants": [
+    "body armour price",
+    "armor price"
+   ],
+   "good_answer": "$250 at gun stores.",
+   "expect": [
+    "arsenal.armor-price",
+    "gear:body-armor"
+   ]
+  },
+  {
+   "id": "seed-008",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "shops",
+   "question": "where is the nearest gun shop",
+   "variants": [
+    "gun store",
+    "ammunation",
+    "ammu-nation locations",
+    "where to buy guns"
+   ],
+   "good_answer": "24 gun stores; six Expanded ones listed.",
+   "expect": [
+    "arsenal.ammunation-24-stores",
+    "arsenal.expanded-stores",
+    "arsenal.stores-sell",
+    "term:expanded-inventory",
+    "location:ammu-nation-stores"
+   ]
+  },
+  {
+   "id": "seed-009",
+   "persona": "completionist",
+   "position": {
+    "stage": "finished"
+   },
+   "type": "how-many",
+   "topic": "trophies",
+   "question": "how many trophies are there",
+   "variants": [
+    "trophy list",
+    "number of achievements",
+    "platinum trophy"
+   ],
+   "good_answer": "55: 1 platinum, 2 gold, 6 silver, 46 bronze.",
+   "expect": [
+    "completion.trophy-count-55",
+    "completion.one-playthrough"
+   ]
+  },
+  {
+   "id": "seed-010",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "does-it-work",
+   "topic": "cheats",
+   "question": "do cheats disable trophies?",
+   "variants": [
+    "cheats trophies",
+    "will cheats stop achievements",
+    "cheat codes saving"
+   ],
+   "good_answer": "Yes: any cheat turns off trophies and saving until you quit.",
+   "expect": [
+    "completion.cheats-block-trophies-saving",
+    "settings-controls.cheats-block-trophies"
+   ]
+  },
+  {
+   "id": "seed-011",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "cheats",
+   "question": "how do you enter cheats",
+   "variants": [
+    "cheat codes",
+    "how to type a cheat",
+    "cheats list"
+   ],
+   "good_answer": "Raise the phone, hold L1 and tap R1, then the D-pad sequence; they unlock after the story.",
+   "expect": [
+    "completion.cheats-entry",
+    "completion.cheats-after-story",
+    "system:cheats",
+    "completion.cheats-61"
+   ]
+  },
+  {
+   "id": "seed-012",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "performance",
+   "question": "is there a 60fps performance mode",
+   "variants": [
+    "60 fps",
+    "frame rate",
+    "performance mode ps5 pro",
+    "fps"
+   ],
+   "good_answer": "No: 30 fps on every console.",
+   "expect": [
+    "meta-tech.30fps-on-all-consoles",
+    "settings-controls.thirty-fps-all-consoles",
+    "settings-controls.ps5-pro-extras"
+   ]
+  },
+  {
+   "id": "seed-013",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "settings",
+   "question": "how do I stop motion sickness",
+   "variants": [
+    "motion sickness settings",
+    "camera shake",
+    "camera bob"
+   ],
+   "good_answer": "Lower Camera Bob to 3-5, turn Camera Shake off, lower motion blur.",
+   "expect": [
+    "settings-controls.camera-bob-comfort",
+    "settings-controls.motion-blur-lower",
+    "setting:camera-bob"
+   ]
+  },
+  {
+   "id": "seed-014",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "settings",
+   "question": "how do I turn on subtitles",
+   "variants": [
+    "subtitles",
+    "subtitle size",
+    "captions"
+   ],
+   "good_answer": "Subtitles: Off, Mission Only or On; size, background and speaker names adjustable.",
+   "expect": [
+    "settings-controls.subtitles-three-modes",
+    "settings-controls.subtitle-background-names",
+    "setting:subtitles"
+   ]
+  },
+  {
+   "id": "seed-015",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how-many",
+   "topic": "police",
+   "question": "how many wanted stars are there",
+   "variants": [
+    "max wanted level",
+    "six stars",
+    "wanted level"
+   ],
+   "good_answer": "Six stars.",
+   "expect": [
+    "law-crime.six-star-maximum",
+    "system:wanted-level"
+   ]
+  },
+  {
+   "id": "seed-016",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "police",
+   "question": "how do I lose the cops",
+   "variants": [
+    "escape police",
+    "lose wanted level",
+    "cops keep finding me"
+   ],
+   "good_answer": "Break line of sight; Heat, respray, split up, change appearance.",
+   "expect": [
+    "law-crime.three-layers-of-police-pressure",
+    "law-crime.hollow-stars-unknown-suspect",
+    "law-crime.red-stars-heat-remains",
+    "vehicles-travel.pns-respray-loses-heat",
+    "law-crime.split-up-to-clear-couple-icon",
+    "system:wanted-level",
+    "law-crime.clear-appearance-icon",
+    "law-crime.clear-vehicle-icon",
+    "law-crime.hidden-indicator-and-hiding-spots"
+   ]
+  },
+  {
+   "id": "seed-017",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "money",
+   "question": "what do I lose if I die",
+   "variants": [
+    "wasted penalty",
+    "busted what do you lose",
+    "death penalty money"
+   ],
+   "good_answer": "Pocket cash, unowned weapons, carried stash bags, a small fee.",
+   "expect": [
+    "law-crime.busted-wasted-losses",
+    "economy.death-arrest-cost",
+    "system:busted-and-wasted",
+    "economy.death-arrest-weapons",
+    "economy.death-arrest-stash-bags"
+   ]
+  },
+  {
+   "id": "seed-018",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how-much",
+   "topic": "money",
+   "question": "how much cash can I carry",
+   "variants": [
+    "pocket cash limit",
+    "max cash on hand",
+    "20000 cap"
+   ],
+   "good_answer": "$20,000.",
+   "expect": [
+    "economy.pocket-cash-cap-20000",
+    "law-crime.pocket-cash-cap-20000",
+    "term:pocket-cash"
+   ]
+  },
+  {
+   "id": "seed-019",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "money",
+   "question": "how do I deposit money in the bank",
+   "variants": [
+    "deposit cash",
+    "atm",
+    "bank my money"
+   ],
+   "good_answer": "Only at an ATM.",
+   "expect": [
+    "economy.cash-deposits-only-at-atms",
+    "economy.deposit-after-every-job",
+    "world-activities.buckme-atm-finder"
+   ]
+  },
+  {
+   "id": "seed-020",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "activities",
+   "question": "how do I fish",
+   "variants": [
+    "fishing controls",
+    "fishing",
+    "how to go fishing"
+   ],
+   "good_answer": "Rod from the Equipment tab, aim, cast with R2, reel.",
+   "expect": [
+    "world-activities.fishing-controls",
+    "activity:fishing",
+    "settings-controls.fishing-hold"
+   ]
+  },
+  {
+   "id": "seed-021",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "activities",
+   "question": "where do I get better fishing lures",
+   "variants": [
+    "fishing lures",
+    "lures"
+   ],
+   "good_answer": "Ammu-Nations that stock fishing gear and Chuck's Tackle & Shot.",
+   "expect": [
+    "world-activities.fishing-lures-where"
+   ]
+  },
+  {
+   "id": "seed-022",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "stats",
+   "question": "how do I raise focus",
+   "variants": [
+    "focus training",
+    "increase focus stat",
+    "train focus"
+   ],
+   "good_answer": "Shooting range, putting, pool, basketball, fishing, meditation.",
+   "expect": [
+    "progression.focus-training-activities",
+    "progression.focus-gain-by-activity",
+    "stat:focus",
+    "world-activities.range-focus-farm",
+    "world-activities.fishing-focus"
+   ]
+  },
+  {
+   "id": "seed-023",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "stats",
+   "question": "fastest way to level up cardio",
+   "variants": [
+    "cardio training",
+    "stamina",
+    "best cardio"
+   ],
+   "good_answer": "Gym treadmills and exercise bikes.",
+   "expect": [
+    "progression.best-cardio-equipment",
+    "stat:cardio",
+    "activity:cardio-workout",
+    "progression.cardio-minigame-score-90"
+   ]
+  },
+  {
+   "id": "seed-024",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "stats",
+   "question": "how do I lift weights",
+   "variants": [
+    "strength workout controls",
+    "weightlifting",
+    "strength"
+   ],
+   "good_answer": "Hold L2+R2, release slowly, press again; tap X to grind.",
+   "expect": [
+    "progression.strength-lift-controls",
+    "activity:strength-workout",
+    "stat:strength"
+   ]
+  },
+  {
+   "id": "seed-025",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "relationship",
+   "question": "how do I raise the relationship with lucia",
+   "variants": [
+    "relationship status",
+    "jason and lucia relationship",
+    "bond"
+   ],
+   "good_answer": "Shared activities, missions as a pair, greeting, holding hands.",
+   "expect": [
+    "progression.rel-shared-activities",
+    "progression.rel-raise-actions",
+    "system:relationship-status",
+    "progression.rel-four-levels"
+   ]
+  },
+  {
+   "id": "seed-026",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "vehicles",
+   "question": "where can I sell stolen cars",
+   "variants": [
+    "sell cars",
+    "car selling",
+    "vehicle export",
+    "who buys stolen cars"
+   ],
+   "good_answer": "Moses (Ch2, untracked), Pay 'n' Sprays (Ch3, standard trackers), Randy.",
+   "expect": [
+    "law-crime.car-selling-progression",
+    "vehicles-travel.selling-unlocks-ch2",
+    "system:vehicle-selling",
+    "economy.moses-car-sales",
+    "economy.pay-n-spray-tracked-sales"
+   ]
+  },
+  {
+   "id": "seed-027",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "why",
+   "topic": "vehicles",
+   "question": "why won't moses take my car",
+   "variants": [
+    "moses refuses car",
+    "moses tracker",
+    "moses wont buy"
+   ],
+   "good_answer": "It has a tracker, or it was stolen too close to his garage.",
+   "expect": [
+    "economy.moses-rules",
+    "vehicles-travel.moses-rejects-tracked-cars",
+    "law-crime.dont-steal-outside-moses",
+    "vehicles-travel.moses-accepts-standard-ch3"
+   ]
+  },
+  {
+   "id": "seed-028",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "vehicles",
+   "question": "what are vehicle trackers",
+   "variants": [
+    "tracker",
+    "gps tracker car",
+    "advanced tracker"
+   ],
+   "good_answer": "Standard and advanced trackers decide who buys a stolen car and alert police.",
+   "expect": [
+    "system:vehicle-trackers",
+    "law-crime.advanced-tracker-keep-speed",
+    "law-crime.pay-n-spray-may-refuse-tracked-cars"
+   ]
+  },
+  {
+   "id": "seed-029",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "vehicles",
+   "question": "how do I get my car back from the impound",
+   "variants": [
+    "impound",
+    "impounded car",
+    "car got towed"
+   ],
+   "good_answer": "Retrieve it at the lot, pay Scooter Bros, or climb the fence.",
+   "expect": [
+    "vehicles-travel.scooter-bros-impound-fee",
+    "vehicles-travel.steal-back-from-impound",
+    "system:vehicle-impound",
+    "law-crime.busted-impounds-vehicle",
+    "vehicles-travel.impound-lots"
+   ]
+  },
+  {
+   "id": "seed-030",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "vehicles",
+   "question": "pay and spray locations",
+   "variants": [
+    "pay n spray",
+    "paynspray",
+    "respray car"
+   ],
+   "good_answer": "Pay 'n' Spray entry.",
+   "expect": [
+    "location:pay-n-spray",
+    "vehicles-travel.pns-respray-loses-heat",
+    "law-crime.clear-vehicle-icon"
+   ]
+  },
+  {
+   "id": "seed-031",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "travel",
+   "question": "how much does it cost to skip a taxi ride",
+   "variants": [
+    "taxi skip",
+    "skip journey cost",
+    "rydeme skip"
+   ],
+   "good_answer": "$100 on top of the fare.",
+   "expect": [
+    "vehicles-travel.skip-fee-100",
+    "settings-controls.rydeme-skip",
+    "community.rydeme-skip-100"
+   ]
+  },
+  {
+   "id": "seed-032",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "map",
+   "question": "fastest way to clear the map fog",
+   "variants": [
+    "map fog",
+    "unfog the map",
+    "fog of war"
+   ],
+   "good_answer": "Fly a crop-duster over the map.",
+   "expect": [
+    "world-activities.unfog-by-crop-duster",
+    "vehicles-travel.fly-to-unfog-map",
+    "term:map-fog",
+    "world-activities.fog-clears-by-segment"
+   ]
+  },
+  {
+   "id": "seed-033",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-many",
+   "topic": "collectibles",
+   "question": "how many stunt jumps are there",
+   "variants": [
+    "stunt jumps",
+    "unique stunt jumps count",
+    "stunts"
+   ],
+   "good_answer": "130 stunt jumps (397 stunts in total).",
+   "expect": [
+    "world-activities.stunts-397",
+    "activity:stunt-jumps",
+    "collectible-set:stunts"
+   ]
+  },
+  {
+   "id": "seed-034",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-many",
+   "topic": "collectibles",
+   "question": "how many basketball hoops",
+   "variants": [
+    "basketball",
+    "hoops"
+   ],
+   "good_answer": "100 hoops.",
+   "expect": [
+    "world-activities.basketball-hoops-100",
+    "collectible-set:basketball-hoops",
+    "activity:basketball"
+   ]
+  },
+  {
+   "id": "seed-035",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-many",
+   "topic": "collectibles",
+   "question": "how many flamingos do i need for 100%",
+   "variants": [
+    "cocaine flamingos",
+    "flamingo collectibles"
+   ],
+   "good_answer": "100 of 125.",
+   "expect": [
+    "completion.checklist-flamingos",
+    "collectible-set:cocaine-flamingos"
+   ]
+  },
+  {
+   "id": "seed-036",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "completion",
+   "question": "what do I need for 100 percent",
+   "variants": [
+    "100% checklist",
+    "100 percent completion",
+    "full completion requirements"
+   ],
+   "good_answer": "The 100% checklist entry.",
+   "expect": [
+    "system:completion-checklist",
+    "completion.checklist-exclusions",
+    "community.long-road-100-thresholds"
+   ]
+  },
+  {
+   "id": "seed-037",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "is-missable",
+   "topic": "completion",
+   "question": "are there any missable trophies",
+   "variants": [
+    "missable trophies",
+    "can i miss trophies"
+   ],
+   "good_answer": "None: every story trophy is automatic.",
+   "expect": [
+    "completion.no-missable-trophies-ppx",
+    "story-structure.nothing-missable-for-100",
+    "completion.chapter-1-missables-not-trophy"
+   ]
+  },
+  {
+   "id": "seed-038",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "is-missable",
+   "topic": "missables",
+   "question": "what can I miss in chapter 1",
+   "variants": [
+    "chapter 1 missables",
+    "missable items ch1",
+    "missables"
+   ],
+   "good_answer": "The Chapter 1 missables checklist.",
+   "expect": [
+    "missables-chapter-1",
+    "leaving-chapter-1",
+    "story-structure.ch1-shirley-favours-missable",
+    "story-structure.ch1-meditate-with-lucia-missable",
+    "story-structure.ch1-ring-the-bell-missable",
+    "arsenal.donnies-revolver-missable",
+    "completion.chapter-1-missables-not-trophy"
+   ]
+  },
+  {
+   "id": "seed-039",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "story",
+   "question": "can I replay missions",
+   "variants": [
+    "mission replay",
+    "replay a mission",
+    "chapter select"
+   ],
+   "good_answer": "No mission replay; load a manual save.",
+   "expect": [
+    "story-structure.no-mission-replay"
+   ]
+  },
+  {
+   "id": "seed-040",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "saving",
+   "question": "how do I save the game",
+   "variants": [
+    "save game",
+    "manual save",
+    "autosave"
+   ],
+   "good_answer": "Save system entry.",
+   "expect": [
+    "system:save-game",
+    "story-structure.no-mission-replay"
+   ]
+  },
+  {
+   "id": "seed-041",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-much",
+   "topic": "robberies",
+   "question": "how much do jewelry stores pay",
+   "variants": [
+    "jewellery store robbery",
+    "jewelry heist",
+    "smash and grab"
+   ],
+   "good_answer": "From about $1,000 to $25,000; Yasmani's jobs pay $10k-25k.",
+   "expect": [
+    "law-crime.jewelry-stores-take-values",
+    "economy.jewelry-jobs",
+    "activity:smash-n-grab",
+    "activity:jewelry-jobs"
+   ]
+  },
+  {
+   "id": "seed-042",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "robberies",
+   "question": "who is the best fence for jewelry",
+   "variants": [
+    "fence jewelry",
+    "where to sell jewellery",
+    "best fence"
+   ],
+   "good_answer": "Yasmani in Little Cuba.",
+   "expect": [
+    "law-crime.fence-yasmani-best-jewelry-bills",
+    "economy.early-fences-pay-low",
+    "character:yasmani"
+   ]
+  },
+  {
+   "id": "seed-043",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "robberies",
+   "question": "what are dye packs",
+   "variants": [
+    "marked bills",
+    "dye pack jammer",
+    "money ruined by dye"
+   ],
+   "good_answer": "Hidden dye packs ruin bank cash; the Dye Pack Jammer disables them.",
+   "expect": [
+    "law-crime.marked-bills-dye-packs",
+    "term:marked-bills",
+    "gear:dye-pack-jammer",
+    "arsenal.tool-dye-pack-jammer"
+   ]
+  },
+  {
+   "id": "seed-044",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "how do I rob a bank",
+   "variants": [
+    "bank robbery",
+    "bank heist",
+    "rob banks"
+   ],
+   "good_answer": "Credit Check opens small banks and Payday Loans; big vaults later.",
+   "expect": [
+    "law-crime.bank-target-unlocks",
+    "activity:bank-robbery",
+    "activity:small-bank-jobs",
+    "law-crime.marked-bills-dye-packs"
+   ]
+  },
+  {
+   "id": "seed-045",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "robberies",
+   "question": "how to do a clean robbery without hurting my profile",
+   "variants": [
+    "criminal profile robbery",
+    "robbery professional",
+    "rob without violence"
+   ],
+   "good_answer": "Threatening staff costs nothing; violence does; disable alarm, destroy tapes.",
+   "expect": [
+    "law-crime.clean-robbery-improves-profile",
+    "law-crime.jewelry-robbery-method"
+   ]
+  },
+  {
+   "id": "seed-046",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "profile",
+   "question": "what is the criminal profile",
+   "variants": [
+    "criminal profile tiers",
+    "honor system",
+    "professional or psycho"
+   ],
+   "good_answer": "Five tiers from Professional to Irredeemable.",
+   "expect": [
+    "system:criminal-profile",
+    "progression.cp-five-tiers"
+   ]
+  },
+  {
+   "id": "seed-047",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "profile",
+   "question": "how do I get out of irredeemable",
+   "variants": [
+    "irredeemable",
+    "psycho profile fix"
+   ],
+   "good_answer": "You cannot; only an earlier save.",
+   "expect": [
+    "progression.cp-irredeemable-permanent",
+    "progression.cp-cracked-icon-warning"
+   ]
+  },
+  {
+   "id": "seed-048",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "controls",
+   "question": "how do I crouch",
+   "variants": [
+    "crouch button",
+    "stealth"
+   ],
+   "good_answer": "Circle/B (L3 on Classic).",
+   "expect": [
+    "arsenal.stealth-crouch",
+    "settings-controls.classic-scheme-changes",
+    "control:crouch"
+   ]
+  },
+  {
+   "id": "seed-049",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "controls",
+   "question": "how do I aim down sights",
+   "variants": [
+    "aim down sight",
+    "zoom scope",
+    "ads"
+   ],
+   "good_answer": "Click R3 while aiming a weapon with an optic.",
+   "expect": [
+    "settings-controls.aim-down-sights-r3",
+    "arsenal.aim-controls"
+   ]
+  },
+  {
+   "id": "seed-050",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "settings",
+   "question": "best aim assist setting",
+   "variants": [
+    "aim assist",
+    "targeting mode",
+    "lock on"
+   ],
+   "good_answer": "Lock-On, Partial (default), Free Aim.",
+   "expect": [
+    "settings-controls.targeting-modes",
+    "setting:targeting"
+   ]
+  },
+  {
+   "id": "seed-051",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "controls",
+   "question": "how do I use focus slow motion",
+   "variants": [
+    "focus button",
+    "slow mo",
+    "bullet time"
+   ],
+   "good_answer": "L3 + R3.",
+   "expect": [
+    "settings-controls.focus-l3-r3",
+    "stat:focus",
+    "setting:focus-input"
+   ]
+  },
+  {
+   "id": "seed-052",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "controls",
+   "question": "how do I switch weapons",
+   "variants": [
+    "weapon wheel",
+    "loadout",
+    "change guns"
+   ],
+   "good_answer": "Hold L1/LB for the loadout; swapping carried guns needs a locker or trunk.",
+   "expect": [
+    "arsenal.loadout-open",
+    "system:loadout",
+    "arsenal.swap-needs-locker-or-trunk",
+    "arsenal.quick-swap"
+   ]
+  },
+  {
+   "id": "seed-053",
+   "persona": "collector",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where is the free weapon stash in tequesta",
+   "variants": [
+    "cockroach xtreme 556",
+    "free guns stash",
+    "toilet paper stash"
+   ],
+   "good_answer": "Behind a wall of toilet paper in Tequesta.",
+   "expect": [
+    "arsenal.cockroach-stash-tequesta",
+    "weapon:cockroach-xtreme-556"
+   ]
+  },
+  {
+   "id": "seed-054",
+   "persona": "collector",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "weapons",
+   "question": "where do I find the smuggler gorse shotgun",
+   "variants": [
+    "smuggler gorse 425",
+    "smugglers shotgun"
+   ],
+   "good_answer": "By a beached smuggler's boat on a Permit Keys island.",
+   "expect": [
+    "arsenal.smuggler-gorse-location",
+    "weapon:smuggler-gorse-425"
+   ]
+  },
+  {
+   "id": "seed-055",
+   "persona": "collector",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "weapons",
+   "question": "best sniper rifle",
+   "variants": [
+    "sniper",
+    "kingfishers laird"
+   ],
+   "good_answer": "Kingfishers Laird 350, per Dexerto.",
+   "expect": [
+    "arsenal.kingfishers-laird-rank",
+    "weapon:kingfishers-laird-350"
+   ]
+  },
+  {
+   "id": "seed-056",
+   "persona": "collector",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "is-missable",
+   "topic": "weapons",
+   "question": "donnie's revolver missable",
+   "variants": [
+    "donnies gun",
+    "H&L .38",
+    "revolver in the trunk"
+   ],
+   "good_answer": "In Donnie's car trunk during Don Gone; gone if missed.",
+   "expect": [
+    "arsenal.donnies-revolver-missable",
+    "weapon:donnies-hl-38"
+   ]
+  },
+  {
+   "id": "seed-057",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "activities",
+   "question": "kenton treasure dive locations",
+   "variants": [
+    "kenton treasure",
+    "shipwreck sets",
+    "treasure diving"
+   ],
+   "good_answer": "Seven shipwreck sets marked with purple chests; five needed.",
+   "expect": [
+    "world-activities.kenton-sets-7",
+    "activity:treasure-diving",
+    "collectible-set:kenton-sets",
+    "completion.kenton-staged-unlock"
+   ]
+  },
+  {
+   "id": "seed-058",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "gear",
+   "question": "where do I get the metal detector",
+   "variants": [
+    "metal detector",
+    "find doubloons"
+   ],
+   "good_answer": "From Kenton in Island Dreams, Chapter 1.",
+   "expect": [
+    "arsenal.tool-metal-detector",
+    "world-activities.metal-detector-doubloons",
+    "gear:metal-detector"
+   ]
+  },
+  {
+   "id": "seed-059",
+   "persona": "completionist",
+   "position": {
+    "stage": "finished"
+   },
+   "type": "how",
+   "topic": "secrets",
+   "question": "how do I start the UFO questline",
+   "variants": [
+    "ufo",
+    "alien easter egg",
+    "the truth is out there trophy"
+   ],
+   "good_answer": "A random night event near the Starlet Motel.",
+   "expect": [
+    "completion.ufo-trigger",
+    "activity:ufo-alien-questline",
+    "progression.ufo-all-three-stats",
+    "world-activities.ufo-trophy-starlet-motel",
+    "trophy:the-truth-is-out-there"
+   ]
+  },
+  {
+   "id": "seed-060",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "secrets",
+   "question": "tommy vercetti easter egg",
+   "variants": [
+    "tommy vercetti outfit",
+    "malibu club easter egg",
+    "vice city portal"
+   ],
+   "good_answer": "Multi-step easter egg giving Tommy's outfit and bike.",
+   "expect": [
+    "completion.easter-egg-tommy-vercetti",
+    "activity:tommy-vercetti-easter-egg",
+    "law-crime.vice-city-portal-clears-six-stars"
+   ]
+  },
+  {
+   "id": "seed-061",
+   "persona": "returning",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "what-changed",
+   "topic": "patches",
+   "question": "what did the latest patch fix",
+   "variants": [
+    "patch notes",
+    "title update 930",
+    "november 30 update",
+    "latest update"
+   ],
+   "good_answer": "Title Update 930.087.001 fixes.",
+   "expect": [
+    "patch:title-update-930-087-001",
+    "meta-tech.patch-timeline-two-updates",
+    "community.patch2-fixes",
+    "meta-tech.tu-930-character-swap-fixes",
+    "meta-tech.patch-notes-live-on-support"
+   ]
+  },
+  {
+   "id": "seed-062",
+   "persona": "returning",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "patches",
+   "question": "how many updates has gta 6 had",
+   "variants": [
+    "patch history",
+    "updates so far"
+   ],
+   "good_answer": "Two: Launch Update and Title Update 930.087.001.",
+   "expect": [
+    "meta-tech.patch-timeline-two-updates"
+   ]
+  },
+  {
+   "id": "seed-063",
+   "persona": "first-timer",
+   "position": {
+    "stage": "before"
+   },
+   "type": "how-much",
+   "topic": "tech",
+   "question": "how big is the install size",
+   "variants": [
+    "install size",
+    "storage space needed",
+    "how many gb"
+   ],
+   "good_answer": "About 212 GB.",
+   "expect": [
+    "meta-tech.install-size"
+   ]
+  },
+  {
+   "id": "seed-064",
+   "persona": "first-timer",
+   "position": {
+    "stage": "before"
+   },
+   "type": "what",
+   "topic": "editions",
+   "question": "what's in the ultimate edition",
+   "variants": [
+    "ultimate edition contents",
+    "ultimate edition worth it",
+    "editions price"
+   ],
+   "good_answer": "16 story-mode items; $99.99; digital only.",
+   "expect": [
+    "meta-tech.ultimate-edition-contents",
+    "term:ultimate-edition",
+    "meta-tech.edition-prices"
+   ]
+  },
+  {
+   "id": "seed-065",
+   "persona": "first-timer",
+   "position": {
+    "stage": "before"
+   },
+   "type": "what",
+   "topic": "tech",
+   "question": "is there a pc version",
+   "variants": [
+    "pc release",
+    "gta 6 on pc"
+   ],
+   "good_answer": "No PC version yet.",
+   "expect": [
+    "meta-tech.no-pc-version-at-launch",
+    "term:project-leonida",
+    "meta-tech.pc-q1-2027-report"
+   ]
+  },
+  {
+   "id": "seed-066",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "online",
+   "question": "is gta online included",
+   "variants": [
+    "gta 6 online",
+    "multiplayer"
+   ],
+   "good_answer": "GTA Online entry.",
+   "expect": [
+    "term:gta-online"
+   ]
+  },
+  {
+   "id": "seed-067",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "trophies",
+   "question": "how do I get the master of none trophy",
+   "variants": [
+    "master of none",
+    "try every activity trophy"
+   ],
+   "good_answer": "One go at each of nine activities.",
+   "expect": [
+    "world-activities.master-of-none-nine",
+    "trophy:master-of-none",
+    "community.master-of-none-nine-activities"
+   ]
+  },
+  {
+   "id": "seed-068",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "trophies",
+   "question": "little boxes trophy garages",
+   "variants": [
+    "buy all garages trophy",
+    "little boxes"
+   ],
+   "good_answer": "Buy all eight purchasable garages.",
+   "expect": [
+    "vehicles-travel.little-boxes-trophy-all-garages",
+    "completion.little-boxes-garages",
+    "trophy:little-boxes"
+   ]
+  },
+  {
+   "id": "seed-069",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "is-missable",
+   "topic": "trophies",
+   "question": "do I need the balcony meditation for positive mental attitude",
+   "variants": [
+    "positive mental attitude",
+    "meditation trophy",
+    "meditate with lucia"
+   ],
+   "good_answer": "Disputed; the Almanac shows both sides.",
+   "expect": [
+    "completion.pma-balcony-maybe-required",
+    "completion.pma-balcony-not-required",
+    "progression.ch1-meditation-trophy-needed",
+    "progression.ch1-meditation-trophy-not-needed",
+    "story-structure.ch1-meditation-not-needed-for-trophy",
+    "trophy:positive-mental-attitude",
+    "progression.meditate-with-lucia-missable",
+    "story-structure.ch1-meditate-with-lucia-missable"
+   ]
+  },
+  {
+   "id": "seed-070",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-many",
+   "topic": "activities",
+   "question": "how many meditation spots",
+   "variants": [
+    "meditation",
+    "meditation locations"
+   ],
+   "good_answer": "18 meditations at 10 spots.",
+   "expect": [
+    "world-activities.meditation-18-spots",
+    "collectible-set:meditation-spots",
+    "activity:meditation"
+   ]
+  },
+  {
+   "id": "seed-071",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-many",
+   "topic": "activities",
+   "question": "how many drone races",
+   "variants": [
+    "top fun drone races",
+    "drone time trials"
+   ],
+   "good_answer": "14 locations, 42 time trials.",
+   "expect": [
+    "world-activities.drone-races-42",
+    "activity:top-fun-drone-races",
+    "completion.checklist-drones"
+   ]
+  },
+  {
+   "id": "seed-072",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "activities",
+   "question": "where are the golf courses",
+   "variants": [
+    "golf",
+    "mini golf",
+    "play golf"
+   ],
+   "good_answer": "Leaf Links and Mount Hailes; three mini golf courses.",
+   "expect": [
+    "world-activities.golf-courses",
+    "activity:golf",
+    "activity:mini-golf",
+    "activity:golf-putting"
+   ]
+  },
+  {
+   "id": "seed-073",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "where",
+   "topic": "activities",
+   "question": "where are the strip clubs",
+   "variants": [
+    "strip club",
+    "strip clubs locations"
+   ],
+   "good_answer": "NINE1NINE, Jack of Hearts, Delights Cabaret.",
+   "expect": [
+    "world-activities.strip-clubs",
+    "location:nine1nine",
+    "location:jack-of-hearts",
+    "location:delights-cabaret"
+   ]
+  },
+  {
+   "id": "seed-074",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how-many",
+   "topic": "media",
+   "question": "how many radio stations are there",
+   "variants": [
+    "radio stations",
+    "radio"
+   ],
+   "good_answer": "22 stations.",
+   "expect": [
+    "world-activities.radio-22-stations"
+   ]
+  },
+  {
+   "id": "seed-075",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "pets",
+   "question": "can I have a pet dog",
+   "variants": [
+    "pet",
+    "own a dog",
+    "dolores the snake"
+   ],
+   "good_answer": "No pet ownership; Dolores the snake is the only pet.",
+   "expect": [
+    "world-activities.no-pet-ownership",
+    "progression.feed-dolores-focus",
+    "activity:pet-animals",
+    "progression.pet-animals-focus"
+   ]
+  },
+  {
+   "id": "seed-076",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "money",
+   "question": "best way to make money early",
+   "variants": [
+    "make money chapter 1",
+    "money early game",
+    "how to get rich"
+   ],
+   "good_answer": "Story missions, store hold-ups, hideouts, races and Kenton's treasure.",
+   "expect": [
+    "economy.chapter-1-income",
+    "economy.treasure-diving-income",
+    "economy.store-robberies-pay-little",
+    "money"
+   ]
+  },
+  {
+   "id": "seed-077",
+   "persona": "optimiser",
+   "position": {
+    "stage": "finished"
+   },
+   "type": "how",
+   "topic": "money",
+   "question": "fastest money after the story",
+   "variants": [
+    "post story money",
+    "vault farming",
+    "money cheat"
+   ],
+   "good_answer": "Chaining vault robberies; a $250,000 money cheat (disables saving).",
+   "expect": [
+    "economy.post-story-vault-farming",
+    "economy.money-cheat-post-story",
+    "economy.large-bank-vaults"
+   ]
+  },
+  {
+   "id": "seed-078",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "bug",
+   "topic": "bugs",
+   "question": "fully catered mission appears twice",
+   "variants": [
+    "fully catered bug",
+    "catering truck duplicate"
+   ],
+   "good_answer": "Patched in 930.087.001; reboot.",
+   "expect": [
+    "meta-tech.bug-catering-truck-duplicate",
+    "community.patch2-fixes"
+   ]
+  },
+  {
+   "id": "seed-079",
+   "persona": "stuck",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "bug",
+   "topic": "bugs",
+   "question": "phone call not coming mission won't start",
+   "variants": [
+    "mission wont start",
+    "phone call bug",
+    "story blocker"
+   ],
+   "good_answer": "The Launch Update fixed story phone calls that never arrived.",
+   "expect": [
+    "completion.update-1-phone-calls",
+    "meta-tech.launch-update-fixes",
+    "term:progress-blocker"
+   ]
+  },
+  {
+   "id": "seed-080",
+   "persona": "veteran",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "controls",
+   "question": "can I use the classic controls",
+   "variants": [
+    "classic control scheme",
+    "gta 5 controls"
+   ],
+   "good_answer": "Classic scheme moves Run, Jump, Melee, Crouch.",
+   "expect": [
+    "settings-controls.classic-scheme-changes"
+   ]
+  },
+  {
+   "id": "seed-081",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "vehicles",
+   "question": "how do I register a car",
+   "variants": [
+    "vehicle registration",
+    "personal vehicle",
+    "keep a car"
+   ],
+   "good_answer": "Registration opens in Chapter 2 with Moses; needs a free garage slot.",
+   "expect": [
+    "vehicles-travel.registration-unlocks-moses-ch2",
+    "system:vehicle-registration",
+    "vehicles-travel.registration-needs-free-slot"
+   ]
+  },
+  {
+   "id": "seed-082",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "vehicles",
+   "question": "how do I buy a garage",
+   "variants": [
+    "garages",
+    "buy garage",
+    "property"
+   ],
+   "good_answer": "After Daily Driver, via the Vice City Real Estate app.",
+   "expect": [
+    "vehicles-travel.garages-unlock-daily-driver",
+    "app:vice-city-real-estate",
+    "completion.little-boxes-garages"
+   ]
+  },
+  {
+   "id": "seed-083",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "phone",
+   "question": "how do I scan a car with my phone",
+   "variants": [
+    "waink scan",
+    "scan vehicle",
+    "waink"
+   ],
+   "good_answer": "Hold D-pad Up, then R1/RB on the car.",
+   "expect": [
+    "law-crime.scan-cars-with-waink",
+    "vehicles-travel.waink-scan-shows-security",
+    "app:waink",
+    "activity:waink-scanning"
+   ]
+  },
+  {
+   "id": "seed-084",
+   "persona": "first-timer",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "gear",
+   "question": "how do I use the parachute",
+   "variants": [
+    "parachute",
+    "open parachute"
+   ],
+   "good_answer": "Shares the armour slot; press X/A to open.",
+   "expect": [
+    "arsenal.parachute-passive",
+    "arsenal.parachute-armor-slot",
+    "gear:parachute"
+   ]
+  },
+  {
+   "id": "seed-085",
+   "persona": "optimiser",
+   "position": {
+    "stage": "playing",
+    "chapter": 1,
+    "ceiling": 1
+   },
+   "type": "how-much",
+   "topic": "money",
+   "question": "pending payment what does it mean",
+   "variants": [
+    "pending payments",
+    "checking account full",
+    "buckme limit"
+   ],
+   "good_answer": "When checking is full, income waits as a pending payment.",
+   "expect": [
+    "economy.pending-payments-when-full",
+    "term:pending-payment",
+    "system:buckme-checking",
+    "economy.free-room-to-release-pending"
+   ]
+  },
+  {
+   "id": "seed-086",
+   "persona": "mid-playthrough",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "what",
+   "topic": "gear",
+   "question": "what tools do I get in chapter 3",
+   "variants": [
+    "snap gun",
+    "key cloner",
+    "pry bar"
+   ],
+   "good_answer": "Snap Gun, Pry Bar, Cut-Off Tool, Key Cloner, Dye Pack Jammer.",
+   "expect": [
+    "arsenal.chapter-3-toolkit",
+    "arsenal.tool-snap-gun",
+    "gear:snap-gun",
+    "gear:key-cloner",
+    "gear:pry-bar"
+   ]
+  },
+  {
+   "id": "seed-087",
+   "persona": "explorer",
+   "position": {
+    "stage": "playing",
+    "chapter": 2,
+    "ceiling": 1
+   },
+   "type": "how",
+   "topic": "activities",
+   "question": "how do I unlock hunting",
+   "variants": [
+    "hunting",
+    "bret vogel hunting",
+    "hunt animals"
+   ],
+   "good_answer": "Hunting pays after meeting Bret Vogel in Veteran Hunted (Chapter 2).",
+   "expect": [
+    "world-activities.hunting-unlock-veteran-hunted",
+    "activity:hunting",
+    "activity:bret-vogel-hunting",
+    "story-structure.coffee-break-unlocks-pawn-hunting"
+   ]
+  },
+  {
+   "id": "seed-088",
+   "persona": "completionist",
+   "position": {
+    "stage": "playing",
+    "chapter": 3,
+    "ceiling": 1
+   },
+   "type": "how-many",
+   "topic": "collectibles",
+   "question": "how many collectible cards are there",
+   "variants": [
+    "trading cards",
+    "collectible cards"
+   ],
+   "good_answer": "480 fixed pickups.",
+   "expect": [
+    "completion.cards-finite",
+    "collectible-set:collectible-cards"
+   ]
+  }
+ ]
+}
