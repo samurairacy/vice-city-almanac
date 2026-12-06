@@ -649,7 +649,8 @@
     "spoiler": 1,
     "chapter": 1,
     "aliases": [
-      "H&L .38 revolver"
+      "H&L .38 revolver",
+      "Donnie's revolver"
     ],
     "attrs": {
       "class": "revolver",
@@ -2101,10 +2102,9 @@
       "missable": {
         "cutoff": "mission:vcia-takedown",
         "recovery": "reload-only",
-        "recover_how": "Reload the manual save you made before VCIA Takedown and pick it up during the mission, before boarding the getaway van.",
         "claim": "story-structure.ch4-francisco-lmg",
         "stakes": "reward",
-        "note": "Beebom says it is gone for good once you leave without it."
+        "note": "Closes inside VCIA Takedown: it lies on the ground during Jason's tarmac fight while Andrea loads the bags, and is gone once you board the getaway van (Beebom, PowerPyx)."
       }
     },
     "sources": [
@@ -2516,7 +2516,9 @@
     "summary": "Unique weapon variant looted at Illegal Goods Store.",
     "spoiler": 1,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "Eris Fresh DSG9"
+    ],
     "attrs": {
       "class": "smg",
       "unique": true,
@@ -3308,7 +3310,8 @@
     "spoiler": 0,
     "chapter": null,
     "aliases": [
-      "SMS-01"
+      "SMS-01",
+      "Shrewsberry SMS-01"
     ],
     "attrs": {
       "class": "sniper-rifle",
@@ -3795,7 +3798,8 @@
     "spoiler": 0,
     "chapter": 1,
     "aliases": [
-      "Jason's engraved ES9"
+      "Jason's engraved ES9",
+      "Jason's engraved pistol"
     ],
     "attrs": {
       "class": "pistol",
@@ -3822,7 +3826,8 @@
     "spoiler": 0,
     "chapter": 2,
     "aliases": [
-      "Lucia's engraved K17"
+      "Lucia's engraved K17",
+      "Lucia's engraved pistol"
     ],
     "attrs": {
       "class": "pistol",
@@ -3860,7 +3865,7 @@
         "cutoff": "mission:headliners",
         "recovery": "unknown",
         "recover_how": "Reload a manual save from before the mission and search the VYB building during it.",
-        "claim": "arsenal.dwnplys-k17-where",
+        "claim": "arsenal.ch4-vyb-building-k17",
         "stakes": "reward",
         "note": "One tier-4 source; the building stays shut after the mission."
       }
@@ -4485,7 +4490,15 @@
       "base_weapon": "weapon:schlamm-dw-9",
       "acquisition": "Random furry-crew encounter, Vice City",
       "preinstalled": null,
-      "carries_over": null
+      "carries_over": null,
+      "missable": {
+        "cutoff": null,
+        "recovery": "never",
+        "recover_how": null,
+        "claim": "community.furry-dw-9-lost-if-ignored",
+        "stakes": "reward",
+        "note": "Relayed player reports: lost if the man dies or the encounter is ignored."
+      }
     },
     "sources": [
       "https://detonated.com/gta-6-weapon-variant-locations",

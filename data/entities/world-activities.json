@@ -1117,7 +1117,7 @@
     "attrs": {
       "kind": "bar-game",
       "repeatable": true,
-      "duo": false,
+      "duo": true,
       "trains": [
         "stat:focus"
       ],
@@ -1139,7 +1139,7 @@
     "attrs": {
       "kind": "sport",
       "repeatable": true,
-      "duo": false,
+      "duo": true,
       "trains": [],
       "rewards": null
     },
@@ -2228,7 +2228,9 @@
           "opens_by": "code",
           "code": "6969",
           "is_key": true,
-          "claim": "law-crime.la-cascara-safe"
+          "claim": "law-crime.la-cascara-safe",
+          "value_low": 5000,
+          "value_high": 5000
         },
         {
           "ordinal": 2,
@@ -2392,11 +2394,11 @@
       "trains": [],
       "rewards": null,
       "missable": {
-        "cutoff": "mission:heist-planning",
+        "cutoff": "mission:the-cartel-heist",
         "recovery": "never",
         "claim": "story-structure.ch3-dubious-provenance-followups",
         "stakes": "unknown",
-        "note": "Beebom says finish them before Chapter 3 ends; a relayed community report says the antique-store statue follow-up can disappear if left into the later heist planning, so the earlier point is used."
+        "note": "Beebom, PowerPyx and VGC say finish them before Chapter 3 ends, which is The Cartel Heist; a relayed community report says the statue follow-up can vanish earlier, during the heist preparations, so do them early."
       }
     },
     "sources": [
@@ -2407,7 +2409,7 @@
     "id": "activity:status-auto-free-cars",
     "type": "activity",
     "name": "Free cars at Status Auto Imports",
-    "summary": "At the start of Chapter 4, Jason and Lucia can each claim one free car from five at Status Auto Imports in Bayside.",
+    "summary": "Early in Chapter 4, in the mission Company Cars, Jason and Lucia each claim one free car from five at Status Auto Imports.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
@@ -2422,7 +2424,7 @@
         "recovery": "unknown",
         "claim": "story-structure.ch4-free-cars-status-auto",
         "stakes": "reward",
-        "note": "On Beebom's Chapter 4 missables list; no deadline is given, so Sunset is only the outer bound."
+        "note": "Hard to miss: the cars come from the story mission Company Cars (PowerPyx, VGC). On Beebom's Chapter 4 missables list as a reminder."
       }
     },
     "sources": [
@@ -2523,7 +2525,9 @@
           "opens_by": "code",
           "code": "0300",
           "is_key": true,
-          "claim": "law-crime.kingpin-bowling-safe-code"
+          "claim": "law-crime.kingpin-bowling-safe-code",
+          "value_low": 3000,
+          "value_high": 7000
         }
       ]
     },
@@ -2714,14 +2718,18 @@
           "label": "Safe",
           "opens_by": "break-open",
           "is_key": true,
-          "claim": "law-crime.backroom-weed-front-loot"
+          "claim": "law-crime.backroom-weed-front-loot",
+          "value_low": 900,
+          "value_high": 900
         },
         {
           "ordinal": 2,
           "label": "Weed",
           "opens_by": "none",
           "is_key": false,
-          "claim": "law-crime.backroom-weed-front-loot"
+          "claim": "law-crime.backroom-weed-front-loot",
+          "value_low": 500,
+          "value_high": 500
         }
       ]
     },
@@ -2974,7 +2982,9 @@
           "where": "Under the desk fan",
           "opens_by": "break-open",
           "is_key": true,
-          "claim": "law-crime.m7-weed-grow-valuables"
+          "claim": "law-crime.m7-weed-grow-valuables",
+          "value_low": 3500,
+          "value_high": 3500
         },
         {
           "ordinal": 3,
@@ -3026,7 +3036,9 @@
           "code_varies": true,
           "code_clue": "Ground-floor computer screen; most guides read 1886, one 1887",
           "is_key": true,
-          "claim": "law-crime.palmer-fishing-code"
+          "claim": "law-crime.palmer-fishing-code",
+          "value_low": 3000,
+          "value_high": 3700
         }
       ]
     },
@@ -3063,7 +3075,9 @@
           "code": "1819",
           "code_clue": "Last line of an email on a computer",
           "is_key": true,
-          "claim": "law-crime.watson-bay-safehouse-code"
+          "claim": "law-crime.watson-bay-safehouse-code",
+          "value_low": 3000,
+          "value_high": 9800
         },
         {
           "ordinal": 3,
@@ -3078,7 +3092,9 @@
           "item": "vehicle:canis-black-moth-kamacho",
           "where": "Garage",
           "is_key": true,
-          "claim": "law-crime.watson-bay-safehouse-valuables"
+          "claim": "law-crime.watson-bay-safehouse-valuables",
+          "value_low": 16315,
+          "value_high": 16315
         }
       ]
     },
@@ -3213,7 +3229,9 @@
           "ordinal": 3,
           "item": "vehicle:bravado-devils-rope-gauntlet",
           "is_key": true,
-          "claim": "law-crime.hog-stars-valuables"
+          "claim": "law-crime.hog-stars-valuables",
+          "value_low": 19665,
+          "value_high": 19665
         }
       ]
     },
@@ -3289,7 +3307,8 @@
           "where": "Recording-booth room",
           "opens_by": "break-open",
           "is_key": true,
-          "claim": "law-crime.sound4sound-valuables"
+          "claim": "law-crime.sound4sound-valuables",
+          "value_low": 5000
         }
       ]
     },
@@ -3323,7 +3342,9 @@
           "item": "vehicle:pegassi-charred-toros",
           "where": "Parked by the house",
           "is_key": true,
-          "claim": "law-crime.la-perle-trap-house-valuables"
+          "claim": "law-crime.la-perle-trap-house-valuables",
+          "value_low": 20195,
+          "value_high": 20195
         }
       ]
     },
@@ -3353,7 +3374,9 @@
           "where": "Back room of Drip Drops; holds the note with the second code",
           "opens_by": "break-open",
           "is_key": true,
-          "claim": "law-crime.illegal-sneaker-trade-code"
+          "claim": "law-crime.illegal-sneaker-trade-code",
+          "value_low": 1600,
+          "value_high": 5100
         },
         {
           "ordinal": 2,
@@ -3363,7 +3386,9 @@
           "code": "4124",
           "code_clue": "Note inside the Drip Drops safe",
           "is_key": true,
-          "claim": "law-crime.illegal-sneaker-trade-code"
+          "claim": "law-crime.illegal-sneaker-trade-code",
+          "value_low": 2000,
+          "value_high": 2300
         }
       ]
     },
@@ -3879,7 +3904,9 @@
           "where": "Back of Palmis Liquor, through the rear keypad door (1426, or a Snap Gun)",
           "opens_by": "break-open",
           "is_key": true,
-          "claim": "law-crime.cigar-import-front-entry"
+          "claim": "law-crime.cigar-import-front-entry",
+          "value_low": 4510,
+          "value_high": 4510
         }
       ]
     },
@@ -4011,7 +4038,9 @@
           "ordinal": 4,
           "item": "vehicle:progen-royal-ruby-emerus",
           "is_key": true,
-          "claim": "law-crime.vespucci-mansion-valuables"
+          "claim": "law-crime.vespucci-mansion-valuables",
+          "value_low": 30000,
+          "value_high": 30000
         }
       ]
     },
@@ -4101,7 +4130,9 @@
           "code_varies": true,
           "code_clue": "Note on the drug-packing table",
           "is_key": true,
-          "claim": "law-crime.carter-mining-code-varies"
+          "claim": "law-crime.carter-mining-code-varies",
+          "value_low": 13000,
+          "value_high": 14000
         },
         {
           "ordinal": 2,
@@ -4552,7 +4583,19 @@
     "attrs": {
       "region": "region:key-lento",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://beebom.com/gta-6-chapter-1-missable-items-activities/",
@@ -4692,7 +4735,19 @@
     "attrs": {
       "region": "region:watson-bay",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -4709,7 +4764,19 @@
     "attrs": {
       "region": "region:capri",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -4727,7 +4794,19 @@
     "attrs": {
       "region": "region:hamlet",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -4746,7 +4825,19 @@
     "attrs": {
       "region": "region:southside",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -4763,7 +4854,19 @@
     "attrs": {
       "region": "region:southside",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -4780,9 +4883,21 @@
       "Donovan Banks and Co"
     ],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:peacock-bay",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -4800,7 +4915,19 @@
     "attrs": {
       "region": "region:tequesta",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -4818,7 +4945,19 @@
     "attrs": {
       "region": "region:salton",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -4835,9 +4974,21 @@
       "Icegem"
     ],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:downtown",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -4855,9 +5006,21 @@
       "Richardson Jewelry"
     ],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:downtown",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -4873,9 +5036,21 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:downtown",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -4891,9 +5066,21 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:downtown",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -4911,7 +5098,19 @@
     "attrs": {
       "region": "region:little-cuba",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -4928,7 +5127,19 @@
     "attrs": {
       "region": "region:balsero",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -4946,7 +5157,19 @@
     "attrs": {
       "region": "region:balsero",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -4964,7 +5187,19 @@
     "attrs": {
       "region": "region:rockridge",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -4983,7 +5218,19 @@
     "attrs": {
       "region": "region:rockridge",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -5002,7 +5249,19 @@
     "attrs": {
       "region": "region:vice-city",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -5019,7 +5278,19 @@
     "attrs": {
       "region": "region:crosstown",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -5036,7 +5307,19 @@
     "attrs": {
       "region": "region:la-perle",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -5053,9 +5336,21 @@
       "Blanc and Giroux"
     ],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:decor-district",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5071,9 +5366,21 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:decor-district",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5089,9 +5396,21 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:decor-district",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5109,9 +5428,21 @@
       "Ayoka Jewelers"
     ],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:vice-beach",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5129,7 +5460,19 @@
     "attrs": {
       "region": "region:vice-beach",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5147,9 +5490,21 @@
       "Casa de Empeño"
     ],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:vice-beach",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -5166,7 +5521,19 @@
     "attrs": {
       "region": "region:ocean-beach",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5184,7 +5551,19 @@
     "attrs": {
       "region": "region:ocean-beach",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5202,7 +5581,19 @@
     "attrs": {
       "region": "region:belville",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5218,9 +5609,21 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:leonard-county",
+      "region": "region:waning-sands",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5236,9 +5639,21 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:leonard-county",
+      "region": "region:waning-sands",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5258,7 +5673,19 @@
     "attrs": {
       "region": "region:port-gellhorn",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -5277,7 +5704,19 @@
     "attrs": {
       "region": "region:ambrosia",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room",
+          "opens_by": "staff",
+          "code_varies": true,
+          "code_clue": "A threatened clerk gives it up, or it is on a note on site",
+          "is_key": true,
+          "claim": "law-crime.smash-n-grab-needs-back-safe"
+        }
+      ]
     },
     "sources": [
       "https://powerpyx.com/gta-6-all-smash-n-grabs-locations"
@@ -5361,7 +5800,7 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:peacock-bay",
       "kind": "hideout",
       "services": []
     },
@@ -5379,7 +5818,7 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:peacock-bay",
       "kind": "hideout",
       "services": []
     },
@@ -5399,7 +5838,7 @@
       "Shorefront Downtown"
     ],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:downtown",
       "kind": "hideout",
       "services": []
     },
@@ -5437,7 +5876,7 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:bayside",
       "kind": "hideout",
       "services": []
     },
@@ -5455,7 +5894,7 @@
     "chapter": 3,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:washington-beach",
       "kind": "hideout",
       "services": []
     },
@@ -5621,7 +6060,7 @@
       "Lombank Downtown"
     ],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:downtown",
       "kind": "hideout",
       "services": [],
       "valuables": [
@@ -5652,7 +6091,7 @@
       "Fleeca Downtown"
     ],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:downtown",
       "kind": "hideout",
       "services": []
     },
@@ -5751,7 +6190,16 @@
     "attrs": {
       "region": "region:hamlet",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room behind the counter (Snap Gun for a locked door)",
+          "is_key": true,
+          "claim": "law-crime.payday-counts-with-safe"
+        }
+      ]
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
@@ -5769,7 +6217,16 @@
     "attrs": {
       "region": "region:hamlet",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room behind the counter (Snap Gun for a locked door)",
+          "is_key": true,
+          "claim": "law-crime.payday-counts-with-safe"
+        }
+      ]
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
@@ -5789,7 +6246,16 @@
     "attrs": {
       "region": "region:southside",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room behind the counter (Snap Gun for a locked door)",
+          "is_key": true,
+          "claim": "law-crime.payday-counts-with-safe"
+        }
+      ]
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
@@ -5809,7 +6275,16 @@
     "attrs": {
       "region": "region:little-cuba",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room behind the counter (Snap Gun for a locked door)",
+          "is_key": true,
+          "claim": "law-crime.payday-counts-with-safe"
+        }
+      ]
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
@@ -5829,7 +6304,16 @@
     "attrs": {
       "region": "region:rockridge",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room behind the counter (Snap Gun for a locked door)",
+          "is_key": true,
+          "claim": "law-crime.payday-counts-with-safe"
+        }
+      ]
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
@@ -5847,7 +6331,16 @@
     "attrs": {
       "region": "region:la-perle",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room behind the counter (Snap Gun for a locked door)",
+          "is_key": true,
+          "claim": "law-crime.payday-counts-with-safe"
+        }
+      ]
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
@@ -5867,7 +6360,16 @@
     "attrs": {
       "region": "region:port-gellhorn",
       "kind": "hideout",
-      "services": []
+      "services": [],
+      "valuables": [
+        {
+          "ordinal": 1,
+          "label": "Back-room safe",
+          "where": "Back room behind the counter (Snap Gun for a locked door)",
+          "is_key": true,
+          "claim": "law-crime.payday-counts-with-safe"
+        }
+      ]
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
@@ -6134,6 +6636,109 @@
       "https://www.powerpyx.com/gta-6-full-world-map-revealed",
       "https://insider-gaming.com/gta-6-map-location-poi/",
       "https://allthings.how/gta-6-map-leonida-official/"
+    ]
+  },
+  {
+    "id": "region:peacock-bay",
+    "type": "region",
+    "name": "Peacock Bay",
+    "summary": "District of Vice City on the mainland, with banks and a jewellery store to rob.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:vice-city"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://gta.wiki/w/Leonida",
+      "https://leonidainteractive.com/wiki/locations/vice-city-districts"
+    ]
+  },
+  {
+    "id": "region:decor-district",
+    "type": "region",
+    "name": "Decor District",
+    "summary": "District of Vice City north of Stockyard, with a cluster of three jewellery stores.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Vice Decor District"
+    ],
+    "attrs": {
+      "parent": "region:vice-city"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+      "https://gta.wiki/w/Leonida"
+    ]
+  },
+  {
+    "id": "region:gullet-marsh",
+    "type": "region",
+    "name": "Gullet Marsh",
+    "summary": "Marshland in Mariana County, among the Pelican Valley swamps.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "parent": "region:pelican-valley"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed"
+    ]
+  },
+  {
+    "id": "location:y-hotel-suite",
+    "type": "location",
+    "name": "Y Hotel suite",
+    "summary": "Room 701 on the seventh floor of the Y Hotel in Ocean Beach, the safehouse in Chapter 4.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Y Hotel Room 701",
+      "Y Hotel safehouse"
+    ],
+    "attrs": {
+      "region": "region:ocean-beach",
+      "kind": "safehouse",
+      "services": [
+        "sleep",
+        "save",
+        "wardrobe",
+        "shower"
+      ]
+    },
+    "sources": [
+      "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+      "https://www.gameleap.com/articles/gta-6-safehouses-properties",
+      "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
+      "https://thedroidguy.com/gta-6-safehouses-list-unlock-1295219"
+    ]
+  },
+  {
+    "id": "location:pegassi-towers-residence",
+    "type": "location",
+    "name": "Pegassi Towers residence",
+    "summary": "The Chapter 5 safehouse in Tequesta Retreat, Vice City.",
+    "spoiler": 1,
+    "chapter": 5,
+    "aliases": [
+      "Pegassi Tower safehouse"
+    ],
+    "attrs": {
+      "region": "region:tequesta",
+      "kind": "safehouse",
+      "services": [
+        "sleep",
+        "save",
+        "wardrobe"
+      ]
+    },
+    "sources": [
+      "https://www.gameleap.com/articles/gta-6-safehouses-properties",
+      "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+      "https://fandomwire.com/gta-6-safehouses-and-garages-explained/"
     ]
   }
 ]

@@ -1013,7 +1013,10 @@
       "cosmetics"
     ],
     "entities": [
-      "app:waink"
+      "app:waink",
+      "collectible-set:jasons-magazine-styles",
+      "collectible-set:lucias-magazine-styles",
+      "collectible-set:magazine-tattoos"
     ],
     "sources": [
       {
@@ -1457,7 +1460,8 @@
     ],
     "entities": [
       "system:criminal-profile",
-      "stat:focus"
+      "stat:focus",
+      "control:pause"
     ],
     "sources": [
       {
@@ -3310,7 +3314,8 @@
       "treasure"
     ],
     "entities": [
-      "gear:metal-detector"
+      "gear:metal-detector",
+      "collectible-set:doubloons"
     ],
     "sources": [
       {
@@ -6762,7 +6767,8 @@
     ],
     "entities": [
       "weapon:donnies-hl-38",
-      "mission:don-gone"
+      "mission:don-gone",
+      "character:donnie"
     ],
     "sources": [
       {
@@ -6923,7 +6929,8 @@
         "url": "https://www.reddit.com/r/GTA6/comments/1y63ol4/can_you_lose_a_unique_weapon_once_its_in_your_gun/",
         "stance": "supports",
         "access": "relay",
-        "note": "Comment with about 7 upvotes."
+        "basis": "testimony",
+        "note": "Two commenters (29 Nov +3, 1 Dec +1) say uniques always stay in the locker, even after dying straight after pickup; others disagree."
       },
       {
         "url": "https://chatgpt.com/c/6b141f3b-28a8-83ec-8e3f-3dc6f13a3601",
@@ -6936,6 +6943,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Kept after death; recover from a locker or trunk."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y6rslm/unique_weapon_not_in_ammunation_or_locker_after/",
+        "stance": "contradicts",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The Farm Fix Meth Lab shotgun was gone from locker and trunk after a death."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-26",
@@ -6968,7 +6988,8 @@
         "url": "https://www.reddit.com/r/GTA6/comments/1y6rslm/unique_weapon_not_in_ammunation_or_locker_after/",
         "stance": "supports",
         "access": "relay",
-        "note": "The same page also contradicts: One commenter's gun reappeared the next day."
+        "basis": "testimony",
+        "note": "The Farm Fix Meth Lab shotgun was gone after a death; several commenters the same; one had it back next day."
       },
       {
         "url": "https://www.reddit.com/r/GTAVI/comments/1ycnplo/lost_my_unique_weapons_in_gta_6_including_the/",
@@ -6980,9 +7001,22 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5bat3/unique_weapons_respawn/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Lost on a checkpoint reload and still missing days later; two players."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-27",
+    "first_seen": "2026-11-25",
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": "dispute.unique-weapon-permanence",
@@ -7205,6 +7239,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "Space4Games: taken from crooked police officers' property in Capri; no mission named."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAGameIntel/comments/1yb0c58/some_of_gta_6s_unique_weapons_are_missable_here/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A second promotional post (2 Dec) repeats it; no player test."
       }
     ],
     "first_seen": "2026-12-03",
@@ -8479,7 +8519,9 @@
     "tags": [
       "missables"
     ],
-    "entities": [],
+    "entities": [
+      "character:vicki"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/grandtheftauto/comments/1y6ry6u/all_missables_and_points_of_no_return_gta_6/",
@@ -8808,7 +8850,8 @@
     ],
     "entities": [
       "mission:checking-out",
-      "location:starlet-motel"
+      "location:starlet-motel",
+      "character:vicki"
     ],
     "sources": [
       {
@@ -10101,6 +10144,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-all-collectible-cards-guide-sets-locations-100-rules",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Selling keeps collection credit."
       }
     ],
     "first_seen": "2026-12-04",
@@ -11310,7 +11359,8 @@
     ],
     "entities": [
       "activity:illegal-operation-raid",
-      "trophy:pest-control"
+      "trophy:pest-control",
+      "term:unique-variant"
     ],
     "sources": [
       {
@@ -11411,7 +11461,10 @@
     "entities": [
       "activity:illegal-operation-raid",
       "location:vespucci-mansion",
-      "vehicle:progen-royal-ruby-emerus"
+      "vehicle:progen-royal-ruby-emerus",
+      "system:loadout",
+      "term:fence",
+      "term:unique-variant"
     ],
     "sources": [
       {
@@ -11854,7 +11907,8 @@
       "explosives"
     ],
     "entities": [
-      "activity:illegal-operation-raid"
+      "activity:illegal-operation-raid",
+      "weapon:sticky-bomb"
     ],
     "sources": [
       {
@@ -11940,7 +11994,9 @@
     "entities": [
       "gear:stash-bag",
       "term:stash-bag-duplication-glitch",
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "item:adrenaline",
+      "system:buckme-checking"
     ],
     "sources": [
       {
@@ -12069,7 +12125,9 @@
       "region:southside",
       "faction:ptt-youngins",
       "vehicle:maibatsu-tropical-manchez",
-      "activity:illegal-operation-raid"
+      "activity:illegal-operation-raid",
+      "term:ultimate-edition",
+      "weapon:eris-fresh-dsg"
     ],
     "sources": [
       {
@@ -12116,7 +12174,8 @@
       "safe-codes"
     ],
     "entities": [
-      "location:kingpin-bowling"
+      "location:kingpin-bowling",
+      "location:brooks-boatworks"
     ],
     "sources": [
       {
@@ -12177,6 +12236,1237 @@
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.casa-guardia-safe-position",
+    "impact": 1
+  },
+  {
+    "id": "community.variants-130-on-ultimate",
+    "text": "Players on the Ultimate Edition see unique variants counted out of 130; collectors report standing at 116 and 128 of 130. No thread shows the Standard Edition total.",
+    "detail": "Bears on the 130, 127 and 122 counts: players' screens agree with 130 on the Ultimate Edition. Whether a Standard Edition save shows 127 was not asked of any thread that answered.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "term:unique-variant",
+      "term:ultimate-edition"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4487s/unique_weapon_variants_found_count_not_increasing/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "observed",
+        "note": "Counters read 1/130 and 0/130 (25 Nov comments)."
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y6hiv1/gta_6_weapon_variation_bug_with_ultimate_edition/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "observed",
+        "note": "Ultimate Edition: entry 130 is the edition revolvers."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y93e67/i_have_116130_variants_but_missed_one_in_a/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "observed",
+        "note": "Collectors at 116/130 and 128/130."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.unique-variant-count",
+    "impact": 2
+  },
+  {
+    "id": "community.variant-counter-undercounts",
+    "text": "The unique variants counter can stop increasing while you still find variants: players saw it rise only for the first variant of each base gun, and edition revolvers drop out of it after a restart.",
+    "detail": "Two voices. No thread reports the counter being fixed by the 30 November update.",
+    "action": "Check the variants list at a weapon locker, not the statistics number, to see which variants you hold.",
+    "action_spoiler": 0,
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "term:unique-variant",
+      "term:ultimate-edition",
+      "term:weapon-locker"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4487s/unique_weapon_variants_found_count_not_increasing/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "tested",
+        "note": "An Ultimate Edition player tested with reloads: the statistic rose only for the first variant of each base weapon; the Compendium recorded the others."
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y6hiv1/gta_6_weapon_variation_bug_with_ultimate_edition/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "After a restart the edition revolvers showed as standard weapons and entry 130 read undiscovered; a 4 Dec comment says the edition revolver vanishes now and then."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.dwnplys-k17-missed-for-good",
+    "text": "DWNPLY's K17 can be missed for good: two collectors left the VYB building without it during its Chapter 4 story mission and could not get back in on that save.",
+    "detail": "Two voices in one thread. Settles the guides' hedge on where it is; does not say where in the building.",
+    "action": "Make a manual save before Chapter 4's VYB mission and search the building for the pistol before you leave it.",
+    "action_spoiler": 1,
+    "kind": "warning",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "weapon:dwnplys-k17",
+      "mission:headliners",
+      "term:unique-variant"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y93e67/i_have_116130_variants_but_missed_one_in_a/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The poster (+832) and a second collector at 128/130 (+20, +7); no later spawn or workaround reported."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.furry-dw-9-staged-encounter",
+    "text": "The Furry DW-9 comes from one street encounter in stages: help a costumed man the police have cornered, follow him to a garage, a van and a house on Starfish Island, then choose the SMG or cash.",
+    "detail": "The guides' two places (a Crosstown street and a Starfish Island garage) are stages of the same activity, not rival locations. Where it first appears and whether it always appears are not confirmed; the menu name of the gun was not checked.",
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "weapon:furry-dw-9",
+      "activity:random-events",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1eibh/i_wish_the_furry_random_encounter_would_turn_into/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Describes the stages (20 Nov)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y4n5lc/i_just_saw_a_furry_get_detained_by_the_police_and/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Comments settle it is the gun or the money, not both; one took the gun over $12,500 (25 Nov)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9usb2/wtf_did_i_actually_get_myself_into/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Ran the whole sequence and got the SMG (1 Dec)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.furry-dw-9-lost-if-ignored",
+    "text": "If you drive past the costumed man's arrest or he dies, the Furry DW-9 is gone for good: two players lost it that way, and the failed encounter did not come back for them.",
+    "detail": null,
+    "action": "When you see police cornering a man in an animal costume, step in and keep him alive.",
+    "action_spoiler": 0,
+    "kind": "warning",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "weapon:furry-dw-9",
+      "activity:random-events",
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yd5565/i_wish_that_theres_an_arms_dealer_contact_in_the/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Two first-hand comments (+12, +5)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y2m1qf/help_is_there_a_way_to_retry_certain_random/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Commenters disagree on whether failed encounters repeat; one says this one ends as failed if he dies."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.hunters-laird-event-came-back",
+    "text": "One player who missed the wounded-hunter event near Hamlet found the hunters again in Chapter 2, drove the wounded man to Ambrosia Hospital and got the Hunter's Laird 350.",
+    "detail": "Single voice: so the event can return, with no known timer and no guarantee. Another commenter saw the hunters vanish before finishing, and one mentions a Kelly County cabin.",
+    "action": "If you missed the hunters, keep driving the roads south of Hamlet in Chapter 2.",
+    "action_spoiler": 0,
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "weapon:hunters-laird-350",
+      "activity:random-events",
+      "region:hamlet",
+      "region:ambrosia"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y4osc3/help_spawning_helping_shot_hunters_quest/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 26 Nov first-hand comment; others saw the hunters vanish or could not trigger it."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.gun-clerk-shows-more-stock",
+    "text": "One player found, after about 80 hours, that talking to a gun store clerk lists more stock than the wall shows, so a gun missing from the wall is not proof the store lacks it.",
+    "detail": "Single voice. Bears on whether Standard stores sell snipers: neither side of that dispute is settled by it.",
+    "action": "Before deciding a store does not sell a gun, open the clerk's menu as well as looking at the wall.",
+    "action_spoiler": 0,
+    "kind": "tip",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "weapons",
+      "gun-stores"
+    ],
+    "entities": [
+      "location:ammu-nation-stores"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y7xuiw/just_found_a_whole_ass_m60/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 1 Dec comment; others in the thread use the Expanded and Hunting store labels."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.w-22-through-hunting-work",
+    "text": "One player got a standard, customisable Wortham W-22 through the hunting work for Jason's friend in the north, open from Chapter 2, after taking the Kingfishers W-22 in Chapter 1.",
+    "detail": "Single voice. No thread gives its price at either place or any unlock condition.",
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "gun-stores"
+    ],
+    "entities": [
+      "weapon:wortham-w-22",
+      "activity:bret-vogel-hunting",
+      "weapon:kingfishers-w-22"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y9f4xs/make_sure_to_see_jasons_friend_if_you_want_to/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+57); a comment (+10) loosely names a gun store near Key Lento as another source."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.gutterball-beats-upgraded-shotgun",
+    "text": "One player found the Kingpin Bowling unique shotgun ahead of a fully upgraded standard shotgun on range and accuracy.",
+    "detail": "Single voice, no figures. Another comment (+2) says the attachment indicators do not show which attachments are fitted. No thread gives bare stat bars for any gun.",
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "weapon:gutterball-moreland-850"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y405ie/cant_modified_ultimate_package_weapons_or_even/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 29 Nov first-hand comment (+1)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.missing-unique-check-variants",
+    "text": "A unique weapon that disappeared is often only filed as a variant of its base gun: at a weapon locker, highlight the base gun and pick the unique from its variants. A 'removed' notice is not a loss.",
+    "detail": "Check this first. The real losses players report (after a death, a reload or a loadout swap) are separate cards.",
+    "action": "Open a weapon locker or your car's trunk, highlight the base gun and look under its variants before deciding a unique is gone.",
+    "action_spoiler": 0,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "term:unique-variant",
+      "term:weapon-locker",
+      "system:vehicle-trunk"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y92qn9/do_unique_weapons_respawn/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Commenters (30 Nov)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y7xn0q/losing_unique_weapons/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Commenters (28 Nov)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y81yk4/ysk_the_best_tactical_rifle_for_stealth_is_hidden/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 30 Nov first-hand comment (+25)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y36zyi/guns_disappearing/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "observed",
+        "note": "The poster found both missing guns in the car's trunk loadout."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "community.unique-lost-after-death-or-reload",
+    "text": "Several players lost a unique weapon for good after dying or reloading a checkpoint soon after taking it: it was not in the locker, the trunk or back at its spot days later.",
+    "detail": "Other players in the same threads say uniques always stay in the locker, so this is disputed. 'You must reach a locker' is a commenter's guess, not a test.",
+    "action": "After picking up a unique, get clear and reach a weapon locker or your car's trunk before taking more risks.",
+    "action_spoiler": 0,
+    "kind": "warning",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "term:unique-variant",
+      "term:weapon-locker",
+      "system:vehicle-trunk",
+      "location:farm-fix-meth-lab",
+      "location:brooks-boatworks"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y6rslm/unique_weapon_not_in_ammunation_or_locker_after/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The Farm Fix Meth Lab shotgun gone after a death, with several commenters the same; one had it back the next day."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5bat3/unique_weapons_respawn/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Lost on a checkpoint reload, still missing three days and two visits later; a second player the same."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y36zyi/guns_disappearing/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A Brooks Boatworks unique stayed missing though the site showed every valuable taken (two voices); the poster later found guns in the trunk loadout."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.unique-weapon-permanence",
+    "impact": 3
+  },
+  {
+    "id": "community.unique-lost-after-loadout-swap",
+    "text": "Some players lost unique variants without dying, after swapping weapons or rearranging the loadout; among them the Kingpin Bowling shotgun, a mission-reward bat, edition weapons and the furry SMG.",
+    "detail": "The list in the thread also names Donnie's revolver. No thread shows any of these coming back, or a fix in the 30 November update.",
+    "action": "If a unique vanishes after a loadout change, check its base gun's variants at a locker and the trunk before assuming it is gone.",
+    "action_spoiler": 1,
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "term:unique-variant",
+      "term:weapon-locker",
+      "weapon:gutterball-moreland-850",
+      "weapon:furry-dw-9",
+      "term:ultimate-edition",
+      "system:loadout"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y0r53r/losing_special_weapon_bug/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Several commenters, 24 Nov to 2 Dec (+1 to +2 each); one says the shotgun was gone from the variants though the site's collection registered it."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.hellspawn-garage-and-throne-one-quest",
+    "text": "The red-lit garage north of Port Gellhorn and the throne campsite in Kelly County are two stages of one quest for the Hellspawn Comshot 12, not two separate challenges.",
+    "detail": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "weapon:hellspawn-comshot-12",
+      "mission:circles-of-hell",
+      "region:port-gellhorn",
+      "region:kelly-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y37qgl/do_random_encounters_respawn_if_you_fail_them/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: the encounter starts at the cultists' garage; commenters send players on to the throne campsite."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y63ol4/can_you_lose_a_unique_weapon_once_its_in_your_gun/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A 1 Dec first-hand comment unlocked the shotgun and later could not find it, though the shirt stayed."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.hellspawn-retry-contested",
+    "text": "If you die in the Hellspawn challenge, a retry is not certain: some players restarted it at the throne campsite, while others found the campfire or prompt gone.",
+    "detail": "A guide says to re-enter at once without leaving the area; the players who could not restart do not say whether they left.",
+    "action": "Make a manual save before the throne challenge.",
+    "action_spoiler": 1,
+    "kind": "warning",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "weapon:hellspawn-comshot-12",
+      "mission:circles-of-hell",
+      "region:kelly-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y37qgl/do_random_encounters_respawn_if_you_fail_them/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The poster died in the challenge; commenters split, with two (29 Nov, 4 Dec) unable to restart."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.donnies-knife-by-pig-pen",
+    "text": "One player picked up Donnie's knife and cap near the pig pen after the Chapter 1 mission involving him; another says they are still there after Chapter 1.",
+    "detail": "Whether it shows in the variants list under that name, and counts toward the total, is not shown.",
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "unique-weapons"
+    ],
+    "entities": [
+      "weapon:donnies-knife",
+      "character:donnie"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y627mr/donnies_cap_and_knife/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "26 Nov (+5); a 29 Nov comment (+1) says they stay, without detail; another had not tested."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.cartel-heist-payout-varies",
+    "text": "Players report different payouts from The Cartel Heist on different runs: $100,000 and $150,000 from one player's two playthroughs, and about $130,000 from two others.",
+    "detail": "Relayed from comments on a removed Reddit post (3 Dec); three first-hand voices, none saying why the amount differed. Guides give $120,000 (PowerPyx) and two figures by how the run goes (VGC).",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "mission-reward",
+      "money"
+    ],
+    "entities": [
+      "mission:the-cartel-heist"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ybz1ac/removed/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "One commenter (+58): $100,000 on one run, $150,000 on a second playthrough. Two others (+21, +2): about $130,000."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.cartel-heist-payout",
+    "impact": 2
+  },
+  {
+    "id": "community.stick-ups-checklist-line-50",
+    "text": "Several players report a Stick Ups line on the 100% checklist that reaches 50/50 and then reads Stick Ups Fully Completed; robbing a store you already robbed does not add to it.",
+    "detail": "The players' line counts to 50, the figure several guides give. The guides' 'of 91' is a different count (see the 91 card) and is not merged with this. Unsettled: whether emptying the register alone counts, or the back-room safe too; some players found the count hard to move.",
+    "kind": "mechanic",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "stick-ups",
+      "completion"
+    ],
+    "entities": [
+      "system:completion-checklist",
+      "activity:store-robbery"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1yaq7gc/stick_ups_not_counting_toward_5050_heres_what/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: 50/50 reached; repeats did not count."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y5tedj/why_do_stick_ups_not_have_a_completion_check_mark/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 2 Dec comment (+1): 50/50."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1ya3ur5/stick_ups_100_completion/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: the line exists but was stuck at 12/50 for this player and others."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1ycnegx/what_counts_as_a_fully_completed_stickup/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Commenters disagree on whether the register alone counts or the other loot is needed too."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.stick-ups-for-100",
+    "impact": 3
+  },
+  {
+    "id": "community.stick-up-counter-26-of-72",
+    "text": "One Chapter 2 player saw a robbery progress counter reading 26/72; which category it counts was not shown.",
+    "detail": "PowerPyx counts 72 convenience stores, so this may be that list, but nothing shows it. Kept apart from the 91 total and the checklist's 50.",
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "stick-ups"
+    ],
+    "entities": [
+      "activity:store-robbery"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y71xu1/robbery_progress/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, Chapter 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1ycszue/100_completion_guide/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Another comment gives 50 out of 91, copied from elsewhere."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.stick-up-restaurants-not-counted",
+    "text": "Players report fast-food restaurants on the Stick Ups map but not in its location list, and robbing one did not move the stick-up counter.",
+    "detail": "So a restaurant robbery may not help the 100% line. PowerPyx counts 23 fast-food joints in the Progress menu, which these players did not see.",
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "stick-ups",
+      "completion"
+    ],
+    "entities": [
+      "activity:store-robbery"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y5tedj/why_do_stick_ups_not_have_a_completion_check_mark/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Two first-hand comments (3 Dec +2, 4 Dec +1)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.robbed-store-timer-icon-gone",
+    "text": "One player says the timer icon that used to mark a robbed store on the map is gone, so robbed stores are hard to tell apart; nothing ties the change to the 30 November update.",
+    "detail": "No measured closing time either before or after the update.",
+    "kind": "bug",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "stick-ups"
+    ],
+    "entities": [
+      "activity:store-robbery",
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y5tedj/why_do_stick_ups_not_have_a_completion_check_mark/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 1 Dec comment (+1), first-hand."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.armoured-van-tip-routes",
+    "text": "Armoured vans sent by Yasmani's tips follow one of two set routes, Vice City or Vice Beach, calling at four banks in turn; a van you meet by chance visits only one bank.",
+    "detail": "Waiting for a tip van to move on lets you meet it at the bank you want. No timetable, interval or ordered list of banks has been posted.",
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "banks"
+    ],
+    "entities": [
+      "activity:large-bank-vaults",
+      "character:yasmani"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/Trophies/comments/1y75qp8/gta_vi_psa_large_bank_vaults_arent_completely_rng/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, long testing (+355)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7unh1/bro_why_do_these_banks_say_the_potential_loot/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 1 Dec comment (+18) agrees."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.kitty-litter-closing-job-17-18",
+    "text": "A commenter puts Tyrone's call for the closing Kitty Litter job at about 17 to 18 labs destroyed, not the guides' 15.",
+    "detail": "If the call has not come at 15, keep destroying labs. No thread reports the call at exactly 15.",
+    "kind": "mechanic",
+    "status": "lead",
+    "spoiler": 2,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "kitty-litter"
+    ],
+    "entities": [
+      "activity:take-out-kitty-litter",
+      "character:tyrone"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1ycriwa/gta6_do_the_kitty_litter_labs_and_cals_fishing/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "A comment (+7), not clearly first-hand."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.gutterball-one-character",
+    "text": "The Gutterball shotgun from Kingpin Bowling can end up usable by one character only; players fixed it by choosing its variant at a weapon locker.",
+    "detail": "No thread compares it with the Gutterball on the bed in Checking Out, or reports taking both.",
+    "action": "If only one character can use the Gutterball, open a weapon locker and select the Gutterball variant there.",
+    "action_spoiler": 1,
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "casual"
+    ],
+    "tags": [
+      "robberies",
+      "weapons",
+      "bugs"
+    ],
+    "entities": [
+      "weapon:gutterball-moreland-850",
+      "location:kingpin-bowling",
+      "term:weapon-locker"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4zkgf/can_only_access_unique_gutterball_shotgun_on_one/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand poster, fixed on 30 Nov; a second player confirmed (+1)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.atm-tow-not-before-chapter-3",
+    "text": "No player reports towing an ATM before Chapter 3: a Chapter 2 player got no prompt, and others say towable ATMs come with a later mission and have their own map icon.",
+    "detail": "Insider Gaming describes opening an ATM towed before Chapter 3; no player says they managed one.",
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "robberies",
+      "atms"
+    ],
+    "entities": [
+      "activity:towable-atm"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y8hosh/whats_your_strategy_for_robbingtowing_atms_in_gta/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand comment (+1): no prompt in Chapter 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y5i9ro/removed/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Comments (+1 each): a story lock; one puts marked bills in Chapter 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6co6y/what_has_yet_to_be_discovered/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Comments (+1, +2): a later mission introduces them; separate map icon."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.jewelry-cases-chapter-2-reports",
+    "text": "Chapter 2 players disagree about jewelry stores: one got no prompt at the display cases, a reply putting the unlock early in Chapter 3; another relays thousands from jewelry thefts in Chapter 2.",
+    "detail": "A possible reading, untested: a store can be held up at the counter before its cases can be emptied. The guides open jewelry stores with Yasmani's Jewelry Jobs in Chapter 3.",
+    "kind": "mechanic",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "robberies",
+      "smash-n-grab"
+    ],
+    "entities": [
+      "activity:smash-n-grab"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1ydb1f4/gta_6_robbing_pawn_shops_and_jewelry_stores/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+2); a reply (+2) puts the unlock early in Chapter 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2asp3/how_do_you_rob_the_jewelry_store/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "First-hand attempts at jewelry and pawn shops in Chapter 2; no success shown."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y2s27n/how_do_you_feel_about_robbing_all_those_miserable/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Second-hand: thousands from jewelry thefts in Chapter 2, kind of store not given."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
     "impact": 1
   }
 ]

@@ -1525,6 +1525,15 @@ def check_slugs(model):
             R.add("Spoilery slugs to review", f"entity `{k}` (spoiler {e['spoiler']}): {', '.join(words)}")
 
 
+def check_key_names(model):
+    """A key is printed in addresses. It must not spell the name of a thing its note can be
+    shown before (tools/key_rule.py has the rule). Fatal: rename the key."""
+    from key_rule import spoilery_keys
+    for kind, key, hits in spoilery_keys(model):
+        R.add("Fatal", f"{kind} `{key}` spells {'; '.join(hits)} in its key; rename it "
+                       f"(python tools/rename_keys.py map.json, with --redirect once published)")
+
+
 def read_previous_keys():
     """Public keys last published: {kind: set(keys)}.
 
@@ -2038,6 +2047,7 @@ def build():
     check_redirect_targets(model)
     check_sources(model)
     check_slugs(model)
+    check_key_names(model)
     make_stubs(model)
     rejected = write_db(model, db)
     runs = sorted(model.runs.values(), key=lambda r: r["ended_on"])

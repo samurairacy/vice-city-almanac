@@ -1417,7 +1417,7 @@
     "from": "weapon:rauls-1922",
     "relation": "located-in",
     "to": "region:stockyard",
-    "claim": "arsenal.rauls-1922-where"
+    "claim": "arsenal.ch4-planning-room-1922"
   },
   {
     "from": "weapon:silver-1922",
@@ -1501,7 +1501,7 @@
     "from": "weapon:bae-luxes-w-10",
     "relation": "located-in",
     "to": "region:tequesta",
-    "claim": "arsenal.bae-luxes-w-10-where"
+    "claim": "arsenal.ch4-shoot-reward-w-10-a"
   },
   {
     "from": "weapon:little-friend-w-10",
@@ -1519,7 +1519,7 @@
     "from": "weapon:roxys-w-10",
     "relation": "located-in",
     "to": "region:tequesta",
-    "claim": "arsenal.roxys-w-10-where"
+    "claim": "arsenal.ch4-shoot-reward-w-10-b"
   },
   {
     "from": "weapon:neon-sunset-type-9",
@@ -1767,5 +1767,1070 @@
     "to": "location:saber-shipping-facility",
     "claim": "law-crime.saber-facility-valuables",
     "note": "The same watch model is also a key valuable at Southside Trap House."
+  },
+  {
+    "from": "vehicle:hauners-rhino-tank",
+    "relation": "located-in",
+    "to": "location:mile-zero-air-station",
+    "claim": "vehicles-travel.tank-mile-zero"
+  },
+  {
+    "from": "vehicle:hauners-p-996-lazer",
+    "relation": "located-in",
+    "to": "location:mile-zero-air-station",
+    "claim": "vehicles-travel.fighter-jet-mile-zero"
+  },
+  {
+    "from": "vehicle:wymans-67-dominator-buggy",
+    "relation": "available-after",
+    "to": "mission:thrillbillies",
+    "claim": "vehicles-travel.dominator-buggy-starts-wyman"
+  },
+  {
+    "from": "vehicle:vintage-pack-vapid-stanier",
+    "relation": "available-after",
+    "to": "mission:welcome-to-vice-city",
+    "claim": "vehicles-travel.stanier-pre-order-ocean-beach"
+  },
+  {
+    "from": "vehicle:ue-tequesta-garage-car",
+    "relation": "available-after",
+    "to": "mission:honest-abe",
+    "claim": "vehicles-travel.ue-cheetah-pegassi-residences"
+  },
+  {
+    "from": "vehicle:sirius-axanthic-transgressor",
+    "relation": "requires",
+    "to": "vehicle:wymans-67-dominator-buggy",
+    "claim": "vehicles-travel.dominator-buggy-starts-wyman"
+  },
+  {
+    "from": "vehicle:vapid-survivor-riata",
+    "relation": "requires",
+    "to": "vehicle:wymans-67-dominator-buggy",
+    "claim": "vehicles-travel.dominator-buggy-starts-wyman"
+  },
+  {
+    "from": "vehicle:declasse-endurance-mamba-gt",
+    "relation": "requires",
+    "to": "vehicle:wymans-67-dominator-buggy",
+    "claim": "vehicles-travel.dominator-buggy-starts-wyman"
+  },
+  {
+    "from": "vehicle:reynolds-revival-kit-car",
+    "relation": "requires",
+    "to": "vehicle:wymans-67-dominator-buggy",
+    "claim": "vehicles-travel.dominator-buggy-starts-wyman"
+  },
+  {
+    "from": "vehicle:schyster-born-free-deviant",
+    "relation": "requires",
+    "to": "vehicle:wymans-67-dominator-buggy",
+    "claim": "vehicles-travel.dominator-buggy-starts-wyman"
+  },
+  {
+    "from": "vehicle:pegassi-vitello",
+    "relation": "located-in",
+    "to": "region:waning-sands",
+    "claim": "vehicles-travel.wish-list-car-pegassi-vitello",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:pegassi-infernus",
+    "relation": "located-in",
+    "to": "region:crosstown",
+    "claim": "vehicles-travel.wish-list-car-pegassi-infernus",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:buckingham-windsor-drop",
+    "relation": "located-in",
+    "to": "region:bayside",
+    "claim": "vehicles-travel.wish-list-car-buckingham-windsor-drop",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:bravado-banshee",
+    "relation": "located-in",
+    "to": "region:southside",
+    "claim": "vehicles-travel.wish-list-car-bravado-banshee",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:grotti-itali-rsx",
+    "relation": "located-in",
+    "to": "region:bayside",
+    "claim": "vehicles-travel.wish-list-car-grotti-itali-rsx",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:ocelot-jugular",
+    "relation": "located-in",
+    "to": "region:belville",
+    "claim": "vehicles-travel.wish-list-car-ocelot-jugular",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:pegassi-tempesta",
+    "relation": "located-in",
+    "to": "region:vespucci-island",
+    "claim": "vehicles-travel.wish-list-car-pegassi-tempesta",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:ascot-paragon",
+    "relation": "located-in",
+    "to": "region:bayside",
+    "claim": "vehicles-travel.wish-list-car-ascot-paragon",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:piccia-furia",
+    "relation": "located-in",
+    "to": "region:vespucci-island",
+    "claim": "vehicles-travel.wish-list-car-piccia-furia",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:bravado-gauntlet-hellfire",
+    "relation": "located-in",
+    "to": "region:capri",
+    "claim": "vehicles-travel.wish-list-car-bravado-gauntlet-hellfire",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:pegassi-toros",
+    "relation": "located-in",
+    "to": "region:southside",
+    "claim": "vehicles-travel.wish-list-car-pegassi-toros",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:buckingham-jubilee",
+    "relation": "located-in",
+    "to": "region:bayside",
+    "claim": "vehicles-travel.wish-list-car-buckingham-jubilee",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:pfister-growler",
+    "relation": "located-in",
+    "to": "region:southside",
+    "claim": "vehicles-travel.wish-list-car-pfister-growler",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:benefactor-dubsta",
+    "relation": "located-in",
+    "to": "region:bayside",
+    "claim": "vehicles-travel.wish-list-car-benefactor-dubsta",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:gallivanter-baller-st-d",
+    "relation": "located-in",
+    "to": "region:vice-city",
+    "claim": "vehicles-travel.wish-list-car-gallivanter-baller-st-d",
+    "note": "One reported spot; the car also spawns elsewhere."
+  },
+  {
+    "from": "vehicle:invetero-coquette-d10",
+    "relation": "located-in",
+    "to": "location:chatfield-storage-logistics",
+    "claim": "vehicles-travel.wish-list-coquette-d10"
+  },
+  {
+    "from": "vehicle:truffade-thrax",
+    "relation": "located-in",
+    "to": "region:dalton-island",
+    "claim": "vehicles-travel.wish-list-thrax-dalton"
+  },
+  {
+    "from": "vehicle:wish-list-reward-car",
+    "relation": "located-in",
+    "to": "region:balsero",
+    "claim": "vehicles-travel.wish-list-reward-tempesta"
+  },
+  {
+    "from": "vehicle:declasse-yosemite-1500",
+    "relation": "located-in",
+    "to": "region:port-gellhorn",
+    "claim": "vehicles-travel.mechanic-request-declasse-yosemite-1500"
+  },
+  {
+    "from": "vehicle:karin-futo",
+    "relation": "located-in",
+    "to": "region:draper-island",
+    "claim": "vehicles-travel.mechanic-request-karin-futo"
+  },
+  {
+    "from": "vehicle:annis-hellion",
+    "relation": "located-in",
+    "to": "region:port-gellhorn",
+    "claim": "vehicles-travel.mechanic-request-annis-hellion"
+  },
+  {
+    "from": "vehicle:bf-bandito",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "vehicles-travel.mechanic-request-bf-bandito"
+  },
+  {
+    "from": "vehicle:western-nightblade",
+    "relation": "located-in",
+    "to": "region:ambrosia",
+    "claim": "vehicles-travel.mechanic-request-western-nightblade"
+  },
+  {
+    "from": "vehicle:ambrosia-impound-job-car",
+    "relation": "located-in",
+    "to": "region:ambrosia",
+    "claim": "vehicles-travel.ambrosia-impound-job"
+  },
+  {
+    "from": "vehicle:pegassi-gold-rush-tempesta",
+    "relation": "located-in",
+    "to": "region:ocean-beach",
+    "claim": "vehicles-travel.gold-tempesta-ocean-beach"
+  },
+  {
+    "from": "vehicle:progen-seaspray-emerus",
+    "relation": "located-in",
+    "to": "region:capri",
+    "claim": "vehicles-travel.standout-where-seaspray-emerus"
+  },
+  {
+    "from": "vehicle:grotti-status-rsx",
+    "relation": "located-in",
+    "to": "region:port-gellhorn",
+    "claim": "vehicles-travel.standout-where-status-rsx"
+  },
+  {
+    "from": "vehicle:pegassi-splattered-vitello",
+    "relation": "located-in",
+    "to": "region:capri",
+    "claim": "vehicles-travel.standout-where-splattered-vitello"
+  },
+  {
+    "from": "vehicle:grotti-status-rsx",
+    "relation": "located-in",
+    "to": "location:gellhorn-international-raceway",
+    "claim": "vehicles-travel.standout-where-status-rsx"
+  },
+  {
+    "from": "collectible-set:cards-americas-next-top-hooker",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-americas-next-top-hooker-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-americas-next-top-hooker",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-americas-next-top-hooker-mariana"
+  },
+  {
+    "from": "collectible-set:cards-americas-next-top-hooker",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-americas-next-top-hooker-kelly"
+  },
+  {
+    "from": "collectible-set:cards-americas-next-top-hooker",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-americas-next-top-hooker-leonard"
+  },
+  {
+    "from": "collectible-set:cards-americas-next-top-hooker",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-americas-next-top-hooker-lummox"
+  },
+  {
+    "from": "collectible-set:cards-backyard-wrestling",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-backyard-wrestling-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-backyard-wrestling",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-backyard-wrestling-mariana"
+  },
+  {
+    "from": "collectible-set:cards-backyard-wrestling",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-backyard-wrestling-kelly"
+  },
+  {
+    "from": "collectible-set:cards-backyard-wrestling",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-backyard-wrestling-leonard"
+  },
+  {
+    "from": "collectible-set:cards-backyard-wrestling",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-backyard-wrestling-lummox"
+  },
+  {
+    "from": "collectible-set:cards-delights-dancers",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-delights-dancers-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-delights-dancers",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-delights-dancers-mariana"
+  },
+  {
+    "from": "collectible-set:cards-delights-dancers",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-delights-dancers-kelly"
+  },
+  {
+    "from": "collectible-set:cards-delights-dancers",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-delights-dancers-leonard"
+  },
+  {
+    "from": "collectible-set:cards-delights-dancers",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-delights-dancers-lummox"
+  },
+  {
+    "from": "collectible-set:cards-ed-comics-universe",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-ed-comics-universe-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-ed-comics-universe",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-ed-comics-universe-mariana"
+  },
+  {
+    "from": "collectible-set:cards-ed-comics-universe",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-ed-comics-universe-kelly"
+  },
+  {
+    "from": "collectible-set:cards-ed-comics-universe",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-ed-comics-universe-leonard"
+  },
+  {
+    "from": "collectible-set:cards-ed-comics-universe",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-ed-comics-universe-lummox"
+  },
+  {
+    "from": "collectible-set:cards-jack-of-hearts-dancers",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-jack-of-hearts-dancers-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-jack-of-hearts-dancers",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-jack-of-hearts-dancers-mariana"
+  },
+  {
+    "from": "collectible-set:cards-jack-of-hearts-dancers",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-jack-of-hearts-dancers-kelly"
+  },
+  {
+    "from": "collectible-set:cards-jack-of-hearts-dancers",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-jack-of-hearts-dancers-leonard"
+  },
+  {
+    "from": "collectible-set:cards-jack-of-hearts-dancers",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-jack-of-hearts-dancers-lummox"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-penetrators",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-liberty-city-penetrators-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-penetrators",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-liberty-city-penetrators-mariana"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-penetrators",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-liberty-city-penetrators-kelly"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-penetrators",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-liberty-city-penetrators-leonard"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-swingers",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-liberty-city-swingers-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-swingers",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-liberty-city-swingers-mariana"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-swingers",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-liberty-city-swingers-kelly"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-swingers",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-liberty-city-swingers-leonard"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-swingers",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-liberty-city-swingers-lummox"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-wrath",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-liberty-city-wrath-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-wrath",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-liberty-city-wrath-mariana"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-wrath",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-liberty-city-wrath-kelly"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-wrath",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-liberty-city-wrath-leonard"
+  },
+  {
+    "from": "collectible-set:cards-liberty-city-wrath",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-liberty-city-wrath-lummox"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-corkers",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-los-santos-corkers-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-corkers",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-los-santos-corkers-mariana"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-corkers",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-los-santos-corkers-kelly"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-corkers",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-los-santos-corkers-leonard"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-corkers",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-los-santos-corkers-lummox"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-panic",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-los-santos-panic-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-panic",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-los-santos-panic-mariana"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-panic",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-los-santos-panic-kelly"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-panic",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-los-santos-panic-leonard"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-panic",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-los-santos-panic-lummox"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-pounders",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-los-santos-pounders-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-pounders",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-los-santos-pounders-mariana"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-pounders",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-los-santos-pounders-kelly"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-pounders",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-los-santos-pounders-leonard"
+  },
+  {
+    "from": "collectible-set:cards-los-santos-pounders",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-los-santos-pounders-lummox"
+  },
+  {
+    "from": "collectible-set:cards-nine1nine-dancers",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-nine1nine-dancers-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-nine1nine-dancers",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-nine1nine-dancers-mariana"
+  },
+  {
+    "from": "collectible-set:cards-nine1nine-dancers",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-nine1nine-dancers-kelly"
+  },
+  {
+    "from": "collectible-set:cards-nine1nine-dancers",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-nine1nine-dancers-leonard"
+  },
+  {
+    "from": "collectible-set:cards-nine1nine-dancers",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-nine1nine-dancers-lummox"
+  },
+  {
+    "from": "collectible-set:cards-right-wing-americas-hero",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-right-wing-americas-hero-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-right-wing-americas-hero",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-right-wing-americas-hero-mariana"
+  },
+  {
+    "from": "collectible-set:cards-right-wing-americas-hero",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-right-wing-americas-hero-kelly"
+  },
+  {
+    "from": "collectible-set:cards-right-wing-americas-hero",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-right-wing-americas-hero-leonard"
+  },
+  {
+    "from": "collectible-set:cards-right-wing-americas-hero",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-right-wing-americas-hero-lummox"
+  },
+  {
+    "from": "collectible-set:cards-the-legends-of-ratface",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-the-legends-of-ratface-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-the-legends-of-ratface",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-the-legends-of-ratface-mariana"
+  },
+  {
+    "from": "collectible-set:cards-the-legends-of-ratface",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-the-legends-of-ratface-kelly"
+  },
+  {
+    "from": "collectible-set:cards-the-legends-of-ratface",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-the-legends-of-ratface-leonard"
+  },
+  {
+    "from": "collectible-set:cards-the-legends-of-ratface",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-the-legends-of-ratface-lummox"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-club-de-futbol",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-vice-city-club-de-futbol-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-club-de-futbol",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-vice-city-club-de-futbol-mariana"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-club-de-futbol",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-vice-city-club-de-futbol-kelly"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-club-de-futbol",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-vice-city-club-de-futbol-leonard"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-club-de-futbol",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-vice-city-club-de-futbol-lummox"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-flamingos",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-vice-city-flamingos-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-flamingos",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-vice-city-flamingos-mariana"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-flamingos",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-vice-city-flamingos-kelly"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-flamingos",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-vice-city-flamingos-leonard"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-flamingos",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-vice-city-flamingos-lummox"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-manatees",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-vice-city-manatees-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-manatees",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-vice-city-manatees-mariana"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-manatees",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-vice-city-manatees-kelly"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-manatees",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-vice-city-manatees-leonard"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-manatees",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cards-vice-city-manatees-lummox"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-narcos",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cards-vice-city-narcos-vice-dale"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-narcos",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cards-vice-city-narcos-mariana"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-narcos",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cards-vice-city-narcos-kelly"
+  },
+  {
+    "from": "collectible-set:cards-vice-city-narcos",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cards-vice-city-narcos-leonard"
+  },
+  {
+    "from": "collectible-set:cocaine-flamingos",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.cocaine-flamingos-vice-dale"
+  },
+  {
+    "from": "collectible-set:cocaine-flamingos",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.cocaine-flamingos-mariana"
+  },
+  {
+    "from": "collectible-set:cocaine-flamingos",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.cocaine-flamingos-kelly"
+  },
+  {
+    "from": "collectible-set:cocaine-flamingos",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.cocaine-flamingos-leonard"
+  },
+  {
+    "from": "collectible-set:cocaine-flamingos",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.cocaine-flamingos-lummox"
+  },
+  {
+    "from": "collectible-set:jasons-magazine-styles",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.jasons-magazine-styles-vice-dale"
+  },
+  {
+    "from": "collectible-set:jasons-magazine-styles",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.jasons-magazine-styles-mariana"
+  },
+  {
+    "from": "collectible-set:jasons-magazine-styles",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.jasons-magazine-styles-kelly"
+  },
+  {
+    "from": "collectible-set:lucias-magazine-styles",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.lucias-magazine-styles-vice-dale"
+  },
+  {
+    "from": "collectible-set:lucias-magazine-styles",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.lucias-magazine-styles-mariana"
+  },
+  {
+    "from": "collectible-set:lucias-magazine-styles",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.lucias-magazine-styles-kelly"
+  },
+  {
+    "from": "collectible-set:lucias-magazine-styles",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.lucias-magazine-styles-leonard"
+  },
+  {
+    "from": "collectible-set:luxury-watches",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.luxury-watches-vice-dale"
+  },
+  {
+    "from": "collectible-set:luxury-watches",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.luxury-watches-mariana"
+  },
+  {
+    "from": "collectible-set:luxury-watches",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.luxury-watches-kelly"
+  },
+  {
+    "from": "collectible-set:luxury-watches",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.luxury-watches-leonard"
+  },
+  {
+    "from": "collectible-set:luxury-watches",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.luxury-watches-lummox"
+  },
+  {
+    "from": "collectible-set:magazine-tattoos",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.magazine-tattoos-vice-dale"
+  },
+  {
+    "from": "collectible-set:magazine-tattoos",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.magazine-tattoos-mariana"
+  },
+  {
+    "from": "collectible-set:magazine-tattoos",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.magazine-tattoos-kelly"
+  },
+  {
+    "from": "collectible-set:magazine-tattoos",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.magazine-tattoos-lummox"
+  },
+  {
+    "from": "collectible-set:magazines-books-comics",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.magazines-books-comics-vice-dale"
+  },
+  {
+    "from": "collectible-set:magazines-books-comics",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.magazines-books-comics-mariana"
+  },
+  {
+    "from": "collectible-set:magazines-books-comics",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.magazines-books-comics-kelly"
+  },
+  {
+    "from": "collectible-set:magazines-books-comics",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.magazines-books-comics-leonard"
+  },
+  {
+    "from": "collectible-set:magazines-books-comics",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.magazines-books-comics-lummox"
+  },
+  {
+    "from": "collectible-set:meditation-spots",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.meditation-spots-mariana"
+  },
+  {
+    "from": "collectible-set:meditation-spots",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.meditation-spots-kelly"
+  },
+  {
+    "from": "collectible-set:meditation-spots",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.meditation-spots-leonard"
+  },
+  {
+    "from": "collectible-set:meditation-spots",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.meditation-spots-lummox"
+  },
+  {
+    "from": "collectible-set:underwater-discoveries",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.underwater-discoveries-vice-dale"
+  },
+  {
+    "from": "collectible-set:underwater-discoveries",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.underwater-discoveries-mariana"
+  },
+  {
+    "from": "collectible-set:underwater-discoveries",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.underwater-discoveries-kelly"
+  },
+  {
+    "from": "collectible-set:underwater-discoveries",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.underwater-discoveries-leonard"
+  },
+  {
+    "from": "collectible-set:waink-curiosities",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.waink-curiosities-vice-dale"
+  },
+  {
+    "from": "collectible-set:waink-curiosities",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.waink-curiosities-mariana"
+  },
+  {
+    "from": "collectible-set:waink-curiosities",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.waink-curiosities-kelly"
+  },
+  {
+    "from": "collectible-set:waink-curiosities",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.waink-curiosities-leonard"
+  },
+  {
+    "from": "collectible-set:waink-curiosities",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.waink-curiosities-lummox"
+  },
+  {
+    "from": "collectible-set:waink-landmarks",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.waink-landmarks-vice-dale"
+  },
+  {
+    "from": "collectible-set:waink-landmarks",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.waink-landmarks-mariana"
+  },
+  {
+    "from": "collectible-set:waink-landmarks",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.waink-landmarks-kelly"
+  },
+  {
+    "from": "collectible-set:waink-landmarks",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "completion.waink-landmarks-leonard"
+  },
+  {
+    "from": "collectible-set:waink-landmarks",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.waink-landmarks-lummox"
+  },
+  {
+    "from": "collectible-set:waink-sculptures",
+    "relation": "located-in",
+    "to": "region:vice-dale-county",
+    "claim": "completion.waink-sculptures-vice-dale"
+  },
+  {
+    "from": "collectible-set:waink-sculptures",
+    "relation": "located-in",
+    "to": "region:mariana-county",
+    "claim": "completion.waink-sculptures-mariana"
+  },
+  {
+    "from": "collectible-set:waink-sculptures",
+    "relation": "located-in",
+    "to": "region:kelly-county",
+    "claim": "completion.waink-sculptures-kelly"
+  },
+  {
+    "from": "collectible-set:waink-sculptures",
+    "relation": "located-in",
+    "to": "region:lummox-county",
+    "claim": "completion.waink-sculptures-lummox"
   }
 ]

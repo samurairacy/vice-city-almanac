@@ -945,13 +945,14 @@
     "spoiler": 1,
     "chapter": 1,
     "aliases": [
-      "Help Dr. Merle"
+      "Help Dr. Merle",
+      "Meet at Frank's Waffles"
     ],
     "attrs": {
       "kind": "side",
       "order": null,
       "protagonist": null,
-      "giver": "Dr. Merle",
+      "giver": "character:tequesta-diner-inventor",
       "point_of_no_return": false,
       "missable": null,
       "unlocks": []
@@ -1039,18 +1040,20 @@
   {
     "id": "mission:hazardous-materials",
     "type": "mission",
-    "name": "Hazardous Materials",
-    "summary": "Kyle's farm quest at McKittrick Farm, Kelly County, ending with an offer to eat a mutated strawberry for permanent stamina.",
+    "name": "Collect Chemicals for Kyle",
+    "summary": "Second farm mission: fetch a van of chemicals from a compound in Belville and park it in the farm's barn, for $1,000.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [
-      "Kyle's mutated strawberry"
+      "Kyle's mutated strawberry",
+      "Hazardous Materials",
+      "Collect Chemicals"
     ],
     "attrs": {
-      "kind": "side",
+      "kind": "stranger",
       "order": null,
-      "protagonist": null,
-      "giver": "Kyle",
+      "protagonist": "both",
+      "giver": "character:kyle-mckittrick",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:checking-out",
@@ -1059,7 +1062,9 @@
         "stakes": "reward",
         "note": "Gives permanent stamina. Beebom warns that missing Kyle's first job can make it missable; no deadline is given, so Checking Out (the end of Chapter 2) is only the outer bound. Kyle's strand counts for Strangers & Freaks; see the trophy's entry."
       },
-      "unlocks": []
+      "unlocks": [
+        "mission:ch2-farm-return-visit"
+      ]
     },
     "sources": [
       "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",

@@ -1,0 +1,70 @@
+{
+ "run": {
+  "key": "run-2026-12-07-missions-community",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "community",
+   "story-structure"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "community.cartel-heist-payout-varies",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "First recorded by this run, from relayed Reddit comments (not opened)."
+  },
+  {
+   "claim": "story-structure.the-cartel-heist-payout-a",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Still disputed; relayed players report the payout varying between runs ($100,000 to $150,000), without saying why."
+  },
+  {
+   "claim": "story-structure.the-cartel-heist-payout-b",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Still disputed; relayed players report the payout varying between runs ($100,000 to $150,000), without saying why."
+  },
+  {
+   "claim": "story-structure.ch1-no-rush-to-start-tourist-trap",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Still disputed: two relayed threads point to free roam after Recalibration, one compiled from guides, one not clearly first-hand. Not settled."
+  },
+  {
+   "claim": "story-structure.recalibration-lock-in",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Still disputed; nothing relayed is a first-hand account of what happens when Recalibration ends."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3lwu6/gta6_chapter_1_questions/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ybz1ac/removed/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}

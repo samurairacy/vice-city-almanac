@@ -218,7 +218,8 @@
    "app:fitness",
    "stat:strength",
    "stat:cardio",
-   "stat:focus"
+   "stat:focus",
+   "control:pause"
   ],
   "sources": [
    {
@@ -1763,7 +1764,8 @@
   "entities": [
    "location:starlet-motel-outdoor-gym",
    "location:starlet-motel",
-   "region:port-gellhorn"
+   "region:port-gellhorn",
+   "location:jasons-house"
   ],
   "sources": [
    {
@@ -3613,7 +3615,8 @@
   "entities": [
    "mission:the-final-flush",
    "stat:cardio",
-   "app:waink"
+   "app:waink",
+   "character:tequesta-diner-inventor"
   ],
   "sources": [
    {
@@ -3769,6 +3772,12 @@
     "stance": "supports",
     "access": "read",
     "note": "Health."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y37qgl/do_random_encounters_respawn_if_you_fail_them/",
+    "stance": "mentions",
+    "access": "relay",
+    "note": "Players disagree on retrying after a death: some restarted at the campsite, others found the prompt gone."
    }
   ],
   "first_seen": "2026-11-29",
@@ -3835,7 +3844,7 @@
   "text": "In Kyle's Hazardous Materials quest (Ch2, McKittrick Farm), choose Eat on the mutated strawberry at once for permanent stamina.",
   "detail": "Starts from the crop-dusting flyer outside Starlet Motel reception. Beebom warns missing the first job can make it missable.",
   "kind": "tip",
-  "status": "confirmed",
+  "status": "disputed",
   "spoiler": 1,
   "chapter_from": 2,
   "chapter_to": null,
@@ -3866,12 +3875,24 @@
     "stance": "supports",
     "access": "read",
     "note": "Kyle's mutated strawberry: stamina."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough/",
+    "stance": "contradicts",
+    "access": "read",
+    "note": "Calls the strawberry's buff temporary, to all stats."
+   },
+   {
+    "url": "https://www.pushsquare.com/guides/gta-6-collect-chemicals-for-kyle-walkthrough",
+    "stance": "contradicts",
+    "access": "read",
+    "note": "Calls it a temporary stamina buff."
    }
   ],
   "first_seen": "2026-11-29",
   "last_checked": "2026-12-06",
   "version": null,
-  "dispute": null,
+  "dispute": "dispute.farm-strawberry-boost-duration",
   "impact": 2
  },
  {
@@ -3897,7 +3918,8 @@
    "mission:get-shirleys-rum",
    "stat:focus",
    "mission:tourist-trap",
-   "character:shirley"
+   "character:shirley",
+   "location:three-sheets-liquor"
   ],
   "sources": [
    {
@@ -4046,6 +4068,12 @@
     "stance": "supports",
     "access": "read",
     "note": "Accepting changes her physique (tier 4)."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Offered during the montage; declining is the default; accepting changes her physique."
    }
   ],
   "first_seen": "2026-11-20",
@@ -4136,6 +4164,12 @@
     "stance": "contradicts",
     "access": "read",
     "note": "Rest of the chapter."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Accepting changes Lucia's physique for the rest of the game."
    }
   ],
   "first_seen": "2026-11-20",
@@ -5025,7 +5059,7 @@
   "detail": null,
   "kind": "tip",
   "status": "reported",
-  "spoiler": 1,
+  "spoiler": 0,
   "chapter_from": null,
   "chapter_to": null,
   "platform": null,
@@ -6628,5 +6662,53 @@
   "version": null,
   "dispute": null,
   "impact": 2
+ },
+ {
+  "id": "progression.ch2-farm-strawberry-temporary",
+  "text": "The farm's mutated strawberry gives only a temporary buff, not a permanent one.",
+  "detail": "Push Square names stamina, PowerPyx all stats, FinalBoss a stat boost; none calls it permanent.",
+  "kind": "fact",
+  "status": "disputed",
+  "spoiler": 1,
+  "chapter_from": 2,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "optimiser",
+   "completionist"
+  ],
+  "tags": [
+   "stat-boost"
+  ],
+  "entities": [
+   "mission:hazardous-materials",
+   "stat:cardio",
+   "character:kyle-mckittrick"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Second farm job: Belville van, pay or fight, $1,000; strawberry buff called temporary."
+   },
+   {
+    "url": "https://www.pushsquare.com/guides/gta-6-collect-chemicals-for-kyle-walkthrough",
+    "stance": "supports",
+    "access": "read",
+    "note": "Second farm job; strawberry gives a temporary stamina buff."
+   },
+   {
+    "url": "https://finalboss.io/gta-6-kyle-questline",
+    "stance": "supports",
+    "access": "read",
+    "note": "All three farm missions; updated 2026-12-01."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": "dispute.farm-strawberry-boost-duration",
+  "impact": 3
  }
 ]

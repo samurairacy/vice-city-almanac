@@ -1909,7 +1909,7 @@
     if (!list.length) {
       return section(u.sectionHead('What this note is about', { kicker: 'Entries' }) +
         u.empty('gap', 'This note is not linked to any entry yet.', {
-          action: u.btn('Search for what it names', { href: href('search', clip(c.text, 60)), kind: 'ghost', icon: 'search' })
+          action: u.btn('Search for what it names', { href: href('search', VCA.vis.title(c.text, 60)), kind: 'ghost', icon: 'search' })
         }));
     }
     return openly(sc, function () {
@@ -1960,7 +1960,7 @@
     }
     var report = '<p class="muted">' + link(href('page', 'about/corrections', { c: c.key }), 'Something wrong? Report this note') + '</p>';
     var full = v.peeked && vis().reveal ? vis().reveal(function () { return u.claimFull(c); }) : u.claimFull(c);
-    return { title: clip(c.text, 70), html: page(head + full + claimAbout(c, scope) + extra + report) };
+    return { title: VCA.vis.title(c.text, 70), html: page(head + full + claimAbout(c, scope) + extra + report) };
   }
 
   /* ================================================================

@@ -912,7 +912,7 @@
     "id": "location:mitchell-auto-center",
     "type": "location",
     "name": "Mitchell Auto Center",
-    "summary": "Cheapest purchasable garage: one slot in Kelly County for $4,000.",
+    "summary": "Cheapest purchasable garage: one slot in Kelly County for $5,000 ($4,000 with the BuckMe Gold discount).",
     "spoiler": 0,
     "chapter": 2,
     "aliases": [],
@@ -921,7 +921,8 @@
       "kind": "garage",
       "services": [
         "1 slot",
-        "$4,000"
+        "$5,000",
+        "$4,000 with BuckMe Gold"
       ]
     },
     "sources": [
@@ -932,7 +933,7 @@
     "id": "location:persistence-road-garage",
     "type": "location",
     "name": "Persistence Road Garage",
-    "summary": "Purchasable one-slot garage in Belville for $7,600.",
+    "summary": "Purchasable one-slot garage in Belville for $9,500 ($7,600 with the BuckMe Gold discount).",
     "spoiler": 0,
     "chapter": 2,
     "aliases": [],
@@ -941,7 +942,8 @@
       "kind": "garage",
       "services": [
         "1 slot",
-        "$7,600"
+        "$9,500",
+        "$7,600 with BuckMe Gold"
       ]
     },
     "sources": [
@@ -952,7 +954,7 @@
     "id": "location:7th-avenue-garage",
     "type": "location",
     "name": "7th Avenue Garage",
-    "summary": "Purchasable one-slot garage in Salton, Vice City, for $12,000.",
+    "summary": "Purchasable one-slot garage in Salton, Vice City, for $15,000 ($12,000 with the BuckMe Gold discount).",
     "spoiler": 0,
     "chapter": 2,
     "aliases": [],
@@ -961,7 +963,8 @@
       "kind": "garage",
       "services": [
         "1 slot",
-        "$12,000"
+        "$15,000",
+        "$12,000 with BuckMe Gold"
       ]
     },
     "sources": [
@@ -972,7 +975,7 @@
     "id": "location:store-n-bolt",
     "type": "location",
     "name": "Store n' Bolt",
-    "summary": "Purchasable one-slot garage in Ambrosia for $16,800.",
+    "summary": "Purchasable one-slot garage in Ambrosia for $21,000 ($16,800 with the BuckMe Gold discount).",
     "spoiler": 0,
     "chapter": 2,
     "aliases": [],
@@ -981,7 +984,8 @@
       "kind": "garage",
       "services": [
         "1 slot",
-        "$16,800"
+        "$21,000",
+        "$16,800 with BuckMe Gold"
       ]
     },
     "sources": [
@@ -992,7 +996,7 @@
     "id": "location:wyatt-motors",
     "type": "location",
     "name": "Wyatt Motors",
-    "summary": "Purchasable one-slot garage in Allied Crystal, Ambrosia, for $21,600.",
+    "summary": "Purchasable one-slot garage in Allied Crystal, Ambrosia, for $27,000 ($21,600 with the BuckMe Gold discount).",
     "spoiler": 0,
     "chapter": 2,
     "aliases": [],
@@ -1001,7 +1005,8 @@
       "kind": "garage",
       "services": [
         "1 slot",
-        "$21,600"
+        "$27,000",
+        "$21,600 with BuckMe Gold"
       ]
     },
     "sources": [
@@ -1012,16 +1017,19 @@
     "id": "location:vela-rota-driver-garage",
     "type": "location",
     "name": "Vela Rota Driver Garage",
-    "summary": "Purchasable one-slot garage in Capri for $24,000.",
+    "summary": "Purchasable one-slot garage in Capri for $30,000 ($24,000 with the BuckMe Gold discount).",
     "spoiler": 0,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Vela Rota Drive Garage"
+    ],
     "attrs": {
       "region": "region:capri",
       "kind": "garage",
       "services": [
         "1 slot",
-        "$24,000"
+        "$30,000",
+        "$24,000 with BuckMe Gold"
       ]
     },
     "sources": [
@@ -1032,16 +1040,17 @@
     "id": "location:bonita-court-garage",
     "type": "location",
     "name": "Bonita Court Garage",
-    "summary": "Purchasable one-slot garage in Vice Beach for $34,000.",
+    "summary": "Purchasable one-slot garage in Vice Beach for $42,500 ($34,000 with the BuckMe Gold discount).",
     "spoiler": 0,
     "chapter": 2,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-city",
+      "region": "region:vice-beach",
       "kind": "garage",
       "services": [
         "1 slot",
-        "$34,000"
+        "$42,500",
+        "$34,000 with BuckMe Gold"
       ]
     },
     "sources": [
@@ -1052,7 +1061,7 @@
     "id": "location:atlantic-court-garage",
     "type": "location",
     "name": "Atlantic Court Garage",
-    "summary": "Most expensive purchasable garage: one slot in Ocean Beach for $40,000.",
+    "summary": "Most expensive purchasable garage: one slot in Ocean Beach for $50,000 ($40,000 with the BuckMe Gold discount).",
     "spoiler": 0,
     "chapter": 2,
     "aliases": [],
@@ -1061,7 +1070,8 @@
       "kind": "garage",
       "services": [
         "1 slot",
-        "$40,000"
+        "$50,000",
+        "$40,000 with BuckMe Gold"
       ]
     },
     "sources": [
@@ -1093,12 +1103,16 @@
     "name": "Shore Court Garage",
     "summary": "Ocean Beach garage given as a pre-order bonus.",
     "spoiler": 0,
-    "chapter": null,
+    "chapter": 3,
     "aliases": [],
     "attrs": {
       "region": "region:ocean-beach",
       "kind": "garage",
-      "services": []
+      "services": [
+        "1 slot",
+        "weapon locker",
+        "stolen-goods storage"
+      ]
     },
     "sources": [
       "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
@@ -1110,12 +1124,14 @@
     "name": "Paradise Garage",
     "summary": "Watson Bay garage included with the Ultimate Edition.",
     "spoiler": 0,
-    "chapter": null,
+    "chapter": 2,
     "aliases": [],
     "attrs": {
       "region": "region:watson-bay",
       "kind": "garage",
-      "services": []
+      "services": [
+        "1 slot"
+      ]
     },
     "sources": [
       "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
@@ -1129,12 +1145,17 @@
     "spoiler": 0,
     "chapter": 3,
     "aliases": [
-      "Crosstown Garage"
+      "Crosstown Garage",
+      "Caledonia Boulevard Garage"
     ],
     "attrs": {
       "region": "region:crosstown",
       "kind": "garage",
-      "services": []
+      "services": [
+        "1 slot",
+        "weapon locker",
+        "stolen-goods storage"
+      ]
     },
     "sources": [
       "https://www.rockstargames.com/VI/gta-plus",
@@ -1311,7 +1332,8 @@
     "spoiler": 1,
     "chapter": 2,
     "aliases": [
-      "Emperor Sultan (per some guides)"
+      "Emperor Sultan (per some guides)",
+      "Emperor Moses' Sultan"
     ],
     "attrs": {
       "class": "car",
@@ -1325,11 +1347,13 @@
     "id": "vehicle:canis-crawler",
     "type": "vehicle",
     "name": "'82 Canis Crawler",
-    "summary": "Car Moses has Lucia steal in Daily Driver, which earns the first garage.",
+    "summary": "Compact two-seat SUV Moses has Lucia take in Daily Driver; earns the first garage. Vehicle log: sells for $1,000, $7,900 to register.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [
-      "Canis Crawler"
+      "Canis Crawler",
+      "'82 Crawler",
+      "white jeep"
     ],
     "attrs": {
       "class": "car",
@@ -1364,10 +1388,13 @@
     "summary": "Ultimate Edition speedboat that spawns at Washington Beach from Chapter 4.",
     "spoiler": 0,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Shitzu Typhoon Squalo",
+      "Typhoon Squalo"
+    ],
     "attrs": {
       "class": "boat",
-      "acquisition": "Ultimate Edition fixed spawn",
+      "acquisition": "Ultimate Edition: docked at Washington Beach during Chapter 4, with an explosives crate aboard",
       "missable": {
         "cutoff": "mission:sunset",
         "recovery": "unknown",
@@ -1400,13 +1427,13 @@
     "id": "vehicle:andrew-nodes-thrax",
     "type": "vehicle",
     "name": "Andrew Node's Thrax",
-    "summary": "Standout variant of the Thrax with the highest vehicle-log Speed rating Dexerto lists (9.2/10).",
+    "summary": "Ultra-Luxe Standout Thrax, the fastest Standout by vehicle-log Speed (9.2): in the garage of Andrew Node's mansion on Savile Circle, south Starfish Island. No tracker or alarm; $70,000 to register.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null
+      "acquisition": "Garage of Andrew Node's mansion, Starfish Island; the No Flusher tag hunt in Vice Beach leads there"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/fastest-standout-vehicles/"
@@ -1416,13 +1443,13 @@
     "id": "vehicle:black-widow-emerus",
     "type": "vehicle",
     "name": "Black Widow Emerus",
-    "summary": "Standout variant of the Emerus rated 8.9/10 Speed in the vehicle log.",
+    "summary": "Street Racer Standout Emerus (vehicle-log Speed 8.9): inside a SCOOP shipping container at Port Vice City, opened with the Chapter 3 cutter tool. No tracker; $29,900 to register.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null
+      "acquisition": "SCOOP container at Port Vice City; needs the cutter tool from Chapter 3"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/fastest-standout-vehicles/"
@@ -1600,10 +1627,12 @@
     "summary": "Ultimate Edition motorbike kept at Jason's Key Lento house in Chapter 1.",
     "spoiler": 0,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "'72 Dinka Enduro"
+    ],
     "attrs": {
       "class": "bike",
-      "acquisition": "Ultimate Edition safehouse vehicle",
+      "acquisition": "Ultimate Edition: at Jason's Key Lento house from Chapter 1, after the first mission",
       "missable": {
         "cutoff": "mission:tourist-trap",
         "recovery": "unknown",
@@ -1629,7 +1658,7 @@
     "aliases": [],
     "attrs": {
       "class": "boat",
-      "acquisition": "Ultimate Edition safehouse vehicle",
+      "acquisition": "Ultimate Edition: at Jason's Key Lento house from Chapter 1, after the first mission",
       "missable": {
         "cutoff": "mission:tourist-trap",
         "recovery": "unknown",
@@ -1956,7 +1985,7 @@
     "id": "vehicle:progen-purple-drank-emerus",
     "type": "vehicle",
     "name": "Progen Purple Drank Emerus",
-    "summary": "Named vehicle that counts as a key valuable at Chatfield Storage & Logistics.",
+    "summary": "Ultra-Luxe Standout Emerus, one of the ten fastest Standouts: stashed in a container on Waxman Island by car thieves (the Chatfield Storage & Logistics robbery).",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1973,7 +2002,7 @@
     "id": "vehicle:progen-royal-ruby-emerus",
     "type": "vehicle",
     "name": "Progen Royal Ruby Emerus",
-    "summary": "Named vehicle that counts as a key valuable at Vespucci Mansion.",
+    "summary": "Ultra-Luxe Standout Emerus, one of the ten fastest Standouts: parked at a drug lord's home on the Rialto Islands (the Vespucci Mansion robbery).",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1984,6 +2013,930 @@
     "sources": [
       "https://www.keengamer.com/articles/guides/gta-6-royal-ruby-emerus-location-and-vespucci-mansion-loot/",
       "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/"
+    ]
+  },
+  {
+    "id": "vehicle:pegassi-vitello",
+    "type": "vehicle",
+    "name": "Pegassi Vitello",
+    "summary": "Base-model supercar. Vehicle log (Dexerto): advanced tracker, sells for $17,150, costs $43,750 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/pegassi-vitello/"
+    ]
+  },
+  {
+    "id": "vehicle:pegassi-infernus",
+    "type": "vehicle",
+    "name": "'96 Pegassi Infernus",
+    "summary": "Base-model supercar. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Pegassi Infernus"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/96-pegassi-infernus/"
+    ]
+  },
+  {
+    "id": "vehicle:buckingham-windsor-drop",
+    "type": "vehicle",
+    "name": "Buckingham Windsor Drop",
+    "summary": "Base-model coupe. Vehicle log (Dexerto): advanced tracker, sells for $15,100, costs $31,650 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/coupes/buckingham-windsor-drop/"
+    ]
+  },
+  {
+    "id": "vehicle:pegassi-toros",
+    "type": "vehicle",
+    "name": "Pegassi Toros",
+    "summary": "Base-model SUV. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/pegassi-toros/"
+    ]
+  },
+  {
+    "id": "vehicle:pegassi-tempesta",
+    "type": "vehicle",
+    "name": "Pegassi Tempesta",
+    "summary": "Base-model supercar. Vehicle log (Dexerto): advanced tracker, sells for $16,300, costs $38,750 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/pegassi-tempesta/"
+    ]
+  },
+  {
+    "id": "vehicle:ascot-paragon",
+    "type": "vehicle",
+    "name": "Ascot Paragon",
+    "summary": "Base-model coupe. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/coupes/ascot-paragon/"
+    ]
+  },
+  {
+    "id": "vehicle:ocelot-jugular",
+    "type": "vehicle",
+    "name": "Ocelot Jugular",
+    "summary": "Base-model sedan. Vehicle log (Dexerto): standard tracker, sells for $9,650, costs $28,550 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sedans/ocelot-jugular/"
+    ]
+  },
+  {
+    "id": "vehicle:buckingham-jubilee",
+    "type": "vehicle",
+    "name": "Buckingham Jubilee",
+    "summary": "Base-model SUV. Vehicle log (Dexerto): advanced tracker, sells for $15,650, costs $34,900 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/buckingham-jubilee/"
+    ]
+  },
+  {
+    "id": "vehicle:grotti-itali-rsx",
+    "type": "vehicle",
+    "name": "Grotti Itali RSX",
+    "summary": "Base-model supercar. Vehicle log (Dexerto): advanced tracker, sells for $16,600, costs $40,650 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/grotti-itali-rsx/"
+    ]
+  },
+  {
+    "id": "vehicle:pfister-growler",
+    "type": "vehicle",
+    "name": "Pfister Growler",
+    "summary": "Base-model sports car. Vehicle log (Dexerto): standard tracker, sells for $5,700, costs $29,450 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/pfister-growler/"
+    ]
+  },
+  {
+    "id": "vehicle:bravado-gauntlet-hellfire",
+    "type": "vehicle",
+    "name": "Bravado Gauntlet Hellfire",
+    "summary": "Base-model muscle car. Vehicle log (Dexerto): standard tracker, sells for $9,200, costs $28,400 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/muscle-cars/bravado-gauntlet-hellfire/"
+    ]
+  },
+  {
+    "id": "vehicle:piccia-furia",
+    "type": "vehicle",
+    "name": "Piccia Furia",
+    "summary": "Base-model supercar. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/piccia-furia/"
+    ]
+  },
+  {
+    "id": "vehicle:benefactor-dubsta",
+    "type": "vehicle",
+    "name": "Benefactor Dubsta",
+    "summary": "Base-model SUV. Vehicle log (Dexerto): standard tracker, sells for $5,650, costs $20,750 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/benefactor-dubsta/"
+    ]
+  },
+  {
+    "id": "vehicle:bravado-banshee",
+    "type": "vehicle",
+    "name": "Bravado Banshee",
+    "summary": "Base-model sports car. Vehicle log (Dexerto): standard tracker, sells for $6,650, costs $24,500 to register. Taking the one in the Southside showroom earns Capital Offense.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/bravado-banshee/"
+    ]
+  },
+  {
+    "id": "vehicle:gallivanter-baller-st-d",
+    "type": "vehicle",
+    "name": "Gallivanter Baller ST-D",
+    "summary": "Base-model SUV. Vehicle log (Dexerto): standard tracker, sells for $7,050, costs $27,600 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/gallivanter-baller-st-d/"
+    ]
+  },
+  {
+    "id": "vehicle:pfister-neon",
+    "type": "vehicle",
+    "name": "Pfister Neon",
+    "summary": "Base-model sports car. Vehicle log (Dexerto): advanced tracker, sells for $6,600, costs $24,250 to register. On Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/pfister-neon/"
+    ]
+  },
+  {
+    "id": "vehicle:granforma-zorrusso",
+    "type": "vehicle",
+    "name": "Granforma Zorrusso",
+    "summary": "Base-model supercar. Vehicle log (Dexerto): advanced tracker, sells for $10,000, costs $87,400 to register. The first car Randy asks for, in Chapter 3.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/granforma-zorrusso/"
+    ]
+  },
+  {
+    "id": "vehicle:invetero-coquette-d10",
+    "type": "vehicle",
+    "name": "Invetero Coquette D10",
+    "summary": "Base-model sports car. Vehicle log (Dexerto): advanced tracker, sells for $8,500, costs $28,150 to register. One of Randy's job cars: a gold one waits in a Waxman Island yard.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/invetero-coquette-d10/"
+    ]
+  },
+  {
+    "id": "vehicle:truffade-thrax",
+    "type": "vehicle",
+    "name": "Truffade Thrax",
+    "summary": "Base-model supercar. The last car on Randy's Wish List.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/truffade-thrax/"
+    ]
+  },
+  {
+    "id": "vehicle:declasse-yosemite-1500",
+    "type": "vehicle",
+    "name": "Declasse Yosemite 1500",
+    "summary": "Base-model pickup. Vehicle log (Dexerto): costs $5,750 to register. Wanted by a mechanic who pays for cars brought to him.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/pickups/declasse-yosemite-1500/"
+    ]
+  },
+  {
+    "id": "vehicle:karin-futo",
+    "type": "vehicle",
+    "name": "'85 Karin Futo",
+    "summary": "Base-model coupe. Vehicle log (Dexerto): costs $4,750 to register. Wanted by a mechanic who pays for cars brought to him.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Karin Futo"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/coupes/85-karin-futo/"
+    ]
+  },
+  {
+    "id": "vehicle:annis-hellion",
+    "type": "vehicle",
+    "name": "'95 Annis Hellion",
+    "summary": "Base-model SUV. Vehicle log (Dexerto): no tracker, sells for $550, costs $4,400 to register. Wanted by a mechanic who pays for cars brought to him.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Annis Hellion"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/95-annis-hellion/"
+    ]
+  },
+  {
+    "id": "vehicle:bf-bandito",
+    "type": "vehicle",
+    "name": "'77 BF Bandito",
+    "summary": "Base-model off-roader. Wanted by a mechanic who pays for cars brought to him.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "BF Bandito"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/off-road-vehicles/77-bf-bandito/"
+    ]
+  },
+  {
+    "id": "vehicle:declasse-vamos",
+    "type": "vehicle",
+    "name": "'74 Declasse Vamos",
+    "summary": "Base-model muscle car. Vehicle log (Dexerto): no tracker, sells for $1,600, costs $6,000 to register. Wanted by a mechanic who pays for cars brought to him.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Declasse Vamos"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/muscle-cars/74-declasse-vamos/"
+    ]
+  },
+  {
+    "id": "vehicle:western-nightblade",
+    "type": "vehicle",
+    "name": "Western Nightblade",
+    "summary": "Base-model chopper bike. Vehicle log (Dexerto): no tracker, sells for $2,500, costs $9,250 to register. Wanted by a mechanic who pays for cars brought to him.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "class": "bike",
+      "acquisition": null
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/bikes/western-nightblade/"
+    ]
+  },
+  {
+    "id": "vehicle:hauners-rhino-tank",
+    "type": "vehicle",
+    "name": "Hauners Rhino Tank",
+    "summary": "Battle tank. A row stands unlocked at Mile Zero Air Station; taking one earns Challenging Tank. Too big for a garage; also a post-story cheat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Rhino tank",
+      "Rhino",
+      "tank",
+      "military tank"
+    ],
+    "attrs": {
+      "class": "other",
+      "acquisition": "Mile Zero Air Station (unlocked); spawn cheat after the story"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-military-tank-location/",
+      "https://www.gamesradar.com/games/grand-theft-auto/gta-6-tank-rhino/",
+      "https://www.dexerto.com/wikis/gta-6/vehicles/service/military-vehicles/hauners-rhino-tank/"
+    ]
+  },
+  {
+    "id": "vehicle:hauners-p-996-lazer",
+    "type": "vehicle",
+    "name": "Hauners P-996 Lazer",
+    "summary": "Military fighter jet at Mile Zero Air Station (Goose Key); taking one brings a heavy military response. Cannot be registered.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "P-996 Lazer",
+      "Lazer",
+      "fighter jet",
+      "military jet"
+    ],
+    "attrs": {
+      "class": "aircraft",
+      "acquisition": "Mile Zero Air Station; spawn cheat after the story"
+    },
+    "sources": [
+      "https://www.gamesradar.com/games/grand-theft-auto/gta-6-tank-rhino/",
+      "https://www.gtabase.com/gta-6/vehicles/p-996-lazer",
+      "https://www.dexerto.com/wikis/gta-6/vehicles/service/military-vehicles/hauners-p-996-lazer/"
+    ]
+  },
+  {
+    "id": "vehicle:wymans-67-dominator-buggy",
+    "type": "vehicle",
+    "name": "Wyman's '67 Dominator Buggy",
+    "summary": "Ultimate Edition Mudder Standout: a lifted '67 Dominator Buggy waiting in a Mariana County garage in Chapter 2. Collecting it starts Wyman's car quest.",
+    "spoiler": 0,
+    "chapter": 2,
+    "aliases": [
+      "'67 Vapid Dominator Buggy",
+      "Dominator Buggy",
+      "Vapid Wyman's '67 Dominator Buggy"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Ultimate Edition: collect from a Mariana County garage about a day after Thrillbillies",
+      "missable": {
+        "cutoff": "mission:the-cartel-heist",
+        "recovery": "unknown",
+        "claim": "vehicles-travel.wyman-buggy-uncollected-bug",
+        "stakes": "reward",
+        "note": "PowerPyx: the questline can break if left until Chapter 4 or later (Wyman's fee cannot be sent); Chapter 3 is safe. GamesRadar (2 Dec): leaving the Dominator Buggy uncollected for a long time can stop Wyman from getting in touch."
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+      "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+      "https://www.dexerto.com/wikis/gta-6/vehicles/standout/mudder/wymans-67-dominator-buggy/",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:sirius-axanthic-transgressor",
+    "type": "vehicle",
+    "name": "Sirius Axanthic Transgressor",
+    "summary": "Ultimate Edition Ripped & Shredded Standout, first of Wyman's rebuilds: three wrecks to scan around Port Gellhorn. Collected from Wyman's scrapyard on the edge of Capri.",
+    "spoiler": 0,
+    "chapter": 2,
+    "aliases": [
+      "'67 Transgressor",
+      "Transgressor",
+      "Wyman's Transgressor"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:vapid-survivor-riata",
+    "type": "vehicle",
+    "name": "Vapid Survivor Riata",
+    "summary": "Ultimate Edition All-Terrain Standout, Wyman's second rebuild: three wrecks to scan in Mariana County. Collected from Wyman's scrapyard on the edge of Capri.",
+    "spoiler": 0,
+    "chapter": 2,
+    "aliases": [
+      "'70 Riata",
+      "Survivor Riata",
+      "Wyman's Riata"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:declasse-endurance-mamba-gt",
+    "type": "vehicle",
+    "name": "Declasse Endurance Mamba GT",
+    "summary": "Ultimate Edition Retro Standout, Wyman's third rebuild: four wrecks to scan in Kelly County. Not the Mamba GT Randy wants. Collected from Wyman's scrapyard on the edge of Capri.",
+    "spoiler": 0,
+    "chapter": 2,
+    "aliases": [
+      "Endurance Mamba GT",
+      "Wyman's Mamba GT",
+      "'64 Mamba GT (Wyman)"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:reynolds-revival-kit-car",
+    "type": "vehicle",
+    "name": "Reynolds Revival Kit Car",
+    "summary": "Ultimate Edition Retro Standout, Wyman's fourth rebuild: five wrecks to scan across Leonida. Collected from Wyman's scrapyard on the edge of Capri.",
+    "spoiler": 0,
+    "chapter": 2,
+    "aliases": [
+      "Reynolds Kit Car",
+      "Revival Kit Car",
+      "Kit Car",
+      "Wyman's Kit Car"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:schyster-born-free-deviant",
+    "type": "vehicle",
+    "name": "Schyster Born Free Deviant",
+    "summary": "Ultimate Edition Patriot Standout, Wyman's last car: no scans, he phones and offers it for a fee. Collected from Wyman's scrapyard on the edge of Capri.",
+    "spoiler": 0,
+    "chapter": 2,
+    "aliases": [
+      "'72 Deviant",
+      "Deviant",
+      "Wyman's Deviant"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+      "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:vintage-pack-vapid-stanier",
+    "type": "vehicle",
+    "name": "'55 Vapid Stanier (Vintage Vice City Pack)",
+    "summary": "Pre-order bonus car from the Vintage Vice City Pack, parked by the road in Ocean Beach once Chapter 3 begins.",
+    "spoiler": 0,
+    "chapter": 3,
+    "aliases": [
+      "'55 Vapid Stanier",
+      "'59 Vapid Stanier",
+      "Vapid Stanier"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Vintage Vice City Pack (pre-order): roadside in Ocean Beach from early Chapter 3"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/muscle-cars/59-vapid-stanier/"
+    ]
+  },
+  {
+    "id": "vehicle:ue-tequesta-garage-car",
+    "type": "vehicle",
+    "name": "Grotti Preziosa Cheetah",
+    "summary": "Ultimate Edition Ultra-Luxe Standout '95 Cheetah, in the underground car park of Pegassi Residences in Tequesta, marked from Chapter 5.",
+    "spoiler": 1,
+    "chapter": 5,
+    "aliases": [
+      "Ultimate Edition Cheetah",
+      "Preziosa Cheetah"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Ultimate Edition: Pegassi Residences underground car park, from a Chapter 5 mission"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+      "https://alcasthq.com/?p=87929",
+      "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/95-grotti-cheetah/"
+    ]
+  },
+  {
+    "id": "vehicle:wish-list-reward-car",
+    "type": "vehicle",
+    "name": "Raul's Tempesta",
+    "summary": "Ultra-Luxe Standout Tempesta first stolen for Raul in Chapter 3; it comes back as the reward for finishing Randy's Wish List, in a one-car Balsero garage.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Pegassi Raul's Tempesta"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Reward for finishing Randy's Wish List (Collect the Tempesta), in the Domestic Timbers garage in Balsero"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/",
+      "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:ambrosia-impound-job-car",
+    "type": "vehicle",
+    "name": "Police Impaler (Billy's job)",
+    "summary": "Black-and-white police Impaler that Billy has you steal from the Ambrosia police impound in Chapter 3, then hide in a train tunnel.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Billy's Chapter 3 job; not kept"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/"
+    ]
+  },
+  {
+    "id": "vehicle:pegassi-gold-rush-tempesta",
+    "type": "vehicle",
+    "name": "Pegassi Gold Rush Tempesta",
+    "summary": "Blinged Up Standout: a gold-finished Tempesta parked outside a restaurant in Ocean Beach, with a second spot in a Washington Beach condo car park. Needs the Key Cloner; advanced tracker.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Gold Rush Tempesta",
+      "gold lambo",
+      "gold Tempesta",
+      "golden Tempesta"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Parked: outside Cirque de Cuisine, Shore Drive, Ocean Beach, or the covered car park at Crimson Palms Condominiums, Washington Beach. Key Cloner."
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/standout/blinged-up/gold-rush-tempesta/",
+      "https://www.gtabase.com/gta-6/vehicles/gold-rush-tempesta",
+      "https://alcasthq.com/?p=87929",
+      "https://games.gg/grand-theft-auto-vi/guides/where-to-find-pegassi-gold-rush-tempesta-in-gta-6/"
+    ]
+  },
+  {
+    "id": "vehicle:progen-seaspray-emerus",
+    "type": "vehicle",
+    "name": "Progen Seaspray Emerus",
+    "summary": "Stock Car Standout: race-spec Emerus kept in a garage in Capri. One of the ten fastest Standouts by the vehicle log's Speed stat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Seaspray Emerus"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "In a garage in Capri"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/standout/stock-car/seaspray-emerus/",
+      "https://www.gtabase.com/gta-6/vehicles/seaspray-emerus",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:grotti-status-rsx",
+    "type": "vehicle",
+    "name": "Grotti Status RSX",
+    "summary": "Stock Car Standout: track-ready Itali RSX on a recovery truck at Gellhorn International Raceway. One of the ten fastest Standouts by the vehicle log's Speed stat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Status RSX"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "On the back of a recovery truck at Gellhorn International Raceway, Port Gellhorn; Key Cloner"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/standout/stock-car/status-rsx/",
+      "https://www.gtabase.com/gta-6/vehicles/status-rsx",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:pegassi-dantes-vitello",
+    "type": "vehicle",
+    "name": "Pegassi Dante's Vitello",
+    "summary": "Ultra-Luxe Standout: custom Vitello at Dante Fresh's mansion on Starfish Island. One of the ten fastest Standouts by the vehicle log's Speed stat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Dante's Vitello"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Dante Fresh's mansion, Starfish Island (easiest from the water)"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/standout/ultra-luxe/dantes-vitello/",
+      "https://www.gtabase.com/gta-6/vehicles/dantes-vitello",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:grotti-dolce-vita-rsx",
+    "type": "vehicle",
+    "name": "Grotti Dolce Vita RSX",
+    "summary": "Ultra-Luxe Standout: Italian-styled Itali RSX at a luxury villa on the Rialto Islands. One of the ten fastest Standouts by the vehicle log's Speed stat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Dolce Vita RSX"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "A luxury villa on the Rialto Islands"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/standout/ultra-luxe/dolce-vita-rsx/",
+      "https://www.gtabase.com/gta-6/vehicles/dolce-vita-rsx",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:pfister-class-act-comet",
+    "type": "vehicle",
+    "name": "Pfister Class Act Comet",
+    "summary": "Retro Standout: luxury Comet S2 at a mansion on Starfish Island. One of the ten fastest Standouts by the vehicle log's Speed stat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Class Act Comet"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "First house on the left after the bridge onto Starfish Island"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/standout/retro/class-act-comet/",
+      "https://www.gtabase.com/gta-6/vehicles/class-act-comet",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "vehicle:pegassi-splattered-vitello",
+    "type": "vehicle",
+    "name": "Pegassi Splattered Vitello",
+    "summary": "Fine Art Standout: paint-sprayed Vitello outside a matching paint-covered house in Capri. One of the ten fastest Standouts by the vehicle log's Speed stat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Splattered Vitello"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Outside a paint-covered house in Capri"
+    },
+    "sources": [
+      "https://www.dexerto.com/wikis/gta-6/vehicles/standout/fine-art/splattered-vitello/",
+      "https://www.gtabase.com/gta-6/vehicles/splattered-vitello",
+      "https://alcasthq.com/?p=87929"
+    ]
+  },
+  {
+    "id": "location:mcclane-garage",
+    "type": "location",
+    "name": "McClane Garage",
+    "summary": "Garage in east Hamlet at the end of an alley behind McClane Ventilation Specialists, near the Big Shots gun shop; you open its shutter yourself.",
+    "spoiler": 0,
+    "chapter": 1,
+    "aliases": [
+      "Mcclane Garage"
+    ],
+    "attrs": {
+      "region": "region:hamlet",
+      "kind": "garage",
+      "services": []
+    },
+    "sources": [
+      "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+      "https://www.powerpyx.com/gta-6-all-garage-locations/",
+      "https://libertycity.net/map/gta6/garages/"
+    ]
+  },
+  {
+    "id": "location:domestic-timbers",
+    "type": "location",
+    "name": "Domestic Timbers",
+    "summary": "One-car garage given for finishing Randy's car questline, with a Tempesta inside.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Domestic Timbers Garage"
+    ],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "garage",
+      "services": [
+        "1 slot"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-garage-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+      "https://libertycity.net/map/gta6/garages/"
+    ]
+  },
+  {
+    "id": "location:diablo-roofing",
+    "type": "location",
+    "name": "Diablo Roofing",
+    "summary": "One-car garage in Salton that PowerPyx gives as the reward for scanning every Ahol street art piece.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Diablo Roofing Garage"
+    ],
+    "attrs": {
+      "region": "region:salton",
+      "kind": "garage",
+      "services": [
+        "1 slot"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-garage-locations/",
+      "https://libertycity.net/map/gta6/garages/"
+    ]
+  },
+  {
+    "id": "location:del-rio-boulevard-garage",
+    "type": "location",
+    "name": "Del Rio Boulevard Garage",
+    "summary": "Keypad garage in La Perle near Auntie's Place, opened with a code found in Chapter 3; it holds a pink Growler.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "region": "region:la-perle",
+      "kind": "garage",
+      "services": [
+        "1 slot"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-garage-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+      "https://libertycity.net/map/gta6/garages/"
+    ]
+  },
+  {
+    "id": "location:scuttlebutt-drive-garage",
+    "type": "location",
+    "name": "Scuttlebutt Drive Garage",
+    "summary": "Key Lento garage behind the kayak rental on Sunbelt, won through Cal's fishing challenges.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "garage",
+      "services": []
+    },
+    "sources": [
+      "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+      "https://libertycity.net/map/gta6/garages/"
     ]
   }
 ]

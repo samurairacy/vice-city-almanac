@@ -188,7 +188,8 @@
       "completion"
     ],
     "entities": [
-      "term:unique-variant"
+      "term:unique-variant",
+      "system:progress-database"
     ],
     "sources": [
       {
@@ -655,6 +656,20 @@
         "stance": "supports",
         "access": "read",
         "note": "Highlight the base gun at the locker for its Variants list."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y92qn9/do_unique_weapons_respawn/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Players: uniques are variants of their base gun, picked at the locker."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y7xn0q/losing_unique_weapons/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A 'removed' notice is not a loss; pick it at the locker."
       }
     ],
     "first_seen": "2026-11-18",
@@ -748,6 +763,12 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y6hiv1/gta_6_weapon_variation_bug_with_ultimate_edition/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Edition revolvers can show as standard weapons after a restart and drop out of the variant count."
       }
     ],
     "first_seen": "2026-11-18",
@@ -1228,7 +1249,8 @@
     "entities": [
       "weapon:kingfishers-laird-350",
       "location:manatee-motel",
-      "faction:kingfishers"
+      "faction:kingfishers",
+      "region:gullet-marsh"
     ],
     "sources": [
       {
@@ -1379,6 +1401,12 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y9f4xs/make_sure_to_see_jasons_friend_if_you_want_to/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "The poster took the Kingfishers W-22 in Chapter 1."
       }
     ],
     "first_seen": "2026-11-20",
@@ -1611,7 +1639,8 @@
     ],
     "entities": [
       "weapon:donnies-hl-38",
-      "mission:don-gone"
+      "mission:don-gone",
+      "character:donnie"
     ],
     "sources": [
       {
@@ -2835,7 +2864,7 @@
     "text": "A personal vehicle's trunk can also hold up to five outfits to change into.",
     "detail": null,
     "kind": "mechanic",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -2854,10 +2883,22 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-character-customisation-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "A vehicle trunk holds five outfits."
+      },
+      {
+        "url": "https://gamertweak.com/how-to-store-outfits-in-gta-6-car/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Five outfits in a car trunk."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3427,6 +3468,12 @@
         "access": "read",
         "basis": null,
         "note": "Expanded stores carry LMGs, snipers and launchers."
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y2pfg9/when_will_more_weapons_be_unlocked/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A player says stores carry different stock; no sniper named."
       }
     ],
     "first_seen": "2026-11-18",
@@ -3705,6 +3752,13 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y2pfg9/when_will_more_weapons_be_unlocked/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Some guns are locked by story progress and others by buying more guns; no counts given."
       }
     ],
     "first_seen": "2026-11-18",
@@ -5303,7 +5357,9 @@
       "cover",
       "controls"
     ],
-    "entities": [],
+    "entities": [
+      "control:take-cover"
+    ],
     "sources": [
       {
         "url": "https://www.gtabase.com/gta-6/articles/gta-6-combat-stealth-guide",
@@ -6005,7 +6061,8 @@
     "entities": [
       "weapon:klose-k17",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6055,7 +6112,8 @@
     "entities": [
       "weapon:duke-1922",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6105,7 +6163,8 @@
     "entities": [
       "weapon:girardi-es9",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6154,7 +6213,8 @@
     ],
     "entities": [
       "weapon:girardi-es18",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6203,7 +6263,8 @@
     ],
     "entities": [
       "weapon:klose-k17-mcd",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6252,7 +6313,8 @@
     ],
     "entities": [
       "weapon:schlamm-drx",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6301,7 +6363,8 @@
     ],
     "entities": [
       "weapon:fairview-kalinga-50",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6350,7 +6413,8 @@
     ],
     "entities": [
       "weapon:hawk-little-38",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6399,7 +6463,8 @@
     ],
     "entities": [
       "weapon:duke-mustang-357",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6448,7 +6513,8 @@
     ],
     "entities": [
       "weapon:wortham-wcr1",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6497,7 +6563,8 @@
     ],
     "entities": [
       "weapon:scorpio-akulus",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6546,7 +6613,8 @@
     ],
     "entities": [
       "weapon:vom-feuer-vf5",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6595,7 +6663,8 @@
     ],
     "entities": [
       "weapon:wortham-w-10",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6644,7 +6713,8 @@
     ],
     "entities": [
       "weapon:zhang-wu-type-9",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6693,7 +6763,8 @@
     ],
     "entities": [
       "weapon:deever-tech-dsg",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6742,7 +6813,8 @@
     ],
     "entities": [
       "weapon:vom-feuer-vf5c",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6791,7 +6863,8 @@
     ],
     "entities": [
       "weapon:schlamm-dw-9",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6840,7 +6913,8 @@
     ],
     "entities": [
       "weapon:bzi-vatra",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6889,7 +6963,8 @@
     ],
     "entities": [
       "weapon:adb-pd-90",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6938,7 +7013,8 @@
     ],
     "entities": [
       "weapon:mason-keen-longshot",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -6988,7 +7064,8 @@
     "entities": [
       "weapon:fortune-son-moreland-850",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7037,7 +7114,8 @@
     ],
     "entities": [
       "weapon:girardi-verro",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7086,7 +7164,8 @@
     ],
     "entities": [
       "weapon:girardi-az1200",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7136,7 +7215,8 @@
     "entities": [
       "weapon:fortune-son-gorse-425",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7186,7 +7266,8 @@
     "entities": [
       "weapon:shrewsbury-drifter",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7236,7 +7317,8 @@
     "entities": [
       "weapon:shrewsbury-hobo",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7285,7 +7367,8 @@
     ],
     "entities": [
       "weapon:mason-keen-shortstraw",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7334,7 +7417,8 @@
     ],
     "entities": [
       "weapon:goodwin-comshot-12",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7383,7 +7467,8 @@
     ],
     "entities": [
       "weapon:girardi-super400",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7432,7 +7517,8 @@
     ],
     "entities": [
       "weapon:kozlov-kvga-12",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7481,7 +7567,8 @@
     ],
     "entities": [
       "weapon:kozlov-kz-59",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7530,7 +7617,8 @@
     ],
     "entities": [
       "weapon:hillinger-heathen",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7580,7 +7668,8 @@
     "entities": [
       "weapon:duke-556",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7629,7 +7718,8 @@
     ],
     "entities": [
       "weapon:kozlov-hind",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7678,7 +7768,8 @@
     ],
     "entities": [
       "weapon:vom-feuer-vf-g1",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7727,7 +7818,8 @@
     ],
     "entities": [
       "weapon:adb-fra",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7776,7 +7868,8 @@
     ],
     "entities": [
       "weapon:hillinger-m306",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7826,7 +7919,8 @@
     "entities": [
       "weapon:hawk-little-mediator",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7876,7 +7970,8 @@
     "entities": [
       "weapon:wortham-w-14",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7925,7 +8020,8 @@
     ],
     "entities": [
       "weapon:hillinger-m306-tmr",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -7974,7 +8070,8 @@
     ],
     "entities": [
       "weapon:fairview-ff-sr",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8023,7 +8120,8 @@
     ],
     "entities": [
       "weapon:shrewsbury-sm-69",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8072,7 +8170,8 @@
     ],
     "entities": [
       "weapon:shrewsbury-sms-01",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8122,7 +8221,8 @@
     "entities": [
       "weapon:fortune-son-laird-350",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8171,7 +8271,8 @@
     ],
     "entities": [
       "weapon:fairview-ff-50",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8219,7 +8320,8 @@
       "prices"
     ],
     "entities": [
-      "weapon:goodwin-lmg-6"
+      "weapon:goodwin-lmg-6",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8275,7 +8377,8 @@
     ],
     "entities": [
       "weapon:adb-m350",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8324,7 +8427,8 @@
     ],
     "entities": [
       "weapon:hillinger-boomer",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8386,7 +8490,8 @@
       "prices"
     ],
     "entities": [
-      "weapon:deever-tech-glr40"
+      "weapon:deever-tech-glr40",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8448,7 +8553,8 @@
       "prices"
     ],
     "entities": [
-      "weapon:haunser-h-at"
+      "weapon:haunser-h-at",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8510,7 +8616,8 @@
       "unlocks"
     ],
     "entities": [
-      "weapon:duke-1922"
+      "weapon:duke-1922",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8551,7 +8658,8 @@
       "unlocks"
     ],
     "entities": [
-      "weapon:shrewsbury-drifter"
+      "weapon:shrewsbury-drifter",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8599,7 +8707,8 @@
       "unlocks"
     ],
     "entities": [
-      "weapon:shrewsbury-hobo"
+      "weapon:shrewsbury-hobo",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8647,7 +8756,8 @@
       "unlocks"
     ],
     "entities": [
-      "weapon:duke-556"
+      "weapon:duke-556",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -8695,7 +8805,8 @@
       "unlocks"
     ],
     "entities": [
-      "weapon:wortham-w-14"
+      "weapon:wortham-w-14",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -9295,7 +9406,9 @@
       "weapon:hillinger-m306-tmr",
       "activity:shooting-range-challenge",
       "location:griffin-shooting-range",
-      "location:rodgers-ranch-shooting-range"
+      "location:rodgers-ranch-shooting-range",
+      "location:ammu-nation-stores",
+      "trophy:the-shootist"
     ],
     "sources": [
       {
@@ -9325,6 +9438,13 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y81yk4/ysk_the_best_tactical_rifle_for_stealth_is_hidden/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Post (+1,469) and a comment (+45): the standard M306 TMR unlocks with range gold medals."
       }
     ],
     "first_seen": "2026-11-19",
@@ -9357,7 +9477,10 @@
     ],
     "entities": [
       "weapon:shrewsbury-sms-01",
-      "activity:bret-vogel-hunting"
+      "activity:bret-vogel-hunting",
+      "activity:hunting",
+      "character:bret-vogel",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -9398,7 +9521,8 @@
     ],
     "entities": [
       "weapon:shrewsbury-sm-69",
-      "region:key-lento"
+      "region:key-lento",
+      "gear:parachute"
     ],
     "sources": [
       {
@@ -9470,7 +9594,7 @@
     "impact": 1
   },
   {
-    "id": "arsenal.car-service-free-k17",
+    "id": "arsenal.ch3-car-trunk-k17",
     "text": "At the start of Car Service a car trunk holds a suppressed Klose K17 and flash grenades.",
     "detail": null,
     "action": null,
@@ -9518,7 +9642,7 @@
     "impact": 1
   },
   {
-    "id": "arsenal.hazardous-materials-explosives",
+    "id": "arsenal.ch2-farmfix-supply-box-explosives",
     "text": "A supply box at Farmfix during Hazardous Materials holds frag grenades and sticky bombs.",
     "detail": null,
     "action": null,
@@ -9654,6 +9778,12 @@
         "access": "read",
         "basis": null,
         "note": "Lists Ammu-Nation; no price."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y9f4xs/make_sure_to_see_jasons_friend_if_you_want_to/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One player got a standard W-22 through the hunting work in the north; a comment loosely names a store near Key Lento. No price."
       }
     ],
     "first_seen": "2026-11-28",
@@ -9740,7 +9870,8 @@
     ],
     "entities": [
       "weapon:deever-tech-glr40",
-      "region:tequesta"
+      "region:tequesta",
+      "weapon:cockroach-xtreme-556"
     ],
     "sources": [
       {
@@ -9835,7 +9966,8 @@
       "melee"
     ],
     "entities": [
-      "weapon:hammer"
+      "weapon:hammer",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -9878,7 +10010,8 @@
     "entities": [
       "weapon:knife",
       "location:big-shots",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -9962,7 +10095,8 @@
     ],
     "entities": [
       "weapon:brass-knuckles",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -10011,7 +10145,8 @@
     ],
     "entities": [
       "weapon:switchblade",
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -10126,7 +10261,8 @@
     "entities": [
       "weapon:frag-grenade",
       "weapon:sticky-bomb",
-      "location:ammu-nation-stores"
+      "location:ammu-nation-stores",
+      "weapon:molotov"
     ],
     "sources": [
       {
@@ -10266,7 +10402,8 @@
       "completion"
     ],
     "entities": [
-      "system:progress-database"
+      "system:progress-database",
+      "system:completion-checklist"
     ],
     "sources": [
       {
@@ -10878,7 +11015,8 @@
       "weapon:duke-556",
       "weapon:hawk-little-mediator",
       "weapon:wortham-w-14",
-      "weapon:fortune-son-laird-350"
+      "weapon:fortune-son-laird-350",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -10935,7 +11073,8 @@
       "location:phils-ammu-nation",
       "location:black-eagle",
       "location:iron-and-oak",
-      "location:prestige-firearms"
+      "location:prestige-firearms",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -10997,7 +11136,9 @@
     "entities": [
       "location:zenons-pawn-shop",
       "weapon:shrewsbury-sm-69",
-      "weapon:fortune-son-laird-350"
+      "weapon:fortune-son-laird-350",
+      "weapon:duke-556",
+      "weapon:kozlov-hind"
     ],
     "sources": [
       {
@@ -11006,6 +11147,12 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y7xuiw/just_found_a_whole_ass_m60/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A player says the clerk lists more stock than the wall, so a gun missing from a wall does not show the store lacks it. No thread names a sniper bought at a Standard store."
       }
     ],
     "first_seen": "2026-11-23",
@@ -11077,7 +11224,9 @@
       "gun-stores"
     ],
     "entities": [
-      "location:barrage-gun-supply"
+      "location:barrage-gun-supply",
+      "location:ammu-nation-stores",
+      "weapon:mossy-mediator"
     ],
     "sources": [
       {
@@ -11123,7 +11272,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores",
+      "region:key-lento",
+      "weapon:mahi-nipper-38"
     ],
     "sources": [
       {
@@ -11169,7 +11321,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:guns-aplenty"
+      "location:guns-aplenty",
+      "location:ammu-nation-stores",
+      "region:watson-bay",
+      "weapon:fincredible-laird-350"
     ],
     "sources": [
       {
@@ -11215,7 +11370,9 @@
       "gun-stores"
     ],
     "entities": [
-      "location:richardson-hunting-supplies"
+      "location:richardson-hunting-supplies",
+      "location:ammu-nation-stores",
+      "weapon:shack-attack-w-14"
     ],
     "sources": [
       {
@@ -11261,7 +11418,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:woodhatch"
+      "location:woodhatch",
+      "location:ammu-nation-stores",
+      "region:capri",
+      "weapon:woodhatch-longshot"
     ],
     "sources": [
       {
@@ -11307,7 +11467,11 @@
       "gun-stores"
     ],
     "entities": [
-      "location:big-shots"
+      "location:big-shots",
+      "location:ammu-nation-stores",
+      "region:hamlet",
+      "weapon:sand-storm-es9",
+      "weapon:silver-1922"
     ],
     "sources": [
       {
@@ -11360,7 +11524,9 @@
       "gun-stores"
     ],
     "entities": [
-      "location:hamlet-traders"
+      "location:hamlet-traders",
+      "location:ammu-nation-stores",
+      "region:hamlet"
     ],
     "sources": [
       {
@@ -11406,7 +11572,11 @@
       "gun-stores"
     ],
     "entities": [
-      "location:phils-ammu-nation"
+      "location:phils-ammu-nation",
+      "location:ammu-nation-stores",
+      "region:southside",
+      "weapon:honky-tonk-mustang-357",
+      "weapon:star-spangled-556"
     ],
     "sources": [
       {
@@ -11452,7 +11622,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:tequesta-guns-and-ammo"
+      "location:tequesta-guns-and-ammo",
+      "location:ammu-nation-stores",
+      "region:tequesta",
+      "weapon:moneymaker-w-10"
     ],
     "sources": [
       {
@@ -11498,7 +11671,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:vice-city-firearms"
+      "location:vice-city-firearms",
+      "location:ammu-nation-stores",
+      "region:salton",
+      "weapon:neon-sunset-type-9"
     ],
     "sources": [
       {
@@ -11544,7 +11720,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:martez-empenos"
+      "location:martez-empenos",
+      "location:ammu-nation-stores",
+      "region:little-cuba",
+      "weapon:little-cuba-hind"
     ],
     "sources": [
       {
@@ -11590,7 +11769,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:jackson-firearms"
+      "location:jackson-firearms",
+      "location:ammu-nation-stores",
+      "region:balsero",
+      "weapon:spangled-vatra"
     ],
     "sources": [
       {
@@ -11636,7 +11818,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:vice-city-gun-and-pawn"
+      "location:vice-city-gun-and-pawn",
+      "location:ammu-nation-stores",
+      "region:rockridge",
+      "weapon:bruiser-super400"
     ],
     "sources": [
       {
@@ -11682,7 +11867,9 @@
       "gun-stores"
     ],
     "entities": [
-      "location:pawn-and-gun-crosstown"
+      "location:pawn-and-gun-crosstown",
+      "location:ammu-nation-stores",
+      "region:crosstown"
     ],
     "sources": [
       {
@@ -11728,7 +11915,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:quickscope"
+      "location:quickscope",
+      "location:ammu-nation-stores",
+      "region:downtown",
+      "weapon:rogue-alpha-drx"
     ],
     "sources": [
       {
@@ -11774,7 +11964,11 @@
       "gun-stores"
     ],
     "entities": [
-      "location:black-eagle"
+      "location:black-eagle",
+      "location:ammu-nation-stores",
+      "region:balsero",
+      "weapon:nite-raptor-k17",
+      "weapon:nitepower-az1200"
     ],
     "sources": [
       {
@@ -11820,7 +12014,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:zenons-pawn-shop"
+      "location:zenons-pawn-shop",
+      "location:ammu-nation-stores",
+      "region:la-perle",
+      "weapon:backdoor-hobo"
     ],
     "sources": [
       {
@@ -11866,7 +12063,11 @@
       "gun-stores"
     ],
     "entities": [
-      "location:iron-and-oak"
+      "location:iron-and-oak",
+      "location:ammu-nation-stores",
+      "region:stockyard",
+      "weapon:dazzler-dw-9",
+      "weapon:iron-oak-wcr1"
     ],
     "sources": [
       {
@@ -11912,7 +12113,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:prestige-firearms"
+      "location:prestige-firearms",
+      "location:ammu-nation-stores",
+      "region:ocean-beach",
+      "weapon:vice-city-heathen"
     ],
     "sources": [
       {
@@ -11958,7 +12162,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:pawn-and-gun-port-gellhorn"
+      "location:pawn-and-gun-port-gellhorn",
+      "location:ammu-nation-stores",
+      "region:port-gellhorn",
+      "weapon:basher-gorse-425"
     ],
     "sources": [
       {
@@ -12004,7 +12211,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:gellhorn-outfitters"
+      "location:gellhorn-outfitters",
+      "location:ammu-nation-stores",
+      "region:port-gellhorn",
+      "weapon:darknite-drifter"
     ],
     "sources": [
       {
@@ -12050,7 +12260,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:biffs-gun-supply"
+      "location:biffs-gun-supply",
+      "location:ammu-nation-stores",
+      "region:ambrosia",
+      "weapon:jack-sheepe-hl-38"
     ],
     "sources": [
       {
@@ -12096,7 +12309,10 @@
       "gun-stores"
     ],
     "entities": [
-      "location:tactical-outlet-guns"
+      "location:tactical-outlet-guns",
+      "location:ammu-nation-stores",
+      "region:belville",
+      "weapon:watcher-pro-moreland-850"
     ],
     "sources": [
       {
@@ -12142,7 +12358,9 @@
       "gun-stores"
     ],
     "entities": [
-      "location:rusty-willis-jr-hunting-supplies"
+      "location:rusty-willis-jr-hunting-supplies",
+      "location:ammu-nation-stores",
+      "weapon:firebreak-sm-69"
     ],
     "sources": [
       {
@@ -12235,7 +12453,9 @@
     ],
     "entities": [
       "gear:masks",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -12320,7 +12540,8 @@
     ],
     "entities": [
       "gear:masks",
-      "location:big-shots"
+      "location:big-shots",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -12398,7 +12619,8 @@
     ],
     "entities": [
       "gear:body-armor",
-      "location:chucks-tackle-and-shot"
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -12611,7 +12833,9 @@
     "entities": [
       "weapon:black-eagle-import-kalinga-50",
       "location:black-eagle",
-      "region:balsero"
+      "region:balsero",
+      "location:ammu-nation-stores",
+      "weapon:black-eagle-import-m306-tmr"
     ],
     "sources": [
       {
@@ -12788,7 +13012,8 @@
     "entities": [
       "weapon:duval-signature-es9",
       "character:jason-duval",
-      "location:ammu-nation-stores"
+      "location:ammu-nation-stores",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -12855,7 +13080,8 @@
     "entities": [
       "weapon:caminos-signature-k17",
       "character:lucia-caminos",
-      "location:ammu-nation-stores"
+      "location:ammu-nation-stores",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -12902,7 +13128,7 @@
     "impact": 2
   },
   {
-    "id": "arsenal.dwnplys-k17-where",
+    "id": "arsenal.ch4-vyb-building-k17",
     "text": "DWNPLY's K17 is inside the VYB building during a Chapter 4 story mission, and the building stays shut once that mission ends.",
     "detail": "One source, and it hedges. AlcastHQ and Detonated list it as not found; Space4Games says the pickup is unconfirmed. Output Lag places the mission in Chapter 3; the Almanac's mission list has it in Chapter 4.",
     "kind": "fact",
@@ -12930,6 +13156,19 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y93e67/i_have_116130_variants_but_missed_one_in_a/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Two collectors place it inside VYB during the story mission and could not get back in."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -13171,7 +13410,8 @@
     "entities": [
       "weapon:rogue-alpha-drx",
       "location:quickscope",
-      "region:vice-city"
+      "region:vice-city",
+      "region:downtown"
     ],
     "sources": [
       {
@@ -13317,6 +13557,12 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVIMystery/comments/1y82jmn/another_serial_killer_or_reused_asset/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A 5 Dec comment describes a second bunker tied to brainwashing; the pistol is not mentioned."
       }
     ],
     "first_seen": "2026-11-20",
@@ -13361,10 +13607,22 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "KeenGamer puts Brian's 1922 in McClane Garage in east Hamlet, near Big Shots."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "PowerPyx puts Brian's 1922 inside McClane Garage."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -13552,7 +13810,7 @@
     "impact": 2
   },
   {
-    "id": "arsenal.rauls-1922-where",
+    "id": "arsenal.ch4-planning-room-1922",
     "text": "Raul's 1922 is on the upstairs table under the lamp in Raul's planning room in Stockyard, which can be visited after a Chapter 4 story mission.",
     "detail": "Detonated has no spot but says the in-game description names Raul's Stockyard planning room. AlcastHQ lists it as not found.",
     "kind": "fact",
@@ -13622,7 +13880,8 @@
     ],
     "entities": [
       "weapon:russos-1922",
-      "mission:project-rumba"
+      "mission:project-rumba",
+      "region:waning-sands"
     ],
     "sources": [
       {
@@ -13890,7 +14149,9 @@
     ],
     "entities": [
       "weapon:cargo-hl-38",
-      "region:vice-city"
+      "region:vice-city",
+      "weapon:mercenary-lmg-6",
+      "collectible-set:scoop-containers"
     ],
     "sources": [
       {
@@ -13964,7 +14225,8 @@
     "entities": [
       "weapon:jack-sheepe-hl-38",
       "location:biffs-gun-supply",
-      "region:ambrosia"
+      "region:ambrosia",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -14232,7 +14494,8 @@
     "entities": [
       "weapon:spangled-vatra",
       "location:jackson-firearms",
-      "region:vice-city"
+      "region:vice-city",
+      "region:balsero"
     ],
     "sources": [
       {
@@ -14387,7 +14650,7 @@
   {
     "id": "arsenal.furry-dw-9-where",
     "text": "The Furry DW-9 comes from a random encounter with a furry crew in Vice City.",
-    "detail": "Detonated puts the encounter on Mirimar Drive in Crosstown; Space4Games has it in a gun case in the crew's garage on northern Starfish Island after a rescue. AlcastHQ lists it as not found.",
+    "detail": "Detonated puts the encounter on Mirimar Drive in Crosstown; Space4Games has it in a gun case in the crew's garage on northern Starfish Island after a rescue. Relayed players describe these as stages of one encounter, ending in a choice of the gun or cash. AlcastHQ lists it as not found.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -14405,7 +14668,8 @@
     "entities": [
       "weapon:furry-dw-9",
       "activity:random-events",
-      "region:vice-city"
+      "region:vice-city",
+      "region:crosstown"
     ],
     "sources": [
       {
@@ -14425,6 +14689,26 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1eibh/i_wish_the_furry_random_encounter_would_turn_into/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The encounter's stages run from a street arrest to a Starfish Island house."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9usb2/wtf_did_i_actually_get_myself_into/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A player ran the whole sequence and got the SMG."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -14470,7 +14754,7 @@
     "impact": 1
   },
   {
-    "id": "arsenal.bae-luxes-w-10-where",
+    "id": "arsenal.ch4-shoot-reward-w-10-a",
     "text": "Bae-Luxe's W-10 is a reward for finishing a Chapter 4 story mission at a music-video shoot in Tequesta, alongside Roxy's W-10.",
     "detail": "AlcastHQ and Screen Rant list it as not found yet.",
     "kind": "fact",
@@ -14491,7 +14775,9 @@
     "entities": [
       "weapon:bae-luxes-w-10",
       "mission:photo-shoot",
-      "region:tequesta"
+      "region:tequesta",
+      "character:real-dimez",
+      "weapon:roxys-w-10"
     ],
     "sources": [
       {
@@ -14642,7 +14928,7 @@
     "impact": 2
   },
   {
-    "id": "arsenal.roxys-w-10-where",
+    "id": "arsenal.ch4-shoot-reward-w-10-b",
     "text": "Roxy's W-10 is a reward for finishing a Chapter 4 story mission at a music-video shoot in Tequesta, alongside Bae-Luxe's W-10.",
     "detail": "AlcastHQ and Detonated list it as not found yet.",
     "kind": "fact",
@@ -14663,7 +14949,9 @@
     "entities": [
       "weapon:roxys-w-10",
       "mission:photo-shoot",
-      "region:tequesta"
+      "region:tequesta",
+      "character:real-dimez",
+      "weapon:bae-luxes-w-10"
     ],
     "sources": [
       {
@@ -15064,7 +15352,7 @@
   {
     "id": "arsenal.hellspawn-comshot-12-campsite",
     "text": "The Hellspawn Comshot 12 is won at a campsite with a carved wooden throne in western North Kelly County: eat the offering on the throne and survive what follows.",
-    "detail": "The Almanac already ties this shotgun to Circles of Hell, which starts at a red-lit garage in north Port Gellhorn; AlcastHQ and Dexerto describe only the campsite. Whether both are one quest is not checked. Dexerto rates it damage 7.7, accuracy 4.2, handling 4, range 2.5, with a 7-round magazine.",
+    "detail": "The Almanac ties this shotgun to Circles of Hell, which starts at a red-lit garage in north Port Gellhorn. AlcastHQ and Dexerto describe only the campsite; relayed players describe the garage and the campsite as stages of one quest. Dexerto rates it damage 7.7, accuracy 4.2, handling 4, range 2.5, with a 7-round magazine.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -15081,7 +15369,9 @@
     ],
     "entities": [
       "weapon:hellspawn-comshot-12",
-      "region:kelly-county"
+      "region:kelly-county",
+      "mission:circles-of-hell",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -15095,6 +15385,19 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y37qgl/do_random_encounters_respawn_if_you_fail_them/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Players retry at the throne campsite after starting at the cultists' garage."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-22",
@@ -15433,7 +15736,7 @@
     "impact": 2
   },
   {
-    "id": "arsenal.rauls-cqb-556-where",
+    "id": "arsenal.ch4-yacht-locker-cqb-556",
     "text": "Raul's CQB 556 is handed over from a locker on Raul's yacht during a late Chapter 4 story mission.",
     "detail": "AlcastHQ lists it as not found. Output Lag calls it not missable, as it is handed to Jason.",
     "kind": "fact",
@@ -15483,7 +15786,7 @@
     "impact": 2
   },
   {
-    "id": "arsenal.rauls-heist-556-where",
+    "id": "arsenal.ch4-yacht-armory-556",
     "text": "Raul's Heist 556 is in the armory on Raul's yacht in Chapter 4.",
     "detail": "No guide has shown the pickup; Detonated says the in-game description names the yacht armory. AlcastHQ lists it as not found.",
     "kind": "fact",
@@ -15787,7 +16090,7 @@
     "impact": 2
   },
   {
-    "id": "arsenal.petes-kz-59-where",
+    "id": "arsenal.ch4-airfield-hangar-kz-59",
     "text": "Pete's KZ-59 is on a table in the back room behind the red door of the hangar at Sundown Private Airfield, during a Chapter 4 Pilot Pete mission for Jason.",
     "detail": "Output Lag says a safe beside it is a separate find, and that the rifle should be missable once the mission moves on, since there is no replay. Dexerto rates it damage 5.4, accuracy 5.5, handling 5.7, range 6.1, with a 30-round magazine.",
     "kind": "fact",
@@ -15870,7 +16173,8 @@
     "entities": [
       "weapon:mossy-mediator",
       "location:barrage-gun-supply",
-      "region:mariana-county"
+      "region:mariana-county",
+      "location:mile-zero-air-station"
     ],
     "sources": [
       {
@@ -16167,7 +16471,8 @@
     ],
     "entities": [
       "weapon:internal-affairs-ff-sr",
-      "region:vice-city"
+      "region:vice-city",
+      "region:washington-beach"
     ],
     "sources": [
       {
@@ -16296,7 +16601,8 @@
     "entities": [
       "weapon:hunters-laird-350",
       "activity:random-events",
-      "region:grassrivers"
+      "region:grassrivers",
+      "region:hamlet"
     ],
     "sources": [
       {
@@ -16316,6 +16622,19 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y4osc3/help_spawning_helping_shot_hunters_quest/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "One player missed it, found the hunters again in Chapter 2 and drove the wounded one to Ambrosia Hospital for the rifle."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -16344,7 +16663,9 @@
     ],
     "entities": [
       "weapon:mister-mangrove-laird-350",
-      "character:lucia-caminos"
+      "character:lucia-caminos",
+      "mission:ch2-cottonmouth-lake-night-search",
+      "character:ch1-cryptid-hunter"
     ],
     "sources": [
       {
@@ -16628,7 +16949,8 @@
     ],
     "entities": [
       "weapon:iaa-sms-01",
-      "region:vice-city"
+      "region:vice-city",
+      "region:washington-beach"
     ],
     "sources": [
       {
@@ -16735,7 +17057,7 @@
     "impact": 2
   },
   {
-    "id": "arsenal.franciscos-lmg-6-pickup",
+    "id": "arsenal.ch4-mission-lmg-6-pickup",
     "text": "Francisco's LMG 6 is picked up during a Chapter 4 story mission.",
     "detail": "Detonated and Output Lag list it among the mission weapons. An existing Almanac claim says it is lost if not taken before the getaway.",
     "kind": "fact",
@@ -16798,7 +17120,8 @@
     "entities": [
       "weapon:mercenary-lmg-6",
       "region:vice-city",
-      "weapon:cargo-hl-38"
+      "weapon:cargo-hl-38",
+      "collectible-set:scoop-containers"
     ],
     "sources": [
       {
@@ -16860,7 +17183,8 @@
     "entities": [
       "weapon:bae-luxes-bat",
       "mission:cooties",
-      "region:crosstown"
+      "region:crosstown",
+      "character:real-dimez"
     ],
     "sources": [
       {
@@ -17005,7 +17329,8 @@
     "entities": [
       "weapon:cursed-knife",
       "region:leonard-county",
-      "activity:random-events"
+      "activity:random-events",
+      "weapon:knife"
     ],
     "sources": [
       {
@@ -17066,7 +17391,8 @@
     "entities": [
       "weapon:donnies-knife",
       "region:mariana-county",
-      "character:donnie"
+      "character:donnie",
+      "weapon:knife"
     ],
     "sources": [
       {
@@ -17074,6 +17400,12 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y627mr/donnies_cap_and_knife/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One player picked it up near the pig pen after the Chapter 1 mission; one other says it stays after Chapter 1."
       }
     ],
     "first_seen": "2026-11-21",
@@ -17102,7 +17434,8 @@
     ],
     "entities": [
       "weapon:explorers-knife",
-      "region:emerald-springs"
+      "region:emerald-springs",
+      "weapon:knife"
     ],
     "sources": [
       {
@@ -17167,7 +17500,8 @@
       "unique-weapons"
     ],
     "entities": [
-      "weapon:shark-knife"
+      "weapon:shark-knife",
+      "weapon:knife"
     ],
     "sources": [
       {
@@ -17227,7 +17561,8 @@
     ],
     "entities": [
       "weapon:soldiers-combat-knife",
-      "region:bobcat-key"
+      "region:bobcat-key",
+      "weapon:knife"
     ],
     "sources": [
       {
@@ -17287,7 +17622,9 @@
     ],
     "entities": [
       "weapon:tallaloko-knife",
-      "region:tallaloko"
+      "region:tallaloko",
+      "region:lummox-county",
+      "weapon:knife"
     ],
     "sources": [
       {
@@ -17348,7 +17685,9 @@
     "entities": [
       "term:unique-variant",
       "weapon:duval-signature-es9",
-      "weapon:caminos-signature-k17"
+      "weapon:caminos-signature-k17",
+      "term:ultimate-edition",
+      "weapon:hawk-little-morgan"
     ],
     "sources": [
       {
@@ -17368,6 +17707,26 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y93e67/i_have_116130_variants_but_missed_one_in_a/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "observed",
+        "note": "Collectors' screens read 116/130 and 128/130."
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y6hiv1/gta_6_weapon_variation_bug_with_ultimate_edition/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "observed",
+        "note": "Ultimate Edition: entry 130 is the edition revolvers."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -17396,7 +17755,9 @@
     ],
     "entities": [
       "term:unique-variant",
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "system:progress-database",
+      "term:ultimate-edition"
     ],
     "sources": [
       {
@@ -17410,6 +17771,12 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4487s/unique_weapon_variants_found_count_not_increasing/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Counters read out of 130 on the saves reported; no thread shows a Standard Edition total."
       }
     ],
     "first_seen": "2026-11-20",
@@ -17583,7 +17950,9 @@
     ],
     "entities": [
       "term:unique-variant",
-      "location:ammu-nation-stores"
+      "location:ammu-nation-stores",
+      "weapon:bruiser-super400",
+      "weapon:mahi-nipper-38"
     ],
     "sources": [
       {
@@ -17680,7 +18049,8 @@
       "weapon:petes-kz-59",
       "weapon:dwnplys-k17",
       "weapon:cpd-moreland-850",
-      "weapon:hunters-laird-350"
+      "weapon:hunters-laird-350",
+      "weapon:rauls-cqb-556"
     ],
     "sources": [
       {
@@ -17694,6 +18064,31 @@
         "stance": "mentions",
         "access": "read",
         "note": "Marks Donnie's H&L .38 and the Hunter's Laird 350 missable."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y93e67/i_have_116130_variants_but_missed_one_in_a/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "DWNPLY's K17 missed for good by two collectors."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y4osc3/help_spawning_helping_shot_hunters_quest/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One player found the wounded-hunter event again in Chapter 2, so the Hunter's Laird 350 is not always lost."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAGameIntel/comments/1yb0c58/some_of_gta_6s_unique_weapons_are_missable_here/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A promotional post for an outside wiki lists the CPD Moreland 850 as missable; not a player test."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -17724,7 +18119,8 @@
       "term:ultimate-edition",
       "weapon:duval-signature-es9",
       "weapon:caminos-signature-k17",
-      "weapon:eris-fresh-dsg"
+      "weapon:eris-fresh-dsg",
+      "weapon:hawk-little-morgan"
     ],
     "sources": [
       {

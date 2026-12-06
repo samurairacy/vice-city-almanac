@@ -17,7 +17,8 @@
     "entities": [
       "app:buckme",
       "mission:buck-me",
-      "region:key-lento"
+      "region:key-lento",
+      "location:fleeca-key-lento"
     ],
     "sources": [
       {
@@ -748,6 +749,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Regardless of savings."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-another-life-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Another Life gives a BuckMe Black account with a $2,000,000 limit."
       }
     ],
     "first_seen": "2026-11-19",
@@ -1576,7 +1583,7 @@
     "action": "Keep adding to Family Savings toward its $2,000,000 goal as you play, rather than leaving it for later.",
     "action_spoiler": 0,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 3,
     "chapter_from": 4,
     "chapter_to": 5,
@@ -1611,6 +1618,24 @@
         "stance": "supports",
         "access": "read",
         "note": "One of three conditions."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-endings-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "$2M Family Savings is an input to the best ending."
+      },
+      {
+        "url": "https://insider-gaming.com/all-gta-6-endings-explained-how-to-get-best-ending/",
+        "stance": "supports",
+        "access": "read",
+        "note": "$2 million in Family Savings before Protective Custody for the best ending."
+      },
+      {
+        "url": "https://beebom.com/gta-6-endings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The best ending needs savings at $2M."
       }
     ],
     "first_seen": "2026-11-19",
@@ -1646,6 +1671,18 @@
         "stance": "supports",
         "access": "read",
         "note": "States $500,000 unlocks a Good Ending."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-endings-guide/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "One take-the-deal ending lists $500,000 to $1,000,000."
+      },
+      {
+        "url": "https://insider-gaming.com/all-gta-6-endings-explained-how-to-get-best-ending/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "An okay ending needs at least $500,000."
       }
     ],
     "first_seen": "2026-11-26",
@@ -3657,7 +3694,7 @@
     "text": "From mid-Chapter 3 (Clonin' Keys, Makin' Gs, which gives the Key Cloner), Randy pays $30,000 or more per high-end car on his Wish List.",
     "detail": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "disputed",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -3699,12 +3736,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Unlock mission."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": null,
+        "note": "Payouts of $3,150 to $20,200 per list car before the condition bonus."
       }
     ],
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-06",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.wish-list-pay-scale",
     "impact": 3
   },
   {
@@ -3738,6 +3782,13 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Says 18."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": null,
+        "note": "Counts 20."
       }
     ],
     "first_seen": "2026-11-18",
@@ -3777,6 +3828,13 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Says 22."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": null,
+        "note": "Counts 20."
       }
     ],
     "first_seen": "2026-11-18",
@@ -4460,7 +4518,7 @@
     "text": "You cannot buy houses, safehouses or businesses in story mode, so there is no passive property income.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -4485,10 +4543,22 @@
         "stance": "mentions",
         "access": "read",
         "note": "Search summary of the page says the same."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+        "stance": "supports",
+        "access": "read",
+        "note": "No houses or property to buy."
+      },
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-safehouses-properties",
+        "stance": "supports",
+        "access": "read",
+        "note": "No businesses to buy."
       }
     ],
     "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4532,7 +4602,7 @@
     "text": "There are seven fences: Brian and Donnie (Ch 1), Dunk and Moses (Ch 2), and Tyrone, Yasmani and Randy (Ch 3).",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 1,
     "chapter_to": null,
@@ -4560,10 +4630,34 @@
         "stance": "supports",
         "access": "read",
         "note": "Full list with unlock missions."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Seven: Brian, Donnie, Moses, Dunk, Tyrone, Yasmani, Randy."
+      },
+      {
+        "url": "https://beebom.com/gta-6-fence-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same seven."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Five goods fences and two car fences."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=38083",
+        "stance": "supports",
+        "access": "read",
+        "note": "Five goods fences plus two car buyers."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4667,7 +4761,7 @@
     "text": "Hover over a fence's icon on the map to see what it currently pays.",
     "detail": null,
     "kind": "tip",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
@@ -4692,10 +4786,22 @@
         "stance": "supports",
         "access": "read",
         "note": "Hover Moses's shop for car value."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hover the fence icon to read its tiers."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hovering shows which goods a fence takes."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4739,10 +4845,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Yasmani picks up from a garage."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A contact collects loot from your garage for a fee."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4783,7 +4895,7 @@
   {
     "id": "economy.garage-prices",
     "text": "The eight buyable garages cost $4,000 to $40,000 (about $160,000 in all) in the Vice City Real Estate app, unlocked by Daily Driver in Chapter 2.",
-    "detail": "GTABase list: Mitchell Auto Center $4,000; Persistence Road $7,600; 7th Avenue $12,000; Store n' Bolt $16,800; Wyatt Motors $21,600; Vela Rota Driver $24,000; Bonita Court $34,000; Atlantic Court $40,000. Tier 4 sites seen only in search give some different prices. Buying all eight earns Little Boxes. Free garages also come from story missions.",
+    "detail": "GTABase's list ($4,000 to $40,000) is the BuckMe Gold price; at full price the eight cost $5,000 to $50,000, $200,000 in all (KeenGamer, FandomWire).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -4818,10 +4930,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Full list: Mitchell Auto Center $4,000 up to Atlantic Court $40,000."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same unlock and app; prices given at full and Gold rates."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5612,6 +5730,708 @@
         "effect": "invalidates"
       }
     ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.finale-pays-no-cash",
+    "text": "The last two story missions pay no cash: their rewards are a trophy and the post-story unlocks (100% checklist, cheats). The money you keep is Family Savings; cash and checking held when the finale starts are lost.",
+    "detail": "No guide read lists a cash payout for either of the last two missions, so none depends on your choices. One marketplace article (U4N, 3 Dec) mentions a larger sum after one ending, unconfirmed and not recorded here.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 5,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "completionist"
+    ],
+    "tags": [
+      "money",
+      "post-story"
+    ],
+    "entities": [
+      "mission:the-end-of-the-road",
+      "mission:unfinished-business",
+      "system:family-savings"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "inference",
+        "note": "Rewards: the 100% Checklist and a trophy; no money stated."
+      },
+      {
+        "url": "https://gamesfuze.com/gta-6-wiki/missions/the-end-of-the-road/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "inference",
+        "note": "Rewards: a trophy, the 100% checklist and cheats after the credits; no cash."
+      },
+      {
+        "url": "https://gamertagmythras.com/blog/gta-6/gta-6-chapter-5-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "note": "Final mission rewards: a trophy and the 100% checklist, no cash; cash held is lost when the finale starts, savings carry through."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "economy.fence-brian-rates",
+    "text": "Brian's lockup, at the south tip of Key Lento, opens with Lab Fees and pays very low for narcotics, jewelry and marked bills through a drop box; it is a Chapter 1 fence only.",
+    "detail": "Sell here only what you cannot carry to a better buyer. Later fences pay more (see the rate table).",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "fences"
+    ],
+    "entities": [
+      "location:brians-lockup",
+      "character:brian-heder",
+      "mission:lab-fees",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rates and unlock."
+      },
+      {
+        "url": "https://beebom.com/gta-6-fence-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Very low on all three; drop box; gone when Chapter 1 ends."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-all-fence-locations-map-sell-stolen-loot-77497",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=38083",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.fence-donnie-rates",
+    "text": "Donnie's trailer in Key Lento buys after Clean Up After Donnie: low for narcotics, very low for jewelry and marked bills, through a drop box; it closes for good after Swamped.",
+    "detail": "Red Bull says it closes shortly before Swamped. PowerPyx and games.gg put the trailer in south Key Lento, Beebom in the north across from Nifty Threads; the map icon settles it in game.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "fences"
+    ],
+    "entities": [
+      "location:donnies-trailer-fence",
+      "character:donnie",
+      "mission:clean-up-after-donnie",
+      "mission:swamped",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rates and unlock."
+      },
+      {
+        "url": "https://beebom.com/gta-6-fence-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates; puts the trailer in north Key Lento across from Nifty Threads."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates; payment and end."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-all-fence-locations-map-sell-stolen-loot-77497",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=38083",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "economy.fence-dunk-rates",
+    "text": "Dunk's fence in south Port Gellhorn opens after Slam Dunk: low for narcotics and jewelry, very low for marked bills, left in a drop box in his car's trunk; he is away for part of the story.",
+    "detail": "PowerPyx says he comes back after his absence; no guide says exactly when he goes or returns.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "fences"
+    ],
+    "entities": [
+      "location:dunks-fence",
+      "character:dunk",
+      "mission:slam-dunk",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Unavailable for part of the story, back after it."
+      },
+      {
+        "url": "https://beebom.com/gta-6-fence-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Drop box in his car's trunk; says near the centre of Port Gellhorn."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-all-fence-locations-map-sell-stolen-loot-77497",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=38083",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.fence-rate-table",
+    "text": "Where to sell loot: drugs (narcotics) to Tyrone, who pays high; jewelry and marked bills to Yasmani, who pays high; Brian, Donnie and Dunk pay low or very low for everything.",
+    "detail": "Narcotics / jewelry / marked bills: Brian very low / very low / very low; Donnie low / very low / very low; Dunk low / low / very low; Tyrone high / medium / medium; Yasmani medium / high / high. Moses and Randy buy cars only. Tiers run from very low to very high; hover a fence's map icon to see them.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "properties",
+      "fences"
+    ],
+    "entities": [
+      "character:tyrone",
+      "character:yasmani",
+      "character:brian-heder",
+      "character:donnie",
+      "character:dunk",
+      "term:fence",
+      "term:marked-bills"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rates and unlock."
+      },
+      {
+        "url": "https://beebom.com/gta-6-fence-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates; payment and end."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-all-fence-locations-map-sell-stolen-loot-77497",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=38083",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same rates."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "economy.fence-pay-mailbox-then-bank",
+    "text": "Drop-box fences pay later, not on the spot: early in Chapter 1 the money is left in Jason's mailbox after a delay, and once BuckMe is set up it comes as a bank transfer.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "properties",
+      "fences"
+    ],
+    "entities": [
+      "term:fence",
+      "app:buckme",
+      "location:brians-lockup"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Mailbox after a delay, then bank transfer once BuckMe is set up."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=38083",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.fence-moses-cars",
+    "text": "Moses, at Watkins Auto Parts in Port Gellhorn, buys untracked stolen cars from the mission Moses in Chapter 2 and is still buying after the story ends.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "properties",
+      "fences",
+      "vehicles"
+    ],
+    "entities": [
+      "character:moses",
+      "location:moses-garage",
+      "mission:moses",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Untracked cars only; still there after the story."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Watkins Auto Parts."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "mentions",
+        "access": "read",
+        "note": "No tracked cars until Chapter 3; premium for wanted models."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.fence-randy-cars",
+    "text": "Randy, at Leonida Auto World in Balsero, buys high-end cars and supercars, including ones with Advanced Trackers, and pays best for his Wish List; guides list him from Clonin' Keys, Makin' Gs.",
+    "detail": "xboxplay gives Car Service instead; the Almanac already has Car Service making Randy a drop-off for cars with standard trackers, so both may hold.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "fences",
+      "vehicles"
+    ],
+    "entities": [
+      "character:randy",
+      "location:leonida-auto-world",
+      "mission:clonin-keys-makin-gs",
+      "activity:randy-wish-list",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "After Clonin' Keys, Makin' Gs; high-end and Advanced Tracker cars."
+      },
+      {
+        "url": "https://beebom.com/gta-6-fence-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "After Steal the Zorrusso for Randy; wish list pays high."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=38083",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same."
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-all-fence-locations-map-sell-stolen-loot-77497",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Gives Car Service as the unlock."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.garage-pickup-after-payday-loans",
+    "text": "Red Bull and PC Gamer say the garage pick-up for loot opens only after two Payday Loans jobs for Yasmani, and that a fee comes out of the sale.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "disputed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "fences"
+    ],
+    "entities": [
+      "character:yasmani",
+      "activity:payday-loans",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Bonus garage pick-up after two Payday Loans jobs for Yasmani."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=38083",
+        "stance": "supports",
+        "access": "read",
+        "note": "Reports PC Gamer: after two Payday Loans jobs, for a fee."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.garage-pickup-unlock",
+    "impact": 1
+  },
+  {
+    "id": "economy.garage-pickup-vape-shop",
+    "text": "KeenGamer says the Vape & Smoke Shop contact collects loot from your garage for the fences once Yasmani's jewelry jobs are done, keeping a fee from the sale.",
+    "detail": null,
+    "kind": "mechanic",
+    "status": "disputed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "fences"
+    ],
+    "entities": [
+      "character:yasmani",
+      "activity:jewelry-jobs",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Vape & Smoke Shop (Nico), after Yasmani's jewelry jobs; garage pick-up, fee from the sale."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.garage-pickup-unlock",
+    "impact": 1
+  },
+  {
+    "id": "economy.kenton-treasure-price",
+    "text": "Kenton, at Island Dreams Boat Charters in Key Lento, pays $200 for each treasure you bring up from his dive sites, plus a bonus for a full set.",
+    "detail": "Seven sets, 41 treasures (KeenGamer); five sets count for 100%. The set bonus amount is not given anywhere we read.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "properties",
+      "fences",
+      "money"
+    ],
+    "entities": [
+      "character:kenton-rees",
+      "collectible-set:kenton-sets",
+      "activity:treasure-diving",
+      "region:key-lento"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-kentons-treasure-set-locations-and-rewards/",
+        "stance": "supports",
+        "access": "read",
+        "note": "$200 per treasure; set bonus, amount not given."
+      },
+      {
+        "url": "https://meowdb.com/gta6/collectibles/kenton-wrecks",
+        "stance": "mentions",
+        "access": "read",
+        "note": "His shop buys the treasures; no prices."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.kenton-buys-doubloons-meteorites",
+    "text": "Kenton also buys the 10 gold doubloons from the Ocio wreck and any meteorites you find; no guide we read gives a price for either.",
+    "detail": "A search summary says pawn shops buy doubloons and meteorites too; no page we read confirms it.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "curious"
+    ],
+    "tags": [
+      "properties",
+      "fences",
+      "money"
+    ],
+    "entities": [
+      "character:kenton-rees",
+      "activity:treasure-diving"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Buys meteorites and doubloons."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-kentons-treasure-set-locations-and-rewards/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Buys the 10 Ocio doubloons; no price."
+      },
+      {
+        "url": "https://meowdb.com/gta6/collectibles/kenton-wrecks",
+        "stance": "supports",
+        "access": "read",
+        "note": "10 doubloons at the Ocio wreck."
+      },
+      {
+        "url": "https://www.theclick.gg/?p=120925",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Buys rare finds."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.kenton-away-after-chapter-1",
+    "text": "Kenton is not around after Chapter 1 and comes back in Chapter 2 or 3, so treasure picked up in between waits until he returns.",
+    "detail": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "properties",
+      "fences"
+    ],
+    "entities": [
+      "character:kenton-rees",
+      "activity:treasure-diving"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-kentons-treasure-set-locations-and-rewards/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Disappears after Chapter 1, returns in Chapter 2 or 3."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }

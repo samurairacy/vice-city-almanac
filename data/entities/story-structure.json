@@ -536,7 +536,7 @@
     "chapter": 1,
     "aliases": [],
     "attrs": {
-      "kind": "main",
+      "kind": "optional",
       "order": 16,
       "protagonist": null,
       "giver": null,
@@ -2119,18 +2119,20 @@
     "id": "mission:ocean-beach",
     "type": "mission",
     "name": "Ocean Beach",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 74 in GTABase's list.",
+    "summary": "First Chapter 4 mission: move from the Bayside apartment into a suite at the Y Hotel in Washington Beach.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 74,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "location:y-hotel"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2143,18 +2145,20 @@
     "id": "mission:another-life",
     "type": "mission",
     "name": "Another Life",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 75 in GTABase's list.",
+    "summary": "Short Chapter 4 flashback played as Lucia; it follows Ocean Beach straight away.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 75,
-      "protagonist": null,
+      "protagonist": "lucia",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "trophy:vice-city-baby"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2167,18 +2171,22 @@
     "id": "mission:company-cars",
     "type": "mission",
     "name": "Company Cars",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 76 in GTABase's list.",
+    "summary": "Chapter 4 job from the Y Hotel concierge: pick a free car each for Jason and Lucia at a dealership, then race back.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Speak to the Concierge"
+    ],
     "attrs": {
       "kind": "main",
       "order": 76,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:santino",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "activity:status-auto-free-cars"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2191,18 +2199,22 @@
     "id": "mission:lawyer-up",
     "type": "mission",
     "name": "Lawyer Up",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 77 in GTABase's list.",
+    "summary": "Chapter 4 meeting at a law office Downtown, set up by a phone call after Pool Day.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 77,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:valentina",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:heavy-lifting",
+        "mission:party-hard",
+        "mission:pick-up-shayna"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2215,18 +2227,22 @@
     "id": "mission:party-hard",
     "type": "mission",
     "name": "Party Hard",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 78 in GTABase's list.",
+    "summary": "Chapter 4 security job: escort a client from the airport, then a fight through a Downtown office tower.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Work Personal Security"
+    ],
     "attrs": {
       "kind": "main",
       "order": 78,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:valentina",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:photo-shoot"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2239,18 +2255,23 @@
     "id": "mission:heavy-lifting",
     "type": "mission",
     "name": "Heavy Lifting",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 79 in GTABase's list.",
+    "summary": "Chapter 4 job for Raul: fetch a hard drive from a Crosstown locker, visit a gym undercover and tail a crew at night.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Bring Raul the Hard Drive"
+    ],
     "attrs": {
       "kind": "main",
       "order": 79,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:its-a-date",
+        "mission:making-gainz"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2263,18 +2284,23 @@
     "id": "mission:photo-shoot",
     "type": "mission",
     "name": "Photo/Shoot",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 80 in GTABase's list.",
+    "summary": "Chapter 4 promo shoot for Dre'Quan in Tequesta: photos from a helicopter, a bike chase and an alley fight.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Shoot a Promo"
+    ],
     "attrs": {
       "kind": "main",
       "order": 80,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "weapon:roxys-w-10",
+        "weapon:bae-luxes-w-10"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2287,7 +2313,7 @@
     "id": "mission:making-gainz",
     "type": "mission",
     "name": "Making Gainz",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 81 in GTABase's list.",
+    "summary": "Chapter 4 job for Raul, played as Lucia: join a workout at the Ajax Gym.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [
@@ -2297,10 +2323,15 @@
       "kind": "main",
       "order": 81,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:blood-sweat-and-gear",
+        "mission:too-much-baggage",
+        "mission:watch-it",
+        "mission:adventures-in-babysitting"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2313,7 +2344,7 @@
     "id": "mission:blood-sweat-and-gear",
     "type": "mission",
     "name": "Blood Sweat and Gear",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 82 in GTABase's list.",
+    "summary": "Short Chapter 4 gym session for Lucia on the Ajax Gym's Trauma Floor.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [
@@ -2323,10 +2354,12 @@
       "kind": "main",
       "order": 82,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:nate",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:amateur-hour"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2337,15 +2370,17 @@
     "id": "mission:too-much-baggage",
     "type": "mission",
     "name": "Too Much Baggage",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 83 in GTABase's list.",
+    "summary": "Chapter 4 airport scouting job for Jason, posing as baggage staff at Vice City International Airport.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Scope Out the Airport"
+    ],
     "attrs": {
       "kind": "main",
       "order": 83,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2361,7 +2396,7 @@
     "id": "mission:watch-it",
     "type": "mission",
     "name": "Watch It",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 84 in GTABase's list.",
+    "summary": "Chapter 4 job for Dre'Quan, Jason only: a car-park meet, a fight and a clothes stop.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
@@ -2369,7 +2404,7 @@
       "kind": "main",
       "order": 84,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2385,15 +2420,17 @@
     "id": "mission:cash-injections",
     "type": "mission",
     "name": "Cash Injections",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 85 in GTABase's list.",
+    "summary": "Chapter 4 job for Lucia with Nate, starting at the Muscle Beach gym in Ocean Beach.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Hang Out With Nate"
+    ],
     "attrs": {
       "kind": "main",
       "order": 85,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:nate",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2409,7 +2446,7 @@
     "id": "mission:amateur-hour",
     "type": "mission",
     "name": "Amateur Hour",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 86 in GTABase's list.",
+    "summary": "Chapter 4 debt collection for Lucia with Francisco from the Ajax Gym.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
@@ -2417,7 +2454,7 @@
       "kind": "main",
       "order": 86,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:francisco",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2433,15 +2470,15 @@
     "id": "mission:dirty-work",
     "type": "mission",
     "name": "Dirty Work",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 87 in GTABase's list.",
+    "summary": "Chapter 4 job from the planning room in Stockyard: photographs at a Tequesta motel.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 87,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2457,15 +2494,17 @@
     "id": "mission:adventures-in-babysitting",
     "type": "mission",
     "name": "Adventures in Babysitting",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 88 in GTABase's list.",
+    "summary": "Chapter 4 security job for Jason at The Vault nightclub.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Work Security for Andres"
+    ],
     "attrs": {
       "kind": "main",
       "order": 88,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:andres",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2481,7 +2520,7 @@
     "id": "mission:fresh-evidence",
     "type": "mission",
     "name": "Fresh Evidence",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 89 in GTABase's list.",
+    "summary": "Chapter 4 night-time mansion break-in on Starfish Island for Dre'Quan, Jason only.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
@@ -2489,7 +2528,7 @@
       "kind": "main",
       "order": 89,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2505,15 +2544,17 @@
     "id": "mission:power-play",
     "type": "mission",
     "name": "Power Play",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 90 in GTABase's list.",
+    "summary": "Chapter 4 job with Kordell's crew, played mostly as Lucia, starting in Salton.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Help Kordell's Crew"
+    ],
     "attrs": {
       "kind": "main",
       "order": 90,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:kordell",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2529,18 +2570,20 @@
     "id": "mission:childs-play",
     "type": "mission",
     "name": "Child's Play",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 91 in GTABase's list.",
+    "summary": "Chapter 4 mission that starts at the Megamundo building Downtown, with a quarry and a chase.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 91,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "trophy:family-matters"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2553,18 +2596,23 @@
     "id": "mission:headliners",
     "type": "mission",
     "name": "Headliners",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 92 in GTABase's list.",
+    "summary": "Chapter 4 club night for Dre'Quan at Club VYB in Washington Beach.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Help With the Launch Party"
+    ],
     "attrs": {
       "kind": "main",
       "order": 92,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "weapon:brass-knuckles",
+        "trophy:dwnfall"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2577,15 +2625,17 @@
     "id": "mission:close-surveillance",
     "type": "mission",
     "name": "Close Surveillance",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 93 in GTABase's list.",
+    "summary": "Chapter 4 surveillance job for Jason with a drone, starting at an Ocean Beach car park.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Spy on the Bodybuilders"
+    ],
     "attrs": {
       "kind": "main",
       "order": 93,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:karim",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2601,7 +2651,7 @@
     "id": "mission:delivery-method",
     "type": "mission",
     "name": "Delivery Method",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 94 in GTABase's list.",
+    "summary": "Chapter 4 airport-office job for Jason, posing as a food courier.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
@@ -2609,7 +2659,7 @@
       "kind": "main",
       "order": 94,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2625,15 +2675,17 @@
     "id": "mission:team-building",
     "type": "mission",
     "name": "Team Building",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 95 in GTABase's list.",
+    "summary": "Chapter 4 meeting with Kordell for Lucia, starting at the Ajax Gym.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Meet Kordell"
+    ],
     "attrs": {
       "kind": "main",
       "order": 95,
       "protagonist": "lucia",
-      "giver": null,
+      "giver": "character:kordell",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2649,15 +2701,17 @@
     "id": "mission:fully-catered",
     "type": "mission",
     "name": "Fully Catered",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 96 in GTABase's list.",
+    "summary": "Chapter 4 job for Raul: take a catering truck from the airport.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Steal a Catering Truck"
+    ],
     "attrs": {
       "kind": "main",
       "order": 96,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2673,18 +2727,25 @@
     "id": "mission:vcia-takedown",
     "type": "mission",
     "name": "VCIA Takedown",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 97 in GTABase's list.",
+    "summary": "The Chapter 4 airport heist, which opens once every preparation job is done.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Start the Airport Heist",
+      "Heist Plans in Place"
+    ],
     "attrs": {
       "kind": "main",
       "order": 97,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "weapon:franciscos-lmg",
+        "trophy:hi-jacked",
+        "mission:thats-where-the-money-is"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2697,18 +2758,20 @@
     "id": "mission:tie-up-loose-ends",
     "type": "mission",
     "name": "Tie Up Loose Ends",
-    "summary": "Main story mission in Chapter 4 (Vice City, Baby), number 98 in GTABase's list.",
+    "summary": "Chapter 4 waiting step with no marker, after the airport heist.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 98,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:sunset"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2719,14 +2782,16 @@
     "id": "mission:sunset",
     "type": "mission",
     "name": "Sunset",
-    "summary": "Chapter 4 mission that acts as the chapter's point of no return.",
+    "summary": "Chapter 4 mission that acts as the chapter's point of no return; a note at the Y Hotel front desk starts it.",
     "spoiler": 1,
     "chapter": 4,
-    "aliases": [],
+    "aliases": [
+      "Stop by the Front Desk"
+    ],
     "attrs": {
       "kind": "main",
       "order": 99,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": true,
       "missable": false,
@@ -2750,11 +2815,13 @@
     "attrs": {
       "kind": "main",
       "order": 100,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "trophy:top-of-the-world-ma"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2766,15 +2833,15 @@
     "id": "mission:bird-in-the-hand",
     "type": "mission",
     "name": "Bird in the Hand",
-    "summary": "Main story mission in Chapter 5 (Top of the World, Ma), number 101 in GTABase's list.",
+    "summary": "First Chapter 5 mission, starting at a penthouse in Tequesta Retreat.",
     "spoiler": 1,
     "chapter": 5,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 101,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:giorgio-gallo",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2789,18 +2856,21 @@
     "id": "mission:taking-liberties",
     "type": "mission",
     "name": "Taking Liberties",
-    "summary": "Main story mission in Chapter 5 (Top of the World, Ma), number 102 in GTABase's list.",
+    "summary": "Short Chapter 5 scene at the Tequesta Retreat penthouse.",
     "spoiler": 1,
     "chapter": 5,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 102,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:giorgio-gallo",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:doggie-bag",
+        "mission:vc-baby"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2812,15 +2882,17 @@
     "id": "mission:doggie-bag",
     "type": "mission",
     "name": "Doggie Bag",
-    "summary": "Main story mission in Chapter 5 (Top of the World, Ma), number 103 in GTABase's list.",
+    "summary": "Chapter 5 job for Vinny: sneak onto a ship.",
     "spoiler": 1,
     "chapter": 5,
-    "aliases": [],
+    "aliases": [
+      "Meet Vinny"
+    ],
     "attrs": {
       "kind": "main",
       "order": 103,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:vinny",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2835,15 +2907,17 @@
     "id": "mission:vc-baby",
     "type": "mission",
     "name": "VC Baby",
-    "summary": "Main story mission in Chapter 5 (Top of the World, Ma), number 104 in GTABase's list.",
+    "summary": "Chapter 5 job for Mattia that ends in a timed drive.",
     "spoiler": 1,
     "chapter": 5,
-    "aliases": [],
+    "aliases": [
+      "Talk to Mattia"
+    ],
     "attrs": {
       "kind": "main",
       "order": 104,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:mattia",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": []
@@ -2858,18 +2932,21 @@
     "id": "mission:operation-savage-glory",
     "type": "mission",
     "name": "Operation Savage Glory",
-    "summary": "Main story mission in Chapter 5 (Top of the World, Ma), number 105 in GTABase's list.",
+    "summary": "Long Chapter 5 operation at sea and on the coast; it starts once Doggie Bag and VC Baby are done.",
     "spoiler": 1,
     "chapter": 5,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 105,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:vinny",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "location:pegassi-residences-garage",
+        "trophy:snow-storm"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2881,18 +2958,20 @@
     "id": "mission:honest-abe",
     "type": "mission",
     "name": "Honest Abe",
-    "summary": "Main story mission in Chapter 5 (Top of the World, Ma), number 106 in GTABase's list.",
+    "summary": "Chapter 5 drive to a law office Downtown; free roam returns after it.",
     "spoiler": 1,
     "chapter": 5,
     "aliases": [],
     "attrs": {
       "kind": "main",
       "order": 106,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:abe-gonzalez",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:unfinished-business"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2933,11 +3012,13 @@
     "attrs": {
       "kind": "main",
       "order": 108,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:abe-gonzalez",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "mission:the-end-of-the-road"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2956,11 +3037,13 @@
     "attrs": {
       "kind": "main",
       "order": 109,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "trophy:you-gotta-know-when-to-get-off"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2978,8 +3061,8 @@
     "attrs": {
       "kind": "stranger",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:shirley",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:tourist-trap",
@@ -3007,8 +3090,8 @@
     "attrs": {
       "kind": "stranger",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:shirley",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:tourist-trap",
@@ -3157,15 +3240,15 @@
     "id": "mission:catch-a-bigger-fish",
     "type": "mission",
     "name": "Catch a Bigger Fish",
-    "summary": "Strangers & Freaks style side mission available in Chapter 1.",
+    "summary": "Cal's fishing bet after Feng Shui: land a stoplight parrotfish over 2 lb in Gambit Bay.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
     "attrs": {
       "kind": "stranger",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:cal-hampton",
       "point_of_no_return": false,
       "missable": null,
       "unlocks": []
@@ -3543,24 +3626,28 @@
     "id": "mission:pool-day",
     "type": "mission",
     "name": "Pool Day",
-    "summary": "Optional mission available in Chapter 4.",
+    "summary": "Short Chapter 4 scene at the Y Hotel pool, played as Jason; it starts by itself after Another Life.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "jason",
+      "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:sunset",
         "recovery": "unknown",
-        "claim": "story-structure.gtabase-flags-missable-optionals",
+        "claim": "story-structure.ch4-o1-required",
         "stakes": "unknown",
-        "note": "Only GTABase's mission index tags it missable; no deadline is given. Chapter 4 missables generally close at Sunset."
+        "note": "Probably not missable: PowerPyx and VGC show it starts by itself after Another Life and gates Company Cars and Lawyer Up. Only GTABase tags it missable."
       },
-      "unlocks": []
+      "unlocks": [
+        "mission:attend-eddie-acostas-party",
+        "mission:company-cars",
+        "mission:lawyer-up"
+      ]
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3601,14 +3688,14 @@
     "id": "mission:its-a-date",
     "type": "mission",
     "name": "It's a Date!",
-    "summary": "Optional mission available in Chapter 4.",
+    "summary": "Optional Chapter 4 date at the Courtyard Bar in Stockyard; it appears after Heavy Lifting.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
     "attrs": {
       "kind": "optional",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": null,
@@ -3831,7 +3918,9 @@
     "summary": "Pilot connected to Jason's early jobs in the Keys.",
     "spoiler": 1,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Donnie Carter"
+    ],
     "attrs": {
       "role": "contact",
       "first_chapter": 1
@@ -3972,7 +4061,9 @@
     "summary": "Vice City drug dealer and fence.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Tyrone Russo"
+    ],
     "attrs": {
       "role": "contact",
       "first_chapter": 3
@@ -3988,7 +4079,9 @@
     "summary": "Car fence who gives vehicle wish-list jobs.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Randy Kozlov"
+    ],
     "attrs": {
       "role": "contact",
       "first_chapter": 3
@@ -4004,7 +4097,9 @@
     "summary": "Contact who offers jewelry, bank and vault robbery jobs.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Yasmani Cabrera"
+    ],
     "attrs": {
       "role": "contact",
       "first_chapter": 3
@@ -4255,7 +4350,9 @@
     "summary": "Chapter 2 side mission in which Jason meets Bret Vogel; it starts his hunting quests and gives the Killtelligence SM-69 rifle.",
     "spoiler": 1,
     "chapter": 2,
-    "aliases": [],
+    "aliases": [
+      "Meet Bret"
+    ],
     "attrs": {
       "kind": "side",
       "order": null,
@@ -4313,18 +4410,22 @@
     "id": "mission:missing-tourists",
     "type": "mission",
     "name": "Missing Tourists",
-    "summary": "Chapter 3 mission after which, at launch, character switching could stay blocked until Title Update 930.087.001.",
+    "summary": "First of the two Port Gellhorn missions started from Missing Persons posters, from Chapter 2; the game's patch notes call it Missing Tourists.",
     "spoiler": 1,
-    "chapter": 3,
-    "aliases": [],
+    "chapter": 2,
+    "aliases": [
+      "Gellhorn's Missing Tourists"
+    ],
     "attrs": {
-      "kind": null,
+      "kind": "stranger",
       "order": null,
-      "protagonist": null,
-      "giver": null,
+      "protagonist": "both",
+      "giver": "character:ch2-gellhorn-poster-contact",
       "point_of_no_return": null,
       "missable": null,
-      "unlocks": []
+      "unlocks": [
+        "mission:ch2-gellhorn-warehouse-return"
+      ]
     },
     "sources": [
       "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
@@ -4663,6 +4764,522 @@
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-the-missing-link-meet-andrea-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:santino",
+    "type": "character",
+    "name": "Santino",
+    "summary": "Concierge at the Y Hotel in Washington Beach who sets up the free-car job and valets your car in Chapter 4.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 4
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:nate",
+    "type": "character",
+    "name": "Nate",
+    "summary": "Bodybuilder at the Ajax Gym who gives Lucia jobs in Chapter 4.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 4
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:kordell",
+    "type": "character",
+    "name": "Kordell",
+    "summary": "Head of a bodybuilding crew at the Ajax Gym whom Lucia meets in Chapter 4.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 4
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-team-building-meet-kordell-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:francisco",
+    "type": "character",
+    "name": "Francisco",
+    "summary": "Member of the Ajax Gym crew who takes Lucia on a debt collection in Chapter 4.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Cisco"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 4
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-amateur-hour-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:andres",
+    "type": "character",
+    "name": "Andrés",
+    "summary": "Businessman with a house on Starfish Island who hires Jason for personal security in Chapter 4.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Andres"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 4
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:vinny",
+    "type": "character",
+    "name": "Vinny",
+    "summary": "Contact at a penthouse in Tequesta Retreat who gives jobs in Chapter 5.",
+    "spoiler": 1,
+    "chapter": 5,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 5
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-doggie-bag-meet-vinny-walkthrough/"
+    ]
+  },
+  {
+    "id": "location:y-hotel",
+    "type": "location",
+    "name": "The Y Hotel",
+    "summary": "Hotel in Washington Beach, Vice Beach, with a concierge desk and a fitness club.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Y Hotel"
+    ],
+    "attrs": {
+      "region": "region:washington-beach",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-ocean-beach-walkthrough/"
+    ]
+  },
+  {
+    "id": "item:finale-checking-balance",
+    "type": "item",
+    "name": "Money outside savings before the finale",
+    "summary": "Pocket cash and BuckMe checking money held when the last two story missions start.",
+    "spoiler": 1,
+    "chapter": 5,
+    "aliases": [],
+    "attrs": {
+      "category": null,
+      "effect": null,
+      "price": null,
+      "missable": {
+        "cutoff": "mission:unfinished-business",
+        "recovery": "unknown",
+        "claim": "story-structure.ch5-m07-move-money",
+        "stakes": "reward",
+        "note": "Closes when you accept the prompt at the law office that starts the last two missions. Family Savings is kept; whether cash comes back after the credits is not stated (PowerPyx only)."
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/"
+    ]
+  },
+  {
+    "id": "term:heist",
+    "type": "term",
+    "name": "Heist",
+    "summary": "A big story job prepared by a fixed list of setup missions; the story has two, at the ends of Chapters 3 and 4.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "heists",
+      "heist setup",
+      "heist prep",
+      "setup missions"
+    ],
+    "attrs": {},
+    "sources": [
+      "https://www.gameleap.com/articles/gta-6-heists-list"
+    ]
+  },
+  {
+    "id": "character:pete-wozniak",
+    "type": "character",
+    "name": "Pete Wozniak",
+    "summary": "Pilot met in Chapter 3 who offers drug delivery jobs by phone from Chapter 4.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 3
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-contacts/",
+      "https://www.theclick.gg/?p=120925",
+      "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/"
+    ]
+  },
+  {
+    "id": "character:ch1-cryptid-hunter",
+    "type": "character",
+    "name": "Kirk",
+    "summary": "Cryptid hunter whose three-mission Strangers & Freaks strand starts from a flyer in Hamlet in Chapter 1.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 1
+    },
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
+      "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"
+    ]
+  },
+  {
+    "id": "character:tequesta-diner-inventor",
+    "type": "character",
+    "name": "Dr. Merle",
+    "summary": "Inventor met at Frank's Waffles in Tequesta; his one-mission strand can be done in any chapter.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Dr Merle",
+      "Merle"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 1
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"
+    ]
+  },
+  {
+    "id": "character:lake-leonida-bunker-prepper",
+    "type": "character",
+    "name": "Freddie",
+    "summary": "Prepper and podcaster with a booby-trapped compound north of Lake Leonida, Leonard County.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 1
+    },
+    "sources": [
+      "https://www.gtabase.com/gta-6/strangers/retest-freddies-defenses",
+      "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/"
+    ]
+  },
+  {
+    "id": "character:grayson-roadside-medium",
+    "type": "character",
+    "name": "Scarlet Sun",
+    "summary": "Self-styled psychic who gives aura readings at a roadside stand, usually in Grayson, Lummox County.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "Scarlet"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 2
+    },
+    "sources": [
+      "https://www.gtabase.com/gta-6/strangers/scarlet-sun",
+      "https://www.powerpyx.com/?p=380594"
+    ]
+  },
+  {
+    "id": "character:ch2-gellhorn-poster-contact",
+    "type": "character",
+    "name": "Alvan West",
+    "summary": "Giver of the two-part Port Gellhorn strand that starts from Missing Persons posters in Chapter 2.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "Alvan"
+    ],
+    "attrs": {
+      "role": "contact",
+      "first_chapter": 2
+    },
+    "sources": [
+      "https://www.gtabase.com/gta-6/strangers/gellhorns-missing-tourists",
+      "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"
+    ]
+  },
+  {
+    "id": "mission:ch1-hamlet-flyer-night-hunt",
+    "type": "mission",
+    "name": "Search for the Skunk Ape",
+    "summary": "First of the cryptid hunter's three night missions, started from a flyer in Hamlet in Chapter 1.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Skunk Apeology 101"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:ch1-cryptid-hunter",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch1-pelican-valley-tree-search"
+      ]
+    },
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
+      "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"
+    ]
+  },
+  {
+    "id": "mission:ch1-pelican-valley-tree-search",
+    "type": "mission",
+    "name": "Search for Tree Effigies",
+    "summary": "Second of the cryptid hunter's missions: inspect three tree effigies in Pelican Valley.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": null,
+      "giver": "character:ch1-cryptid-hunter",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:ch2-cottonmouth-lake-night-search"
+      ]
+    },
+    "sources": [
+      "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
+      "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"
+    ]
+  },
+  {
+    "id": "mission:ch2-cottonmouth-lake-night-search",
+    "type": "mission",
+    "name": "Help Kirk Find Mr. Mangrove",
+    "summary": "Last of the cryptid hunter's missions, at Cottonmouth Lake at night from Chapter 2; ends in a choice.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "Advanced Skunk Apeonomics",
+      "Mr. Mangrove mission"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": null,
+      "giver": "character:ch1-cryptid-hunter",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
+      "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/"
+    ]
+  },
+  {
+    "id": "mission:lake-leonida-bunker-retest",
+    "type": "mission",
+    "name": "Retest Freddie's Defenses",
+    "summary": "Return visit to the prepper's compound north of Lake Leonida, unlocked by breaking in once; it adds hurricanes to the weather.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [
+      "Freddie's bunker mission"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:lake-leonida-bunker-prepper",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/",
+      "https://www.gtabase.com/gta-6/strangers/retest-freddies-defenses"
+    ]
+  },
+  {
+    "id": "mission:grayson-second-reading",
+    "type": "mission",
+    "name": "Scarlet Sun",
+    "summary": "Second aura reading at the psychic's roadside stand in Grayson, offered by text a few days after the first.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "Return to Scarlet",
+      "Aura Reading",
+      "Scarlet Sun (Aura Reading)"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:grayson-roadside-medium",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/?p=380594",
+      "https://www.gtabase.com/gta-6/strangers/scarlet-sun"
+    ]
+  },
+  {
+    "id": "mission:ch2-crop-dusting-flyer-job",
+    "type": "mission",
+    "name": "Check Out McKittrick Farm",
+    "summary": "First of the farm strand's missions: a crop-dusting job at McKittrick Farm, Kelly County, from Chapter 2.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:kyle-mckittrick",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:hazardous-materials"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-check-out-mckittrick-farm-walkthrough/",
+      "https://www.pushsquare.com/guides/gta-6-check-out-mckittrick-farm-kyle-walkthrough"
+    ]
+  },
+  {
+    "id": "mission:ch2-farm-return-visit",
+    "type": "mission",
+    "name": "Buddy?",
+    "summary": "Last of the farm strand's missions, back at McKittrick Farm; it can arrive in Chapter 2 but often comes in Chapter 3.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "Check on Kyle",
+      "Buddy (Check on Kyle)"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:kyle-mckittrick",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/",
+      "https://www.pushsquare.com/guides/gta-6-check-on-kyle-kyle-buddy-walkthrough"
+    ]
+  },
+  {
+    "id": "mission:ch2-gellhorn-warehouse-return",
+    "type": "mission",
+    "name": "Missing Persons",
+    "summary": "Second of the two Port Gellhorn poster missions: a return to the abandoned warehouse, from Chapter 2.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "Missing Person",
+      "Return to the Trophy Room"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:ch2-gellhorn-poster-contact",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-missing-person-return-to-the-trophy-room-walkthrough/",
+      "https://www.gtabase.com/gta-6/strangers/gellhorns-missing-tourists"
+    ]
+  },
+  {
+    "id": "mission:ch1-key-lento-shop-check-in",
+    "type": "mission",
+    "name": "Check in with Kenton",
+    "summary": "Short scene at Kenton's Key Lento dive shop that follows the first dive sites and marks three more.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "jason",
+      "giver": "character:kenton-rees",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/?p=380983"
+    ]
+  },
+  {
+    "id": "mission:hyde-island-hunt",
+    "type": "mission",
+    "name": "Manhunt",
+    "summary": "Unmarked side mission on Hyde Island in north Lummox County, available from Chapter 2.",
+    "spoiler": 1,
+    "chapter": 2,
+    "aliases": [
+      "Manhunt (Hyde Island)",
+      "Hyde Island hunt",
+      "Hyde Island mission"
+    ],
+    "attrs": {
+      "kind": "stranger",
+      "order": null,
+      "protagonist": "both",
+      "giver": null,
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.gtabase.com/gta-6/strangers/manhunt-hyde-island",
+      "https://www.videogameschronicle.com/guide/gta-6-manhunt-mission-how-to-find-hyde-island-and-kill-the-hunter/"
     ]
   }
 ]

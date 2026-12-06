@@ -3078,9 +3078,9 @@
   {
     "id": "law-crime.partner-can-deliver-bags",
     "text": "From the D-pad Right menu you can tell your partner to deliver a stash bag to a fence while you keep playing, though the option does not always appear.",
-    "detail": null,
+    "detail": "The bag must be in your personal vehicle's trunk. PC Gamer (via StealthyGaming) says you get less this way. Beebom alone puts the option on D-pad Left.",
     "kind": "hidden-feature",
-    "status": "anecdotal",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -3103,10 +3103,28 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Partner fencing from the trunk, D-pad Right."
+      },
+      {
+        "url": "https://stealthygaming.com/?p=38083",
+        "stance": "supports",
+        "access": "read",
+        "note": "Hold right on the D-pad with the bag in the trunk; PC Gamer says it pays less."
+      },
+      {
+        "url": "https://beebom.com/gta-6-fence-locations/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Gives the partner option on the left of the D-pad."
       }
     ],
-    "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3238,7 +3256,7 @@
     "text": "From Chapter 3, once Yasmani is a fence, you can leave loot at a garage and choose which fence buys it.",
     "detail": null,
     "kind": "mechanic",
-    "status": "anecdotal",
+    "status": "disputed",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -3261,12 +3279,18 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Garage drop-off comes with unlocking Yasmani."
       }
     ],
-    "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.garage-pickup-unlock",
     "impact": 2
   },
   {
@@ -3364,9 +3388,9 @@
   {
     "id": "law-crime.fence-tyrone-narcotics",
     "text": "Tyrone in La Perle, unlocked in Chapter 3 by Here, Kitty Kitty, pays the best rate for narcotics.",
-    "detail": null,
+    "detail": "Narcotics high, jewelry medium, marked bills medium; he pays cash on the spot at his apartment (Red Bull, StealthyGaming).",
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -3390,10 +3414,28 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "High for narcotics; Chapter 3."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "High for narcotics; La Perle apartment; after Here, Kitty Kitty; cash on the spot."
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-all-fence-locations-map-sell-stolen-loot-77497",
+        "stance": "supports",
+        "access": "read",
+        "note": "After Here, Kitty Kitty."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3401,7 +3443,7 @@
   {
     "id": "law-crime.fence-yasmani-best-jewelry-bills",
     "text": "Yasmani in Little Cuba, unlocked in Chapter 3 by Boobie Time, pays the best rates for jewelry and marked bills.",
-    "detail": null,
+    "detail": "Narcotics medium, jewelry high, marked bills high; cash on the spot at his shop (Red Bull, StealthyGaming).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -3448,10 +3490,22 @@
         "stance": "mentions",
         "access": "read",
         "note": "Names Yasmani's Jewelry Jobs as the unlock."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Medium / high / high."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Medium / high / high; Little Cuba shop; after Boobie Time; cash on the spot."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -3788,7 +3842,8 @@
       "location:lombank-downtown-vault",
       "location:lombank-ocean-beach-main-vault",
       "activity:large-bank-vaults",
-      "region:downtown"
+      "region:downtown",
+      "location:lombank-ocean-beach"
     ],
     "sources": [
       {
@@ -5301,7 +5356,8 @@
     ],
     "entities": [
       "activity:illegal-operation-raid",
-      "gear:snap-gun"
+      "gear:snap-gun",
+      "weapon:sticky-bomb"
     ],
     "sources": [
       {
@@ -5697,10 +5753,10 @@
   {
     "id": "law-crime.kingpin-bowling-safe-code",
     "text": "The Kingpin Bowling office safe code is 0300. The safe is in the small north-east office: go through Staff Only, then Storage, then Office.",
-    "detail": "Beebom describes the safe as on the south side; IBTimes as the back office near the pins. A notepad in front of the safe points to Brooks Boatworks.",
+    "detail": "Beebom describes the safe as on the south side; IBTimes as the back office near the pins. A notepad in front of the safe points to Brooks Boatworks. Cash inside: games.gg found about $3,400, Beebom $3,000 to $7,000.",
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -5855,7 +5911,7 @@
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -6324,7 +6380,7 @@
     "detail": "GTA BOOM also describes two safes at Brooks but does not say which count.",
     "kind": "fact",
     "status": "disputed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -6432,7 +6488,7 @@
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -6550,7 +6606,7 @@
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -6639,7 +6695,7 @@
   {
     "id": "law-crime.la-cascara-safe",
     "text": "The La Cascara safe is in a barred room on the top floor, behind a mesh door past the blue barrels. The code is 6969.",
-    "detail": null,
+    "detail": "Insider Gaming found about $5,000 in cash in the safe, and puts the whole site, pills and the two vehicles' worth included, at close to $15,000.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -6749,7 +6805,7 @@
     "detail": "KeenGamer's Port Gellhorn page leaves out the safe; VICE lists it as a no-code safe.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -6942,7 +6998,7 @@
     "detail": "KeenGamer's two pages disagree on the count: the Kolt page names two key valuables, the Port Gellhorn page four. Shoot the vent at the base of the living-room wall.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -7076,7 +7132,7 @@
     "detail": "Writers saw 6499 (PowerPyx) and 3156 (VGC).",
     "kind": "tip",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -7637,7 +7693,7 @@
     "detail": "Insider Gaming's venue guide spells it Akula.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
@@ -7916,7 +7972,7 @@
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -7982,7 +8038,7 @@
     "detail": "Safe about $3,500 (GTA BOOM).",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -8096,7 +8152,7 @@
     "detail": "Safe $3,000 to $3,700 in cash and cheques (Beebom).",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -8165,7 +8221,7 @@
   {
     "id": "law-crime.palmer-fishing-code",
     "text": "The Palmer safe code shows on the ground-floor computer. Most guides read 1886; KeenGamer allows 1887 and VICE warns it can differ, so check the screen.",
-    "detail": null,
+    "detail": "Beebom found $3,000 to $3,700 in cash and cheques in the safe.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -8223,10 +8279,10 @@
   {
     "id": "law-crime.watson-bay-safehouse-valuables",
     "text": "Watson Bay Safehouse has four key valuables: the La Polilla Negra VF-G1 off the kitchen, the safe under the microwave, the B&G Ark Royal Quantum watch by the monitors, and the Canis Black Moth Kamacho in the garage.",
-    "detail": null,
+    "detail": "The Kamacho has no tracker: Moses pays about $16,315 for it or registers it for $6,700 (KeenGamer, Beebom).",
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -8296,7 +8352,7 @@
   {
     "id": "law-crime.watson-bay-safehouse-code",
     "text": "The Watson Bay Safehouse safe code is 1819, the last line of an email on a computer; KeenGamer puts it by the kitchen window, Beebom by the security monitors.",
-    "detail": null,
+    "detail": "Cash in the safe varies: Beebom saw $3,000 to $9,800 across runs; KeenGamer says a few thousand.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -8437,6 +8493,13 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/vehicles/black-moth-kamacho",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Sell value (stolen) $16,315; registration $6,700."
       }
     ],
     "first_seen": "2026-11-23",
@@ -8562,7 +8625,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -8672,7 +8735,8 @@
       "location:biker-hideout",
       "location:the-thirsty-wolf",
       "mission:afternoon-delight",
-      "region:waning-sands"
+      "region:waning-sands",
+      "character:vicki"
     ],
     "sources": [
       {
@@ -8843,7 +8907,7 @@
     "detail": "GTA BOOM: the Gauntlet has no tracker, sells for $19,665 or registers for $8,500. Roof entry by the dumpster at the rear.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -8922,7 +8986,7 @@
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -8985,10 +9049,10 @@
   {
     "id": "law-crime.sound4sound-valuables",
     "text": "Sound4Sound Studio in Stockyard holds the San4San K17 past reception, the Buckingham Bourbon Windsor, and a small no-code safe in the recording-booth room.",
-    "detail": "Insider Gaming: there is no big safe. Enter from the back.",
+    "detail": "Insider Gaming: there is no big safe, and the small one held over $5,000. Enter from the back.",
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -9061,7 +9125,7 @@
     "detail": "GTA BOOM: the Toros has no tracker, sells for $20,195 or registers for $8,950.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -9130,7 +9194,7 @@
   {
     "id": "law-crime.illegal-sneaker-trade-code",
     "text": "The Illegal Sneaker Trade starts at Drip Drops in La Perle: its back-room safe needs no code and holds a note with 4124, which opens the safe in Room 12 across the alley.",
-    "detail": "Room 12 is up the exterior stairs, third door from the right; the safe is by the stove behind a red curtain.",
+    "detail": "Room 12 is up the exterior stairs, third door from the right; the safe is by the stove behind a red curtain. Beebom found about $1,600 to $5,100 in the back-room safe and $2,000 to $2,300 in the Room 12 safe.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -9263,7 +9327,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -9329,7 +9393,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -9436,7 +9500,7 @@
     "detail": null,
     "kind": "fact",
     "status": "anecdotal",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -9508,7 +9572,7 @@
     "detail": "Insider Gaming names the weapon and bike; VICE names the safe. No venue guide was readable.",
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -9666,7 +9730,7 @@
     "detail": "KeenGamer and GTA BOOM also put an Ark Royal Ashore at Southside Trap House; both sites may hold one.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 3,
     "chapter_to": null,
     "platform": null,
@@ -9838,7 +9902,7 @@
     "detail": "Insider Gaming: come in from the water.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 3,
     "chapter_to": null,
     "platform": null,
@@ -9975,7 +10039,7 @@
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": 3,
     "chapter_to": null,
     "platform": null,
@@ -10163,7 +10227,7 @@
     "detail": "GTA BOOM: the drug is on a cart by the reclining chair in a side room near the east exit.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -10228,7 +10292,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -10401,7 +10465,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -10468,7 +10532,7 @@
     "detail": "GTA BOOM's safe paid $4,510; map take $4,700 to $5,700.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -10575,7 +10639,7 @@
     "detail": "Insider Gaming: a Coquette D10 is extra if the mission from Randy comes after this site. KeenGamer: the Emerus can be registered with Moses.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -10641,7 +10705,7 @@
     "detail": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -10703,10 +10767,10 @@
   {
     "id": "law-crime.vespucci-mansion-valuables",
     "text": "Vespucci Mansion on Neptune Circle has four key valuables: two no-code armory safes upstairs (the second is easy to miss), the Kingpin Heathen on the armory wall, and the Progen Royal Ruby Emerus.",
-    "detail": "Open the front gate on foot. Two guards on the roof; the spiral staircase leads up.",
+    "detail": "Open the front gate on foot. Two guards on the roof; the spiral staircase leads up. KeenGamer: the Royal Ruby Emerus has no tracker and sells for about $30,000 in top condition, or registers for $29,900.",
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -10783,7 +10847,7 @@
     "text": "The Royal Ruby Emerus has no tracker; it sells for about $30,000 or registers for $29,900, and Moses can register it from Chapter 2.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "disputed",
     "spoiler": 1,
     "chapter_from": null,
     "chapter_to": null,
@@ -10811,12 +10875,19 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/vehicles/royal-ruby-emerus",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": null,
+        "note": "Sell value (stolen) $33,000; registration $29,900."
       }
     ],
     "first_seen": "2026-11-26",
     "last_checked": "2026-12-06",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.stolen-car-sale-values",
     "impact": 1
   },
   {
@@ -10825,7 +10896,7 @@
     "detail": "xboxplay: an office deposit box ($1,300) and meth packs are extra.",
     "kind": "fact",
     "status": "anecdotal",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
     "platform": null,
@@ -10961,7 +11032,7 @@
   {
     "id": "law-crime.carter-mining-code-varies",
     "text": "The Carter Mining Boathouse safe code differs between games: read it from the note on the drug-packing table. Guides saw 0886, 9842, 2020 and 2132.",
-    "detail": null,
+    "detail": "Beebom took about $13,000 to $14,000 from the safe.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -11406,7 +11477,8 @@
       "location:donovan-banks-and-co",
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:peacock-bay"
     ],
     "sources": [
       {
@@ -11559,7 +11631,8 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:downtown"
     ],
     "sources": [
       {
@@ -11610,7 +11683,8 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:downtown"
     ],
     "sources": [
       {
@@ -11661,7 +11735,9 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:downtown",
+      "region:waxman-island"
     ],
     "sources": [
       {
@@ -11718,7 +11794,9 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "location:all-that-glitters",
+      "region:downtown"
     ],
     "sources": [
       {
@@ -11826,7 +11904,8 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:balsero",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "location:crown-jewels"
     ],
     "sources": [
       {
@@ -12030,7 +12109,9 @@
       "activity:smash-n-grab",
       "activity:pawn-shops",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:crosstown",
+      "region:rockridge"
     ],
     "sources": [
       {
@@ -12183,7 +12264,9 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:decor-district",
+      "region:stockyard"
     ],
     "sources": [
       {
@@ -12234,7 +12317,9 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "location:blanc-and-giroux",
+      "region:decor-district"
     ],
     "sources": [
       {
@@ -12285,7 +12370,9 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "location:leaf-links",
+      "region:decor-district"
     ],
     "sources": [
       {
@@ -12335,7 +12422,9 @@
       "location:akoya-jewelers",
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:ocean-beach",
+      "region:vice-beach"
     ],
     "sources": [
       {
@@ -12392,7 +12481,8 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:vice-beach",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:ocean-beach"
     ],
     "sources": [
       {
@@ -12448,7 +12538,9 @@
       "location:casa-de-empeno",
       "activity:smash-n-grab",
       "activity:pawn-shops",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:ocean-beach",
+      "region:vice-beach"
     ],
     "sources": [
       {
@@ -12550,7 +12642,9 @@
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
       "region:ocean-beach",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "location:rococo-rich",
+      "region:waxman-island"
     ],
     "sources": [
       {
@@ -12651,7 +12745,8 @@
       "location:skala-jewelers",
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
-      "region:leonard-county"
+      "region:leonard-county",
+      "region:waning-sands"
     ],
     "sources": [
       {
@@ -12701,7 +12796,9 @@
       "location:kowalski-jewelers",
       "activity:smash-n-grab",
       "activity:jewelry-jobs",
-      "region:leonard-county"
+      "region:leonard-county",
+      "location:skala-jewelers",
+      "region:waning-sands"
     ],
     "sources": [
       {
@@ -12951,7 +13048,41 @@
       "activity:smash-n-grab",
       "activity:pawn-shops",
       "activity:jewelry-jobs",
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "location:akoya-jewelers",
+      "location:all-that-glitters",
+      "location:blanc-and-giroux",
+      "location:brilliant-cuts",
+      "location:bucks-jewelry-and-pawn",
+      "location:casa-de-empeno",
+      "location:covgari",
+      "location:crown-jewels",
+      "location:donovan-banks-and-co",
+      "location:dorado-pawn-shop",
+      "location:down-town-pawn",
+      "location:ernestos-pawn",
+      "location:fast-cash-pawn",
+      "location:florence-and-co",
+      "location:hamlet-pawn",
+      "location:icegem-diamonds-and-watches",
+      "location:joyeria-empenos",
+      "location:kowalski-jewelers",
+      "location:legendary-custom-jewelry",
+      "location:marshals-jewelers",
+      "location:pawn-city",
+      "location:pawn-stash",
+      "location:peacock-jewelers",
+      "location:plush-jewelers",
+      "location:richardson-jewelry-and-diamonds",
+      "location:rococo-rich",
+      "location:roval-jewelry",
+      "location:skala-jewelers",
+      "location:the-jewelry-place",
+      "location:the-sirens-chest",
+      "location:timeless-peculiars",
+      "location:vice-city-pawn",
+      "location:victoria-lee-jeweler",
+      "location:white-sands-jewelry-pawn"
     ],
     "sources": [
       {
@@ -13262,7 +13393,8 @@
     ],
     "entities": [
       "activity:smash-n-grab",
-      "activity:payday-loans"
+      "activity:payday-loans",
+      "stat:focus"
     ],
     "sources": [
       {
@@ -13573,7 +13705,8 @@
       "location:lombank-peacock-bay",
       "activity:small-bank-jobs",
       "activity:bank-robbery",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:peacock-bay"
     ],
     "sources": [
       {
@@ -13629,7 +13762,8 @@
       "location:fleeca-peacock-bay",
       "activity:small-bank-jobs",
       "activity:bank-robbery",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:peacock-bay"
     ],
     "sources": [
       {
@@ -13692,7 +13826,8 @@
       "activity:small-bank-jobs",
       "activity:bank-robbery",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:downtown"
     ],
     "sources": [
       {
@@ -13806,7 +13941,8 @@
       "activity:small-bank-jobs",
       "activity:bank-robbery",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:bayside"
     ],
     "sources": [
       {
@@ -13862,7 +13998,8 @@
       "location:fleeca-washington-beach",
       "activity:small-bank-jobs",
       "activity:bank-robbery",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:washington-beach"
     ],
     "sources": [
       {
@@ -14228,7 +14365,8 @@
       "activity:large-bank-vaults",
       "activity:bank-robbery",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "location:vice-city-international-airport"
     ],
     "sources": [
       {
@@ -14360,7 +14498,8 @@
       "activity:large-bank-vaults",
       "activity:bank-robbery",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:downtown"
     ],
     "sources": [
       {
@@ -14429,7 +14568,8 @@
       "activity:large-bank-vaults",
       "activity:bank-robbery",
       "region:vice-city",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:downtown"
     ],
     "sources": [
       {
@@ -14780,7 +14920,10 @@
       "location:shorefront-ocean-beach-vault",
       "activity:large-bank-vaults",
       "activity:bank-robbery",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "location:fleeca-ocean-beach",
+      "location:lombank-ocean-beach",
+      "location:shorefront-ocean-beach"
     ],
     "sources": [
       {
@@ -14916,7 +15059,8 @@
       "location:shorefront-ambrosia",
       "activity:small-bank-jobs",
       "activity:bank-robbery",
-      "gear:snap-gun"
+      "gear:snap-gun",
+      "gear:masks"
     ],
     "sources": [
       {
@@ -14973,7 +15117,8 @@
       "location:shorefront-ocean-beach-vault",
       "activity:large-bank-vaults",
       "activity:bank-robbery",
-      "gear:stash-bag"
+      "gear:stash-bag",
+      "stat:focus"
     ],
     "sources": [
       {
@@ -15355,7 +15500,8 @@
       "location:payday-loans-southside",
       "activity:payday-loans",
       "region:southside",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "location:ernestos-pawn"
     ],
     "sources": [
       {
@@ -15417,7 +15563,8 @@
       "location:payday-loans-little-cuba",
       "activity:payday-loans",
       "region:little-cuba",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "character:yasmani"
     ],
     "sources": [
       {
@@ -15884,7 +16031,10 @@
     ],
     "entities": [
       "activity:store-robbery",
-      "region:mariana-county"
+      "region:mariana-county",
+      "region:capri",
+      "region:grassrivers",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -15932,7 +16082,20 @@
     ],
     "entities": [
       "activity:store-robbery",
-      "region:vice-dale-county"
+      "region:vice-dale-county",
+      "region:balsero",
+      "region:bayside",
+      "region:crosstown",
+      "region:downtown",
+      "region:hamlet",
+      "region:la-perle",
+      "region:little-cuba",
+      "region:ocean-beach",
+      "region:rockridge",
+      "region:salton",
+      "region:southside",
+      "region:tequesta",
+      "region:washington-beach"
     ],
     "sources": [
       {
@@ -15980,7 +16143,9 @@
     ],
     "entities": [
       "activity:store-robbery",
-      "region:leonard-county"
+      "region:leonard-county",
+      "region:belville",
+      "region:waning-sands"
     ],
     "sources": [
       {
@@ -16028,7 +16193,11 @@
     ],
     "entities": [
       "activity:store-robbery",
-      "region:kelly-county"
+      "region:kelly-county",
+      "location:247-emerald-springs",
+      "region:ambrosia",
+      "region:emerald-springs",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -16076,7 +16245,8 @@
     ],
     "entities": [
       "activity:store-robbery",
-      "region:lummox-county"
+      "region:lummox-county",
+      "region:millport"
     ],
     "sources": [
       {
@@ -16113,7 +16283,8 @@
     "entities": [
       "activity:store-robbery",
       "region:mariana-county",
-      "location:three-sheets-liquor"
+      "location:three-sheets-liquor",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -16162,7 +16333,11 @@
     "entities": [
       "activity:store-robbery",
       "region:vice-dale-county",
-      "location:palmis-liquor"
+      "location:palmis-liquor",
+      "location:cigar-import-front",
+      "region:bayside",
+      "region:ocean-beach",
+      "region:tequesta"
     ],
     "sources": [
       {
@@ -16210,7 +16385,9 @@
     ],
     "entities": [
       "activity:store-robbery",
-      "region:kelly-county"
+      "region:kelly-county",
+      "region:ambrosia",
+      "region:port-gellhorn"
     ],
     "sources": [
       {
@@ -16356,7 +16533,8 @@
     "entities": [
       "location:palmis-liquor",
       "activity:store-robbery",
-      "region:la-perle"
+      "region:la-perle",
+      "location:cigar-import-front"
     ],
     "sources": [
       {
@@ -16392,7 +16570,8 @@
     "entities": [
       "location:247-emerald-springs",
       "activity:store-robbery",
-      "region:emerald-springs"
+      "region:emerald-springs",
+      "region:kelly-county"
     ],
     "sources": [
       {
@@ -16469,7 +16648,8 @@
       "counts"
     ],
     "entities": [
-      "activity:store-robbery"
+      "activity:store-robbery",
+      "system:progress-database"
     ],
     "sources": [
       {
@@ -16489,10 +16669,23 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y5tedj/why_do_stick_ups_not_have_a_completion_check_mark/",
+        "stance": "contradicts",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Players found restaurants on the map but not in the Stick Ups list or its counter."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.stick-up-count",
     "impact": 1
@@ -16736,10 +16929,16 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y5tedj/why_do_stick_ups_not_have_a_completion_check_mark/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One player says the robbed-store timer icon has gone; no measured time."
       }
     ],
     "first_seen": "2026-11-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -17106,7 +17305,8 @@
     "entities": [
       "activity:towable-atm",
       "term:marked-bills",
-      "character:yasmani"
+      "character:yasmani",
+      "term:fence"
     ],
     "sources": [
       {
@@ -17155,10 +17355,23 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y8hosh/whats_your_strategy_for_robbingtowing_atms_in_gta/",
+        "stance": "contradicts",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A Chapter 2 player got no tow prompt; no successful Chapter 2 tow is reported."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -17217,7 +17430,8 @@
     ],
     "entities": [
       "activity:towable-atm",
-      "character:yasmani"
+      "character:yasmani",
+      "location:gas-station"
     ],
     "sources": [
       {
@@ -17312,7 +17526,7 @@
   {
     "id": "law-crime.kitty-litter-count-20",
     "text": "There are 20 Kitty Litter labs to find and destroy.",
-    "detail": null,
+    "detail": "Relayed player reports (4 December): one at 19 labs destroyed; a hearsay comment says there may be more than 20.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 1,
@@ -17354,10 +17568,22 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1ycriwa/gta6_do_the_kitty_litter_labs_and_cals_fishing/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One player at 19 labs; a hearsay comment says there may be more than 20."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.kitty-litter-lab-count",
     "impact": 1
@@ -17365,7 +17591,7 @@
   {
     "id": "law-crime.kitty-litter-count-14",
     "text": "PowerPyx says there are 14 Kitty Litter labs, though its own sections list 13.",
-    "detail": null,
+    "detail": "A player relayed on 4 December had already destroyed 19 labs, which this figure cannot hold.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 1,
@@ -17389,10 +17615,23 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1ycriwa/gta6_do_the_kitty_litter_labs_and_cals_fishing/",
+        "stance": "contradicts",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A first-hand comment (+1, 4 Dec): 19 labs destroyed, more than this total."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.kitty-litter-lab-count",
     "impact": 1
@@ -17469,7 +17708,8 @@
     "entities": [
       "activity:take-out-kitty-litter",
       "character:jason-duval",
-      "region:la-perle"
+      "region:la-perle",
+      "character:tyrone"
     ],
     "sources": [
       {
@@ -17514,7 +17754,8 @@
       "kitty-litter"
     ],
     "entities": [
-      "activity:take-out-kitty-litter"
+      "activity:take-out-kitty-litter",
+      "weapon:molotov"
     ],
     "sources": [
       {
@@ -17738,7 +17979,9 @@
     "entities": [
       "activity:take-out-kitty-litter",
       "character:tyrone",
-      "trophy:spin-on-this"
+      "trophy:spin-on-this",
+      "region:balsero",
+      "region:salton"
     ],
     "sources": [
       {
@@ -17764,10 +18007,16 @@
         "stance": "mentions",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1ycriwa/gta6_do_the_kitty_litter_labs_and_cals_fishing/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A commenter puts the call at about 17 to 18 labs."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -17873,7 +18122,9 @@
     ],
     "entities": [
       "activity:take-out-kitty-litter",
-      "region:la-perle"
+      "region:la-perle",
+      "character:tyrone",
+      "location:zenons-pawn-shop"
     ],
     "sources": [
       {
@@ -17927,7 +18178,9 @@
     ],
     "entities": [
       "activity:take-out-kitty-litter",
-      "region:balsero"
+      "region:balsero",
+      "character:randy",
+      "location:pay-n-spray"
     ],
     "sources": [
       {
@@ -17981,7 +18234,8 @@
     ],
     "entities": [
       "activity:take-out-kitty-litter",
-      "region:crosstown"
+      "region:crosstown",
+      "location:jack-of-hearts"
     ],
     "sources": [
       {
@@ -18089,7 +18343,8 @@
     ],
     "entities": [
       "activity:take-out-kitty-litter",
-      "region:salton"
+      "region:salton",
+      "location:slator-towing"
     ],
     "sources": [
       {
@@ -18143,7 +18398,10 @@
     ],
     "entities": [
       "activity:take-out-kitty-litter",
-      "region:vice-city"
+      "region:vice-city",
+      "region:decor-district",
+      "region:little-cuba",
+      "region:tequesta"
     ],
     "sources": [
       {
@@ -18173,6 +18431,662 @@
     ],
     "first_seen": "2026-11-20",
     "last_checked": "2026-12-06",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.illegal-ops-take-ranking",
+    "text": "The illegal operation that pays the most, by Insider Gaming's map takes, is La Cascara Motel ($27,600 to $46,100), then the M7 Weed Grow ($17,600 to $36,200), Kingpin Bowling and the Industrial Weed Grow.",
+    "detail": "Kingpin Bowling $21,100 to $29,500; Industrial Weed Grow $15,200 to $28,500; next come Nova Auto Junkyard $20,700 to $27,100, Mill Station Radar Base $12,900 to $25,800, Casa Guardia $16,400 to $24,000 and Carter Mining Boathouse $13,000 to $22,000. Lowest: Fishing Shacks and Manatee Motel $1,700 to $1,900, Backroom Weed Front $2,300 to $2,400. Where guides disagree: Insider Gaming's own La Cascara guide puts that site near $15,000, and GTA BOOM's map takes run higher for Sunrise RV Park ($10,700 to $17,900), Biker Hideout ($10,100 to $11,100) and JanJak's Garage ($11,300 to $16,800). Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car. Hog Stars' Gauntlet alone sells for $19,665 (GTA BOOM).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid",
+      "location:la-cascara-motel",
+      "location:m7-weed-grow",
+      "location:kingpin-bowling",
+      "location:industrial-weed-grow"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-la-cascara-motel-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Its own La Cascara guide puts the whole site near $15,000, far below the index's range."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-sunrise-rv-park-robbery-guide-dc70",
+        "stance": "mentions",
+        "access": "read",
+        "note": "GTA BOOM's map take for Sunrise RV Park: $10,700 to $17,900."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-biker-hideout-safe-code-walkthrough-dab6",
+        "stance": "mentions",
+        "access": "read",
+        "note": "GTA BOOM's map take for Biker Hideout: $10,100 to $11,100."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-janjaks-garage-robbery-guide-f2fb",
+        "stance": "mentions",
+        "access": "read",
+        "note": "GTA BOOM's map take for JanJak's Garage: $11,300 to $16,800."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-hog-stars-garage-robbery-1f9d",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Hog Stars' Gauntlet sells for $19,665, which the map takes do not seem to count."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.final-chapter-hideouts-by-take",
+    "text": "Final Chapter MC hideouts ranked by Insider Gaming's map take: Irons Building Supply $7,000 to $13,600, Biker Hideout $6,100 to $9,300, Hog Stars Garage $5,300 to $8,500, Farm Fix Meth Lab $7,200 to $8,200.",
+    "detail": "GTA BOOM's map take for Biker Hideout is $10,100 to $11,100, and Hog Stars' Gauntlet alone sells for $19,665. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "faction:final-chapter-mc",
+      "location:irons-building-supply",
+      "location:biker-hideout",
+      "location:hog-stars-garage",
+      "location:farm-fix-meth-lab"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-biker-hideout-safe-code-walkthrough-dab6",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Map take $10,100 to $11,100."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-hog-stars-garage-robbery-1f9d",
+        "stance": "mentions",
+        "access": "read",
+        "note": "The Gauntlet sells for $19,665."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kingfishers-hideouts-by-take",
+    "text": "Kingfishers hideouts ranked by Insider Gaming's map take: Sunrise RV Park $10,700 to $13,100, Fishing Shacks $1,700 to $1,900, Manatee Motel $1,700 to $1,900.",
+    "detail": "GTA BOOM's map take for Sunrise RV Park is higher, $10,700 to $17,900. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "faction:kingfishers",
+      "location:sunrise-rv-park",
+      "location:fishing-shacks",
+      "location:manatee-motel"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-sunrise-rv-park-robbery-guide-dc70",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Map take $10,700 to $17,900."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.kolt-hideouts-by-take",
+    "text": "Kolt & Associates hideouts ranked by Insider Gaming's map take: La Cascara Motel $27,600 to $46,100, Kingpin Bowling $21,100 to $29,500, Stash House $10,000 to $13,200, June Warehouse $9,800 to $12,400, Brooks Boatworks $5,300 to $7,900.",
+    "detail": "Insider Gaming's own La Cascara guide puts that whole site near $15,000. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "faction:kolt-and-associates",
+      "location:la-cascara-motel",
+      "location:kingpin-bowling",
+      "location:kolt-stash-house",
+      "location:june-warehouse",
+      "location:brooks-boatworks"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-la-cascara-motel-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Puts the whole La Cascara site near $15,000."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.la-polilla-negra-hideouts-by-take",
+    "text": "La Polilla Negra hideouts ranked by Insider Gaming's map take: Watson Bay Safehouse $10,200 to $13,600, Palmer Fishing Warehouse $4,400 to $6,400.",
+    "detail": "Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "faction:la-polilla-negra",
+      "location:watson-bay-safehouse",
+      "location:palmer-fishing-warehouse"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.m7-hideouts-by-take",
+    "text": "M7 hideouts ranked by Insider Gaming's map take: M7 Weed Grow $17,600 to $36,200, Nova Auto Junkyard $20,700 to $27,100.",
+    "detail": "Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "faction:m7",
+      "location:m7-weed-grow",
+      "location:nova-auto-junkyard"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.ptt-youngins-hideouts-by-take",
+    "text": "PTT Youngin$ hideouts ranked by Insider Gaming's map take: Kamar Devon Community Center $6,200 to $13,300, Southside Trap House $4,300 to $13,000, Illegal Goods Store $7,400 to $11,800.",
+    "detail": "The Illegal Goods Store is Ultimate Edition only and does not count toward 100%. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "faction:ptt-youngins",
+      "location:kamar-devon-community-center",
+      "location:southside-trap-house",
+      "location:illegal-goods-store"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.san4san-hideouts-by-take",
+    "text": "San4San hideouts ranked by Insider Gaming's map take: Parlor Apartments $10,700 to $16,800, JanJak's Garage $7,300 to $14,600, Sound4Sound Studio $7,200 to $14,600, Illegal Sneaker Trade $9,800 to $12,900; more in the detail.",
+    "detail": "Then La Perle Trap House $2,900 to $7,500. GTA BOOM's map take for JanJak's Garage is $11,300 to $16,800. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "faction:san4san",
+      "location:parlor-apartments",
+      "location:janjaks-garage",
+      "location:sound4sound-studio",
+      "location:illegal-sneaker-trade",
+      "location:la-perle-trap-house"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-janjaks-garage-robbery-guide-f2fb",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Map take $11,300 to $16,800."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.guardia-brothers-hideouts-by-take",
+    "text": "Guardia Brothers hideouts ranked by Insider Gaming's map take: Casa Guardia $16,400 to $24,000, Saber Shipping Facility $10,100 to $19,900, Saber Shipping Yard $11,200 to $16,600.",
+    "detail": "Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "faction:the-guardia-brothers",
+      "location:casa-guardia",
+      "location:saber-shipping-facility",
+      "location:saber-shipping-yard"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.other-criminals-vice-city-hideouts-by-take",
+    "text": "Unaffiliated hideouts in Vice City and Vice Beach, ranked by Insider Gaming's map take: Vespucci Mansion $11,600 to $20,000, Ocean Beach Lab $6,200 to $11,000, Chatfield Storage & Logistics $9,000 to $10,000; more in the detail.",
+    "detail": "Then Leonida Carrier Warehouse $5,000 to $6,000, Cigar Import Front $4,700 to $5,700, Slator Towing $3,000 to $4,000. PowerPyx groups these as Other Criminals. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid",
+      "location:vespucci-mansion",
+      "location:ocean-beach-lab",
+      "location:chatfield-storage-logistics",
+      "location:leonida-carrier-warehouse",
+      "location:cigar-import-front",
+      "location:slator-towing"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.other-criminals-outside-vice-city-hideouts-by-take",
+    "text": "Unaffiliated hideouts outside the city, ranked by Insider Gaming's map take: Industrial Weed Grow $15,200 to $28,500, Mill Station Radar Base $12,900 to $25,800, Carter Mining Boathouse $13,000 to $22,000; more in the detail.",
+    "detail": "Then Walker Farm $6,900 to $13,300, Gas Station Meth Front $6,300 to $10,500, Exotic Animals Front $2,500 to $3,500, Backroom Weed Front $2,300 to $2,400. PowerPyx groups these as Other Criminals. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "illegal-operations",
+      "money"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid",
+      "location:industrial-weed-grow",
+      "location:mill-station-radar-base",
+      "location:carter-mining-boathouse",
+      "location:walker-farm",
+      "location:gas-station-meth-front",
+      "location:exotic-animals-front",
+      "location:backroom-weed-front"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Map take per site from one writer's run; the page says payouts can change."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.vice-city-pawn-shop-safes",
+    "text": "Vice City pawn shops with a back-room safe to crack, from mid Chapter 2: Dorado Pawn Shop, Down Town Pawn, Ernesto's Pawn, Fast Cash, Joyeria Empenos, Pawn City, Pawn Stash, Vice City Pawn, White Sands Jewelry Pawn.",
+    "detail": "The code comes from a threatened clerk or a note on site; no guide gives a fixed code for these stores. Takes by store: Dorado Pawn Shop $4,500 to $12,000; Down Town Pawn $1,000 to $10,000; Ernesto's Pawn $4,500 to $12,000; Fast Cash $1,000 to $10,000; Joyeria Empenos $4,500 to $12,000; Pawn City $1,000 to $10,000; Pawn Stash $4,500 to $12,000; Vice City Pawn $4,500 to $12,000; White Sands Jewelry Pawn $4,500 to $12,000. Just outside the city: Hamlet Pawn and Casa De Empeno.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "smash-n-grab",
+      "safes"
+    ],
+    "entities": [
+      "activity:pawn-shops",
+      "location:dorado-pawn-shop",
+      "location:down-town-pawn",
+      "location:ernestos-pawn",
+      "location:fast-cash-pawn",
+      "location:joyeria-empenos",
+      "location:pawn-city",
+      "location:pawn-stash",
+      "location:vice-city-pawn",
+      "location:white-sands-jewelry-pawn"
+    ],
+    "sources": [
+      {
+        "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists every store; a store counts once its back-room safe is looted."
+      },
+      {
+        "url": "https://gta.wiki/w/Smash_'n'_Grabs",
+        "stance": "supports",
+        "access": "read",
+        "note": "Back-room safe needed for the store to count."
+      },
+      {
+        "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": "Back-room safe on each store."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.vice-city-jewelry-store-safes",
+    "text": "Vice City jewelry stores with a back-room safe to crack, from Chapter 3: All That Glitters, Blanc & Giroux, Covgari, Crown Jewels, Icegem Diamonds & Watches, Peacock, Plush, Richardson Jewelry & Diamonds, Roval Jewelry, The Jewelry Place.",
+    "detail": "Takes by store: All That Glitters $9,000 to $20,000; Blanc & Giroux $14,000 to $25,000; Covgari $14,000 to $25,000; Crown Jewels $1,000 to $10,000; Icegem Diamonds & Watches $14,000 to $25,000; Peacock $9,000 to $20,000; Plush $9,000 to $20,000; Richardson Jewelry & Diamonds $4,500 to $12,000; Roval Jewelry $14,000 to $25,000; The Jewelry Place $1,000 to $10,000. Elsewhere in Vice-Dale (Vice Beach and Peacock Bay): Akoya Jewelers $14,000 to $25,000; Donovan Banks & Co. $14,000 to $25,000; Legendary Custom Jewelry $14,000 to $25,000; Marshal's $9,000 to $20,000; Rococo Rich $14,000 to $25,000. Codes come from a clerk or a note; on Yasmani's Jewelry Jobs, Richardson's is 6815 (PowerPyx).",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "smash-n-grab",
+      "safes"
+    ],
+    "entities": [
+      "activity:smash-n-grab",
+      "location:all-that-glitters",
+      "location:blanc-and-giroux",
+      "location:covgari",
+      "location:crown-jewels",
+      "location:icegem-diamonds-and-watches",
+      "location:peacock-jewelers",
+      "location:plush-jewelers",
+      "location:richardson-jewelry-and-diamonds",
+      "location:roval-jewelry",
+      "location:the-jewelry-place"
+    ],
+    "sources": [
+      {
+        "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists every store; a store counts once its back-room safe is looted."
+      },
+      {
+        "url": "https://gta.wiki/w/Smash_'n'_Grabs",
+        "stance": "supports",
+        "access": "read",
+        "note": "Back-room safe needed for the store to count."
+      },
+      {
+        "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": "Back-room safe on each store."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.vice-city-payday-loans-safes",
+    "text": "Vice City Payday Loans stores with a back-room safe, from Credit Check: Payday Loans Store Little Cuba, Payday Loans Store Rockridge, Payday Loans Store Southside, Quick Buck La Perle. Each needs both the counter and the safe.",
+    "detail": "Takes: Payday Loans Store Little Cuba $15,000 to $25,000; Payday Loans Store Rockridge $5,000 to $15,000; Payday Loans Store Southside $5,000 to $15,000; Quick Buck La Perle $5,000 to $15,000. Use a Snap Gun on a locked back door, and explosives last, since the blast trips the alarm. The other three are in Hamlet (two) and Port Gellhorn.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "payday-loans",
+      "safes"
+    ],
+    "entities": [
+      "activity:payday-loans",
+      "location:payday-loans-little-cuba",
+      "location:payday-loans-rockridge",
+      "location:payday-loans-southside",
+      "location:quick-buck-la-perle"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Seven stores; counter, then the back-room safe."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Counts only with the counter and the safe."
+      },
+      {
+        "url": "https://gta.wiki/w/Payday_Loans",
+        "stance": "supports",
+        "access": "read",
+        "note": "Counter and safe."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
