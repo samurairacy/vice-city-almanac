@@ -285,6 +285,80 @@ A handler that cannot find its subject returns `VCA.ui.empty(...)` inside a
 normal page, never a blank screen. Titles become `document.title` as
 "<title> · Vice City Almanac"; a veiled subject's title uses `vis.name`.
 
+## Reference pages (js/views-ref.js)
+
+What the browse and entry pages promise. A change to an address or to the order of an entry page is a change to this section.
+
+### Browse addresses
+
+- `#/browse`: the index of types, plus destinations (Guides, Pulse, Disputes, Changes, Stuck).
+- `#/browse/<type>`: one type's entries.
+
+**Filters**, which combine:
+
+| Parameter | Types | Meaning |
+|---|---|---|
+| `?kind=<code>` | location, activity, mission, media | Matches when `sub.kind` equals the code or any of `sub.services` does, ignoring case. This is the same rule as search's `groupMembers`. |
+| `?region=region:<slug>` | any type whose entries have a region or a place (mission, region, location, weapon, vehicle, collectible) | The region and every region inside it. |
+| `?chapter=<n>` | mission | |
+| `?class=<code>` | weapon, vehicle | |
+| `?context=<code>` | control | |
+| `?grade=<code>` | trophy | |
+| `?category=<code>` | gear, item | |
+| `?menu=<code>` | setting | |
+| `?missable=1` | all | Missable entries only. |
+| `?n=<count>` | all | Page size. |
+
+On location, the Kind chips are the `location_kind` codes. The Services chips are the search group words whose kind is not a location kind. Both set `?kind=`.
+
+- **One function:** list, heading count, chip counts and the region select's counts all come from `browseSet(type, query)`. A chip's count is what the list would hold with that chip chosen and the other filters kept.
+- **Empty:** an empty result names the filter in words and gives the type's total, with a Clear filters button:
+
+  > “Gyms in Leonida Keys”: none documented yet. The Almanac has 216 locations in all.
+
+### Entry page (`#/e/<type>/<slug>`)
+
+A held entry renders the closed page: a count and a reason, no name, no link.
+
+An open entry renders, in order:
+
+1. **Header**, with the type's codes as labels.
+2. **At a glance:** facts, then "Where" (place, then region chain; "Part of" on a region; "Starts at" on a mission), then the type's rows. One veil covers the block.
+3. **The type's hub:**
+
+   | Type | Hub |
+   |---|---|
+   | location | Valuables (below). What it stocks, when something is `sold-at` it. |
+   | weapon | Sold at, Price, Other variants of its base, Stat bars, Variants of this weapon. |
+   | mission | Chapter, Order, Given by, Played as, Opens after, Needs, Unlocks, Opens up, Point of no return, Missable before it, Can be missed in or around it; In the story (before / after, the next mission veiled when ahead of the reader) and "I am here", which uses the play pages' `pick-mission` act. |
+   | region | Areas within, then Places here by group, each with an "As a list" link to `?kind=&region=`. Then Named in notes, Activities, Missions, Collectibles, Weapons and vehicles found here, Gangs and groups here. Every count includes sub-regions. |
+   | trophy | What it needs (`requires`). |
+   | collectible-set | Members, M of N. |
+   | chapter | Its story missions. |
+   | other types | The shared layout. |
+
+4. **Notes,** in three groups when more than four are shown:
+   - **"Where, how and what to do":** the kinds tip, strategy, recommendation, warning, hidden-feature and exploit; or an `action`; or a fact or mechanic naming a place, price, code or button.
+   - **"Background."**
+   - **"Bugs and disputes":** bugs and disputed notes. When it holds a bug, it ends with a link to `#/stuck`.
+
+   One veil follows. No notes: "Not documented yet", with a link to the "something missing" issue template.
+5. **Connected:**
+   - relations both ways in plain words, leaving out those the hub showed;
+   - **In the same notes**, up to 18;
+   - one veil.
+6. **In the same list:** the facet's list buttons, and up to 8 siblings.
+7. **Sources.** A held source shows its publisher only, with no link.
+8. **Footer:** "Something wrong? Report it" and "Something missing? Tell us".
+
+**Rules:**
+- Every name goes through `ui.entityChip`, `ui.entityCard` or `vis.name`.
+- Every claim link is printed only when `vis.claim(c).open`.
+- Every list goes through one `vis.split` with one veil.
+- A figure read from a note (price, stat bars) is shown only from an open note naming that entry alone, and carries the note's status, linked.
+
+[[guide:<key>]] and [[guide:<key>|label]] in guide prose link one guide to another; the build checks the key, and a held guide prints as "a guide held back", never as a link.
+
 ## Who owns what
 
 | File | Owner |
