@@ -135,12 +135,14 @@ rejected rows. The switches at the top of `build.py`:
 - `FATAL_STATUS_ABOVE_EVIDENCE = True`, `FATAL_REJECTED_ROWS = True`, and
   `FIRST_RUN_EXCUSED = {}`: the first run relaxed all three; the round 3
   migration cleaned the data and they are fatal again.
-- `FATAL_VANISHED_KEYS = False`: before overwriting `js/kb.js` the build
-  reads the public keys in it (claims, entities, guides, checklists,
-  checklist items, sources) and lists every one that is gone without a
-  redirect under *Public keys that vanished without a redirect*. A warning
-  for now; set it to True once editors work with redirects as a habit.
-  Sources have no redirects yet and are listed but never counted.
+- `FATAL_VANISHED_KEYS = True`: the build reads the public keys last
+  published (claims, entities, guides, checklists, checklist items,
+  sources), which is `js/kb.js` as `origin/main` has it, and fails when one
+  is gone without a redirect (*Public keys that vanished without a
+  redirect*). Where git or that ref is missing (an agent's scratch copy)
+  the `js/kb.js` on disk stands in. A key that was only ever built locally
+  may be renamed freely. Sources have no redirects: they are listed but
+  never counted, and a published source key is kept with `source_key_pin`.
 
 Two editor review lists are report-only: *Spoilery slugs to review*
 (claims graded 2 or 3, and entities graded 3, whose key contains an
@@ -228,6 +230,7 @@ transitions.
 | `publisher_alias`, `publisher_alias_prefix` | publisher name variants to one canonical name |
 | `publisher_tier` | default tier per canonical publisher (resolves source tier conflicts; `warn_tier_differs_from_publisher`) |
 | `publisher_tier_conflicts` | the record of agents' disagreements, for the overseer |
+| `source_key_pin` | source address to route key, for a source whose key was published under an older rule. A source's key is its site label plus the last meaningful path segment; a bare `?p=<id>` address is keyed `<site>-p<id>`. Pinned keys win; a malformed or twice-pinned key is listed under *Bad source references* |
 | `lookups` | rows added to open lookups: `weapon_class`, `activity_kind`, `item_category`, `control_context`, `community_platform` |
 | `fact_attribute` | attributes allowed in the `entity_fact` escape hatch |
 | `search` | the words readers use: `synonyms` (word to words), `phrases` (several words to words), `rewrites` (ordered pairs of pattern and replacement), `stop`, `weak`, `filler` (word lists), `groups` (a group word to `{label, type, kind}`). Loaded into the `search_*` tables, one word per row, folded to lower case without accents. Once a table has rows the client uses it in place of its built-in list, so each list is complete, never a delta. A rewrite pattern that is not a regular expression is dropped and listed |

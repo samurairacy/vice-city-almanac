@@ -64,7 +64,7 @@ OUTCOME_WORDS = {"ending", "endings", "dies", "die", "died", "death", "dead", "b
                  "betrayal", "kill", "kills", "killed", "final", "finale", "twist", "survives", "survive",
                  "survived", "arrest", "arrested", "murder", "murdered", "fate", "reveal", "revealed", "traitor",
                  "captured", "jailed", "prison", "funeral", "sacrifice", "escape", "escapes", "fall", "falls"}
-FATAL_VANISHED_KEYS = False             # public keys gone from js/kb.js without a redirect: report now, fail later
+FATAL_VANISHED_KEYS = True              # public keys gone from the published js/kb.js without a redirect
 RECOVERY_SYNONYMS = {"no": "never", "later": "later-chapter", "reload": "reload-only"}
 
 

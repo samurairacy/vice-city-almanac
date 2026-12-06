@@ -134,6 +134,19 @@ Type-specific extras live in `sub`, for example a mission has
 value, why, claim}]`; a cheat has `sub.inputs: [{platform, input}]`; a patch
 has `sub.releasedOn`, `sub.highlights: []`.
 
+A location has `sub.kind`, `sub.region`, `sub.services: []` and, where it is
+a place with things to take, `sub.valuables`: rows in the order a guide walks
+them, each `{ ordinal, item, label, where, opensBy, code, codeVaries,
+codeClue, valueLow, valueHigh, isKey, claim }`. `item` is an entity key or
+null (then `label` names the thing); `opensBy` is a code of the
+`valuable_open_method` lookup; `code` is digits, or null when the row has
+none or `codeVaries` is true; `claim` is the key of the note the row rests
+on. A row is a reading of its claim: a view shows it only when
+`vis.claim(store.claim(row.claim)).open` is true, counts the others in a
+veil, and names `item` through `ui.entityChip` or `vis.name`. A view never
+prints a row's code or position on its own authority.
+
+
 **Source**
 
 ```
