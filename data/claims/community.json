@@ -717,7 +717,9 @@
       "triangle aim switch",
       "change weapon mid shooting"
     ],
-    "entities": [],
+    "entities": [
+      "control:quick-swap-weapon"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y1899f/made_a_short_list_of_most_hidden_features/",
@@ -890,7 +892,9 @@
       "hang out by the rail animation",
       "photo pose leaning"
     ],
-    "entities": [],
+    "entities": [
+      "control:lean-on-railing"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y14z4l/does_anyone_know_of_more_hidden_immersive_features/",
@@ -1634,7 +1638,10 @@
       "cancel incoming call",
       "dismiss call without phone"
     ],
-    "entities": [],
+    "entities": [
+      "control:phone",
+      "control:reject-call"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y1899f/made_a_short_list_of_most_hidden_features/",
@@ -3402,7 +3409,9 @@
       "to do list phone",
       "what's blocking the next mission"
     ],
-    "entities": [],
+    "entities": [
+      "app:reminders"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y16afs/chapter_3_help_thread/",
@@ -3479,10 +3488,28 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y45n4b/removed/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "First-hand: $100,000 reached days earlier with no higher limit until the story moved on."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7fxh5/how_do_i_fix_this/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "First-hand: savings full at $1 million until the story opened a $2 million goal."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-26",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3843,7 +3870,7 @@
   {
     "id": "community.ch3-heist-preps-not-guaranteed",
     "text": "Doing the optional preparations for the Chapter 3 heist, such as Hidden Charges, helps but does not guarantee a perfect run.",
-    "detail": "One commenter says the safe-cracking stage takes a fixed 38 seconds however much time you saved. Both threads contain spoilers.",
+    "detail": "One commenter says the safe-cracking stage takes a fixed 38 seconds however much time you saved. The threads contain spoilers. Players report hours of retries for the result they wanted: over six hours for one, two for another, over 20 full restarts for a third (28 to 30 Nov). One player got the full vault timer by restarting from the checkpoint (community note).",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 1,
@@ -3903,6 +3930,13 @@
         "access": "relay",
         "basis": "testimony",
         "note": "Several players retried or restarted for the perfect result."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y79e56/cartel_heist_vault_minigame_no_ding_or_perfect/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Skipping the practice session, one player kept getting eight of ten bundles; others needed long runs of retries."
       }
     ],
     "first_seen": "2026-11-27",
@@ -4438,7 +4472,8 @@
       "is rydeme worth it"
     ],
     "entities": [
-      "app:rydeme"
+      "app:rydeme",
+      "system:fast-travel"
     ],
     "sources": [
       {
@@ -4619,7 +4654,8 @@
     ],
     "entities": [
       "term:ultimate-edition",
-      "location:stock-305"
+      "location:stock-305",
+      "system:wardrobe"
     ],
     "sources": [
       {
@@ -4870,67 +4906,6 @@
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y0sv2n/something_you_should_know_about_the_end_of/",
-        "stance": "supports",
-        "access": "relay"
-      },
-      {
-        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
-        "stance": "mentions",
-        "access": "read",
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      }
-    ],
-    "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 3
-  },
-  {
-    "id": "community.ch1-family-savings-kept",
-    "text": "Money deposited into Family Savings survives the Chapter 1 transition.",
-    "detail": "Widely repeated; the first goal is $5,000 and players advise completing it before Tourist Trap.",
-    "kind": "mechanic",
-    "status": "anecdotal",
-    "spoiler": 2,
-    "spoils_until": 1,
-    "chapter_from": 1,
-    "chapter_to": 1,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "chapter-transition",
-      "money",
-      "family-savings"
-    ],
-    "asks": [
-      "keep money into chapter 2",
-      "how to save money before chapter 1 ends",
-      "family savings chapter 1",
-      "does family savings carry over",
-      "is my saved money safe after chapter 1",
-      "savings kept after chapter change",
-      "does deposited cash transfer to chapter 2",
-      "money carry over between chapters",
-      "is it safe to put money in savings",
-      "will i lose banked money",
-      "family savings worth filling early"
-    ],
-    "entities": [
-      "system:family-savings",
-      "app:buckme",
-      "mission:tourist-trap"
-    ],
-    "sources": [
-      {
-        "url": "https://www.reddit.com/r/GTA6/comments/1y0sv2n/something_you_should_know_about_the_end_of/",
-        "stance": "supports",
-        "access": "relay"
-      },
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y24lkd/what_exactly_carries_over_from_chapter_1/",
         "stance": "supports",
         "access": "relay"
       },
@@ -5486,62 +5461,10 @@
       }
     ],
     "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
-  },
-  {
-    "id": "community.family-savings-locked",
-    "text": "Money in Family Savings cannot be withdrawn back to spend.",
-    "detail": null,
-    "kind": "mechanic",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "family-savings",
-      "money"
-    ],
-    "asks": [
-      "withdraw family savings",
-      "take money out of savings",
-      "savings money stuck",
-      "can i use savings to buy things",
-      "spend money from family savings account",
-      "savings account cash out",
-      "is savings money gone",
-      "why cant i use my savings",
-      "move savings back to wallet",
-      "family savings one way",
-      "savings balance not spendable"
-    ],
-    "entities": [
-      "system:family-savings"
-    ],
-    "sources": [
-      {
-        "url": "https://www.reddit.com/r/GTAVI/comments/1y2lqjg/question_about_buckme_family_savings_during/",
-        "stance": "supports",
-        "access": "relay"
-      },
-      {
-        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
-        "stance": "mentions",
-        "access": "read",
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      }
-    ],
-    "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 3
   },
   {
     "id": "community.family-savings-not-required-ch2",
@@ -5594,121 +5517,6 @@
     "impact": 2
   },
   {
-    "id": "community.family-savings-raises-checking-cap",
-    "text": "Family Savings progress raises the maximum balance your BuckMe checking account can hold.",
-    "detail": "Caps are well attested; the exact link between savings, story progress and the limit is still unresolved.",
-    "kind": "mechanic",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "family-savings",
-      "buckme",
-      "money"
-    ],
-    "asks": [
-      "checking account limit",
-      "cant hold more money",
-      "raise money cap",
-      "how to increase bank limit",
-      "max money buckme",
-      "money cap too low",
-      "why is my money capped",
-      "does saving money raise limit",
-      "family savings what does it do",
-      "upgrade checking account"
-    ],
-    "entities": [
-      "system:family-savings",
-      "app:buckme"
-    ],
-    "sources": [
-      {
-        "url": "https://www.reddit.com/r/GTAVI/comments/1y2lqjg/question_about_buckme_family_savings_during/",
-        "stance": "supports",
-        "access": "relay"
-      },
-      {
-        "url": "https://www.reddit.com/r/GTA6/comments/1y2rtyx/buckme_limit/",
-        "stance": "supports",
-        "access": "relay"
-      },
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6thtt/found_actual_money_glitch/",
-        "stance": "supports",
-        "access": "relay"
-      },
-      {
-        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
-        "stance": "mentions",
-        "access": "read",
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      }
-    ],
-    "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 3
-  },
-  {
-    "id": "community.over-cap-earnings-pending",
-    "text": "Earnings above your checking-account cap are held as pending and only become spendable later.",
-    "detail": "Corroborated in comments; exact processing rules disputed.",
-    "kind": "mechanic",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "buckme",
-      "money"
-    ],
-    "asks": [
-      "pending money",
-      "money not showing up",
-      "earnings held back",
-      "over the limit cash",
-      "money stuck pending",
-      "cash limit reached",
-      "where did my money go after mission",
-      "cant spend my earnings",
-      "pending balance buckme",
-      "bank cap",
-      "when does pending money clear"
-    ],
-    "entities": [
-      "app:buckme"
-    ],
-    "sources": [
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6thtt/found_actual_money_glitch/",
-        "stance": "supports",
-        "access": "relay"
-      },
-      {
-        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
-        "stance": "mentions",
-        "access": "read",
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      }
-    ],
-    "first_seen": "2026-11-27",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
     "id": "community.let-interest-land-before-filling-savings",
     "text": "Let a savings interest payment arrive before filling a newly raised Family Savings limit, or you may forfeit it.",
     "detail": "Single report: the poster says filling the new $1 million limit at once cost a $100,000 interest payment; a commenter suggested it was only pending, which the poster denied. Cheap to avoid either way.",
@@ -5753,10 +5561,22 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y96n7l/warning_family_savings_account/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "A $100,000 interest bonus credited as about $5,000 with the account nearly full."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-28",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6130,112 +5950,6 @@
     "first_seen": "2026-11-22",
     "last_checked": "2026-12-06",
     "version": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
-    "id": "community.exploit-stash-bag-crouch-dupe",
-    "text": "Dropping and picking up a loot stash bag while crouched duplicates its value.",
-    "detail": "Thread of about 13,000 upvotes (27 Nov). After 1.003.000 reports conflict: some say it still works, others report failures, a roughly $300,000 effective cap and bags that cannot be accessed. The author marked the original method outdated, which is not the same as patched.\nA 5 Dec method thread (+134) still shows it working on a single bag, up to an unstated limit; bags mixing loot types are less reliable.",
-    "kind": "exploit",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "exploit",
-      "money",
-      "stash"
-    ],
-    "asks": [
-      "duplicate cash glitch crouching",
-      "duplicate loot bag",
-      "infinite money crouch glitch",
-      "money glitch still working",
-      "is the dupe patched",
-      "drop bag pick up glitch",
-      "loot duplication",
-      "stash bag exploit cap",
-      "fastest money glitch",
-      "bag glitch 300k"
-    ],
-    "entities": [
-      "gear:duffel-bag",
-      "patch:title-update-930-087-001",
-      "gear:stash-bag"
-    ],
-    "sources": [
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6thtt/found_actual_money_glitch/",
-        "stance": "supports",
-        "access": "relay"
-      },
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y963s2/is_the_money_glitch_patched_or_not_im_not_gonna/",
-        "stance": "supports",
-        "access": "relay",
-        "note": "Still working after the 30 Nov patch for one player."
-      },
-      {
-        "url": "https://www.reddit.com/r/GTA/comments/1y9lhh6/after_patch_new_easiest_money_glitch_in_gta_6/",
-        "stance": "supports",
-        "access": "relay",
-        "note": "Unchanged after the patch for one player; another hit a cap."
-      },
-      {
-        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
-        "stance": "mentions",
-        "access": "read",
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      },
-      {
-        "url": "https://chatgpt.com/c/6b141d3d-46cc-83ec-af07-ae474fbb3389",
-        "stance": "mentions",
-        "access": "read",
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      },
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9qim5/gta_money_glitch/",
-        "stance": "supports",
-        "access": "relay",
-        "basis": "testimony",
-        "note": "Two commenters, one explicitly updated, say it still works after 30 Nov."
-      },
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ybilsr/gta_6_infinite_money_glitch_reverseengineered_and/",
-        "stance": "supports",
-        "access": "relay",
-        "basis": "tested",
-        "note": "Xbox player tested repeated runs on 2 Dec."
-      },
-      {
-        "url": "https://chatgpt.com/c/6b155b33-b848-83ec-9bdb-456cf9d8e6ed",
-        "stance": "mentions",
-        "access": "read",
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      },
-      {
-        "url": "https://www.reddit.com/r/gtaglitches/comments/1ydd1cg/gta_6alright_heres_my_super_optimised_no/",
-        "stance": "supports",
-        "access": "relay",
-        "basis": "testimony",
-        "note": "5 Dec, first-hand with media: a single bag still duplicates up to a limit; mixed bags less reliable."
-      },
-      {
-        "url": "https://chatgpt.com/c/6b1598a1-308c-83ec-91c2-2ab80be671a3",
-        "stance": "mentions",
-        "access": "read",
-        "basis": null,
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      }
-    ],
-    "first_seen": "2026-11-27",
-    "last_checked": "2026-12-07",
-    "version": "930.087.001",
     "dispute": null,
     "impact": 2
   },
@@ -7286,7 +7000,8 @@
       "change choices after ending"
     ],
     "entities": [
-      "system:relationship-status"
+      "system:relationship-status",
+      "system:save-game"
     ],
     "sources": [
       {
@@ -9715,7 +9430,9 @@
       "should i buy garages or save",
       "dynasty 8 like gta 5"
     ],
-    "entities": [],
+    "entities": [
+      "app:vice-city-real-estate"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y8mwi1/psa_you_have_an_app_on_your_phone_that_allows_you/",
@@ -9776,7 +9493,10 @@
       "buy garage for more cars",
       "15000 garage"
     ],
-    "entities": [],
+    "entities": [
+      "system:vehicle-registration",
+      "app:vice-city-real-estate"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y72sij/my_only_gripe_about_the_game_wtf_do_i_do_with/",
@@ -9832,7 +9552,9 @@
       "vehicle storage cap",
       "garage space complaint"
     ],
-    "entities": [],
+    "entities": [
+      "system:vehicle-registration"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y72sij/my_only_gripe_about_the_game_wtf_do_i_do_with/",
@@ -10573,7 +10295,10 @@
       "taxi vs bus price",
       "bus stops unlock"
     ],
-    "entities": [],
+    "entities": [
+      "system:fast-travel",
+      "system:public-transport"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y1lnm5/i_found_fast_travel/",
@@ -12709,7 +12434,9 @@
       "reload lose items",
       "camera softlock tyrone"
     ],
-    "entities": [],
+    "entities": [
+      "system:save-game"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTAVI/comments/1y803tn/the_way_game_saves_works_is_extremely_frustrating/",
@@ -12761,7 +12488,9 @@
       "find owned garage",
       "bought garage vanished"
     ],
-    "entities": [],
+    "entities": [
+      "app:vice-city-real-estate"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y9v2ao/full_patch_notes_title_update_930087001/",
@@ -13179,7 +12908,8 @@
       "is it safe to use cheats"
     ],
     "entities": [
-      "system:cheats"
+      "system:cheats",
+      "system:save-game"
     ],
     "sources": [
       {
@@ -17333,6 +17063,18 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay (record 17) that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7q0ck/how_to_upgrade_tyrones_and_yasmanis_sales_rates/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Got Tyrone's job after 13 labs."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-04",
@@ -18730,7 +18472,8 @@
     ],
     "entities": [
       "collectible-set:luxury-watches",
-      "region:little-cuba"
+      "region:little-cuba",
+      "system:wardrobe"
     ],
     "sources": [
       {
@@ -19537,7 +19280,8 @@
       "chapter 5 stuck"
     ],
     "entities": [
-      "mission:bird-in-the-hand"
+      "mission:bird-in-the-hand",
+      "system:wardrobe"
     ],
     "sources": [
       {
@@ -19701,10 +19445,10 @@
   {
     "id": "community.ch3-la-perle-buying-rate-highest",
     "text": "One player reports that after collecting Tyrone's gift he called again and his drug buying rate rose from High to Highest.",
-    "detail": "No more labs were needed once Spin On This had opened.",
+    "detail": "No more labs were needed once Spin On This had opened. Record 31 (7 Dec): one player got the rise after 13 Kitty Litter labs and the job Tyrone then offered; a second says another job after the labs unlocked Highest; two more had finished the labs and not yet had the rise. Whether 13 labs is the minimum is not known.",
     "action": null,
     "kind": "fact",
-    "status": "lead",
+    "status": "anecdotal",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -19745,9 +19489,22 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6ozoh/tyrone_highest_pay/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand comment (27 Nov): after the labs, another job unlocked Highest."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-27",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -20868,7 +20625,7 @@
   {
     "id": "community.bret-request-stuck-restart",
     "text": "When a Bret request will not move, restarting the game cleared it for two players, though not for a third who also restarted the console and cleared its cache.",
-    "detail": "Treated as a lead: the fixes vary and none is tested twice.\nOne player cleared a stuck boar request by killing an unrelated bear, having Bret collect it, waiting for his text that he is free, then trying the boar again. Another suggests saving, restarting and playing as Jason, untested.\nThe pickup wait (about 10 to 12 minutes) may explain some cases.",
+    "detail": "Treated as a lead: the fixes vary and none is tested twice.\nOne player cleared a stuck boar request by killing an unrelated bear, having Bret collect it, waiting for his text that he is free, then trying the boar again. Another suggests saving, restarting and playing as Jason, untested.\nThe pickup wait (about 10 to 12 minutes) may explain some cases. Two more single players in the same thread by 7 Dec: one waited until Bret was free and hunted the spotted boar rather than an ordinary one, which worked; for another the option to send him photos vanished, and other animals and a console restart did not bring it back.",
     "kind": "tip",
     "status": "lead",
     "spoiler": 1,
@@ -21490,7 +21247,9 @@
       "wardrobe slots taken but empty",
       "outfit gone xbox"
     ],
-    "entities": [],
+    "entities": [
+      "system:wardrobe"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1yb5jge/deleted_clothes/",
@@ -21556,7 +21315,8 @@
       "body armor outfit bug"
     ],
     "entities": [
-      "gear:body-armor"
+      "gear:body-armor",
+      "system:wardrobe"
     ],
     "sources": [
       {
@@ -21616,7 +21376,8 @@
     ],
     "entities": [
       "character:lucia-caminos",
-      "location:starlet-motel"
+      "location:starlet-motel",
+      "system:wardrobe"
     ],
     "sources": [
       {
@@ -22399,7 +22160,8 @@
       "heist mask missing"
     ],
     "entities": [
-      "mission:credit-check"
+      "mission:credit-check",
+      "system:wardrobe"
     ],
     "sources": [
       {
@@ -22516,7 +22278,9 @@
       "my car is gone from the vehicle list",
       "lost a car from my garage"
     ],
-    "entities": [],
+    "entities": [
+      "system:vehicle-registration"
+    ],
     "sources": [
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9ux4g/missing_gta_car/",
@@ -22622,9 +22386,9 @@
   },
   {
     "id": "community.moses-last-request-missing",
-    "text": "Two players finished Moses's deliveries but his last request, the motorcycle, never came, so they could not collect his reward. Both posted before the first update; no fix has been reported.",
-    "detail": "The missing request was the Western Nightblade for one of them. No thread says whether the list of requests changes over time or whether a missed request comes back.",
-    "action": null,
+    "text": "Players report Moses's requests stopping before his last one, the motorcycle, so they could not collect his reward. One got going by finishing Afternoon Delight, which did not help another; one heard from Moses after several in-game days.",
+    "detail": "The missing request was the Western Nightblade for one of them. No thread says whether the list of requests changes over time or whether a missed request comes back. By 7 Dec the first thread (+14) had more: one player delivered five cars with no further request; another's reward call never came after the last car; one still had nothing on 6 Dec after the suggested mission. No thread shows a daily limit on requests.",
+    "action": "If the last request will not come, play on in the story and let several in-game days pass.",
     "action_spoiler": null,
     "kind": "bug",
     "status": "anecdotal",
@@ -22646,7 +22410,11 @@
       "moses last car request not showing",
       "moses wont send the last request",
       "cant finish moses requests",
-      "moses nightblade request missing"
+      "moses nightblade request missing",
+      "moses stopped texting me",
+      "no more car requests from moses",
+      "moses reward never arrived",
+      "how to get moses' last car request"
     ],
     "entities": [
       "vehicle:western-nightblade"
@@ -22657,7 +22425,7 @@
         "stance": "supports",
         "access": "relay",
         "basis": "testimony",
-        "note": "22 Nov, first-hand: the Western Nightblade request never came."
+        "note": "By 7 Dec: further players with no next request; two fixes named, each failing for someone."
       },
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3wa3w/final_moses_mission/",
@@ -23061,6 +22829,462 @@
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.full-size-golf-playable",
+    "impact": 1
+  },
+  {
+    "id": "community.mod-shop-open-during-chase",
+    "text": "A player who got a wanted level as they drove into a vehicle mod shop could keep modifying the car for about 20 minutes during a five-star chase, until the game crashed. It looks like a glitch, not how shops work.",
+    "detail": "One player, not repeated. The guide-led note on shops while wanted says no guide read describes a shop turning you away for being wanted. No thread found on clothes shops, barbers, tattoo studios, gun stores or an ordinary Pay 'n' Spray visit.",
+    "kind": "bug",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "wanted",
+      "mod-shop",
+      "glitch"
+    ],
+    "asks": [
+      "customize car while cops chase me",
+      "los santos customs with stars",
+      "upgrade car while wanted",
+      "tuning shop with police after me",
+      "hide in the garage from police",
+      "car shop stays open when wanted",
+      "paint job during a police chase",
+      "game froze in the mod shop"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1ybyeol/got_a_wanted_level_entering_the_custom_shop_and/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (3 Dec, +35,429): about 20 minutes of modding during a five-star chase, then a crash; not repeated."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.death-fee-15000-at-high-balance",
+    "text": "One player loses $15,000 from BuckMe every time they die, carrying almost no cash, with a balance said to be about $1.8 million; another player loses only a few hundred.",
+    "detail": "A single voice, the balance from a commenter. It fits the guide-led note that the fee grows with the balance; whether $15,000 is a ceiling is a commenters' guess, not tested. No thread found on the arrest fee.",
+    "kind": "mechanic",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "death",
+      "fees"
+    ],
+    "asks": [
+      "dying costs me 15k",
+      "hospital bill is huge",
+      "why do i lose so much money when i die",
+      "death penalty money rich",
+      "is the death fee capped",
+      "lost thousands after being wasted",
+      "wasted fee with millions in the bank",
+      "medical bill gta 6"
+    ],
+    "entities": [
+      "system:buckme-checking"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ycycsm/why_do_i_lose_15000_buckme_every_single_time_i/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (about 4 Dec): $15,000 a death with $71 carried; balance about $1.8 million per a commenter."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.ch3-heist-vault-timer-retry",
+    "text": "One player who got 30 or 38 seconds on the vault timer in The Cartel Heist, with every preparation done, got the full 55 by restarting from the checkpoint; another got a longer timer that way only with Simplified Minigames off.",
+    "detail": "A third got the result they wanted by checkpoint restarts rather than full restarts, and credits finishing the hook step within five seconds; a commenter disputes that, having succeeded first time. An older comment puts the safe-cracking stage at a fixed 38 seconds (the preparation note). Not reported: whether cash already picked up survives a restart, whether a full restart loses preparation bonuses, or any later effect of restarting.",
+    "action": "Retry from the checkpoint rather than restarting the whole mission.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": 3,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "completionist"
+    ],
+    "tags": [
+      "heist",
+      "checkpoints",
+      "missions"
+    ],
+    "asks": [
+      "vault timer too short",
+      "only got 38 seconds on the safe",
+      "how do i get more time in the vault",
+      "restart checkpoint or whole mission for the heist",
+      "simplified minigames heist",
+      "heist countdown bug",
+      "does restarting the heist keep my prep",
+      "vault clock 30 seconds",
+      "redo the safe cracking part"
+    ],
+    "entities": [
+      "mission:the-cartel-heist"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5k69n/cartel_heist_vault_timer_stuck_at_30s38s_how_to/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand test with every preparation done (25 Nov, +47 by 7 Dec): a checkpoint restart gave 55 seconds."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3g14o/the_cartel_heist_how_the_hell_do_you_get_55/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand comparison (23 Nov, +22): worked with Simplified Minigames off, not with them on."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ybh31t/cartel_heist_perfect_heist_stop_restarting_the/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (3 Dec, +8): checkpoint restarts, not full restarts, got the result wanted."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d918-eb68-83ec-9836-5bda75ed513c",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.opening-about-an-hour",
+    "text": "Three players in one thread put the opening, from a new game to free roam, at about 45 minutes to an hour; one says an hour without skipping cutscenes. None says they timed it.",
+    "detail": "Rough first-hand estimates from one thread. A guide puts the Prologue alone at about 30 to 60 minutes (the opening note).",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "opening",
+      "length"
+    ],
+    "asks": [
+      "how long is the tutorial",
+      "when does the game open up",
+      "how long before i can explore",
+      "prologue how many minutes",
+      "is the intro long",
+      "when can i drive around on my own",
+      "how long until open world",
+      "start of the game length",
+      "skip cutscenes to get going faster"
+    ],
+    "entities": [
+      "mission:prologue"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1xzwrzm/how_long_until_you_can_free_roam/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Three first-hand comments (19 Nov, +3, +2, +1): about 45 minutes, about an hour, an hour with cutscenes."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d918-eb68-83ec-9836-5bda75ed513c",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.side-stories-players-rate",
+    "text": "In one thread on side missions, a commenter calls Halifax very entertaining, and others praise Andy's multi-level-marketing strand for how it builds and for its humour.",
+    "detail": "Opinions from one thread, not a poll; nothing said about going back to them after the story. A hunter encounter is also called memorable.",
+    "action": null,
+    "kind": "sentiment",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "completionist"
+    ],
+    "tags": [
+      "strangers",
+      "opinion"
+    ],
+    "asks": [
+      "best strangers and freaks",
+      "which side quests are worth it",
+      "funniest side missions",
+      "side content worth going back for",
+      "best side characters",
+      "most fun optional missions",
+      "top side story",
+      "which strands should i do first"
+    ],
+    "entities": [
+      "character:andy",
+      "activity:strangers-and-freaks"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y62zrx/best_side_missions_to_do_in_gta_6/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Opinions in comments (26 Nov, +33 for each strand; thread +126)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d918-eb68-83ec-9836-5bda75ed513c",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.missions-players-rate",
+    "text": "One player who rated every mission singles out the finales of Chapters 1, 3 and 4 as cinematic and substantial; a commenter names a military-style Jason mission as maybe their favourite.",
+    "detail": "The full ratings were in a shared file the relay could not read, so there is no ranking. Other commenters want more missions like the military-style one.",
+    "action": null,
+    "kind": "sentiment",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "missions",
+      "opinion"
+    ],
+    "asks": [
+      "best mission in gta 6",
+      "top story missions",
+      "most cinematic missions",
+      "favourite mission ranking",
+      "which missions are the most fun",
+      "mission tier list",
+      "standout missions",
+      "greatest missions in the story"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y9juzm/all_mission_ratings_for_gta6/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "One player's ratings (30 Nov, +202); a commenter (+14)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d918-eb68-83ec-9836-5bda75ed513c",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.which-is-canon-players",
+    "text": "Three player threads do not agree on a canon ending: two posters (26 November and 5 December) favour one ending as the real one and the third (4 December) another, each on their own reading; none cites Rockstar.",
+    "detail": "Three threads are not a poll. All three carry heavy story spoilers. No thread cites a statement from Rockstar or a developer.",
+    "action": null,
+    "kind": "sentiment",
+    "status": "anecdotal",
+    "spoiler": 3,
+    "chapter_from": 5,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "story",
+      "endings"
+    ],
+    "asks": [
+      "what do players think the real ending is",
+      "fan consensus on the ending",
+      "reddit canon ending debate",
+      "community favourite ending",
+      "head canon ending",
+      "which ending do most people pick",
+      "do fans agree on the ending",
+      "is one ending more popular"
+    ],
+    "entities": [
+      "system:endings"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y61ips/ending/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The poster's own reading (26 Nov, +6)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yd6q1p/canon_ending/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The poster's own reading (5 Dec, +14)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ycaof6/whats_your_head_cannon_ending/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "The poster's own reading (4 Dec, +9)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d918-eb68-83ec-9836-5bda75ed513c",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.ingame-playtime-below-console",
+    "text": "Players report the console's playtime counter well above the game's own: 56 hours against 33, 170 against about 80, and an Xbox player about 30 hours more on the console.",
+    "detail": "Idle time is offered as the reason in one thread, untested. Another player, on PlayStation, had 104 console hours against about 35 in game per character, and puts it partly down to reloads, checkpoints, loading and pausing. The game's own figure is under Progress > Stats (the playtime note).",
+    "action": null,
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "playtime",
+      "stats"
+    ],
+    "asks": [
+      "playtime doesn't match ps5",
+      "why are my hours played different",
+      "console says more hours than the game",
+      "which time played is right",
+      "xbox playtime wrong",
+      "does idle time count",
+      "in-game clock vs console hours",
+      "real play time gta 6"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yd3a30/which_playtime_counter_is_more_accurate_ps5_or/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand comparisons by the poster and two commenters, PS5 and Xbox (4-5 Dec, +49; Xbox comment +87)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y7uc1w/how_much_have_you_played_gta_6_since_it_came_out/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, PlayStation (28 Nov): 104 console hours against about 35 per character in game."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d918-eb68-83ec-9836-5bda75ed513c",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-28",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
     "impact": 1
   }
 ]

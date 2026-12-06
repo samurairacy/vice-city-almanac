@@ -3433,7 +3433,8 @@
       "system:loadout",
       "gear:masks",
       "gear:parachute",
-      "gear:headphones"
+      "gear:headphones",
+      "control:loadout"
     ],
     "sources": [
       {
@@ -3644,7 +3645,9 @@
       "five outfits car",
       "personal vehicle clothes storage"
     ],
-    "entities": [],
+    "entities": [
+      "system:wardrobe"
+    ],
     "sources": [
       {
         "url": "https://www.gtabase.com/gta-6/articles/gta-6-weapons-loadout-guide",
@@ -5341,7 +5344,8 @@
     ],
     "entities": [
       "gear:body-armor",
-      "system:loadout"
+      "system:loadout",
+      "control:loadout"
     ],
     "sources": [
       {
@@ -5591,7 +5595,8 @@
       "parachute not opening"
     ],
     "entities": [
-      "gear:parachute"
+      "gear:parachute",
+      "control:parachute-open"
     ],
     "sources": [
       {
@@ -6797,7 +6802,9 @@
       "y button weapon",
       "combat tips reload"
     ],
-    "entities": [],
+    "entities": [
+      "control:quick-swap-weapon"
+    ],
     "sources": [
       {
         "url": "https://www.gtabase.com/gta-6/articles/gta-6-combat-stealth-guide",
@@ -6939,7 +6946,10 @@
       "how to blow up planted bombs",
       "throwable hotkey"
     ],
-    "entities": [],
+    "entities": [
+      "control:quick-throw",
+      "control:detonate"
+    ],
     "sources": [
       {
         "url": "https://www.gtabase.com/gta-6/articles/gta-6-combat-stealth-guide",
@@ -6984,7 +6994,9 @@
       "melee tips"
     ],
     "entities": [
-      "stat:cardio"
+      "stat:cardio",
+      "control:block-counter",
+      "control:melee"
     ],
     "sources": [
       {
@@ -7498,7 +7510,8 @@
       "extra focus trick"
     ],
     "entities": [
-      "stat:focus"
+      "stat:focus",
+      "system:character-switching"
     ],
     "sources": [
       {
@@ -23076,7 +23089,7 @@
   },
   {
     "id": "arsenal.first-gun-store",
-    "text": "Jason first buys guns in Gear Up (Chapter 1), at Chuck's Tackle & Shot in Key Lento; Lucia's first is the optional Pick Up a Gun in Chapter 2, at Gellhorn Outfitters or from the gun locker. Guns one lead buys serve both.",
+    "text": "Jason's first gun-store visit is Gear Up (Chapter 1), at Chuck's Tackle & Shot in Key Lento; Lucia's gun stop is the optional Pick Up a Gun in Chapter 2, at Gellhorn Outfitters or its gun locker. Guns one lead buys serve both.",
     "detail": null,
     "action": null,
     "kind": "fact",
@@ -23156,7 +23169,7 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Lucia's first gun."
+        "note": "Lucia buys a gun or takes an owned one from the locker."
       }
     ],
     "first_seen": "2026-11-18",
@@ -23460,8 +23473,8 @@
   },
   {
     "id": "arsenal.weapon-wheel-vs-gta-v",
-    "text": "Unlike GTA V's wheel of every gun you own, you carry two sidearms and two longarms (one slung, one in hand) plus melee and explosives; spares wait in the trunk or a gun-store locker. R1 (RB) switches the wheel to Items.",
-    "detail": "People on the street react to a gun held in your hands, not only when you aim as in GTA V (Timesaver).\nHold L1 (LB) to open the wheel.",
+    "text": "Unlike GTA V's wheel of every gun you own, you carry two sidearms and two longarms, one slung and one in hand; spares wait in a vehicle's trunk or a locker. R1 on PS5 switches the wheel to Items.",
+    "detail": "Timesaver gives the carry limit from preview reports, not an official figure.\nPeople react to a long gun held in your hands, not only when you aim as in GTA V (Timesaver, citing Rob Nelson).",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -23495,7 +23508,7 @@
         "url": "https://timesaver.gg/blog/gta-6-weapons-weapon-wheel-carry-limit",
         "stance": "supports",
         "access": "read",
-        "note": "A table against GTA V: every owned gun on the wheel then, a carry limit and storage now; Weapons and Items tabs."
+        "note": "A table against GTA V: every owned gun on the wheel then, a hedged carry limit and storage now; R1 toggles Weapons and Items."
       }
     ],
     "first_seen": "2026-10-20",
@@ -23513,7 +23526,7 @@
   {
     "id": "arsenal.why-a-gun-wont-sell",
     "text": "A gun store will not sell a gun if its stock tier lacks it (LMGs, most snipers and launchers are Expanded-only), you have not bought enough guns yet, it needs a range gold medal or a story or hunt unlock, or it needs a BuckMe account.",
-    "detail": "Bret's ninth hunt puts the Shrewsbury SMS-01 on the shelf; Veteran Hunted opens the Killtelligence SM-69 at any locker; one item can show Currently sold out (GAMES.GG). No page says a wanted level stops a sale. The 30 November update fixed some weapons that could not be bought.",
+    "detail": "KeenGamer's gun-store guide: Bret's ninth hunt (his line opens with the Chapter 2 mission Veteran Hunted) puts the Shrewsbury SMS-01 on sale, and Veteran Hunted makes the Killtelligence SM-69 available at any gun-store locker. KeenGamer's weapons list ties the SM-69 to starting Bret's hunts. GAMES.GG shows the Explosives Pack as Currently sold out at times. No page says a wanted level stops a sale. The 30 November update fixed some weapons that could not be bought.",
     "action": null,
     "kind": "mechanic",
     "status": "reported",

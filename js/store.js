@@ -941,33 +941,59 @@
     return containerCache[claimKey] || [];
   }
 
-  var IX = null;   // the index, built on the first search
+  var IX = null;   // the index, made when the reader first shows they will search
 
-  // Build the index while the reader is idle (the app calls this after
-  // first paint). The build runs in slices of a few milliseconds across idle
-  // callbacks (a timer where there are none), so no single task holds the
-  // page; a search that comes first finishes it at once (index()). With
-  // { now: true } it builds at once. Returns the milliseconds of work the
-  // build took, or null while it is still going.
-  var building = null;
-  var SLICE_MS = 8;
+  // The index is made on demand (round ten). A reader who never searches
+  // downloads nothing extra and builds nothing: the app's idle call
+  // (warmSearch()) does nothing. When the reader shows they will search (the
+  // search page opens, or its field is typed in: searchIntent()), the store
+  // fetches the prebuilt file and adopts it in idle slices; on a connection
+  // that reports data saving or 2g/3g speed it builds the index here in idle
+  // slices instead, which costs less than the download there. A search that
+  // comes before either finishes still answers: index() finishes a build in
+  // progress at once, and the search page waits for a fetch in flight
+  // (searchLoading(), whenSearchReady()). indexInfo() says how the index was
+  // made and why. warmSearch({ now: true }) builds at once (tools).
+  var building = null, readyWaiters = [];
+  var SLICE_MS = 8, FETCH_WAIT_MS = 15000;
+  function indexReady() {
+    var list = readyWaiters;
+    readyWaiters = [];
+    list.forEach(function (fn) { try { fn(); } catch (err) { if (window.console) window.console.error(err); } });
+  }
   function index() {
     if (IX) return IX;
-    if (!building) building = indexBuilder(prebuilt());
+    if (!building) {
+      var pre = prebuilt();
+      if (!pre && !PRE.checked && PRE.state !== 'done') {
+        PRE.why = PRE.state === 'loading' ? 'built here: a search came before the file arrived' : 'built here: a search came before the file was asked for';
+      }
+      building = indexBuilder(pre);
+    }
     building.step(null);
     IX = building.result();
     building = null;
+    indexReady();
     return IX;
   }
-  function warmSearch(opts) {
-    if (IX) return IX.ms;
-    if (opts && opts.now) return index().ms;
-    if (building) return null;
-    if (PRE.state === 'none') { requestPrebuilt(function () { warmSearch(); }); return null; }
-    if (PRE.state === 'loading') return null;
-    building = indexBuilder(prebuilt());
-    var ric = typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback.bind(window) : null;
-    var schedule = function () { if (ric) ric(slice, { timeout: 2000 }); else window.setTimeout(slice, 30); };
+  // Why the file is not worth fetching on this connection, or null. Where
+  // the browser does not say (Safari, Firefox), the file is fetched.
+  function slowLink() {
+    var c = window.navigator && window.navigator.connection;
+    if (!c) return null;
+    if (c.saveData) return 'the browser asks to save data';
+    if (/^(slow-2g|2g|3g)$/.test(String(c.effectiveType || ''))) return 'a ' + c.effectiveType + ' connection';
+    return null;
+  }
+  function idleLater(fn, timeout) {
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(fn, { timeout: timeout });
+    else window.setTimeout(fn, 30);
+  }
+  // Make (or adopt) the index in slices of a few milliseconds across idle
+  // callbacks, so no single task holds the page.
+  function buildInSlices(pre) {
+    if (IX || building) return;
+    building = indexBuilder(pre);
     function slice(deadline) {
       if (IX || !building) return;          // a search finished it meanwhile
       var end = Date.now() + SLICE_MS;
@@ -975,11 +1001,44 @@
       var stop = useDeadline
         ? function () { return deadline.timeRemaining() < 1 || Date.now() >= end; }
         : function () { return Date.now() >= end; };
-      if (building.step(stop)) { IX = building.result(); building = null; return; }
-      schedule();
+      if (building.step(stop)) { IX = building.result(); building = null; indexReady(); return; }
+      idleLater(slice, 2000);
     }
-    schedule();
+    idleLater(slice, 2000);
+  }
+  // The reader is about to search: start making the index, never blocking.
+  function searchIntent() {
+    if (IX || building || PRE.state !== 'none') return;
+    var slow = slowLink();
+    if (slow) {
+      PRE.state = 'skipped';
+      PRE.why = 'built here: not fetched, ' + slow;
+      buildInSlices(null);
+      return;
+    }
+    requestPrebuilt(function () {
+      if (IX || building) { window.VCA_KB_INDEX = undefined; return; }
+      idleLater(function () {
+        if (IX || building) { window.VCA_KB_INDEX = undefined; return; }
+        var pre = prebuilt();
+        if (!pre && PRE.why === 'on its way') PRE.why = 'built here: the file loaded but held no index';
+        buildInSlices(pre);
+      }, 500);
+    });
+  }
+  // The app's idle call after first paint: nothing, on purpose (see above).
+  // { now: true } builds at once and returns the milliseconds it took.
+  function warmSearch(opts) {
+    if (IX) return IX.ms;
+    if (opts && opts.now) return index().ms;
     return null;
+  }
+  // True while the prebuilt file is on its way and nothing is built yet: a
+  // search page then waits (whenSearchReady) rather than building at once.
+  function searchLoading() { return !IX && !building && PRE.state === 'loading'; }
+  function whenSearchReady(fn) {
+    if (IX) { fn(); return; }
+    readyWaiters.push(fn);
   }
 
   // Every document that holds any of these word forms (a query term's
@@ -1432,24 +1491,34 @@
     PRE.checked = true;
     var why = null;
     try { why = checkPrebuilt(pre); } catch (err) { why = 'check failed: ' + err.message; }
-    PRE.why = why || 'adopted';
+    PRE.why = why ? 'built here: the file does not match (' + why + ')' : 'adopted';
     PRE.data = why ? null : pre;
     window.VCA_KB_INDEX = undefined;     // held here only while it is in use
     return PRE.data;
   }
   function requestPrebuilt(done) {
     PRE.state = 'loading';
-    var finish = function () { PRE.state = 'done'; done(); };
+    PRE.why = 'on its way';
+    var over = false, timer = null;
+    var finish = function (why) {
+      if (over) { window.VCA_KB_INDEX = undefined; return; }   // late: not used
+      over = true;
+      if (timer) window.clearTimeout(timer);
+      if (why) PRE.why = why;
+      PRE.state = 'done';
+      done();
+    };
     var doc = window.document;
     if (window.VCA_KB_INDEX || !doc || !doc.createElement || !doc.head) { finish(); return; }
     try {
       var el = doc.createElement('script');
       el.src = INDEX_FILE;
       el.async = true;
-      el.onload = finish;
-      el.onerror = function () { PRE.why = 'file missing or failed to load'; finish(); };
+      el.onload = function () { finish(); };
+      el.onerror = function () { finish('built here: the file is missing or failed to load'); };
+      timer = window.setTimeout(function () { finish('built here: the file took longer than ' + (FETCH_WAIT_MS / 1000) + ' seconds'); }, FETCH_WAIT_MS);
       doc.head.appendChild(el);
-    } catch (err) { finish(); }
+    } catch (err) { finish('built here: the file could not be requested (' + err.message + ')'); }
   }
   // For tools/build_index.js: the index built here from the export, as the
   // file holds it. And how the current index was made, for the harness.
@@ -1459,7 +1528,8 @@
     return encodeIndex(b.result());
   }
   function indexInfo() {
-    return { built: !!IX, prebuilt: !!(IX && IX.prebuilt), why: PRE.why, ms: IX ? IX.ms : null };
+    return { built: !!IX, prebuilt: !!(IX && IX.prebuilt), why: PRE.why, ms: IX ? IX.ms : null,
+      state: IX ? 'ready' : building ? 'building' : PRE.state };
   }
 
   function sharedRoot(a, b) {
@@ -1478,6 +1548,11 @@
   // Almanac does not use: "haunted", "expansion" and "furious" are left as
   // typed. A word with an English ending is taken as meant.
   var READS_AS_ENGLISH = /(ed|ous|ness|ful|less|ive|ity|ise|ize|ly|ship|hood)$/;
+  // A contraction typed without its apostrophe is a word, not a slip:
+  // "wasnt" was respelled "wants" and "hadnt" "hasnt" (round ten).
+  var CONTRACTIONS = setOf(
+    'wasnt werent isnt arent aint doesnt dont didnt cant couldnt wont wouldnt shouldnt mustnt neednt ' +
+    'havent hasnt hadnt im ive id ill youre youve youd youll theyre theyve weve thats whats itll');
   // English words a spelling fix must never change (round seven): every
   // word of the US English word list that this search, at one slip, would
   // otherwise respell into a word of the Almanac ("hunger" is not "hunter",
@@ -1837,7 +1912,7 @@
       // A typo: nothing matched the word or its start; try the nearest
       // spellings of a word of five letters or more.
       t.typo = null;
-      if (!exact && !t.phrase && !alts.some(function (a) { return a.how === 'prefix' || a.how === 'synonym'; }) && t.surface.length >= 5 && !/\d/.test(t.surface) && !READS_AS_ENGLISH.test(t.surface) && !ENGLISH[t.surface]) {
+      if (!exact && !t.phrase && !alts.some(function (a) { return a.how === 'prefix' || a.how === 'synonym'; }) && t.surface.length >= 5 && !/\d/.test(t.surface) && !READS_AS_ENGLISH.test(t.surface) && !ENGLISH[t.surface] && !CONTRACTIONS[t.surface]) {
         // One slip only: every correction readers needed in the banks is one
         // edit away, and two-edit fixes turned real words into others
         // (blackjack → backpack).
@@ -2631,6 +2706,9 @@
     search: search,
     query: query,
     warmSearch: warmSearch,
+    searchIntent: searchIntent,
+    searchLoading: searchLoading,
+    whenSearchReady: whenSearchReady,
     searchPage: searchPage,
     page: page,
     pages: pageList,

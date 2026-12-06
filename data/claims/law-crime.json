@@ -1403,7 +1403,8 @@
       "personal vehicle wardrobe"
     ],
     "entities": [
-      "system:heat"
+      "system:heat",
+      "system:wardrobe"
     ],
     "sources": [
       {
@@ -1655,7 +1656,8 @@
       "carry rifle without heat"
     ],
     "entities": [
-      "system:heat"
+      "system:heat",
+      "control:holster"
     ],
     "sources": [
       {
@@ -2799,128 +2801,6 @@
     "impact": 2
   },
   {
-    "id": "law-crime.deposit-before-risky-jobs",
-    "text": "Deposit cash at an ATM before risky jobs: banked money is safe from arrest and death, and the BuckMe app cannot bank paper cash for you.",
-    "detail": null,
-    "kind": "tip",
-    "status": "reported",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "money",
-      "atm",
-      "busted"
-    ],
-    "asks": [
-      "how to protect my cash",
-      "put money in the bank",
-      "how to bank cash",
-      "keep money safe before a robbery",
-      "lose cash if i get busted",
-      "does dying take my money",
-      "can i deposit with the phone app",
-      "buckme cant deposit cash",
-      "cash on hand vs bank",
-      "atm before a heist",
-      "how to not lose money on death"
-    ],
-    "entities": [
-      "system:busted-and-wasted",
-      "app:buckme",
-      "term:atm"
-    ],
-    "sources": [
-      {
-        "url": "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      },
-      {
-        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-laundering-explained/",
-        "stance": "supports",
-        "access": "read",
-        "note": "Physical cash must be deposited at an ATM."
-      },
-      {
-        "url": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      },
-      {
-        "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      }
-    ],
-    "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 3
-  },
-  {
-    "id": "law-crime.pocket-cash-cap-20000",
-    "text": "Each character can carry at most $20,000 in pocket cash, so bank it as you approach the cap during a robbery spree.",
-    "detail": null,
-    "kind": "fact",
-    "status": "reported",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "money",
-      "robbery"
-    ],
-    "asks": [
-      "max cash you can carry",
-      "can't pick up more money",
-      "pocket money limit",
-      "cash stopped going up during robbery",
-      "how much money can i hold",
-      "money not adding up when robbing",
-      "do jason and lucia share cash",
-      "20k cash limit",
-      "bank cash before robbing",
-      "max cash on hand",
-      "too much cash can't take more"
-    ],
-    "entities": [
-      "system:busted-and-wasted",
-      "app:buckme"
-    ],
-    "sources": [
-      {
-        "url": "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      },
-      {
-        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      }
-    ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
     "id": "law-crime.busted-impounds-vehicle",
     "text": "When Busted, the vehicle you were driving goes to an impound lot; retrieve it yourself or pay Scooter Bros to deliver it, and fetch it quickly to recover stash bags in the trunk.",
     "detail": null,
@@ -2937,7 +2817,9 @@
     "tags": [
       "busted",
       "impound",
-      "vehicle"
+      "vehicle",
+      "arrest",
+      "vehicles"
     ],
     "asks": [
       "where did my car go after arrest",
@@ -2950,7 +2832,12 @@
       "impound delivery",
       "car seized by police",
       "busted lose car",
-      "get impounded car delivered"
+      "get impounded car delivered",
+      "where is my car after getting busted",
+      "car impounded after arrest",
+      "get loot back from impounded car",
+      "arrested lost my car",
+      "tow yard after busted"
     ],
     "entities": [
       "system:busted-and-wasted",
@@ -2973,7 +2860,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3502,66 +3389,6 @@
     "impact": 2
   },
   {
-    "id": "law-crime.store-robbery-low-payout",
-    "text": "Store registers hold only a few hundred dollars, and even with the safe a small-store job tops out around a couple of thousand.",
-    "detail": null,
-    "kind": "fact",
-    "status": "reported",
-    "spoiler": 0,
-    "chapter_from": 1,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "robbery",
-      "money"
-    ],
-    "asks": [
-      "how much money from robbing a store",
-      "are store robberies worth it",
-      "how much is in the cash register",
-      "shop robbery payout",
-      "robbing stores worth",
-      "small store money",
-      "stick up payout",
-      "register cash amount",
-      "best money from shops",
-      "is robbing gas stations worth",
-      "store safe money",
-      "few hundred dollars register"
-    ],
-    "entities": [
-      "activity:store-robbery"
-    ],
-    "sources": [
-      {
-        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      },
-      {
-        "url": "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      },
-      {
-        "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
-        "stance": "supports",
-        "access": "read",
-        "note": "Recommends story progress over repeating small robberies."
-      }
-    ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
     "id": "law-crime.safe-codes-via-focus",
     "text": "Store safe codes are kept on the premises or known by a staff member; use Focus (L3+R3) to spot who knows it, but searching gives police more time.",
     "detail": null,
@@ -3957,7 +3784,8 @@
     ],
     "entities": [
       "gear:stash-bag",
-      "system:loadout"
+      "system:loadout",
+      "control:loadout"
     ],
     "sources": [
       {
@@ -6146,54 +5974,6 @@
     "impact": 3
   },
   {
-    "id": "law-crime.pay-n-spray-standard-car-price",
-    "text": "A Pay 'n' Spray pays around $4,000 or more for a stolen car with a Standard tracker.",
-    "detail": null,
-    "kind": "fact",
-    "status": "anecdotal",
-    "spoiler": 1,
-    "chapter_from": 3,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "vehicle-theft",
-      "money"
-    ],
-    "asks": [
-      "how much does pay n spray pay for cars",
-      "sell stolen car at spray shop",
-      "price for standard tracker car",
-      "how much money for a stolen car",
-      "selling cars for cash",
-      "standard tracker value",
-      "best way to sell stolen vehicles",
-      "is stealing cars good money",
-      "car resale price",
-      "4000 for a car",
-      "chop shop payout"
-    ],
-    "entities": [
-      "location:pay-n-spray",
-      "system:vehicle-trackers"
-    ],
-    "sources": [
-      {
-        "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      }
-    ],
-    "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
     "id": "law-crime.dont-steal-outside-moses",
     "text": "Do not steal a car from right outside Moses's workshop; he may refuse to take it.",
     "detail": null,
@@ -6996,59 +6776,6 @@
       }
     ],
     "first_seen": "2026-12-04",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
-    "id": "law-crime.illegal-ops-loot-lost-on-death",
-    "text": "Loot you are carrying from a robbery is lost if you die or are arrested before you sell it.",
-    "detail": null,
-    "kind": "warning",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "beginner"
-    ],
-    "tags": [
-      "robberies",
-      "illegal-operations"
-    ],
-    "asks": [
-      "lost my loot when i died",
-      "do you keep loot after getting arrested",
-      "lose stolen goods on death",
-      "wasted with stolen stuff",
-      "busted lost my bag",
-      "do i keep the cash if i die",
-      "sell loot before doing anything risky",
-      "what happens to heist bag when wasted",
-      "robbery haul gone after dying",
-      "lost everything after arrest",
-      "keep stolen items after respawn"
-    ],
-    "entities": [
-      "activity:illegal-operation-raid"
-    ],
-    "sources": [
-      {
-        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      },
-      {
-        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      }
-    ],
-    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": null,
@@ -16680,69 +16407,6 @@
     "impact": 1
   },
   {
-    "id": "law-crime.smash-n-grab-repeat-restock",
-    "text": "A robbed store can be hit again later, but going back before it restocks pays less.",
-    "detail": null,
-    "kind": "mechanic",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "robberies",
-      "respawn"
-    ],
-    "asks": [
-      "store won't let me rob it again",
-      "can you rob the same jewelry store twice",
-      "robbed store gave less money",
-      "how long until a store restocks",
-      "rob same shop again",
-      "store empty after robbery",
-      "restock time",
-      "farm jewelry store robberies",
-      "repeat robberies less money",
-      "rerob pawn shop",
-      "do robbed stores refill",
-      "how often can i rob a store"
-    ],
-    "entities": [
-      "activity:smash-n-grab",
-      "activity:pawn-shops",
-      "activity:jewelry-jobs",
-      "activity:store-robbery"
-    ],
-    "sources": [
-      {
-        "url": "https://allthings.how/?p=369961",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      },
-      {
-        "url": "https://meowdb.com/gta6/robberies",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      },
-      {
-        "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
-        "stance": "supports",
-        "access": "read",
-        "note": null
-      }
-    ],
-    "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
     "id": "law-crime.yasmani-jewelry-targets-fixed-codes",
     "text": "The three jewelry stores Yasmani sends you to have safe codes that are the same in every game; other store safes need the code found on site.",
     "detail": null,
@@ -21692,7 +21356,8 @@
       "atm money value",
       "ripping out atm money",
       "dirty money from atm",
-      "best fence for marked bills"
+      "best fence for marked bills",
+      "towable atm money"
     ],
     "entities": [
       "activity:towable-atm",
@@ -21715,7 +21380,7 @@
       }
     ],
     "first_seen": "2026-11-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -25396,7 +25061,9 @@
       "character bonus robbery",
       "dye pack jammer both characters",
       "bret hunts only jason",
-      "best character for stealing"
+      "best character for stealing",
+      "does jason or lucia get more for loot",
+      "who should fence the loot"
     ],
     "entities": [
       "gear:dye-pack-jammer"
@@ -25427,6 +25094,13 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.vice.com/en/article/what-does-fence-loot-mean-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Partner sales pay less; nothing on the two leads' prices."
       }
     ],
     "first_seen": "2026-11-29",
@@ -25938,8 +25612,8 @@
   },
   {
     "id": "law-crime.how-to-lose-each-level",
-    "text": "Losing each level: at one or two stars break sight and leave the search circle; from three a normal car rarely gets away, so take a fast bike or supercar or go on foot; four and five, the same over a wider area.",
-    "detail": "No guide read gives a time for any level; GTA Boss lists it as to be confirmed. Change the car, clothes or look only once no officer can see you (KeenGamer). Six stars: ordinary escapes fail; two hidden places are reported to clear it (see the six-star note). KeenGamer's day-and-night guide alone says splitting Jason and Lucia drops the level by one star. Each level has its own note.",
+    "text": "Losing each level: at one or two stars break sight and leave the search circle; from three a normal car rarely gets away, so take a fast bike or hypercar or go on foot; four and five, the same over a wider area.",
+    "detail": "No guide read gives a time for any level. Change the car, clothes or look only once no officer can see you (KeenGamer). Six stars: ordinary escapes fail; two hidden places are reported to clear it (see the six-star note). KeenGamer's day-and-night guide says splitting Jason and Lucia drops the level by one star; its police guide says splitting clears only the partner clue. Each level has its own note.",
     "action": null,
     "kind": "strategy",
     "status": "reported",
@@ -25969,7 +25643,10 @@
       "split jason and lucia drop star",
       "get out of view of police",
       "escape the search zone",
-      "wanted level escape tips"
+      "wanted level escape tips",
+      "get rid of my stars",
+      "make the wanted level go away",
+      "remove a wanted level"
     ],
     "entities": [
       "system:wanted-level"
@@ -26002,6 +25679,25 @@
         "access": "read",
         "basis": "assertion",
         "note": "Stars go given time once you lie low; six stars ends only by death, arrest or a reload."
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y2z6cb/random_gta6_experience_that_solidified_why_this/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A four-star chase with a helicopter took over five minutes to shake off in all."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-skip-time-and-sleep-in-gta-6-day-length-and-best-time-for-crimes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Splitting Jason and Lucia drops the wanted level by one star."
       }
     ],
     "first_seen": "2026-10-29",
@@ -26075,6 +25771,24 @@
         "access": "read",
         "basis": "assertion",
         "note": "Helicopters join at three stars and fire at you at four; downing police aircraft is a five-star act."
+      },
+      {
+        "url": "https://www.reddit.com/r/grandtheftauto/comments/1y2z6cb/random_gta6_experience_that_solidified_why_this/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Hid under a hotel or apartment block after escaping; whether that lost the helicopter is not shown."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ya2fyn/when_escaping_the_cops_and_you_hear_dispatching/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Advice to use trees and underpasses; not shown as tested."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -26085,8 +25799,8 @@
   },
   {
     "id": "law-crime.die-or-get-busted",
-    "text": "Dying and being busted cost the same: your pocket cash, weapons you do not own and a small BuckMe fee. Being busted also sends the car you were in to the impound, and surrendering counts as being busted.",
-    "detail": "The fee grows with your BuckMe balance. AllThingsHow's tests: $105 at about $14,000; about $650 at $130,000, for a death and for an arrest alike; about $3,450 at $460,000 (roughly 0.5 to 0.75 per cent). No guide read says one is cheaper than the other. Banked money and owned weapons are kept either way.",
+    "text": "The game's Help gives one penalty for dying or being busted: your pocket cash, weapons you do not own and a small BuckMe fee. Being busted also impounds the car you were in, and surrendering counts as being busted.",
+    "detail": "The fee grows with your BuckMe balance. AllThingsHow's tests: $105 at about $14,000; at about $130,000, $646 and $653 for two deaths and $650 for one arrest; about $3,450 at $460,000 (roughly 0.5 to 0.75 per cent). No guide read says one is cheaper than the other. Banked money and owned weapons are kept either way.",
     "action": null,
     "kind": "mechanic",
     "status": "reported",
@@ -26412,7 +26126,7 @@
   },
   {
     "id": "law-crime.police-slower-at-night",
-    "text": "Police respond more slowly at night, so night is the better time for crimes.",
+    "text": "Police respond more slowly at night, KeenGamer says, which favours store robberies and getaways; house break-ins go better by day, when owners are out.",
     "detail": "Only KeenGamer's day-and-night guide says so; no other guide read gives a time of day for police. It does not say whether sleeping or skipping time clears Heat.",
     "action": null,
     "kind": "mechanic",
@@ -26463,7 +26177,7 @@
   },
   {
     "id": "law-crime.suppressed-shots-and-witnesses",
-    "text": "A silenced pistol lets you shoot out cameras without at once alerting the people nearby. No guide read says whether suppressed shots stop witnesses calling police or keep stars off.",
+    "text": "KeenGamer's bank-job kit list picks a suppressed pistol for knocking out cameras, as its shots raise no instant alarm around you. No guide read says whether suppressed shots stop witnesses calling police or keep stars off.",
     "detail": "GameBrief (its author has not played; it compiles video creators) says people notice suppressed shots only right beside you, that the search circle stayed on your last known spot when police did not hear the shots, and that guards who find a body blow your cover. Read on 7 Dec: KeenGamer, Beebom, GAMES.GG, Red Bull, Gfinity, SVG. The arsenal note on suppressors records the same gap. Asked of the relay.",
     "action": null,
     "kind": "open-question",
@@ -26502,7 +26216,7 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "A silenced pistol shoots out security cameras without immediately alerting people nearby."
+        "note": "Kit list: a suppressed pistol for cameras, with no instant alarm nearby."
       },
       {
         "url": "https://www.gamebrief.net/gta-6/gta-6-stealth-guide",
@@ -26521,7 +26235,7 @@
   {
     "id": "law-crime.police-keep-finding-you",
     "text": "Police keep finding you after you lost them? The stars are gone but Heat stays: they still know your clothes, car and look. Change clothes, swap or respray the car, holster your gun, leave the area and lie low.",
-    "detail": "Heat icons show what police know: your outfit, vehicle, weapon, partner or camera footage, each with its own fix: change clothes, switch or respray the car, put the gun away, split up, keep out of cameras or wear a mask (The Droid Guy).\nHeat cools while you stay out of the area and do not match the description.\nIf police keep coming with no icon showing, update the game and reload a save (The Droid Guy).",
+    "detail": "Heat icons show what police know: your outfit, vehicle, weapon, partner or camera footage, each with its own fix: change clothes, switch or respray the car, put the gun away, split up, keep out of cameras or wear a mask (The Droid Guy, which adds that by one guide's account only three of the icons are named in-game).\nLeave the hot zone or lie low until Heat fades.\nIf police keep coming with no icon showing, update the game and reload a save (The Droid Guy).",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -26548,7 +26262,9 @@
       "respray car lose heat",
       "cops recognise my outfit",
       "wanted again after hiding",
-      "lie low after a chase"
+      "lie low after a chase",
+      "cops come back after stars clear",
+      "police still after me with no stars"
     ],
     "entities": [
       "system:heat",

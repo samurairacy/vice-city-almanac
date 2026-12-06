@@ -610,7 +610,17 @@
       section(u.sectionHead('Or go to') + '<nav class="cluster" aria-label="Quick links">' + quick + '</nav>');
   }
 
+  // The search index is on its way (round ten: fetched when the reader opens
+  // search, not before). A search typed meanwhile waits for it and says so;
+  // the results replace this line when it is ready (whenReady below).
+  function indexComing() {
+    var s = store();
+    return typeof s.searchLoading === 'function' && s.searchLoading();
+  }
+  var COMING = 'Getting search ready…';
+
   function resultsFor(q, query) {
+    if (q && indexComing()) return '<p class="search-note" data-search-wait="1">' + esc(COMING) + '</p>';
     if (q) return searchResults(q, query);
     if (query.tag) return tagListing(query.tag, query);
     return searchLanding();
@@ -618,6 +628,7 @@
 
   function statusText(q, query) {
     if (!q) return '';
+    if (indexComing()) return COMING;
     var n = (runQuery(q).hits || []).length;
     return n ? plural(n, 'result') + ' for ' + q : 'Nothing documented yet for ' + q;
   }
@@ -640,6 +651,9 @@
       title: title,
       html: page(html),
       after: function (root) {
+        var s = store();
+        if (typeof s.searchIntent === 'function') s.searchIntent();
+        if (q) whenReady(q, query);
         if (q || query.tag) return;
         var input = root && root.querySelector ? root.querySelector('form[data-submit="search"] [name="q"]') : null;
         if (input && document.activeElement !== input) {
@@ -682,23 +696,45 @@
     }
   });
 
+  // The results region and the spoken status, for q.
+  function fillResults(q, query) {
+    var region = document.getElementById('search-results');
+    if (!region) return false;
+    region.innerHTML = resultsFor(q, query);
+    var status = document.getElementById('search-status');
+    if (status) status.textContent = statusText(q, query);
+    return true;
+  }
+  // A search shown while the index was on its way: show its results when the
+  // index is ready, if the reader is still on that search.
+  function whenReady(q, query) {
+    if (!indexComing()) return;
+    var s = store();
+    s.whenSearchReady(function () {
+      var cur = currentAddress();
+      if (cur.path !== '/search' || String(cur.query.q || '').trim() !== q) return;
+      fillResults(q, withQ(cur.query, {}));
+    });
+  }
+
   // Live results while typing: only the results region is replaced, so the
   // field keeps focus and caret. The address follows along without a render.
+  // The first key also starts the index on its way, if it is not already.
   var liveTimer = null;
   act('search-live', function (el) {
+    var s = store();
+    if (typeof s.searchIntent === 'function') s.searchIntent();
     window.clearTimeout(liveTimer);
     liveTimer = window.setTimeout(function () {
-      var region = document.getElementById('search-results');
-      if (!region || !document.body.contains(el)) return;
+      if (!document.body.contains(el)) return;
       var cur = currentAddress();
       if (cur.path !== '/search') return;
       var q = String(el.value || '').trim();
       var query = withQ(cur.query, { q: q || null, n: null });
-      region.innerHTML = resultsFor(q, query);
-      var status = document.getElementById('search-status');
-      if (status) status.textContent = statusText(q, query);
+      if (!fillResults(q, query)) return;
       try { window.history.replaceState(null, '', href('search', q, { tag: query.tag, kind: query.kind })); } catch (err) { /* file:// quirks */ }
       document.title = (q ? 'Search: ' + q : 'Search') + ' · Vice City Almanac';
+      if (q) whenReady(q, query);
     }, 220);
   });
 

@@ -48,6 +48,8 @@ normalisation, with file and row.
 loads the export and `js/store.js` as the page does and writes the search index, stamped
 with the export it was built from. The page adopts it only when the stamp and a sample of
 documents match, and builds its own index otherwise. `build.py --check` fails a stale one.
+The page fetches the file only when the reader opens search (a reader who never searches
+downloads nothing extra and builds nothing), and builds instead when the browser asks to save data or reports a 2g/3g connection.
 `--check` fails unless they are byte-identical to what the build produces.
 
 ## What the build does

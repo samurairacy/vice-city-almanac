@@ -1318,16 +1318,23 @@
     if (query.c) {
       var c = s.claim(query.c);
       if (c) {
-        var open = vis().claim(c, { scope: 'claim:' + c.key }).open;
-        subject = {
-          titleKey: c.key,
-          lines: [
-            open ? '**Note:** ' + c.text : '**Note:** (text held back by my spoiler settings)',
-            '**Key:** `' + c.key + '`',
-            '**Status shown:** ' + label('claim_status', c.status)
-          ]
-        };
-        intro = open ? u.claimCard(c, { compact: true }) : u.note('info', 'The note’s text is held back by your spoiler settings, so the report will carry only its key and status.');
+        // A key is an address and can spell a name: a note the reader may not
+        // see gives the report nothing, not even its key (round eleven).
+        var csp = vis().split([c], { scope: 'corrections-subject' });
+        if (csp.held.total) {
+          intro = u.note('info', 'The note at this address is held back by your spoiler settings, so the reports below are general ones and carry nothing from it.') +
+            u.veil(csp.held, 'corrections-subject');
+        } else {
+          subject = {
+            titleKey: c.key,
+            lines: [
+              '**Note:** ' + c.text,
+              '**Key:** `' + c.key + '`',
+              '**Status shown:** ' + label('claim_status', c.status)
+            ]
+          };
+          intro = u.claimCard(c, { compact: true });
+        }
       } else {
         intro = u.empty('none', 'No note has that key. You can still send a general report below.');
       }
@@ -1335,18 +1342,24 @@
       var d = s.dispute(disputeKey(query.d));
       if (d) {
         var claims = sortPositions(d);
-        var sp = vis().split(claims, { scope: 'dispute:' + d.key, ignoreFloor: true });
-        var q = sp.held.total ? null : (d.question || fallbackQuestion(d, claims, 'dispute:' + d.key));
-        subject = {
-          titleKey: d.key,
-          lines: [
-            q ? '**Question:** ' + q : '**Question:** (held back by my spoiler settings)',
-            '**Key:** `' + d.key + '`',
-            '**Positions:** ' + claims.map(function (x) { return '`' + x.key + '`'; }).join(', ')
-          ]
-        };
-        intro = sp.held.total ? u.note('info', 'This question is held back by your spoiler settings, so the report will carry only its key.')
-                              : u.disputeBlock(Object.assign({}, d, { question: q }));
+        var sp = vis().split(claims, { scope: 'corrections-subject', ignoreFloor: true });
+        if (sp.held.total) {
+          // Held in any part: no key, question or position goes into a link,
+          // since a key is an address and can spell a name (round eleven).
+          intro = u.note('info', 'This question is held back by your spoiler settings, so the reports below are general ones and carry nothing from it.') +
+            u.veil(sp.held, 'corrections-subject');
+        } else {
+          var q = d.question || fallbackQuestion(d, claims, 'corrections-subject');
+          subject = {
+            titleKey: d.key,
+            lines: [
+              '**Question:** ' + q,
+              '**Key:** `' + d.key + '`',
+              '**Positions:** ' + claims.map(function (x) { return '`' + x.key + '`'; }).join(', ')
+            ]
+          };
+          intro = u.disputeBlock(Object.assign({}, d, { question: q }));
+        }
       } else {
         intro = u.empty('none', 'No dispute has that key. You can still send a general report below.');
       }

@@ -1,0 +1,745 @@
+{
+ "run": {
+  "key": "run-2026-12-07-area-money",
+  "kind": "sweep",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "economy",
+   "law-crime",
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "economy.pocket-cash-cap-20000",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fold: law-crime.pocket-cash-cap-20000 said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "law-crime.busted-impounds-vehicle",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Fold: economy.arrest-impounds-vehicle said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "vehicles-travel.save-reload-free-repair",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Fold: economy.reload-repairs-vehicle said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.pay-n-spray-tracked-sales",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fold: law-crime.pay-n-spray-standard-car-price said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.moses-car-sales",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fold: economy.fence-moses-cars said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.kenton-treasure-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Fold: economy.treasure-diving-income said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.robbed-stores-restock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Fold: law-crime.smash-n-grab-repeat-restock said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.store-robberies-pay-little",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fold: law-crime.store-robbery-low-payout said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.stash-bag-duplication",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fold: community.exploit-stash-bag-crouch-dupe said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.family-savings-irreversible",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fold: community.family-savings-locked said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.ch1-transition-family-savings",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fold: community.ch1-family-savings-kept said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.pending-payments-when-full",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fold: community.over-cap-earnings-pending said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.death-arrest-stash-bags",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Fold: law-crime.illegal-ops-loot-lost-on-death said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.checking-limit-raised-by-savings-goals",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Fold: community.family-savings-raises-checking-cap said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.deposit-after-every-job",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Fold: law-crime.deposit-before-risky-jobs said the same thing; retired into this note (merge-map-money.json)."
+  },
+  {
+   "claim": "economy.every-way-to-make-money",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.early-game-money",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.mid-game-money",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.robberies-compared",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.car-selling-compared",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.fence-highest-rate",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.fence-bag-sale-prices",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.partner-fence-sale",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.first-million",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.post-story-vault-farming",
+   "checked_on": "2026-12-07",
+   "outcome": "strengthened",
+   "status": "confirmed",
+   "was": "reported",
+   "note": "KeenGamer's bank guide gives the same sums per run."
+  },
+  {
+   "claim": "economy.not-worth-buying",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.garages-worth-buying",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.cost-of-everything",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.most-expensive-purchases",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.family-savings-explained",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.savings-goal-ladder-with-10k",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Six more guides give the $10,000 step (PowerPyx, The Click, Beebom, Power Up, GAMES.GG's tier table, Red Bull); still no screenshot. Stays disputed."
+  },
+  {
+   "claim": "economy.savings-goal-ladder-without-10k",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "NiaDB and GAMES.GG's limits page give no $10,000 step. Stays disputed."
+  },
+  {
+   "claim": "economy.checking-limit-raised-by-story",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Two more guides for story gating (GAMES.GG, Game Rant); The Click and Mythras say both. No test yet. Stays disputed."
+  },
+  {
+   "claim": "economy.checking-limit-raised-by-savings-goals",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "PowerPyx's Save for the Future page ties limits to goals. Stays disputed."
+  },
+  {
+   "claim": "economy.where-money-is-safe",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "story-structure.ch5-m07-move-money",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "reported",
+   "note": "Two more guides agree (Mythras, Output Lag), but the post-game notes say you have what you held at the rewind; no page checks the balances after the credits. Disputed."
+  },
+  {
+   "claim": "story-structure.post-game-what-you-keep",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "reported",
+   "note": "PowerPyx, Mythras and Output Lag say cash and checking held at the finale are lost and only savings comes through; no page checks the balances after the credits."
+  },
+  {
+   "claim": "story-structure.last-job-money",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "anecdotal",
+   "note": "Guides say money held at the finale is lost; disputed with them."
+  },
+  {
+   "claim": "world-activities.club-entry",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "world-activities.wardrobe-wont-change",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "world-activities.themed-clothes-and-rare-shoes",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (round seven areas)."
+  },
+  {
+   "claim": "economy.fence-rate-table",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.illegal-operations",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "law-crime.jason-or-lucia-robbery-pay",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "story-structure.best-paying-jobs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "law-crime.atm-regular-payout",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.spending-priorities",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.savings-goal-interest",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.save-for-the-future-quest",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.negative-money",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.death-arrest-cost",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.checking-limit-ladder",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.ch1-transition-checking",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.no-stock-market",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Re-read for round seven; asks and wording only."
+  },
+  {
+   "claim": "economy.finale-pays-no-cash",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Re-read for round seven; asks and wording only."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/how-to-make-money-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-atm-robbery-guide-how-to-make-100k-fast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-best-ways-to-make-money-fast-chapter-1/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-vi-best-ways-to-make-money-fast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-how-to-make-money-fast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.insider-gaming.com/gta-6-money-making/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-all-fences-locations-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-max-fence-sell-value/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.howtovideogame.com/gta-6-marked-bills/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/what-does-fence-loot-mean-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.tech4gamers.com/gta-6/guides/partner-sells-loot/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/best-ways-to-make-money-quickly-in-gta-6-ranked/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/how-to-sell-vehicles-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-what-to-buy-best-ways-to-spend-your-money/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-things-to-spend-money-on/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamertagmythras.com/blog/gta-6/gta-6-beginners-guide-what-to-do-first",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gametyrant.com/news/is-scooter-bros-premium-worth-buying-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-gym-locations-membership-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thetab.com/2026/11/25/the-25-cheapest-and-25-most-expensive-cars-to-register-as-your-personal-vehicle-in-gta",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://rankedboost.com/gta/car-customization/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=118439",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-save-for-the-future-mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerupgaming.co.uk/2026/11/22/gta-6-how-to-use-buckme-and-manage-your-money/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-family-savings-save-for-the-future-tiers/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/buckme",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-buckme-limits-when-increase/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/when-do-buckme-limits-increase-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-bank-account-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamertagmythras.com/blog/gta-6/gta-6-chapter-5-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-honest-abe-mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://stealthygaming.com/?p=39602",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/?p=363244",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-arrested-busted-what-happens/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-how-do-shared-money-bank-accounts-inventories-work",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/world-of-warcraft/guides/gta-6-stock-market-is-there-one-and-how-do-you-make-money/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamesfuze.com/locations/gta-6-all-nightclub-locations-and-how-to-enter-locked/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-update-930087001-patch-notes-all-fixes-changes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/how-to-change-clothes-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-change-clothes-outfits-1293339",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-clothes-outfits",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta6bugs.com/bugs/gta-6-chapter-5-cant-get-dressed-wardrobe-softlock",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-yard-sale-locations-what-you-can-find/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.soleretriever.com/news/articles/every-sneaker-we-have-seen-in-gta-6-so-far",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

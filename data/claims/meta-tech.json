@@ -370,7 +370,8 @@
     ],
     "entities": [
       "term:vintage-vice-city-pack",
-      "vehicle:vintage-pack-vapid-stanier"
+      "vehicle:vintage-pack-vapid-stanier",
+      "location:shore-court-garage"
     ],
     "sources": [
       {
@@ -400,7 +401,7 @@
   },
   {
     "id": "meta-tech.gta-plus-month-auto-renews",
-    "text": "The free month of GTA+ from digital pre-orders renews automatically at full price until cancelled, and its perks are for GTA Online, not GTA VI's story.",
+    "text": "The free month of GTA+ from digital pre-orders renews automatically at full price until cancelled. The pre-order notice listed only GTA Online perks and a games library; Rockstar's GTA VI page also lists story-mode perks.",
     "detail": "The bonus applied to digital pre-orders of any edition on PlayStation Store or Microsoft Store, one redemption per platform account. Check your platform's subscriptions page if you redeemed it and do not want to pay.",
     "kind": "warning",
     "status": "reported",
@@ -439,10 +440,17 @@
         "stance": "supports",
         "access": "read",
         "note": "States the auto-renewal and lists GTA$ and GTA Online perks plus a classic games library."
+      },
+      {
+        "url": "https://www.rockstargames.com/VI/gta-plus",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "official",
+        "note": "Lists GTA+ benefits in GTA VI's story (Elegy and Crosstown garage, sale bonus, transit perks, 10% off some shops); says nothing of the pre-order month's renewal."
       }
     ],
     "first_seen": "2026-06-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2035,7 +2043,8 @@
     "entities": [
       "patch:launch-update-01-002-002",
       "system:wanted-level",
-      "term:fence"
+      "term:fence",
+      "system:save-game"
     ],
     "sources": [
       {
@@ -2800,7 +2809,8 @@
     ],
     "entities": [
       "patch:launch-update-01-002-002",
-      "term:progress-blocker"
+      "term:progress-blocker",
+      "control:phone"
     ],
     "sources": [
       {
@@ -3364,7 +3374,8 @@
     ],
     "entities": [
       "patch:title-update-930-087-001",
-      "mission:missing-tourists"
+      "mission:missing-tourists",
+      "system:character-switching"
     ],
     "sources": [
       {
@@ -3625,7 +3636,8 @@
       "camera glitch after calls"
     ],
     "entities": [
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "control:phone"
     ],
     "sources": [
       {
@@ -4066,7 +4078,11 @@
       "cops find me instantly",
       "nobody saw me",
       "police logic fix",
-      "unfair wanted level"
+      "unfair wanted level",
+      "are the cops tougher now",
+      "police more aggressive after patch",
+      "did the update nerf the police",
+      "wanted system changed in update"
     ],
     "entities": [
       "patch:title-update-930-087-001",
@@ -6033,7 +6049,8 @@
       "clothes bug fixed"
     ],
     "entities": [
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "system:wardrobe"
     ],
     "sources": [
       {
@@ -7837,7 +7854,11 @@
       "is there anything new to do",
       "only bug fixes in update",
       "anything to do after beating it",
-      "expansion or new story"
+      "expansion or new story",
+      "phone changes in the patch",
+      "did the patch add apps",
+      "new phone features after update",
+      "update added nothing new"
     ],
     "entities": [
       "patch:launch-update-01-002-002",
@@ -7995,7 +8016,7 @@
   {
     "id": "meta-tech.loading-screen-stuck",
     "text": "Stuck on a loading screen: wait a few minutes after an update, then close the game fully and restart the console (not Rest Mode). Install pending updates; on PS5 move the game to internal storage and Restore Licences; reinstall last.",
-    "detail": "Before reinstalling, try PS5 Safe Mode > Clear Cache and Rebuild Database, which keeps your data; do not choose Reset PS5 (GAMES.GG).\nA padlock on the game tile means a licence problem: Settings > Users and Accounts > Other > Restore Licences (The Droid Guy).\nIf the game closes to the home screen instead, it is a crash, not a load fault.\nSome PS5 players froze on the first frame when loading a save, or at start-up, and nothing they tried helped: cloud saves, offline play and a fresh profile did not (two threads, relayed).",
+    "detail": "Before reinstalling, try PS5 Safe Mode > Clear Cache and Rebuild Database; do not choose Reset PS5, which can erase console data (GAMES.GG).\nA padlock on the game tile means a licence problem: Settings > Users and Accounts > Other > Restore Licences (The Droid Guy).\nIf the game closes to the home screen instead, it is a crash, not a load fault.\nSome PS5 players froze on the first frame when loading a save, or at start-up, and nothing they tried helped: cloud saves, offline play and a fresh profile did not (two threads, relayed).",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -8072,7 +8093,7 @@
   {
     "id": "meta-tech.launch-crashes-console-workarounds",
     "text": "At launch some PS5 owners could not start the game or crashed early, often with error CE-108255-1, and some on Xbox Series X crashed within minutes. Players' fixes (Restore Licences, rebuild the database, reinstall) worked for only some.",
-    "detail": "Neither Sony nor Rockstar had commented by 23 November (Kotaku); Rockstar's help page sent console errors to PlayStation or Xbox support (Dexerto).\nThe 30 November update fixed many crashes; update first.",
+    "detail": "Neither Sony nor Rockstar had commented by 23 November (Kotaku); Rockstar's help page sent console errors to PlayStation or Xbox support (Dexerto).\nUpdate the game first: the 30 November update's note lists its crash fixes.",
     "kind": "bug",
     "status": "confirmed",
     "spoiler": 0,
@@ -8129,7 +8150,7 @@
   },
   {
     "id": "meta-tech.crashes-ps5-vs-xbox-open",
-    "text": "Crashes were reported on both PS5 and Xbox Series X at launch, and the PS5 error CE-108255-1 is the one most written about. No guide read or player thread says which console crashes more, before or after the 30 November update.",
+    "text": "Crashes hit both PS5 and Xbox Series X at launch; Dexerto and Kotaku both name the PS5 error CE-108255-1. No guide read compares the consoles; players after the 30 November update say either fares worse, with no data behind it.",
     "detail": "Read 7 Dec 2026: Dexerto's and Kotaku's crash reports and the GAMES.GG and Beebom bug lists; none compares the consoles.\nAfter the 30 November update players still report crashes on both: on Xbox Series X about five a day for one, every few minutes after 60 stable hours for another; on PS5 a crash at one point in a mission, and odd car physics on a PS5 Pro. Others report fewer crashes (four threads, relayed).",
     "kind": "open-question",
     "status": "confirmed",
@@ -8213,7 +8234,7 @@
   {
     "id": "meta-tech.looks-like-a-bug",
     "text": "Not a bug: a greyed-out character (story lock), a parked car you cannot take (needs a story tool), a gun gone from your hands (you carry two sidearms and two longarms), lower health or stamina (stats shrink without training).",
-    "detail": "Check WAiNK for what a car needs, the trunk or a gun-store locker for missing guns, and the Fitness app for each stat's workout window (GAMES.GG).\nStash bags you carry are lost for good if you are killed; bags left in a vehicle may come back if it is impounded.",
+    "detail": "Check the phone's car scanner (WAiNK) for what a car needs, a vehicle's trunk for long guns you put down, and the Fitness app for each stat's workout window (GAMES.GG).\nStash bags you carry are lost for good if you are killed; bags left in a vehicle may come back if it is impounded.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -8290,7 +8311,10 @@
       "phone call never comes chapter 4",
       "what crashes are still happening"
     ],
-    "entities": [],
+    "entities": [
+      "system:save-game",
+      "system:character-switching"
+    ],
     "sources": [
       {
         "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
@@ -8331,8 +8355,8 @@
   },
   {
     "id": "meta-tech.phone-in-tight-spot-fall",
-    "text": "Taking the phone out while squeezed between a car and a wall or fence can drop you through the world. Only restarting the game gets you out, so save before squeezing into tight spots.",
-    "detail": null,
+    "text": "Taking the phone out while squeezed between a car and a fence can drop you through the world. Only restarting the game gets you out, so save before squeezing into tight spots.",
+    "detail": "Beebom took the report from one player on X.",
     "kind": "bug",
     "status": "reported",
     "spoiler": 0,
@@ -8383,7 +8407,7 @@
   },
   {
     "id": "meta-tech.sound-dropping-after-update",
-    "text": "Players still report sound dropping out after the 30 November update: background sound gone after a mission while voices play on, or audio cutting in and out. No fix is known.",
+    "text": "Threads posted after the 30 November update report sound dropping out: background sound gone after a mission while voices play on, or audio cutting in and out. No fix is known.",
     "detail": "That update listed fixes for missing or out-of-sync audio, so these reports come after it (see the update's bug note).\nOne commenter heard an odd echo that went away; another lost nearly all sound. No one reports a fix (two threads, 30 Nov to 2 Dec, relayed).",
     "kind": "bug",
     "status": "anecdotal",

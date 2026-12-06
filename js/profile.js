@@ -300,7 +300,10 @@
     if (state.stage === 'finished') return g;
     var ch = chapterOf(e);
     if (STORY_TYPES[e.type] && ch && ch > chapterNow() && !sideStrand(e)) return Math.max(g, 2);
-    if (e.type === 'mission' && e.sub.isPointOfNoReturn && ch === chapterNow()) return 0;
+    // The exception is for a reader in that chapter: a first visit and a
+    // reader who has not started have no chapter of their own (D-043), so a
+    // point of no return keeps its grade for them (round eleven).
+    if (e.type === 'mission' && e.sub.isPointOfNoReturn && ch === ownChapter()) return 0;
     return g;
   }
 
@@ -751,7 +754,11 @@
         n = (n || '').trim();
         if (!nameLongEnough(n)) return;
         if (isOpen) { openNames[n.toLowerCase()] = n; return; }
-        if (!veiled[n.toLowerCase()]) veiled[n.toLowerCase()] = { name: n, entity: e, alias: i > 0 && !(e.type === 'chapter' && i === 1) };
+        // A name both a person and a mission carry ("Tyrone", "Moses") stands
+        // in as the person: prose means the person far more often, and "a
+        // character you have not met" tells less than "a Chapter 3 mission".
+        var had = veiled[n.toLowerCase()];
+        if (!had || (had.entity.type === 'mission' && e.type === 'character')) veiled[n.toLowerCase()] = { name: n, entity: e, alias: i > 0 && !(e.type === 'chapter' && i === 1) };
       });
     });
     // A name shared with something the reader may see (a district and a

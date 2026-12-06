@@ -639,7 +639,8 @@
   ],
   "entities": [
    "character:jason-duval",
-   "character:lucia-caminos"
+   "character:lucia-caminos",
+   "system:character-switching"
   ],
   "sources": [
    {
@@ -1862,7 +1863,12 @@
    "trophy missable",
    "platinum missable",
    "do i need to restart for 100",
-   "can i still get 100 after missing"
+   "can i still get 100 after missing",
+   "story first then side content",
+   "rush the main story safely",
+   "side stuff can wait",
+   "play the story and clean up later",
+   "do side activities expire"
   ],
   "entities": [
    "system:completion-checklist"
@@ -4398,7 +4404,8 @@
    "vehicle:vanessas-pink-growler",
    "location:bayside-apartment",
    "character:boobie-ike",
-   "region:bayside"
+   "region:bayside",
+   "location:del-rio-boulevard-garage"
   ],
   "sources": [
    {
@@ -5966,7 +5973,8 @@
   ],
   "entities": [
    "mission:protective-custody",
-   "mission:the-end-of-the-road"
+   "mission:the-end-of-the-road",
+   "system:save-game"
   ],
   "sources": [
    {
@@ -19053,7 +19061,8 @@
   "entities": [
    "mission:ocean-beach",
    "location:y-hotel",
-   "character:santino"
+   "character:santino",
+   "system:wardrobe"
   ],
   "sources": [
    {
@@ -21959,7 +21968,8 @@
   ],
   "entities": [
    "mission:team-building",
-   "character:kordell"
+   "character:kordell",
+   "control:block-counter"
   ],
   "sources": [
    {
@@ -23310,8 +23320,9 @@
  {
   "id": "story-structure.ch5-m07-move-money",
   "text": "Before you accept the meeting that starts the finale, move cash and checking money into Family Savings: PowerPyx says money outside savings is lost when the finale starts, while savings are kept.",
+  "detail": "Mythras's Chapter 5 walkthrough and Output Lag say the same as PowerPyx. No guide read says whether the money lost at the start is back after the credits put the save before the finale; StealthyGaming reasons that it is. The money sentence of the note on what the finale pays now points here.",
   "kind": "warning",
-  "status": "reported",
+  "status": "disputed",
   "spoiler": 1,
   "chapter_from": 5,
   "chapter_to": 5,
@@ -23348,12 +23359,26 @@
     "stance": "supports",
     "access": "read",
     "note": "Cash and checking lost when the ending starts; savings kept and returned after the story."
+   },
+   {
+    "url": "https://gamertagmythras.com/blog/gta-6/gta-6-chapter-5-walkthrough",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Checking is lost when the finale starts; Family Savings carries over."
+   },
+   {
+    "url": "https://outputlag.com/guides/gta-6-honest-abe-mission/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Checking gone once the late deal goes through; savings protected."
    }
   ],
   "first_seen": "2026-11-24",
   "last_checked": "2026-12-07",
   "version": null,
-  "dispute": null,
+  "dispute": "dispute.money-after-the-credits",
   "impact": 3
  },
  {
@@ -28317,7 +28342,12 @@
    "side missions locked after ending",
    "missed a strand does it ruin platinum",
    "can i leave side quests for later",
-   "strangers and freaks missable"
+   "strangers and freaks missable",
+   "will side quests vanish if i progress",
+   "do i lose side missions by moving on",
+   "side missions still there later",
+   "side missions gone after story progress",
+   "finish side content before the story"
   ],
   "entities": [
    "activity:strangers-and-freaks",
@@ -30074,7 +30104,9 @@
    "mid mission checkpoint save",
    "can i save during a mission",
    "leave mission and come back",
-   "mission progress lost"
+   "mission progress lost",
+   "stop a long mission and come back later",
+   "quit halfway through a mission"
   ],
   "entities": [
    "system:mission-checkpoints",
@@ -30821,7 +30853,8 @@
   ],
   "entities": [
    "mission:brother-to-brother",
-   "character:yago"
+   "character:yago",
+   "system:vehicle-registration"
   ],
   "sources": [
    {
@@ -31146,7 +31179,8 @@
   ],
   "entities": [
    "mission:ch3-ocean-beach-mall-job",
-   "character:mud-club-biker-leader"
+   "character:mud-club-biker-leader",
+   "system:wardrobe"
   ],
   "sources": [
    {
@@ -42092,7 +42126,8 @@
    "system:completion-checklist",
    "character:bret-vogel",
    "character:andy",
-   "character:shirley"
+   "character:shirley",
+   "system:character-switching"
   ],
   "sources": [
    {
@@ -42122,7 +42157,7 @@
   "detail": "Read on 7 Dec: Stealthy Gaming's post-game guide, and the held notes on the finale's pay and the savings thresholds. Asked of the relay.",
   "action": null,
   "kind": "open-question",
-  "status": "anecdotal",
+  "status": "disputed",
   "spoiler": 3,
   "chapter_from": 5,
   "chapter_to": null,
@@ -42164,7 +42199,7 @@
   "first_seen": "2026-11-30",
   "last_checked": "2026-12-07",
   "version": null,
-  "dispute": null,
+  "dispute": "dispute.money-after-the-credits",
   "impact": 1
  },
  {
@@ -42415,7 +42450,7 @@
  {
   "id": "story-structure.after-credits-carry-on",
   "text": "After the credits you carry on in free roam on the same save, from the point just before the last mission, and that mission's marker stays on the map so you can play it again.",
-  "detail": "FinalBoss and xboxplay.games say the same; xboxplay puts the return point a mission earlier, before the meeting that starts Protective Custody. Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
+  "detail": "xboxplay.games puts the return point a mission earlier, before the meeting that starts Protective Custody. FinalBoss does not say where you return, and advises a new manual save once free roam resumes. Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
   "action": null,
   "kind": "fact",
   "status": "reported",
@@ -42481,8 +42516,8 @@
  },
  {
   "id": "story-structure.post-game-same-state",
-  "text": "Free roam after the credits does not depend on the ending you saw: every ending puts you back at the same point before the last mission, on the same save.",
-  "detail": "Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
+  "text": "Which ending you saw does not change free roam afterwards (xboxplay.games); Kotaku was put back at the choice before the last mission, its marker still there to try again. No guide read says outright that every ending returns you there.",
+  "detail": "xboxplay.games puts the return point earlier, before the meeting that starts Protective Custody. Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
   "action": null,
   "kind": "fact",
   "status": "reported",
@@ -42547,11 +42582,11 @@
  },
  {
   "id": "story-structure.post-game-what-you-keep",
-  "text": "The post-game is the same save put back to just before the last mission, so you have what you held then. No guide read lists money, cars or weapons gained or lost across the finale itself.",
+  "text": "The post-game is the same save put back to just before the last mission, so you have what you held then. StealthyGaming takes that to include your cash and checking; no guide read checks it.",
   "detail": "The late-story money notes say what the last two missions pay and where to put cash first. Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch. Asked of the relay (MG7).",
   "action": null,
   "kind": "open-question",
-  "status": "reported",
+  "status": "disputed",
   "spoiler": 1,
   "chapter_from": 5,
   "chapter_to": null,
@@ -42600,21 +42635,21 @@
    },
    {
     "url": "https://stealthygaming.com/?p=39602",
-    "stance": "mentions",
+    "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "No outlet it read says what happens to the money."
+    "note": "Reasons that you continue with the money you had at the rewind point."
    }
   ],
   "first_seen": "2026-11-18",
   "last_checked": "2026-12-07",
   "version": null,
-  "dispute": null,
+  "dispute": "dispute.money-after-the-credits",
   "impact": 2
  },
  {
   "id": "story-structure.post-game-world-unchanged",
-  "text": "After the credits the world is as it stood just before the last mission: Kotaku calls it frozen in time, with no new story. No guide read says police, gangs, people or the map change after the story.",
+  "text": "After the credits the world is as it stood before the last mission; Kotaku says it feels a little frozen in time, with no new major story. No guide read says police, gangs, people or the map change after the story.",
   "detail": "Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
   "action": null,
   "kind": "open-question",
@@ -42693,8 +42728,8 @@
  },
  {
   "id": "story-structure.side-content-that-closes",
-  "text": "Most side content waits for the post-game, but some closes for good: Shirley's favours, Meditate with Lucia and Ring the Bell! (Chapter 1), the 1010 murals and Race Against Yago (Chapter 3), Pool Day and Eddie Acosta's party (Chapter 4).",
-  "detail": "A list of the held missables notes, each with its own sources; none of these blocks 100% or a trophy. Players also report some Chapter 1 loot spots do not come back. The chapter notes give the deadlines.",
+  "text": "Most side content waits for the post-game, but some closes for good: Shirley's favours, Meditate with Lucia and Ring the Bell! (Chapter 1), and the 1010 murals and Race Against Yago (Chapter 3).",
+  "detail": "A list of the held missables notes, each with its own sources. PowerPyx says none of it blocks 100% or a trophy; Beebom warns that skipping the first meditation could cost the Positive Mental Attitude trophy. GTABase also flags Pool Day and Eddie Acosta's party in Chapter 4 as missable; it refused the fetch on 7 Dec, and PowerPyx lists Pool Day as a main mission and Eddie's party as optional, neither marked missable. Players also report some Chapter 1 loot spots do not come back. The chapter notes give the deadlines.",
   "action": null,
   "kind": "fact",
   "status": "confirmed",
@@ -42965,7 +43000,7 @@
  },
  {
   "id": "story-structure.mission-start-while-wanted",
-  "text": "You cannot save while wanted, and a chase that starts inside a mission must be shaken before it goes on. No guide read says whether a story mission can be started with a wanted level.",
+  "text": "GTABase says you cannot save while wanted, and VGC says a chase during a mission may have to be shaken before it goes on. No guide read says whether a story mission can be started with a wanted level.",
   "detail": "Read on 7 Dec: VGC's Gear Up walkthrough, Beebom on cancelling a mission, GAMES.GG's mission-finding guide, dtgre's guide; GTABase's wanted-level guide refused the fetch. Asked of the relay (MP1). Players report the marker locks while you are wanted and opens once the police lose you (community note).",
   "action": null,
   "kind": "open-question",
@@ -42998,7 +43033,8 @@
    "start mission with stars"
   ],
   "entities": [
-   "system:wanted-level"
+   "system:wanted-level",
+   "system:save-game"
   ],
   "sources": [
    {
@@ -43045,7 +43081,7 @@
  },
  {
   "id": "story-structure.ch1-what-missions-open",
-  "text": "What Chapter 1 missions open: Gear Up, the gun store and pay in Jason's mailbox; Lab Fees, Brian's lockup fence; Just a Scratch, Coastal Auto Care; Clean Up After Donnie, his drug buying; Unwanted Attention, a police scanner.",
+  "text": "What Chapter 1 missions open: Gear Up, the first gun-store visit and pay in Jason's mailbox; Lab Fees, Brian's lockup fence; Just a Scratch, Coastal Auto Care; Clean Up After Donnie, his drug buying; Unwanted Attention, a police scanner.",
   "detail": "A list of the held unlock notes for this chapter, each with its own sources; the mission pages give the detail.",
   "action": null,
   "kind": "fact",
@@ -43169,7 +43205,7 @@
  },
  {
   "id": "story-structure.ch2-what-missions-open",
-  "text": "What Chapter 2 missions open: Coffee Break, switching, pawn shop jobs and Bret's hunts; Moses, car registering and selling, the Slim Jim and Scooter Bros; Pick Up a Gun, Lucia's first gun at Gellhorn Outfitters.",
+  "text": "What Chapter 2 missions open: Coffee Break, switching, pawn shop jobs and Bret's hunts; Moses, car registering and selling, the Slim Jim and Scooter Bros; Pick Up a Gun, an optional gun stop for Lucia at Gellhorn Outfitters.",
   "detail": "A list of the held unlock notes for this chapter, each with its own sources; the mission pages give the detail.",
   "action": null,
   "kind": "fact",
@@ -43290,7 +43326,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Lucia's first gun."
+    "note": "Lucia buys a gun or takes an owned one from the locker."
    }
   ],
   "first_seen": "2026-11-18",
@@ -43421,7 +43457,7 @@
  },
  {
   "id": "story-structure.missions-per-lead",
-  "text": "PowerPyx's mission list tags each mission J, L or both. In Chapter 4, 7 are Jason's alone and 8 Lucia's alone; from Chapter 2 to 4 each lead has about 13 solo missions, the rest played together.",
+  "text": "PowerPyx's mission list tags missions Jason Only, Lucia Only or Solo Only and leaves the rest untagged. Chapter 4 has 7 Jason-only and 8 Lucia-only; Chapters 2 to 4 have 13 and 12, plus one mission split between them.",
   "detail": "Counted from PowerPyx's full walkthrough on 7 Dec; its order may differ from yours, as mission order varies.",
   "action": null,
   "kind": "fact",
@@ -43510,7 +43546,9 @@
    "best way to earn cash late game",
    "biggest payday",
    "best heist",
-   "do story missions pay well"
+   "do story missions pay well",
+   "mission reward money",
+   "how much do missions give"
   ],
   "entities": [
    "character:randy",
@@ -43645,7 +43683,7 @@
  },
  {
   "id": "story-structure.who-you-play-when",
-  "text": "You play Lucia in the Prologue and Jason through Chapter 1. Lucia becomes fully playable in Chapter 2, where switching between the two opens; after that each mission is set for one of them or both.",
+  "text": "You play Lucia in the Prologue. She is not fully playable until Chapter 2, where switching between the two leads opens. No guide read says Chapter 1 is played as Jason alone.",
   "detail": null,
   "action": null,
   "kind": "fact",
@@ -43717,6 +43755,20 @@
     "access": "read",
     "basis": "assertion",
     "note": "Switching opens in Chapter 2."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-coffee-break-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Coffee Break, Chapter 2, opens free switching between the two."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-coffee-break-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Finishing Coffee Break unlocks free switching."
    }
   ],
   "first_seen": "2026-11-18",
@@ -43727,8 +43779,8 @@
  },
  {
   "id": "story-structure.jason-vs-lucia-in-play",
-  "text": "In play Jason and Lucia differ only in how they fight hand to hand: Lucia kickboxes, Jason brawls. Both have Focus and the same three stats, trained separately, and each has missions and activities of their own.",
-  "detail": "Read on 7 Dec: Red Bull's comparison. Masks are bought per lead, guns one lead buys serve both (the weapon notes). One fan guide claims separate special abilities; Red Bull says there are none.",
+  "text": "In play the biggest difference between Jason and Lucia is how they fight hand to hand: Lucia kickboxes, Jason brawls. Both have Focus and the same three stats, trained separately, and each has missions and activities of their own.",
+  "detail": "Read on 7 Dec: Red Bull's comparison. Masks are bought per lead, guns one lead buys serve both (the weapon notes). One fan guide claims separate special abilities; Red Bull names Focus as the one core ability the two share and mentions no others.",
   "action": null,
   "kind": "fact",
   "status": "reported",
@@ -43878,8 +43930,8 @@
  },
  {
   "id": "story-structure.ch3-people-in-vice-city",
-  "text": "New faces in Vice City in Chapter 3: Raul Bautista, a bank robber who recruits the pair for heists; Dre'Quan Priest, Jason's old school friend, who runs Only Raw Records with Boobie Ike; Mia Caminos, Lucia's mother.",
-  "detail": null,
+  "text": "Who's who among the people of Chapter 3, by Beebom's cast list: Raul Bautista, a veteran bank robber who brings the pair into heists; Dre'Quan Priest, who runs Only Raw Records in Vice City with Boobie Ike; Mia Caminos, Lucia's mother.",
+  "detail": "Beebom does not say in which chapter each is met. The Almanac groups them under Chapter 3 by the mission notes: Credit Check brings in Raul's crew and Mami Knows Best is Lucia's catch-up with Mia.",
   "action": null,
   "kind": "fact",
   "status": "reported",
@@ -43931,9 +43983,23 @@
     "access": "read",
     "basis": "assertion",
     "note": "Mia is Lucia's mother."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Credit Check, where you meet Raul's crew, is a Chapter 3 mission."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Starts after the Chapter 3 mission Mami Knows Best (Catch Up With Mia)."
    }
   ],
-  "first_seen": "2026-11-20",
+  "first_seen": "2026-11-18",
   "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
@@ -43941,8 +44007,8 @@
  },
  {
   "id": "story-structure.ch4-mission-givers",
-  "text": "Most of Chapter 4's missions are Raul's heist preparations; the rest come from Valentina, Abe Gonzalez, Andrea, Kordell, Dre'Quan and Andrés.",
-  "detail": "Abe Gonzalez's entry is graded above 1, so this note is graded 2.",
+  "text": "Chapter 4's missions come from many contacts: Nate runs several heist set-ups, and Raul, Valentina, Abe Gonzalez, Andrea, Kordell, Dre'Quan and Andrés give the rest of the main jobs.",
+  "detail": "Abe Gonzalez's entry is graded above 1, so this note is graded 2. FinalBoss also names Cisco, Omar and Yasmani for one job each.",
   "action": null,
   "kind": "fact",
   "status": "anecdotal",
@@ -43978,7 +44044,8 @@
    "character:kordell",
    "character:andres",
    "character:abe-gonzalez",
-   "character:dre-quan-priest"
+   "character:dre-quan-priest",
+   "character:nate"
   ],
   "sources": [
    {
@@ -44063,8 +44130,8 @@
  },
  {
   "id": "story-structure.cameos-earlier-games",
-  "text": "Beebom lists nods to earlier games: Jimmy De Santa in a crowd outside a strip club, CJ and Big Smoke on a TV show, Wade Hebert and Dave Norton in a true-crime podcast, and a Phil Cassidy at an Ammu-Nation.",
-  "detail": "Beebom says the Ammu-Nation owner may be a different Phil Cassidy, and leaves a rumoured Tony Prince cameo unconfirmed.",
+  "text": "Beebom lists nods to earlier games: Jimmy De Santa in a crowd outside a strip club, a cartoon that spoofs San Andreas's first mission, Wade Hebert and Dave Norton in a true-crime podcast, and a Phil Cassidy at an Ammu-Nation.",
+  "detail": "CJ and Big Smoke do not appear themselves: the cartoon, Macca and Friends, sends up the opening of San Andreas (Beebom). Beebom says the Ammu-Nation owner may be a different Phil Cassidy, and leaves a rumoured Tony Prince cameo unconfirmed.",
   "action": null,
   "kind": "fact",
   "status": "confirmed",
@@ -44123,8 +44190,8 @@
  },
  {
   "id": "story-structure.cameo-late-story",
-  "text": "One returning character from GTA IV appears in a few late Chapter 5 missions: Niko Bellic, credited as The Hitman.",
-  "detail": null,
+  "text": "Niko Bellic from GTA IV appears in a couple of late Chapter 5 missions; Michael Hollick, his GTA IV voice, is credited as The Hitman.",
+  "detail": "Beebom's cameo page says 'a handful' in its FAQ. It also names Tony Prince, from GTA IV's expansion, as a rumoured cameo it has not confirmed.",
   "action": null,
   "kind": "fact",
   "status": "reported",
@@ -44176,7 +44243,7 @@
  },
  {
   "id": "story-structure.lucia-prison-official-line",
-  "text": "Rockstar's description says Lucia went to prison after a fight for her family; the game opens as she is let out.",
+  "text": "Beebom says Lucia went to prison over a fight for her family; the game opens with her in her prison cell.",
   "detail": "The story tells more in the Prologue and later; the notes on her son carry it at their own grades.",
   "action": null,
   "kind": "fact",
@@ -44217,7 +44284,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Quotes Rockstar's line on her prison term and release."
+    "note": "A fight for her family; not attributed to Rockstar."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-prologue-walkthrough/",
@@ -44242,7 +44309,7 @@
  },
  {
   "id": "story-structure.lucia-family",
-  "text": "Lucia's family: her mother Mia, who gives her jobs in Chapter 3; her son Tomás, seen in the Prologue; and Lorena, credited as a Caminos, who asks her for money by phone. Her father, who taught her to fight, is not named.",
+  "text": "Lucia's family: her mother Mia, whom she catches up with in Chapter 3; her son Tomás, first seen in the Prologue; and her aunt Lorena Caminos, who rings in Chapter 3 asking for money. Her father, who taught her to fight, is not named.",
   "detail": null,
   "action": null,
   "kind": "fact",
@@ -44287,7 +44354,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Her mother Mia; her father, unnamed, taught her to fight."
+    "note": "Her father, unnamed, taught her to fight; no mother named on this page."
    },
    {
     "url": "https://beebom.com/gta-6-voice-actors-cast/",
@@ -44316,6 +44383,13 @@
     "access": "read",
     "basis": "assertion",
     "note": "Lorena's call for money."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Mami Knows Best (Catch Up With Mia) is in the Chapter 3 list."
    }
   ],
   "first_seen": "2026-11-18",
@@ -44326,7 +44400,7 @@
  },
  {
   "id": "story-structure.post-game-homes",
-  "text": "After the credits your home is the Chapter 5 one, which stays your base for the rest of the game; each earlier home was left behind as the story moved on. No guide read says whether an earlier home can be entered again after the story.",
+  "text": "After the credits your home is the Chapter 5 one, which PowerPyx calls your home for the rest of the game; the story gives one home per stage before it. No guide read says whether an earlier home can be entered again after the story.",
   "detail": "Read on 7 Dec: Kotaku, FinalBoss's post-game guide, Mythras's post-game guide, Red Bull, The Tab and xboxplay.games; none mentions homes after the story. Asked of the relay (MG16 in missions-2).",
   "action": null,
   "kind": "open-question",
@@ -44556,7 +44630,7 @@
  {
   "id": "story-structure.partner-left-behind",
   "text": "No guide read says a mission fails if you leave your partner behind, or how far counts as too far. Players report that walking away from a joint mission can cost a relationship level.",
-  "detail": "Read again on 7 Dec: PowerPyx's full walkthrough, GAMES.GG's mission-finding guide (updated 23 Nov), dtgre's no-missions guide (fan site, updated 2 Dec) and Beebom on cancelling or restarting a mission. None names a fail for leaving the partner. Asked of the relay (MG17 in missions-2).",
+  "detail": "Read again on 7 Dec: PowerPyx's full walkthrough, GAMES.GG's mission-finding guide (updated 23 Nov), dtgre's no-missions guide (fan site, updated 2 Dec) and Beebom on cancelling or restarting a mission. None names a fail for leaving the partner. Asked of the relay (MG17): no player thread found on 7 Dec 2026.",
   "action": null,
   "kind": "open-question",
   "status": "reported",
@@ -44642,11 +44716,11 @@
  },
  {
   "id": "story-structure.missed-story-call",
-  "text": "A story call you miss or turn down is not lost: unanswered conversations stay in the phone's Recents to finish later, and quest givers' jobs still come whatever order you play in.",
-  "detail": "Pressing Circle (B) while the phone rings rejects the call (a held community note). Players also report that ignoring your partner's calls and texts can cost relationship; that is the partner's calls, not story calls. If a call never comes at all, the stuck notes give the steps. Read again on 7 Dec: PowerPyx's full walkthrough, GAMES.GG's mission-finding guide (updated 23 Nov), dtgre's no-missions guide (fan site, updated 2 Dec) and Beebom on cancelling or restarting a mission.",
+  "text": "Missed a story call? Look in the phone's recent calls for an unanswered conversation you can still finish; quest givers' jobs still come whatever order you play in. No guide read says a declined call comes back.",
+  "detail": "dtgre adds that Rockstar has not confirmed missed calls come back after loading an affected save. Players also report that ignoring your partner's calls and texts can cost relationship; that is the partner's calls, not story calls. If a call never comes at all, the stuck notes give the steps. Read again on 7 Dec: PowerPyx's full walkthrough, GAMES.GG's mission-finding guide (updated 23 Nov), dtgre's no-missions guide (fan site, updated 2 Dec) and Beebom on cancelling or restarting a mission.",
   "action": null,
   "kind": "fact",
-  "status": "reported",
+  "status": "anecdotal",
   "spoiler": 0,
   "chapter_from": null,
   "chapter_to": null,
@@ -44709,7 +44783,7 @@
  {
   "id": "story-structure.brian-heder-later",
   "text": "No guide read says what becomes of Brian Heder by the end of the story. Beebom's guide to the story's deaths names him only as present at Swamped in Chapter 1.",
-  "detail": "Read on 7 Dec: Beebom's deaths guide (4 Dec) and FinalBoss's ending and post-game guide (updated 1 Dec); neither says. Asked of the relay (MG18 in missions-2).",
+  "detail": "Read on 7 Dec: Beebom's deaths guide (4 Dec) and FinalBoss's ending and post-game guide (updated 1 Dec); neither says. Asked of the relay (MG18): no player thread found on 7 Dec 2026. The relay set aside results from outside Reddit.",
   "action": null,
   "kind": "open-question",
   "status": "reported",
@@ -45185,7 +45259,7 @@
  },
  {
   "id": "story-structure.ch2-waiting-for-a-call",
-  "text": "Waiting on a call in Chapter 2? Dunk's calls take a few in-game days (other jobs bring them sooner); Jason calls about half a day after Slam Dunk; Vicki calls after Coffee Break; the move to Vice City waits on $15,000.",
+  "text": "To bring the next Chapter 2 call, do other jobs or sleep: Dunk's calls take a few in-game days, Jason calls about half a day after Slam Dunk, Vicki after Coffee Break; the move to Vice City waits on $15,000.",
   "detail": "Moses sends a text and photo for Daily Driver soon after his first job. Take Care of Jason has no marker and finishes by itself after Breakfast Run. If a call never comes, the stuck notes give the steps.",
   "action": "Do the other marked jobs or sleep to pass the time; check the story list on the map for a step with no marker.",
   "kind": "tip",
@@ -45208,7 +45282,11 @@
    "no call after slam dunk",
    "vicki not calling",
    "waiting for a phone call chapter 2",
-   "why is nobody calling me"
+   "why is nobody calling me",
+   "can't get the next mission chapter 2",
+   "story stuck in chapter 2",
+   "nobody is calling me",
+   "how to pass time for a call"
   ],
   "entities": [
    "chapter:chapter-2"
@@ -45286,7 +45364,7 @@
  },
  {
   "id": "story-structure.ch3-waiting-for-a-call",
-  "text": "Waiting on a call in Chapter 3? Many jobs come a day or more later: Raul's text after Meet the Heders and call after Credit Check, Dre'Quan's text a day after Credit Check, Mia's note many days after Mami Knows Best. Sleep or play on.",
+  "text": "To bring the next Chapter 3 call, sleep or play on: Raul texts after Meet the Heders and calls after Credit Check, Dre'Quan texts a day after Credit Check, and Mia's note comes many days after Mami Knows Best.",
   "detail": "Others: Brian gets in touch a day or two after Cal's visit; Dre'Quan calls for Cooties a couple of days after Ride or Die; Lorena's second request comes a few days after the first; Andrea texts after Company Property and the meeting follows a wait; Karim calls for Hidden Charges once Company Property and Cooties are done.",
   "action": "Sleep or do other jobs to pass in-game days; check the story list for a step with no marker.",
   "kind": "tip",
@@ -45309,7 +45387,11 @@
    "mia mission not showing",
    "andrea hasn't texted",
    "nobody calling in vice city",
-   "how long until the next call"
+   "how long until the next call",
+   "story stuck in chapter 3",
+   "can't find the next mission in vice city",
+   "no new calls chapter 3",
+   "how long to wait for a call"
   ],
   "entities": [
    "chapter:chapter-3"
@@ -45422,7 +45504,7 @@
  },
  {
   "id": "story-structure.ch4-waiting-for-a-call",
-  "text": "Waiting on a call in Chapter 4? Valentina calls after Pool Day; Raul a couple of days after Heavy Lifting; after VCIA Takedown a message brings Sunset. The story also pauses until a $75,000 legal fee is paid through BuckMe.",
+  "text": "To bring the next Chapter 4 call, sleep or do other jobs, and pay the $75,000 legal fee through BuckMe. Valentina calls after Pool Day, Raul a couple of days after Heavy Lifting; after VCIA Takedown a message brings Sunset.",
   "detail": "Nate texts Lucia after Amateur Hour and calls about a day later if you do not call back; Andrés calls some time after Making Gainz. Randy's later list cars come once about five are delivered and Chapter 4 has begun.",
   "action": "Sleep or do other jobs to pass the time; check the story list for a step with no marker.",
   "kind": "tip",
@@ -45447,7 +45529,11 @@
    "chapter 4 nothing happening",
    "how do i pay the lawyer",
    "waiting on valentina's call",
-   "no word from nate"
+   "no word from nate",
+   "can't progress chapter 4",
+   "story stuck in chapter 4",
+   "no new calls chapter 4",
+   "pay the lawyer fee"
   ],
   "entities": [
    "chapter:chapter-4"
@@ -45553,7 +45639,7 @@
  },
  {
   "id": "story-structure.mission-keeps-failing",
-  "text": "Failing the same mission again and again? After several fails the fail screen may offer Skip Checkpoint to jump past the section, and the damage assists in the settings can be switched on for that one mission.",
+  "text": "To get past a mission you keep failing, take Skip Checkpoint when the fail screen offers it after several fails, or switch the damage assists on in the settings for that one mission.",
   "detail": null,
   "action": "Retry from the checkpoint a few times; take Skip Checkpoint when it is offered, or turn the assists on, then off again.",
   "kind": "tip",
@@ -45575,7 +45661,12 @@
    "mission too hard any way to skip",
    "can i skip a hard part",
    "make a mission easier",
-   "stuck failing a mission"
+   "stuck failing a mission",
+   "keeps failing the mission",
+   "can't beat this mission",
+   "mission too difficult help",
+   "skip a mission section",
+   "died too many times on a mission"
   ],
   "entities": [
    "system:mission-checkpoints"
@@ -45918,7 +46009,7 @@
  {
   "id": "story-structure.characters-like-real-people",
   "text": "Characters read as real people: Beebom says the livestreamer Camilo looks like the streamer N3on, a link Rockstar has not confirmed; the man behind the viral Florida Joker mugshot is credited among the game's local population.",
-  "detail": "Beebom also points out passers-by who resemble Billie Eilish and Juice WRLD. The National reports the N3on likeness the same way: fans see it, Rockstar has not confirmed it. A real politician's claim about a character met later has its own note. Asked of the relay (MM18).",
+  "detail": "Beebom also points out passers-by who resemble Billie Eilish and Juice WRLD. The National reports the N3on likeness the same way: fans see it, Rockstar has not confirmed it. A real politician's claim about a character met later has its own note. Asked of the relay (MM18): no player thread found on 7 Dec 2026.",
   "action": null,
   "kind": "fact",
   "status": "reported",
@@ -45973,7 +46064,7 @@
  {
   "id": "story-structure.mia-later",
   "text": "PowerPyx follows Mia, Lucia's mother, through her two Chapter 3 missions and the end of that chapter, where she offers Lucia work. No guide read says what becomes of her by the end of the story.",
-  "detail": "A fan wiki, without references, puts her in several endings; it is not cited. Asked of the relay (MM12, missions-3).",
+  "detail": "A fan wiki, without references, puts her in several endings; it is not cited. Asked of the relay (MM12): no player thread found on 7 Dec 2026. The relay set aside results from outside Reddit.",
   "action": null,
   "kind": "open-question",
   "status": "reported",
@@ -46081,7 +46172,7 @@
  {
   "id": "story-structure.dialogue-choices",
   "text": "There is no dialogue wheel. With people in the world you get prompts such as Greet, Taunt, Provoke and Defuse; story decisions come at set points in missions, often on a timer, and letting it run out is a choice too.",
-  "detail": "Guides count 27 to 31 decision points; some only change dialogue. No guide read states outright that story conversations offer no line choices outside them.",
+  "detail": "Guides count 27 to 31 decision points; some only change dialogue. No guide read states outright that story conversations offer no line choices outside them. Asked of the relay (MM4), for players who looked for line choices outside the decision points: no player thread found on 7 Dec 2026.",
   "action": null,
   "kind": "fact",
   "status": "reported",
@@ -46144,7 +46235,7 @@
  {
   "id": "story-structure.opening-to-free-roam",
   "text": "Free roam opens after the second story mission, Jason's first job; the Prologue before it is a tutorial of roughly 30 to 60 minutes by one guide's estimate. No guide read times the whole opening.",
-  "detail": null,
+  "detail": "Players put the whole opening at about 45 minutes to an hour, untimed (community note).",
   "action": null,
   "kind": "fact",
   "status": "confirmed",
@@ -46190,6 +46281,13 @@
     "access": "read",
     "basis": "assertion",
     "note": "Free roam after the second story mission."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1xzwrzm/how_long_until_you_can_free_roam/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "Players put the whole opening at about 45 minutes to an hour."
    }
   ],
   "first_seen": "2026-11-18",
@@ -46200,8 +46298,8 @@
  },
  {
   "id": "story-structure.ch3-heist-retry",
-  "text": "In The Cartel Heist, missing cash is not a fail: the job goes on as an emergency escape. Checkpoints let you retry parts, but once it ends the result is fixed, so guides say to save in Raul's planning room first.",
-  "detail": "The mission fails outright only in the escape. There is no replay afterwards. How the run goes, and what it pays, is argued over between guides.",
+  "text": "To be able to redo The Cartel Heist, make a manual save in Raul's planning room before it: once it ends the result is fixed. Missing cash is not a fail; the job goes on as an emergency escape, and checkpoints retry parts.",
+  "detail": "The mission fails outright only in the escape. There is no replay afterwards. How the run goes, and what it pays, is argued over between guides. One player with every preparation done got the full vault timer back by restarting from the checkpoint (community note); no one says whether cash already picked up survives a restart.",
   "action": "Make a manual save in the planning room before starting, and reload it rather than finishing a run you are unhappy with.",
   "kind": "tip",
   "status": "reported",
@@ -46223,7 +46321,12 @@
    "heist went wrong",
    "retry the cartel heist",
    "missed money in the vault",
-   "save before the heist"
+   "save before the heist",
+   "can't redo the heist",
+   "heist keeps failing",
+   "messed up the heist",
+   "restart the heist from the start",
+   "heist checkpoint"
   ],
   "entities": [
    "mission:the-cartel-heist"
@@ -46242,6 +46345,13 @@
     "access": "read",
     "basis": "assertion",
     "note": "Checkpoints vary through the vault; save and retry advised."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5k69n/cartel_heist_vault_timer_stuck_at_30s38s_how_to/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "A checkpoint restart re-runs the vault with the preparation kept."
    }
   ],
   "first_seen": "2026-11-28",
@@ -46357,7 +46467,8 @@
    "prepare before the heist"
   ],
   "entities": [
-   "mission:the-cartel-heist"
+   "mission:the-cartel-heist",
+   "location:del-rio-boulevard-garage"
   ],
   "sources": [
    {
@@ -46390,8 +46501,8 @@
  },
  {
   "id": "story-structure.mission-door-wont-open",
-  "text": "A mission door that won't open: in Unwanted Attention, Brian's garage stays shut until the disguise registers, so swap the hat and glasses through the wheel; in the Prologue, retry the checkpoint if the guard never opens the cell.",
-  "detail": "Both fixes come from one fan site. For a mission objective that will not move on at all, the stuck notes give the steps.",
+  "text": "If a mission door won't open, retry from the checkpoint. In Unwanted Attention, swap the hat and glasses through the wheel so Brian's garage registers the disguise; in the Prologue, retry if the guard never opens the cell.",
+  "detail": "Both fixes come from one fan site. For a mission objective that will not move on at all, the stuck notes give the steps. One player (19 Nov, PS5) found the hat and glasses change would not register in Unwanted Attention at all, and a checkpoint, a mission restart and a console reboot did not help. Single players in another thread, whose score was not shown and whose link was not re-checked, so a lead: stuck at a coffee-table prompt, freed by reloading the checkpoint; held by an invisible barrier at a storage-container door; trapped in a lift, one freed by saving and reloading.",
   "action": "Retry the checkpoint; if it repeats, restart the mission. Locked doors outside missions open with the Snap Gun.",
   "kind": "bug",
   "status": "anecdotal",
@@ -46411,7 +46522,12 @@
    "garage door stuck",
    "guard won't open the cell",
    "can't get through the door",
-   "interaction prompt missing"
+   "interaction prompt missing",
+   "door won't open in a mission",
+   "stuck at a locked door",
+   "can't open the garage in unwanted attention",
+   "open door prompt not showing",
+   "mission won't progress past a door"
   ],
   "entities": [
    "mission:unwanted-attention",
@@ -46438,6 +46554,20 @@
     "access": "read",
     "basis": "assertion",
     "note": "The 30 Nov update fixed players stuck in stores, garages and lifts, and prompts lost after a switch."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y08mss/game_breaking_bug_unwanted_attention/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "First-hand (19 Nov, PS5, +89): the hat and sunglasses change would not register; nothing fixed it."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA/comments/1y6sks9/the_first_guy_locked_in_bathroom_in_gta6/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "Lead: score not shown, link not re-checked. Players stuck at a prompt, a container door and lifts."
    }
   ],
   "first_seen": "2026-11-20",
@@ -47056,6 +47186,264 @@
    }
   ],
   "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.ch1-length",
+  "text": "Chapter 1 takes about 6 to 10 hours by VICE's estimate, though the writer's own first run of it took about 18. No guide read times its missions one by one.",
+  "detail": "You cannot save inside a mission: quitting one, or closing the game, puts you back to its start. Retry Checkpoint restarts only the current section.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 0,
+  "chapter_from": 1,
+  "chapter_to": 1,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "story",
+   "length"
+  ],
+  "asks": [
+   "how many hours is the first chapter",
+   "is chapter 1 long",
+   "when does the first chapter end",
+   "chapter 1 playtime",
+   "how far am i through chapter 1",
+   "first act length",
+   "hours before chapter 2",
+   "slow start how long"
+  ],
+  "entities": [
+   "chapter:chapter-1"
+  ],
+  "sources": [
+   {
+    "url": "https://www.vice.com/en/article/gta-6-chapter-1-length-missions-missable-content/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "About 6 to 10 hours; the writer's review run took about 18."
+   }
+  ],
+  "first_seen": "2026-11-21",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.ch3-length",
+  "text": "Chapter 3 is one of the longest: VICE puts its main path at about 10 to 15 hours over 26 main missions, more with optional jobs. No guide read times its missions one by one or names the longest.",
+  "detail": "You cannot save inside a mission. Quit Mission, or closing the game, puts you back in free roam and the mission starts over; Retry Checkpoint restarts only the current section, and the fail screen can offer to skip one. No guide read says how often checkpoints fall. Players report hours spent retrying the chapter's heist, not normal mission times (community notes).",
+  "action": null,
+  "kind": "fact",
+  "status": "confirmed",
+  "spoiler": 1,
+  "chapter_from": 3,
+  "chapter_to": 3,
+  "platform": null,
+  "audience": [
+   "casual",
+   "beginner"
+  ],
+  "tags": [
+   "story",
+   "length"
+  ],
+  "asks": [
+   "how many hours is chapter 3",
+   "chapter 3 feels endless",
+   "how long are vice city missions",
+   "is chapter 3 the longest",
+   "can i stop halfway through a mission",
+   "do missions have checkpoints",
+   "how much of chapter 3 is left",
+   "chapter 3 playtime",
+   "long missions save partway",
+   "how long does each mission take"
+  ],
+  "entities": [
+   "chapter:chapter-3"
+  ],
+  "sources": [
+   {
+    "url": "https://www.vice.com/en/article/gta-6-chapter-3-length-missions-missables/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "About 10 to 15 hours on the main path; 26 main missions; one of the longest sections."
+   },
+   {
+    "url": "https://beebom.com/gta-6-cancel-or-restart-mission/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Closing the game mid-mission restarts the mission."
+   }
+  ],
+  "first_seen": "2026-11-19",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.chapter-length-open",
+  "text": "No guide read gives hours for Chapters 2, 4 or 5, or a time for any single mission; only Chapters 1 and 3 have estimates. The whole story runs about 60 to 80 hours by PowerPyx's count.",
+  "detail": "Mission counts per chapter differ between guides (the mission-count note has them). A pre-release leak's chapter hours are not used. Read on 7 Dec: Dexerto's time-to-beat page, GameLeap, VICE's Chapter 1 and 3 pages, KeenGamer's save guide. Asked of the relay (MM20): no player thread with first-hand mission or chapter times, the longest mission or quitting part-way was found on 7 Dec 2026; only hours spent retrying the Chapter 3 heist.",
+  "action": null,
+  "kind": "open-question",
+  "status": "confirmed",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "story",
+   "length"
+  ],
+  "asks": [
+   "how long is chapter 2",
+   "how long is chapter 4",
+   "how many hours per chapter",
+   "longest mission in the game",
+   "average mission length",
+   "how long until the end",
+   "story time per chapter",
+   "is the last chapter short",
+   "mission duration"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/time-to-beat/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "About 80 hours for the story with key side content; nothing per chapter."
+   },
+   {
+    "url": "https://www.gameleap.com/articles/gta-6-how-long-to-beat-story-missions",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Counts per chapter; no hours per chapter or per mission."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/how-to-save-in-gta-6-manual-saves-autosave-and-safehouses/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "No saving during a mission."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "About 60 to 80 hours for the main story."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "About 60 to 80 hours for the main story."
+   }
+  ],
+  "first_seen": "2026-11-11",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.which-is-canon",
+  "text": "No one at Rockstar has named a canon ending, as of 7 December 2026. Rob Nelson has discussed the ending in interviews, the latest on 3 December, without calling any one the true one, and guides say none has been marked.",
+  "detail": "VGC's spoiler interview promises a second part on the endings; it had not appeared by 7 Dec. Three player threads up to 7 Dec split between two endings, each on the poster's own reading, and cite no statement from Rockstar (community note).",
+  "action": null,
+  "kind": "open-question",
+  "status": "reported",
+  "spoiler": 3,
+  "chapter_from": 5,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious"
+  ],
+  "tags": [
+   "endings",
+   "story"
+  ],
+  "asks": [
+   "which ending is the real one",
+   "is there a canon ending",
+   "true ending gta 6",
+   "official ending",
+   "what does rockstar say about the ending",
+   "which ending will the next game follow",
+   "is any ending the right one",
+   "best ending according to the developers",
+   "did rockstar confirm an ending"
+  ],
+  "entities": [
+   "system:endings"
+  ],
+  "sources": [
+   {
+    "url": "https://gamerant.com/gta-6-vi-endings-chapter-5-rockstar-statement-endless-summer/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Nelson discussed the ending on 3 Dec without naming a canon one."
+   },
+   {
+    "url": "https://www.ofzenandcomputing.com/gta-6-endings-explained-does-gta-6-have-multiple-endings/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "No ending has been marked canon."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/features/the-gta-6-spoiler-interview/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Nelson interview; nothing on canon; part 2 on endings promised."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y61ips/ending/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "A player's own reading (26 Nov); cites no statement from Rockstar."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1yd6q1p/canon_ending/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "A player's own reading (5 Dec); cites no statement from Rockstar."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1ycaof6/whats_your_head_cannon_ending/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "A player's own reading (4 Dec); cites no statement from Rockstar."
+   }
+  ],
+  "first_seen": "2026-11-22",
   "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,

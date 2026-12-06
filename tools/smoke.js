@@ -171,6 +171,8 @@ const midCh3 = store.missions(3)[Math.floor(store.missions(3).length / 2)];
 const STATES = [
   { name: 'no position set', setup: () => { profile.reset(); } },
   { name: 'not started', setup: () => { profile.reset(); profile.placeAt({ stage: 'before' }); } },
+  { name: 'no position set, ceiling 0', setup: () => { profile.reset(); profile.set({ ceiling: 0 }); } },
+  { name: 'not started, ceiling 0', setup: () => { profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 }); } },
   { name: 'chapter 1 start, ceiling 0', setup: () => { profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0, horizon: 'chapter' }); } },
   { name: 'chapter 1 start, defaults', setup: () => { profile.reset(); profile.placeAt({ chapter: 1 }); } },
   { name: 'mid chapter 3, xbox', setup: () => { profile.reset(); profile.placeAt({ mission: midCh3 ? midCh3.key : null, chapter: 3 }); profile.set({ platform: 'xbox', lenses: ['completionist'] }); } },
@@ -360,6 +362,52 @@ for (const st of STATES) {
 }
 
 watching = false;
+
+/* ---------- every dispute's corrections page (round eleven) ----------
+ * The route table renders one dispute. A held dispute's report page must not
+ * carry its notes' keys, so every dispute is hunted at every position. */
+(function everyDisputeReport() {
+  const about = routes.find((r) => /^\/about/.test(r.pattern));
+  if (!about) return;
+  for (const st of STATES) {
+    if (st.name === 'finished') continue;
+    st.setup();
+    const hunt = huntSetup(VCA);
+    for (const d of store.disputes()) {
+      calls++;
+      let out;
+      try { out = about.handler({ page: 'corrections' }, { d: d.key }); } catch (err) { fail('threw: /about corrections ?d=' + d.key + ' [' + st.name + ']'); continue; }
+      if (typeof out === 'string') out = { title: '', html: out };
+      huntPage(hunt, out.html, out.title, null, ['corrections']).forEach((f) => {
+        const id = f.kind + '|' + st.name + '|' + f.name + ' (' + f.key + ')';
+        if (!leaks.has(id)) leaks.set(id, []);
+        const list = leaks.get(id);
+        if (list.length < 2) list.push('/about/corrections ?d=' + d.key + (f.kind === 'address' ? ' → ' + f.at.slice(0, 120) : ''));
+      });
+    }
+  }
+})();
+
+/* ---------- readers with no chapter of their own (D-043, round eleven) ----------
+ * A first visit and a reader who has not started have been shown nothing. At
+ * limit 0 they see no graded name from Chapter 1 on, a point of no return
+ * included; at limit 1 the horizon gives them Chapter 1's grade-1 names. */
+(function noChapterReaders() {
+  const chOf = (e) => e.type === 'chapter' ? (e.sub.number || e.chapter) : e.chapter;
+  const graded = store.entities().filter((e) => (e.spoiler || 0) >= 1 && chOf(e) >= 1);
+  const ch1 = graded.filter((e) => e.spoiler === 1 && chOf(e) === 1);
+  const READERS = [['no position set', () => { profile.reset(); }], ['not started', () => { profile.reset(); profile.placeAt({ stage: 'before' }); }]];
+  READERS.forEach(([name, setup]) => {
+    setup(); profile.set({ ceiling: 0 });
+    const open = graded.filter((e) => vis.entity(e).open);
+    if (open.length) fail('limit 0 [' + name + ']: ' + open.length + ' graded name(s) from Chapter 1 on are open: ' + open.slice(0, 5).map((e) => e.key).join(', '));
+    setup(); profile.set({ ceiling: 1 });
+    const shut = ch1.filter((e) => !vis.entity(e).open);
+    if (ch1.length && shut.length === ch1.length) fail('limit 1 [' + name + ']: none of Chapter 1\'s ' + ch1.length + ' grade-1 names is open; the horizon should show them');
+    notes.push('no-chapter reader [' + name + ']: limit 0 holds ' + graded.length + ' graded names from Chapter 1 on; limit 1 opens ' + (ch1.length - shut.length) + ' of ' + ch1.length + ' grade-1 Chapter 1 names' + (shut.length ? ' (held: ' + shut.slice(0, 4).map((e) => e.key).join(', ') + ')' : ''));
+  });
+})();
+
 leaks.forEach((wheres, id) => {
   const [kind, state, name] = id.split('|');
   fail('spoiler leak [' + state + ']: held name "' + name + '" ' + (kind === 'address' ? 'spelled in an address' : 'in page text') + ' at ' + wheres.join('; '));

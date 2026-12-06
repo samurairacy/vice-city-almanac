@@ -275,7 +275,7 @@
   },
   {
     "id": "economy.pocket-cash-cap-20000",
-    "text": "Each protagonist can carry at most $20,000 in pocket cash.",
+    "text": "Each protagonist can carry at most $20,000 in pocket cash, so bank it at an ATM as you near the cap during a robbery spree.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -288,7 +288,9 @@
     ],
     "tags": [
       "cash",
-      "limits"
+      "limits",
+      "money",
+      "robbery"
     ],
     "asks": [
       "max cash you can carry",
@@ -302,10 +304,16 @@
       "carry limit money",
       "cash cap per character",
       "money pickups stop working",
-      "is the cash limit per character"
+      "is the cash limit per character",
+      "pocket money limit",
+      "cash stopped going up during robbery",
+      "how much money can i hold",
+      "money not adding up when robbing"
     ],
     "entities": [
-      "term:pocket-cash"
+      "term:pocket-cash",
+      "system:busted-and-wasted",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -325,10 +333,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Same cap."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -635,7 +649,9 @@
       "buckme limit",
       "raise checking account cap",
       "max cash gta 6",
-      "2 million limit bank"
+      "2 million limit bank",
+      "bank won't take more money",
+      "why is my bank balance stuck"
     ],
     "entities": [
       "system:buckme-checking",
@@ -668,7 +684,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -733,10 +749,36 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Table ties each limit to a savings goal."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/when-do-buckme-limits-increase-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Silver in Coffee Break, Premium at the start of Chapter 4."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-bank-account-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Limits rise with the story."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7fxh5/how_do_i_fix_this/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "The savings limit, not checking, waited for the story."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.checking-limit-trigger",
     "impact": 3
@@ -757,7 +799,10 @@
     "tags": [
       "banking",
       "limits",
-      "savings"
+      "savings",
+      "family-savings",
+      "buckme",
+      "money"
     ],
     "asks": [
       "does saving money increase bank limit",
@@ -770,11 +815,17 @@
       "raise checking limit",
       "family savings rewards",
       "5k savings unlock",
-      "money cap bank"
+      "money cap bank",
+      "checking account limit",
+      "cant hold more money",
+      "raise money cap",
+      "how to increase bank limit",
+      "max money buckme"
     ],
     "entities": [
       "system:buckme-checking",
-      "system:family-savings"
+      "system:family-savings",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -800,10 +851,38 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Limits come from story missions."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Goals raise the limit; the story opens each goal."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y2lqjg/question_about_buckme_family_savings_during/",
+        "stance": "supports",
+        "access": "relay"
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y2rtyx/buckme_limit/",
+        "stance": "supports",
+        "access": "relay"
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6thtt/found_actual_money_glitch/",
+        "stance": "supports",
+        "access": "relay"
+      },
+      {
+        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.checking-limit-trigger",
     "impact": 3
@@ -1159,7 +1238,8 @@
     "entities": [
       "system:buckme-checking",
       "app:rydeme",
-      "app:buckme"
+      "app:buckme",
+      "app:vice-city-real-estate"
     ],
     "sources": [
       {
@@ -1251,7 +1331,9 @@
     ],
     "tags": [
       "banking",
-      "limits"
+      "limits",
+      "buckme",
+      "money"
     ],
     "asks": [
       "money not showing in bank",
@@ -1263,11 +1345,18 @@
       "payout on hold",
       "lost money bank limit",
       "income held",
-      "bank limit reached"
+      "bank limit reached",
+      "pending money",
+      "money not showing up",
+      "earnings held back",
+      "over the limit cash",
+      "money stuck pending",
+      "cash limit reached"
     ],
     "entities": [
       "system:buckme-checking",
-      "term:pending-payment"
+      "term:pending-payment",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -1306,6 +1395,17 @@
         "stance": "mentions",
         "access": "read",
         "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6thtt/found_actual_money_glitch/",
+        "stance": "supports",
+        "access": "relay"
+      },
+      {
+        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
+        "stance": "mentions",
+        "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
@@ -1531,7 +1631,9 @@
     ],
     "tags": [
       "savings",
-      "irreversible"
+      "irreversible",
+      "family-savings",
+      "money"
     ],
     "asks": [
       "can i withdraw from family savings",
@@ -1545,7 +1647,11 @@
       "savings after the ending",
       "lost money in family savings",
       "family savings permanent",
-      "undo savings deposit"
+      "undo savings deposit",
+      "can i use savings to buy things",
+      "spend money from family savings account",
+      "savings account cash out",
+      "is savings money gone"
     ],
     "entities": [
       "system:family-savings"
@@ -1580,10 +1686,21 @@
         "stance": "supports",
         "access": "read",
         "note": "No withdrawal option."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y2lqjg/question_about_buckme_family_savings_during/",
+        "stance": "supports",
+        "access": "relay"
+      },
+      {
+        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -1798,7 +1915,10 @@
       "how much to finish save for the future",
       "2 million quest",
       "quest log savings",
-      "save for future not complete"
+      "save for future not complete",
+      "highest savings goal",
+      "how much can family savings hold",
+      "family savings maximum"
     ],
     "entities": [
       "mission:save-for-the-future",
@@ -1819,7 +1939,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1875,10 +1995,64 @@
         "stance": "contradicts",
         "access": "read",
         "note": "No $10,000 goal listed."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Six goals with a $10,000 step."
+      },
+      {
+        "url": "https://www.theclick.gg/?p=118439",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Six goals with a $10,000 step."
+      },
+      {
+        "url": "https://beebom.com/gta-6-save-for-the-future-mission/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Six goals with a $10,000 step."
+      },
+      {
+        "url": "https://powerupgaming.co.uk/2026/11/22/gta-6-how-to-use-buckme-and-manage-your-money/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Six goals with a $10,000 step."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-family-savings-save-for-the-future-tiers/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Goal table with a $10,000 step."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "$100,000 checking at $10,000 saved."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y96n7l/warning_family_savings_account/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A comment recalls an earlier bonus tied to $10,000, not placed in the ladder."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.savings-goal-ladder",
     "impact": 2
@@ -1933,18 +2107,44 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Includes a $10,000 goal."
+      },
+      {
+        "url": "https://meowdb.com/gta6/buckme",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Five goals, no $10,000 step."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/when-do-buckme-limits-increase-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Next goal $100,000 after the first."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1y2lqjg/question_about_buckme_family_savings_during/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "First-hand: $5,000 in Chapter 1, then a $100,000 goal in Chapter 2."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.savings-goal-ladder",
     "impact": 2
   },
   {
     "id": "economy.savings-goal-interest",
-    "text": "Reaching a Family Savings goal pays interest into savings; the first ($5,000) goal pays $2,000.",
-    "detail": "Search summaries of tier 4 guides add that interest is locked in savings like deposits and may arrive later than the goal tick. Later-goal amounts unknown.",
+    "text": "Reaching a Family Savings goal pays interest into savings: the first ($5,000) goal pays $2,000 and the last ($2,000,000) pays $200,000. No guide read gives the goals in between.",
+    "detail": "NiaDB records a $20,000 interest message and a save that got $100,000, without saying which goals paid them. GAMES.GG, Power Up and Insider Gaming say reaching a goal before the next limit rise raises the next payment. The 30 November update fixed interest that did not arrive. Mythras reports, second-hand, a guide saying savings pay no interest at all.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -1970,7 +2170,9 @@
       "is saving money worth it",
       "why didn't i get my interest",
       "can i withdraw savings interest",
-      "savings milestones rewards"
+      "savings milestones rewards",
+      "how much interest at each goal",
+      "interest for 2 million savings"
     ],
     "entities": [
       "system:family-savings"
@@ -1987,10 +2189,36 @@
         "stance": "supports",
         "access": "read",
         "note": "Reaching the $100,000 goal raises the next interest payment."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The $2,000,000 goal pays $200,000."
+      },
+      {
+        "url": "https://www.theclick.gg/?p=118439",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The $2,000,000 goal pays $200,000."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y96n7l/warning_family_savings_account/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A $100,000 bonus announced when the limit rose to $500,000."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2401,7 +2629,8 @@
       "should i move money to savings early",
       "is saving money in chapter 1 worth it",
       "chapter 1 money tips",
-      "does buckme carry over"
+      "does buckme carry over",
+      "money at the end of chapter one"
     ],
     "entities": [
       "system:buckme-checking",
@@ -2429,7 +2658,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -2642,7 +2871,9 @@
     ],
     "tags": [
       "chapter-transition",
-      "savings"
+      "savings",
+      "money",
+      "family-savings"
     ],
     "asks": [
       "what money carries over to chapter 2",
@@ -2653,11 +2884,19 @@
       "savings goal 5000",
       "is money wiped chapter 2",
       "keep cash between chapters",
-      "family savings carry over"
+      "family savings carry over",
+      "keep money into chapter 2",
+      "how to save money before chapter 1 ends",
+      "family savings chapter 1",
+      "does family savings carry over",
+      "is my saved money safe after chapter 1",
+      "savings kept after chapter change",
+      "does deposited cash transfer to chapter 2"
     ],
     "entities": [
       "system:family-savings",
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -2683,10 +2922,26 @@
         "stance": "supports",
         "access": "read",
         "note": "Notes one creator's $15,000 figure as likely confusion with the checking cap."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y0sv2n/something_you_should_know_about_the_end_of/",
+        "stance": "supports",
+        "access": "relay"
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y24lkd/what_exactly_carries_over_from_chapter_1/",
+        "stance": "supports",
+        "access": "relay"
+      },
+      {
+        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -3073,7 +3328,8 @@
       "wardrobe items kept next chapter"
     ],
     "entities": [
-      "mission:tourist-trap"
+      "mission:tourist-trap",
+      "system:wardrobe"
     ],
     "sources": [
       {
@@ -3673,7 +3929,8 @@
       "buckme fee after death",
       "should i keep cash on me",
       "medical bill how much",
-      "death penalty like gta 5"
+      "death penalty like gta 5",
+      "how much bank money do i lose when i die"
     ],
     "entities": [
       "term:pocket-cash",
@@ -3710,6 +3967,25 @@
         "access": "read",
         "basis": "assertion",
         "note": "Fee measured at several balances; the same for wasted and busted."
+      },
+      {
+        "url": "https://allthings.how/?p=363244",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Fees measured at seven balances."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ycycsm/why_do_i_lose_15000_buckme_every_single_time_i/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "$15,000 a death at a large balance."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-19",
@@ -3720,7 +3996,7 @@
   },
   {
     "id": "economy.deposit-after-every-job",
-    "text": "Bank your cash at an ATM after every job and keep pockets light before risky work.",
+    "text": "Bank your cash at an ATM after every job and keep your pockets light before risky work: banked money is safe from death and arrest, and the BuckMe app cannot bank paper cash for you.",
     "detail": null,
     "kind": "tip",
     "status": "confirmed",
@@ -3730,12 +4006,16 @@
     "platform": null,
     "audience": [
       "beginner",
-      "casual"
+      "casual",
+      "optimiser"
     ],
     "tags": [
       "death",
       "arrest",
-      "banking"
+      "banking",
+      "money",
+      "atm",
+      "busted"
     ],
     "asks": [
       "how to not lose money",
@@ -3747,11 +4027,18 @@
       "best time to bank money",
       "lost all my money after busted",
       "where to put money so i keep it",
-      "carrying too much cash risk"
+      "carrying too much cash risk",
+      "how to protect my cash",
+      "put money in the bank",
+      "how to bank cash",
+      "keep money safe before a robbery",
+      "lose cash if i get busted",
+      "does dying take my money"
     ],
     "entities": [
       "app:buckme",
-      "term:atm"
+      "term:atm",
+      "system:busted-and-wasted"
     ],
     "sources": [
       {
@@ -3771,10 +4058,28 @@
         "stance": "supports",
         "access": "read",
         "note": "ATM deposits reduce risk."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-laundering-explained/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Physical cash must be deposited at an ATM."
+      },
+      {
+        "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -3833,7 +4138,7 @@
   },
   {
     "id": "economy.death-arrest-stash-bags",
-    "text": "Stash bags you are carrying are lost if you die or get busted before selling them.",
+    "text": "Loot in your stash bags is gone if you die or get busted before you sell it.",
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
@@ -3842,12 +4147,15 @@
     "chapter_to": null,
     "platform": null,
     "audience": [
-      "optimiser"
+      "optimiser",
+      "beginner"
     ],
     "tags": [
       "death",
       "arrest",
-      "loot"
+      "loot",
+      "robberies",
+      "illegal-operations"
     ],
     "asks": [
       "lose loot when i die",
@@ -3860,10 +4168,16 @@
       "arrested lost everything",
       "what happens to loot when wasted",
       "carrying loot risk",
-      "should i sell before a mission"
+      "should i sell before a mission",
+      "lost my loot when i died",
+      "do you keep loot after getting arrested",
+      "lose stolen goods on death",
+      "wasted with stolen stuff",
+      "busted lost my bag"
     ],
     "entities": [
-      "gear:stash-bag"
+      "gear:stash-bag",
+      "activity:illegal-operation-raid"
     ],
     "sources": [
       {
@@ -3883,10 +4197,22 @@
         "stance": "supports",
         "access": "read",
         "note": "Bags lost on death."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -3934,51 +4260,6 @@
         "stance": "supports",
         "access": "read",
         "note": "Same warning."
-      }
-    ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
-    "id": "economy.arrest-impounds-vehicle",
-    "text": "Getting busted sends the car you were driving to the impound lot; loot in it can be recovered if you retrieve the car promptly.",
-    "detail": null,
-    "kind": "mechanic",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "chapter_from": 2,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [],
-    "tags": [
-      "arrest",
-      "vehicles"
-    ],
-    "asks": [
-      "where is my car after getting busted",
-      "car impounded after arrest",
-      "get loot back from impounded car",
-      "arrested lost my car",
-      "tow yard after busted",
-      "recover stash after getting caught",
-      "is loot safe in impound",
-      "how fast to get impounded car",
-      "do i lose my ride when arrested",
-      "bags in car after arrest"
-    ],
-    "entities": [
-      "app:scooter-bros",
-      "system:vehicle-impound"
-    ],
-    "sources": [
-      {
-        "url": "https://games.gg/grand-theft-auto-vi/guides/what-happens-when-you-die-or-get-arrested-in-gta-6/",
-        "stance": "supports",
-        "access": "read",
-        "note": "Impound and recovery of stored items."
       }
     ],
     "first_seen": "2026-11-19",
@@ -4137,7 +4418,7 @@
   },
   {
     "id": "economy.store-robberies-pay-little",
-    "text": "Store register hold-ups pay little, a couple of thousand dollars at most, but draw only a light police response.",
+    "text": "Store hold-ups pay little: the register holds a few hundred dollars and, even with the back-room safe, a small store tops out around a couple of thousand. The police response is light.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -4145,10 +4426,13 @@
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
-    "audience": [],
+    "audience": [
+      "optimiser"
+    ],
     "tags": [
       "income",
-      "robbery"
+      "robbery",
+      "money"
     ],
     "asks": [
       "are store robberies worth it",
@@ -4161,7 +4445,12 @@
       "is robbing shops worth the heat",
       "quick money early game",
       "shop robbery cops response",
-      "2000 from robbing a store"
+      "2000 from robbing a store",
+      "how much money from robbing a store",
+      "how much is in the cash register",
+      "shop robbery payout",
+      "robbing stores worth",
+      "small store money"
     ],
     "entities": [
       "activity:store-robbery"
@@ -4184,10 +4473,22 @@
         "stance": "supports",
         "access": "read",
         "note": "Register stick-ups pay little."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
+        "stance": "supports",
+        "access": "read",
+        "note": "Recommends story progress over repeating small robberies."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4249,7 +4550,7 @@
   {
     "id": "economy.illegal-operations",
     "text": "Gang hideouts (Illegal Operations) show as yellow map icons and hold cash and drugs; 39 count toward 100%, plus an Ultimate Edition store.",
-    "detail": null,
+    "detail": "Takes run from a few thousand dollars (the Three Sheets animal operation) to over $30,000 at some Kolt sites (Game Rant). Crystal and cocaine sell for far more than weed (VGC). FandomWire ranks hideouts as the best money, without figures.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -4275,7 +4576,11 @@
       "raid hideouts for money",
       "yellow symbol meaning map",
       "rob gangs for cash early",
-      "stash house locations"
+      "stash house locations",
+      "how much do hideouts pay",
+      "is raiding hideouts worth it",
+      "gang hideout payout",
+      "hideout loot worth"
     ],
     "entities": [
       "activity:illegal-operation-raid"
@@ -4298,10 +4603,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Good early money."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-how-to-make-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Some Kolt hideouts pay over $30,000."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4457,7 +4769,7 @@
   },
   {
     "id": "economy.moses-car-sales",
-    "text": "From Chapter 2, Moses in Port Gellhorn buys untracked stolen cars for roughly $1,000 to $5,000 each.",
+    "text": "From Chapter 2 (the mission Moses), Moses at Watkins Auto Parts in Port Gellhorn buys untracked stolen cars for roughly $1,000 to $5,000 each, and he still buys after the story.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -4466,11 +4778,14 @@
     "chapter_to": null,
     "platform": null,
     "audience": [
-      "optimiser"
+      "optimiser",
+      "casual"
     ],
     "tags": [
       "income",
-      "vehicles"
+      "vehicles",
+      "properties",
+      "fences"
     ],
     "asks": [
       "where to sell stolen cars",
@@ -4482,12 +4797,21 @@
       "best cars to sell to moses",
       "untracked cars where",
       "like gta 5 los santos customs selling",
-      "car flipping money"
+      "car flipping money",
+      "where is moses",
+      "watkins auto parts",
+      "sell cars after story",
+      "sell a stolen car for cash",
+      "where can i sell a hot car",
+      "moses location map"
     ],
     "entities": [
       "activity:moses-car-sales",
       "character:moses",
-      "region:port-gellhorn"
+      "region:port-gellhorn",
+      "location:moses-garage",
+      "mission:moses",
+      "term:fence"
     ],
     "sources": [
       {
@@ -4513,10 +4837,28 @@
         "stance": "supports",
         "access": "read",
         "note": "$1,000+ per car."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Untracked cars only; still there after the story."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Watkins Auto Parts."
+      },
+      {
+        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+        "stance": "mentions",
+        "access": "read",
+        "note": "No tracked cars until Chapter 3; premium for wanted models."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4771,7 +5113,9 @@
     ],
     "tags": [
       "income",
-      "vehicles"
+      "vehicles",
+      "vehicle-theft",
+      "money"
     ],
     "asks": [
       "sell car with tracker",
@@ -4786,7 +5130,10 @@
       "car selling price",
       "make money selling cars",
       "sell any car",
-      "4000 car sale"
+      "4000 car sale",
+      "how much does pay n spray pay for cars",
+      "sell stolen car at spray shop",
+      "price for standard tracker car"
     ],
     "entities": [
       "activity:pay-n-spray-car-sales",
@@ -4805,6 +5152,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Tracked cars sold at Pay 'n' Spray once unlocked."
+      },
+      {
+        "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-18",
@@ -5070,7 +5423,7 @@
   },
   {
     "id": "economy.robbed-stores-restock",
-    "text": "Robbed stores need time to restock, so hitting the same store again soon pays less.",
+    "text": "Robbed stores, smash-and-grab targets included, need time to restock, so robbing the same one again soon pays less.",
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
@@ -5083,7 +5436,9 @@
     ],
     "tags": [
       "income",
-      "robbery"
+      "robbery",
+      "robberies",
+      "respawn"
     ],
     "asks": [
       "robbing same store twice",
@@ -5095,10 +5450,18 @@
       "repeat robbery payout",
       "farm store robberies",
       "store cash reset",
-      "best way to farm robberies"
+      "best way to farm robberies",
+      "store won't let me rob it again",
+      "can you rob the same jewelry store twice",
+      "robbed store gave less money",
+      "how long until a store restocks",
+      "rob same shop again",
+      "store empty after robbery"
     ],
     "entities": [
-      "activity:store-robbery"
+      "activity:store-robbery",
+      "activity:smash-n-grab",
+      "activity:pawn-shops"
     ],
     "sources": [
       {
@@ -5112,10 +5475,28 @@
         "stance": "mentions",
         "access": "read",
         "note": "930.087.001 fixed robbed stores closing too long or not at all."
+      },
+      {
+        "url": "https://allthings.how/?p=369961",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://meowdb.com/gta6/robberies",
+        "stance": "supports",
+        "access": "read",
+        "note": null
+      },
+      {
+        "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
+        "stance": "supports",
+        "access": "read",
+        "note": null
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5515,9 +5896,9 @@
   {
     "id": "economy.post-story-vault-farming",
     "text": "After the story, chaining vault robberies earns roughly $100,000 to $200,000 every five minutes, the best repeatable income.",
-    "detail": null,
+    "detail": "KeenGamer: each run takes only a few minutes. Game Rant suggests car sales and jewellery stores may beat banks late on if you avoid the police. The $250,000 money cheat also unlocks after the story, but it turns off saving and trophies for that session.",
     "kind": "strategy",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 5,
     "chapter_to": null,
@@ -5541,7 +5922,9 @@
       "infinite money legit",
       "endgame grinding",
       "repeat bank vault",
-      "how much do vaults pay"
+      "how much do vaults pay",
+      "best way to make money after the ending",
+      "post story money method"
     ],
     "entities": [
       "activity:large-bank-vaults"
@@ -5552,10 +5935,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Gives the rate and routine."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About $100,000 to $200,000 a run, each only a few minutes."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5602,65 +5992,6 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
-    "id": "economy.treasure-diving-income",
-    "text": "After Island Dreams, Kenton in Key Lento buys sunken treasure from local wrecks for about $200 to $2,600 per haul.",
-    "detail": null,
-    "action": "Sell your treasure to Kenton and spend the money or move it into Family Savings before you start Tourist Trap.",
-    "action_spoiler": 1,
-    "kind": "fact",
-    "status": "reported",
-    "spoiler": 1,
-    "chapter_from": 1,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "completionist"
-    ],
-    "tags": [
-      "income",
-      "diving"
-    ],
-    "asks": [
-      "treasure diving money",
-      "sell sunken treasure",
-      "where to sell treasure",
-      "is diving worth it",
-      "how much does treasure sell for",
-      "diving money per trip",
-      "kenton pays how much",
-      "is underwater treasure good money",
-      "treasure haul value",
-      "sunken loot prices",
-      "make money scuba diving",
-      "shipwreck payout"
-    ],
-    "entities": [
-      "activity:treasure-diving",
-      "character:kenton-rees",
-      "mission:island-dreams",
-      "region:key-lento"
-    ],
-    "sources": [
-      {
-        "url": "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/",
-        "stance": "supports",
-        "access": "read",
-        "note": "Payout range and unlock."
-      },
-      {
-        "url": "https://www.shacknews.com/article/151486/gta6-chapter-1-tips",
-        "stance": "supports",
-        "access": "read",
-        "note": "Advises diving with Jason before Tourist Trap."
-      }
-    ],
-    "first_seen": "2026-11-25",
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": null,
@@ -5876,7 +6207,10 @@
       "money per minute derby",
       "car crash event pay",
       "derby winnings",
-      "ambrosia derby"
+      "ambrosia derby",
+      "what to do in ambrosia",
+      "ambrosia activities",
+      "ambrosia points of interest"
     ],
     "entities": [
       "activity:demolition-derby",
@@ -6371,7 +6705,9 @@
       "is the taxi worth it"
     ],
     "entities": [
-      "app:rydeme"
+      "app:rydeme",
+      "system:fast-travel",
+      "system:paradise-taxi"
     ],
     "sources": [
       {
@@ -6602,8 +6938,8 @@
   },
   {
     "id": "economy.spending-priorities",
-    "text": "Spend first on armour, healing and your main guns, then registration and garages; skip luxury cars, cosmetic car mods and pricey clothes early on.",
-    "detail": null,
+    "text": "Buy first: armour, healing and your main guns (GAMES.GG adds the parachute bag, ammo pack and Laird 350), then registration and garages, cheapest first; keep some cash back, since story steps ask for thousands.",
+    "detail": "Dexerto, PowerPyx, GAMES.GG and Mythras agree on the order. GameTyrant calls Scooter Bros Premium ($12,500, one time) worth buying, in Chapter 3 if money is tight in Chapter 2; VGC calls the mechanic call-out repair worth its price. Red Bull: put into Family Savings only what you will not need for guns, upgrades or missions. What is not worth buying has its own note.",
     "kind": "recommendation",
     "status": "reported",
     "spoiler": 0,
@@ -6628,9 +6964,15 @@
       "beginner shopping list",
       "car mods worth it early",
       "priorities first chapter money",
-      "best use of cash"
+      "best use of cash",
+      "first things to buy",
+      "what should i spend my first money on",
+      "buy order for beginners"
     ],
-    "entities": [],
+    "entities": [
+      "system:vehicle-registration",
+      "app:vice-city-real-estate"
+    ],
     "sources": [
       {
         "url": "https://www.dexerto.com/wikis/gta-6/best-things-to-spend-money-on/",
@@ -6643,10 +6985,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Chapter 2 income already covers any clothes and weapons."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-what-to-buy-best-ways-to-spend-your-money/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Gear that fixes problems first; keep cash back for story steps."
+      },
+      {
+        "url": "https://gamertagmythras.com/blog/gta-6/gta-6-beginners-guide-what-to-do-first",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Savings goal, then weapon mods and guns; no garage yet."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6675,7 +7031,8 @@
       "cheats turn off achievements"
     ],
     "entities": [
-      "system:cheats"
+      "system:cheats",
+      "system:save-game"
     ],
     "sources": [
       {
@@ -6698,61 +7055,9 @@
     "impact": 1
   },
   {
-    "id": "economy.reload-repairs-vehicle",
-    "text": "Making a manual save and reloading repairs your vehicle for free; in Chapter 1 it also puts you back at the house.",
-    "detail": null,
-    "kind": "exploit",
-    "status": "reported",
-    "spoiler": 0,
-    "chapter_from": 1,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "casual",
-      "optimiser"
-    ],
-    "tags": [
-      "vehicles",
-      "saves"
-    ],
-    "asks": [
-      "fix car without pay n spray",
-      "repair car by reloading",
-      "fix smashed car free",
-      "repair trick chapter 1",
-      "save reload back at house",
-      "free repairs early game",
-      "busted car fix no money",
-      "load save to repair",
-      "damaged car reload"
-    ],
-    "entities": [
-      "system:save-game"
-    ],
-    "sources": [
-      {
-        "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
-        "stance": "supports",
-        "access": "read",
-        "note": "States both."
-      },
-      {
-        "url": "https://chatgpt.com/",
-        "stance": "supports",
-        "access": "relay",
-        "note": "Lead from the first research summary."
-      }
-    ],
-    "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
-    "version": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
     "id": "economy.stash-bag-duplication",
     "text": "A stash-bag glitch raises the value of a bag's loot each time you drop it from the Items wheel and pick it back up while crouched and still.",
-    "detail": "Reported to work best with a full bag of narcotics, jewellery or marked bills, sold to Tyrone or Yasmani. Moving the left stick between pick-ups reportedly breaks it. Steps are kept high level on purpose.",
+    "detail": "Reported to work best with a full bag of narcotics, jewellery or marked bills, sold to Tyrone or Yasmani. Moving the left stick between pick-ups reportedly breaks it. After 1.003.000 players' reports conflict: some say it still works, others report failures, a cap near $300,000 and bags that cannot be opened (relayed). Steps are kept high level on purpose.",
     "kind": "exploit",
     "status": "confirmed",
     "spoiler": 0,
@@ -6765,7 +7070,8 @@
     ],
     "tags": [
       "exploit",
-      "money"
+      "money",
+      "stash"
     ],
     "asks": [
       "duplicate loot glitch",
@@ -6778,11 +7084,18 @@
       "glitch stopped working when moving",
       "sell duped loot",
       "how does the dupe work",
-      "loot value going up glitch"
+      "loot value going up glitch",
+      "duplicate cash glitch crouching",
+      "duplicate loot bag",
+      "infinite money crouch glitch",
+      "money glitch still working",
+      "is the dupe patched"
     ],
     "entities": [
       "term:stash-bag-duplication-glitch",
-      "gear:stash-bag"
+      "gear:stash-bag",
+      "gear:duffel-bag",
+      "patch:title-update-930-087-001"
     ],
     "sources": [
       {
@@ -6808,6 +7121,81 @@
         "stance": "supports",
         "access": "read",
         "note": "Author-tested: crouch, drop the bag via the Items wheel, re-pick without moving; value doubles each time."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6thtt/found_actual_money_glitch/",
+        "stance": "supports",
+        "access": "relay"
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y963s2/is_the_money_glitch_patched_or_not_im_not_gonna/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Still working after the 30 Nov patch for one player."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y9lhh6/after_patch_new_easiest_money_glitch_in_gta_6/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "Unchanged after the patch for one player; another hit a cap."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b141d3d-46cc-83ec-af07-ae474fbb3389",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9qim5/gta_money_glitch/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Two commenters, one explicitly updated, say it still works after 30 Nov."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ybilsr/gta_6_infinite_money_glitch_reverseengineered_and/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "tested",
+        "note": "Xbox player tested repeated runs on 2 Dec."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b155b33-b848-83ec-9bdb-456cf9d8e6ed",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/gtaglitches/comments/1ydd1cg/gta_6alright_heres_my_super_optimised_no/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "5 Dec, first-hand with media: a single bag still duplicates up to a limit; mixed bags less reliable."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1598a1-308c-83ec-91c2-2ab80be671a3",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y7cs50/thats_a_lot_of_marked_bills_51_million_in_one_sale/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "A $5.1 million marked-bills sale made with the exploit before the 30 November update."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-27",
@@ -7418,8 +7806,8 @@
   },
   {
     "id": "economy.finale-pays-no-cash",
-    "text": "The last two story missions pay no cash: their rewards are a trophy and the post-story unlocks (100% checklist, cheats). The money you keep is Family Savings; cash and checking held when the finale starts are lost.",
-    "detail": "No guide read lists a cash payout for either of the last two missions, so none depends on your choices. One marketplace article (U4N, 3 Dec) mentions a larger sum after one ending, unconfirmed and not recorded here.",
+    "text": "The last two story missions pay no money: you get a trophy and the post-story unlocks (100% checklist, cheats). What happens to the money you hold at the end is disputed.",
+    "detail": "No guide read lists a cash payout for either of the last two missions, so none depends on your choices. One marketplace article (U4N, 3 Dec) mentions a larger sum after one ending, unconfirmed and not recorded here. What happens to the money you hold is in dispute (see the note on moving money before the finale).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -7764,7 +8152,7 @@
   {
     "id": "economy.fence-rate-table",
     "text": "Where to sell loot: drugs (narcotics) to Tyrone, who pays high; jewelry and marked bills to Yasmani, who pays high; Brian, Donnie and Dunk pay low or very low for everything.",
-    "detail": "Narcotics / jewelry / marked bills: Brian very low / very low / very low; Donnie low / very low / very low; Dunk low / low / very low; Tyrone high / medium / medium; Yasmani medium / high / high. Moses and Randy buy cars only. Tiers run from very low to very high; hover a fence's map icon to see them.",
+    "detail": "Narcotics / jewelry / marked bills: Brian very low / very low / very low; Donnie low / very low / very low; Dunk low / low / very low; Tyrone high / medium / medium; Yasmani medium / high / high. Moses and Randy buy cars only. Tiers run from very low to very high; hover a fence's map icon to see them. Tyrone and Yasmani can go one step higher, and one guide's sale prices are in the note on bag prices.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -7789,7 +8177,10 @@
       "who pays the most for loot",
       "pawn stolen loot where",
       "best buyer for narcotics",
-      "brian or dunk which fence"
+      "brian or dunk which fence",
+      "highest paying fence",
+      "best fence for each loot type",
+      "which fence buys what"
     ],
     "entities": [
       "character:tyrone",
@@ -7837,6 +8228,13 @@
         "stance": "supports",
         "access": "read",
         "note": "Same rates."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-fences-locations-prices/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The same rates by loot type for all seven fences."
       }
     ],
     "first_seen": "2026-11-18",
@@ -7893,72 +8291,6 @@
         "stance": "supports",
         "access": "read",
         "note": "Same."
-      }
-    ],
-    "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
-    "version": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
-    "id": "economy.fence-moses-cars",
-    "text": "Moses, at Watkins Auto Parts in Port Gellhorn, buys untracked stolen cars from the mission Moses in Chapter 2 and is still buying after the story ends.",
-    "detail": null,
-    "kind": "fact",
-    "status": "reported",
-    "spoiler": 1,
-    "chapter_from": 2,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "casual"
-    ],
-    "tags": [
-      "properties",
-      "fences",
-      "vehicles"
-    ],
-    "asks": [
-      "where is moses",
-      "watkins auto parts",
-      "sell cars after story",
-      "sell a stolen car for cash",
-      "where can i sell a hot car",
-      "moses location map",
-      "car buyer port gellhorn",
-      "when does moses unlock",
-      "auto parts store fence",
-      "car fence",
-      "where to get rid of a stolen car",
-      "does moses still buy after the ending",
-      "who buys cars chapter 2"
-    ],
-    "entities": [
-      "character:moses",
-      "location:moses-garage",
-      "mission:moses",
-      "term:fence",
-      "region:port-gellhorn"
-    ],
-    "sources": [
-      {
-        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
-        "stance": "supports",
-        "access": "read",
-        "note": "Untracked cars only; still there after the story."
-      },
-      {
-        "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
-        "stance": "supports",
-        "access": "read",
-        "note": "Watkins Auto Parts."
-      },
-      {
-        "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
-        "stance": "mentions",
-        "access": "read",
-        "note": "No tracked cars until Chapter 3; premium for wanted models."
       }
     ],
     "first_seen": "2026-11-18",
@@ -8171,7 +8503,7 @@
   },
   {
     "id": "economy.kenton-treasure-price",
-    "text": "Kenton, at Island Dreams Boat Charters in Key Lento, pays $200 for each treasure you bring up from his dive sites, plus a bonus for a full set.",
+    "text": "After Island Dreams, Kenton at Island Dreams Boat Charters in Key Lento pays $200 for each treasure from his dive sites, about $200 to $2,600 a haul, plus a bonus for a full set.",
     "detail": "Seven sets, 41 treasures (KeenGamer); five sets count for 100%. The set bonus amount is not given anywhere we read.",
     "kind": "fact",
     "status": "reported",
@@ -8181,12 +8513,15 @@
     "platform": null,
     "audience": [
       "casual",
-      "optimiser"
+      "optimiser",
+      "completionist"
     ],
     "tags": [
       "properties",
       "fences",
-      "money"
+      "money",
+      "income",
+      "diving"
     ],
     "asks": [
       "how much does kenton pay for treasure",
@@ -8197,13 +8532,21 @@
       "diving treasure money",
       "how many treasures",
       "kenton 200 per treasure",
-      "41 treasures"
+      "41 treasures",
+      "treasure diving money",
+      "sell sunken treasure",
+      "where to sell treasure",
+      "is diving worth it",
+      "how much does treasure sell for",
+      "diving money per trip",
+      "kenton pays how much"
     ],
     "entities": [
       "character:kenton-rees",
       "collectible-set:kenton-sets",
       "activity:treasure-diving",
-      "region:key-lento"
+      "region:key-lento",
+      "mission:island-dreams"
     ],
     "sources": [
       {
@@ -8217,6 +8560,18 @@
         "stance": "mentions",
         "access": "read",
         "note": "His shop buys the treasures; no prices."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Payout range and unlock."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151486/gta6-chapter-1-tips",
+        "stance": "supports",
+        "access": "read",
+        "note": "Advises diving with Jason before Tourist Trap."
       }
     ],
     "first_seen": "2026-11-21",
@@ -8446,7 +8801,8 @@
       "is there a stock app on the phone",
       "passive income story mode",
       "stocks removed",
-      "where to put money to grow"
+      "where to put money to grow",
+      "any way to invest"
     ],
     "entities": [
       "system:family-savings",
@@ -8618,6 +8974,13 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.howtovideogame.com/gta-6-marked-bills/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Whole-bag sale prices at several fences; contents not stated."
       }
     ],
     "first_seen": "2026-11-18",
@@ -8654,7 +9017,13 @@
       "gang hideout payout per hour",
       "fastest money method early",
       "make 100k in an hour",
-      "robbery money grind"
+      "robbery money grind",
+      "quickest way to earn cash",
+      "most profitable activity",
+      "make lots of cash in the story",
+      "where the real money is",
+      "earn money fast",
+      "top money maker"
     ],
     "entities": [
       "activity:towable-atm",
@@ -8774,8 +9143,8 @@
   },
   {
     "id": "economy.negative-money",
-    "text": "Being busted or killed costs the cash you carry plus a fee taken from your BuckMe balance; Game Rant gives the release fee as up to $843. No guide read says your money can go below zero, or what a negative balance would block.",
-    "detail": "Read on 7 Dec: Game Rant, GTABase's wanted guide, Red Bull's money guide, KeenGamer's fence guide, Insider Gaming's money guide. Asked of the relay.",
+    "text": "Being busted or killed costs the cash you carry plus a BuckMe fee that grows with your balance, from $25 on a small balance to about $3,700 near $500,000. No guide read says your money can go below zero.",
+    "detail": "AllThingsHow's measured fees: $25 at about $685, $37 at $4,975, $78 at $10,400, $653 at $130,679, $953 at $190,729, $3,564 at $475,300, $3,739 at $498,608; the balance stayed positive each time and cash stops at $0. Game Rant's page on dying or being busted gives up to $843, from a smaller balance. Gfinity says checking is kept with no fee. Read on 7 Dec: Game Rant (two pages), GTABase's wanted guide, Red Bull, KeenGamer, Insider Gaming, AllThingsHow, NiaDB. Asked of the relay.",
     "action": null,
     "kind": "open-question",
     "status": "reported",
@@ -8831,6 +9200,32 @@
         "access": "read",
         "basis": "assertion",
         "note": "Cash carried plus a fee; no negative balance."
+      },
+      {
+        "url": "https://allthings.how/?p=363244",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Measured fees from $25 at about $685 to $3,739 at $498,608; balance stays positive."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-arrested-busted-what-happens/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A small fine, no amount; none in Chapter 1."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ycycsm/why_do_i_lose_15000_buckme_every_single_time_i/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "$15,000 a death at a balance said to be near $1.8 million."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-01",
@@ -8870,9 +9265,18 @@
       "membership benefits",
       "sell cars for more gta plus",
       "bank perks discounts",
-      "cheapest way to buy guns"
+      "cheapest way to buy guns",
+      "discount unlocked by doing something",
+      "money off at the gun shop",
+      "earn a store discount",
+      "cheaper guns after a mission",
+      "shop price reduction"
     ],
-    "entities": [],
+    "entities": [
+      "app:rydeme",
+      "app:vice-city-real-estate",
+      "term:gta-plus"
+    ],
     "sources": [
       {
         "url": "https://www.rockstargames.com/VI/gta-plus",
@@ -9006,7 +9410,7 @@
   {
     "id": "economy.small-theft-pay",
     "text": "Mugging and trunk looting pay little. One guide puts a hold-up at about $10 to $20; trunks turn up cash, guns, drugs or clothes, but no guide read prices them. Red Bull says muggings draw the police for little cash.",
-    "detail": "Trunks open quietly with the Slim Jim, from Chapter 2. No guide read mentions purse snatching. The hold-up figure has its own note. Read on 7 Dec: Red Bull's money guide, Gfinity's robbery guide, Of Zen And Computing's early-money guide, GameWith's robbery guide. Asked of the relay (MM19).",
+    "detail": "Trunks open quietly with the Slim Jim, from Chapter 2. No guide read mentions purse snatching. The hold-up figure has its own note. Read on 7 Dec: Red Bull's money guide, Gfinity's robbery guide, Of Zen And Computing's early-money guide, GameWith's robbery guide. Asked of the relay (MM19): no player thread found on 7 Dec 2026.",
     "action": null,
     "kind": "open-question",
     "status": "reported",
@@ -9069,7 +9473,7 @@
   {
     "id": "economy.stealth-pay",
     "text": "No guide read pays more for staying unseen or skipping the alarm; noise only brings the police sooner. What does cost money: blowing a safe destroys some of its contents, and robbing a store again before it restocks pays less.",
-    "detail": "Cars for Moses pay a condition bonus ($500 on one sample). Whether a perfect run of the Chapter 3 heist pays more is a separate dispute. Read on 7 Dec: Gfinity, AltChar, NeonLightsMedia and Red Bull. Asked of the relay (MM15).",
+    "detail": "Cars for Moses pay a condition bonus ($500 on one sample). Whether a perfect run of the Chapter 3 heist pays more is a separate dispute. Read on 7 Dec: Gfinity, AltChar, NeonLightsMedia and Red Bull. Asked of the relay (MM15): no player thread found on 7 Dec 2026. The differences in heist loot that players report do not separate out being unseen.",
     "action": null,
     "kind": "open-question",
     "status": "reported",
@@ -9139,7 +9543,7 @@
   {
     "id": "economy.reload-farming",
     "text": "Missions cannot be replayed, and no guide read shows a mission's pay repeated by reloading. GTA BOOM says the save-and-reload loot loop at a Hamlet warehouse stopped with the 30 November update; stash-bag duplication still works.",
-    "detail": "The barn near Hamlet whose loot refills after a reload may be the same spot; its own note says its status after the updates is not verified. Asked of the relay (MM14).",
+    "detail": "The barn near Hamlet whose loot refills after a reload may be the same spot; its own note says its status after the updates is not verified. Asked of the relay (MM14): no player thread found on 7 Dec 2026.",
     "action": null,
     "kind": "open-question",
     "status": "confirmed",
@@ -9244,7 +9648,7 @@
   {
     "id": "economy.mugging-pay",
     "text": "Holding up a passer-by at gunpoint pays about $10 to $20, varying with who it is, by one guide (GameWith). No other guide read gives a figure.",
-    "detail": "Muggings also draw the police (Red Bull). For trunks and other small theft, the open question on small theft has what is known.",
+    "detail": "Muggings also draw the police (Red Bull). For trunks and other small theft, the open question on small theft has what is known. Asked of the relay (MM19) for players' own figures: no player thread found on 7 Dec 2026.",
     "action": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -9337,6 +9741,1120 @@
         "claim": "economy.family-savings-is-shared"
       }
     ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.every-way-to-make-money",
+    "text": "Ways to earn: story missions, store hold-ups, gang hideouts, pawn and jewellery stores, Payday Loans, banks and vaults, towable ATMs, stolen cars (Moses, Pay 'n' Spray, Randy), hunting, treasure diving, derbies and Pilot Pete's flights.",
+    "detail": "Typical takes: store tills $200 to $400; hideouts a few thousand to over $30,000; pawn shops $1,000 to $10,000; ATMs $6,000 to $13,000; jewellery stores $10,000 to $25,000; Payday Loans $2,000 to $25,000; small banks $5,000 to $45,000; vaults $65,000 to $205,000; Moses $1,000 to $5,000 a car; Pay 'n' Spray about $4,000 a car; Pilot Pete $10,000 to $20,000 a flight; Demolition Derby $3,800 to $6,300 a win; treasure $200 a piece; robbing criminals caught mid-crime $1,000 to $15,000. Fishing pays nothing, and there are no businesses, property income or stock market. Each method has its own note; the notes by stage say which come first.",
+    "action": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "income",
+      "list"
+    ],
+    "asks": [
+      "all the ways to earn money",
+      "list of money making methods",
+      "side jobs that pay",
+      "what pays money in this game",
+      "every money source",
+      "ways to become rich",
+      "ways to get cash",
+      "money making guide gta 6",
+      "best side hustles",
+      "what can i do for cash",
+      "income sources"
+    ],
+    "entities": [
+      "activity:store-robbery",
+      "activity:illegal-operation-raid",
+      "activity:jewelry-jobs",
+      "activity:payday-loans",
+      "activity:small-bank-jobs",
+      "activity:large-bank-vaults",
+      "activity:towable-atm",
+      "activity:moses-car-sales",
+      "activity:pay-n-spray-car-sales",
+      "activity:randy-wish-list",
+      "activity:hunting",
+      "activity:treasure-diving",
+      "activity:demolition-derby",
+      "activity:pilot-pete-deliveries"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Methods by chapter: cars, jewellery, Pay 'n' Spray, Randy, vaults."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Methods by chapter: stores, hideouts, Moses, derby, hunting, banks, Pilot Pete."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/how-to-make-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Cars, treasure, hideouts, robberies."
+      },
+      {
+        "url": "https://fandomwire.com/best-ways-to-make-money-quickly-in-gta-6-ranked/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hideouts, treasure, cars, banks and high-end stores, ranked without rates."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Derby, Pilot Pete, robbing criminals mid-crime."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.early-game-money",
+    "text": "Early money: in Chapter 1 store stick-ups ($200 to $400 a till) and hideouts pay best, the South Vice-Dale warehouse $12,000 or more; from Chapter 2, untracked cars to Moses pay $1,000 to $5,000 each, a couple of minutes a car.",
+    "detail": "Game Rant's Chapter 1 figures: till $200 to $400, back room $100 to $300, indoor ATM $200 to $500; stores in Hamlet can give over $10,000 in a few minutes. The warehouse: about 13 bags of cocaine and a safe, plus a card worth about $6,000 at a pawn shop (Game Rant, Red Bull); Game Rant says its loot comes back on a reload, which it calls a glitch. KeenGamer's Apollo Aggregates warehouse (about $14,400, sold to Donnie) may be the same place. Red Bull's Chapter 1 list adds Three Sheets Liquor (a vent of about $1,300 to $1,500 and a safe of under $1,000 to over $6,000), the Kingfishers' shacks (near $2,000) and four drug recoveries (about $900 each). Chapter 2 adds Demolition Derby, Jason's hunting for Bret (a boar about $2,500) and gang hideouts, some over $30,000 (Game Rant, Red Bull; the hideout notes rank them). Read the Family Savings notes before grinding in Chapter 1.",
+    "action": null,
+    "kind": "strategy",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "income",
+      "early-game"
+    ],
+    "asks": [
+      "how to make money at the start",
+      "best chapter 1 money method",
+      "chapter 2 money making",
+      "vice-dale warehouse loot",
+      "early cash fast",
+      "no money at the beginning",
+      "need cash fast early on",
+      "money for beginners",
+      "starting out with no money",
+      "first few hours money"
+    ],
+    "entities": [
+      "activity:store-robbery",
+      "activity:illegal-operation-raid",
+      "activity:moses-car-sales",
+      "character:moses"
+    ],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta-6-best-ways-to-make-money-fast-chapter-1/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Till, back room and indoor ATM takes; a South Vice-Dale warehouse worth over $12,000; Hamlet over $10,000 in minutes."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Chapter 1 spots with sums, the warehouse about $13,000 plus a card; Moses in Chapter 2."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-vi-best-ways-to-make-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Moses $1,000 to $5,000 a car, about two minutes before the garage reopens."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Moses $1,000 or more a car for one to two minutes' work."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-how-to-make-money-fast/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Some Chapter 2 gang hideouts pay over $30,000."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.mid-game-money",
+    "text": "Mid-game money: from Chapter 3 jewellery stores pay $10,000 to $25,000 each; after Credit Check small banks pay $5,000 to $45,000 and Payday Loans $2,000 to $25,000; Chapter 4 adds Pilot Pete's flights at $10,000 to $20,000.",
+    "detail": "Also from Chapter 3: Pay 'n' Spray buys cars with standard trackers (about $4,000 or more), Randy buys the cars on his Wish List (his pay scale is disputed, see that note), Tyrone and Yasmani pay the best fence rates, and towable ATMs give $6,000 to $10,000 in marked bills ($10,000 to $13,000 for Yasmani's marked ATMs). Red Bull puts back-door store jobs with the snap gun at $6,000 to $15,000. No guide read gives money per hour for any of these.",
+    "action": null,
+    "kind": "strategy",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "income",
+      "mid-game"
+    ],
+    "asks": [
+      "money making chapter 4",
+      "how to earn in the middle of the story",
+      "best money once credit check is done",
+      "chapter 3 best earner",
+      "best grind in chapter 3",
+      "making money halfway through",
+      "big money mid story",
+      "how to earn more than stores",
+      "money once yasmani shows up"
+    ],
+    "entities": [
+      "activity:jewelry-jobs",
+      "activity:small-bank-jobs",
+      "activity:payday-loans",
+      "activity:pilot-pete-deliveries",
+      "mission:credit-check"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Jewellery stores $10,000 to $25,000 from Chapter 3."
+      },
+      {
+        "url": "https://www.insider-gaming.com/gta-6-money-making/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Jewellery stores $10,000 to $25,000."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Small banks $5,000 to $45,000; Pilot Pete $10,000 to $20,000 in Chapter 4."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Fourteen small banks after Credit Check, $5,000 to $45,000."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Seven Payday Loans after Credit Check, $2,000 to $25,000."
+      },
+      {
+        "url": "https://fandomwire.com/best-ways-to-make-money-quickly-in-gta-6-ranked/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pilot Pete's first drop $12,000, later ones $20,000."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.robberies-compared",
+    "text": "Robberies by take: store tills a few hundred; pawn shops $1,000 to $10,000; ATMs $6,000 to $13,000; jewellery stores $10,000 to $25,000; Payday Loans $2,000 to $25,000; small banks $5,000 to $45,000; vaults $65,000 to $205,000.",
+    "detail": "Unlocks: stores and hideouts from the start; pawn shops in mid Chapter 2; jewellery stores after Boobie Time (Chapter 3); small banks and Payday Loans after Credit Check; ATM and bank cash comes as marked bills; vaults at the end of Chapter 4 (That's Where the Money Is...), with an instant four stars. Stores draw a light police response, jewellery stores more (VGC). Gang hideouts run from a few thousand dollars to over $30,000 (Game Rant). The figures are the map's take; the fence keeps a cut (KeenGamer). No guide read times each type; FandomWire ranks hideouts first, without figures.",
+    "action": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "robbery",
+      "comparison"
+    ],
+    "asks": [
+      "which robbery is best",
+      "robbery payouts compared",
+      "which robbery gives the most money",
+      "bank or jewelry store",
+      "vault or small bank",
+      "store or bank robbery",
+      "most profitable heist type",
+      "best paying hits",
+      "what to rob for the most cash",
+      "robbery tier list",
+      "atm or bank"
+    ],
+    "entities": [
+      "activity:store-robbery",
+      "activity:pawn-shops",
+      "activity:towable-atm",
+      "activity:jewelry-jobs",
+      "activity:payday-loans",
+      "activity:small-bank-jobs",
+      "activity:large-bank-vaults"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Small banks $5,000 to $45,000; vaults $65,000 to $205,000, instant four stars."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Payday Loans $2,000 to $25,000; the fence keeps a cut of the map's take."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-atm-robbery-guide-how-to-make-100k-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Regular ATMs $6,000 to $10,000; Yasmani's marked ATMs $10,000 to $13,000."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Jewellery stores $10,000 to $25,000; vaults about $100,000 to $200,000 a run after the story."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stores a few hundred each; small banks $5,000 to $45,000."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-best-ways-to-make-money-fast-chapter-1/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Tills $200 to $400."
+      },
+      {
+        "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pawn shop map takes from $1,000 to $10,000."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.car-selling-compared",
+    "text": "Selling stolen cars: Moses buys untracked cars from Chapter 2 for $1,000 to $5,000; Pay 'n' Spray buys cars with a standard tracker from Chapter 3 for about $4,000 or more; Randy pays the most per car, for the models on his Wish List.",
+    "detail": "Moses's garage reopens after about two minutes (PowerPyx, KeenGamer); Game Rant says a few in-game hours and VGC until you sleep. Damage lowers the price everywhere. Randy's pay scale is disputed: PowerPyx's walkthrough lists $3,150 to $20,200 for 15 cars (about $196,555 in all before bonuses); other guides say $30,000 or more. Game Rant said on 19 November that Pay 'n' Spray does not buy stolen cars; later guides say it does from Chapter 3.",
+    "action": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "vehicles",
+      "comparison"
+    ],
+    "asks": [
+      "how much do stolen cars sell for",
+      "moses or pay n spray",
+      "best place to sell cars",
+      "car selling money compared",
+      "flip stolen cars",
+      "boost cars for cash",
+      "is stealing cars worth it",
+      "car resale for cash",
+      "vehicle theft income"
+    ],
+    "entities": [
+      "activity:moses-car-sales",
+      "activity:pay-n-spray-car-sales",
+      "activity:randy-wish-list"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-vi-best-ways-to-make-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Moses $1,000 to $5,000 a car."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Moses $1,000 or more; Pay 'n' Spray about $4,000 or more from Chapter 3; Randy the most per car."
+      },
+      {
+        "url": "https://www.insider-gaming.com/gta-6-money-making/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Moses $1,000 or more; Pay 'n' Spray $4,000 or more."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Fifteen paid Wish List cars, $3,150 to $20,200 each before condition bonuses."
+      },
+      {
+        "url": "https://gamerant.com/how-to-sell-vehicles-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Moses pays into BuckMe; says (19 Nov) Pay 'n' Spray does not buy stolen cars."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.fence-highest-rate",
+    "text": "Tyrone and Yasmani can reach a Highest rate: Tyrone after you wreck 16 to 20 Kitty Litter labs and finish his mission Spin on This, Yasmani after his vault tips once Chapter 4 is done.",
+    "detail": "One guide (Game Rant, 5 Dec). A single relayed player report says five of Yasmani's paid requests unlock his top rate; that may be the same step counted differently. No guide gives the Highest rate in dollars.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "fences"
+    ],
+    "asks": [
+      "highest fence rate",
+      "max fence price",
+      "unlock better fence prices",
+      "tyrone best price",
+      "fence gives bad prices",
+      "get top dollar for loot",
+      "fence rating very high",
+      "improve fence payout"
+    ],
+    "entities": [
+      "character:tyrone",
+      "character:yasmani",
+      "activity:take-out-kitty-litter"
+    ],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta-6-max-fence-sell-value/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Highest rate for Tyrone (labs, then Spin on This) and Yasmani (vault tips after Chapter 4)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7q0ck/how_to_upgrade_tyrones_and_yasmanis_sales_rates/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Tyrone's rate rose after 13 labs and a job; Yasmani's after buying tips."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6ozoh/tyrone_highest_pay/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Two players finished the labs without the rise yet."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.fence-bag-sale-prices",
+    "text": "One guide sold the same bags at several fences: narcotics $800 at Donnie and $640 at Brian; jewellery $2,460 at Yasmani, $1,740 at Tyrone and $720 at Dunk; a stash of marked bills $10,800 at Yasmani.",
+    "detail": "Brian paid 80 per cent of Donnie's price both times (a second narcotics bag: $3,400 against $2,720). The guide saw no commission beyond the rate; KeenGamer and VGC say a cut is taken. Bag contents are not stated, so these are not values per item.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "fences",
+      "loot"
+    ],
+    "asks": [
+      "how much is a bag of jewelry worth",
+      "price of a drug bag",
+      "what a stash bag sells for",
+      "fence payout examples",
+      "how much is my loot worth",
+      "jewellery bag value",
+      "drug bag price at fence",
+      "real fence payouts",
+      "worth of a full bag"
+    ],
+    "entities": [
+      "character:donnie",
+      "character:brian-heder",
+      "character:yasmani",
+      "character:tyrone",
+      "character:dunk",
+      "gear:stash-bag"
+    ],
+    "sources": [
+      {
+        "url": "https://www.howtovideogame.com/gta-6-marked-bills/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "testimony",
+        "note": "Like-for-like sales of the same bags at several fences, with the sums."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.partner-fence-sale",
+    "text": "Sending your partner to fence (Fence Goods) saves the drive but pays less than selling the bags yourself; it needs both leads together and the bags in the trunk of your personal car.",
+    "detail": "No guide gives the size of the loss; a relayed player report of a large loss is in the community note. No guide read says Jason and Lucia get different prices. For big hauls, drive the bags over yourself.",
+    "action": null,
+    "kind": "mechanic",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "fences",
+      "partner"
+    ],
+    "asks": [
+      "is fence goods worth it",
+      "partner fence cut",
+      "who should sell the loot",
+      "fence goods option",
+      "let lucia sell the bags",
+      "jason sells loot for me",
+      "send the other character to sell",
+      "partner takes a cut",
+      "fence without driving"
+    ],
+    "entities": [
+      "gear:stash-bag",
+      "term:fence"
+    ],
+    "sources": [
+      {
+        "url": "https://www.vice.com/en/article/what-does-fence-loot-mean-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Convenient, but delivering it yourself generally pays better."
+      },
+      {
+        "url": "https://gta.tech4gamers.com/gta-6/guides/partner-sells-loot/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pays a little lower; both together, bags in the personal car's trunk."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yehgc9/how_to_make_ai_partner_fence_loot/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Repeats the in-game help: a partner selling alone may get less than full value."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.first-million",
+    "text": "No guide read says how long a first million takes. The biggest earners, vaults at $100,000 to $200,000 a run, open at the end of Chapter 4, which is also when checking reaches its $2,000,000 tier.",
+    "detail": "Read on 7 Dec: PowerPyx's and Red Bull's money guides, Game Rant's two money guides, KeenGamer's bank and ATM guides, Dexerto. One page written before launch gave a time built on buying businesses, which the game does not have; set aside. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "millionaire"
+    ],
+    "asks": [
+      "how long to get a million",
+      "fastest way to a million dollars",
+      "become a millionaire",
+      "millionaire fast",
+      "how to get 1 million",
+      "seven figures",
+      "rich fast",
+      "a million in the bank",
+      "when can i have a million"
+    ],
+    "entities": [
+      "activity:large-bank-vaults",
+      "system:buckme-checking"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Vaults about $100,000 to $200,000 a run, every five minutes."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-how-to-make-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Checking caps by chapter: $2,000,000 in Chapter 4."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Vaults open at the end of Chapter 4."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.not-worth-buying",
+    "text": "Not worth it early: luxury cars (stolen ones do the job), paint, rims and other cosmetic car work, pricey clothes, jewellery and tattoos, buying every gun, upgrades on cars you will not keep, and the dearer garages.",
+    "detail": "The dearer garages cost up to $50,000 and still hold one car each. Before spending on a car in Chapter 1, read the Chapter 1 notes. IGGM, which sells GTA 6 cash, cites advice against the $18,805 Elite off-road preset in favour of single upgrades; not used as evidence.",
+    "action": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "money",
+      "spending"
+    ],
+    "asks": [
+      "what not to buy",
+      "waste of cash",
+      "things to avoid spending on",
+      "is it worth buying expensive clothes",
+      "dont buy these things",
+      "money wasters",
+      "regret buying",
+      "skip these purchases",
+      "is tuning worth it",
+      "should i buy expensive cars",
+      "save money tips"
+    ],
+    "entities": [
+      "system:family-savings"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-things-to-spend-money-on/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Delay luxury cars, cosmetic work, expensive clothes, every gun and upgrades on cars you will not keep."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Every garage holds one car, so the dear ones buy nothing extra."
+      },
+      {
+        "url": "https://gamertagmythras.com/blog/gta-6/gta-6-beginners-guide-what-to-do-first",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No garage yet; nothing for the car you will not keep."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-what-to-buy-best-ways-to-spend-your-money/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Warns only against spending every payout at once."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.garages-worth-buying",
+    "text": "Garages are worth buying only for space: each holds one car whatever it costs, so buy the cheapest first (Mitchell Auto Center, $5,000, then Persistence Road, $9,500) and the rest when you need room or the Little Boxes trophy.",
+    "detail": "All eight cost $200,000 at list price, $160,000 with the BuckMe Gold discount (20%). Garages come into play from Chapter 2. A garage cannot be sold again (see that note).",
+    "action": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "garages",
+      "spending"
+    ],
+    "asks": [
+      "are garages a good buy",
+      "which garage to buy first",
+      "do i need more garages",
+      "worth getting a garage",
+      "need a garage",
+      "where to store more cars",
+      "car storage worth it",
+      "should i buy property",
+      "more parking spaces"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Cheapest first; every garage holds one car; the dear ones for space or the trophy."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-things-to-spend-money-on/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Garage space once you have spare cash."
+      },
+      {
+        "url": "https://gamertagmythras.com/blog/gta-6/gta-6-beginners-guide-what-to-do-first",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Not yet in Chapter 1."
+      }
+    ],
+    "first_seen": "2026-12-02",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.cost-of-everything",
+    "text": "No guide read totals the cost of buying everything. Partial sums: all eight garages $200,000 ($160,000 with the Gold discount), the six priced gyms about $3,600, Scooter Bros Premium $12,500; registering a car costs up to $100,000.",
+    "detail": "Read on 7 Dec: GAMES.GG's what-to-buy guide, Dexerto's spending page, KeenGamer's garage guide, The Tab, RankedBoost's customisation guide, AllThingsHow's gun prices. Guns, mods, clothes and tattoos are priced one by one; no page sums them. Filling Family Savings to its top goal takes $2,000,000 more, though that money stays yours. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "completionist"
+    ],
+    "tags": [
+      "money",
+      "spending",
+      "prices"
+    ],
+    "asks": [
+      "how much to buy every garage",
+      "cost of all garages and gyms",
+      "everything costs how much",
+      "total price of all items",
+      "money needed for 100 percent",
+      "buy everything cost",
+      "how much money to own it all",
+      "completionist money needed",
+      "total spend",
+      "price of everything"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Eight garages, $200,000 at list price, $160,000 discounted."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-gym-locations-membership-prices/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Six priced gyms, $250 to $950, about $3,600."
+      },
+      {
+        "url": "https://gametyrant.com/news/is-scooter-bros-premium-worth-buying-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Scooter Bros Premium $12,500, one time."
+      },
+      {
+        "url": "https://thetab.com/2026/11/25/the-25-cheapest-and-25-most-expensive-cars-to-register-as-your-personal-vehicle-in-gta",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Registration up to $100,000 (Truffade Thrax)."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.most-expensive-purchases",
+    "text": "The dearest things to buy: registering the priciest cars (up to $100,000, the Truffade Thrax), the Atlantic Court garage ($50,000), a top car-mod kit ($25,200) and the launchers ($12,000 to $16,000).",
+    "detail": "There is no outright car purchase: you steal a car and pay to register it, and the first registration is free. The dearest gun at Chuck's and Zenon's is the Shrewsbury SM-69 at $1,665 (AllThingsHow); launchers come from the expanded Ammu-Nation stock.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "optimiser"
+    ],
+    "tags": [
+      "money",
+      "prices"
+    ],
+    "asks": [
+      "priciest thing to buy",
+      "dearest registration fee",
+      "biggest purchase in the game",
+      "what costs the most",
+      "most expensive item to buy",
+      "what to buy when rich",
+      "spend a lot of money on",
+      "most expensive car",
+      "dearest thing in the shop",
+      "big ticket items"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://thetab.com/2026/11/25/the-25-cheapest-and-25-most-expensive-cars-to-register-as-your-personal-vehicle-in-gta",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Thrax $100,000, Zorrusso $87,400, Furia $66,250 to register."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Atlantic Court $50,000, the dearest garage."
+      },
+      {
+        "url": "https://rankedboost.com/gta/car-customization/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Street Racing Build Elite on Lucia's Sultan $25,200."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/weapons/launchers/hauners-h-at/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hauners H-AT $16,000."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.family-savings-explained",
+    "text": "Family Savings is one account for both leads: you move money in from checking with Buck Yourself, it can never be taken out, it is never lost to death or arrest, and each goal reached (up to $2,000,000) pays interest and some give a perk.",
+    "detail": "Perks: 20% off RydeMe, 20% off garages, 10% off liveries, tied to the goals and BuckMe tiers (see the perks note). You fill one goal at a time and cannot save past it. Whether the step after $5,000 is $10,000 or $100,000, and whether goals or the story raise your checking limit, are both disputed. Red Bull: put in only what you will not need for guns, upgrades or missions.",
+    "action": null,
+    "kind": "mechanic",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "money",
+      "savings"
+    ],
+    "asks": [
+      "how the savings account works",
+      "family savings explained",
+      "should i save money or spend it",
+      "point of the savings account",
+      "is the savings account worth using",
+      "what do savings goals give",
+      "savings unlocks and perks",
+      "savings account",
+      "money i can't lose",
+      "piggy bank",
+      "how to save money in gta 6"
+    ],
+    "entities": [
+      "system:family-savings",
+      "app:buckme"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Shared account, Buck Yourself transfers, no withdrawal, never lost."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Goals, interest at a goal, one goal at a time, perks by tier."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Deposit only what you will not need."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Goals up to $2,000,000; interest at goals."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.where-money-is-safe",
+    "text": "Where money is safe: Family Savings is never lost; checking loses only a small fee on death or arrest; pocket cash (up to $20,000) and unsold stash bags are lost when you die or are busted.",
+    "detail": "Bags in a car's trunk can be recovered from the impound if you were busted in it (GAMES.GG). Game Rant says there is no release fine in Chapter 1. The chapter notes say what each chapter end takes.",
+    "action": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "money",
+      "death",
+      "arrest",
+      "list"
+    ],
+    "asks": [
+      "safest place for money",
+      "where to keep my cash",
+      "what money can i lose",
+      "protect my money from dying",
+      "keep money from getting lost",
+      "lose cash when killed",
+      "safe from cops",
+      "secure my cash",
+      "where to store money",
+      "bank or pocket"
+    ],
+    "entities": [
+      "system:family-savings",
+      "system:buckme-checking",
+      "term:pocket-cash",
+      "gear:stash-bag"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pocket cash lost on death or arrest; checking and savings kept."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Savings never lost; death takes some checking, less than pocket cash."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-arrested-busted-what-happens/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Small BuckMe fine on release; stash bags confiscated."
+      },
+      {
+        "url": "https://powerupgaming.co.uk/2026/11/22/gta-6-how-to-use-buckme-and-manage-your-money/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pocket cash cap $20,000; bank it."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-do-shared-money-bank-accounts-inventories-work",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Checking kept on death or arrest; no fee mentioned."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }
