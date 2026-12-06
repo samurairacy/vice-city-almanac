@@ -1396,7 +1396,8 @@
     "asks": [
       "decline phone call",
       "ignore incoming call",
-      "stop calls interrupting"
+      "stop calls interrupting",
+      "phone won't stop ringing"
     ],
     "entities": [],
     "sources": [
@@ -3349,10 +3350,24 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y734jb/cartel_heist_perfect_run/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Many failed attempts at the perfect result despite the preparation."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yd0hem/so_did_you_get_the_perfect_run/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Several players retried or restarted for the perfect result."
       }
     ],
     "first_seen": "2026-11-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -11825,10 +11840,17 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3saga/just_a_heads_up_unlike_every_other_gta_game_there/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Finishing the story restores a save from before the finale, whatever the ending."
       }
     ],
-    "first_seen": null,
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -18962,5 +18984,391 @@
     "version": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "community.kyle-last-mission-gone-after-death",
+    "text": "Two players report that dying in Kyle's final mission removed it: on respawn the mission was gone, with no checkpoint or restart offered.",
+    "detail": "Kyle's strand is one of the eight Strangers & Freaks needs. Neither player says whether the mission came back later; the thread raises losing its pay.",
+    "action": "Make a manual save before Kyle's final mission.",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "progress-blocker",
+      "strangers",
+      "missions"
+    ],
+    "asks": [
+      "died in kyle's last mission",
+      "kyle mission disappeared after dying",
+      "no restart after death in kyle's mission",
+      "kyle strand mission gone"
+    ],
+    "entities": [
+      "character:kyle-mckittrick"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y1ui6r/died_during_final_kyle_mission_in_gta_6_and_now/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, and a second player the same (21 Nov, +41)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1cb-c89c-83ec-b33d-568d0a377131",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "community.hidden-charges-items-after-death",
+    "text": "In Hidden Charges, one player lost a briefcase they had collected when the AI partner died, and another could not find the explosive bags after dying; a third kept the bags.",
+    "detail": "Single voices that disagree; whether it depends on the checkpoint is not known.",
+    "action": null,
+    "kind": "bug",
+    "status": "lead",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "missions",
+      "checkpoints"
+    ],
+    "asks": [
+      "lost the briefcase in hidden charges",
+      "bags gone after dying hidden charges",
+      "hidden charges partner died",
+      "items lost on mission restart"
+    ],
+    "entities": [
+      "mission:hidden-charges"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/YouTubeGamerGuides/comments/1y2d3ex/hidden_charges_mission_walkthrough_gta_6_grand/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Three first-hand comments (23 Nov and 1 Dec, +1 each)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1cb-c89c-83ec-b33d-568d0a377131",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.ch4-vault-mission-restart-softlock",
+    "text": "Players report that restarting That's Where the Money Is from a checkpoint or from the start can leave needed characters missing or objectives impossible, so it cannot be finished.",
+    "detail": "Three threads; no game version stated. The mission opens the large bank vaults.",
+    "action": "Make a manual save before starting it. If it breaks, one player got going again by restarting the console.",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "progress-blocker",
+      "softlock",
+      "missions"
+    ],
+    "asks": [
+      "vault mission stuck after restart",
+      "that's where the money is bugged",
+      "character missing after checkpoint restart",
+      "can't finish the chapter 4 vault mission"
+    ],
+    "entities": [
+      "mission:thats-where-the-money-is"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4s6lq/thats_where_the_money_is_bugged/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (24 Nov, +4)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ya3wdt/chapter_4_side_mission_thats_where_the_money_is/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (1 Dec, +4)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1ycj6wx/no_story_spoilers_but_there_are_robbery_spoilers/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, Xbox Series S (4 Dec, +3): restarting the console fixed it."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1cb-c89c-83ec-b33d-568d0a377131",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 3
+  },
+  {
+    "id": "community.capri-arrest-first-visit",
+    "text": "Players report triggering the hidden Capri arrest mission on their first visit to Capri: one with both leads there, arrested as Jason; another alone, before the statue mission.",
+    "detail": "Not known: the earliest chapter, whether Lucia alone can trigger it, and whether it is still open after the story. One popular thread's commenters advise accepting the arrest rather than fleeing.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "hidden",
+      "police",
+      "missions"
+    ],
+    "asks": [
+      "when can i trigger the capri arrest",
+      "capri secret mission first visit",
+      "arrested in capri what happens",
+      "by invitation only how early"
+    ],
+    "entities": [
+      "mission:by-invitation-only",
+      "region:capri"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1hupe/capri_secret_mission_steps_on_how_to_trigger/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, and a second player (20 Nov, +36): both leads present, Jason arrested."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6_playbook/comments/1yaqznz/getting_arrested_in_capri_in_gta_6_skips_the/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A first-hand comment (2 Dec, +16): alone, before the statue mission."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1cb-c89c-83ec-b33d-568d0a377131",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.top-relationship-no-meetup",
+    "text": "One player at the top relationship level still could not arrange a meet-up between the two; replies put it down to story progress, not the relationship.",
+    "detail": null,
+    "action": null,
+    "kind": "fact",
+    "status": "lead",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "relationship",
+      "switching"
+    ],
+    "asks": [
+      "can't make jason and lucia meet up",
+      "meet up not available",
+      "why can't they hang out",
+      "hot together but can't meet"
+    ],
+    "entities": [
+      "system:relationship-status"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5xi24/why_wont_it_let_me_make_them_meet_up/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A first-hand comment (27 Nov, +15)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1cb-c89c-83ec-b33d-568d0a377131",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "community.mission-locked-while-wanted",
+    "text": "Players report that a mission will not start while you are wanted: its marker shows a lock and the contact may be missing. It opens again once the police lose you.",
+    "detail": "Seen on Cal's Chapter 1 mission. One player reports a late-story office mission that could be started while wanted, if nobody saw them go in.",
+    "action": "Lose the police first, then go back to the marker.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "missions",
+      "wanted"
+    ],
+    "asks": [
+      "mission marker has a lock",
+      "can't start mission with cops",
+      "padlock on the mission marker",
+      "contact missing at mission start",
+      "lose the wanted level to start a mission"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0l410/go_see_cal_mission/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, confirmed by the poster; a commenter the same (19-20 Nov)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6_News/comments/1y9fr62/police_will_ignore_npcs_who_randomly_start_fights/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (30 Nov, +94)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y51zm6/gta_vi_wanted_level_reset_exploitkeep_stash_bags/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A single player started a late-story office mission while wanted, unseen going in."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1cb-c89c-83ec-b33d-568d0a377131",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "community.greyed-icon-leads-together",
+    "text": "Players say a greyed-out mission icon while Jason and Lucia are together can mean it cannot be done as a pair: separate them and play the lead it is for.",
+    "detail": "A wanted level shows a lock on the marker instead (community note). Players are not sure a dimmed icon and a lock are the same state.",
+    "action": "Split the two up and switch to the lead the mission is for.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "missions",
+      "map",
+      "switching"
+    ],
+    "asks": [
+      "grey icon when both characters are together",
+      "mission won't trigger with both leads",
+      "separate jason and lucia to start mission",
+      "greyed out marker while together"
+    ],
+    "entities": [
+      "system:character-switching"
+    ],
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yb0bel/opinions_on_the_relationship_mechanics/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A comment (2 Dec, +2); testing not described."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yehcxq/you_dont_have_to_do_solo_missions_solo/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Commenters (6 Dec, +12): some single-lead missions do not trigger with both together."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15b1cb-c89c-83ec-b33d-568d0a377131",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-12-02",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 2
   }
 ]

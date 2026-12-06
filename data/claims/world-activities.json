@@ -1923,7 +1923,8 @@
     "asks": [
       "see all my messages",
       "who is waiting for a reply",
-      "missed texts"
+      "missed texts",
+      "texts i need to answer"
     ],
     "entities": [
       "app:reminders"
@@ -15887,7 +15888,9 @@
     "asks": [
       "which apps do i start with",
       "app missing from phone",
-      "when do apps unlock"
+      "when do apps unlock",
+      "every app on the phone",
+      "how to get new apps"
     ],
     "entities": [
       "app:waink",
@@ -16131,7 +16134,9 @@
     "asks": [
       "messaging app",
       "red dot on phone",
-      "unread messages"
+      "unread messages",
+      "where are my texts",
+      "old text threads"
     ],
     "entities": [
       "app:whatup"
@@ -16176,7 +16181,9 @@
     "asks": [
       "change ringtone",
       "change wallpaper",
-      "phone plugins"
+      "phone plugins",
+      "customise the phone",
+      "phone background"
     ],
     "entities": [
       "app:settings",
@@ -22374,6 +22381,137 @@
       }
     ],
     "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.no-911-or-keypad",
+    "text": "The phone has no keypad: calls go only to names in Contacts, so you cannot dial 911 or call an ambulance yourself. Police come when a witness reports a crime. There is no web browser either.",
+    "detail": "Kotaku's reporter says she rang numbers seen on signs and got 'invalid number'; Output Lag and BoostBase say no number can be typed. A relay question is filed.\nThe Cop Scanner plugin lets you listen to the police, not call them.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "phone",
+      "gta-v-comparison"
+    ],
+    "asks": [
+      "phone the police",
+      "dial a number on the phone",
+      "call an ambulance",
+      "is there a web browser",
+      "internet on the phone"
+    ],
+    "entities": [
+      "app:contacts"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-phone-apps-numbers/",
+        "stance": "supports",
+        "access": "read",
+        "note": "No keypad, no 911, no calling police or an ambulance, no web browser."
+      },
+      {
+        "url": "https://www.boostbasegg.com/gta-6/guides/how-to-call-911",
+        "stance": "supports",
+        "access": "read",
+        "note": "No dial pad and 911 not in Contacts; police come when a crime is reported; the browser is among things gone since GTA V."
+      },
+      {
+        "url": "https://kotaku.com/rockstar-even-gta-6s-universe-phone-numbers-and-qr-codes-2001002067",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Its reporter rang numbers seen in the world and got 'invalid number', without saying how she dialled them."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.billboard-numbers-and-qr",
+    "text": "Phone numbers on billboards and adverts mostly use 555 and come back invalid, Kotaku found, with no hidden message in them. The jokes are on the signs, such as a crude wanted poster in Key Lento and a QR code for a fake hair-loss cure.",
+    "detail": "Most numbers use Miami-Dade or Keys area codes, and caller ID shows Florida.\nThe QR code is on a company booth in a stunt side mission; scanning it shows a seized website and a number to text (Kotaku).",
+    "kind": "easter-egg",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "secrets",
+      "phone"
+    ],
+    "asks": [
+      "call numbers on billboards",
+      "qr code easter egg",
+      "jokes on signs",
+      "billboard hidden messages"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://kotaku.com/rockstar-even-gta-6s-universe-phone-numbers-and-qr-codes-2001002067",
+        "stance": "supports",
+        "access": "read",
+        "note": "Numbers in the world, their area codes and caller ID; the Key Lento poster; a QR code on a booth in a side mission."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.unknown-number-texts",
+    "text": "A text from an unknown or withheld number can be a new contact who has not given a name, sending a job: in Chapter 3 one crew reaches you only this way. Open the thread in your messages; its marker goes on the map.",
+    "detail": "The text goes to whichever lead did the mission before it, so switch and check that phone (How To Video Game).\nIf it never comes: update the game, make sure the mission before it really ended, drive away, then check the messages app and the map.\nNo guide read lists every unknown sender. A relay question is filed.",
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "phone",
+      "missions"
+    ],
+    "asks": [
+      "text from someone not in contacts",
+      "withheld number message",
+      "who is texting me",
+      "mystery sender on my phone"
+    ],
+    "entities": [
+      "app:whatup"
+    ],
+    "sources": [
+      {
+        "url": "https://howtovideogame.com/gta-6-raul-not-calling/",
+        "stance": "supports",
+        "access": "read",
+        "note": "An Unknown call, then Withheld Number texts with a car job, sent to whoever did the mission."
+      }
+    ],
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,

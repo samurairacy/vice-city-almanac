@@ -5078,7 +5078,8 @@
     "asks": [
       "how much money do i have",
       "show my cash",
-      "check bank balance"
+      "check bank balance",
+      "see money in my account"
     ],
     "entities": [
       "control:hud-objective",
@@ -7024,6 +7025,73 @@
       {
         "type": "refines",
         "claim": "settings-controls.default-run-on-l3"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.phone-calls-how",
+    "text": "To call someone, press D-pad Up, open Contacts with X (A), pick the name and call. Answer a ringing phone with D-pad Up, and hold Circle (B) to hang up during a call.",
+    "detail": "A quick tap of Circle (B) while it rings turns the call down without opening the phone (players' reports).\nYour partner is summoned from the Partner Menu (hold D-pad Right), not by a call.\nA missed story call is not lost: check the phone again later.",
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "phone",
+      "controls"
+    ],
+    "asks": [
+      "phone someone from contacts",
+      "pick up a call",
+      "hang up the phone",
+      "end a call early",
+      "how do calls work"
+    ],
+    "entities": [
+      "control:phone",
+      "app:contacts"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-phone-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "D-pad Up answers; holding Circle or B ends a call; X or A opens an app."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Who you can call and for what: Paradise Taxi, Joey, your partner."
+      },
+      {
+        "url": "https://www.ofzenandcomputing.com/how-to-use-the-phone-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "D-pad Up answers, hold Circle or B to hang up; Contacts is the call list."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-phone-apps-numbers/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Calls go only through Contacts: pick a name and call."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.phone-open-and-waink"
       }
     ],
     "dispute": null,
