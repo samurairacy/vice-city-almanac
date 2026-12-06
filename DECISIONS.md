@@ -760,3 +760,72 @@ Gellhorn bowling alley) is the test each ruling was held to: after wave 2 a
 first-time visitor who has set nothing sees the watch, the shotgun and the
 safe with its code on the venue's own page, and the same kind of page exists
 for 104 robbery sites, 196 weapons and variants, and the 90 missions of Chapters 1 to 3.
+
+## D-043 · 2026-12-07 · Wave 3 rulings: two judges' numbers, and what the spoiler limit is for
+
+**Decision.** Twelve sessions reported. Ten patches were checked and applied
+(link audit of wave 2, weapons community layer, vehicles, collectible sets,
+story missions of Chapters 4 and 5, their community layer, robbery stores
+with back-room safes, garages and safehouses and fences, Strangers and Freaks
+of Chapters 1 and 2, a second grade patch), each recorded as a dated run. The
+data went from 2,252 notes to 2,894, from 1,229 entries to 1,316 and from
+1,228 sources to 1,625. The gate passes: build, 5,418 page renders at nine
+reader positions with no held name, the seed bank at 93.8% and 88.1%, the
+packages bank at 85% and 79.1%.
+
+**The judges.** Two sessions each wrote the expected answers for the same 488
+held-out questions, without seeing the other's, and scored the Almanac at each
+question's own reader position.
+
+| | Judge A | Judge B | Target (D-040) |
+| :-- | --: | --: | --: |
+| Main phrasing answered in the top three | 66.1% | 67.0% | 95% |
+| Variants answered in the top three | 58.0% | 62.8% | 85% |
+| Pages that withheld the answer | 105 | 101 | 0 wrongly |
+| Shown ahead of the reader | 0 | 0 | 0 |
+| Answerable at all (answered or partly) | 91.8% | 93.9% | 80% |
+
+The judges gave the same verdict on 85.5% of questions and shared an expected
+note on 90.4%; 73 questions are left to settle between them. The targets are
+**not** met. Nothing is published.
+
+**Options considered for the largest failure.** Readers in the middle of the
+story who chose "no spoilers" scored 32 to 34%, with about 80 pages withheld.
+Their questions are about where they are: a Chapter 1 reader asking how to do
+a Chapter 1 mission was shown nothing, because every mission note is grade 1
+(it names the mission) and the limit of 0 held every grade 1 note, whatever
+its chapter. (a) Regrade mission notes to 0: wrong, since the same note does
+spoil a name for a reader in an earlier chapter. (b) Tell those readers to
+raise their limit: that shows them later chapters' names as well, which is
+what they asked not to see. (c) Make the limit about what is ahead: chosen.
+
+**The ruling.** The spoiler limit governs what is **ahead** of the reader. A
+name or a timing (grade 1) that belongs to the reader's own chapter or an
+earlier one is not held by the limit: the game has shown it, or is showing it
+now. Story events (grade 2) are still held until the story has passed them on
+evidence (the mission behind the reader, or the editor's `spoils_until`), and
+grade 3 until the reader has finished. A thing with no chapter recorded is
+treated as ahead. This narrows D-026 to grades 2 and 3: an optional secret
+from an earlier chapter is still a secret, and should be graded 2. The wording
+of the limit in onboarding and settings has to say this. Measured before
+release: wrongly withheld pages for mid-story readers near 0, shown ahead
+still 0, the leak hunt still clean.
+
+| Area | Ruling |
+| :-- | :-- |
+| Keys | The build now fails a note or dispute key that spells a name the note can be shown before (`tools/key_rule.py`). Thirteen unpublished keys were renamed to pass; none needed a redirect |
+| Page titles | A page title and the search address built from a note pass through the visibility rule; three held names had reached the browser tab that way |
+| Publishers | Game Rant joins Screen Rant and TheGamer at tier 2. Thirteen small sites enter at tier 4, Gamer Tweak among them under one spelling |
+| GTABase | Pin counts on its map layers are recorded as what they are, facts about that map, each on that source alone and said so; no list is copied. The vehicles researcher read single pages by plain request rather than in a browser tab: accepted, because only counts and two facts were taken, and the fact-check samples them |
+| Vice Vinyl | Stays in Stockyard on two tier 2 pages; the link auditor's move to Crosstown, inferred from a mission start nearby, was taken out of its patch. The mission start keeps its Crosstown link |
+| Missables | Pool Day and the free cars are probably not missable (two walkthroughs make them part of the main line). Their rows stay for now with notes that say so; a row is public identity, and removing one waits for the tool that retires it with a redirect |
+| Characters | Three people who give Chapter 4 and 5 missions stay grade 2: the position rule above shows them once their chapter is behind the reader |
+| Disputes | A relayed note placed in an open dispute is marked disputed like its rivals. Disputes opened this wave: Wetman Bay's parent, the Wish List pay scale, the chapter 4 to 5 boundary, two on how the story ends, the last Chapter 1 mission for the house, when garage pick-up opens, wardrobe slots, vehicle slots (two scopes, left open) |
+| Runs | Held-out robbery work is its own run; relay record 17 joins the community run of the same day. A retrieval that failed is recorded as blocked; a page that does not exist is not a source |
+| Wording | Notes are written for readers: "the coverage map", "this agent" and tool names were taken out of note text and source notes. The research brief gains the line that source notes are page text too |
+| Left for the next round | 30 entries whose fields disagree between domain files; one PowerPyx page under two addresses; the PS5 version under two spellings; `[[guide:<key>]]` links in guide prose; symptom tags and "works around" for the Stuck page; price and stat fields for weapons; cash basis on valuables rows; line breaks in long details |
+
+**Consequences.** The visibility rule changes for readers at limit 0 and,
+through linked entries, at limit 1; the smoke test and both judges re-run
+after it. D-040's loop continues: fix by cause, re-judge, and publish only
+when the targets hold twice running.
