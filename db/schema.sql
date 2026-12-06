@@ -345,7 +345,8 @@ INSERT INTO claim_relation_type (code, label, sort_order, note) VALUES
   ('supersedes', 'Supersedes',  1, 'The newer behaviour after a patch or correction'),
   ('refines',    'Refines',     2, 'Adds conditions or numbers to a broader claim'),
   ('duplicates', 'Duplicates',  3, 'Same statement found twice; the target is canonical'),
-  ('depends-on', 'Depends on',  4, 'Only true if the target is true');
+  ('depends-on', 'Depends on',  4, 'Only true if the target is true'),
+  ('works-around', 'Works around', 5, 'A workaround or fix for the problem the target reports');
 
 CREATE TABLE patch_effect_kind (
   code       TEXT PRIMARY KEY CHECK (code NOT GLOB '*[^a-z0-9-]*' AND code <> ''),
@@ -490,6 +491,7 @@ INSERT INTO relation_rule (relation_type, from_type, to_type) VALUES
   ('sold-at',         'item',      'location'),
   ('sold-at',         'vehicle',   'location'),
   ('member-of',       'character', 'faction'),
+  ('member-of',       'collectible-set', 'collectible-set'),
   ('operates-in',     'faction',   'region'),
   ('operates-in',     'faction',   'location');
 

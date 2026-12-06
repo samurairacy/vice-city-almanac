@@ -221,6 +221,8 @@ class Model:
         self.ref_where = defaultdict(set)
         self.versions = {}                   # version key -> dict
         self.version_by_label = {}           # (label, platform or None) -> version key
+        self.version_alias = {}              # (spelling, platform or None) -> (label, platform) it is another spelling of
+        self.guide_links = []                # [[guide:<key>]] links, checked once every guide is read
         self.disputes = {}                   # key -> dict
         self.claims = {}                     # key -> dict
         self.claim_sources = []
@@ -997,7 +999,26 @@ def build_versions(model):
         if pkey not in model.entities:
             continue
         pv = model.patch_versions[pkey]
-        labels = list(pv["labels"]) + [(a, None) for a in pv["aliases"]]
+        def bare(lb):
+            return ".".join(p.lstrip("0") or "0" for p in str(lb).split("."))
+        # "1.003.000" beside the console's "01.003.000": one version, two spellings. The
+        # spelling with the leading zero is the one the console shows, so it is the one kept.
+        own, labels = {}, []
+        for lb, plat in sorted(pv["labels"], key=lambda x: (x[1] or "", -len(str(x[0])), str(x[0]))):
+            k = (bare(lb), plat)
+            if k in own:
+                model.version_alias[(lb, plat)] = own[k]
+            else:
+                own[k] = (lb, plat)
+                labels.append((lb, plat))
+        by_bare = {}
+        for (bl, plat), full in own.items():
+            by_bare.setdefault(bl, full)
+        for a in pv["aliases"]:
+            if bare(a) in by_bare:
+                model.version_alias[(a, None)] = by_bare[bare(a)]
+            else:
+                labels.append((a, None))
         for label, plat in labels:
             if (label, plat) in model.version_by_label:
                 continue
@@ -1005,6 +1026,9 @@ def build_versions(model):
             model.versions[vkey] = {"key": vkey, "label": label, "platform": plat,
                                     "released_on": pv["released_on"], "patch": pkey}
             model.version_by_label[(label, plat)] = vkey
+    for alias, target in model.version_alias.items():
+        if target in model.version_by_label and alias not in model.version_by_label:
+            model.version_by_label[alias] = model.version_by_label[target]
 
 
 def load_claims(model, files):
@@ -1313,7 +1337,8 @@ def curated_header(model, doc, where, fields, kind):
 
 
 def check_inline_links(model, text, where, guide):
-    """[[claim:<key>]], [[entity:<key>]] and [[entity:<key>|label]] in prose must resolve.
+    """[[claim:<key>]], [[entity:<key>]], [[guide:<key>]] (each with an optional |label) in prose
+    must resolve.
     Unresolved is fatal in a published guide and reported in a draft."""
     sec = "Fatal" if guide["state"] == "published" else "Unresolved links in draft guides"
     for m in INLINE_RE.finditer(text):
@@ -1335,8 +1360,11 @@ def check_inline_links(model, text, where, guide):
                 R.add(sec, f"{where}: [[entity:{key}]] " + ("is only a stub" if e else "does not resolve"))
             elif e["spoiler"] > guide["spoiler"]:
                 R.add("Guide links above the spoiler ceiling", f"{where}: [[entity:{key}]] is spoiler {e['spoiler']}, guide ceiling {guide['spoiler']}")
+        elif kind == "guide":
+            # checked in load_guides once every guide file has been read
+            model.guide_links.append((where, key, sec, guide["key"], guide["spoiler"]))
         else:
-            R.add(sec, f"{where}: [[{kind}:…]] is not a link kind (claim or entity)")
+            R.add(sec, f"{where}: [[{kind}:…]] is not a link kind (claim, entity or guide)")
     stray = INLINE_RE.sub("", text)
     if "[[" in stray or "]]" in stray:
         R.add(sec, f"{where}: unbalanced or malformed [[…]] link")
@@ -1402,7 +1430,27 @@ def load_checklists(model):
         model.checklists[row["key"]] = row
 
 
+def check_guide_links(model):
+    """[[guide:<key>]]: the guide must exist. A link to a guide graded above the one that
+    carries it is reported: the page veils it, so the sentence around it should still read."""
+    for where, key, sec, from_key, from_spoiler in model.guide_links:
+        g = model.guides.get(key)
+        if g is None:
+            R.add(sec, f"{where}: [[guide:{key}]] does not resolve")
+        elif key == from_key:
+            R.add(sec, f"{where}: [[guide:{key}]] links the guide to itself")
+        elif g["spoiler"] > from_spoiler:
+            R.add("Guide links above the spoiler ceiling",
+                  f"{where}: [[guide:{key}]] is spoiler {g['spoiler']}, guide ceiling {from_spoiler}")
+
+
 def load_guides(model):
+    model.guide_links = []
+    _load_guides(model)
+    check_guide_links(model)
+
+
+def _load_guides(model):
     for path in sorted((DATA / "guides").glob("*.json")) if (DATA / "guides").exists() else []:
         rel = f"guides/{path.name}"
         doc = read_json(path, f"data/{rel}")
