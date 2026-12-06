@@ -1120,6 +1120,9 @@
       if (c.asks && c.asks.length) {
         var had = new Set(d.w.keys());
         c.asks.forEach(function (a) { field(d, a, ASK_WEIGHT); });
+        // Each ask also as a whole phrasing (ASK_PHRASE, in query()).
+        if (ASK_PHRASE !== 1) d.askSets = c.asks.map(function (a) { return words(a).map(function (x) { return x.s; }); })
+          .filter(function (ws) { return ws.length; });
         d.w.forEach(function (w, s) { if (!had.has(s)) (d.askOnly || (d.askOnly = new Set())).add(s); });
       }
     }
@@ -1763,6 +1766,25 @@
       var asked = !!doc.askOnly && matched.every(function (x) { return doc.askOnly.has(stemOf[x][d]); });
       cov = impTotal ? cov / impTotal : 1;
       var score = sum * (0.15 + 0.85 * cov * cov);
+      // One of the note's asks says what the reader said: that single ask
+      // holds most of the question's weight and the question holds most of
+      // the ask. Words scattered over several asks do not count here.
+      if (doc.askSets && matched.length >= 2) {
+        for (var ai = 0; ai < doc.askSets.length; ai++) {
+          var aw = doc.askSets[ai], aImp = 0, aGot = Object.create(null), aN = 0;
+          for (var at = 0; at < nT; at++) {
+            if (!T[at].cover) continue;
+            var inAsk = false;
+            for (var aa = 0; aa < T[at].alts.length; aa++) {
+              var parts = T[at].alts[aa].s.split(' '), all = true;
+              for (var ap = 0; ap < parts.length; ap++) if (aw.indexOf(parts[ap]) < 0) { all = false; break; }
+              if (all) { inAsk = true; parts.forEach(function (x) { if (!aGot[x]) { aGot[x] = true; aN++; } }); break; }
+            }
+            if (inAsk) aImp += T[at].cover;
+          }
+          if (impTotal && aImp / impTotal >= ASK_FIT_Q && aN / aw.length >= ASK_FIT_A) { score *= ASK_PHRASE; break; }
+        }
+      }
       // Words side by side in the document as in the query.
       for (var pi = 0; pi + 1 < nT; pi++) {
         if (!(best[pi][d] > 0 && best[pi + 1][d] > 0)) continue;
@@ -2163,6 +2185,13 @@
   // A page or checklist holding one of the first CONTAINER_TOP notes ranks
   // at CONTAINER times that note's score (0 turns it off).
   var CONTAINER = 0.9, CONTAINER_TOP = 3;
+  // A note one of whose asks matches the question as a whole phrasing: at
+  // least ASK_FIT_Q of the question's weight is in that one ask, and at
+  // least ASK_FIT_A of the ask's words are in the question. Its score is
+  // multiplied by ASK_PHRASE (1 turns it off). Off: measured in round
+  // seven at x2 and x3, with asks at 2.5 and 1.5, it lowered the hold-out
+  // (main 70.1 to 68.2-69.5) and a fresh list (70.0 to 66.7).
+  var ASK_PHRASE = 1, ASK_FIT_Q = 0.75, ASK_FIT_A = 0.5;
   // An entry asked for by its kind and what it is ("the trophy for 100%
   // completion", "the mission where you rob the bank"): the reader does not
   // know its name, so it is not cut for a name that shares no word with the

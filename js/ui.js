@@ -1385,9 +1385,10 @@
     (e.facts || []).forEach(function (f) {
       var c = f.claim ? claimOf(f.claim) : null;
       var held = c && !visClaim(c, { scope: sid('fact', e.key) }).open;
-      // A currency unit goes before the number ("$250,000"); any other unit after it.
+      // A currency unit goes before the number ("$250,000"); any other unit
+      // after it. A price of nothing reads "Free", not "$0".
       var value = held ? '<span class="muted">Held back (spoiler)</span>'
-        : f.unit === '$' ? esc('$' + fmtNum(f.value))
+        : f.unit === '$' ? (Number(f.value) === 0 ? 'Free' : esc('$' + fmtNum(f.value)))
         : esc(fmtNum(f.value)) + (f.unit ? ' <span class="muted">' + esc(f.unit) + '</span>' : '');
       var mark = c && !held ? '<a class="fact-claim" href="' + esc(href('claim', c.key)) + '" title="' + esc(label('claim_status', c.status)) + '">' +
         statusMark(c.status) + '<span class="sr-only">' + esc(label('claim_status', c.status)) + '</span></a>' : '';

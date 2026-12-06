@@ -170,7 +170,7 @@
       var p = paged(objs, scope, n);
       if (p.shown.length) {
         body = kind === 'claim'
-          ? u.claimList(p.shown, { scope: scope, sort: 'none', compact: true })
+          ? u.claimList(p.shown, { scope: scope, sort: 'none', compact: true, after: hubAfter(scope) })
           : u.entityList(p.shown, { scope: scope });
       }
       body += u.veil(p.held, scope);
@@ -223,6 +223,10 @@
     return '<p class="muted search-hub">' + link(href('entity', e.key, { note: c.key }), esc('On ' + vis().name(e, { scope: scope }) + '’s page')) + '</p>';
   }
 
+  // For ui's card hook (opts.after): it runs only for a card the reader may
+  // see, so a held note never carries the link.
+  function hubAfter(scope) { return function (c) { return onHub(c, scope); }; }
+
   // A page as a result: its title, linking to its address, and how many
   // notes it lists (a count only, so nothing held is named).
   function pageRow(p) {
@@ -244,7 +248,7 @@
     var full = best.h.matched && r.terms.length ? best.h.matched.length === r.terms.length : true;
     var body = '';
     if (best.h.kind === 'claim') {
-      body = u.claimCard(best.obj, { showEntities: true, scope: 'search:best' }) + onHub(best.obj, 'search:best');
+      body = u.claimCard(best.obj, { showEntities: true, scope: 'search:best', after: hubAfter('search:best') });
     } else if (best.h.kind === 'entity') {
       body = u.entityCard(best.obj, { scope: 'search:best' });
       // Notes about this entry that also answer the question, up to three.
@@ -289,13 +293,42 @@
   // nothing open to the reader mentions at all. The page then says nothing
   // documented answers it and drops the "best match" framing; what shares
   // some of the words is still listed below, plainly as near misses.
-  var WEAK_COVER = 0.5;
-  function weakPage(r, shownHits, grouped) {
-    if (grouped || !shownHits.length || (r.terms || []).length < 2) return false;
-    var top = 0;
-    shownHits.forEach(function (x) { if (typeof x.h.cov === 'number' && x.h.cov > top) top = x.h.cov; });
-    return top < WEAK_COVER;
+  // Two more reasons, each tested on the bank (round seven):
+  // the head word, the question's weightiest word, is in none of the first
+  // three results (HEAD_RULE); or the question reads as a problem and none
+  // of the first three is about something going wrong (FAULT_RULE).
+  // Both off, on measurement (round seven, 728 questions): the head rule
+  // made 2 more pages honest and 36 answered pages wrongly say nothing
+  // answers; the fault rule 3 more honest for 7 false on main phrasings and
+  // 3 for 19 on variants ("hang out" reads as a freeze, "can't find" is not
+  // a fault).
+  var WEAK_COVER = 0.5, HEAD_RULE = false, FAULT_RULE = false;
+  var FAULT_TEXT = /\b(won ?t|doesn ?t|didn ?t|can ?t|cannot|not|no longer|never|stuck|bugs?|buggy|broken|glitch\w*|crash\w*|freez\w*|froze|fails?|failed|fix\w*|missing|disappear\w*|vanish\w*|lost|locked|soft ?lock\w*|blocked)\b/;
+  function aboutAFault(x) {
+    if (x.h.kind === 'page') return /^stuck:/.test(x.h.key);
+    var o = x.obj || {};
+    if (x.h.kind === 'claim' && (o.kind === 'bug' || (o.tags || []).some(function (t) { return /^symptom-/.test(t); }))) return true;
+    var text = x.h.kind === 'claim' ? o.text : [o.name, o.title, o.summary].join(' ');
+    return FAULT_TEXT.test(String(text || '').toLowerCase().replace(/['’]/g, ' '));
   }
+  function weakWhy(r, shownHits, grouped) {
+    if (grouped || !shownHits.length) return null;
+    var terms = r.terms || [];
+    var first = shownHits.slice(0, 3);
+    if (terms.length >= 2) {
+      var top = 0;
+      shownHits.forEach(function (x) { if (typeof x.h.cov === 'number' && x.h.cov > top) top = x.h.cov; });
+      if (top < WEAK_COVER) return 'cover';
+      if (HEAD_RULE) {
+        var head = 0;
+        terms.forEach(function (t, i) { if ((t.imp || 0) > (terms[head].imp || 0)) head = i; });
+        if (!first.some(function (x) { return (x.h.matched || []).indexOf(head) >= 0; })) return 'head';
+      }
+    }
+    if (FAULT_RULE && readsAsProblem(r.q) && !first.some(aboutAFault)) return 'fault';
+    return null;
+  }
+  function weakPage(r, shownHits, grouped) { return !!weakWhy(r, shownHits, grouped); }
 
   // Remarks above the results: what was searched for, a corrected spelling,
   // words nothing the reader can open mentions anywhere in the Almanac.
@@ -336,10 +369,12 @@
       return !s.mentions(t.stems).some(function (d) { var v = hitView(d); return v && (v.open || v.partial); });
     }).map(function (t) { return t.word; });
     var anyFull = shownHits.some(function (x) { return (x.h.matched || []).length === terms.length; });
-    if (!grouped && shownHits.length && terms.length > 1 && !anyFull) {
-      var weak = weakPage(r, shownHits, grouped);
+    var why = weakWhy(r, shownHits, grouped);
+    if (why || (!grouped && shownHits.length && terms.length > 1 && !anyFull)) {
       lines.push('<p class="search-note">' + typed(function () {
-        return (weak
+        return (why === 'fault'
+          ? 'Nothing documented yet describes that problem. These notes share some of its words; none is about it going wrong.'
+          : why
           ? 'Nothing documented yet answers all of that. These notes share some of its words; none is a direct answer.'
           : 'No single entry you can see matches every word, so these come closest.') +
           (absent.length ? ' Nothing documented that you can open mentions ' + absent.map(function (w) { return '“' + esc(w) + '”'; }).join(' or ') + '.' : '') +

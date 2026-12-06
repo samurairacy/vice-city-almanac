@@ -399,6 +399,21 @@
     return sv.some(function (x) { return lc(x) === want; });
   }
 
+  // What a place offers, by the first entry of its services list (the data
+  // puts the kind first: clothing, electronics, haircuts, tattoos, train…).
+  // A figure ("1 slot", "membership: $600", "$15,000") is not a kind, and a
+  // place whose own kind already says what it is (a gym, a safehouse, a
+  // garage) has none. The same word then matches through kindMatch, as
+  // search's groups do.
+  var SERVICE_KIND_OF = { shop: 1, service: 1, poi: 1 };
+  function serviceKind(e) {
+    if (!e || !e.sub || !SERVICE_KIND_OF[e.sub.kind]) return null;
+    var sv = e && e.sub && e.sub.services;
+    sv = Array.isArray(sv) ? sv : sv ? [sv] : [];
+    var w = String(sv[0] || '').trim();
+    return w && !/[\d:$]/.test(w) ? lc(w) : null;
+  }
+
   var KIND_TABLE = { location: 'location_kind', activity: 'activity_kind', mission: 'mission_kind', media: 'media_kind' };
 
   // "Gun shops" for location/weapons: search's own word for the group first,
@@ -868,6 +883,14 @@
       if (g.entity_type !== set.type || !k || seen[k] || kinds.get(String(g.kind))) return;
       seen[k] = true; codes.push(String(g.kind));
     });
+    // And what places offer first, where two or more places offer it.
+    if (set.type === 'location') {
+      var firsts = countBy(set.docs, serviceKind);
+      Object.keys(firsts).forEach(function (k) {
+        if (firsts[k] < 2 || seen[k] || kinds.get(k)) return;
+        seen[k] = true; codes.push(k);
+      });
+    }
     if (!codes.length) return null;
     var base = set.docs.filter(function (e) { return passes(e, set.query, set.defs, 'kind'); });
     var options = codes.map(function (k) {
@@ -942,7 +965,8 @@
   // the reader may see it; a held fact never orders a list. Entries without
   // the fact follow, in name order, and the line says how many.
   var FACT_SORTS = {
-    location: [{ key: 'price', label: 'Cheapest first', attr: 'price', dir: 1 }, { key: 'slots', label: 'Most slots', attr: 'slots', dir: -1 }],
+    location: [{ key: 'price', label: 'Cheapest first', attr: 'price', dir: 1 }, { key: 'membership', label: 'Cheapest membership', attr: 'membership', dir: 1 },
+      { key: 'slots', label: 'Most slots', attr: 'slots', dir: -1 }],
     vehicle: [{ key: 'sale', label: 'Best sale value', attr: 'sale_value', dir: -1 }, { key: 'register', label: 'Cheapest to register', attr: 'register_price', dir: 1 }]
   };
   function factSorted(type, list, scope, query, find) {
@@ -968,7 +992,7 @@
       var rows = withV.concat(without).map(function (x) {
         return {
           e: u.entityChip(x.e, { scope: scope }),
-          v: x.v !== null && x.v !== undefined ? esc(money$ ? money(x.v) : fmt(x.v))
+          v: x.v !== null && x.v !== undefined ? (money$ && x.v === 0 ? 'Free' : esc(money$ ? money(x.v) : fmt(x.v)))
             : hasFact(x.e, cur.attr) ? '<span class="muted">Held back at your place in the story</span>' : '<span class="muted">Not recorded</span>'
         };
       });
@@ -1615,10 +1639,28 @@
 
     // Places, by kind, with the same membership rule as Browse and Search.
     var listed = {}, groupsHtml = '', emptyKinds = [];
+    // Shops, services and points of interest split by what each offers first
+    // (serviceKind), each
+    // such group just before the general one; that one keeps what is left.
+    var known = {}, groups = [];
+    PLACE_GROUPS.forEach(function (g) { known[g[0]] = true; });
     PLACE_GROUPS.forEach(function (g) {
+      if (SERVICE_KIND_OF[g[0]]) {
+        // Only kinds Browse offers as a Services filter (two or more places).
+        var subs = {}, firstsAll = countBy(s.entities('location').filter(function (l) { return !l.isStub; }), serviceKind);
+        places.forEach(function (l) { var k = l.sub.kind === g[0] ? serviceKind(l) : null; if (k && !known[k] && firstsAll[k] >= 2) subs[k] = true; });
+        Object.keys(subs).map(function (k) { return [k, kindLabel('location', k), g[0]]; })
+          .sort(function (a, b) { return cmp(lc(a[1]), lc(b[1])); })
+          .forEach(function (x) { known[x[0]] = true; groups.push(x); });
+      }
+      groups.push(g);
+    });
+    groups.forEach(function (g) {
       var members = places.filter(function (l) { return kindMatch(l, g[0]); });
       if (!members.length) { if (PLACE_GROUPS_ALWAYS[g[0]]) emptyKinds.push(g); return; }
       var fresh = members.filter(function (l) { return !listed[l.key]; });
+      // A general group whose places all sit in the groups above is not repeated.
+      if (!fresh.length && SERVICE_KIND_OF[g[0]]) return;
       var again = members.length - fresh.length;
       fresh.forEach(function (l) { listed[l.key] = true; });
       groupsHtml += section(u.sectionHead(g[1], {
@@ -1954,14 +1996,16 @@
 
   // A place's services list carries a few figures as words ("1 slot",
   // "$15,000", "$12,000 with BuckMe Gold", "membership: $600"). Those become
-  // rows of their own; the rest stay a list.
-  // [pattern, label, value, the declared fact that replaces it]
+  // rows of their own; the rest stay a list. A declared fact replaces its row.
+  // [pattern, value, the fact attribute it is, fact only]; the row's label is
+  // the attribute's label in the vocabulary (fact_attribute), never a word of
+  // ours. "Fact only": the words are never shown, as a row or in the list; the
+  // figure shows only as a declared fact (a garage's slots: six garages have
+  // none declared, and nothing makes one up from the words).
   var SERVICE_FIELDS = [
-    // [pattern, value, the fact attribute it is]; the row's label is the
-    // attribute's label in the vocabulary (fact_attribute), never a word of ours.
     [/^\$\s?([\d,]+)$/, function (m) { return money(dollars(m[1])); }, 'price'],
     [/^\$\s?([\d,]+) with BuckMe Gold$/i, function (m) { return money(dollars(m[1])); }, 'price_gold'],
-    [/^(\d+) slots?$/i, function (m) { return m[1]; }, 'slots'],
+    [/^(\d+) slots?$/i, function (m) { return m[1]; }, 'slots', true],
     [/^gold membership:\s*(.+)$/i, function (m) { return cap(m[1]); }, 'membership_gold'],
     [/^membership:\s*(.+)$/i, function (m) { return cap(m[1]); }, 'membership'],
     [/^stock tier:\s*(.+)$/i, function (m) { return cap(m[1]); }, 'stock_tier']
@@ -1990,10 +2034,10 @@
     var rows = [], rest = [];
     sv.forEach(function (x) {
       var hit = null, t = String(x).trim();
-      SERVICE_FIELDS.forEach(function (f) { var m = !hit && f[0].exec(t); if (m) hit = { k: factLabel(f[2]), v: esc(f[1](m)), fact: f[2] }; });
+      SERVICE_FIELDS.forEach(function (f) { var m = !hit && f[0].exec(t); if (m) hit = { k: factLabel(f[2]), v: esc(f[1](m)), fact: f[2], factOnly: !!f[3] }; });
       // The same figure as a declared fact: the fact table shows it (or holds
       // it back), so the words are not shown a second time.
-      if (hit) { if (!hasFact(e, hit.fact)) rows.push(hit); } else if (t) rest.push(cap(t));
+      if (hit) { if (!hit.factOnly && !hasFact(e, hit.fact)) rows.push(hit); } else if (t) rest.push(cap(t));
     });
     return { rows: rows, rest: rest };
   }

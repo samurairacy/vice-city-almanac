@@ -1021,9 +1021,12 @@ function main() {
         times.push(r.ms);
         const c = classify(q, r.hits);
         let pageHtml = null;
-        if ((judging || q.wantsEmpty) && searchRoute) {
+        if ((judging || labelsFile || q.wantsEmpty) && searchRoute) {
           try { pageHtml = String(searchRoute.handler({}, { q: ph.text }).html || ''); } catch (err) { pageHtml = ''; }
         }
+        // Whether the page says plainly that nothing documented answers it
+        // (for counting false "nothing answers" on answered pages).
+        if (pageHtml !== null) c.saysNothing = pageRemarks(pageHtml).some((t) => /nothing documented/i.test(t));
         if (q.wantsEmpty) {
           // The honest answer is "nothing documented yet".
           const said = pageRemarks(pageHtml || '').some((t) => /nothing documented|Nothing you can see mentions|held back by your settings/i.test(t));
@@ -1060,7 +1063,7 @@ function main() {
           id: q.id, persona: q.persona || null, topic: q.topic || null, type: q.type || null,
           position: pos.name, variant: ph.variant, phrasing: ph.text, expect: q.expect || null,
           verdict: q.verdict || undefined, code: q.code || undefined, wantsEmpty: q.wantsEmpty || undefined,
-          outcome: c.outcome, answerRank: c.answerRank, total: c.total, visible: c.visible,
+          outcome: c.outcome, saysNothing: c.saysNothing, answerRank: c.answerRank, total: c.total, visible: c.visible,
           ms: Math.round(r.ms * 100) / 100, search: r.meta, leaks: leak, top: c.rows,
           cause: has('--why') ? (whyMissed(q, ph.text, c.outcome) || undefined) : undefined
         });
