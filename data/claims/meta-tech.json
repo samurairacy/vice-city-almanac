@@ -8941,6 +8941,13 @@
         "access": "read",
         "basis": null,
         "note": "930.087.001 summary: no trophy item."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d977-620c-83ec-a872-b609ca38def1",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s) or searched for them."
       }
     ],
     "first_seen": "2026-11-23",
@@ -9748,6 +9755,56 @@
         "claim": "meta-tech.pre-order-bonus"
       }
     ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.bug-snapmatic-wont-open",
+    "text": "One guide reports Snapmatic that highlights but will not open, a feed that will not scroll, and phones where only BuckMe works. The 30 Nov update fixed all apps showing unavailable; the guide says its notes name neither of the last two.",
+    "detail": "dtgre's steps: install the 30 Nov update (PS5 01.003.000, Xbox 1.0.3.0) or newer, close the game fully and load your save; try selecting the app several times, which it says helped in some cases but is not a sure fix and is not shown to be reliable on PS5; open the app from a notification if there is one; try again in free roam, outside a mission. A feed with no posts is a separate fault: reopen the app after normal play. An app the story has not opened yet stays locked whatever you press; The Click also says some apps stay locked until the story opens them. The all-apps fault and its fix are in the patched phone-fault note. No relay record on disk has a player thread on Snapmatic failing, and none was asked. Checked 7 December.",
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "bug",
+      "phone",
+      "symptom-other"
+    ],
+    "asks": [
+      "snapmatic not working",
+      "snapmatic won't load",
+      "social media app not loading",
+      "snapmatic unavailable",
+      "phone apps only open from notifications",
+      "snapmatic feed stuck"
+    ],
+    "entities": [
+      "app:snapmatic",
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dtgre.com/2026/11/gta-6-phone-apps-not-working-unavailable-fix.html",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read with the fetch tool, 7 Dec 2026. dtgre, 22 Nov, updated 2 Dec: the three symptoms; the 30 Nov notes do not name the BuckMe-only or scrolling faults; the workarounds."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-phone-apps-unavailable/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read with the fetch tool, 7 Dec 2026. The Click, 30 Nov, updated 4 Dec: 930.087.001 repairs every app showing as unavailable (PS5 01.003.000, Xbox 1.0.3.0); check one app's unlock before calling it a fault. It does not name Snapmatic."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }

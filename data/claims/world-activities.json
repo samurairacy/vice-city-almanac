@@ -6134,7 +6134,10 @@
       "gym prices list",
       "how many gyms are there",
       "fitness center locations",
-      "gym like san andreas"
+      "gym like san andreas",
+      "what does the gym do",
+      "gym benefits",
+      "is a gym membership worth it"
     ],
     "entities": [
       "activity:gym-workout",
@@ -18867,7 +18870,10 @@
       "nutrition system",
       "does sleep matter",
       "cardio stat",
-      "hunger tracker"
+      "hunger tracker",
+      "why is my character slow",
+      "character tired all the time",
+      "sprint runs out fast"
     ],
     "entities": [
       "app:fitness",
@@ -25044,6 +25050,13 @@
         "stance": "supports",
         "access": "read",
         "note": "No career, no taxi or delivery job; gig work from contacts."
+      },
+      {
+        "url": "https://fandomwire.com/biggest-gta-6-features-rockstar-quietly-removed-ranked-by-popularity/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No taxi, paramedic or firefighter missions; vigilante missions absent too."
       }
     ],
     "first_seen": "2026-11-21",
@@ -29449,6 +29462,179 @@
       }
     ],
     "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.vigilante-jobs",
+    "text": "FandomWire says GTA VI has none of the classic odd jobs of earlier games: no vigilante, taxi, paramedic or firefighter missions. Ambulances and fire trucks can be driven, but they start no missions.",
+    "detail": "gta6bugs found no taxi, tow truck or paramedic career, says no guide it checked lists firefighter shifts, and lists paid odd jobs instead (crop dusting, flights, hunting, dives); it does not mention vigilante. Neither page says what a police car's computer does. Read on 7 Dec: FandomWire, gta6bugs.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "side-jobs",
+      "police",
+      "activities"
+    ],
+    "asks": [
+      "are there vigilante missions",
+      "police car side missions",
+      "can i be a cop",
+      "crime fighting side job",
+      "vigilante side activity",
+      "kill criminals for money",
+      "vigilante like vice city",
+      "cop side jobs"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://fandomwire.com/biggest-gta-6-features-rockstar-quietly-removed-ranked-by-popularity/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Vigilante, taxi, paramedic and firefighter missions all absent; emergency vehicles start no missions."
+      },
+      {
+        "url": "https://gta6bugs.com/guides/can-you-get-a-job-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No taxi, tow or paramedic career found; no firefighter shifts in the guides it checked; vigilante not mentioned."
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.collectibles-by-boat-or-air",
+    "text": "Collectibles PowerPyx says to reach by boat or aircraft: underwater discoveries (a boat; scuba gear is best), Kenton's dive sites (a boat, scuba gear and metal detector), and the Under the Bridges and knife-flight stunts.",
+    "detail": "Underwater discoveries: PowerPyx says to drive a boat to each and dive; scuba gear, found on the back of some boats, is best for enough oxygen. The metal detector, which also finds doubloons on the seabed, comes after Kenton's first job in Chapter 1. Kenton's sets: take a boat, put on scuba gear, dive and use the metal detector from the item wheel. His sites are marked in stages as the story goes on (the story-gated note). Under the Bridges: a plane or helicopter, in the air; driving a seaplane under a bridge, or touching the water, does not count. PowerPyx favours the Lapwing Mallard, the smallest plane, and night, 10 PM to 5 AM, when traffic on road bridges seems lighter. Knife flights: any plane, flown on its side between two tall buildings; PowerPyx says all 40 are in Vice City, though its list files the last nine under Vice Beach. Base jumps were not checked for this note.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "collectibles",
+      "diving",
+      "stunts"
+    ],
+    "asks": [
+      "collectibles reached by boat",
+      "underwater collectibles need scuba",
+      "which collectibles need flying",
+      "boat for underwater discoveries",
+      "plane for under the bridges",
+      "metal detector for dive sites",
+      "diving gear for collectibles"
+    ],
+    "entities": [
+      "activity:underwater-discoveries",
+      "collectible-set:kenton-sets",
+      "gear:scuba-gear",
+      "gear:metal-detector",
+      "activity:under-the-bridges",
+      "activity:knife-flights",
+      "character:kenton-rees"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read with the fetch tool, 7 Dec 2026. PowerPyx: drive a boat to each discovery and dive; scuba gear, on the back of some boats, is best for oxygen; the metal detector, which finds seabed doubloons, comes after Kenton's first job in Chapter 1."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read with the fetch tool, 7 Dec 2026. PowerPyx: drive to the site with a boat, put on scuba gear, dive, use the metal detector from the item wheel; sites marked after Kenton's first job and more as the story goes on."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read with the fetch tool, 7 Dec 2026. PowerPyx: a plane or helicopter, airborne; the Lapwing Mallard; 10 PM to 5 AM for road bridges."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-knife-flight-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read with the fetch tool, 7 Dec 2026. PowerPyx: any plane, flown on its side; all 40 in Vice City by its own account, the last nine filed under Vice Beach."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.contact-missing-from-phone",
+    "text": "Contact missing from the phone? One guide says who is listed can depend on story point and on which lead you play: check the other lead's phone and unread WhatUp messages. No player report of contacts vanishing as a fault was found.",
+    "detail": "The Click: the Progress menu's ten contacts and the phone's directory, which also holds businesses, are separate lists, so a name in one need not be in the other. It says some belong to one lead only, and that availability can change with story position. Asked of the relay on 7 December (record 32, P4): no player thread found on a contact vanishing, after a story point or as a bug. Whether a contact can vanish by a fault is open.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "phone",
+      "open-question"
+    ],
+    "asks": [
+      "contact gone from phone",
+      "phone contacts missing",
+      "contacts list missing someone",
+      "contact vanished",
+      "contact no longer in my phone",
+      "jason's contacts vs lucia's"
+    ],
+    "entities": [
+      "app:contacts",
+      "app:whatup"
+    ],
+    "sources": [
+      {
+        "url": "https://www.theclick.gg/?p=120925",
+        "stance": "supports",
+        "access": "read",
+        "note": "Read with the fetch tool, 7 Dec 2026. The Click, 20 Nov, updated 24 Nov: the Progress list of ten and the phone directory are separate lists; availability depends on story position and the lead you play; some contacts are character-specific; for a missing one, check the other lead's directory and unread WhatUp messages."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d977-620c-83ec-a872-b609ca38def1",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Relay record 32, P4, 7 Dec 2026: no thread found on a contact vanishing from the phone, after a story point or as a bug."
+      }
+    ],
+    "first_seen": "2026-11-20",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
