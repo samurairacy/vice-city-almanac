@@ -1940,3 +1940,51 @@ ruling on each:
   rename tool handles dispute keys.
 - Two notes regraded to Chapter 4 (missable unique variants; robberies
   compared) are to be split so early readers keep the early part.
+
+## D-059 · 2026-12-07 · A chapter number ahead of the reader is not printed; what else the spoiler round settled
+
+**The rule.** At the strictest setting, a chapter number later than the
+reader's own is not printed anywhere on a page (note text, source
+remarks, history, chips, stand-ins, entry cards): it reads "a later
+chapter". At the middle setting the same holds for numbers past the
+reader's horizon. Options were an editorial pass over every remark and
+history line, or one rule in the visibility code; the rule was chosen
+because the same fault sat in hundreds of places no editor would reach
+(746 pages change at the strictest setting). Names and events, which a
+number rule cannot see, went to an editor: 21 source remarks and 33
+check notes reworded. Measured before adoption: no later number left on
+any note page; question-bank figures unchanged; 7 of 251 top-three
+answers reworded, none made useless.
+
+**A false match found in the browser, before commit.** The first version
+read ", and five more" after "Chapter 1" as a second chapter and garbled
+six sentences. Fixed by reading a list only after the plural, and never
+past a comma into a new clause; six false matches to none. The lesson
+is the standing one: a rule that rewrites text is looked at on a page,
+not only counted.
+
+**Rulings given to the agents this round.**
+
+- The middle setting does not open the next chapter's mission names:
+  the blueprint grades them 2, and the judges' reading is not the
+  contract. 35 entries the judges counted as withheld wrongly stay held.
+- The number of chapters is not ahead of anyone: the position picker
+  lists them. What a later chapter contains or how it ends is.
+- Navigation (chapter tabs, the picker, per-chapter filter counts) is
+  left as it is.
+- The fixtures file (`tools/expect-absent.json`) is plain text. The
+  repository already holds every held fact in the clear.
+- A source's own title is not rewritten in data, but it passes through
+  the same redaction as note text; where that would change it, the page
+  prints the publisher and kind with a short reason, and keeps the link.
+  With the spoiler engineer; not yet built.
+- A note on when chapter trophies arrive no longer singles out the
+  chapter that differs.
+
+**A commit that failed the gate.** 2021bc7 was committed on a gate whose
+smoke test had failed: the command tested the exit code of the search
+through the gate's output, not of the gate. Three fixtures expected a
+later chapter number to be visible to a finished reader, and the
+rewording in the same commit had removed it altogether; no leak. Fixed
+in 303350c, on which the gate passes. Nothing was pushed. From here the
+gate's own exit code is read before any commit, in a separate step.
