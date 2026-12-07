@@ -169,8 +169,8 @@
   },
   {
     "id": "world-activities.five-counties",
-    "text": "The map divides Leonida into five counties: Mariana (south), Vice-Dale (south-east), Kelly (north-west), Leonard (north-east) and Lummox (north).",
-    "detail": "Progress menus (stunt jumps, basketball hoops, bars) break their counts down by these five counties, so it is the most useful geography for completion tracking.",
+    "text": "The map divides Leonida into five counties: Vice-Dale, home to Vice City, plus Mariana in the south, Kelly in the north-west, Leonard in the north-east and Lummox in the north.",
+    "detail": "The compass points are PowerPyx's. It gives none for Vice-Dale, which GameLeap puts in the south-east; GameLeap also calls Kelly west rather than north-west. The Progress menu tracks some sets by region: basketball hoops (PowerPyx's hoop guide, which splits its count across these five) and stunt jumps (GameLeap).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -228,7 +228,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2445,7 +2445,7 @@
   },
   {
     "id": "world-activities.rydeme-unlock-chapter-1",
-    "text": "RydeMe unlocks in Chapter 1, shortly after the Buck Me mission.",
+    "text": "RydeMe unlocks in Chapter 1, after the Buck Me mission.",
     "detail": "Settles with a first-hand report or a tier 2 guide naming the unlocking mission.",
     "kind": "fact",
     "status": "disputed",
@@ -2483,7 +2483,7 @@
       }
     ],
     "first_seen": "2026-10-09",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.rydeme-unlock-chapter",
     "impact": 1
@@ -4067,7 +4067,7 @@
   },
   {
     "id": "world-activities.night-only-animals",
-    "text": "Some animals, such as the raccoon and opossum in Bret's decks, appear only at night.",
+    "text": "Two animals in Bret's decks, the albino raccoon and the opossum, appear only at night.",
     "detail": null,
     "kind": "tip",
     "status": "reported",
@@ -4103,7 +4103,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
         "stance": "supports",
         "access": "read",
-        "note": "Raccoon (deck 7) and opossum (deck 8) are night-only."
+        "note": "Albino raccoon (deck 7) and opossum (deck 8) only at night."
       }
     ],
     "first_seen": "2026-11-27",
@@ -4614,7 +4614,7 @@
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6018,7 +6018,7 @@
   },
   {
     "id": "world-activities.range-lucia-griffin",
-    "text": "At Griffin Shooting Range play as Lucia, who moves faster, and shoot quickly rather than chasing bullseyes.",
+    "text": "At Griffin Shooting Range, play as Lucia, who runs faster than Jason; it usually pays to shoot fast rather than slow down for bullseyes.",
     "detail": null,
     "kind": "tip",
     "status": "reported",
@@ -6065,8 +6065,8 @@
   },
   {
     "id": "world-activities.rodgers-ranch-multiplier",
-    "text": "Rodgers Ranch scores on a multiplier that any miss resets: land body shots first, then headshots, and never miss.",
-    "detail": null,
+    "text": "Rodgers Ranch scores on a multiplier that drops when you miss; on most of its courses, hit a target's body once or twice before its head to build it up.",
+    "detail": "PowerPyx's exceptions: on the Zombie course, skip headshots with the SMG but aim for heads with the shotgun, and a stray round through a head already shot apart resets the multiplier; on the Hunting course, aim for small animals' heads and put four body shots into a bear before its weak spot.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -6085,7 +6085,6 @@
       "don't miss shots",
       "shooting range score keeps resetting",
       "how to get a high score at the range",
-      "combo resets when i miss",
       "body shots before headshots range",
       "firing range points streak",
       "best way to score at the shooting range",
@@ -6102,7 +6101,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
         "stance": "supports",
         "access": "read",
-        "note": "Multiplier tips per challenge."
+        "note": "A miss lowers the multiplier; body then head on most courses, with per-course exceptions."
       }
     ],
     "first_seen": "2026-11-18",
@@ -6114,7 +6113,7 @@
   {
     "id": "world-activities.gyms-nine",
     "text": "There are nine gyms, all in Vice City, each with a one-time membership from free (Muscle Sands) to $1,800 (Ajax Gym).",
-    "detail": "Prices: Grand Majestic $250, Vice Seven $450, Dynamix $600, Venus $600, Zenith $750, Aichi outdoor $950, Y Hotel $1,200, Ajax $1,800, Muscle Sands free. The progression domain owns how workouts raise Strength and Cardio.",
+    "detail": "Prices: Grand Majestic $250, Vice Seven $450, Dynamix $600, Venus $600, Zenith $750, Aichi outdoor $950, Y Hotel $1,200, Ajax $1,800, Muscle Sands free. The progression domain owns how workouts raise Strength and Cardio.\nPowerPyx's nine are the membership gyms in Vice City. It mentions the basic weights at Jason's house but does not count them.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -6173,7 +6172,7 @@
   },
   {
     "id": "world-activities.jasons-house-gym-no-cardio",
-    "text": "Jason's house has basic weights but no cardio equipment, so cardio needs a gym or outdoor exercise.",
+    "text": "Jason's house has basic workout gear but no cardio equipment; for cardio the guide sends you to a gym.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -6192,11 +6191,9 @@
       "work out at home",
       "stamina training at house",
       "where to do cardio",
-      "running for stamina",
       "home weights",
       "gym at jasons house",
-      "treadmill location",
-      "exercise outdoors"
+      "treadmill location"
     ],
     "entities": [
       "location:jasons-house",
@@ -6208,11 +6205,11 @@
         "url": "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/",
         "stance": "supports",
         "access": "read",
-        "note": "Basic equipment, no cardio."
+        "note": "Basic workout equipment at home, no cardio; gyms train strength and cardio."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -6416,6 +6413,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Several entries discovered by hearing something first."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Lead from the first research summary (a ChatGPT report): all NPC subtitles on to spot events."
       }
     ],
     "first_seen": "2026-12-05",
@@ -7177,7 +7180,7 @@
   {
     "id": "world-activities.la-perle-where",
     "text": "La Perle is a district of Vice City, in Vice-Dale County.",
-    "detail": "AllThingsHow puts it in the north of the city, next to Stockyard and Bayside.",
+    "detail": "PowerPyx lists it as a Vice City district; Insider Gaming gives only the county. AllThingsHow puts it in the north of the city, next to Stockyard and Bayside.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7237,7 +7240,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7245,7 +7248,7 @@
   {
     "id": "world-activities.little-cuba-where",
     "text": "Little Cuba is a district of Vice City, in Vice-Dale County.",
-    "detail": "AllThingsHow puts it in the centre of the city, just west of Downtown.",
+    "detail": "PowerPyx lists it as a Vice City district; Insider Gaming gives only the county. AllThingsHow puts it in the centre of the city, just west of Downtown.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7320,7 +7323,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7328,7 +7331,7 @@
   {
     "id": "world-activities.tequesta-where",
     "text": "Tequesta is a district of Vice City, in Vice-Dale County.",
-    "detail": "PowerPyx lists Tequesta Retreat as a separate area next to it.",
+    "detail": "PowerPyx lists it as a Vice City district, with Tequesta Retreat as a separate area next to it; Insider Gaming gives only the county.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7395,7 +7398,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7403,7 +7406,7 @@
   {
     "id": "world-activities.rockridge-where",
     "text": "Rockridge is a district of Vice City, in Vice-Dale County.",
-    "detail": "dlcompare puts it on the mainland, near Downtown and Little Cuba.",
+    "detail": "PowerPyx lists it as a Vice City district; Insider Gaming gives only the county. dlcompare puts it on the mainland, near Downtown and Little Cuba.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7470,7 +7473,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7478,7 +7481,7 @@
   {
     "id": "world-activities.southside-where",
     "text": "Southside is a district of Vice City, in Vice-Dale County.",
-    "detail": "Leonida Interactive puts it south of Downtown.",
+    "detail": "PowerPyx lists it as a Vice City district; Insider Gaming gives only the county. Leonida Interactive puts it south of Downtown.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7545,7 +7548,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7553,7 +7556,7 @@
   {
     "id": "world-activities.downtown-where",
     "text": "Downtown is a district of Vice City, in Vice-Dale County.",
-    "detail": "AllThingsHow: Little Cuba lies just west of it, and Crosstown between it and La Perle.",
+    "detail": "PowerPyx lists it as a Vice City district; Insider Gaming gives only the county. AllThingsHow: Little Cuba lies just west of it, and Crosstown between it and La Perle.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7627,7 +7630,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7635,7 +7638,7 @@
   {
     "id": "world-activities.bayside-where",
     "text": "Bayside is a district of Vice City, in Vice-Dale County.",
-    "detail": "AllThingsHow puts it next to La Perle and Stockyard, in the north of the city.",
+    "detail": "PowerPyx lists it as a Vice City district; Insider Gaming gives only the county. AllThingsHow puts it next to La Perle and Stockyard, in the north of the city.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7684,7 +7687,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Lists Bayside among the Vice City districts; its La Perle row puts La Perle next to Bayside and Stockyard."
       },
       {
         "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
@@ -7702,7 +7705,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7712,7 +7715,7 @@
     "text": "Ocean Beach is part of Vice Beach, across the water from Vice City, in Vice-Dale County.",
     "detail": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -7778,7 +7781,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7786,7 +7789,7 @@
   {
     "id": "world-activities.washington-beach-where",
     "text": "Washington Beach is part of Vice Beach, alongside Ocean Beach, in Vice-Dale County.",
-    "detail": null,
+    "detail": "PowerPyx files it under Vice Beach, with Ocean Beach; Insider Gaming gives only the county.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7853,7 +7856,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7990,7 +7993,7 @@
   {
     "id": "world-activities.cottonmouth-lake-where",
     "text": "Cottonmouth Lake is in Mariana County, among the Pelican Valley swamps.",
-    "detail": "Eklipse puts Wetman Bay to its west and the Grassrivers Visitor Center to its east.",
+    "detail": "PowerPyx places it among the Pelican Valley swamps; Insider Gaming gives only the county. Eklipse puts Wetman Bay to its west and the Grassrivers Visitor Center to its east.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -8039,11 +8042,11 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "gives the county only"
+        "note": "Mariana County; Wetman Bay to the west and the Grassrivers Visitor Center to the east."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -8051,7 +8054,7 @@
   {
     "id": "world-activities.permit-keys-where",
     "text": "The Permit Keys are islands in the Mariana County keys.",
-    "detail": "PowerPyx files them under Southwind, in the far south-west near Mile Zero Air Station.",
+    "detail": "PowerPyx files them under Southwind. AllThingsHow lists them among the keys and describes Mariana County as the south-west and the keys.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -8068,7 +8071,6 @@
     "asks": [
       "where are the permit keys",
       "permit keys map",
-      "islands near mile zero",
       "southwind islands",
       "far south west islands",
       "permit keys mariana",
@@ -8100,11 +8102,11 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Lists the Permit Keys in its keys row; its county table gives Mariana as the south-west and the keys."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -8279,10 +8281,16 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://theleonida.com/locations/emerald-springs",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Reads Rockstar's printed map: the name sits by the Emerald River, north of Buckskin Swamp; no county given."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -8412,8 +8420,8 @@
   },
   {
     "id": "world-activities.okchiloha-bay-where",
-    "text": "Okchiloha Bay is in Lummox County, on Bonanza's waterfront.",
-    "detail": null,
+    "text": "Okchiloha Bay is in Lummox County; PowerPyx files it under Bonanza.",
+    "detail": "PowerPyx files it under Bonanza; Insider Gaming gives only the county.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -8434,7 +8442,6 @@
       "what area is okchiloha bay in",
       "how to get to okchiloha bay",
       "okchiloha bay near which town",
-      "bonanza waterfront where",
       "which county is okchiloha bay",
       "okchiloha bay map"
     ],
@@ -8460,7 +8467,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -8468,7 +8475,7 @@
   {
     "id": "world-activities.hamlet-county-vice-dale",
     "text": "PowerPyx, gta.wiki and dlcompare list Hamlet as part of Vice-Dale County.",
-    "detail": "PowerPyx's own card guides split on Hamlet: seven sets, Los Santos Corkers among them, file their Hamlet cards under Vice-Dale County, while three file theirs under Mariana County.",
+    "detail": "PowerPyx's card guides are not consistent on Hamlet: Los Santos Corkers files its two Hamlet cards under Vice-Dale County, while some other set pages give theirs a Mariana County location line (the other side of this dispute links them).",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 0,
@@ -8504,21 +8511,21 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Lists Hamlet under Vice-Dale County."
       },
       {
         "url": "https://gta.wiki/w/Leonida",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Lists Hamlet among Vice-Dale's towns; its airports section puts Hamlet in Mariana County."
       },
       {
         "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Places Hamlet in Vice-Dale County."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-los-santos-corkers-collectible-card-set-locations/",
@@ -8528,7 +8535,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.hamlet-county",
     "impact": 1
@@ -8536,7 +8543,7 @@
   {
     "id": "world-activities.hamlet-county-mariana",
     "text": "Insider Gaming's county list puts Hamlet, Boone Speedway and the T.H. Power Station in Mariana County.",
-    "detail": "PowerPyx's own card guides split on Hamlet: Delights Dancers, Liberty City Swingers and Vice City Narcos file their Hamlet cards under Mariana County, while seven other sets file theirs under Vice-Dale County.",
+    "detail": "PowerPyx's card guides are not consistent on Hamlet: the Delights Dancers and Vice City Narcos entries for their Hamlet cards begin 'Mariana County' (Delights Dancers lists that card under a Vice-Dale heading), while other set pages file Hamlet under Vice-Dale County (the other side of this dispute links one).",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 0,
@@ -8574,7 +8581,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Lists Hamlet, Boone Speedway and the T.H. Power Station under Mariana County."
       },
       {
         "url": "https://allthings.how/gta-6-map-leonida-official/",
@@ -8587,17 +8594,17 @@
         "url": "https://www.powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "Files its Hamlet card under Mariana County."
+        "note": "Its Hamlet card's location line says Mariana County; the card sits under the Vice-Dale heading."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-vice-city-narcos-collectible-card-set-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "Files its Hamlet card under Mariana County."
+        "note": "Its Hamlet card's location line begins Mariana County."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.hamlet-county",
     "impact": 1
@@ -8641,21 +8648,21 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Lists Capri under Mariana County."
       },
       {
         "url": "https://gta.wiki/w/Leonida",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Its Mariana County list includes Capri."
       },
       {
         "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Places Capri in Mariana County."
       }
     ],
     "first_seen": "2026-11-18",
@@ -8703,7 +8710,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Lists Capri and Port Gellhorn under Kelly County."
       },
       {
         "url": "https://allthings.how/gta-6-map-leonida-official/",
@@ -8758,7 +8765,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Lists Waxman Island and Dalton Island among Vice City's areas."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-ferry-terminals-locations",
@@ -8821,7 +8828,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Its Vice Beach navigation box holds Vespucci, Waxman and Dalton Islands."
       }
     ],
     "first_seen": "2026-11-23",
@@ -8870,7 +8877,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Randy's car lot, Leonida Auto World, in Balsero in north-western Vice City."
       },
       {
         "url": "https://insider-gaming.com/gta-6-leonida-carrier-warehouse-all-key-valuables",
@@ -8884,7 +8891,7 @@
         "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Randy takes the Wish List car at Leonida Auto World; no district"
+        "note": "The Mamba GT goes to Randy at Leonida Auto World; no district."
       }
     ],
     "first_seen": "2026-11-22",
@@ -8943,7 +8950,7 @@
   },
   {
     "id": "world-activities.capri-classic-where",
-    "text": "Capri Classic, the muscle-car mod shop, is in Mariana County.",
+    "text": "PowerPyx files Capri Classic, the muscle-car mod shop, under Mariana County; which county Capri is in is disputed.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -8984,7 +8991,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -9055,7 +9062,7 @@
   {
     "id": "world-activities.bayside-apartment-where",
     "text": "The Chapter 3 apartment safehouse is in Bayside, Vice City, where Catalan Boulevard meets Delphino Circle.",
-    "detail": null,
+    "detail": "The Droid Guy also relays a second placement, which it credits to another guide: apartment 201 near the Jack of Hearts club in Crosstown.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -9090,7 +9097,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Apartment 201 in Bayside, at Catalan Boulevard and Delphino Circle; no chapter given."
       },
       {
         "url": "https://outputlag.com/guides/gta-6-safehouses/",
@@ -9109,7 +9116,7 @@
         "url": "https://thedroidguy.com/gta-6-safehouses-list-unlock-1295219",
         "stance": "mentions",
         "access": "read",
-        "note": "Reports Catalan Boulevard (GTABase) and Bayside Apartments, number 201, near the Jack of Hearts (PowerPyx)."
+        "note": "Gives GTABase's Catalan Boulevard in Bayside and PowerPyx's apartment 201 near the Jack of Hearts in Crosstown, as a disagreement."
       }
     ],
     "first_seen": "2026-11-23",
@@ -9120,8 +9127,8 @@
   },
   {
     "id": "world-activities.turtle-head-power-station-where",
-    "text": "The T.H. (Turtle Head) Power Station stands on an island just east of Hamlet.",
-    "detail": null,
+    "text": "The T.H. Power Station, in full the Turtle Head Power Station, is out on an island to the east of Hamlet.",
+    "detail": "The island and its bearing from Hamlet are VGC's. Insider Gaming's map list files the station under Mariana County, as it does Hamlet.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -9157,7 +9164,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "T.H. Power Station (Turtle Head) on an island east of Hamlet; final stop of the retro easter egg."
       },
       {
         "url": "https://insider-gaming.com/gta-6-map-location-poi/",
@@ -9168,7 +9175,7 @@
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -9224,7 +9231,7 @@
   {
     "id": "world-activities.peacock-bay-where",
     "text": "Peacock Bay is a district of Vice City, in Vice-Dale County.",
-    "detail": "Leonida Interactive lists it among the mainland districts, not with Vice Beach.",
+    "detail": "Leonida Interactive lists it with the districts of Vice City, apart from Vice Beach across the water.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -9273,7 +9280,13 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "lists it on the mainland, with Downtown and Little Cuba"
+        "note": "Lists it among the Vice City districts with Downtown and Little Cuba; Vice Beach is listed apart, across the water."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists Peacock Bay under Vice-Dale County."
       }
     ],
     "first_seen": "2026-11-18",
@@ -9285,7 +9298,7 @@
   {
     "id": "world-activities.decor-district-where",
     "text": "The Decor District is a district of Vice City, in Vice-Dale County.",
-    "detail": "The robbery guides put its three jewellery stores north of Stockyard.",
+    "detail": "gta.wiki calls it the Vice Decor District. AllThingsHow places Stockyard, in the north of the city, near it.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -9303,11 +9316,9 @@
       "where is the decor district",
       "decor district map",
       "decor district location",
-      "jewellery area vice city",
       "decor district near stockyard",
       "what county is the decor district",
       "decor district neighbourhood",
-      "district with three jewellery stores",
       "decor district vice city"
     ],
     "entities": [
@@ -9328,6 +9339,18 @@
         "access": "read",
         "basis": null,
         "note": "calls it the Vice Decor District"
+      },
+      {
+        "url": "https://allthings.how/gta-6-map-leonida-official/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Puts Stockyard in the north of Vice City, near the Decor District; no county row for either."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists the Decor District under Vice-Dale County."
       }
     ],
     "first_seen": "2026-11-18",
@@ -9339,7 +9362,7 @@
   {
     "id": "world-activities.gullet-marsh-where",
     "text": "Gullet Marsh is in Mariana County, among the Pelican Valley swamps.",
-    "detail": "The Manatee Motel hideout is said to be in Gullet Marsh; Insider Gaming puts that hideout east of Pelican Valley, in eastern Grassrivers.",
+    "detail": "Insider Gaming's place list also puts it in Mariana County. PowerPyx files it under Pelican Valley, which it marks as swamps.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -9356,11 +9379,8 @@
     "asks": [
       "where is gullet marsh",
       "pelican valley swamp",
-      "manatee motel hideout",
       "swamp in mariana",
       "gullet marsh map",
-      "grassrivers marsh",
-      "eastern grassrivers",
       "marsh area keys"
     ],
     "entities": [
@@ -9375,6 +9395,12 @@
         "access": "read",
         "basis": null,
         "note": "files it under Pelican Valley"
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists Gullet Marsh under Mariana County."
       }
     ],
     "first_seen": "2026-11-18",
@@ -9928,8 +9954,8 @@
   },
   {
     "id": "world-activities.contact-kenton-rees",
-    "text": "Kenton Rees is added in Island Dreams in Chapter 1; he sends you to seven shipwreck dive sites and buys what you bring up.",
-    "detail": null,
+    "text": "Kenton Rees is added during Island Dreams in Chapter 1; he sets you shipwreck treasure dives, seven sets in all, and you can sell him meteorites and doubloons.",
+    "detail": "The seven sets and what he buys are from PowerPyx; The Click also counts seven sets and mentions selling him rare finds. KeenGamer has him pointing you to more wrecks once you finish a set.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -9966,19 +9992,19 @@
         "url": "https://www.powerpyx.com/gta-6-all-contacts/",
         "stance": "supports",
         "access": "read",
-        "note": "Progress entry, mission and offer."
+        "note": "Met in Island Dreams (Ch 1); seven shipwreck treasure sets; buys meteorites and doubloons."
       },
       {
         "url": "https://www.theclick.gg/?p=120925",
         "stance": "supports",
         "access": "read",
-        "note": "Same chapter and mission."
+        "note": "Chapter 1, Island Dreams; seven treasure sets, selling rare finds."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
         "stance": "supports",
         "access": "read",
-        "note": "Phone contact: chapter and what they offer."
+        "note": "Chapter 1, Island Dreams; shipwreck treasure dealer who leads to more wrecks."
       }
     ],
     "first_seen": "2026-11-20",
@@ -10261,8 +10287,7 @@
       "character:randy",
       "mission:car-service",
       "mission:clonin-keys-makin-gs",
-      "activity:randy-wish-list",
-      "location:domestic-timbers"
+      "activity:randy-wish-list"
     ],
     "sources": [
       {
@@ -10830,7 +10855,7 @@
     "text": "Casanova Island is one of the Rialto Islands in Catalan Bay, Vice-Dale County.",
     "detail": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -10945,7 +10970,7 @@
   },
   {
     "id": "world-activities.peacock-estates-where",
-    "text": "Peacock Estates, an area of mansions, is part of Peacock Bay in Vice City.",
+    "text": "Peacock Estates is part of Peacock Bay, a Vice City neighbourhood.",
     "detail": "Only gta.wiki's navigation box places it in Peacock Bay; no page describes it.",
     "kind": "fact",
     "status": "anecdotal",
@@ -10961,16 +10986,8 @@
       "regions"
     ],
     "asks": [
-      "where are the mansions",
-      "rich area of vice city",
-      "mansion area",
       "peacock estates location",
-      "rich neighborhood",
-      "where do rich people live",
-      "big houses vice city",
-      "luxury homes area",
-      "peacock estates peacock bay",
-      "millionaire mansions"
+      "peacock estates peacock bay"
     ],
     "entities": [
       "region:peacock-estates",
@@ -11003,7 +11020,7 @@
     "text": "Washington Island is one of the small islands of Washington Beach, in Vice Beach.",
     "detail": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -11055,7 +11072,7 @@
   },
   {
     "id": "world-activities.grayson-where",
-    "text": "Grayson is a town in Lummox County, on the mountainside above San Malo Bay.",
+    "text": "Grayson is a town in Lummox County, set on a mountainside by San Malo Bay.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -11117,8 +11134,8 @@
   },
   {
     "id": "world-activities.moreau-where",
-    "text": "Moreau is on the north coast of Lummox County, between Mount Kalaga National Park and Bonanza.",
-    "detail": "PowerPyx files Moreau under Bonanza; gta.wiki treats it as a region beside Bonanza.",
+    "text": "Moreau is an area of northern Lummox County, between Mount Kalaga National Park and the town of Bonanza.",
+    "detail": "PowerPyx files Moreau under Bonanza; gta.wiki treats it as an area of its own beside Bonanza, towards Leonida's north coast.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -11725,8 +11742,8 @@
   },
   {
     "id": "world-activities.salon-nails-makeup",
-    "text": "Lucia's nails and makeup are done at beauty salons, not at barbers or unisex salons: Hair By Clair, Sara's, Oomph!, Gabriel Wexler and A Better You are among those with nails.",
-    "detail": null,
+    "text": "Lucia's nails and makeup are changed at beauty salons, not at barbers: Hair By Clair, Sara's, Oomph!, Gabriel Wexler and A Better You are among those that do nails.",
+    "detail": "KeenGamer also puts makeup at some unisex salons, naming Barnacle Beauties and Pearl House.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -11765,13 +11782,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Lucia changes nails and makeup at beauty salons."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Beauty salons do makeup and nails; makeup also at some unisex salons."
       }
     ],
     "first_seen": "2026-11-18",
@@ -12965,8 +12982,8 @@
   },
   {
     "id": "world-activities.ron-car-wash-branches-vice-dale",
-    "text": "RON Car Wash in Vice-Dale County: 3 branches, in Salton, Balsero, Bayside.",
-    "detail": null,
+    "text": "RON Car Wash has 3 branches in Vice City: Salton, Balsero and Bayside.",
+    "detail": "The county in this note's heading is the Almanac's reading: PowerPyx puts all six car washes in Vice City and names no county.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -13003,7 +13020,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-car-washes-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Six car washes, all in Vice City; no county named."
       }
     ],
     "first_seen": "2026-11-18",
@@ -13014,8 +13031,8 @@
   },
   {
     "id": "world-activities.xero-car-wash-branches-vice-dale",
-    "text": "Xero Car Wash in Vice-Dale County: 2 branches, in Southside, La Perle.",
-    "detail": null,
+    "text": "Xero Car Wash has 2 branches in Vice City: Southside and La Perle.",
+    "detail": "The county in this note's heading is the Almanac's reading: PowerPyx puts all six car washes in Vice City and names no county.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -13051,7 +13068,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-car-washes-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Six car washes, all in Vice City; no county named."
       }
     ],
     "first_seen": "2026-11-18",
@@ -13691,8 +13708,8 @@
   },
   {
     "id": "world-activities.electronics-stores-15",
-    "text": "There are 15 electronics stores: 13 in Vice-Dale County, Empowered Electronics in Belville and Game Horde in Port Gellhorn. Mariana and Lummox counties have none; from Key Lento the nearest is Zekes Gadgets in Hamlet.",
-    "detail": "Ocean Beach: Tech Point, Beta Audio and Electronics, Easy Electronics, ACPC, Aural Expert.\nDowntown: Electronick, Simply Sound.\nCrosstown: Cell Phone Zone, Electric Boulevard.\nTequesta: Tech Point. Little Cuba: Super Friki Inc. La Perle: Best Priced Electrical Supplies. Hamlet: Zekes Gadgets.",
+    "text": "There are 15 electronics stores: 13 in Vice-Dale County, one in Belville (Leonard) and one in Port Gellhorn (Kelly). The Click says Mariana and Lummox have none and points players in Key Lento to Zekes Gadgets in Hamlet.",
+    "detail": "Store names and districts as The Click gives them; PowerPyx lists the stores by county only.\nOcean Beach: Tech Point, Beta Audio and Electronics, Easy Electronics, ACPC, Aural Expert.\nDowntown: Electronick, Simply Sound.\nCrosstown: Cell Phone Zone, Electric Boulevard.\nTequesta: Tech Point. Little Cuba: Super Friki Inc. La Perle: Best Priced Electrical Supplies. Hamlet: Zekes Gadgets.\nBelville: Empowered Electronics. Port Gellhorn: Game Horde.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -13750,13 +13767,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "15 stores by county: 13 Vice-Dale, 1 Leonard, 1 Kelly; no towns given."
       },
       {
         "url": "https://www.theclick.gg/?p=120950",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Districts for all 15; none in Mariana or Lummox; Zekes Gadgets as a useful stop from Key Lento."
       }
     ],
     "first_seen": "2026-11-18",
@@ -13767,7 +13784,7 @@
   },
   {
     "id": "world-activities.electronics-stock",
-    "text": "Electronics stores sell headphones, earbuds and phone cases. A phone case only changes how the phone looks, and each character needs their own headphones.",
+    "text": "Electronics stores sell phone cases and headphones. The Click adds earbuds, says a case only changes how the phone looks, and advises a separate pair of headphones for each character.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -13806,13 +13823,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-electronics-stores-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Stores sell accessories: phone cases to customise the phone, and headphones. No earbuds named."
       },
       {
         "url": "https://www.theclick.gg/?p=120950",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Headphones, earbuds and cases; a case changes only the handset's look; buy a pair for each protagonist."
       }
     ],
     "first_seen": "2026-11-18",
@@ -13859,7 +13876,7 @@
         "url": "https://www.theclick.gg/?p=120950",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Quotes $119 for black or white earbuds and $139 for other colours at Zekes Gadgets, from GTABase; prices vary."
       }
     ],
     "first_seen": "2026-11-24",
@@ -14033,19 +14050,19 @@
         "url": "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Gellhorn International Raceway, 11 races, south of Port Gellhorn; introduction opens Keep it PG (five races)."
       },
       {
         "url": "https://finalboss.io/gta-6-all-race-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Same name and count; introduction, then amateur placings open the longer series."
       },
       {
         "url": "https://thedroidguy.com/gta-6-unique-races-1295240",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Same name, count and Keep it PG series; credits PowerPyx."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14227,7 +14244,7 @@
   },
   {
     "id": "world-activities.race-challenge-ambrosia-raceway",
-    "text": "Ambrosia Raceway Trial, at Ambrosia Raceway in north Ambrosia: gold is under 15 seconds. A fast bike such as the Nagasaki SFB 1000 does it in about 11 to 12 seconds untuned.",
+    "text": "Ambrosia Raceway Trial: gold is one lap in under 15 seconds, and PowerPyx says an untuned Nagasaki SFB 1000 manages 11 to 12. GAMES.GG puts the raceway in eastern North Kelly County, near Lake Leonida.",
     "detail": "Bronze and silver marks are from one guide (GAMES.GG): bronze 35 s, silver 20 s.",
     "kind": "fact",
     "status": "reported",
@@ -14264,13 +14281,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "One lap under 15 s; an untuned SFB 1000 does 11 to 12; no location given."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Eastern North Kelly County, near Lake Leonida; gold 15 s, silver 20, bronze 35."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14378,7 +14395,7 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Boone: south-west Hamlet; gold 21 s, silver 32 s, bronze 55 s; $400 rental."
       }
     ],
     "first_seen": "2026-11-19",
@@ -14389,8 +14406,8 @@
   },
   {
     "id": "world-activities.race-challenge-gellhorn-raceway",
-    "text": "Gellhorn Raceway Trial, at Gellhorn International Raceway south of Port Gellhorn: gold is one lap in 3:15. It is the hardest of the 13, and one of the three you can skip.",
-    "detail": "Bronze and silver marks are from one guide (GAMES.GG): bronze 4:15, silver 3:45.\nOne guide says the raceway's introduction lap must be done first.",
+    "text": "Gellhorn Raceway Trial: gold is one lap in 3:15. PowerPyx rates it among the hardest of the 13 and one you can skip, as only 10 golds are needed. GAMES.GG puts the track in south-eastern South Kelly County.",
+    "detail": "Bronze and silver marks are from one guide (GAMES.GG): bronze 4:15, silver 3:45.\nGAMES.GG says Beau's introduction lap must be done first.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -14426,13 +14443,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Lap in 3:15; one of the hardest golds, and skippable as 10 of 13 are needed."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "South-eastern South Kelly County; gold 3:15, silver 3:45, bronze 4:15; Beau's introduction lap first."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14443,8 +14460,8 @@
   },
   {
     "id": "world-activities.race-challenge-gellhorn-dragway",
-    "text": "Gellhorn Dragway Trial, at Gellhorn International Raceway: gold is 12 seconds by one guide and 11 by another, so go for 11. An SFB 1000 with the elite racing kit is the suggested ride.",
-    "detail": "Bronze and silver marks are from one guide (GAMES.GG): bronze 20 s, silver 15 s.",
+    "text": "Gellhorn Dragway Trial, at Gellhorn Raceway: gold is 12 seconds by PowerPyx and 11 by GAMES.GG, so aim for 11. PowerPyx suggests a fully tuned SFB 1000 with the Racing Build Elite kit and Boost.",
+    "detail": "Bronze and silver marks are from one guide (GAMES.GG): bronze 20 s, silver 15 s.\nGAMES.GG says Beau's introduction lap at the raceway must be done first.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -14479,13 +14496,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Gold 12 s; tuned SFB 1000 with the Racing Build Elite kit and Boost, about 10 s."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Gellhorn Raceway; gold 11 s, silver 15, bronze 20; Beau's introduction lap first."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14603,7 +14620,7 @@
   },
   {
     "id": "world-activities.race-challenge-mud-club-drag",
-    "text": "Mud Club Drag Trial, at Thrillbilly Mud Club: gold is 8 seconds by one guide; about 7.5 is possible on a tuned Sanchez.",
+    "text": "Mud Club Drag Trial, at Thrillbilly Mud Club: gold is 8 seconds by one guide; about 7.5 is possible on a fully tuned Sanchez using nitrous.",
     "detail": "Bronze and silver marks are from one guide (GAMES.GG): bronze 12 s, silver 10 s.",
     "kind": "fact",
     "status": "anecdotal",
@@ -14638,13 +14655,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
         "stance": "mentions",
         "access": "read",
-        "note": "About 7.5 s is possible; no gold time."
+        "note": "About 7.5 s on a fully tuned Sanchez with nitrous; no gold time."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Mud Club: gold 8 s, silver 10 s, bronze 12 s."
       }
     ],
     "first_seen": "2026-11-19",
@@ -15217,7 +15234,7 @@
   {
     "id": "world-activities.range-course-hook",
     "text": "Hook Range (Griffin): pistol, then rifle, then shotgun. Gold: 25 s on Beginner, 35 s on Intermediate, 35 s on Advanced. Shoot the top spinning plate first, then go clockwise.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nThe weapon order comes from Insider Gaming; starting at the top plate and going clockwise is PowerPyx's tip.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15255,7 +15272,13 @@
         "url": "https://insider-gaming.com/gold-medals-gta-6-shooting-challenges/",
         "stance": "mentions",
         "access": "read",
-        "note": "Same weapons and tips; no gold marks."
+        "note": "Hook weapon order pistol, rifle, shotgun; Focus on the red wheel; no gold marks."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Hook: top spinning target first, then clockwise; no weapons, no gold marks."
       }
     ],
     "first_seen": "2026-12-02",
@@ -15267,7 +15290,7 @@
   {
     "id": "world-activities.range-course-loop",
     "text": "Loop Range (Griffin): rifle, then pistol, then shotgun. Gold: 35 s on Beginner, 40 s on Intermediate, 45 s on Advanced. Reload as soon as the first shotgun wave is down.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nThe weapon order and the reload tip are Insider Gaming's.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15316,7 +15339,7 @@
   {
     "id": "world-activities.range-course-maze",
     "text": "Maze Range (Griffin): like Loop, with an assault rifle at the end and little ammo. Gold: 30 s on Intermediate, 35 s on Advanced, 40 s on Master. Learn the route first.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nPowerPyx names the three difficulties Beginner, Intermediate and Master.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nPowerPyx names the three difficulties Beginner, Intermediate and Master.\nThe likeness to Loop, the closing assault rifle and the short ammo come from Insider Gaming.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15355,6 +15378,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "Same weapons and tips; no gold marks."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Maze difficulties Beginner, Intermediate, Master; much like the two before; no gold marks."
       }
     ],
     "first_seen": "2026-12-02",
@@ -15366,7 +15395,7 @@
   {
     "id": "world-activities.range-course-compound",
     "text": "Compound Range (Griffin): clear it room by room and go for headshots. Gold: 60 s on Intermediate, 45 s on Advanced, 55 s on Master. Lucia, who moves faster, helps.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nPowerPyx names the three difficulties Beginner, Intermediate and Master.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nPowerPyx names the three difficulties Beginner, Intermediate and Master.\nThe headshot tip is Insider Gaming's.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15406,6 +15435,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "Same weapons and tips; no gold marks."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Compound difficulties Beginner, Intermediate, Master; pink and red minimap dots; no gold marks."
       }
     ],
     "first_seen": "2026-12-02",
@@ -15417,7 +15452,7 @@
   {
     "id": "world-activities.range-course-villa",
     "text": "Villa Range (Griffin): the cut-outs pop up only as you approach, so plan one route; switch to the shotgun indoors. Gold: finish with 50 s left, on every difficulty.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nPowerPyx names the three difficulties Beginner, Intermediate and Master.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nPowerPyx names the three difficulties Beginner, Intermediate and Master.\nThe shotgun-indoors tip is Insider Gaming's.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15456,6 +15491,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "Same weapons and tips; no gold marks."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Villa difficulties Beginner, Intermediate, Master; targets appear only up close; no gold marks."
       }
     ],
     "first_seen": "2026-12-02",
@@ -15518,7 +15559,7 @@
   {
     "id": "world-activities.range-course-zombie",
     "text": "Zombie Range (Rodgers Ranch): SMG, shotgun, assault rifle, shotgun. Gold: 6,000, 6,000, 8,000 and 10,000 points. With the SMG, body shots build the multiplier.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nThe SMG body-shot tip is PowerPyx's.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15569,7 +15610,7 @@
   {
     "id": "world-activities.range-course-hunting",
     "text": "Hunting Range (Rodgers Ranch): pistol, shotgun, tactical rifle, pistol. Gold: 2,500, 5,000, 8,000 and 10,000 points. Head-shoot the small animals.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nBears: PowerPyx says four body shots before the weak spot; Insider Gaming says two or three, then the head.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nHeadshots on the small animals: PowerPyx and Insider Gaming.\nBears: PowerPyx says roughly four body shots before the weak spot (three or four on Master); Insider Gaming says two or three to the body, then the red spot or the head.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15609,6 +15650,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "Same weapons and tips; no gold marks."
+      },
+      {
+        "url": "https://insider-gaming.com/gold-medals-gta-6-shooting-challenges/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Hunting: heads on small animals; bears two or three torso shots, then the red spot or head; no gold marks."
       }
     ],
     "first_seen": "2026-12-02",
@@ -15620,7 +15667,7 @@
   {
     "id": "world-activities.range-course-saloon",
     "text": "Saloon Range (Rodgers Ranch): revolver, tactical rifle, revolver, tactical rifle. Gold: 4,000, 7,500, 6,500 and 8,000 points. Body shots before the head build the multiplier.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nHitting the body before the head to keep the multiplier is PowerPyx's advice.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15671,7 +15718,7 @@
   {
     "id": "world-activities.range-course-cops-and-robbers",
     "text": "Cops & Robbers Range (Rodgers Ranch): sniper rifle on all four. Gold: 1,200, 1,750, 3,000 and 5,000 points. Go for heads and never hit a police cut-out.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nAiming for heads is PowerPyx's advice; KeenGamer says hitting police costs you points.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15721,7 +15768,7 @@
   {
     "id": "world-activities.range-course-alien",
     "text": "Alien Range (Rodgers Ranch): pistol or revolver, or an SMG or assault rifle on Advanced. Gold: 8,000, 4,500, 6,000 and 14,000 points. Two body shots, then the head.",
-    "detail": "Gold marks are from one guide (KeenGamer), as printed.",
+    "detail": "Gold marks are from one guide (KeenGamer), as printed.\nThe shot order, two to the body and then the head, is PowerPyx's tip.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15919,8 +15966,8 @@
   },
   {
     "id": "world-activities.marksman-challenges",
-    "text": "Two of the 80 challenges use the ranges: Marksman, a medal at both ranges on the same in-game day, and Pro Marksman, gold on Master in three range events in a row.",
-    "detail": "KeenGamer adds that Pro Marksman fails if you fail or quit in between.",
+    "text": "Two of the 80 challenges use the ranges: Marksman, a medal at both ranges on the same in-game day, and Pro Marksman, gold on Master in three different range events in a row.",
+    "detail": "Both guides add that failing or quitting in between breaks the run.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -15957,7 +16004,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Marksman and Pro Marksman: three different range events in a row, no failing or quitting."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-shooting-range-locations-and-gold-medals/",
@@ -15975,7 +16022,7 @@
   {
     "id": "world-activities.sports-challenges",
     "text": "The ten Sports challenges are all golf, pool or basketball: Golf Rookie, Golf Pro, Double Hole In One, Pool Streak, 8-Ball Break, Triple Bank, and four for basketball.",
-    "detail": "Golf Rookie: 18 holes at King Gator or Frontier Adventure Golf in under 30 minutes, at 3 under par or better.\nGolf Pro: 18 holes at both of those courses on the same day, at par or better.\nDouble Hole In One: two holes in one in a row in one game.\nPool Streak: win at three different bars in one day without losing or quitting.\n8-Ball Break: win by sinking the 8-ball on the break.\nTriple Bank: bounce the cue ball off three cushions before potting.\nBasketball: Rookie; Tour (a hoop in every county); Streak (10 in a row in under 2 minutes); Pro (all 100 hoops).",
+    "detail": "Golf Rookie: 18 holes at King Gator or Frontier Adventure Golf in under 30 minutes, at 3 under par or better.\nGolf Pro: 18 holes at both of those courses on the same day, at par or better.\nDouble Hole In One: two holes in one in a row in one game.\nPool Streak: win at three different locations in one day without losing or quitting.\n8-Ball Break: win by sinking the 8-ball on the break.\nTriple Bank: bounce the cue ball off three cushions before potting.\nBasketball: Rookie; Tour (a hoop in every county); Streak (10 in a row in under 2 minutes); Pro (all 100 hoops).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -16129,7 +16176,7 @@
   {
     "id": "world-activities.basketball-hoops-by-county",
     "text": "Basketball hoops by county: Mariana 18, Vice-Dale 49, Leonard 14, Kelly 14, Lummox 5. The guide's numbering starts in Mariana.",
-    "detail": "The Leonard, Kelly and Lummox counts come from a summary of the end of PowerPyx's page, not its own words; the five counts add up to the confirmed total of 100.",
+    "detail": "PowerPyx numbers the hoops county by county from #1 to #100, and the five counts add up to its total of 100.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -16280,7 +16327,7 @@
   {
     "id": "world-activities.under-the-bridges-rules",
     "text": "Under the Bridges need an aircraft in flight, plane or helicopter: taxiing a seaplane under or touching the water does not count, and clipping the bridge can void it. A small plane helps.",
-    "detail": "The guide suggests the Lapwing Mallard, which has a short wingspan, and flying at night (10 PM to 5 AM) when there is less traffic. Relayed players disagree on whether helicopter runs count (see the dispute on helicopters); a plane is the safe choice, and flying too slowly may not register.",
+    "detail": "PowerPyx picks the Lapwing Mallard for its small size and short wings, and suggests doing the bridges over roads at night, when traffic seems lighter (10 PM to 5 AM).\nRelayed players disagree on whether helicopter runs count (see the dispute on helicopters), and one says passing too slowly may not register; the relayed tips favour a plane.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -16327,6 +16374,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/Trophies/comments/1y6gj9r/gta_6_any_luck_on_the_under_the_bridge_challenges/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Relayed comments split on helicopter credit; one says passing too slowly does not register."
       }
     ],
     "first_seen": "2026-11-26",
@@ -16390,7 +16443,7 @@
   {
     "id": "world-activities.knife-flights-how",
     "text": "A knife flight means flying a plane on its side through a narrow gap between two tall buildings: start the run from far out, line up on the middle of the gap, roll, then level out.",
-    "detail": "Buildings with more than one: Peacock Bay Luxury Condominiums (3), The Fitz-Gerald (3), The Clarissa Hotel (3), Tequesta Tides Hotel & Spa (2).\nThe guide names 39 of the 40; the 40th is not identified yet.",
+    "detail": "Buildings with more than one: Peacock Bay Luxury Condominiums (3), The Fitz-Gerald (3), The Clarissa Hotel (3), Tequesta Tides Hotel & Spa (2).\nThe guide lists 39 by building and puts the 40th at a condominium tower whose name it gives as Aurum or Aurium Condominiums.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -16426,7 +16479,7 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-all-knife-flight-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Method and 40 flights: 39 by building, the 40th at Aurum (or Aurium) Condominiums."
       }
     ],
     "first_seen": "2026-11-23",
@@ -16963,7 +17016,7 @@
   {
     "id": "world-activities.marbelle-hotel-fog",
     "text": "At the Marbelle Hotel in southern Crosstown, go in by the back door and up the stairs past the mannequins; at the roof door the lights fail and the city is left under fog.",
-    "detail": "The front is blocked: use the back door.\nA note on the roof gives the code for a ground-floor safe with cash and a watch; Dexerto prints 955214.\nA collectible card is on a cabinet facing the stairs.\nThe fog lifts once you open the safe and drive deeper into Vice City, or switch characters.",
+    "detail": "The front is blocked: use the back door.\nA note on the roof gives the code for a ground-floor safe with cash and a watch; Dexerto prints 955214.\nA collectible card is on a cabinet facing the stairs.\nOpening the safe is Dexerto's surest way to lift the fog; driving further into Vice City, or switching characters while the two are apart, can also clear it.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 0,
@@ -17472,8 +17525,8 @@
   },
   {
     "id": "world-activities.turtles-and-rat",
-    "text": "Four turtles and a rat by a pile of pizza boxes, a Ninja Turtles nod, can be seen at dusk or night by the water north of Millport; use binoculars, as the rat runs if you get close.",
-    "detail": "Dexerto puts it at a water treatment site north of Millport in Leonard County, at night; The Loadout at Lake Tallaloko in Lummox County, at dusk.\nScan the crack in the wall there with WAiNK for the Intriguing Substance curiosity; a Ratster card is nearby.",
+    "text": "Four turtles and a rat beside pizza boxes, a Ninja Turtles nod, sit at a sewer outfall between Millport and Lake Tallaloko. Go after dark and use binoculars: the rat runs if you get close.",
+    "detail": "Dexerto: a water treatment site north of Millport, in Leonard County, after dark only. VICE: a sewer outfall in East Lummox County just south of Lake Tallaloko, best after 10 PM. The Loadout: by Lake Tallaloko, Lummox County, at dusk.\nScan the crack in the wall there with WAiNK for the Intriguing Substance curiosity; a Ratster card is nearby (Dexerto).",
     "kind": "hidden-feature",
     "status": "confirmed",
     "spoiler": 0,
@@ -17519,7 +17572,13 @@
         "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
         "stance": "supports",
         "access": "read",
-        "note": "Turtles, a rat and pizza at Lake Tallaloko, Lummox County, at dusk."
+        "note": "Four turtles with Master Splinter and pizza by Lake Tallaloko, Lummox County, at dusk."
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-tmnt-easter-egg-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": "One sewer outfall in East Lummox County just south of Lake Tallaloko; best after 10 PM; turtles, Splinter, pizza boxes, an ooze crack to scan. 2026-11-25."
       }
     ],
     "first_seen": "2026-11-25",
@@ -17531,7 +17590,7 @@
   {
     "id": "world-activities.conspiracy-board-garage",
     "text": "A Belville house with a white picket fence and two palms hides a garage conspiracy board about identical pedestrians, vanishing cars and invisible borders: the game mocking itself.",
-    "detail": "Break into the garage; nothing else is needed and there is no reward. The house itself first appeared in a 2021 San Andreas remaster photo.",
+    "detail": "Break into the garage; Dexerto says nothing else is needed and names no reward. The house itself first appeared in a photo found in the 2021 San Andreas remaster.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 0,
@@ -17767,8 +17826,8 @@
   },
   {
     "id": "world-activities.strife-shoe-advert",
-    "text": "Scrolling Snapmatic can turn up an advert for Strike shoes by ERIS, full of Final Fantasy VII nods; it appears at random.",
-    "detail": null,
+    "text": "Scrolling Snapmatic can turn up an advert for Strike shoes by ERIS, packed with Final Fantasy VII nods; Dexerto says it seems to show up at random.",
+    "detail": "Dexerto first names the shoe the Strike, then treats Strife, Cloud's surname, as the reference.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 0,
@@ -17802,7 +17861,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/final-fantasy-7-shoes/",
         "stance": "supports",
         "access": "read",
-        "note": "A shoe advert on Snapmatic with Final Fantasy VII nods; random."
+        "note": "An ERIS shoe advert on Snapmatic, named the Strike, read as Strife; seemingly random."
       }
     ],
     "first_seen": "2026-11-26",
@@ -17911,7 +17970,7 @@
   {
     "id": "world-activities.scarface-motel-hour",
     "text": "The Scarface chainsaw scene at the Sunlite Motel, Shore Drive, Ocean Beach, plays between noon and 1 PM: try the first upstairs door, walk the balcony, come back to the front, then return to the room.",
-    "detail": "The room then holds the Little Friend W-10, with cash and drugs that vary by chapter.",
+    "detail": "The room then holds the Little Friend W-10, with cash and drugs; Dexerto says who will buy the drugs depends on your chapter.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -18056,7 +18115,7 @@
   {
     "id": "world-activities.film-and-tv-nods",
     "text": "Film and TV references found so far include Scarface, Dexter, Fast and Furious, IT's killer clown, Silent Hill, Christine, Pet Sematary and the Ninja Turtles.",
-    "detail": "Scarface: the Sunlite Motel chainsaw scene, Ocean Beach.\nDexter: his flat on Washington Island and a kill room in Key Lento.\nFast and Furious: Paul Walker's car in a Vespucci Island garage.\nIT: the clown in a Haymarket building lift.\nSilent Hill: the fog at the Marbelle Hotel.\nChristine and Pet Sematary: a car in North Leonard County and a pet cemetery in Grayson.\nNinja Turtles: turtles and a rat north of Millport.\nThe Loadout calls its Pet Sematary nod a mission and puts the turtles by Lake Tallaloko in Lummox County, at dusk.",
+    "detail": "Scarface: the Sunlite Motel chainsaw scene, Ocean Beach.\nDexter: his flat on Washington Island and a kill room in Key Lento.\nFast and Furious: Paul Walker's car in a Vespucci Island garage.\nIT: the clown in a Haymarket building lift.\nSilent Hill: the fog at the Marbelle Hotel.\nChristine and Pet Sematary: a car in North Leonard County and a pet cemetery in Grayson.\nNinja Turtles: turtles and a rat at a sewer outfall between Millport and Lake Tallaloko.\nThe Loadout calls its Pet Sematary nod a mission.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19084,12 +19143,12 @@
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Also a Phone Display choice (default or first person); plugins come with story progress."
+        "note": "Wallpaper, ringtone and a Phone Display choice; story progress adds Cop Scanner and Key Cloner under Third-Party Plugins."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-27",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -19252,8 +19311,8 @@
   },
   {
     "id": "world-activities.radio-back-country-radio",
-    "text": "Back Country Radio plays renegade country; it is hosted by Morgan Wallen and Lana Del Rey (MW and Delta Dawn), with Jeremy Dufrene as a swamp weatherman.",
-    "detail": null,
+    "text": "Back Country Radio plays renegade country; Morgan Wallen and Lana Del Rey host it (on air as MW and Delta Dawn), and Jeremy Dufrene presents as Mud Dog Mike.",
+    "detail": "Gfinity mentions reports from the station's swamp meteorologist but does not say who gives them, and KeenGamer has Mud Dog Mike reporting from his airboat. No page read says Mud Dog Mike is the weather reporter. KeenGamer spells the second host's on-air name Delta Dawne.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19285,19 +19344,19 @@
         "url": "https://www.videogameschronicle.com/guide/gta-6-radio-djs-and-podcast-hosts-every-famous-voice-on-gta-6s-radio/",
         "stance": "supports",
         "access": "read",
-        "note": "Every station's DJs and the real people who voice them, the two talk stations' presenters and five On Demand podcasts."
+        "note": "Country; MW and Delta Dawn are Wallen and Del Rey; Dufrene presents as Mud Dog Mike."
       },
       {
         "url": "https://www.gfinityesports.com/guides/gta-6-radio-stations-songs",
         "stance": "supports",
         "access": "read",
-        "note": "22 stations with format and hosts; the station list was read in full, the song lists after it were not used."
+        "note": "Renegade country; Dufrene listed as a host with no role; mentions a swamp meteorologist."
       },
       {
         "url": "https://www.keengamer.com/articles/news/gta-6-reveals-its-first-six-radio-stations-hosted-by-bad-bunny-slayer-and-more/",
         "stance": "supports",
         "access": "read",
-        "note": "Rockstar's pre-release reveal of six stations with formats and hosts; podcasts and headphones announced."
+        "note": "Pre-release list: renegade country, MW and Delta Dawne, Dufrene on air, Mud Dog Mike on an airboat."
       }
     ],
     "first_seen": "2026-10-08",
@@ -19361,7 +19420,7 @@
   {
     "id": "world-activities.radio-cocoteo-fm",
     "text": "Cocoteo FM plays modern Latin music, reggaeton to bachata; it is hosted by Bad Bunny and RaiNao (El Martillo and La Gata).",
-    "detail": null,
+    "detail": "The run of genres is KeenGamer's, which also names merengue and dembow; VGC and Gfinity give the format only as modern Latin.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19526,7 +19585,7 @@
   {
     "id": "world-activities.radio-gloriana-blues-radio",
     "text": "Gloriana Blues Radio plays blues, old and new; it is hosted by Buddy Guy and Keith Richards.",
-    "detail": null,
+    "detail": "Old and new is Gfinity's account, which takes in blues of every era up to newer, electronic-tinged sounds; VGC files the station simply as blues.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19578,7 +19637,7 @@
   {
     "id": "world-activities.radio-kaleidoscope-fm",
     "text": "Kaleidoscope FM plays music from around the world, pop covers included; it is hosted by Jeremy Irons (as DJ Dicky).",
-    "detail": null,
+    "detail": "The pop covers and the on-air name DJ Dicky are VGC's. Gfinity describes a wide spread of music, giving Mexican pop and Vietnamese tracks as examples.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19630,7 +19689,7 @@
   {
     "id": "world-activities.radio-leonida-jazz-radio",
     "text": "Leonida Jazz Radio plays smooth jazz; it is hosted by Randy Brecker and Stanley Clarke.",
-    "detail": "Yussef Dayes appears on its show The Nook (Video Games Chronicle).",
+    "detail": "Smooth jazz is Gfinity's description; VGC files the station as jazz. Yussef Dayes appears on its show The Nook (Video Games Chronicle).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19732,7 +19791,7 @@
   {
     "id": "world-activities.radio-on-u",
     "text": "Radio On-U plays reggae, dub and lovers rock; it is hosted by Adrian Sherwood.",
-    "detail": null,
+    "detail": "Dub and lovers rock are VGC's; Gfinity gives reggae alone.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19782,8 +19841,8 @@
   },
   {
     "id": "world-activities.radio-stockyard-fm",
-    "text": "Stockyard FM plays electronic, indie and upbeat dance; it is hosted by PinkPantheress and The Dare.",
-    "detail": null,
+    "text": "Stockyard FM plays electronic and indie music; it is hosted by PinkPantheress and The Dare.",
+    "detail": "The electronic and indie label is VGC's. Gfinity describes lo-fi beats and house, with some livelier tracks.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19823,7 +19882,7 @@
         "url": "https://www.gfinityesports.com/guides/gta-6-radio-stations-songs",
         "stance": "supports",
         "access": "read",
-        "note": "22 stations with format and hosts; the station list was read in full, the song lists after it were not used."
+        "note": "Lo-fi beats, house and some livelier music; The Dare and PinkPantheress."
       }
     ],
     "first_seen": "2026-11-21",
@@ -19834,8 +19893,8 @@
   },
   {
     "id": "world-activities.radio-symphony-fm",
-    "text": "Symphony FM plays classical music; it is hosted by pianist Yuja Wang.",
-    "detail": null,
+    "text": "Symphony FM plays classical music; it is hosted by Yuja Wang.",
+    "detail": "VGC gives her on-air name as DJ Yuja.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19858,8 +19917,7 @@
       "relaxing radio station",
       "who hosts symphony fm",
       "calm music in car",
-      "classical radio host",
-      "pianist dj"
+      "classical radio host"
     ],
     "entities": [
       "media:symphony-fm"
@@ -19869,7 +19927,7 @@
         "url": "https://www.videogameschronicle.com/guide/gta-6-radio-djs-and-podcast-hosts-every-famous-voice-on-gta-6s-radio/",
         "stance": "supports",
         "access": "read",
-        "note": "Every station's DJs and the real people who voice them, the two talk stations' presenters and five On Demand podcasts."
+        "note": "Classical; DJ Yuja is Yuja Wang. No instrument named."
       },
       {
         "url": "https://www.gfinityesports.com/guides/gta-6-radio-stations-songs",
@@ -19887,7 +19945,7 @@
   {
     "id": "world-activities.radio-the-chamber-106-6",
     "text": "The Chamber 106.6 plays metal from the 1980s on; it is hosted by Slayer's Kerry King and Tom Araya.",
-    "detail": "Video Games Chronicle adds comedian Brian Posehn as Big Fan Brian.",
+    "detail": "VGC lists Brian Posehn as a third presenter, Big Fan Brian. That the two hosts are Slayer's is KeenGamer's description.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -19921,7 +19979,7 @@
         "url": "https://www.videogameschronicle.com/guide/gta-6-radio-djs-and-podcast-hosts-every-famous-voice-on-gta-6s-radio/",
         "stance": "supports",
         "access": "read",
-        "note": "Every station's DJs and the real people who voice them, the two talk stations' presenters and five On Demand podcasts."
+        "note": "Heavy metal; DJ Kerry, DJ Tom and Big Fan Brian are Kerry King, Tom Araya and Brian Posehn."
       },
       {
         "url": "https://www.gfinityesports.com/guides/gta-6-radio-stations-songs",
@@ -19997,7 +20055,7 @@
   {
     "id": "world-activities.radio-worldwide-fm",
     "text": "Worldwide FM plays jazz, funk and global sounds; it is hosted by Gilles Peterson.",
-    "detail": null,
+    "detail": "The global sounds are Gfinity's account, with Brazil, Cuba and the UK among its examples; VGC gives jazz and funk.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -20105,8 +20163,8 @@
   },
   {
     "id": "world-activities.radio-honey-fm",
-    "text": "Honey FM plays R&B from the 1990s and 2000s; it is hosted by Chilli and T-Boz of TLC.",
-    "detail": null,
+    "text": "Honey FM plays R&B from the late 1990s to the mid 2000s; it is hosted by Chilli and T-Boz of TLC.",
+    "detail": "The years are Gfinity's; VGC gives the format only as R&B, and it is VGC that names the two hosts as TLC.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -20146,7 +20204,7 @@
         "url": "https://www.gfinityesports.com/guides/gta-6-radio-stations-songs",
         "stance": "supports",
         "access": "read",
-        "note": "22 stations with format and hosts; the station list was read in full, the song lists after it were not used."
+        "note": "R&B from the late 90s to the mid 00s; Chilli and T-Boz."
       }
     ],
     "first_seen": "2026-11-21",
@@ -20158,7 +20216,7 @@
   {
     "id": "world-activities.radio-v-rock",
     "text": "V-Rock plays classic and soft rock; it is hosted by Lindsey Buckingham and Michael McDonald.",
-    "detail": null,
+    "detail": "The softer side is Gfinity's description, which mentions soothing rock and power ballads; VGC calls the station classic rock.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -20212,7 +20270,7 @@
     "text": "Vice City FM is the 1980s station; its DJs, DJ Al and Madame Brigitte, are voiced by \"Weird Al\" Yankovic and Brigitte Nielsen.",
     "detail": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -20310,7 +20368,7 @@
   },
   {
     "id": "world-activities.on-demand-podcasts",
-    "text": "On Demand carries five podcasts, among them Drunk Kings, The Safe Trap (Freddie Gibbs and The Alchemist) and Vice City True Stories, narrated by Billy Corben.",
+    "text": "The game has five podcasts, among them Drunk Kings, The Safe Trap (Freddie Gibbs and The Alchemist) and Vice City True Stories, narrated by Billy Corben.",
     "detail": "Drunk Kings: DJ EFN, Stevie J, Wax, N.O.R.E. and Denzel Curry.\nF*CK, MARRY, MURDER: Chloe Fineman and Sarah Sherman.\nThe Safe Trap: Freddie Gibbs and The Alchemist.\nFinal Act: Renee Felice Smith.\nVice City True Stories: Billy Corben.",
     "kind": "fact",
     "status": "reported",
@@ -20326,7 +20384,6 @@
     ],
     "asks": [
       "podcasts in game",
-      "on demand radio",
       "talk shows radio",
       "podcast list",
       "celebrity podcasts",
@@ -20344,7 +20401,7 @@
         "url": "https://www.videogameschronicle.com/guide/gta-6-radio-djs-and-podcast-hosts-every-famous-voice-on-gta-6s-radio/",
         "stance": "supports",
         "access": "read",
-        "note": "Every station's DJs and the real people who voice them, the two talk stations' presenters and five On Demand podcasts."
+        "note": "Station DJs and their real voices, talk-station presenters, and five podcasts with hosts; does not name On Demand."
       }
     ],
     "first_seen": "2026-11-21",
@@ -20468,7 +20525,7 @@
   {
     "id": "world-activities.target-deck-01-adrenal-glands-venison",
     "text": "Bret's Target Deck 1, Adrenal Glands and Venison: whitetail doe and whitetail buck with the SM-69. Pays about $885 and the Wortham W-22 rifle.",
-    "detail": "Where: Bret's text offers three areas: the Abandoned Concrete Plant, the Kalaga River and Mount Kalaga National Park. Pick the nearest.\nCarrying: a pickup, or Jason's '72 Tulip, holds the doe and the buck together.\nDelivering: carry one carcass into Bret's shop and every carcass in the vehicle is handed over with it.",
+    "detail": "Where: Bret's message offers three areas: the Abandoned Concrete Plant, the Kalaga River and Mount Kalaga Park. Pick the nearest.\nCarrying: a pickup, or Jason's '72 Tulip, holds the doe and the buck together.\nDelivering: carry one carcass into Bret's shop and every carcass in the vehicle is handed over with it.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -20520,7 +20577,7 @@
   {
     "id": "world-activities.target-deck-02-hog-endocrine-glands",
     "text": "Bret's Target Deck 2, Hog Endocrine Glands: Leonida Wild White Tom and Eastern Spotted Skunk with the W-22; Wild Boar with the SM-69. Pays about $2,350.",
-    "detail": "The boar is too heavy to carry: photograph the pristine carcass when the prompt appears and Bret collects it.\nIf the photo does not count after a few tries, save, reload and photograph it again.",
+    "detail": "The boar is too heavy to carry: photograph the pristine carcass when the prompt appears and Bret collects it.\nIf the photo does not count after a couple of tries, save, reload and photograph it again.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -20621,7 +20678,7 @@
   {
     "id": "world-activities.target-deck-04-rattlesnake-venom-armadillo-shell",
     "text": "Bret's Target Deck 4, Rattlesnake Venom and an Armadillo Shell: Golden Fox, Eastern Diamondback Rattlesnake and Nine-Banded Armadillo with the W-22. Pays about $3,100 and a full set of Killtelligence hunting clothes.",
-    "detail": "Look in the wooded parts of the marked areas; the golden fox is the hardest, roams open fields and only one appears at a time.\nThe clothes are listed as the Camo Hunting Outfit. Wear them to hunt: animals notice you later.\nDexerto's page for the golden fox names the Mediator as its weapon; PowerPyx took all three with the W-22.",
+    "detail": "Look in the wooded parts of the marked areas; the golden fox is the hardest to find, may be out in a field, and only one appears at a time.\nThe clothes are listed as the Camo Hunting Outfit. Wear them to hunt: animals notice you later.\nDexerto's page for the golden fox names the Mediator as its weapon; PowerPyx took all three with the W-22.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -20931,7 +20988,7 @@
   {
     "id": "world-activities.target-deck-10-musk-glands-gator-skin",
     "text": "Bret's Target Deck 10, Musk Glands and Gator Skin: Round-Tailed Muskrat and Mosaic Mottled Duck with the W-22; Albino American Alligator with the SM-69. Pays about $5,600.",
-    "detail": "The muskrat is common on the dry shore. The mosaic duck sits in groups of ordinary mottled ducks.\nThe albino alligator floats just under the surface rather than on land: wade the water to find it, watching for other alligators.",
+    "detail": "The muskrat is fairly common on the dry shore. The mosaic duck sits in groups of ordinary mottled ducks.\nThe albino alligator floats just under the surface rather than on land: wade the water to find it, watching for other alligators.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21033,7 +21090,7 @@
   {
     "id": "world-activities.target-deck-12-rare-pelts-rarer-glands",
     "text": "Bret's Target Deck 12, Rare Pelts and Rarer Glands: Northern Silver Coyote with the Mediator; Soot-Spotted Cottontail Rabbit with the W-22; Albino Spectacled Caiman with the SM-69. Pays about $6,900.",
-    "detail": "The rabbit is the hardest of all: only a couple spawn per area. Drive the roads between Gullet Marsh and the Pelican River with Focus on, or search Gullet Marsh's woods; take any hit rather than wait for a perfect one.\nThe silver coyote runs with ordinary coyotes near the trees.\nThe caiman sits at the water's edge or floats like the albino alligator; a Mediator also gives a pristine carcass.",
+    "detail": "The rabbit is among the hardest: each area holds only a couple at a time, often close to a road. Drive the roads between Gullet Marsh and the Pelican River with Focus on, or search Gullet Marsh's woods; take any hit rather than wait for a perfect one.\nThe silver coyote runs with ordinary coyotes near the trees.\nThe caiman sits at the water's edge or floats like the albino alligator; a Mediator also gives a pristine carcass.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21456,7 +21513,7 @@
   {
     "id": "world-activities.unique-coyote-where",
     "text": "Unique Coyote: once Bret's clue has arrived, hunt it on the farms north of Belville in Leonard County. Pays $9,500 to $16,750; carry it to Bret's shop yourself.",
-    "detail": "Weapon: the game's hunting card names the Mediator (Dexerto). PowerPyx also uses the Mediator, ideally scoped.\nIt is also Target Deck 14: check the wet ditch on the east side of the fields.",
+    "detail": "Weapon: Dexerto's page and PowerPyx both recommend the Mediator; PowerPyx adds that a scope helps you spot it from further off.\nThe Click lists it as Target Deck 14. PowerPyx finds it usually staying by the water in the ditch on the east side of the field.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21505,7 +21562,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/unique-coyote/",
         "stance": "mentions",
         "access": "read",
-        "note": "Recommended weapon: Mediator."
+        "note": "Recommended weapon: Hawk & Little Mediator. Location only as a map pin."
       },
       {
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
@@ -21522,8 +21579,8 @@
   },
   {
     "id": "world-activities.unique-white-fox-where",
-    "text": "Unique White Fox: once Bret's clue has arrived, hunt it near Howe Dairy in north Emerald Springs, Kelly County. Pays $10,500 to $18,250; carry it to Bret's shop yourself.",
-    "detail": "Weapon: the game's hunting card names the Mediator (Dexerto). PowerPyx also uses the Mediator, ideally scoped.\nIt is also Target Deck 15: look by the small ponds, some right next to the highway.",
+    "text": "Unique White Fox: once Bret's clue has arrived, hunt it near Howe Dairy in north Emerald Springs, Kelly County. It pays $10,500 to $18,250.",
+    "detail": "Weapon: Dexerto's page and PowerPyx both recommend the Mediator; PowerPyx says a scope lets you shoot from range.\nThe Click lists it as Target Deck 15. PowerPyx: it usually keeps to the small ponds there, perhaps right beside the highway. No page read says how it gets to Bret.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21546,7 +21603,6 @@
       "white fox reward",
       "fox near ponds by the highway",
       "best gun for white fox",
-      "deliver white fox to bret",
       "white fox hunting spot",
       "mediator rifle for white fox",
       "howe dairy fox"
@@ -21566,13 +21622,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
         "stance": "supports",
         "access": "read",
-        "note": "Clue, place, reward range and route."
+        "note": "Clue, place, reward range and weapon; no delivery method given for this animal."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/unique-white-fox/",
         "stance": "mentions",
         "access": "read",
-        "note": "Recommended weapon: Mediator."
+        "note": "Recommended weapon: Hawk & Little Mediator. Location only as a map pin."
       },
       {
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
@@ -21590,7 +21646,7 @@
   {
     "id": "world-activities.unique-wild-boar-where",
     "text": "Unique Wild Boar: once Bret's clue has arrived, hunt it by the old radar station on Wild Hog Point, Kelly County. Pays $10,500 to $18,250; carry it to Bret, or photograph it if you have no truck.",
-    "detail": "Weapon: the game's hunting card names the SM-69 (Dexerto). PowerPyx suggests the Mediator from mid-range.\nSearch the muddy brush just south of the radar dish; The Click places the point north of the airstrip. It charges if startled.",
+    "detail": "Weapon: Dexerto's page recommends the Shrewsbury SM-69; PowerPyx suggests the Mediator, or a bow with heavy arrows, from mid-range.\nPowerPyx: search the muddy brush just south of the old radar dish; it charges if spooked. The Click places the point north of the airstrip. The county comes from PowerPyx filing this hunt under Kelly County.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21636,7 +21692,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/unique-wild-boar/",
         "stance": "mentions",
         "access": "read",
-        "note": "Recommended weapon: SM-69."
+        "note": "Recommended weapon: Shrewsbury SM-69. Location only as a map pin."
       },
       {
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
@@ -21718,8 +21774,8 @@
   },
   {
     "id": "world-activities.unique-buck-where",
-    "text": "Unique Buck: once Bret's clue has arrived, hunt it on the coast north-east of Grayson, Lummox County. Pays $6,400 to $11,250; load it into a vehicle and drive it to Bret.",
-    "detail": "Weapon: the game's hunting card names the SM-69 (Dexerto). PowerPyx suggests a scoped Mediator.\nCheck the wooded clearing just past the coastal cliffs and use a scope: it bolts quickly.",
+    "text": "Unique Buck: once Bret's clue has arrived, look for it on the coast north-east of Grayson, Lummox County. It pays $6,400 to $11,250, and the carcass has to reach Bret by vehicle.",
+    "detail": "Weapon: PowerPyx uses a scoped Mediator; Dexerto's page recommends the Shrewsbury SM-69.\nPowerPyx: search the wooded clearing beyond the coastal cliffs, and take the headshot before it runs.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21767,7 +21823,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/unique-buck/",
         "stance": "mentions",
         "access": "read",
-        "note": "Recommended weapon: SM-69."
+        "note": "Recommended weapon: Shrewsbury SM-69. Location only as a map pin."
       },
       {
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
@@ -22382,8 +22438,8 @@
   },
   {
     "id": "world-activities.hunting-weapon-mediator-foxes-coyotes",
-    "text": "Use the Hawk & Little Mediator on foxes, coyotes and bobcats, their black and silver coats included.",
-    "detail": "All nine: American Red Fox, Black Fox, Golden Fox, Gray Fox, Leonida Black Bobcat, Leonida Bobcat, Northern Black Coyote, Northern Coyote and Northern Silver Coyote.\nThe golden fox's page also names the Mediator, though PowerPyx took it with the W-22; PowerPyx adds that the W-22 works on the black fox and coyote if every shot is perfect.",
+    "text": "Use the Hawk & Little Mediator on foxes, coyotes and bobcats, their black and silver coats included; for the golden fox PowerPyx gives the W-22 instead, though Dexerto names the Mediator.",
+    "detail": "Dexerto pages that name it: American Red Fox, Black Fox, Golden Fox, Gray Fox, Leonida Black Bobcat, Leonida Bobcat, Northern Black Coyote, Northern Coyote and Northern Silver Coyote.\nThe golden fox's page names the Mediator, while PowerPyx gives the W-22 for that animal in Bret's deck; PowerPyx adds that the W-22 works on the black fox and coyote if every shot is perfect.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -22531,7 +22587,7 @@
   {
     "id": "world-activities.hunting-coast-and-town-animals",
     "text": "Near the coast you can hunt the American crocodile and marsh rabbit, found nowhere else, plus snakes, iguanas, the cane toad and box turtles; in town, iguanas, raccoons, the opossum, squirrel, skunk and Canada goose.",
-    "detail": "Coastal (16): American Crocodile, Blue Axanthic Iguana, Box Turtle, Cane Toad, Corn Snake, Eastern Coral Snake, Eastern Diamondback Rattlesnake, Eastern Gray Squirrel, Gloriana Opossum, Green Iguana, Gulf Coast Box Turtle, Leonida Cottonmouth, Leonida Kingsnake, Marsh Rabbit, Northern Albino Raccoon and Northern Raccoon.\nUrban (10): Blue Axanthic Iguana, Box Turtle, Canada Goose, Eastern Gray Squirrel, Eastern Spotted Skunk, Gloriana Opossum, Green Iguana, Gulf Coast Box Turtle, Northern Albino Raccoon and Northern Raccoon.",
+    "detail": "Coastal, not counting unique animals (16): American Crocodile, Blue Axanthic Iguana, Box Turtle, Cane Toad, Corn Snake, Eastern Coral Snake, Eastern Diamondback Rattlesnake, Eastern Gray Squirrel, Gloriana Opossum, Green Iguana, Gulf Coast Box Turtle, Leonida Cottonmouth, Leonida Kingsnake, Marsh Rabbit, Northern Albino Raccoon and Northern Raccoon.\nUrban, not counting unique animals (10): Blue Axanthic Iguana, Box Turtle, Canada Goose, Eastern Gray Squirrel, Eastern Spotted Skunk, Gloriana Opossum, Green Iguana, Gulf Coast Box Turtle, Northern Albino Raccoon and Northern Raccoon.\nDexerto also tags the unique crocodile and unique wild boar Coastal only, the unique buck Coastal and Forest, and the unique black bear and unique coyote Urban.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -22566,7 +22622,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/",
         "stance": "supports",
         "access": "read",
-        "note": "Habitat tags per animal."
+        "note": "Habitat tags per animal, unique animals included."
       }
     ],
     "first_seen": "2026-11-20",
@@ -22578,7 +22634,7 @@
   {
     "id": "world-activities.hunting-forest-animals",
     "text": "In the forests: bears, panthers, wild boar, foxes, coyotes, bobcats, rattlesnakes and wild turkeys; the black fox, black panther and armadillo live only there.",
-    "detail": "Forest only: Black Fox, Leonida Black Panther and Nine-Banded Armadillo.\nAll tagged Forest (31): American Black Bear, American Red Fox, Black Fox, Box Turtle, Corn Snake, Eastern Coral Snake, Eastern Cottontail Rabbit, Eastern Diamondback Rattlesnake, Eastern Gray Squirrel, Eastern Spotted Skunk, Gloriana Opossum, Golden Fox, Gray Fox, Gulf Coast Box Turtle, Leonida Black Bobcat, Leonida Black Panther, Leonida Bobcat, Leonida Kingsnake, Leonida Panther, Leonida Wild Turkey, Leonida Wild White Tom, Nine-Banded Armadillo, Northern Albino Raccoon, Northern Black Coyote, Northern Coyote, Northern Raccoon, Northern Silver Coyote, Piebald Whitetail Buck, Soot-Spotted Cottontail Rabbit, Spotted Wild Boar and Wild Boar.",
+    "detail": "Forest only: Black Fox, Leonida Black Panther and Nine-Banded Armadillo, and the unique panther.\nAll tagged Forest, not counting unique animals (31): American Black Bear, American Red Fox, Black Fox, Box Turtle, Corn Snake, Eastern Coral Snake, Eastern Cottontail Rabbit, Eastern Diamondback Rattlesnake, Eastern Gray Squirrel, Eastern Spotted Skunk, Gloriana Opossum, Golden Fox, Gray Fox, Gulf Coast Box Turtle, Leonida Black Bobcat, Leonida Black Panther, Leonida Bobcat, Leonida Kingsnake, Leonida Panther, Leonida Wild Turkey, Leonida Wild White Tom, Nine-Banded Armadillo, Northern Albino Raccoon, Northern Black Coyote, Northern Coyote, Northern Raccoon, Northern Silver Coyote, Piebald Whitetail Buck, Soot-Spotted Cottontail Rabbit, Spotted Wild Boar and Wild Boar.\nThe unique buck and unique white fox are tagged Forest as well.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -22613,7 +22669,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/",
         "stance": "supports",
         "access": "read",
-        "note": "Habitat tags per animal."
+        "note": "Habitat tags per animal, unique animals included."
       }
     ],
     "first_seen": "2026-11-20",
@@ -22887,7 +22943,7 @@
   {
     "id": "world-activities.fish-hotspots-guides-differ",
     "text": "Fishing guides place many hotspots differently, and a fish also bites in other water of its kind: use the purple fishing markers on the in-game map, then move along the same water if nothing bites.",
-    "detail": "Atlantic tarpon: Dexerto puts it off the Mariana County coast, U7BUY north-west of Port Gellhorn, NoobFeed south of the Wonder Whale.\nPermit: Dexerto near Southwind, U7BUY south of Vice-Dale County, NoobFeed west of Mile Zero Air Station.\nLeonida gar: Dexerto at Waxman Island, U7BUY west of Hamlet in Grassrivers, NoobFeed west of the Vice Beach police station.\nSome maps also use other names: Atlantic herring, red northern snapper, sea rock bass, Florida gar.",
+    "detail": "Atlantic tarpon: Dexerto puts it off the Mariana County coast, U7BUY north-west of Port Gellhorn, NoobFeed south of the Wonder Whale.\nPermit: Dexerto near Southwind, U7BUY south of Vice-Dale County, NoobFeed west of Mile Zero Air Station.\nLeonida gar: Dexerto at Waxman Island, U7BUY west of Hamlet in Grassrivers, NoobFeed west of the Vice Beach police station.\nU7BUY notes that some maps use other names: Atlantic herring, red northern snapper, sea rock bass.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -22989,6 +23045,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Habitat and size for each fish."
+      },
+      {
+        "url": "https://www.u7buy.com/blog/gta-6-fishing-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Candy fish: by boat on Lake Leonida, north-east of Ambrosia, on its own lure."
       }
     ],
     "first_seen": "2026-11-20",
@@ -23035,6 +23097,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Habitat and size for each fish."
+      },
+      {
+        "url": "https://www.u7buy.com/blog/gta-6-fishing-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Large saltwater lure for the thread herring and yellowfin tuna; medium for the black grouper, hogfish and spotted moray eel."
       }
     ],
     "first_seen": "2026-11-20",
@@ -23282,7 +23350,7 @@
   },
   {
     "id": "world-activities.fishing-36-pins-35-species",
-    "text": "Maps show 36 fishing pins for 35 species because the Atlantic spadefish has two hotspots.",
+    "text": "Some interactive maps show 36 fishing pins for 35 species, because the Atlantic spadefish has a second hotspot.",
     "detail": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -23574,7 +23642,7 @@
   {
     "id": "world-activities.rusty-anchor-what-is-there",
     "text": "The Rusty Anchor, a tavern in Key Lento, has a pool table whose challenger counts toward 100%, and Nine1Nine Dancers card No. 1 (Aimie, Pink) on the men's room toilet.",
-    "detail": "If the pool player is not there, come back later.\nTwo fan guides put Message in a Bottle no. 4 a short way north-east, on the shore.\nThe bar also figures in early story and side jobs; those notes show once you reach them.",
+    "detail": "If the pool player is not there, come back later or reload (PowerPyx).\nOne fan guide (helpergta6) puts Message in a Bottle no. 4 near the Rusty Anchor and its outdoor bar.\nThe bar also figures in early story and side jobs; those notes show once you reach them.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -23632,7 +23700,7 @@
         "url": "https://helpergta6.com/gta-6-messages-in-a-bottle-guide/",
         "stance": "mentions",
         "access": "read",
-        "note": "Message in a Bottle no. 4 washes up close by."
+        "note": "Bottle 4 near the Rusty Anchor and its outdoor bar, north-east of bottle 3."
       }
     ],
     "first_seen": "2026-11-18",
@@ -23833,9 +23901,9 @@
   {
     "id": "world-activities.bluegrass-where",
     "text": "Bluegrass is a farming town in Vice-Dale County.",
-    "detail": "PowerPyx's map list leaves it out.",
+    "detail": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -23949,7 +24017,7 @@
   {
     "id": "world-activities.big-pine-where",
     "text": "Big Pine is in North Mariana County.",
-    "detail": "No guide read describes the place itself, and PowerPyx's map list leaves it out.",
+    "detail": "No guide read describes the place itself; VGC puts the President's bunker in the forests of North Mariana County, close to Big Pine.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -24512,8 +24580,8 @@
   },
   {
     "id": "world-activities.no-theme-park-open",
-    "text": "There is no Disney- or Universal-style theme park: Rockstar said a working one was too much work without a story reason. No guide read says what the Gellhorn Fun Fair landmark holds, or whether it is derelict.",
-    "detail": "SVG lists an Emerald Springs theme park in Kelly County as a side activity but does not describe it.\nRead 7 Dec 2026: GGRecon, Dexerto and SVG; GamesRadar's locations guide gave no text.\nNo player thread was found on 7 December either.\nNo guide read mentions a water park or waterslides either (GGRecon re-read 7 December).",
+    "text": "There is no Disney- or Universal-style theme park: GGRecon reports Rockstar North's Rob Nelson saying one would be a lot of work with no story reason for it. No guide read says what the Gellhorn Fun Fair landmark holds.",
+    "detail": "SVG lists an Emerald Springs theme park in Kelly County as a side activity but does not describe it. No guide read says whether Gellhorn Fun Fair is derelict.\nRead 7 Dec 2026: GGRecon, Dexerto and SVG; GamesRadar's locations guide gave no text.\nNo player thread was found on 7 December either.\nNo guide read mentions a water park or waterslides either (GGRecon re-read 7 December).",
     "kind": "open-question",
     "status": "confirmed",
     "spoiler": 0,
@@ -24550,13 +24618,13 @@
         "url": "https://www.ggrecon.com/articles/gta-6-no-theme-park-disney-world/",
         "stance": "supports",
         "access": "read",
-        "note": "Re-read 7 Dec: no theme park; nothing on a water park."
+        "note": "Re-read 7 Dec: no Disney World-style park; Rob Nelson (Rockstar North, to VGC) cites the workload and no story reason; nothing on a water park."
       },
       {
         "url": "https://www.dexerto.com/gta/rockstar-says-gta-6-wont-include-disney-world-or-universal-studios-3413694/",
         "stance": "supports",
         "access": "read",
-        "note": "Rockstar's Paul MacPherson: some exact Florida places, such as the Orlando parks, are left out."
+        "note": "Pre-release: Rockstar confirms Disney World and Universal are left out; MacPherson's quoted words name no park and give no workload reason."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
@@ -25037,7 +25105,7 @@
   {
     "id": "world-activities.full-golf-courses-closed",
     "text": "GAMES.GG says the two full-size courses, Leaf Links and Mount Hailes, are private and guarded: you cannot walk onto either, and neither counts for 100%.",
-    "detail": "Against it: FinalBoss lists records for both courses, and Bret's golf course alligator is hunted by a pond on Leaf Links.",
+    "detail": "Against it: the other side of this dispute cites a guide that lists records for both courses, and the Almanac's hunting notes place an alligator hunt by a pond on Leaf Links.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 0,
@@ -26284,7 +26352,7 @@
   {
     "id": "world-activities.hairstyles-not-kept",
     "text": "A hairstyle you paid for is not kept: going back to it later means paying again.",
-    "detail": "GAMES.GG says the same. Prices are in the haircut prices note.",
+    "detail": "Prices are in the haircut prices note.",
     "action": null,
     "kind": "mechanic",
     "status": "confirmed",

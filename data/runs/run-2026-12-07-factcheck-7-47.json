@@ -1,0 +1,834 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-47",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 47 of fact-check 7",
+  "domains": [
+   "story-structure"
+  ],
+  "note": "Source audit, wider pass, shard 47: 55 story-structure notes (PowerPyx character pages, Chapter 1 to 5 mission starts, unlocks and tips, Pete's deliveries, Freddie's bunker, the Lorena transfers) from docs/qa/scratch/factcheck7/in-47.json, each read clause by clause against every cited page, one request per page through WebFetch. GTABase not requested (blocked); the one Reddit thread checked against relay record 23."
+ },
+ "checks": [
+  {
+   "claim": "story-structure.ch3-lorena-who",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Lorena page (read, 21 Nov): aunt, cutscenes and phone only, two optional $5,000 BuckMe transfers in Chapter 3. PowerPyx's Send More Money to Lorena walkthrough (read, 18 Nov) calls the second transfer mandatory. The text now gives both readings; that page is linked and first_seen moves to 18 Nov."
+  },
+  {
+   "claim": "story-structure.ch1-heder-wife-who",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Lori Heder page (read, 21 Nov): Brian's wife; first seen at his pool at the end of Hey Arnold; pink carbine rifle in Swamped; often with Brian in cutscenes. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-m08-pair-window",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text, and too close. PowerPyx Making Gainz (read, 20 Nov): no public time together until VCIA Takedown; only the Y Hotel room; it suggests delaying Making Gainz for other activities and says the split makes the relationship level harder. It never mentions dates, so 'do dates first' is narrowed. Reworded in a new sentence shape."
+  },
+  {
+   "claim": "story-structure.mami-knows-best-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 18 Nov): after Dealer's Choice; Lucia meets her mother Mia and drives with her to a property in Hamlet. VGC (read, 22 Nov): after Dealer's Choice, Lucia only, Mia's car to her new property in Hamlet. Held as written."
+  },
+  {
+   "claim": "story-structure.mami-knows-best-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. VGC (read, 22 Nov): shoot the alligator fast or the mission fails; Focus Mode recommended. PowerPyx (read, 18 Nov): shoot quickly; R1/RB closes the claw to grab cars and smash them; no throwing, no fail stated. 'Throw' softened. The gator clause is on both pages, so confirmed stands."
+  },
+  {
+   "claim": "story-structure.ch1-pipework-tenant",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Text held. PowerPyx Mandy page (read, 21 Nov): rent collected for Brian; sink; a box of cigars as payment. PowerPyx Pipework (read, 18 Nov) gives the reward as one Macizo Cigar from the floor; VGC Pipework (read, 18 Nov) has Mandy pay money. The difference is now in the detail, with both pages linked as mentions."
+  },
+  {
+   "claim": "story-structure.ch3-street-racing-crew-member-who",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text and detail. PowerPyx Manuel page (read, 21 Nov): Hit 'n' Run VC racer, a Guardia Brothers dealer; a group-chat message invites you to a race with the crew; you can race him; met in person in Yago's mission Brother To Brother as the deal's contact. 'The first street race' and 'Yago's last mission' are not on the page; cut."
+  },
+  {
+   "claim": "story-structure.ch2-afternoon-delight-people",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Mario, Lucky and Martin pages (read, 21 Nov): male strippers on ladies' night; they go on stage only if Jason agrees; Martin is the security man, met in the back office only then. The condition is restored."
+  },
+  {
+   "claim": "story-structure.ch1-mattia-who",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text and detail. PowerPyx Mattia page (read, 21 Nov): Italian, powerful and connected; Kat his girlfriend; pool at the Rusty Anchor in Coming Home; Day Release and Tourist Trap (Take Up Mattia's Offer) in its mission list; surname printed Turro once. It does not say he draws Jason into his business (cut). Bag: Daycare Center locker in one passage, Community Center in another; the detail no longer counts two. Screen Rant (read, 19 Nov) and Beebom (read, 25 Nov) list Mattia Tauro."
+  },
+  {
+   "claim": "story-structure.ch3-polilla-negra-hideout-boss-who",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail only. PowerPyx Monty page (read, 21 Nov): leader of the hideout (spelled Pollia Negra there); Lucia and Andrea go there; first met in Chapter 3 First Impressions; Monty's 1922 Pistol. The detail's printing in The Missing Link walkthrough rests on a page this note does not cite; cut. Text held."
+  },
+  {
+   "claim": "story-structure.ch4-ajax-gym-friend-who",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Nate Bozer page (read, 21 Nov): part of Kordell Grant's crew of muscular bodybuilders; shows Lucia around the gym; friendly with her; wants her help selling his body oil at Muscle Beach. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-m14-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Nate Will Be in Touch (read, 24 Nov): after Dirty Work; Lucia only; the call comes while playing as Lucia, once Too Much Baggage, Watch It, Adventures in Babysitting, Rafa's Kidnapping, Fresh Evidence and Child's Play are done; starts Power Play. 'Child's Play finished as Lucia' was a misreading; corrected. One ask removed: \"child's play as lucia\"."
+  },
+  {
+   "claim": "story-structure.new-look-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx New Look (read, 18 Nov; the first request failed with a network error, the second read it): marked after Girl's Trip; any hairstyle at the Pearl House Hair Salon in Port Gellhorn. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-vape-shop-contact-who",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail only. PowerPyx Nico page (read, 21 Nov): Vape & Smoke Shop contact; Yasmani gives him your number after the three Chapter 3 jewelry heists; picks up stolen goods from your garages for an extra fee, paying less than delivering them yourself. Text held. The detail's KeenGamer and 'other guides' are not cited by this note; cut."
+  },
+  {
+   "claim": "story-structure.overnight-charges-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Overnight Charges (read, 18 Nov): after What's in the Bag?; motel front desk, reception on your left after leaving the room. Held as written."
+  },
+  {
+   "claim": "story-structure.overnight-charges-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Overnight Charges (read, 18 Nov): inspecting the wall map in reception unfogs Port Gellhorn. Held as written."
+  },
+  {
+   "claim": "story-structure.got-pills-painkiller-supplier-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Painkiller Supplier (read, 18 Nov): listed after Girl's Trip; no map marker; first call renames it Dunk Will Be in Touch; a second call starts the next mission. Held as written."
+  },
+  {
+   "claim": "story-structure.got-pills-painkiller-supplier-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Painkiller Supplier (read, 18 Nov): the calls take a few in-game days; working on Pick Up a Gun, Moses, New Look, How Do I Look? and Ambulance Chaser brings them on. Held as written."
+  },
+  {
+   "claim": "story-structure.got-pills-painkiller-supplier-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Painkiller Supplier (read, 18 Nov): the second call starts Slam Dunk. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-m05-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx Party Hard (read, 19 Nov): after Lawyer Up; Valentina's security job; meet at VCIA. VGC (read, 2 Dec): after Lawyer Up; Valentina calls; private terminal at Vice City International Airport (the terminal is VGC's). Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-m05-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx (read, 19 Nov): silenced pistol, no extra ammo; Focus highlights enemies when not aiming; crouch down the left side to the stairwell. VGC (read, 2 Dec): Focus un-aimed shows gunmen through walls; crouch along the left to the stairwell, then a vent to the party floor; spotted means a shootout, no fail. The text had it all on the party floor; corrected. Stealth tips on both pages: confirmed stands."
+  },
+  {
+   "claim": "story-structure.ch4-andres-who",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Andres page (read, 21 Nov): leads Megamundo, the biggest Spanish-language TV network; in Vice City for its new office; first met in Party Hard (Work Personal Security); Adventures in Babysitting (Work Security for Andres) in its mission list. PowerPyx Paulo page (read, 21 Nov): his security guard. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-babysitting-night-people",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx pages (read, 21 Nov): Paulo, Andres's guard, meets Jason at the mansion; Emelda the maid in the pool cutscene with Rafa; Rafa, Andres's son; Hector runs the club; Marti his right-hand man; Donatello an actor; Rocco Andres's dealer, waiting outside the club. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-delivery-red-circles",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Overreach in text. PowerPyx Backseat Pilot (read, 18 Nov): red circles bring a wanted level and waste time; fly back to the hangar. PowerPyx Pete's Deliveries (read, 18 Nov): red circles bring a wanted level. GameRant (read, 27 Nov): no red circles; a route looping the drops; $3,000 off if the plane is not returned. 'Plan a route that ends near the hangar' is not on GameRant; reworded to its $3,000 point. GAMES.GG (read, tier 4, 23 Nov) also warns of the circles and is now linked. The red circles rest on one tier 2 publisher: confirmed lowered to reported."
+  },
+  {
+   "claim": "story-structure.ch4-two-delivery-runs-either-order",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail only. PowerPyx (read, 18 Nov): two runs after Backseat Pilot, any order; Southpoint (Mariana County) field with a gunfight, by 20:00, winning not needed; Avery Allen (Kelly County) seaplane water landing, by 14:00; $20,000 each if all are delivered in time. GAMES.GG (read, 23 Nov) and FinalBoss (read, updated 1 Dec) agree. 'Fixed clock times, so start early in the day' is on no page; replaced with GAMES.GG's two hours per deadline. Text held. One ask removed: \"start early in the day pete\"."
+  },
+  {
+   "claim": "story-structure.girls-trip-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Moses, New Look and Pick Up a Gun pages (read, 18 Nov): each marked after Girl's Trip; Pick Up a Gun optional. Painkiller Supplier and How Do I Look? were on no cited page. PowerPyx's Painkiller Supplier page (read, 18 Nov), now linked, lists it after Girl's Trip and names How Do I Look? among jobs to do meanwhile; the text says so."
+  },
+  {
+   "claim": "story-structure.pick-up-a-gun-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Pick Up a Gun (read, 18 Nov): optional; marked after Girl's Trip; Gellhorn Outfitters in Port Gellhorn; buy a weapon or take an old one from the gun locker. Held as written."
+  },
+  {
+   "claim": "story-structure.pick-up-a-gun-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Pick Up a Gun (read, 18 Nov): reward a gun; names no unlock; counts toward the optional missions for the 100% checklist. 'Unlocks nothing new' was a reading of silence; reworded."
+  },
+  {
+   "claim": "story-structure.pick-up-groceries-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Pick Up Groceries (read, 18 Nov): optional, after Feng Shui; any three marked items at the Key Lento grocery store; trunk, drive home, carry them in. VGC Coming Home (read, 18 Nov) lists the grocery errand before the prison pickup (mentions). Held as written."
+  },
+  {
+   "claim": "story-structure.pipework-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Pipework (read, 18 Nov): needs Gear Up, Lab Fees, Just a Scratch and Unwanted Attention; talk to Mandy outside her house in Key Lento. VGC Pipework (read, 18 Nov): begins by driving to Mandy's house (mentions). Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-o1-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Pool Day (read, 19 Nov): at the pool bar Eddie Acosta invites Jason; accept or decline, you are invited anyway; the optional Attend Eddie Acosta's Party is added to the map. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-m17-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Power Play (read, 20 Nov): $40,000; the Snap Gun opens the planning room quietly; the shirts, the bags near the garage door and the whiteboard can be photographed, but the plans are on the whiteboard's back. Reworded so the optional photos are not presented as required."
+  },
+  {
+   "claim": "story-structure.ch4-m17-start",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Power Play (read, 20 Nov): after Child's Play; Lucia goes to the crew's base in Salton; the receptionist directs her down the hall; then you switch to Jason. 'Asks for Kordell at the reception desk' was sharper than the page; reworded."
+  },
+  {
+   "claim": "story-structure.ch5-m08-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Wrong. PowerPyx Protective Custody (read, 22 Nov): one magazine to start; run over enemies to collect ammo (on foot, not driving); use the long guns picked up in the precinct room; rush across the yards and ignore the enemies behind; the Abe's office prompt runs the final two missions in a row. 'Drive over' corrected; 'armoury' softened."
+  },
+  {
+   "claim": "story-structure.ch5-m08-tip-2",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Protective Custody (read, 22 Nov): stay in cover while the gunner fires; shoot him in the head above the gun; vehicle trunks hold weapons, body armour and healing; the pool task needs three banks off the walls. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-ajax-gym-crew",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Kordell, Raina, Francisco and Nate pages (read, 21 Nov): the crew of four trains at Ajax Gym; met in Heavy Lifting. PowerPyx J-Wang page (read, 21 Nov): Ajax Gym manager, shows Jason around in Heavy Lifting. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-ajax-gym-lifter-who",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Raina page (read, 21 Nov): Russian bodybuilder in Kordell's crew; speaks Russian and English; Lucia first meets her in the Ajax Gym women's changing room in Heavy Lifting. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-shayna-pickup-boyfriend",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Raph page (read, 21 Nov): Shayna's boyfriend, a drug dealer; met at his house in the optional Pick up Shayna mission, with Lucia talking to Shayna there; places it in Chapter 4, as the detail says. Reddit thread not opened: relay record 23 (T19, 23 Nov) has the poster play the pick-up as Lucia, no chapter, matching the link note. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-bank-call-wait-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail only. PowerPyx Raul's Next Job (read, 18 Nov): after Credit Check; no marker; the call typically comes within one day; do other quests or sleep; the call brings Sinfrontera National Bank (Scope Out the Bank). Text held. 'In Tequesta' is not on the page; cut."
+  },
+  {
+   "claim": "story-structure.ch3-bricked-up-people",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Raymond page (read, 21 Nov): in charge of the crack lab at Venture Apartments, where the San4Sans are; Boobie sends you for his bricks of coke. PowerPyx Ernesto page (read, 21 Nov): never shown, only a name in phone subtitles. Held as written."
+  },
+  {
+   "claim": "story-structure.don-gone-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Wrong. VGC Don Gone (read, 18 Nov): leave the area and you call Brian, which ends the mission; it does not mention Lucia's call. PowerPyx Recalibration (read, 18 Nov): Lucia calls during or after Don Gone and Donnie's Lost Drugs. 'A call from Brian' corrected to Jason calling him. No clause is on two pages: confirmed lowered to reported. One ask removed: \"brian never called\"."
+  },
+  {
+   "claim": "story-structure.recalibration-start",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Text held. PowerPyx Recalibration (read, 18 Nov): Lucia calls during or after Don Gone and Donnie's Lost Drugs; it starts when you return home; fishing and grilling with Cal. VGC (read, 18 Nov): fishing with Cal; start by heading to Cal's house; no call. The start, the note's main point, is on PowerPyx only: confirmed lowered to reported."
+  },
+  {
+   "claim": "story-structure.recalibration-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 18 Nov): cast, R2 on a bite, push against the fish's direction; flip three pieces on the grill. VGC (read, 18 Nov): the same controls; flip them before they burn (the burn is VGC's). Held as written."
+  },
+  {
+   "claim": "story-structure.lake-leonida-bunker-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Text held. PowerPyx Retest (read, 22 Nov): compound in North Leonard County on the north side of Lake Leonida; break in once, unmarked; Freddie messages after a few in-game days. GAMES.GG (read, tier 4, updated 27 Nov): north of Lake Leonida, first visit unmarked. GTABase not requested (blocked); its link note does not cover the unlock. One tier 2 page for the main clause: confirmed lowered to reported."
+  },
+  {
+   "claim": "story-structure.lake-leonida-first-break-in",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Overreach in text. PowerPyx Retest (read, 22 Nov): on the east side the loader pushes the lone container aside to reveal a staircase; proximity mines show a red light and beep, walk round or shoot them; two drones. 'Orange' and 'find the mines with Focus' are not on the page; cut. GTABase not requested (blocked); its link note does not cover the route. One tier 2 page: confirmed lowered to reported. Two asks removed: \"orange container\", \"use focus to see mines\"."
+  },
+  {
+   "claim": "story-structure.lake-leonida-retest-route",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Text held. PowerPyx Retest (read, 22 Nov): tunnel sealed; climb the water tower at the north-east corner, jump to the building below; an automatic weapon; drones in two waves (two, then three). GAMES.GG (read, tier 4): same route, wave count not given. GTABase not requested (blocked). One tier 2 page: confirmed lowered to reported."
+  },
+  {
+   "claim": "story-structure.ch2-mud-club-riders",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Brittney and Ricky pages (read, 21 Nov): Billy's Thrillbilly biker crew; first met in the Chapter 2 optional mission Thrillbillies. PowerPyx Ian page (read, 22 Nov): in Billy's biker gang, robbing with him; first met in Twist Wrist, Smash, Grab. 'Billy's partner' and 'the first Thrillbillies job' reworded."
+  },
+  {
+   "claim": "story-structure.ch4-club-promoter-people",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Royce Jones page (read, 21 Nov): the club promoter Dre'Quan wants to impress, wanting the Dimez to headline; met at the Doigt d'Or hotel pool in Watch It, next to Briana (spelled Brianna there). PowerPyx Briana page (read, 21 Nov): his assistant; back in Fresh Evidence at the end of Chapter 4. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-law-office-receptionist",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Text held. PowerPyx Sandy page (read, 21 Nov): receptionist at Lucretia Law Group, a young man; Jason goes back downstairs after meeting Abe for the disclosure forms. One ask was wrong and is removed: \"lawyer office front desk woman\"."
+  },
+  {
+   "claim": "story-structure.ch3-street-race-organiser-who",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text (minor). PowerPyx Santiago page (read, 21 Nov): street race organiser; first met in Join a Street Race, Chapter 3; invites you to the next race by phone message; you return to challenge Yago. 'Invitations to later races' narrowed to the next one."
+  },
+  {
+   "claim": "story-structure.send-money-to-lorena-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Send Money to Lorena (read, 18 Nov): Lorena calls after Mami Knows Best; no marker; $5,000 via BuckMe from your checking account. Held as written."
+  },
+  {
+   "claim": "story-structure.send-money-to-lorena-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text (minor). PowerPyx Send Money to Lorena (read, 18 Nov): no reward. PowerPyx Send More Money to Lorena (read, 18 Nov): a few in-game days later a message from Lorena with pictures of Tommy, then the task appears. 'Asks for more' reworded to the message bringing the next task."
+  },
+  {
+   "claim": "story-structure.send-more-money-to-lorena-start",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text (minor). PowerPyx Send More Money to Lorena (read, 18 Nov): message a few in-game days after the first; another $5,000 via BuckMe completes it instantly; mandatory. 'In one transfer' was implied, not stated; reworded. One ask removed: \"must send in one transfer\"."
+  },
+  {
+   "claim": "story-structure.send-more-money-to-lorena-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Send More Money to Lorena (read, 18 Nov): a mandatory main mission; another $5,000 via BuckMe; no reward; no account named. 'Checking' is on the first-transfer page (read, 18 Nov) only; the text no longer names it. PowerPyx's Lorena page (read, 21 Nov) calls both transfers optional; recorded in the detail. Both linked as mentions. One ask removed: \"keep 5000 in checking\"."
+  },
+  {
+   "claim": "story-structure.oceanarium-job-no-cash",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx Sisters of the Sea (read, 25 Nov): no reward. GameRant (read, 19 Nov): no money for the mission. The Click (read, tier 4, 25 Nov): no cash payment. Held as written."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://beebom.com/gta-6-voice-actors-cast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-pilot-pete-the-last-mile",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-backseat-pilot-best-route-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/how-join-dodos-rising-protest-group-sister-of-the-sea-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-petes-deliveries-missions-time-limits-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-retest-freddies-defenses-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-cast-voice-actors/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/retest-freddies-defenses",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-andres-de-leon-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-briana-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-brittney-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-donatello-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-emelda-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-ernesto-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-francisco-delgado-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-hector-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-ian-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-j-wang-jalen-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-kordell-grant-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-lorena-caminos-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-lori-heder-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-lucky-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-mami-knows-best-catch-up-with-mia-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-mandy-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-manuel-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-mario-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-marti-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-martin-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-mattia-tauro-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-monty-monterossa-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-nate-bozer-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-nate-will-be-in-touch-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-new-look-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-nico-vape-smoke-shop-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-paulo-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-pick-up-a-gun-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-pick-up-groceries-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-pool-day-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-rafa-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-raina-koleva-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-raph-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-rauls-next-job-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-raymond-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-ricardo-ricky-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-rocco-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-royce-jones-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-sandy-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-santiago-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-sisters-of-the-sea-help-free-the-orca-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-last-mile-backseat-pilot-deliver-packages-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3xcqe/did_i_completely_mess_up_the_shayna_prison_pickup/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134438",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-coming-home-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-don-gone-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-mami-knows-best-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-party-hard-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-pipework-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-recalibration-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

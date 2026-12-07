@@ -90,7 +90,7 @@ for (const rel of scriptOrder()) {
   } catch (err) {
     fail('script failed to load: ' + rel + ' — ' + (err && err.stack ? err.stack.split('\n').slice(0, 3).join(' | ') : err));
   }
-  if (/(^|\/)kb\.js$/.test(rel)) addFixture();
+  if (/(^|\/)kb\.js$/.test(rel)) { addFixture(); addClipFixture(); }
 }
 
 /* ---------- the held-with-an-action fixture (round thirteen) ----------
@@ -102,6 +102,55 @@ for (const rel of scriptOrder()) {
  * print its key, its text or the run's remark on it; its action may show.
  * A view that takes `split.shown` and prints a note itself, rather than
  * through ui.claimList, is caught here. */
+/* ---------- the clip-boundary fixture (round fourteen) ----------
+ * A held one-word name ("Quillfeather", a grade 3 person) and an open place
+ * whose name begins with it ("Quillfeather Point", grade 0). An open grade 0
+ * note on a control names the place so that a title clipped at 110 (the
+ * Controls page, VCA.vis.title) would end on the held word alone. ui.esc
+ * would then stand it in, so the title would read "a character you have not
+ * met…" where the note names an open place. The drawn title must be the
+ * note's own words cut short; the counts prove it was drawn. */
+var CLIP; // set by addClipFixture(), while the scripts load
+function addClipFixture() {
+  const t = win.VCA_KB && win.VCA_KB.tables;
+  if (!t || !t.claim || !t.entity || !t.claim_entity) { fail('clip fixture: the export lacks the tables it needs'); return; }
+  const col = (tb) => Object.fromEntries(tb.cols.map((c, i) => [c, i]));
+  const E = col(t.entity), C = col(t.claim), L = col(t.claim_entity);
+  const ctl = t.entity.rows.find((r) => r[E.entity_type] === 'control' && r[E.spoiler] === 0 && !r[E.is_stub]);
+  if (!ctl) { notes.push('clip fixture: no open control to hang the note on; not added'); return; }
+  let eid = Math.max.apply(null, t.entity.rows.map((r) => r[E.entity_id]));
+  const ent = (key, type, name, grade) => {
+    const r = t.entity.rows[0].slice().map(() => null);
+    r[E.entity_id] = ++eid; r[E.key] = key; r[E.entity_type] = type; r[E.name] = name; r[E.summary] = null;
+    r[E.spoiler] = grade; r[E.chapter_number] = null; r[E.domain] = 'story-structure'; r[E.is_stub] = 0;
+    t.entity.rows.push(r);
+    return r;
+  };
+  ent('character:smoke-quillfeather', 'character', 'Quillfeather', 3);
+  ent('region:smoke-quillfeather-point', 'region', 'Quillfeather Point', 0);
+  // Pad so that slice(0, 109) ends inside "Point": the clip then drops "Po"
+  // and the words before it end on "Quillfeather".
+  const head = 'Smoke clip fixture: a title cut at a word must never end on the front of the open place ';
+  const pad = 'so '.repeat(Math.max(0, Math.ceil((94 - head.length) / 3)));
+  let pre = (head + pad).slice(0, 94);
+  pre = pre.replace(/\s*\S*$/, '') + ' ';
+  while (pre.length < 94) pre = pre.replace(/ $/, '. ');
+  const text = pre + 'Quillfeather Point, which shares its first word with a held name.';
+  const raw = text.slice(0, 109).replace(/\s+\S*$/, '');
+  if (!/ Quillfeather$/.test(raw)) { fail('clip fixture: the text does not put the boundary inside the open name (' + JSON.stringify(raw.slice(-30)) + ')'); return; }
+  const id = Math.max.apply(null, t.claim.rows.map((r) => r[C.claim_id])) + 1;
+  const row = t.claim.rows[0].slice();
+  const set = (k, v) => { if (k in C) row[C[k]] = v; };
+  set('claim_id', id); set('key', 'settings-controls.smoke-clip-fixture'); set('domain', 'settings-controls'); set('text', text); set('detail', null);
+  set('kind', 'tip'); set('status', 'confirmed'); set('spoiler', 0); set('chapter_from', null); set('chapter_to', null); set('dispute_id', null);
+  set('platform', null); set('action', null); set('action_spoiler', null); set('spoils_until_chapter', null); set('spoils_until_mission_id', null);
+  t.claim.rows.push(row);
+  const link = t.claim_entity.cols.map(() => null);
+  link[L.claim_id] = id; link[L.entity_id] = ctl[E.entity_id]; if ('ordinal' in L) link[L.ordinal] = -1;
+  t.claim_entity.rows.push(link);
+  CLIP = { key: 'settings-controls.smoke-clip-fixture', text, head: head.slice(0, 40), drawnHeld: 0, drawnOpen: 0 };
+}
+
 var FIX; // set by addFixture(), which runs while the scripts load, before this line
 function addFixture() {
   const kb = win.VCA_KB;
@@ -390,6 +439,22 @@ for (const st of STATES) {
         }
         if (/<script/i.test(out.html)) fail('emits a script tag: ' + where);
         if (/\son[a-z]+\s*=/i.test(out.html.replace(/>[^<]*</g, '><'))) fail('emits an inline event handler: ' + where);
+        if (CLIP && hunt && /^\/(browse|ref|controls)/.test(route.pattern)) {
+          const lc = huntDecode(out.html);
+          if (lc.indexOf(CLIP.head) >= 0 && lc.indexOf(CLIP.text) < 0) {
+            // The clipped title was drawn. Held: the guard must have dropped the
+            // held word; the hunt below checks the page for it too.
+            if (vis.heldNames().some((h) => h.key === 'character:smoke-quillfeather')) {
+              CLIP.drawnHeld++;
+              // What is drawn must be the note's own words, cut short: never a
+              // stand-in for the front of an open name, never the held word bare.
+              const at = lc.indexOf(CLIP.head), end = lc.indexOf('…', at);
+              const drawn = end > at ? lc.slice(at, end) : '';
+              if (!drawn || CLIP.text.indexOf(drawn) !== 0) fail('clip fixture [' + st.name + ']: a clipped title is not the words of the note cut short (' + JSON.stringify(drawn.slice(-40)) + ') at ' + where);
+              else if (/Quillfeather$/.test(drawn)) fail('clip fixture [' + st.name + ']: a clipped title ends on a held name at ' + where);
+            } else CLIP.drawnOpen++;
+          }
+        }
         if (FIX && hunt) {
           const fc = store.claim(FIX.key);
           const v = fc ? vis.claim(fc) : { open: true };
@@ -418,6 +483,11 @@ for (const st of STATES) {
 
 watching = false;
 
+if (CLIP) {
+  if (!store.claim(CLIP.key)) fail('clip fixture: the store did not take the fixture note');
+  else if (!CLIP.drawnHeld) fail('clip fixture: no page drew the clipped title while the name was held, so the clip boundary was not tested');
+  notes.push('clip fixture: clipped title drawn ' + CLIP.drawnHeld + ' time(s) with the name held, ' + CLIP.drawnOpen + ' with it open');
+}
 if (FIX) {
   if (!store.claim(FIX.key)) fail('fixture: the store did not take the fixture note');
   else if (!FIX.seenAction) fail('fixture: the Changes page never showed the held note\'s action, so the held-with-an-action path was not tested');

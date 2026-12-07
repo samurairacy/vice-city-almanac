@@ -171,8 +171,8 @@
   },
   {
     "id": "vehicles-travel.registration-fee-range",
-    "text": "After the free first one, registration fees scale with the car's value, from about $1,400 up to $100,000.",
-    "detail": "The numeric range is GTABase's alone. SlashGear says fees start at a few thousand dollars and climb steeply for expensive models.",
+    "text": "After the free first one, registration fees scale with the car's value; GTABase puts the range at about $1,400 to $100,000.",
+    "detail": "SlashGear says fees start at a few thousand dollars and can climb well above that for costly models, with no top figure. Dexerto's vehicle pages list $4,400 to register the '95 Annis Hellion and $6,000 for the '74 Declasse Vamos.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -215,7 +215,19 @@
         "url": "https://www.slashgear.com/2323394/how-to-register-car-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": "Fees start at a few thousand dollars and climb for expensive models."
+        "note": "First registration free; later fees follow the car's value, from a few thousand dollars; no top figure."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/95-annis-hellion/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Cost to register $4,400."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/muscle-cars/74-declasse-vamos/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Cost to register $6,000."
       }
     ],
     "first_seen": "2026-11-20",
@@ -1978,7 +1990,7 @@
   },
   {
     "id": "vehicles-travel.standard-tracker-no-reporting",
-    "text": "A standard (yellow) tracker never reports your location; it only blocks modification until registration.",
+    "text": "A standard (yellow) tracker does not track your location; it stops you modifying the car until it is registered.",
     "detail": "Settle by stealing a yellow-tracker car and leaving it stationary with the engine on for 30 seconds.",
     "kind": "mechanic",
     "status": "disputed",
@@ -2021,14 +2033,14 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.standard-tracker-reporting",
     "impact": 2
   },
   {
     "id": "vehicles-travel.standard-tracker-reports-when-stationary",
-    "text": "A standard (yellow) tracker alerts police if the stolen car stays motionless for several seconds.",
+    "text": "A standard (yellow) tracker alerts police once the stolen car has stood still for a few seconds.",
     "detail": null,
     "kind": "mechanic",
     "status": "disputed",
@@ -2061,7 +2073,7 @@
         "url": "https://beebom.com/gta-6-vehicle-trackers/",
         "stance": "supports",
         "access": "read",
-        "note": "Notifies police when motionless for several seconds."
+        "note": "Table: alerts the police after the car stays still for a few seconds."
       },
       {
         "url": "https://www.shacknews.com/article/151427/disable-vehicle-trackers-gta6",
@@ -2071,7 +2083,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.standard-tracker-reporting",
     "impact": 2
@@ -2292,8 +2304,8 @@
   },
   {
     "id": "vehicles-travel.randy-wishlist-18-cars",
-    "text": "Randy's Wish List asks for 18 rare and exotic vehicles before the final Mamba GT request.",
-    "detail": "Only one tier 2 source gives the count; GTABase says only 'some Wishlist deliveries'.",
+    "text": "Beebom says Randy's Wish List asks for 18 rare and exotic vehicles and closes with a last drop for the Mamba GT; it does not say whether the Mamba GT is one of the 18.",
+    "detail": "Only one tier 2 page read gives this count.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 1,
@@ -2329,7 +2341,7 @@
         "url": "https://beebom.com/gta-6-vehicle-trackers/",
         "stance": "supports",
         "access": "read",
-        "note": "States 18 rare and exotic vehicles."
+        "note": "18 rare and exotic vehicles; the questline ends with a last drop for the Mamba GT."
       }
     ],
     "first_seen": "2026-11-23",
@@ -2736,9 +2748,9 @@
   {
     "id": "vehicles-travel.condition-raises-sale-price",
     "text": "Cars in good condition sell for more, so repair a damaged car (a gas station works) before selling it.",
-    "detail": null,
+    "detail": "Shacknews says even a smashed-up car can be repaired at a gas station and then sold at a Pay 'n' Spray, and Gfinity suggests having Moses repair a car before you sell it to him. Neither says condition changes the price; that clause rests on GTABase, which could not be read on 7 Dec.",
     "kind": "tip",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
@@ -2781,7 +2793,7 @@
         "url": "https://www.shacknews.com/article/151427/disable-vehicle-trackers-gta6",
         "stance": "supports",
         "access": "read",
-        "note": "A badly damaged car can be repaired at a gas station and sold at a Pay 'n' Spray."
+        "note": "A smashed-up car can be repaired at a gas station, then sold at a Pay 'n' Spray; no word on price."
       },
       {
         "url": "https://www.gfinityesports.com/article/gta-6-how-to-repair-vehicles",
@@ -2791,7 +2803,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2958,10 +2970,10 @@
   },
   {
     "id": "vehicles-travel.partner-follow-two-cars",
-    "text": "Your partner can take over a second stolen car and follow you, letting you move two cars in one trip.",
-    "detail": "The only summary seen describes it for the cars Randy asks for; whether both cars count as sales in one visit is unverified.",
+    "text": "For a car Randy asks for, you can order your partner to follow you: they drive the wanted car while you stay in your own; no guide read says both cars can be delivered in one trip.",
+    "detail": "games.gg's advanced-tracker guide (read 7 Dec) gives the method, with Randy's requests as its examples, and says the Mamba GT and the final Thrax job work differently. Delivering two cars at once comes only from the first ChatGPT research summary, and is unverified.",
     "kind": "strategy",
-    "status": "lead",
+    "status": "anecdotal",
     "spoiler": 1,
     "chapter_from": 2,
     "chapter_to": null,
@@ -2992,8 +3004,8 @@
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-beat-advanced-trackers-in-gta-6/",
         "stance": "supports",
-        "access": "snippet",
-        "note": "Search summary: partner takes control of the requested car and follows you."
+        "access": "read",
+        "note": "Order your partner to follow: they take the requested car and trail you in it."
       },
       {
         "url": "https://chatgpt.com/",
@@ -3003,7 +3015,7 @@
       }
     ],
     "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3285,8 +3297,8 @@
   },
   {
     "id": "vehicles-travel.scooter-bros-premium-free-deliveries",
-    "text": "Scooter Bros Premium is a one-off upgrade that gives free daily deliveries, three a day plus one impound retrieval.",
-    "detail": "GTA+ reportedly raises the daily allowance (to five in some guides). Price is unconfirmed: $12,500 and $12,000 both appear in search summaries.",
+    "text": "Scooter Bros Premium, an upgrade to the car-delivery service, gives three free deliveries a day plus one impound delivery.",
+    "detail": "Beebom gives no price and does not say whether the upgrade is bought once. Rockstar's GTA+ page lists Scooter Bros Premium upgrades among members' transit benefits, with no numbers.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -3310,8 +3322,7 @@
       "impound lot free",
       "deliveries per day",
       "gta plus scooter bros",
-      "like the mechanic in gta online",
-      "is premium delivery a one time buy"
+      "like the mechanic in gta online"
     ],
     "entities": [
       "app:scooter-bros",
@@ -3333,23 +3344,23 @@
       },
       {
         "url": "https://egamers.io/gta-6-moses-mission-guide-scanning-for-trackers-using-the-slim-jim-and-registering-lucias-car/",
-        "stance": "supports",
-        "access": "snippet",
-        "note": "Search summary: three free deliveries per day."
+        "stance": "mentions",
+        "access": "read",
+        "note": "Read 7 Dec: Moses unlocks the Scooter Bros delivery app; no Premium or daily count."
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "vehicles-travel.scooter-bros-premium-price",
-    "text": "Scooter Bros Premium costs a one-time $12,500.",
-    "detail": "Two copy-site summaries disagree by $500; open the app to settle it.",
+    "text": "Rosenberry Rooms gives Scooter Bros Premium as a one-time $12,500.",
+    "detail": "Rosenberry Rooms (read 7 Dec) gives $12,500 once. The $12,000 figure came from a search summary of eGamers' Moses guide, and that page as read names no Premium price. Open the app to settle it.",
     "kind": "fact",
-    "status": "lead",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
@@ -3379,18 +3390,18 @@
       {
         "url": "https://www.rosenberryrooms.com/?p=376039",
         "stance": "supports",
-        "access": "snippet",
-        "note": "Search summary: $12,500 one-time."
+        "access": "read",
+        "note": "The premium upgrade costs $12,500, once."
       },
       {
         "url": "https://egamers.io/gta-6-moses-mission-guide-scanning-for-trackers-using-the-slim-jim-and-registering-lucias-car/",
-        "stance": "contradicts",
-        "access": "snippet",
-        "note": "Search summary: $12,000 one-time."
+        "stance": "mentions",
+        "access": "read",
+        "note": "Read 7 Dec: describes Scooter Bros but gives no Premium price."
       }
     ],
-    "first_seen": null,
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3822,8 +3833,8 @@
   },
   {
     "id": "vehicles-travel.ch1-mods-not-worth-it",
-    "text": "Do not spend heavily on mods for the Ganado in Chapter 1; the truck does not survive into Chapter 2.",
-    "detail": "Our inference from the vehicle loss; no source tested whether any mods carry over.",
+    "text": "The end of Chapter 1 takes your cars along with home and money (SVG), so do not spend heavily on mods before then; SVG names no car, and that the Ganado goes too is the Almanac's reading.",
+    "detail": "No source read says what becomes of upgrades, or tested whether any carry over.",
     "kind": "recommendation",
     "status": "reported",
     "spoiler": 2,
@@ -3861,7 +3872,7 @@
         "url": "https://www.svg.com/2325670/gta-6-chapter-1-ending-twist-lose-money-jason-car/",
         "stance": "supports",
         "access": "read",
-        "note": "Cars are lost at the end of Chapter 1."
+        "note": "Home, cars and money lost when Chapter 1 ends; no car named; nothing on mods."
       },
       {
         "url": "https://chatgpt.com/",
@@ -3871,7 +3882,7 @@
       }
     ],
     "first_seen": "2026-11-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4943,9 +4954,9 @@
   {
     "id": "vehicles-travel.unowned-trunk-transport-only",
     "text": "An unowned car's trunk can carry items but cannot manage your loadout, and its contents are lost if you are wasted or busted.",
-    "detail": null,
+    "detail": "SlashGear says valuables left in an unowned car's trunk are lost, and ties that to abandoning or wrecking the car rather than to being wasted or busted. The loadout and wasted-or-busted clauses rest on GTABase, which could not be read on 7 Dec.",
     "kind": "warning",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -4992,7 +5003,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5622,7 +5633,7 @@
   {
     "id": "vehicles-travel.skip-fee-100",
     "text": "Skipping a taxi or RydeMe journey costs a flat $100 on top of the distance fare: look at the driver (L2/LT) and hold Triangle/Y.",
-    "detail": "That this makes skipping better value on long trips is the Almanac's reading: Player.One says the fee stays the same whatever the distance.",
+    "detail": "Engadget and Player.One put the $100 on top of the normal fare, which rises with distance; Player.One adds that the fee stays the same whatever the distance, so skipping is better value on long trips. PowerPyx calls the $100 a fast-travel fee.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -5672,7 +5683,7 @@
         "url": "https://www.player.one/gta-6-fast-travel-guide-how-skip-paradise-taxi-rydeme-rides-100-plus-cheaper-bus-train-option-164632",
         "stance": "supports",
         "access": "read",
-        "note": "Flat $100 regardless of distance."
+        "note": "A flat $100 on top of the fare, whatever the distance; better value on long trips."
       },
       {
         "url": "https://chatgpt.com/",
@@ -6346,10 +6357,10 @@
   },
   {
     "id": "vehicles-travel.auto-drive-speeds",
-    "text": "Auto Drive has three speeds, changed with L2/R2 (LT/RT); speed 2 is the default.",
-    "detail": null,
+    "text": "GTABase says Auto Drive has three speeds, changed with L2/R2 (LT/RT), with speed 2 the default; PowerPyx and VGC say only that you can speed it up or slow it down.",
+    "detail": "The three speeds and speed 2 as the default come from GTABase's guide, not re-read in the source audit. PowerPyx gives R2/RT to speed up; VGC says you can speed up or slow down and names no buttons.",
     "kind": "mechanic",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -6398,7 +6409,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -6406,9 +6417,9 @@
   {
     "id": "vehicles-travel.auto-drive-obeys-traffic",
     "text": "Auto Drive obeys traffic laws at every speed and is always slower than driving yourself, so use it for scenery, not speed.",
-    "detail": null,
+    "detail": "VGC says you will never auto-drive anywhere near as quickly as you drive yourself, and pitches the mode as a way to sit back and take in the view. The traffic-law clause rests on GTABase, which could not be read on 7 Dec.",
     "kind": "mechanic",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -6451,7 +6462,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6851,7 +6862,7 @@
   },
   {
     "id": "vehicles-travel.planes-harder-to-fly",
-    "text": "Rockstar rewrote the vehicle simulation, which makes planes harder to fly than in earlier games.",
+    "text": "Rockstar says it rewrote the vehicle simulation, and PC Gamer's reviewer found planes harder to hold steady than in earlier games.",
     "detail": "Rockstar technical director Ben Lyons (quoted via GamesRadar+) says aircraft simulate each airfoil, propeller and control surface, with turbulence from clouds and weather and per-part damage.",
     "kind": "mechanic",
     "status": "reported",
@@ -6891,7 +6902,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7168,8 +7179,8 @@
   },
   {
     "id": "vehicles-travel.push-beached-boat",
-    "text": "A beached boat can be pushed back into the water by walking into it and holding Square/X; pushing can damage its propeller.",
-    "detail": "The first research summary said hold L1 to push a beached jet ski; Insider Gaming describes walking into it and holding Square/X instead.",
+    "text": "To refloat a beached boat, get out and walk into it to push; holding Square/X shoves at full strength, and pushing can damage the boat's rotor.",
+    "detail": "Insider Gaming says to push from the end that should go into the water, ideally downhill, and that it may take a few attempts. The first research summary (a ChatGPT report) said to hold L1 to push a beached jet ski; Insider Gaming does not mention jet skis.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -7211,7 +7222,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7501,7 +7512,7 @@
   },
   {
     "id": "vehicles-travel.muscle-throttle-control",
-    "text": "Powerful rear-wheel-drive and muscle cars need careful throttle control to stay straight.",
+    "text": "Rockstar North's Rob Nelson said before launch that some powerful rear-wheel-drive and muscle cars need a little more care on the throttle.",
     "detail": null,
     "kind": "tip",
     "status": "reported",
@@ -7534,11 +7545,11 @@
         "url": "https://gamingbolt.com/?p=652305",
         "stance": "supports",
         "access": "read",
-        "note": "Nelson: RWD and muscle cars handle well but need more careful throttle control."
+        "note": "Nelson: powerful RWD and muscle cars feel great; some want gentler throttle."
       }
     ],
     "first_seen": "2026-09-07",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7739,7 +7750,7 @@
   {
     "id": "vehicles-travel.class-coupes",
     "text": "There are 18 coupes (Progress > Vehicles > Cars > Coupes), among them Declasse Akane, Übermacht Apoc, ’93 Dundreary Arcturus, ’85 Dinka Blista. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 18, in menu order: Declasse Akane, Übermacht Apoc, ’93 Dundreary Arcturus, ’85 Dinka Blista, Übermacht Cypher, Obey 8F Drafter, ’90 Annis Elegy, Fathom FR36, ’85 Karin Futo, ’32 Vapid Hustler, ’90 Willard Lasso, Ascot Paragon, Maibatsu Penumbra, ’97 Maibatsu Penumbra FF, ’82 Imponte Ruiner, Benefactor Schutzen, Emperor Vectre, Buckingham Windsor Drop. Where: Found in traffic and parked across the map (PowerPyx hub).",
+    "detail": "PowerPyx's 18, in menu order: Declasse Akane, Übermacht Apoc, ’93 Dundreary Arcturus, ’85 Dinka Blista, Übermacht Cypher, Obey 8F Drafter, ’90 Annis Elegy, Fathom FR36, ’85 Karin Futo, ’32 Vapid Hustler, ’90 Willard Lasso, Ascot Paragon, Maibatsu Penumbra, ’97 Maibatsu Penumbra FF, ’82 Imponte Ruiner, Benefactor Schutzen, Emperor Vectre, Buckingham Windsor Drop. Where: PowerPyx's coupes page says they turn up at random around the map; its vehicles hub gives no area for coupes.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -7790,14 +7801,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's coupes pages cover 18 of them so far."
+        "note": "Dexerto's coupes pages cover all 18."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Where each kind of base model turns up."
+        "note": "Hub: 18 coupes in its class table; no area given for them."
       }
     ],
     "first_seen": "2026-11-25",
@@ -7809,12 +7820,12 @@
   },
   {
     "id": "vehicles-travel.class-muscle-cars",
-    "text": "There are 26 muscle cars (Progress > Vehicles > Cars > Muscle Cars), among them ’65 Albany Buccaneer, ’55 Declasse Bobcat 500, ’72 Declasse Tulip, ’65 Dundreary Chino. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 26, in menu order: ’65 Albany Buccaneer, ’55 Declasse Bobcat 500, ’72 Declasse Tulip, ’65 Dundreary Chino, ’64 Invetero Coquette, Vapid Dominator, Vapid Dominator ASP, Vapid Dominator GT, ’65 Vapid Dominator, ’59 Albany Devanity, ’70 Vapid Ganado, Bravado Gauntlet Hellfire, ’69 Bravado Gauntlet Custom, ’50 Albany Hermes, ’77 Albany Manana, ’77 Imponte Phoenix, ’72 Declasse Picador, ’56 Vapid Slamvan, ’68 Classique Stallion, ’78 Declasse Tulip M-100, ’74 Declasse Vamos, Declasse Vigero ZX Convertible, ’67 Declasse Yosemite, ’55 Vapid Stanier, ’72 Schyster Deviant, ’67 Sirius Transgressor.",
+    "text": "PowerPyx lists 26 muscle cars (Progress > Vehicles > Cars > Muscle Cars), among them ’65 Albany Buccaneer, ’55 Declasse Bobcat 500, ’72 Declasse Tulip, ’65 Dundreary Chino. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 26, in menu order: ’65 Albany Buccaneer, ’55 Declasse Bobcat 500, ’72 Declasse Tulip, ’65 Dundreary Chino, ’64 Invetero Coquette, Vapid Dominator, Vapid Dominator ASP, Vapid Dominator GT, ’65 Vapid Dominator, ’59 Albany Devanity, ’70 Vapid Ganado, Bravado Gauntlet Hellfire, ’69 Bravado Gauntlet Custom, ’50 Albany Hermes, ’77 Albany Manana, ’77 Imponte Phoenix, ’72 Declasse Picador, ’56 Vapid Slamvan, ’68 Classique Stallion, ’78 Declasse Tulip M-100, ’74 Declasse Vamos, Declasse Vigero ZX Convertible, ’67 Declasse Yosemite, ’55 Vapid Stanier, ’72 Schyster Deviant, ’67 Sirius Transgressor.\nDexerto has pages for 24 of the 26.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -7860,10 +7871,10 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's muscle cars pages cover 24 of them so far."
+        "note": "Dexerto's class pages cover 24 of PowerPyx's 26; they back the names, not the count."
       }
     ],
     "first_seen": "2026-11-25",
@@ -7876,7 +7887,7 @@
   {
     "id": "vehicles-travel.class-off-road-vehicles",
     "text": "There are 8 off-road vehicles (Progress > Vehicles > Cars > Off-Road Vehicles), among them ’77 BF Bandito, ’67 Vapid Dominator Buggy, MER-CAN Blast, ’73 BF Injection. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 8, in menu order: ’77 BF Bandito, ’67 Vapid Dominator Buggy, MER-CAN Blast, ’73 BF Injection, Vapid Marshall, Mer-CAN Outlaw, Bravado Swamp Blaster, HVY Wastelander. Where: Off-road vehicles turn up in the countryside (PowerPyx hub).",
+    "detail": "PowerPyx's 8, in menu order: ’77 BF Bandito, ’67 Vapid Dominator Buggy, MER-CAN Blast, ’73 BF Injection, Vapid Marshall, Mer-CAN Outlaw, Bravado Swamp Blaster, HVY Wastelander. Where: PowerPyx's off-road page says they turn up at random around the map; its vehicles hub says they are commoner in the countryside.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -7923,14 +7934,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's off-road vehicles pages cover 8 of them so far."
+        "note": "Dexerto's off-road vehicles pages cover all 8."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Where each kind of base model turns up."
+        "note": "Hub: 8 off-road vehicles; commoner in the countryside."
       }
     ],
     "first_seen": "2026-11-25",
@@ -7943,7 +7954,7 @@
   {
     "id": "vehicles-travel.class-pickups",
     "text": "There are 17 pickups (Progress > Vehicles > Cars > Pickups), among them Bravado Bison, Bravado Bison 1800, Bravado Bison 3800, ’95 Bravado Bison 900. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 17, in menu order: Bravado Bison, Bravado Bison 1800, Bravado Bison 3800, ’95 Bravado Bison 900, ’84 Declasse Bobcat XL, Vapid Caracara 4×4, Karin Contender, Vapid Montagne Pickup, ’86 Declasse Rancher, ’84 Karin Rebel, Vapid Reclaimer, ’70 Vapid Reclaimer, Vapid Riata, Vapid Sandking XL, Vapid Sandking XT, ’81 Declasse Walton, Declasse Yosemite 1500. Where: Pickups and trucks are commonest in the countryside (PowerPyx hub).",
+    "detail": "PowerPyx's 17, in menu order: Bravado Bison, Bravado Bison 1800, Bravado Bison 3800, ’95 Bravado Bison 900, ’84 Declasse Bobcat XL, Vapid Caracara 4×4, Karin Contender, Vapid Montagne Pickup, ’86 Declasse Rancher, ’84 Karin Rebel, Vapid Reclaimer, ’70 Vapid Reclaimer, Vapid Riata, Vapid Sandking XL, Vapid Sandking XT, ’81 Declasse Walton, Declasse Yosemite 1500. Where: PowerPyx's pickups page says they turn up at random around the map; its vehicles hub says trucks are commoner in the countryside, without saying whether pickups are meant.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -7991,14 +8002,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's pickups pages cover 17 of them so far."
+        "note": "Dexerto's pickups pages cover all 17."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Where each kind of base model turns up."
+        "note": "Hub: 17 pickups; trucks commoner in the countryside, pickups not named."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8010,12 +8021,12 @@
   },
   {
     "id": "vehicles-travel.class-sedans",
-    "text": "There are 29 sedans (Progress > Vehicles > Cars > Sedans), among them Obey Animus, Karin Asterope GZ, Bravado Bogan, ’07 Bravado Buffalo. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 29, in menu order: Obey Animus, Karin Asterope GZ, Bravado Bogan, ’07 Bravado Buffalo, ’19 Bravado Buffalo, Dinka Chavos XS, ’85 Albany Emperor, ’98 Karin Feroci, BF Greta, ’92 Willard Grouse, ’80 Declasse Impaler, ’29 Declasse Impaler, ’95 Declasse Impaler SZ, Karin Intruder, Ocelot Jugular, Vapid Lowline, ’71 Declasse Parkland, Schyster PMP 700, Albany Primo, Coil Raiden, Benefactor Schafter S, ’98 Vapid Stanier, Vapid Stanier G2, Dinka Sugoi, ’61 Sirius Sungrazer, Obey Tailgater S, Willard Transient, Albany V-STR, ’85 Schyster Woodland.",
+    "text": "PowerPyx lists 29 sedans (Progress > Vehicles > Cars > Sedans), among them Obey Animus, Karin Asterope GZ, Bravado Bogan, ’07 Bravado Buffalo. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 29, in menu order: Obey Animus, Karin Asterope GZ, Bravado Bogan, ’07 Bravado Buffalo, ’19 Bravado Buffalo, Dinka Chavos XS, ’85 Albany Emperor, ’98 Karin Feroci, BF Greta, ’92 Willard Grouse, ’80 Declasse Impaler, ’29 Declasse Impaler, ’95 Declasse Impaler SZ, Karin Intruder, Ocelot Jugular, Vapid Lowline, ’71 Declasse Parkland, Schyster PMP 700, Albany Primo, Coil Raiden, Benefactor Schafter S, ’98 Vapid Stanier, Vapid Stanier G2, Dinka Sugoi, ’61 Sirius Sungrazer, Obey Tailgater S, Willard Transient, Albany V-STR, ’85 Schyster Woodland.\nDexerto has pages for 28 of the 29.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8057,10 +8068,10 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's sedans pages cover 28 of them so far."
+        "note": "Dexerto's class pages cover 28 of PowerPyx's 29; they back the names, not the count."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8072,12 +8083,12 @@
   },
   {
     "id": "vehicles-travel.class-sports-cars",
-    "text": "There are 13 sports cars (Progress > Vehicles > Cars > Sports Cars), among them Bravado Banshee, Grotti Carbonizzare, Pfister Comet S2, ’88 Pfister Comet. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 13, in menu order: Bravado Banshee, Grotti Carbonizzare, Pfister Comet S2, ’88 Pfister Comet, Invetero Coquette, Invetero Coquette D10, Pfister Growler, ’64 Declasse Mamba GT, Pfister Neon, Benefactor Schafter V12, ’85 Übermacht Sentinel, Emperor Sultan, plus 1 not yet named. Where: High-end cars cluster around Ocean Beach and rich districts (PowerPyx hub).",
+    "text": "PowerPyx lists 13 sports cars (Progress > Vehicles > Cars > Sports Cars), among them Bravado Banshee, Grotti Carbonizzare, Pfister Comet S2, ’88 Pfister Comet. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 13, in menu order: Bravado Banshee, Grotti Carbonizzare, Pfister Comet S2, ’88 Pfister Comet, Invetero Coquette, Invetero Coquette D10, Pfister Growler, ’64 Declasse Mamba GT, Pfister Neon, Benefactor Schafter V12, ’85 Übermacht Sentinel, Emperor Sultan, plus 1 not yet named. Where: PowerPyx's sports cars page says they turn up at random around the map; its vehicles hub says high-end sports cars are commoner in rich areas such as Ocean Beach.\nDexerto has pages for 12 of the 13.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8122,17 +8133,17 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's sports cars pages cover 12 of them so far."
+        "note": "Dexerto's class pages cover 12 of PowerPyx's 13; they back the names, not the count."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Where each kind of base model turns up."
+        "note": "Hub: 13 sports cars; high-end sports cars commoner in rich areas such as Ocean Beach."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8226,12 +8237,12 @@
   },
   {
     "id": "vehicles-travel.class-suvs",
-    "text": "There are 23 suvs (Progress > Vehicles > Cars > SUVs), among them Vapid Aleutian, Karin Allander, Pfister Astron, Gallivanter Baller. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 23, in menu order: Vapid Aleutian, Karin Allander, Pfister Astron, Gallivanter Baller, Gallivanter Baller ST-D, Albany Cavalcade XL, ’82 Canis Crawler, Bravado Dorado, Benefactor Dubsta, Declasse Granger, Declasse Granger 3600LX, Bravado Gresley XT, ’95 Annis Hellion, Buckingham Jubilee, Canis Kamacho, Dundreary Landstalker XL, Canis Mesa, Vapid Montagne, Vapid Montagne XL, Übermacht Rebla GTS, Pegassi Toros, Benefactor XLS, plus 1 not yet named.",
+    "text": "PowerPyx lists 23 SUVs (Progress > Vehicles > Cars > SUVs), among them Vapid Aleutian, Karin Allander, Pfister Astron, Gallivanter Baller. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 23, in menu order: Vapid Aleutian, Karin Allander, Pfister Astron, Gallivanter Baller, Gallivanter Baller ST-D, Albany Cavalcade XL, ’82 Canis Crawler, Bravado Dorado, Benefactor Dubsta, Declasse Granger, Declasse Granger 3600LX, Bravado Gresley XT, ’95 Annis Hellion, Buckingham Jubilee, Canis Kamacho, Dundreary Landstalker XL, Canis Mesa, Vapid Montagne, Vapid Montagne XL, Übermacht Rebla GTS, Pegassi Toros, Benefactor XLS, plus 1 not yet named.\nDexerto has pages for 22 of the 23.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8276,10 +8287,10 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's suvs pages cover 22 of them so far."
+        "note": "Dexerto's class pages cover 22 of PowerPyx's 23; they back the names, not the count."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8339,7 +8350,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's vans pages cover 14 of them so far."
+        "note": "Dexerto's vans pages cover all 14."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8351,12 +8362,12 @@
   },
   {
     "id": "vehicles-travel.class-bikes",
-    "text": "There are 29 bikes (Progress > Vehicles > Bikes), among them Endurex Aerobike, Principe Alvino V1, Western Zombie Bobber, Maibatsu Boomazoom. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 29, in menu order: Endurex Aerobike, Principe Alvino V1, Western Zombie Bobber, Maibatsu Boomazoom, Bravado Aphid, LCC Avarus, Tuff BMX, Nagasaki Carbon RS, ’72 Western Cliffhanger, Walter Cruiser, Walter Crusher, Dinka Double-T, Shift-E Fan-E, ’72 Dinka Enduro, Del Perro Erode, Principe Esskey, Übermacht FCR 1000, Principe Lectro, Walter Lombike, Maibatsu Manchez, Western Nightblade, Nagasaki Nimbe, Taci Ragno, Maibatsu Sanchez, Del Perro Scorcher, Nagasaki SFB 1000, Western Sovereign 107, Nagasaki Street Blazer, Dinka Versus.",
+    "text": "PowerPyx lists 29 bikes (Progress > Vehicles > Bikes), among them Endurex Aerobike, Principe Alvino V1, Western Zombie Bobber, Maibatsu Boomazoom. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 29, in menu order: Endurex Aerobike, Principe Alvino V1, Western Zombie Bobber, Maibatsu Boomazoom, Bravado Aphid, LCC Avarus, Tuff BMX, Nagasaki Carbon RS, ’72 Western Cliffhanger, Walter Cruiser, Walter Crusher, Dinka Double-T, Shift-E Fan-E, ’72 Dinka Enduro, Del Perro Erode, Principe Esskey, Übermacht FCR 1000, Principe Lectro, Walter Lombike, Maibatsu Manchez, Western Nightblade, Nagasaki Nimbe, Taci Ragno, Maibatsu Sanchez, Del Perro Scorcher, Nagasaki SFB 1000, Western Sovereign 107, Nagasaki Street Blazer, Dinka Versus.\nDexerto has pages for 23 of the 29.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8399,10 +8410,10 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's bikes pages cover 23 of them so far."
+        "note": "Dexerto's class pages cover 23 of PowerPyx's 29; they back the names, not the count."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8492,12 +8503,12 @@
   },
   {
     "id": "vehicles-travel.class-aircraft",
-    "text": "There are 16 aircraft (Progress > Vehicles > Aircraft), among them Bottcher 015A, Bottcher 020, Lapwing 300-H, Decker Crake. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 16, in menu order: Bottcher 015A, Bottcher 020, Lapwing 300-H, Decker Crake, Mammoth Dodo, Bottcher Duster, Lapwing Mallard, Lapwing Mammatus, Buckingham Maverick, Lapwing Nimbus, Nagasaki Sea Sparrow, Buckingham Shamal, Lapwing Streamer 216-C, Buckingham Supervolito, Buckingham Swift, Buckingham Volatus. Where: most helicopters are on Vice City rooftops marked H on the map; planes are at airstrips and Vice City International Airport (PowerPyx hub).",
+    "text": "PowerPyx lists 16 aircraft (Progress > Vehicles > Aircraft), among them Bottcher 015A, Bottcher 020, Lapwing 300-H, Decker Crake. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 16, in menu order: Bottcher 015A, Bottcher 020, Lapwing 300-H, Decker Crake, Mammoth Dodo, Bottcher Duster, Lapwing Mallard, Lapwing Mammatus, Buckingham Maverick, Lapwing Nimbus, Nagasaki Sea Sparrow, Buckingham Shamal, Lapwing Streamer 216-C, Buckingham Supervolito, Buckingham Swift, Buckingham Volatus. Where: most helicopters are on Vice City rooftops marked H on the map; planes are at airstrips and Vice City International Airport (PowerPyx hub).\nDexerto has pages for 11 of the 16.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8538,10 +8549,10 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's aircraft pages cover 11 of them so far."
+        "note": "Dexerto's class pages cover 11 of PowerPyx's 16; they back the names, not the count."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
@@ -8561,7 +8572,7 @@
   {
     "id": "vehicles-travel.class-trucks",
     "text": "There are 11 trucks (Progress > Vehicles > Service > Trucks), among them ’95 Interstate Benson, Cartright Biff, Declasse D7700, Vapid Guardian TX2. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 11, in menu order: ’95 Interstate Benson, Cartright Biff, Declasse D7700, Vapid Guardian TX2, Cartright Hauler, Maibatsu Iota, Jobuilt MB2-10, Maibatsu Mule, MTL Packer, ’81 Jobuilt Phantom Custom, Jobuilt Rubble. Where: Service trucks sit at construction and industrial sites (PowerPyx hub).",
+    "detail": "PowerPyx's 11, in menu order: ’95 Interstate Benson, Cartright Biff, Declasse D7700, Vapid Guardian TX2, Cartright Hauler, Maibatsu Iota, Jobuilt MB2-10, Maibatsu Mule, MTL Packer, ’81 Jobuilt Phantom Custom, Jobuilt Rubble. Where: PowerPyx's trucks page says they turn up at random around the map; its vehicles hub says many service vehicles are at building sites and in industrial areas, and that trucks are commoner in the countryside.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -8607,14 +8618,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's trucks pages cover 11 of them so far."
+        "note": "Dexerto's trucks pages cover all 11."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Where each kind of base model turns up."
+        "note": "Hub: 11 trucks; many service vehicles at building sites and industrial areas."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8626,12 +8637,12 @@
   },
   {
     "id": "vehicles-travel.class-utility-vehicles",
-    "text": "There are 9 utility vehicles (Progress > Vehicles > Service > Utility Vehicles), among them HVY Airtug, Maibatsu Caddy, ’82 Maibatsu Caddy, Lifta. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 9, in menu order: HVY Airtug, Maibatsu Caddy, ’82 Maibatsu Caddy, Lifta, Brute Ripley, Brute Taco Van, TH42 Telehandler, ’80 Interstate Yankee, plus 1 not yet named. Where: Service vehicles sit at construction and industrial sites (PowerPyx hub).",
+    "text": "PowerPyx lists 9 utility vehicles (Progress > Vehicles > Service > Utility Vehicles), among them HVY Airtug, Maibatsu Caddy, ’82 Maibatsu Caddy, Lifta. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 9, in menu order: HVY Airtug, Maibatsu Caddy, ’82 Maibatsu Caddy, an unnamed fourth, Lifta, Brute Ripley, Brute Taco Van, TH42 Telehandler, ’80 Interstate Yankee. Where: PowerPyx's utility page says they turn up at random around the map; its vehicles hub says many service vehicles are at building sites and in industrial areas, without naming this class.\nDexerto has pages for 7 of the 9.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8671,17 +8682,17 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's utility vehicles pages cover 7 of them so far."
+        "note": "Dexerto's class pages cover 7 of PowerPyx's 9; they back the names, not the count."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Where each kind of base model turns up."
+        "note": "Hub: 9 utility vehicles; many service vehicles at building sites and industrial areas."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8693,12 +8704,12 @@
   },
   {
     "id": "vehicles-travel.class-emergency-vehicles",
-    "text": "There are 7 emergency vehicles (Progress > Vehicles > Service > Emergency Vehicles), among them Declasse Ambulance, Hauners Brigade, MTL Pumper, Dingus Garda. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 7, in menu order: Declasse Ambulance, Hauners Brigade, MTL Pumper, Dingus Garda, Brute Police Riot, ’99 Interstate Stockade, plus 1 not yet named. Where: Emergency vehicles respond to crimes and wait at their stations (PowerPyx hub).",
+    "text": "PowerPyx lists 7 emergency vehicles (Progress > Vehicles > Service > Emergency Vehicles), among them Declasse Ambulance, Hauners Brigade, MTL Pumper, Dingus Garda. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 7, in menu order: Declasse Ambulance, an unnamed second, Hauners Brigade, MTL Pumper, Dingus Garda, Brute Police Riot, ’99 Interstate Stockade. Where: PowerPyx's emergency page says they turn up at random around the map; its vehicles hub says nothing about where emergency vehicles are found.\nDexerto has pages for 5 of the 7.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8738,17 +8749,17 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's emergency vehicles pages cover 5 of them so far."
+        "note": "Dexerto's class pages cover 5 of PowerPyx's 7; they back the names, not the count."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Where each kind of base model turns up."
+        "note": "Hub: 7 emergency vehicles in its class table; nothing on where they are found."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8811,7 +8822,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's military vehicles pages cover 8 of them so far."
+        "note": "Dexerto's military vehicles pages cover all 8."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
@@ -8830,12 +8841,12 @@
   },
   {
     "id": "vehicles-travel.class-industrial-vehicles",
-    "text": "There are 6 industrial vehicles (Progress > Vehicles > Service > Industrial Vehicles), among them HVY Bulldozer, MTL CR5013, Dump, B3000 Excavator. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 6, in menu order: HVY Bulldozer, MTL CR5013, Dump, B3000 Excavator, Stanley Furrow TC 2350, ’99 Jack Sheepe Fieldmaster. Where: Industrial machines sit at construction and industrial sites (PowerPyx hub).",
+    "text": "PowerPyx lists 6 industrial vehicles (Progress > Vehicles > Service > Industrial Vehicles), among them HVY Bulldozer, MTL CR5013, Dump, B3000 Excavator. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 6, in menu order: HVY Bulldozer, MTL CR5013, Dump, B3000 Excavator, Stanley Furrow TC 2350, ’99 Jack Sheepe Fieldmaster. Where: PowerPyx's industrial page says they turn up at random around the map; its vehicles hub says many service vehicles are at building sites and in industrial areas, without naming this class.\nDexerto has pages for 5 of the 6.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8875,17 +8886,17 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's industrial vehicles pages cover 5 of them so far."
+        "note": "Dexerto's class pages cover 5 of PowerPyx's 6; they back the names, not the count."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Where each kind of base model turns up."
+        "note": "Hub: 6 industrial vehicles in its class table; many service vehicles at building sites and industrial areas."
       }
     ],
     "first_seen": "2026-11-25",
@@ -8897,12 +8908,12 @@
   },
   {
     "id": "vehicles-travel.class-transport-vehicles",
-    "text": "There are 6 transport vehicles (Progress > Vehicles > Service > Transport Vehicles), among them Whiffler Bus, Whiffler Dashound, Brute Rental Bus, Hulls Seacab. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 6, in menu order: Whiffler Bus, Whiffler Dashound, Brute Rental Bus, Hulls Seacab, Taxi, plus 1 not yet named.",
+    "text": "PowerPyx lists 6 transport vehicles (Progress > Vehicles > Service > Transport Vehicles), among them Whiffler Bus, Whiffler Dashound, Brute Rental Bus, Hulls Seacab. Scan one with WAiNK or drive it to log it.",
+    "detail": "PowerPyx's 6, in menu order: 1 not yet named, then Whiffler Bus, Whiffler Dashound, Brute Rental Bus, Hulls Seacab and Taxi.\nDexerto has pages for 5 of the 6.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -8942,10 +8953,10 @@
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Dexerto's transport vehicles pages cover 5 of them so far."
+        "note": "Dexerto's class pages cover 5 of PowerPyx's 6; they back the names, not the count."
       }
     ],
     "first_seen": "2026-11-25",
@@ -9214,7 +9225,7 @@
   {
     "id": "vehicles-travel.standout-set-ultra-luxe",
     "text": "The Ultra-Luxe Standout set has 19 vehicles, among them Avalanche Supervolito, Benefactor Fatstaks Dubsta, Buckingham Atlantic Volatus.",
-    "detail": "All of them (AlcastHQ): Avalanche Supervolito, Benefactor Fatstaks Dubsta, Buckingham Atlantic Volatus, Buckingham Cellerica Shamal, Buckingham Diamond Jubilee, Buckingham Dragonfly Volatus, Calder Mosaic Dibnah, Grotti 1010 Cheetah, Grotti Dolce Vita RSX, Grotti Preziosa Cheetah, Pegassi Dante's Vitello, Pegassi Raul's Tempesta, Pfister Gentrifier Comet, Piccia Dragon Gate Furia, Progen Honeycomb Emerus, Progen Purple Drank Emerus, Progen Royal Ruby Emerus, Shitzu Typhoon Squalo, Truffade Andrew Node's Thrax. Dexerto's set page lists 9 so far.",
+    "detail": "All of them (AlcastHQ): Avalanche Supervolito, Benefactor Fatstaks Dubsta, Buckingham Atlantic Volatus, Buckingham Cellerica Shamal, Buckingham Diamond Jubilee, Buckingham Dragonfly Volatus, Calder Mosaic Dibnah, Grotti 1010 Cheetah, Grotti Dolce Vita RSX, Grotti Preziosa Cheetah, Pegassi Dante's Vitello, Pegassi Raul's Tempesta, Pfister Gentrifier Comet, Piccia Dragon Gate Furia, Progen Honeycomb Emerus, Progen Purple Drank Emerus, Progen Royal Ruby Emerus, Shitzu Typhoon Squalo, Truffade Andrew Node's Thrax. Dexerto's set page lists 9.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9290,7 +9301,7 @@
   {
     "id": "vehicles-travel.standout-set-street-racer",
     "text": "The Street Racer Standout set has 16 (17 with the GTA+ car) vehicles, among them Annis Chameleon Elegy, Annis Drifter Elegy, Annis Pixel Elegy.",
-    "detail": "All of them (AlcastHQ): Annis Chameleon Elegy, Annis Drifter Elegy, Annis Pixel Elegy, Annis Venturas BLVD Elegy, Annis Yago's Elegy, Benefactor Lagoon Schafter, Benefactor Nightlight Schafter, Declasse Twinstripe Vigero, Emperor Moses' Sultan, Granforma Tsunami Zorrusso, Invetero Vice Vinyl Coquette, Ocelot Bloodless Jugular, Pegassi Mojito Tempesta, Pfister Hornet Growler, Progen Black Widow Emerus, Vapid Kinetic Dominator, Übermacht Bareback Cypher. Dexerto's set page lists 16 so far.",
+    "detail": "All of them (AlcastHQ): Annis Chameleon Elegy, Annis Drifter Elegy, Annis Pixel Elegy, Annis Venturas BLVD Elegy, Annis Yago's Elegy, Benefactor Lagoon Schafter, Benefactor Nightlight Schafter, Declasse Twinstripe Vigero, Emperor Moses' Sultan, Granforma Tsunami Zorrusso, Invetero Vice Vinyl Coquette, Ocelot Bloodless Jugular, Pegassi Mojito Tempesta, Pfister Hornet Growler, Progen Black Widow Emerus, Vapid Kinetic Dominator, Übermacht Bareback Cypher. Dexerto's set page lists 16.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9363,7 +9374,7 @@
   {
     "id": "vehicles-travel.standout-set-stock-car",
     "text": "The Stock Car Standout set has 7 vehicles, among them Declasse Battler Picador, Grotti Status RSX, Maibatsu Blue Drake Penumbra.",
-    "detail": "All of them (AlcastHQ): Declasse Battler Picador, Grotti Status RSX, Maibatsu Blue Drake Penumbra, Progen Seaspray Emerus, Vapid Darkling Dominator, Vapid Murica Dominator, Übermacht Burning Cypher. Dexerto's set page lists 6 so far.",
+    "detail": "All of them (AlcastHQ): Declasse Battler Picador, Grotti Status RSX, Maibatsu Blue Drake Penumbra, Progen Seaspray Emerus, Vapid Darkling Dominator, Vapid Murica Dominator, Übermacht Burning Cypher. Dexerto's set page lists 6.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9431,7 +9442,7 @@
   {
     "id": "vehicles-travel.standout-set-race-bikes",
     "text": "The Race Bikes Standout set has 11 vehicles, among them Dinka Crushed Velvet Double-T, Maibatsu Highwayman Sanchez, Maibatsu Memorial Sanchez.",
-    "detail": "All of them (AlcastHQ): Dinka Crushed Velvet Double-T, Maibatsu Highwayman Sanchez, Maibatsu Memorial Sanchez, Maibatsu Pacific Manchez, Maibatsu Pharaoh Sanchez, Maibatsu Royal Sanchez, Maibatsu Tropical Manchez, Nagasaki KD's SFB 1000, Nagasaki Smokescreen Carbon RS, Principe Burnished Alvino, Principe Emilio's Lectro. Dexerto's set page lists 6 so far.",
+    "detail": "All of them (AlcastHQ): Dinka Crushed Velvet Double-T, Maibatsu Highwayman Sanchez, Maibatsu Memorial Sanchez, Maibatsu Pacific Manchez, Maibatsu Pharaoh Sanchez, Maibatsu Royal Sanchez, Maibatsu Tropical Manchez, Nagasaki KD's SFB 1000, Nagasaki Smokescreen Carbon RS, Principe Burnished Alvino, Principe Emilio's Lectro. Dexerto's set page lists 6.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9499,7 +9510,7 @@
   {
     "id": "vehicles-travel.standout-set-demolition-derby",
     "text": "The Demolition Derby Standout set has 6 vehicles, among them Classique Apocalypse Stallion, Declasse Gravekeeper Walton, Karin Cheshire Rebel.",
-    "detail": "All of them (AlcastHQ): Classique Apocalypse Stallion, Declasse Gravekeeper Walton, Karin Cheshire Rebel, Karin Trash Rebel, Willard Getaway Grouse, Willard Thirsty Grouse. Dexerto's set page lists 4 so far.",
+    "detail": "All of them (AlcastHQ): Classique Apocalypse Stallion, Declasse Gravekeeper Walton, Karin Cheshire Rebel, Karin Trash Rebel, Willard Getaway Grouse, Willard Thirsty Grouse. Dexerto's set page lists 4.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9567,7 +9578,7 @@
   {
     "id": "vehicles-travel.standout-set-mudder",
     "text": "The Mudder Standout set has 6 vehicles, among them Declasse Mud Crasher Rancher, Maibatsu Sunset Sanchez, Mer-Can Love Buggy Outlaw.",
-    "detail": "All of them (AlcastHQ): Declasse Mud Crasher Rancher, Maibatsu Sunset Sanchez, Mer-Can Love Buggy Outlaw, Nagasaki Tormentor Street Blazer, Vapid Venomous Marshall, Vapid Wyman's '67 Dominator Buggy. Dexerto's set page lists 4 so far.",
+    "detail": "All of them (AlcastHQ): Declasse Mud Crasher Rancher, Maibatsu Sunset Sanchez, Mer-Can Love Buggy Outlaw, Nagasaki Tormentor Street Blazer, Vapid Venomous Marshall, Vapid Wyman's '67 Dominator Buggy. Dexerto's set page lists 4.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9633,7 +9644,7 @@
   {
     "id": "vehicles-travel.standout-set-donks",
     "text": "The Donks Standout set has 5 vehicles, among them Buckingham Bourbon Windsor, Declasse Blue Silk Walton, Declasse Pink Gin Tulip.",
-    "detail": "All of them (AlcastHQ): Buckingham Bourbon Windsor, Declasse Blue Silk Walton, Declasse Pink Gin Tulip, Pegassi Charred Toros, Vapid Peppermint Stanier. Dexerto's set page lists 5 so far.",
+    "detail": "All of them (AlcastHQ): Buckingham Bourbon Windsor, Declasse Blue Silk Walton, Declasse Pink Gin Tulip, Pegassi Charred Toros, Vapid Peppermint Stanier. Dexerto's set page lists 5.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9703,7 +9714,7 @@
   {
     "id": "vehicles-travel.standout-set-lowriders",
     "text": "The Lowriders Standout set has 5 vehicles, among them Albany Cereza Manana, Albany Sunrise Emperor, Albany Teniente Manana.",
-    "detail": "All of them (AlcastHQ): Albany Cereza Manana, Albany Sunrise Emperor, Albany Teniente Manana, Albany Verdant Buccaneer, Declasse Seafoam Picador. Dexerto's set page lists 4 so far.",
+    "detail": "All of them (AlcastHQ): Albany Cereza Manana, Albany Sunrise Emperor, Albany Teniente Manana, Albany Verdant Buccaneer, Declasse Seafoam Picador. Dexerto's set page lists 4.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9773,7 +9784,7 @@
   {
     "id": "vehicles-travel.standout-set-hot-rods",
     "text": "The Hot Rods Standout set has 10 vehicles, among them Classique Rampant Stallion, Declasse Broken Oak Bobcat, Declasse Caliente Picador.",
-    "detail": "All of them (AlcastHQ): Classique Rampant Stallion, Declasse Broken Oak Bobcat, Declasse Caliente Picador, Imponte Turbo Ruiner, Lapwing Blazing Mallard, Vapid Brimstone Golfer, Vapid Red Hot Hustler, Vapid Rocket Slamvan, Western Blood Fever Sovereign, Western Oxygen Zombie Bobber. Dexerto's set page lists 10 so far.",
+    "detail": "All of them (AlcastHQ): Classique Rampant Stallion, Declasse Broken Oak Bobcat, Declasse Caliente Picador, Imponte Turbo Ruiner, Lapwing Blazing Mallard, Vapid Brimstone Golfer, Vapid Red Hot Hustler, Vapid Rocket Slamvan, Western Blood Fever Sovereign, Western Oxygen Zombie Bobber. Dexerto's set page lists 10.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9841,7 +9852,7 @@
   {
     "id": "vehicles-travel.standout-set-ripped-shredded",
     "text": "The Ripped & Shredded Standout set has 13 vehicles, among them Bravado Bullion Gauntlet, Bravado Devil's Rope Gauntlet, Bravado Revenant Gauntlet.",
-    "detail": "All of them (AlcastHQ): Bravado Bullion Gauntlet, Bravado Devil's Rope Gauntlet, Bravado Revenant Gauntlet, Classique Emancipator Stallion, Declasse Martha's Vamos, Dundreary Cherry Bomb Chino, Imponte Blazin' Phoenix, Imponte Bloodbath Phoenix, Imponte Soaring Phoenix, Sirius Axanthic Transgressor, Vapid Anarchist Dominator, Vapid Citrus Ganado, Vapid Firebug Dominator. Dexerto's set page lists 9 so far.",
+    "detail": "All of them (AlcastHQ): Bravado Bullion Gauntlet, Bravado Devil's Rope Gauntlet, Bravado Revenant Gauntlet, Classique Emancipator Stallion, Declasse Martha's Vamos, Dundreary Cherry Bomb Chino, Imponte Blazin' Phoenix, Imponte Bloodbath Phoenix, Imponte Soaring Phoenix, Sirius Axanthic Transgressor, Vapid Anarchist Dominator, Vapid Citrus Ganado, Vapid Firebug Dominator. Dexerto's set page lists 9.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9915,7 +9926,7 @@
   {
     "id": "vehicles-travel.standout-set-retro",
     "text": "The Retro Standout set has 20 vehicles, among them Bottcher Meteor Duster, Declasse Applesauce Bobcat, Declasse Endurance Mamba GT.",
-    "detail": "All of them (AlcastHQ): Bottcher Meteor Duster, Declasse Applesauce Bobcat, Declasse Endurance Mamba GT, Dundreary Beast Chino, Dundreary Sal's Chino, Invetero Oubliette Coquette, Invetero Raul's Coquette Classic, Invetero Spiderweb Coquette, Lapwing Kyle's Mallard, Lapwing Silver Bullet Mallard, Lapwing Stolen Valor 300-H, Pfister Class Act Comet, Reynolds Revival Kit Car, Sirius Holdout Sungrazer, Sirius Springtime Sungrazer, Vapid Grady's Slamvan, Western Magma Cliffhanger, Western Obsidian Sovereign, Western Peacock Sovereign, Übermacht Dogfight FCR. Dexerto's set page lists 10 so far.",
+    "detail": "All of them (AlcastHQ): Bottcher Meteor Duster, Declasse Applesauce Bobcat, Declasse Endurance Mamba GT, Dundreary Beast Chino, Dundreary Sal's Chino, Invetero Oubliette Coquette, Invetero Raul's Coquette Classic, Invetero Spiderweb Coquette, Lapwing Kyle's Mallard, Lapwing Silver Bullet Mallard, Lapwing Stolen Valor 300-H, Pfister Class Act Comet, Reynolds Revival Kit Car, Sirius Holdout Sungrazer, Sirius Springtime Sungrazer, Vapid Grady's Slamvan, Western Magma Cliffhanger, Western Obsidian Sovereign, Western Peacock Sovereign, Übermacht Dogfight FCR. Dexerto's set page lists 10.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9986,7 +9997,7 @@
   {
     "id": "vehicles-travel.standout-set-all-terrain",
     "text": "The All-Terrain Standout set has 17 vehicles, among them BF Blood Moon Bandito, BF Muckspreader Bandito, BF Sludge Wraith Injection.",
-    "detail": "All of them (AlcastHQ): BF Blood Moon Bandito, BF Muckspreader Bandito, BF Sludge Wraith Injection, Canis Black Moth Kamacho, Canis Gunrunner Kamacho, Canis Nancy's Crawler, Declasse Mountain Yosemite, Dinka Flipside Enduro, Karin Bret's Rebel, Maibatsu Tactical Caddy, Nagasaki Chrome Street Blazer, Principe Thicc Esskey, Vapid Cultivator Sandking, Vapid Smuggler Caracara, Vapid Survivor Riata, Western Dirt Rocket Zombie Bobber, Western Sandblasted Cliffhanger. Dexerto's set page lists 8 so far.",
+    "detail": "All of them (AlcastHQ): BF Blood Moon Bandito, BF Muckspreader Bandito, BF Sludge Wraith Injection, Canis Black Moth Kamacho, Canis Gunrunner Kamacho, Canis Nancy's Crawler, Declasse Mountain Yosemite, Dinka Flipside Enduro, Karin Bret's Rebel, Maibatsu Tactical Caddy, Nagasaki Chrome Street Blazer, Principe Thicc Esskey, Vapid Cultivator Sandking, Vapid Smuggler Caracara, Vapid Survivor Riata, Western Dirt Rocket Zombie Bobber, Western Sandblasted Cliffhanger. Dexerto's set page lists 8.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10059,7 +10070,7 @@
   {
     "id": "vehicles-travel.standout-set-driveshaft-famous",
     "text": "The DriveShaft Famous Standout set has 8 vehicles, among them Albany DriveShaft Devanity, Bravado DriveShaft Banshee, Bravado DriveShaft Gauntlet.",
-    "detail": "All of them (AlcastHQ): Albany DriveShaft Devanity, Bravado DriveShaft Banshee, Bravado DriveShaft Gauntlet, Bravado DriveShaft Youga, Osprey DriveShaft Journey, Vapid DriveShaft Hustler, Vapid DriveShaft Marshall, Western DriveShaft Sovereign. Dexerto's set page lists 7 so far.",
+    "detail": "All of them (AlcastHQ): Albany DriveShaft Devanity, Bravado DriveShaft Banshee, Bravado DriveShaft Gauntlet, Bravado DriveShaft Youga, Osprey DriveShaft Journey, Vapid DriveShaft Hustler, Vapid DriveShaft Marshall, Western DriveShaft Sovereign. Dexerto's set page lists 7.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10128,7 +10139,7 @@
   {
     "id": "vehicles-travel.standout-set-chopper",
     "text": "The Chopper Standout set has 7 vehicles, among them LCC Final Chapter Avarus, LCC Hellraiser Avarus, LCC Midnight Sun Avarus.",
-    "detail": "All of them (AlcastHQ): LCC Final Chapter Avarus, LCC Hellraiser Avarus, LCC Midnight Sun Avarus, LCC Monarch Avarus, Western Cultist Nightblade, Western Emerald Zombie Bobber, Western Searing Zombie Bobber. Dexerto's set page lists 6 so far.",
+    "detail": "All of them (AlcastHQ): LCC Final Chapter Avarus, LCC Hellraiser Avarus, LCC Midnight Sun Avarus, LCC Monarch Avarus, Western Cultist Nightblade, Western Emerald Zombie Bobber, Western Searing Zombie Bobber. Dexerto's set page lists 6.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10198,7 +10209,7 @@
   {
     "id": "vehicles-travel.standout-set-topper",
     "text": "The Topper Standout set has 6 vehicles, among them Brute Cherry Popper Boxville, Declasse Cousin Carlo's Akane, Declasse Fruit Outlet Walton.",
-    "detail": "All of them (AlcastHQ): Brute Cherry Popper Boxville, Declasse Cousin Carlo's Akane, Declasse Fruit Outlet Walton, Declasse Red Apple Orchard Rancher, Vapid Shrimp and Save Shifter, Vapid Smush! Ganado. Dexerto's set page lists 6 so far.",
+    "detail": "All of them (AlcastHQ): Brute Cherry Popper Boxville, Declasse Cousin Carlo's Akane, Declasse Fruit Outlet Walton, Declasse Red Apple Orchard Rancher, Vapid Shrimp and Save Shifter, Vapid Smush! Ganado. Dexerto's set page lists 6.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10267,7 +10278,7 @@
   {
     "id": "vehicles-travel.standout-set-blinged-up",
     "text": "The Blinged Up Standout set has 15 vehicles, among them Ascot Queen Bee Paragon, Benefactor Freddie's Dubsta, Benefactor Gilded Dubsta.",
-    "detail": "All of them (AlcastHQ): Ascot Queen Bee Paragon, Benefactor Freddie's Dubsta, Benefactor Gilded Dubsta, Benefactor Red Queen Dubsta, Buckingham Gold Scarab Windsor, Calder Ambergris Torlan, Gallivanter Big Shot Baller-STD, Gallivanter Pink Sunset Baller, Maibatsu Glamor Caddy, Maibatsu Nugget Boomazoom, Pegassi Gold Rope Infernus, Pegassi Gold Rush Tempesta, Pegassi Lustrous Toros, Pfister Buttermilk Comet Retro, Übermacht Booty FCR 1000. Dexerto's set page lists 13 so far.",
+    "detail": "All of them (AlcastHQ): Ascot Queen Bee Paragon, Benefactor Freddie's Dubsta, Benefactor Gilded Dubsta, Benefactor Red Queen Dubsta, Buckingham Gold Scarab Windsor, Calder Ambergris Torlan, Gallivanter Big Shot Baller-STD, Gallivanter Pink Sunset Baller, Maibatsu Glamor Caddy, Maibatsu Nugget Boomazoom, Pegassi Gold Rope Infernus, Pegassi Gold Rush Tempesta, Pegassi Lustrous Toros, Pfister Buttermilk Comet Retro, Übermacht Booty FCR 1000. Dexerto's set page lists 13.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10335,7 +10346,7 @@
   {
     "id": "vehicles-travel.standout-set-girlypop",
     "text": "The Girlypop Standout set has 16 vehicles, among them Albany Cotton Candy Devanity, Buckingham GILF Windsor, Buckingham Princess Jubilee.",
-    "detail": "All of them (AlcastHQ): Albany Cotton Candy Devanity, Buckingham GILF Windsor, Buckingham Princess Jubilee, Calder Ocean Pearl CB69, Declasse Beach Candy Bobcat, Dinka She's All That Blista, Lapwing Pussycat Mammatus, Maibatsu Party Girl Penumbra, Maibatsu Pink Champagne Caddy, Maibatsu Seashell Boomazoom, Nagasaki Azalea Street Blazer, Pegassi Lipgloss Vitello, Pfister Bubblegum Growler, Pfister Pink Licorice Astron, Pfister Vanessa's Growler, Übermacht Glitterbomb APOC. Dexerto's set page lists 16 so far.",
+    "detail": "All of them (AlcastHQ): Albany Cotton Candy Devanity, Buckingham GILF Windsor, Buckingham Princess Jubilee, Calder Ocean Pearl CB69, Declasse Beach Candy Bobcat, Dinka She's All That Blista, Lapwing Pussycat Mammatus, Maibatsu Party Girl Penumbra, Maibatsu Pink Champagne Caddy, Maibatsu Seashell Boomazoom, Nagasaki Azalea Street Blazer, Pegassi Lipgloss Vitello, Pfister Bubblegum Growler, Pfister Pink Licorice Astron, Pfister Vanessa's Growler, Übermacht Glitterbomb APOC. Dexerto's set page lists 16.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10403,7 +10414,7 @@
   {
     "id": "vehicles-travel.standout-set-patriot",
     "text": "The Patriot Standout set has 12 vehicles, among them BF Beer Buggy Bandito, Bravado Allegiance Dorado, JoBuilt 1776 Phantom.",
-    "detail": "All of them (AlcastHQ): BF Beer Buggy Bandito, Bravado Allegiance Dorado, JoBuilt 1776 Phantom, Maibatsu Independence Boomazoom, Maibatsu Sweet Land Caddy, Rugger Henshaw Rhode, Schyster Born Free Deviant, Seashark Revolutionary Azure, Shitzu Shining Sea Squalo, Vapid Beer Monster Marshall, Vapid Old Glory Caracara, Vapid Truth & Justice Caracara. Dexerto's set page lists 7 so far.",
+    "detail": "All of them (AlcastHQ): BF Beer Buggy Bandito, Bravado Allegiance Dorado, JoBuilt 1776 Phantom, Maibatsu Independence Boomazoom, Maibatsu Sweet Land Caddy, Rugger Henshaw Rhode, Schyster Born Free Deviant, Seashark Revolutionary Azure, Shitzu Shining Sea Squalo, Vapid Beer Monster Marshall, Vapid Old Glory Caracara, Vapid Truth & Justice Caracara. Dexerto's set page lists 7.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10473,7 +10484,7 @@
   {
     "id": "vehicles-travel.standout-set-swamp-style",
     "text": "The Swamp Style Standout set has 10 vehicles, among them Airgator Big Game Airboat, Airgator Dr Sheehan's Airboat, Airgator Kowaachobee Airboat.",
-    "detail": "All of them (AlcastHQ): Airgator Big Game Airboat, Airgator Dr Sheehan's Airboat, Airgator Kowaachobee Airboat, Airgator Naughty Boy Airboat, Airgator Will O' The Wisp Airboat, Bravado Gator Shack Bison, Maibatsu Camo Caddy, Maibatsu Spec Ops Boomazoom, Maibatsu Swampy Sal's Caddy, Nagasaki Bogskimmer Sea Sparrow. Dexerto's set page lists 9 so far.",
+    "detail": "All of them (AlcastHQ): Airgator Big Game Airboat, Airgator Dr Sheehan's Airboat, Airgator Kowaachobee Airboat, Airgator Naughty Boy Airboat, Airgator Will O' The Wisp Airboat, Bravado Gator Shack Bison, Maibatsu Camo Caddy, Maibatsu Spec Ops Boomazoom, Maibatsu Swampy Sal's Caddy, Nagasaki Bogskimmer Sea Sparrow. Dexerto's set page lists 9.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10541,7 +10552,7 @@
   {
     "id": "vehicles-travel.standout-set-leonida-man",
     "text": "The Leonida Man Standout set has 30 vehicles, among them Buckingham Black Dragon Maverick, Declasse Beer Nuts Yosemite, Declasse Flamingo Bobcat.",
-    "detail": "All of them (AlcastHQ): Buckingham Black Dragon Maverick, Declasse Beer Nuts Yosemite, Declasse Flamingo Bobcat, Declasse Ghosts Exposed Parkland, Declasse Truther Burrito, Dinka DIY Chavos, Dinka Donk Verus, Karin Busted Cheater Rebel, Karin Monster Futo, Lapwing Black Dragon Mallard, Maibatsu AudaCity Sanchez, Maibatsu Berserker Sanchez, Maibatsu Celebration Caddy, Maibatsu Cellerica Caddy, Maibatsu Donk Boomazoom, Maibatsu Donk Caddy, Maibatsu Lowrider Boomazoom, Maibatsu Lowrider Caddy, Maibatsu MyWays Manchez, Maibatsu Partytime Caddy, Maibatsu Punk Putter Caddy, Maibatsu Speedy Boomazoom, Maibatsu Yesteryear Boomazoom, Nagasaki Rudolph Tao, Osprey Erotic Journey, Piccia Big Cat Furia, Seashark Westbound Azure, Vapid AudaCity Sandking, Vapid Finns Reclaimer, Willard Preacher's Moocher. Dexerto's set page lists 19 so far.",
+    "detail": "All of them (AlcastHQ): Buckingham Black Dragon Maverick, Declasse Beer Nuts Yosemite, Declasse Flamingo Bobcat, Declasse Ghosts Exposed Parkland, Declasse Truther Burrito, Dinka DIY Chavos, Dinka Donk Verus, Karin Busted Cheater Rebel, Karin Monster Futo, Lapwing Black Dragon Mallard, Maibatsu AudaCity Sanchez, Maibatsu Berserker Sanchez, Maibatsu Celebration Caddy, Maibatsu Cellerica Caddy, Maibatsu Donk Boomazoom, Maibatsu Donk Caddy, Maibatsu Lowrider Boomazoom, Maibatsu Lowrider Caddy, Maibatsu MyWays Manchez, Maibatsu Partytime Caddy, Maibatsu Punk Putter Caddy, Maibatsu Speedy Boomazoom, Maibatsu Yesteryear Boomazoom, Nagasaki Rudolph Tao, Osprey Erotic Journey, Piccia Big Cat Furia, Seashark Westbound Azure, Vapid AudaCity Sandking, Vapid Finns Reclaimer, Willard Preacher's Moocher. Dexerto's set page lists 19.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10609,7 +10620,7 @@
   {
     "id": "vehicles-travel.standout-set-fine-art",
     "text": "The Fine Art Standout set has 17 vehicles, among them Bravado Acid Youga, Bravado Circles of Hell Youga, Bravado Elven Queen Youga.",
-    "detail": "All of them (AlcastHQ): Bravado Acid Youga, Bravado Circles of Hell Youga, Bravado Elven Queen Youga, Bravado Interdimensional Youga, Bravado King of Swing Youga, Bravado Third Eye Youga, Bravado Tropic Dawn Youga, Calder Dot Matrix Dibnah, Declasse Flower Powered Rancher, Declasse Tap-Tap Walton, Declasse Trippin' Picador, Dinka Ahol Blista, Nagasaki Hung Carbon RS, Pegassi Splattered Vitello, Schyster Flower Child Woodland, Shitzu Street Art Squalo, Übermacht Pop Art Cypher. Dexerto's set page lists 11 so far.",
+    "detail": "All of them (AlcastHQ): Bravado Acid Youga, Bravado Circles of Hell Youga, Bravado Elven Queen Youga, Bravado Interdimensional Youga, Bravado King of Swing Youga, Bravado Third Eye Youga, Bravado Tropic Dawn Youga, Calder Dot Matrix Dibnah, Declasse Flower Powered Rancher, Declasse Tap-Tap Walton, Declasse Trippin' Picador, Dinka Ahol Blista, Nagasaki Hung Carbon RS, Pegassi Splattered Vitello, Schyster Flower Child Woodland, Shitzu Street Art Squalo, Übermacht Pop Art Cypher. Dexerto's set page lists 11.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10678,7 +10689,7 @@
   {
     "id": "vehicles-travel.standout-set-law-order",
     "text": "The Law & Order Standout set has 5 vehicles, among them Bravado Alpha Bison, Buckingham Lacewing Maverick, Invetero Enforcer Coquette.",
-    "detail": "All of them (AlcastHQ): Bravado Alpha Bison, Buckingham Lacewing Maverick, Invetero Enforcer Coquette, Lure Predator Cold Case L35P, Pegassi Valiant Tempesta. Dexerto's set page lists 4 so far.",
+    "detail": "All of them (AlcastHQ): Bravado Alpha Bison, Buckingham Lacewing Maverick, Invetero Enforcer Coquette, Lure Predator Cold Case L35P, Pegassi Valiant Tempesta. Dexerto's set page lists 4.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10746,7 +10757,7 @@
   {
     "id": "vehicles-travel.standout-set-clout-chaser",
     "text": "The Clout Chaser Standout set has 8 vehicles, among them Albany Booty Bang Cavalcade, Albany Narcos Cavalcade, Benefactor DWNPLY's Schutzen.",
-    "detail": "All of them (AlcastHQ): Albany Booty Bang Cavalcade, Albany Narcos Cavalcade, Benefactor DWNPLY's Schutzen, Bravado Copperheads Gauntlet, Lapwing Booty Bang Nimbus, Lure Predator Rainbow Ripple L20S, Maibatsu Jackals Sanchez, Vapid Jackals Caracara. Dexerto's set page lists 6 so far.",
+    "detail": "All of them (AlcastHQ): Albany Booty Bang Cavalcade, Albany Narcos Cavalcade, Benefactor DWNPLY's Schutzen, Bravado Copperheads Gauntlet, Lapwing Booty Bang Nimbus, Lure Predator Rainbow Ripple L20S, Maibatsu Jackals Sanchez, Vapid Jackals Caracara. Dexerto's set page lists 6.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10814,7 +10825,7 @@
   {
     "id": "vehicles-travel.standout-set-pedal-power",
     "text": "The Pedal Power Standout set has 6 vehicles, among them Del Perro Candyman Scorcher, Del Perro Glacier Erode, Del Perro Midsummer Erode.",
-    "detail": "All of them (AlcastHQ): Del Perro Candyman Scorcher, Del Perro Glacier Erode, Del Perro Midsummer Erode, Tuff Immortal BMX, Tuff Millionaire BMX, Walter Ghost Cruiser. Dexerto's set page lists 6 so far.",
+    "detail": "All of them (AlcastHQ): Del Perro Candyman Scorcher, Del Perro Glacier Erode, Del Perro Midsummer Erode, Tuff Immortal BMX, Tuff Millionaire BMX, Walter Ghost Cruiser. Dexerto's set page lists 6.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -10882,7 +10893,7 @@
   {
     "id": "vehicles-travel.standout-set-throwback",
     "text": "The Throwback Standout set has 5 vehicles, among them Albany Cuban Hermes, Bravado Love Fist Youga, Buckingham Love Fist Shamal.",
-    "detail": "All of them (AlcastHQ): Albany Cuban Hermes, Bravado Love Fist Youga, Buckingham Love Fist Shamal, Declasse Bugstars Burrito, Western Malibu Zombie Bobber. Dexerto's set page lists 4 so far.",
+    "detail": "All of them (AlcastHQ): Albany Cuban Hermes, Bravado Love Fist Youga, Buckingham Love Fist Shamal, Declasse Bugstars Burrito, Western Malibu Zombie Bobber. Dexerto's set page lists 4.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -11156,7 +11167,7 @@
   },
   {
     "id": "vehicles-travel.tank-wanted-three-stars",
-    "text": "Climbing into a tank at Mile Zero gives an instant three-star wanted level.",
+    "text": "Taking a tank at Mile Zero gives an instant three-star wanted level.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -11197,7 +11208,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Taking a tank gives an instant three stars; the tanks are unlocked."
       },
       {
         "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-tank-rhino/",
@@ -11468,8 +11479,8 @@
   },
   {
     "id": "vehicles-travel.fighter-jet-not-registrable",
-    "text": "The P-996 Lazer cannot be registered, so a stolen jet is not yours to keep.",
-    "detail": null,
+    "text": "The P-996 Lazer cannot be registered.",
+    "detail": "From GTABase's vehicle page, read by the vehicles run on 7 Dec and not re-read in the source audit. That a stolen jet therefore cannot be kept as your own is the Almanac's reading; no page read says what becomes of one you leave parked.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -11510,7 +11521,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Recorded by the vehicles run (7 Dec) as unable to be registered; not re-read in the source audit."
       }
     ],
     "first_seen": "2026-11-24",
@@ -11803,7 +11814,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "A garage in Grassrivers, Mariana County; marked roughly within an in-game day of Thrillbillies."
       }
     ],
     "first_seen": "2026-11-18",
@@ -11860,7 +11871,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "The '67 Dominator from the Paradise garage in Watson Bay, Mariana County, in Chapter 2."
       },
       {
         "url": "https://alcasthq.com/?p=87929",
@@ -11993,7 +12004,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Ultimate Edition Mudder Standout: off-road handling 7.3 against 6.7; speed and asphalt handling a little lower."
       },
       {
         "url": "https://alcasthq.com/?p=87929",
@@ -12244,7 +12255,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Find Cars for Wyman is an Ultimate Edition quest that counts as an optional task for 100%."
       }
     ],
     "first_seen": "2026-11-18",
@@ -12459,7 +12470,7 @@
   {
     "id": "vehicles-travel.wyman-endurance-mamba-scans",
     "text": "Wyman's Mamba GT: scan four '64 Mamba GT wrecks: a farmhouse garage east of Gellhorn, a pond by the Thrillbilly dirt track, an Ambrosia back-alley garage, under the broken bridge in north Moreau.",
-    "detail": "The farmhouse is north of Leonida State Prison; the Ambrosia garage is the green one in the alley beside the Xero gas station (VGC: north-east of Wyatt Motors); the bridge is on the road to Bonanza, north of Buck Creek Country Store. Fee $1,500 (Push Square). Not Randy's Mamba GT.",
+    "detail": "The farmhouse is north of Leonida State Prison; the Ambrosia garage is the green building's, off the alley south of the Xero gas station (VGC: north-east of Wyatt Motors); the bridge is on the road to Bonanza (VGC), north of Buck Creek Country Store (Push Square). Fee $1,500 (Push Square). Not Randy's Mamba GT.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -12651,14 +12662,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "'72 Deviant: no scans; Wyman calls a few in-game days on; $1,000 by BuckMe; collect at the scrapyard."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "No scans; $1,000 by BuckMe; collect at the scrapyard; no wait given."
       },
       {
         "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wymans-cars/",
@@ -12720,7 +12731,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Read in a browser tab: a fifth classic, a Schyster Deviant offered for $1,500 after some time."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
@@ -12746,7 +12757,7 @@
   },
   {
     "id": "vehicles-travel.wyman-keep-cars",
-    "text": "Register a Wyman car at a Pay 'n' Spray (Push Square: $100) or park it in a garage; if you don't, it goes back to Wyman's Auto Salvage and waits there, so it is never lost.",
+    "text": "Register a Wyman car at a Pay 'n' Spray (Push Square: $100) or park it in a garage; one you leave is sent back to Wyman's Auto Salvage and, by PowerPyx's account, stays there until you deal with it.",
     "detail": "Push Square: set a waypoint with Touch Pad > Vehicles > Wyman's Auto Salvage; progress shows under Exploration > Find Cars for Wyman.",
     "action": null,
     "action_spoiler": null,
@@ -12804,7 +12815,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "A small registration fee; a car can be left at the scrapyard indefinitely."
+        "note": "A small fee to register a car you keep; one left at the scrapyard stays there until you deal with it."
       }
     ],
     "first_seen": "2026-11-20",
@@ -12888,8 +12899,8 @@
   },
   {
     "id": "vehicles-travel.wyman-cars-fastest",
-    "text": "Of Wyman's rebuilds the Mamba GT is the quickest (Speed 7.8, acceleration 7.7), the Kit Car next (7.0); the Riata is the off-roader (7.2 off-road).",
-    "detail": null,
+    "text": "On Push Square's stat lists for Wyman's rebuilds, the Mamba GT is the quickest (speed 7.8, acceleration 7.7) and the Kit Car next (speed 7.0); the Riata is the off-roader (off-road 7.2).",
+    "detail": "Push Square lists the stats without ranking the cars; the ranking is the Almanac's reading of them.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -12933,7 +12944,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Stats for all five rebuilds; no ranking."
       }
     ],
     "first_seen": "2026-11-20",
@@ -12946,11 +12957,11 @@
   {
     "id": "vehicles-travel.wyman-cars-are-standouts",
     "text": "Each finished Wyman car is a Standout: Axanthic Transgressor, Survivor Riata, Endurance Mamba GT, Revival Kit Car, Born Free Deviant, plus his Dominator Buggy.",
-    "detail": null,
+    "detail": "That the finished cars are Standouts, and the Axanthic, Born Free and Dominator Buggy names, rest on AlcastHQ, which could not be read on 7 Dec. PowerPyx's Wyman guide gives the Survivor, Endurance and Revival names and says nothing about Standouts.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -13014,7 +13025,7 @@
   },
   {
     "id": "vehicles-travel.wish-list-20-cars",
-    "text": "Randy's Wish List has 20 cars, counting the Zorrusso, the Coquette D10, the Mamba GT and the final Thrax; the menu shows 0 of 20 at the start.",
+    "text": "Push Square counts 20 cars on Randy's Wish List, among them the Zorrusso, the Coquette D10, the final Thrax and the Mamba GT, which it says joins the list later.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -13035,7 +13046,6 @@
     "asks": [
       "how many cars on randy's wish list",
       "randy wish list total",
-      "wish list 0 of 20",
       "all randy cars",
       "zorrusso randy",
       "mamba gt randy",
@@ -13054,7 +13064,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "20 vehicles; the Mamba GT is added in a later mission; the Thrax is the final car."
       }
     ],
     "first_seen": "2026-11-18",
@@ -13108,7 +13118,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "16 numbered entries, the Zorrusso first; Coquette D10, Mamba GT and Thrax on separate pages; no Neon."
       }
     ],
     "first_seen": "2026-11-25",
@@ -13164,14 +13174,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Map > Robberies > Randy's Wish List; Randy gives locations one at a time when asked."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "The Robberies list on the Touch Pad; talking to Randy at Leonida Auto World sometimes brings a hint."
       }
     ],
     "first_seen": "2026-11-18",
@@ -13183,7 +13193,7 @@
   },
   {
     "id": "vehicles-travel.wish-list-any-copy",
-    "text": "Any copy of a listed car counts, wherever you find it; a car Randy tips you about spawns at the tip spot only after his message.",
+    "text": "Any copy of a listed car counts, wherever you find it. PowerPyx adds that a car Randy tips you about appears at the tip spot only after his message.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -13288,7 +13298,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Pay falls with damage and good condition earns a bonus; a gas station just north of Randy's showroom repairs cars."
       }
     ],
     "first_seen": "2026-11-25",
@@ -13453,7 +13463,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Per-car pay: Furia $20,200, Infernus $15,600, Paragon $14,755, Toros $13,250."
       }
     ],
     "first_seen": "2026-11-25",
@@ -13509,7 +13519,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Payouts: Windsor Drop $7,100, Growler $12,100, Banshee $3,150, Baller ST-D $20,200."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/coupes/buckingham-windsor-drop/",
@@ -13550,7 +13560,7 @@
   {
     "id": "vehicles-travel.wish-list-pay-dexerto-figures",
     "text": "Dexerto's sell values for the same four: Windsor Drop $15,100, Pfister Growler $5,700, Bravado Banshee $6,650, Baller ST-D $7,050 (Pfister Neon $6,600).",
-    "detail": "For nine other cars Dexerto's sell value equals PowerPyx's payout, which suggests Randy pays the listed value; PowerPyx's $20,200 for the Baller repeats its Furia figure.",
+    "detail": "Dexerto's Vitello ($17,150) and Dubsta ($5,650) pages give the same figures as PowerPyx's payouts for those cars, which suggests Randy may pay the listed sale value; that is the Almanac's reading, not a guide's. PowerPyx gives the Baller ST-D the same $20,200 as its Furia.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -13598,35 +13608,35 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Sell value $15,100; advanced tracker."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/pfister-growler/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Sell value $5,700; standard tracker."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/bravado-banshee/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Sell value $6,650; standard tracker."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/gallivanter-baller-st-d/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Sell value $7,050; standard tracker."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/pfister-neon/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Sell value $6,600; advanced tracker."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
@@ -13634,6 +13644,18 @@
         "access": "read",
         "basis": null,
         "note": "Gives other payouts."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/pegassi-vitello/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Sell value $17,150, the same as PowerPyx's payout."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/benefactor-dubsta/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Sell value $5,650, the same as PowerPyx's payout."
       }
     ],
     "first_seen": "2026-11-20",
@@ -13645,8 +13667,8 @@
   },
   {
     "id": "vehicles-travel.wish-list-pay-range",
-    "text": "How much Randy pays: about $3,000 to $20,000 per Wish List car before the condition bonus, far below the $30,000 per car some guides give.",
-    "detail": "Highest: the Thrax job $31,510 and the Zorrusso job $21,250 (+$10,000 bonus). A relayed community report puts two-car trips at about $40,000 with bonuses.",
+    "text": "PowerPyx's Wish List payouts run from about $3,000 to about $20,000 a car before any condition bonus, well short of $30,000 a car.",
+    "detail": "Lowest the Banshee ($3,150); highest the Furia and the Baller ST-D ($20,200). PowerPyx gives no bonus amount, and its Zorrusso, Mamba GT and Thrax jobs are on separate pages not linked here. Dexerto's sale values for the Vitello ($17,150) and Dubsta ($5,650) equal PowerPyx's payouts for them.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -13671,10 +13693,7 @@
       "wish list money total",
       "does randy pay 30k per car",
       "randy car payout",
-      "thrax job pay",
-      "zorrusso bonus",
       "car stealing money randy",
-      "two car trip payout",
       "wish list cash per vehicle"
     ],
     "entities": [
@@ -13687,21 +13706,21 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Payouts from $3,150 (Banshee) to $20,200 (Furia, Baller ST-D); a bonus for good condition, no amount."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/pegassi-vitello/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Sell value $17,150."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/benefactor-dubsta/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Sell value $5,650."
       }
     ],
     "first_seen": "2026-11-20",
@@ -13756,7 +13775,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Right-side garage near the house, mansion at the south-east tip of Waning Sands."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -13883,7 +13902,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Inside the dealership west of Dynamix Fitness, Bayside; two are always there."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -13945,7 +13964,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "In the middle of the three hexagonal showrooms, Southside."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -14008,7 +14027,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Inside the Bayside dealership, in the south corner."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -14070,7 +14089,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "A locked garage beside a house north of Peewees, Belville."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -14090,7 +14109,7 @@
   {
     "id": "vehicles-travel.wish-list-car-pegassi-tempesta",
     "text": "Wish List: PowerPyx found the Pegassi Tempesta in the fourth driveway north of the central road on Vespucci Island; Push Square at a chalet by the tennis courts of the Tallaloko Resort, East Lummox County (Randy's tip).",
-    "detail": "Push Square: at a chalet by the tennis courts of the Tallaloko Resort, East Lummox County (Randy's tip). Any copy of the car counts, so both can be right.",
+    "detail": "Push Square: at a chalet by the tennis courts of the Tallaloko Resort, East Lummox County, the spot Randy's text gives. Neither guide says whether a copy found elsewhere counts; the Almanac gives both spots.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14136,14 +14155,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Driveway of the fourth house north of the central road, Vespucci Island."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
         "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Other spot: at a chalet by the tennis courts of the Tallaloko Resort, East Lummox County (Randy's tip)."
+        "note": "Other spot: a chalet by the tennis courts of the Tallaloko Resort, East Lummox County, which Randy texts."
       }
     ],
     "first_seen": "2026-11-25",
@@ -14155,8 +14174,8 @@
   },
   {
     "id": "vehicles-travel.wish-list-car-ascot-paragon",
-    "text": "Wish List: PowerPyx found the Ascot Paragon at the Bayside dealership; Push Square in the garage of a house in Chateau Cellerica, north of Belville (Randy's tip).",
-    "detail": "Push Square: in the garage of a house in Chateau Cellerica, north of Belville (Randy's tip). Any copy of the car counts, so both can be right.",
+    "text": "Wish List: PowerPyx found the Ascot Paragon at the Bayside dealership; Push Square gives a set spot, the garage of a house in Chateau Cellerica, north of Belville.",
+    "detail": "Push Square: in the garage of a house in Chateau Cellerica, north of Belville, among its Wish List missions with guaranteed spots. Neither guide says whether a copy found elsewhere counts; the Almanac gives both spots.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14180,7 +14199,6 @@
       "paragon wish list where",
       "ascot paragon bayside dealership",
       "chateau cellerica garage car",
-      "randy tip for paragon",
       "paragon spawn",
       "can't find paragon",
       "paragon dealership or garage",
@@ -14200,14 +14218,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Inside the dealership west of Dynamix Fitness in Bayside, in the south corner; pays $14,755."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
         "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Other spot: in the garage of a house in Chateau Cellerica, north of Belville (Randy's tip)."
+        "note": "Other spot: the garage of a house in Chateau Cellerica, north of Belville, a guaranteed mission spot."
       }
     ],
     "first_seen": "2026-11-25",
@@ -14219,8 +14237,8 @@
   },
   {
     "id": "vehicles-travel.wish-list-car-piccia-furia",
-    "text": "Wish List: PowerPyx found the Piccia Furia in the second driveway north on Vespucci Island; Push Square in the garage of a Palladia Ln mansion in Peacock Estates (Randy's tip).",
-    "detail": "Push Square: in the garage of a Palladia Ln mansion in Peacock Estates (Randy's tip). Any copy of the car counts, so both can be right.",
+    "text": "Wish List: PowerPyx found the Piccia Furia in the second driveway north on Vespucci Island; Push Square gives a set spot, the garage of a Palladia Ln mansion in Peacock Estates.",
+    "detail": "Push Square: in the garage of a Palladia Ln mansion in Peacock Estates, among its Wish List missions with guaranteed spots. Neither guide says whether a copy found elsewhere counts; the Almanac gives both spots.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14247,7 +14265,6 @@
       "furia driveway vespucci",
       "does any furia count for wish list",
       "rare sports car for wish list",
-      "randy's car tip",
       "cant find furia anywhere"
     ],
     "entities": [
@@ -14264,14 +14281,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Driveway of the second house north of the central road, Vespucci Island; pays $20,200."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
         "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Other spot: in the garage of a Palladia Ln mansion in Peacock Estates (Randy's tip)."
+        "note": "Other spot: the garage of a Palladia Ln mansion in Peacock Estates, a guaranteed mission spot."
       }
     ],
     "first_seen": "2026-11-25",
@@ -14283,8 +14300,8 @@
   },
   {
     "id": "vehicles-travel.wish-list-car-bravado-gauntlet-hellfire",
-    "text": "Wish List: PowerPyx found the Bravado Gauntlet Hellfire in the covered car park of a Capri hotel, south-west of Hair by Clair; Push Square at the back of an M7 junkyard east of Boone Speedway, Hamlet (Randy's tip).",
-    "detail": "Push Square: at the back of an M7 junkyard east of Boone Speedway, Hamlet (Randy's tip). Any copy of the car counts, so both can be right.",
+    "text": "Wish List: PowerPyx found the Bravado Gauntlet Hellfire in the covered car park of a Capri hotel, south-west of Hair by Clair; Push Square gives a set spot at the back of an M7 junkyard east of Boone Speedway, Hamlet.",
+    "detail": "Push Square: at the back of an M7 junkyard east of Boone Speedway, Hamlet, among its Wish List missions with guaranteed spots; Dexerto also puts Randy's Gauntlet Hellfire in Hamlet. Neither guide says whether a copy found elsewhere counts; the Almanac gives both spots.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14329,14 +14346,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Covered parking of a Capri hotel, south-west of Hair by Clair."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
         "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "Other spot: at the back of an M7 junkyard east of Boone Speedway, Hamlet (Randy's tip)."
+        "note": "Other spot: the back of an M7 junkyard east of Boone Speedway, Hamlet, a guaranteed mission spot."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/car-theft-mission-locations/",
@@ -14356,7 +14373,7 @@
   {
     "id": "vehicles-travel.wish-list-car-pegassi-toros",
     "text": "Wish List: PowerPyx found the Pegassi Toros in the centre showroom in Southside (a save and reload refreshes it); Push Square most reliably outside Pegassi Residences, Tequesta; also Paradise Wines in North Kelly County and Capri driveways.",
-    "detail": "Push Square: most reliably outside Pegassi Residences, Tequesta; also Paradise Wines in North Kelly County and Capri driveways. Any copy of the car counts, so both can be right.",
+    "detail": "Push Square: most reliably outside Pegassi Residences, Tequesta; also Paradise Wines in North Kelly County and Capri driveways. Push Square files it among the random spawns; that any copy counts, so both spots can be right, is the Almanac's reading, which neither guide states.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14401,7 +14418,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Middle showroom of the three in Southside; save and reload if it is missing."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -14421,7 +14438,7 @@
   {
     "id": "vehicles-travel.wish-list-car-buckingham-jubilee",
     "text": "Wish List: PowerPyx found the Buckingham Jubilee behind the desk at the Bayside dealership; Push Square outside homes in Belville, the Rialto Islands and Starfish Island.",
-    "detail": "Push Square: outside homes in Belville, the Rialto Islands and Starfish Island. Any copy of the car counts, so both can be right.",
+    "detail": "Push Square: outside homes in Belville, the Rialto Islands and Starfish Island. Push Square files it among the random spawns; that any copy counts, so both spots can be right, is the Almanac's reading, which neither guide states.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14465,7 +14482,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Behind the front desk of the Bayside dealership."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -14485,7 +14502,7 @@
   {
     "id": "vehicles-travel.wish-list-car-pfister-growler",
     "text": "Wish List: PowerPyx found the Pfister Growler in the north showroom in Southside; Push Square outside Capri homes and in multi-storey car parks.",
-    "detail": "Push Square: outside Capri homes and in multi-storey car parks. Any copy of the car counts, so both can be right.",
+    "detail": "Push Square: outside Capri homes and in multi-storey car parks. Push Square files it among the random spawns; that any copy counts, so both spots can be right, is the Almanac's reading, which neither guide states.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14528,7 +14545,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "In and around the north showroom building, Southside."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -14548,7 +14565,7 @@
   {
     "id": "vehicles-travel.wish-list-car-benefactor-dubsta",
     "text": "Wish List: PowerPyx found the Benefactor Dubsta outside the Bayside dealership; Push Square most often opposite the NINE1NINE club in Downtown; also Rialto Islands and Starfish Island homes.",
-    "detail": "Push Square: most often opposite the NINE1NINE club in Downtown; also Rialto Islands and Starfish Island homes. Any copy of the car counts, so both can be right.",
+    "detail": "Push Square: most often opposite the NINE1NINE club in Downtown; also Rialto Islands and Starfish Island homes. Push Square files it among the random spawns; that any copy counts, so both spots can be right, is the Almanac's reading, which neither guide states.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14593,7 +14610,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Two parked outside the Bayside dealership, left of the door."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -14613,7 +14630,7 @@
   {
     "id": "vehicles-travel.wish-list-car-gallivanter-baller-st-d",
     "text": "Wish List: PowerPyx found the Gallivanter Baller ST-D in the second driveway north on Casanova Island; Push Square lists other spots (see detail).",
-    "detail": "Push Square: most often outside the Gallivanter Baller showroom on El Joven Blvd, Southside; also Rialto Islands and Starfish Island homes. Any copy of the car counts, so both can be right.",
+    "detail": "Push Square: most often outside the Gallivanter Baller showroom on El Joven Blvd, Southside; also Rialto Islands and Starfish Island homes. Push Square files it among the random spawns; that any copy counts, so both spots can be right, is the Almanac's reading, which neither guide states.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14659,7 +14676,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Driveway of the second house north of the central road, Casanova Island."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -14678,12 +14695,12 @@
   },
   {
     "id": "vehicles-travel.wish-list-car-pfister-neon",
-    "text": "Wish List: the Pfister Neon is usually parked at an estate north of Belville; Peacock Estates mansions are the other place to look.",
-    "detail": "PowerPyx's list does not include the Neon (see the Wish List count dispute).",
+    "text": "Wish List: Push Square's best bet for the Pfister Neon is outside an estate north of Belville, with the Peacock Estates mansions as the other spot; both spawns are random, so it may not be there.",
+    "detail": "Dexerto: advanced tracker; sells for $6,600.\nThe guides disagree on which cars are on the Wish List (see the count dispute).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 1,
     "spoils_until": null,
     "chapter_from": 3,
@@ -14722,7 +14739,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Best chance outside an estate north of Belville; also the Peacock Estates mansions; both random."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/pfister-neon/",
@@ -14945,7 +14962,7 @@
   },
   {
     "id": "vehicles-travel.wish-list-mamba-key",
-    "text": "For Randy's Mamba GT, the car sits behind a building at a guarded Leaf Links mansion, and its key is inside the main house, in a tray behind the couch.",
+    "text": "For Randy's Mamba GT, at a guarded Leaf Links mansion, the key is in the main house, in a tray or bowl behind the couch. Push Square puts the car behind the building on the right; PowerPyx, in a driveway on the right.",
     "detail": "PowerPyx: comes after about five Wish List deliveries; pays $12,110 plus a condition bonus; deliver it to Leonida Auto World.",
     "action": null,
     "action_spoiler": null,
@@ -14992,14 +15009,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Car in a driveway on the right before the main house; key in a red tray behind the couch; about 5 deliveries first; $12,110 plus a condition bonus."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Car behind the building on the right; key in a bowl on a table behind the sofa; heavy security."
       }
     ],
     "first_seen": "2026-11-18",
@@ -15011,7 +15028,7 @@
   },
   {
     "id": "vehicles-travel.wish-list-thrax-dalton",
-    "text": "The last Wish List car, the Truffade Thrax, is parked at the Dalton Island club opposite the spa, with two guards; leave the island on the ferry.",
+    "text": "The last Wish List car, the Truffade Thrax, is parked at the Dalton Island club by the spa, under guard (two guards, by Push Square's count); drive it off the island on the ferry.",
     "detail": "PowerPyx: needs every other list car delivered first; pays $31,510; files it in Chapter 4.",
     "action": null,
     "action_spoiler": null,
@@ -15056,14 +15073,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "After every other car; inside the spa's arch area; guards in black suits; ferry on the island's north side; $31,510; Chapter 4."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "The list's final car, opposite the spa; two guards; leave on the ferry."
       }
     ],
     "first_seen": "2026-11-18",
@@ -15075,8 +15092,8 @@
   },
   {
     "id": "vehicles-travel.wish-list-convoy-finale",
-    "text": "After the Thrax, Randy asks for help exporting the last two cars: drive the Mamba GT or the Thrax to a Millport ferry and fend off police. Pays $25,000.",
-    "detail": "Both protagonists take part. PowerPyx: finishing it earns the Supply & Demand trophy.",
+    "text": "After the Thrax, Randy wants help exporting the last two cars: drive the Mamba GT or the Thrax to the port under attack, police by Push Square's account (a Millport ferry), gang members by PowerPyx's. Pays $25,000.",
+    "detail": "Push Square says Jason and Lucia are both needed; PowerPyx has the partner ride with Randy in the other car. PowerPyx files it in Chapter 4; finishing it earns the Supply & Demand trophy.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -15122,14 +15139,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Pick the Mamba or the Thrax; gang members attack on the way to the port; $25,000; Supply & Demand; Chapter 4."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Both leads; the last two cars to a Millport ferry; police stop you on the highway; $25,000."
       }
     ],
     "first_seen": "2026-11-18",
@@ -15214,7 +15231,7 @@
   },
   {
     "id": "vehicles-travel.reward-tempesta-register-or-sell",
-    "text": "The reward Tempesta arrives unregistered: sell it for about $27,150 or register it for $11,600.",
+    "text": "PowerPyx gives the reward Tempesta a sale value of about $27,150 and a registration fee of $11,600, which implies it arrives unregistered.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -15222,7 +15239,7 @@
     "status": "disputed",
     "spoiler": 1,
     "spoils_until": null,
-    "chapter_from": 3,
+    "chapter_from": 4,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -15256,7 +15273,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Sell for about $27,150 or register for $11,600; collected at a garage in Balsero."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -15283,7 +15300,7 @@
     "status": "disputed",
     "spoiler": 1,
     "spoils_until": null,
-    "chapter_from": 3,
+    "chapter_from": 4,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -15317,7 +15334,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "The reward Tempesta is registered to you automatically, so you need not worry about losing it."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/",
@@ -15380,10 +15397,17 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Taking the Banshee from the Southside showroom unlocks the bronze Capital Offense."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Capital Offense, bronze: smash out of a vehicle showroom; only the blue Banshee in south Vice City counts."
       }
     ],
-    "first_seen": "2026-11-25",
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -15892,7 +15916,7 @@
   },
   {
     "id": "vehicles-travel.ambrosia-impound-job",
-    "text": "Billy's Chapter 3 job: steal the black-and-white police Impaler from the Ambrosia impound (three stars), escape through the train tunnel and leave it there. No pay.",
+    "text": "Billy's Chapter 3 job: steal the black-and-white police Impaler from the Ambrosia impound (three stars), escape through the train tunnel and leave it there. PowerPyx lists no reward.",
     "detail": "PowerPyx: it comes a few days after Billy's mall job, when Billy calls and Wyman texts; it is part of the Mud Club strand that begins with Thrillbillies.",
     "action": null,
     "action_spoiler": null,
@@ -15939,7 +15963,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Billy's Chapter 3 job after his mall job: the police Impaler from the Ambrosia impound, three stars, the train tunnel; no reward listed."
       }
     ],
     "first_seen": "2026-11-18",
@@ -16246,7 +16270,7 @@
   },
   {
     "id": "vehicles-travel.fastest-standouts-where",
-    "text": "Location of the ten fastest Standouts: Andrew Node's Thrax and Dante's Vitello on Starfish Island, Black Widow Emerus in a Port Vice City container, Seaspray Emerus in Capri, Status RSX at Gellhorn Raceway.",
+    "text": "Where Dexerto's ten fastest Standouts are: Andrew Node's Thrax and Dante's Vitello on Starfish Island, Black Widow Emerus in a Port Vice City container, Seaspray Emerus in Capri, Status RSX at Gellhorn Raceway.",
     "detail": "Speed in brackets (Dexerto); the places are AlcastHQ's, and for the first five also GTABase's vehicle pages. Andrew Node's Thrax (9.2): his mansion on Savile Circle, south Starfish Island. Black Widow Emerus (8.9): a SCOOP container at Port Vice City, cutter tool from Chapter 3. Seaspray Emerus (8.9): a garage in Capri. Status RSX (8.7): on a recovery truck at Gellhorn International Raceway. Dante's Vitello (8.6): Dante Fresh's mansion, Starfish Island. Dolce Vita RSX (8.6): a villa on the Rialto Islands. Royal Ruby Emerus (8.6): a drug lord's home on the Rialto Islands. Class Act Comet (8.5): first house on the left over the Starfish Island bridge. Purple Drank Emerus (8.5): stashed by car thieves on Waxman Island. Splattered Vitello (8.4): outside a paint-covered house in Capri.",
     "action": null,
     "action_spoiler": null,
@@ -16357,7 +16381,7 @@
   },
   {
     "id": "vehicles-travel.thrax-standout-starfish-mansion",
-    "text": "Andrew Node's Thrax, the fastest Standout (Speed 9.2), is at his mansion on Starfish Island. GTABase puts it in the garage on Savile Circle, south Starfish Island, with no tracker or alarm (so no Key Cloner) and $70,000 to register.",
+    "text": "Andrew Node's Thrax, fastest of the Standouts Dexerto ranks (Speed 9.2), is at his mansion on Starfish Island. GTABase puts it in the garage on Savile Circle, with no tracker or alarm (no Key Cloner) and $70,000 to register.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -16483,7 +16507,7 @@
   },
   {
     "id": "vehicles-travel.standout-where-black-widow-emerus",
-    "text": "The Black Widow Emerus, one of the ten fastest Standouts, is inside a SCOOP shipping container at Port Vice City; the container needs the cutter tool from Chapter 3.",
+    "text": "The Black Widow Emerus, in Dexerto's top ten Standouts by speed, is inside a SCOOP shipping container at Port Vice City; the container needs the cutter tool from Chapter 3.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -16525,7 +16549,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "In a shipping container at Port Vice City; 2nd of 174 fastest Standouts. No SCOOP or cutter named."
       },
       {
         "url": "https://www.gtabase.com/gta-6/vehicles/black-widow-emerus",
@@ -16551,7 +16575,7 @@
   },
   {
     "id": "vehicles-travel.standout-where-seaspray-emerus",
-    "text": "The Progen Seaspray Emerus, one of the ten fastest Standouts, is kept in a garage in Capri.",
+    "text": "The Progen Seaspray Emerus, in Dexerto's top ten Standouts by speed, is kept in a garage in Capri.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -16619,7 +16643,7 @@
   },
   {
     "id": "vehicles-travel.standout-where-status-rsx",
-    "text": "The Grotti Status RSX, one of the ten fastest Standouts, sits on the back of a recovery truck at Gellhorn International Raceway; it needs the Key Cloner.",
+    "text": "The Grotti Status RSX, in Dexerto's top ten Standouts by speed, sits on the back of a recovery truck at Gellhorn International Raceway; it needs the Key Cloner.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -16690,7 +16714,7 @@
   },
   {
     "id": "vehicles-travel.standout-where-dantes-vitello",
-    "text": "The Pegassi Dante's Vitello, one of the ten fastest Standouts, is at Dante Fresh's mansion on Starfish Island, easiest reached from the water.",
+    "text": "The Pegassi Dante's Vitello, in Dexerto's top ten Standouts by speed, is at Dante Fresh's mansion on Starfish Island, easiest reached from the water.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -16729,7 +16753,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Dante Fresh's mansion on Starfish Island; 5th of 174 fastest Standouts. No approach given."
       },
       {
         "url": "https://www.gtabase.com/gta-6/vehicles/dantes-vitello",
@@ -16755,7 +16779,7 @@
   },
   {
     "id": "vehicles-travel.standout-where-dolce-vita-rsx",
-    "text": "The Grotti Dolce Vita RSX, one of the ten fastest Standouts, is at a luxury villa on the Rialto Islands.",
+    "text": "The Grotti Dolce Vita RSX, in Dexerto's top ten Standouts by speed, is at a luxury villa on the Rialto Islands.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -16796,7 +16820,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "A luxury villa on the Rialto Islands; 5th of 174 fastest Standouts."
       },
       {
         "url": "https://www.gtabase.com/gta-6/vehicles/dolce-vita-rsx",
@@ -16822,7 +16846,7 @@
   },
   {
     "id": "vehicles-travel.standout-where-class-act-comet",
-    "text": "The Pfister Class Act Comet, one of the ten fastest Standouts, is at the first house on the left after the bridge onto Starfish Island.",
+    "text": "The Pfister Class Act Comet, in Dexerto's top ten Standouts by speed, is at the first house on the left after the bridge onto Starfish Island.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -16889,7 +16913,7 @@
   },
   {
     "id": "vehicles-travel.standout-where-splattered-vitello",
-    "text": "The Pegassi Splattered Vitello, one of the ten fastest Standouts, is parked outside a paint-covered house in Capri.",
+    "text": "The Pegassi Splattered Vitello, in Dexerto's top ten Standouts by speed, is parked outside a paint-covered house in Capri.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -18164,8 +18188,8 @@
   },
   {
     "id": "vehicles-travel.stolen-sale-values-lower",
-    "text": "Some guides quote sale values about 10% below GTABase's: Devil's Rope Gauntlet $19,665 (not $21,890), Charred Toros $20,195 (not $22,835), Zorrusso $10,000 (not $11,000).",
-    "detail": "Registration costs agree across the sources. Dexerto's Black Widow Emerus ($30,000) and the existing Royal Ruby claim (about $30,000) sit against GTABase's $33,000 for the Emerus Standouts. Whether the game pays a fixed share of the listed value is untested.",
+    "text": "GTA BOOM's scans give sale values about 10% under GTABase's for two robbery cars: Devil's Rope Gauntlet $19,665 (GTABase $21,890) and Charred Toros $20,195 (GTABase $22,835).",
+    "detail": "GTA BOOM's registration fees ($8,500 and $8,950) match the figures recorded from GTABase. Dexerto gives the Zorrusso $10,000; no GTABase figure for it is linked here. The two Royal Ruby Emerus notes show a similar gap ($30,000 against $33,000). Whether the game pays a fixed share of a listed value is untested.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -18207,21 +18231,21 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Scan: no tracker, sale value $19,665, registration $8,500."
       },
       {
         "url": "https://www.gtaboom.com/gta-6-la-perle-trap-house-robbery-2c7d",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Scan: sale value $20,195, registration $8,950."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/granforma-zorrusso/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Sell value $10,000; registration $87,400."
       },
       {
         "url": "https://www.gtabase.com/gta-6/vehicles/devils-rope-gauntlet",
@@ -18360,7 +18384,7 @@
   {
     "id": "vehicles-travel.garage-count-21",
     "text": "There are 21 garages in all: 8 bought, 4 given by the story and 9 others won, hidden or tied to an edition; guides that give fewer leave some of these out.",
-    "detail": "The nine: Southside Storage, Diablo Roofing, McClane, Scuttlebutt Drive, the GTA+ garage on Caledonia Boulevard, Shore Court (pre-order), Paradise (Ultimate Edition) and two more tied to later play (linked below). The GTABase map is said to show 21 as well; that page was not read this run.",
+    "detail": "LibertyCity's map names 21 and does not group them. The grouping is the Almanac's, from PowerPyx and KeenGamer, which each list 20: 8 bought from Daily Driver on, 4 given by the story, and the rest won, hidden or tied to an edition. PowerPyx leaves out Scuttlebutt Drive and KeenGamer leaves out Diablo Roofing.\nThe nine: Southside Storage, Diablo Roofing, McClane, Scuttlebutt Drive, the GTA+ garage on Caledonia Boulevard, Shore Court (a pre-order or edition pack), Paradise (Ultimate Edition) and two more tied to later play (linked below).",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -18420,7 +18444,7 @@
         "url": "https://libertycity.net/map/gta6/garages/",
         "stance": "supports",
         "access": "read",
-        "note": "Lists 21 by name."
+        "note": "Names 21 garages, ungrouped, with no edition or unlock notes."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-garage-locations/",
@@ -18432,7 +18456,7 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
         "stance": "mentions",
         "access": "read",
-        "note": "Lists 19 and names Caledonia Boulevard as the GTA+ garage; Diablo Roofing is missing."
+        "note": "Lists 20 and names Caledonia Boulevard as the GTA+ garage; Diablo Roofing is missing."
       }
     ],
     "first_seen": "2026-12-07",
@@ -18561,7 +18585,7 @@
         "url": "https://beebom.com/gta-6-garage-locations/",
         "stance": "supports",
         "access": "read",
-        "note": "Landmark for each."
+        "note": "Landmarks for most of the eight; it puts Atlantic Court both south of and directly opposite the Y Hotel."
       },
       {
         "url": "https://libertycity.net/map/gta6/garages/",
@@ -18578,8 +18602,8 @@
   },
   {
     "id": "vehicles-travel.garage-buy-by-sign",
-    "text": "Besides the Vice City Real Estate app, you can buy a garage by scanning the sale sign at the property with WAiNK.",
-    "detail": null,
+    "text": "Besides the Vice City Real Estate app, you can buy a garage in person by scanning its QR code at the property with WAiNK.",
+    "detail": "FandomWire gives both routes. One relayed player report says scanning a garage's sale sign with WAiNK made a missing Store n' Bolt listing appear.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -18615,7 +18639,7 @@
         "url": "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
         "stance": "supports",
         "access": "read",
-        "note": "App or WAiNK scan of the sign."
+        "note": "The app, or a WAiNK scan of the garage's QR code on site."
       },
       {
         "url": "https://www.reddit.com/r/GTA/comments/1y67x41/has_anyone_had_trouble_buying_the_store_n_bolt/",
@@ -18634,7 +18658,7 @@
   {
     "id": "vehicles-travel.store-n-bolt-later-unlock",
     "text": "FandomWire alone says Store n' Bolt goes on sale only after Dubious Provenance in Chapter 3; PowerPyx and KeenGamer list it with the rest from Daily Driver.",
-    "detail": "Kept as a lead: one tier-2 voice against two. If Store n' Bolt is missing from the app in Chapter 2, this is why.",
+    "detail": "Kept as a lead: one tier 2 guide against two, with one relayed player report on its side. If Store n' Bolt is missing from the app in Chapter 2, this may be the reason.",
     "kind": "fact",
     "status": "lead",
     "spoiler": 1,
@@ -18834,8 +18858,8 @@
   },
   {
     "id": "vehicles-travel.domestic-timbers-reward",
-    "text": "Domestic Timbers is a one-car garage you get for finishing Randy's car questline, which ends with Delivery Day; a Tempesta waits inside.",
-    "detail": "KeenGamer and the Wish List reward pages put it in Balsero, where Randy's lot is; LibertyCity puts it in Salton.",
+    "text": "Domestic Timbers is a one-car garage you get for finishing Randy's car questline, which ends with Delivery Day; the questline also earns a Tempesta.",
+    "detail": "KeenGamer puts it in Balsero, LibertyCity in Salton. KeenGamer says a message from Randy after the last job leads you to it; no page read says the Tempesta is parked inside.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -18858,7 +18882,6 @@
       "delivery day reward",
       "how to get more garage space",
       "randy final job reward",
-      "garage with a car already inside",
       "property from randy"
     ],
     "entities": [
@@ -19120,8 +19143,8 @@
   },
   {
     "id": "vehicles-travel.gta-plus-garage-caledonia",
-    "text": "The GTA+ garage is on Caledonia Boulevard; it opens for members from Chapter 3, holds the '90 Annis Venturas BLVD Elegy and has a weapon locker and stolen-goods storage.",
-    "detail": "KeenGamer and GameLeap place it in Crosstown, LibertyCity in La Perle.",
+    "text": "The GTA+ garage is on Caledonia Boulevard; it opens for members from Chapter 3, holds the Venturas BLVD Elegy and has a weapon locker and stolen-goods storage.",
+    "detail": "KeenGamer and GameLeap place it in Crosstown, LibertyCity in La Perle. No page read gives the Elegy's year or maker.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -19191,8 +19214,8 @@
   },
   {
     "id": "vehicles-travel.shore-court-preorder",
-    "text": "Shore Court Garage on Shore Drive, Ocean Beach, comes with the Vintage Vice City pre-order pack and its '55 Stanier from the start of Chapter 3, with a weapon locker and stolen-goods storage.",
-    "detail": "PowerPyx alone ties it to the Ultimate Edition instead; the Almanac's pre-order card also has Shore Court in the pre-order pack.",
+    "text": "Shore Court Garage on Shore Drive, Ocean Beach, comes with the Vintage Vice City pre-order pack and its '55 Stanier in Chapter 3, with a weapon locker and stolen-goods storage.",
+    "detail": "PowerPyx alone ties it to the Ultimate Edition instead; the Almanac's pre-order card also has Shore Court in the pre-order pack. KeenGamer says it opens once a set Chapter 3 mission is done; GAMES.GG says from Chapter 3.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -19803,7 +19826,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-car-washes-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Six, all in Vice City, with brand and district; optional; Map > Vehicles > Car Washes; blue car icon."
       },
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y70ls8/getting_a_car_delivered_that_has_been_stored_for/",
@@ -20057,8 +20080,8 @@
   },
   {
     "id": "vehicles-travel.lustrous-toros-casanova-garage",
-    "text": "The gold Lustrous Toros, the Urus look-alike, is in the large garage of a yellow mansion on southern Casanova Island, one of the Rialto Islands; you need the Key Cloner to start it.",
-    "detail": "Dexerto and AlcastHQ say only a residence in the Rialto Islands; Insider Gaming and GAMES.GG name the yellow mansion on Casanova Island.\nHop the gate and break open the big garage; one or two other cars may stand on the driveway.\nArrive by taxi so you do not have to fetch your own car afterwards, then register the Toros to keep it.",
+    "text": "The gold Lustrous Toros is in the large garage of a yellow mansion on southern Casanova Island, one of the Rialto Islands; you need the Key Cloner to drive it away.",
+    "detail": "No page read names the real car it is modelled on; the Urus comparison is the Almanac's.\nDexerto and AlcastHQ say only a residence in the Rialto Islands; Insider Gaming and GAMES.GG name the yellow mansion on Casanova Island.\nHop the gate and break open the big garage; one or two other cars may stand on the driveway.\nArrive by taxi so you do not have to fetch your own car afterwards, then register the Toros to keep it.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -20326,8 +20349,8 @@
   },
   {
     "id": "vehicles-travel.first-flight-gone-fishing",
-    "text": "You first fly in Gone Fishing, Jason's first mission: after the Kingfishers' camp you take Donnie's seaplane over the Keys and land it at Brian's marina.",
-    "detail": "Land on the water by slowing down with L2 (LT).\nAfter that nothing locks flying: there is no licence, and the P-996 Lazer jets at Mile Zero Air Station can be taken from the start.",
+    "text": "Gone Fishing, Jason's first playable mission, has you fly: after the Kingfishers' camp you take Donnie's seaplane over the Keys and set it down at Brian's Marina.",
+    "detail": "Slow down with L2 (LT) to land on the water (PowerPyx).\nNo guide read says this is your first flight; the Almanac reads it so because the mission comes straight after the Prologue. GamesRadar's tank guide says the tanks at Mile Zero Air Station can be stolen from the start of the game and points to jets parked on the same base. No page read mentions a pilot's licence.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -20347,14 +20370,12 @@
     "asks": [
       "when do you first fly a plane",
       "how to land a seaplane",
-      "do you need a pilot licence",
       "when can i fly planes",
       "first plane mission",
       "how to land on water",
       "can i steal a fighter jet",
       "where to get a jet early",
       "is flying locked",
-      "lazer jet location",
       "fly from the start"
     ],
     "entities": [
@@ -20378,14 +20399,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Fly over the Keys, then land at Brian's Marina."
+        "note": "Jason's first playable mission: fly Donnie's plane over the Keys, then land at Brian's Marina."
       },
       {
         "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-tank-rhino/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Mile Zero's jets and tanks can be taken from the start."
+        "note": "Tanks at Mile Zero from the start; jets parked by the same building."
       }
     ],
     "first_seen": "2026-11-18",
@@ -20398,7 +20419,7 @@
   {
     "id": "vehicles-travel.vehicle-counts-which-is-which",
     "text": "Vehicle counts measure different things: 557 entries in the vehicle log (277 base models and 280 Standouts), 200 base models for 100%, and garage space, a separate figure guides still dispute.",
-    "detail": "Standouts: PowerPyx counts 280; GTABase and AlcastHQ 281, counting the GTA+ Venturas BLVD Elegy.\nBy class: 157 cars, 29 bikes, 28 watercraft, 16 aircraft and 47 service vehicles (PowerPyx); each class has its own note.\nGarage space is a different question: guides give 18, 19 or 26 vehicles, and the count is disputed.",
+    "detail": "Standouts: PowerPyx counts 280; GTABase and AlcastHQ give 281, counting the GTA+ Venturas BLVD Elegy (neither page could be read on 7 Dec).\nBy class: 157 cars, 29 bikes, 28 watercraft, 16 aircraft and 47 service vehicles (PowerPyx); each class has its own note.\nGarage space is a different question. PowerPyx's garage guide allows at most 26 slots: 24 across its garages plus the two personal vehicles parked outside. The guides behind the vehicle-slots dispute's other notes count fewer (18 or 19).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -20462,9 +20483,15 @@
         "access": "read",
         "basis": null,
         "note": "281 Standouts in 25 sets."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Garage guide: at most 26 slots, 24 in garages plus the two personal vehicles."
       }
     ],
-    "first_seen": "2026-11-25",
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -20548,8 +20575,8 @@
   },
   {
     "id": "vehicles-travel.getaway-car-picks",
-    "text": "Guides' getaway picks agree on the Canis Gunrunner Kamacho, a tough off-road pickup from the back garage of the Leonida Carrier warehouse in West Vice City; FandomWire puts an upgraded Karin Contender first.",
-    "detail": "FandomWire: Contender (upgraded, holds six loot bags), Kamacho, Truth & Justice Caracara, Toros, and the Stanier G2 for small early jobs.\nTechWiser: the Charred Toros first, since it has no tracker or alarm; then the Pink Licorice Astron, with six bag slots.\nGamesFuze: the Kamacho and the Caracara 4x4 for off-road escapes.\nThese are opinions. An unlocked ordinary car is often the quicker grab, since keyless ignitions and alarms cost time.\nPlayers: one thread's top pick is the same camouflage Kamacho, from the Leonida Carrier Warehouse in Balsero, which came through two head-on crashes; one owner finds it rolls over easily. Others named: an upgraded Sultan, the Furia, the Manchez, the Pfister Astron (six storage slots), motorcycles for traffic.",
+    "text": "The three guides read all name the Canis Gunrunner Kamacho, a tough pickup from the back garage of the Leonida Carrier warehouse in Balsero, western Vice City; FandomWire ranks an upgraded Karin Contender above it.",
+    "detail": "FandomWire: Contender (upgraded, holds six loot bags), Kamacho, Truth & Justice Caracara, Toros, and the Stanier G2 for small early jobs.\nTechWiser: the Charred Toros first, since it has no tracker or alarm; then the Pink Licorice Astron, with six bag slots; the Kamacho third.\nGamesFuze: the Kamacho first, then the Caracara 4x4 for leaving the roads.\nThese are opinions.\nPlayers: one thread's poster picks the same camouflage Kamacho, from the Leonida Carrier Warehouse in Balsero, which came through about two hard head-on crashes; one owner finds it rolls over easily. Others named: an upgraded Sultan, the Furia, the Manchez, the Pfister Astron (six storage slots), motorcycles for traffic.",
     "action": null,
     "action_spoiler": null,
     "kind": "recommendation",
@@ -20710,12 +20737,12 @@
   },
   {
     "id": "vehicles-travel.missable-cars-chapter-3",
-    "text": "Cars to take before Chapter 3 ends: Vanessa's pink Growler with its free La Perle garage, and the high-value cars in the Y Hotel driveway, which go once you move in.",
-    "detail": "The Growler needs the laptop puzzle in the Bayside apartment; one player reports collecting the car itself later.",
+    "text": "Cars to take before Chapter 3 ends: Vanessa's pink Growler, kept in a La Perle garage you open with a code from her laptop, and the high-end cars parked outside the Y Hotel, which go once you move in.",
+    "detail": "The laptop is in the Bayside apartment, and clues around the flat give its password. Beebom says the car registers free when you drive it out. Beebom times the Y Hotel cars two ways: the end of Chapter 3 in its text, the start of Chapter 4 in its table.\nOne relayed player report says the garage and the Growler could still be had in later chapters once the code had been taken.",
     "action": null,
     "action_spoiler": null,
     "kind": "warning",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 2,
     "spoils_until": null,
     "chapter_from": 3,
@@ -20735,7 +20762,6 @@
       "cars to grab before chapter 3 ends",
       "pink growler location",
       "vanessa's car",
-      "free garage in la perle",
       "laptop puzzle bayside apartment",
       "y hotel driveway cars gone",
       "chapter 3 missable vehicles",
@@ -20763,7 +20789,13 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "The Growler and its garage."
+        "note": "The Growler, its Del Rio Boulevard garage and the laptop code; no deadline."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7alu8/why_isnt_vanessas_garage_coming_up/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Relay record 20 (P3): one player says garage and car were still obtainable later with the code."
       }
     ],
     "first_seen": "2026-11-18",
@@ -20775,8 +20807,8 @@
   },
   {
     "id": "vehicles-travel.missable-cars-chapter-4",
-    "text": "Vehicles to take before Chapter 4 ends: the free cars at Status Auto Imports early on, Dre'Quan's gift SFB 1000 race bike in a La Perle alley, and Randy's Mamba GT and Thrax jobs.",
-    "detail": "Register the bike to keep it (Beebom: $3,150).",
+    "text": "Vehicles to take before Chapter 4 ends: the free cars at Status Auto Imports early on, Dre'Quan's gift SFB 1000 race bike in a La Perle alley, and Randy's Mamba GTC and Thrax jobs.",
+    "detail": "Register the bike to keep it (Beebom: $3,150 at a chop shop). Beebom times the dealership cars to the start of the chapter; VGC's Company Cars guide says you can go to the dealership whenever you like and gives no deadline.",
     "action": null,
     "action_spoiler": null,
     "kind": "warning",
@@ -20820,14 +20852,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "All four, each before Chapter 4 ends."
+        "note": "All four: the dealership cars at the chapter's start, the bike and Randy's two cars before it ends."
       },
       {
         "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "The free cars in Company Cars."
+        "note": "Two free cars, one each, picked from five at Status Auto Imports; no deadline given."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/",
@@ -21939,7 +21971,7 @@
   {
     "id": "vehicles-travel.drifter-elegy-register-or-sell",
     "text": "Keeping the Skyline-style Elegy from Gellhorn International Raceway costs $14,250 to register at a Pay 'n' Spray; sold, it fetches $4,235.",
-    "detail": "Gfinity notes that registering it is harder before the Chapter 2 garage in Port Gellhorn opens.",
+    "detail": "Gfinity says to unlock Moses in Port Gellhorn in Chapter 2 before taking the car; without him, registering it is harder.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -24159,5 +24191,271 @@
     ],
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "vehicles-travel.car-duplication-scooter-bros",
+    "text": "Three guide sites describe a car duplication glitch: drive a stored car out of its garage, stay in the seat as the door closes, then have Scooter Bros bring a different car; a copy of the first appears in the garage.",
+    "detail": "The guides say it needs Scooter Bros, a second registered car (two say in another garage, and from Chapter 2) and both leads (two say keep the partner with you); two say each request uses a Premium daily credit or costs a fee. None names a platform or game version; GamesFuze (4 Dec) warns a patch could end it, and the 30 November notes list no fix for it. GAMES.GG advises saving first. Not the stash-bag glitch, which has its own notes.",
+    "kind": "exploit",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "curious"
+    ],
+    "tags": [
+      "exploit"
+    ],
+    "asks": [
+      "copy a car glitch",
+      "dupe cars gta 6",
+      "duplicate my car",
+      "clone a vehicle",
+      "car dupe still working",
+      "infinite cars glitch",
+      "garage glitch copy car",
+      "vehicle duplication method",
+      "does car duping get patched",
+      "make two of the same car"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-car-duplication-glitch/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The method; a second registered car; Jason and Lucia together; a daily request or a fee; save first. No platform or version."
+      },
+      {
+        "url": "https://gamesfuze.com/guides/gta-6-unlimited-car-duplication-glitch-how-to-duplicate-and-sell-any-car/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A car in each of two garages from Chapter 2 and a partner in the car; warns a patch could end it. No platform or version."
+      },
+      {
+        "url": "https://www.gamingdeputy.com/france/gta-6-glitch-duplication-voitures/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The two-garage method from Chapter 2; call the other lead; a Premium credit or a fee; repeatable. No platform or version."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151506",
+        "stance": "mentions",
+        "access": "read",
+        "note": "The 30 November notes list no fix for vehicle duplication or Scooter Bros requests."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "vehicles-travel.scooter-bros-delivers-registered"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.reward-vehicles",
+    "text": "Some vehicles are earned, not found: by finishing a questline, a collectible set, a puzzle or an easter egg, or as a character's gift. The Almanac has notes on six, linked here. For 100%, the guides read name only a trophy.",
+    "detail": "Each of the six is named on its own note, which opens as your spoiler setting allows.\nNot counted here: vehicles taken as robbery key valuables, cars handed out in main missions, and those that come with an edition.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "rewards"
+    ],
+    "asks": [
+      "reward vehicles",
+      "cars you get as a reward",
+      "unique car from a questline",
+      "free car for finishing side content",
+      "do you get a car for 100%",
+      "vehicle prize for collectibles",
+      "gift cars from characters",
+      "cars you can only earn",
+      "one of a kind reward car",
+      "every reward car",
+      "list of earned vehicles",
+      "which side quests give a car"
+    ],
+    "entities": [
+      "vehicle:moses-sultan",
+      "vehicle:1010-cheetah",
+      "vehicle:wish-list-reward-car",
+      "vehicle:vanessas-pink-growler",
+      "activity:tommy-vercetti-easter-egg"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Backs one of the linked reward notes."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-garage-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Garage list; backs two of the linked reward notes."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Backs one of the linked reward notes."
+      }
+    ],
+    "first_seen": "2026-11-17",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.moses-deliveries-reward-sultan"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.southside-storage-1010-cheetah"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.wish-list-reward-tempesta"
+      },
+      {
+        "type": "depends-on",
+        "claim": "story-structure.ch3-vanessas-growler"
+      },
+      {
+        "type": "depends-on",
+        "claim": "story-structure.ch4-m07-gift"
+      },
+      {
+        "type": "depends-on",
+        "claim": "completion.easter-egg-tommy-vercetti"
+      },
+      {
+        "type": "depends-on",
+        "claim": "completion.hundred-percent-reward"
+      }
+    ],
+    "impact": 2
+  },
+  {
+    "id": "vehicles-travel.standout-motorcycles",
+    "text": "Two Standout sets are all motorbikes: Chopper, 7, and Race Bikes, 11, by AlcastHQ and PowerPyx. Three of the 18 are key valuables in robberies; the rest sit at set spots or come as rewards.",
+    "detail": "Chopper (7): LCC Final Chapter Avarus, LCC Hellraiser Avarus, LCC Midnight Sun Avarus, LCC Monarch Avarus, Western Cultist Nightblade, Western Emerald Zombie Bobber, Western Searing Zombie Bobber.\nRace Bikes (11): Dinka Crushed Velvet Double-T, Maibatsu Highwayman Sanchez, Maibatsu Memorial Sanchez, Maibatsu Pacific Manchez, Maibatsu Pharaoh Sanchez, Maibatsu Royal Sanchez, Maibatsu Tropical Manchez, Nagasaki KD's SFB 1000, Nagasaki Smokescreen Carbon RS, Principe Burnished Alvino, Principe Emilio's Lectro.\nThe three key valuables are the LCC Monarch Avarus, the Western Searing Zombie Bobber and the Maibatsu Tropical Manchez, the last in a robbery only the Ultimate Edition has; the robbery notes linked below say where.\nOther sets also include motorbikes, among them Mudder, Hot Rods, Retro, All-Terrain and Leonida Man; this note gathers only the two sets that are nothing but bikes.\nDexerto's set pages name six of each so far. The Standout log under Progress shows which you have driven, not where the rest are.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "standouts"
+    ],
+    "asks": [
+      "rare motorbikes",
+      "unique motorcycles",
+      "standout sets that are only bikes",
+      "where to find special bikes",
+      "how many bikes in the chopper set",
+      "rare choppers",
+      "rare sport bikes",
+      "one of a kind motorbike",
+      "cruiser bike standouts",
+      "sport bike standout collection",
+      "bikes you can steal in robberies",
+      "special bike locations"
+    ],
+    "entities": [
+      "system:standout-vehicles",
+      "vehicle:lcc-monarch-avarus",
+      "vehicle:western-searing-zombie-bobber",
+      "vehicle:maibatsu-tropical-manchez"
+    ],
+    "sources": [
+      {
+        "url": "https://alcasthq.com/?p=87929",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Chopper set of 7 and Race Bikes set of 11, each named."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "7 in the Chopper set and 11 in Race Bikes."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-biker-hideout-all-key-valuables",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A chopper among the hideout key valuables."
+      },
+      {
+        "url": "https://insider-gaming.com/gta-6-farm-fix-meth-lab-all-key-valuables",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A Zombie Bobber in the garage among the key valuables."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.standout-set-chopper"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.standout-set-race-bikes"
+      },
+      {
+        "type": "depends-on",
+        "claim": "law-crime.biker-hideout-valuables"
+      },
+      {
+        "type": "depends-on",
+        "claim": "law-crime.farm-fix-valuables"
+      },
+      {
+        "type": "depends-on",
+        "claim": "law-crime.illegal-goods-store-loot"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.standout-spots-where-to-look"
+      }
+    ],
+    "impact": 2
   }
 ]

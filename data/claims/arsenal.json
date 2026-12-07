@@ -56,7 +56,7 @@
   {
     "id": "arsenal.weapon-count-gtabase",
     "text": "GTABase's weapon database lists 208 weapons, including 27 melee weapons and 6 throwables.",
-    "detail": "The counts likely differ in what they include (variants, melee variants, edition bonuses). Dexerto ranks 136 weapons in its tier lists.",
+    "detail": "Our guess is that the counts differ in what they include (variants, melee variants, edition bonuses). Dexerto ranks 136 weapons in its tier lists.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 0,
@@ -95,17 +95,19 @@
         "url": "https://www.powerpyx.com/?p=379995",
         "stance": "contradicts",
         "access": "read",
-        "note": "Counts 9 melee and 4 explosives."
+        "basis": "assertion",
+        "note": "196 in all: 53 guns, 9 melee, 4 explosives, 130 variants."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/cruel-huntsmans-sm-69/",
         "stance": "mentions",
         "access": "read",
-        "note": "Dexerto's tier lists rank 136 weapons."
+        "basis": "assertion",
+        "note": "Its tier-list table ranks this rifle among 136 weapons."
       }
     ],
     "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.weapon-total-count",
     "impact": 1
@@ -1187,9 +1189,9 @@
   {
     "id": "arsenal.uniques-ch1-transition",
     "text": "Unique variants you have collected stay available after the Chapter 1 to Chapter 2 transition.",
-    "detail": "No source we read states this outright for the chapter change; it follows from 'permanently unlocked'. Check in game.",
+    "detail": "KeenGamer lists unique weapons among what Chapter 2 keeps, stored in the weapon locker; dtgre says they should stay available through weapon storage. GTABase, which refused our reads on 7 Dec, calls uniques permanently unlocked without discussing chapters.",
     "kind": "mechanic",
-    "status": "lead",
+    "status": "reported",
     "spoiler": 2,
     "spoils_until": 1,
     "chapter_from": 1,
@@ -1235,12 +1237,20 @@
       {
         "url": "https://www.dtgre.com/2026/11/gta-6-chapter-2-lost-weapons-money-recovery.html",
         "stance": "supports",
-        "access": "snippet",
-        "note": "Says unlocked unique guns remain available through weapon lockers."
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hedged: unlocked uniques should stay available through weapon storage."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Bought guns and unique weapons are kept, in the weapon locker."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1777,10 +1787,10 @@
   },
   {
     "id": "arsenal.kingfishers-w22-location",
-    "text": "The Kingfishers W-22 rifle sits on a desk in the Kingfishers compound at Wetman Bay, fitted with a scope and suppressor.",
-    "detail": null,
+    "text": "KeenGamer puts the Kingfishers W-22 rifle in a weapon case on a desk in the guarded Kingfishers fishing compound at Wetman Bay, fitted with a scope and suppressor.",
+    "detail": "KeenGamer: the case is in the building nearest the water.",
     "kind": "fact",
-    "status": "anecdotal",
+    "status": "reported",
     "spoiler": 1,
     "chapter_from": 1,
     "chapter_to": null,
@@ -1815,7 +1825,8 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
         "stance": "supports",
         "access": "read",
-        "note": ""
+        "basis": "assertion",
+        "note": "Weapon case on a desk in the guarded Kingfishers compound, Wetman Bay, waterfront building; scope and suppressor."
       },
       {
         "url": "https://www.reddit.com/r/GTAVI/comments/1y9f4xs/make_sure_to_see_jasons_friend_if_you_want_to/",
@@ -1825,7 +1836,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2723,7 +2734,7 @@
     "text": "Floating drug packages off the north coast of the Riquezas Keys mark a sunken speedboat; the Drug Mule KZ-59 rifle is underneath it.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -2758,13 +2769,13 @@
         "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/drug-mule-kz-59/",
         "stance": "supports",
         "access": "read",
-        "note": ""
+        "note": "Under a sunken speedboat off the north Riquezas coast, north-west of Mile Zero; drifting packages show where."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
         "stance": "supports",
         "access": "read",
-        "note": ""
+        "note": "Packages mark the wreck; dive to the boat off the north coast of the Keys and search beneath it."
       },
       {
         "url": "https://alcasthq.com/gta-6-weapons-list/",
@@ -3736,7 +3747,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3940,13 +3951,15 @@
         "url": "https://powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations",
         "stance": "supports",
         "access": "read",
-        "note": "Locker icon shown when hovering a store."
+        "basis": "assertion",
+        "note": "24 stores; hovering a map icon shows its features, a locker icon among them."
       },
       {
         "url": "https://gta.wiki/w/Weapon_shops_in_gta_6",
         "stance": "supports",
         "access": "read",
-        "note": "Tracks locker per store; only one filled in so far."
+        "basis": "assertion",
+        "note": "Features filled in for one store of 24 (Barrage Gun Supply, with a weapon locker); the rest blank."
       },
       {
         "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weapons",
@@ -4107,7 +4120,8 @@
         "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weapons",
         "stance": "supports",
         "access": "read",
-        "note": ""
+        "basis": "assertion",
+        "note": "Beside your vehicle the wheel adds Stow Longarms, Take Ammo Pack and Take Explosives Pack."
       }
     ],
     "first_seen": "2026-11-23",
@@ -4118,8 +4132,8 @@
   },
   {
     "id": "arsenal.ch1-spend-cash-on-guns",
-    "text": "Spend spare Chapter 1 cash on guns: bought weapons carry into Chapter 2 while unbanked cash does not.",
-    "detail": "Family Savings in BuckMe is reported to carry over too; see the economy domain.",
+    "text": "Spend spare Chapter 1 cash on guns: bought weapons carry into Chapter 2, but cash in hand, in checking or in the house stash does not.",
+    "detail": "FinalBoss says Family Savings carries over and suggests putting $5,000 there first; AltChar says money is lost wherever it is kept, the bank included.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 2,
@@ -4156,13 +4170,15 @@
         "url": "https://www.altchar.com/guides/grand-theft-auto-6-6-things-to-do-before-chapter-1-ends-aonmR7f3sGMo",
         "stance": "supports",
         "access": "read",
-        "note": ""
+        "basis": "assertion",
+        "note": "Spend Chapter 1 money on weapons, which carry over; money is lost wherever kept."
       },
       {
         "url": "https://finalboss.io/grand-theft-auto-vi-what-to-do-before-chapter-2-missables-guide",
         "stance": "supports",
         "access": "read",
-        "note": ""
+        "basis": "assertion",
+        "note": "Bought weapons and Family Savings carry over; pocket, checking and stash money are lost."
       },
       {
         "url": "https://chatgpt.com/",
@@ -4172,7 +4188,7 @@
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -4927,7 +4943,8 @@
         "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weapons",
         "stance": "supports",
         "access": "read",
-        "note": "Big Shots, Gellhorn Outfitters and Griffin Range."
+        "basis": "assertion",
+        "note": "Bundles tab at Big Shots, Gellhorn Outfitters and Griffin Range; a bundle costs more than the gun alone."
       }
     ],
     "first_seen": "2026-11-23",
@@ -4939,7 +4956,7 @@
   {
     "id": "arsenal.prices-griffin-range",
     "text": "Reported prices at Griffin Range: Wortham W-10 $825, Deever Tech DSG $1,350, VF5C bundle $4,270, Kalinga .50 bundle $5,005.",
-    "detail": "Same source lists a Hillinger Heathen bundle at $7,045 and 50 pistol rounds at $24.",
+    "detail": "The same page gives a Hillinger Heathen bundle at $7,045 there, and 50 pistol rounds at $24 at a shop it does not name.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -4977,11 +4994,12 @@
         "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weapons",
         "stance": "supports",
         "access": "read",
-        "note": ""
+        "basis": "assertion",
+        "note": "Price table for the Griffin Range shop."
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7244,8 +7262,8 @@
   },
   {
     "id": "arsenal.distractions",
-    "text": "Throw a bottle with R2/RT to draw enemies away, or hold L2/LT while looking at one to whistle them over.",
-    "detail": "GTA Boss's combat guide gives Triangle/Y for the whistle and says a thrown can works as well as a bottle. The hold-L2/LT method rests on GTABase's stealth guide, which was not reread.",
+    "text": "Throw a bottle or can (R2/RT, per GTABase) to draw enemies away, or whistle one over: GTABase says hold L2/LT while looking at the enemy, GTA Boss says press Triangle/Y.",
+    "detail": "Neither page read says whether the whistle is a hold of L2/LT followed by Triangle/Y, or a different layout; GTABase's stealth guide was not reread. GTA Boss names no throw button and adds that a thrown can works like a bottle.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 0,
@@ -7283,7 +7301,7 @@
         "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-combat",
         "stance": "mentions",
         "access": "read",
-        "note": "Whistle with Triangle/Y, or throw a bottle or can, to draw an enemy over."
+        "note": "Whistle is Triangle/Y; throw a bottle or can to draw an enemy over, no button; nothing on aiming first."
       }
     ],
     "first_seen": "2026-11-21",
@@ -7400,8 +7418,8 @@
   },
   {
     "id": "arsenal.focus-combat",
-    "text": "Click L3+R3 to enter Focus: time slows and enemies show red lethal and yellow non-lethal spots.",
-    "detail": null,
+    "text": "Click L3+R3 to enter Focus. GTABase says time slows and enemies show red lethal spots and yellow non-lethal ones; Push Square shows the yellow areas with the same press while aiming.",
+    "detail": "GTA Boss (tier 4) also says Focus slows time while aiming; its D-pad down shows the Focus bar beside health and stamina, it does not enter Focus.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -7449,17 +7467,23 @@
         "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
         "stance": "supports",
         "access": "read",
-        "note": ""
+        "note": "L3+R3 while aiming shows yellow non-vital areas; no Focus, no slowed time."
       },
       {
         "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-combat",
         "stance": "mentions",
         "access": "read",
-        "note": "Focus slows time in gunfights; this page puts the Focus bar on D-pad down, not L3+R3."
+        "note": "Focus slows time while aiming; D-pad down shows the Focus bar with health and stamina. No entry button named."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Focus is L3 + R3 by default (LS + RS on Xbox)."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -7624,7 +7648,7 @@
   },
   {
     "id": "arsenal.focus-per-character",
-    "text": "Jason and Lucia each have their own Focus bar, so switching characters gives you a second slow-motion window in the same fight.",
+    "text": "Jason and Lucia each have their own Focus bar; with both in a fight, switching lets you spend the other one's.",
     "detail": null,
     "kind": "tip",
     "status": "anecdotal",
@@ -7661,11 +7685,12 @@
         "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-combat",
         "stance": "supports",
         "access": "read",
-        "note": ""
+        "basis": "assertion",
+        "note": "Each lead has their own Focus; with both fighting, switch to use the other's bar."
       }
     ],
     "first_seen": "2026-11-15",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -12263,7 +12288,7 @@
   },
   {
     "id": "arsenal.sms-01-unlock",
-    "text": "The Shrewsbury SMS-01 sniper rifle unlocks at gun stores after the ninth of Bret Vogel's hunting jobs.",
+    "text": "The Shrewsbury SMS-01 sniper rifle unlocks at gun stores after the ninth of Bret's hunting jobs.",
     "detail": "KeenGamer only. Dexerto's page gives no unlock requirement.",
     "action": null,
     "action_spoiler": null,
@@ -12294,7 +12319,9 @@
       "sms-01 greyed out at ammunation",
       "when does the sniper show up in shops",
       "vogel ninth hunt unlock",
-      "long range rifle unlock"
+      "long range rifle unlock",
+      "bret hunting reward",
+      "bret ninth hunt unlock"
     ],
     "entities": [
       "weapon:shrewsbury-sms-01",
@@ -12313,7 +12340,7 @@
       }
     ],
     "first_seen": "2026-11-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -12545,8 +12572,8 @@
         "url": "https://nerdschalk.com/where-to-get-explosives-gta-6/",
         "stance": "supports",
         "access": "read",
-        "basis": null,
-        "note": null
+        "basis": "assertion",
+        "note": "Small supply box by the storage-room workbench: one frag grenade, one sticky bomb."
       }
     ],
     "first_seen": "2026-12-04",
@@ -12644,7 +12671,7 @@
   {
     "id": "arsenal.w-22-hunting-stores",
     "text": "The Wortham W-22 small-game rifle is sold only at the two Hunting stores, Guns Aplenty! and Rusty Willis Jr. Hunting Supplies.",
-    "detail": "No source gives its price. KeenGamer's weapons list also ties it to Bret Vogel's hunting as Jason. GTABase stat bars 1.5/8/5.8/7, magazine 15.",
+    "detail": "No source gives its price. KeenGamer's weapons list also ties it to Bret's hunting as Jason. GTABase stat bars 1.5/8/5.8/7, magazine 15.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -12674,7 +12701,8 @@
       "guns aplenty exclusive weapon",
       "rusty willis hunting supplies stock",
       "varmint rifle where",
-      "only sold at hunting shops"
+      "only sold at hunting shops",
+      "gun for bret hunting trips"
     ],
     "entities": [
       "weapon:wortham-w-22",
@@ -12717,7 +12745,7 @@
         "note": "No price; got through Bret Vogel's hunting as Jason, and sold at stores with Hunting stock."
       }
     ],
-    "first_seen": "2026-11-27",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -14137,7 +14165,7 @@
   {
     "id": "arsenal.stat-figures-gtabase",
     "text": "GTABase's stat bars (damage/accuracy/handling/range): FF-SR 8/7.5/3.8/7.5, SM-69 6.8/7.6/4/7.5, Laird 350 6.5/8/4.5/7.5, FF-50 8.5/7/3.5/7.5.",
-    "detail": "Also ES18 4.2/4.4/8.2/4.8; K17 MCD 4/3.2/8/4.2; Feuer VF5C 4.2/5/6.9/4; Hind 5.4/4.5/6.1/4.5. The other 44 guns read the same on both sites.",
+    "detail": "Also ES18 4.2/4.4/8.2/4.8; K17 MCD 4/3.2/8/4.2; Feuer VF5C 4.2/5/6.9/4; Hind 5.4/4.5/6.1/4.5. GTABase refused our reads on 7 Dec, so these figures are from the earlier reading.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14236,7 +14264,7 @@
       }
     ],
     "first_seen": "2026-12-06",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
     "dispute": "dispute.weapon-stat-figures",
@@ -14400,8 +14428,8 @@
   },
   {
     "id": "arsenal.zenons-sells-sm-69",
-    "text": "AllThingsHow's shop screens show Zenon's Pawn Shop, a Standard store, selling the SM-69 and Laird 350 alongside the Duke 556, KZ-59 and Hind.",
-    "detail": null,
+    "text": "AllThingsHow's rifle list for Zenon's Pawn Shop & Gun Store in La Perle has the SM-69 and Laird 350 alongside the Duke 556, KZ-59 and Hind.",
+    "detail": "AllThingsHow does not give Zenon's store type. It prices the SM-69 at $1,665 and the Hind at $1,530.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14428,7 +14456,6 @@
       "kz-59 where to buy",
       "duke 556 which shop",
       "what guns does zenon sell",
-      "standard store weapon list",
       "long range rifle shop location",
       "can you buy guns at pawn shops"
     ],
@@ -14444,8 +14471,8 @@
         "url": "https://allthings.how/?p=362357",
         "stance": "supports",
         "access": "read",
-        "basis": null,
-        "note": null
+        "basis": "assertion",
+        "note": "Zenon's rifle table (La Perle): Duke 556, KZ-59, Hind, Laird 350, SM-69; no store type."
       },
       {
         "url": "https://www.reddit.com/r/grandtheftauto/comments/1y7xuiw/just_found_a_whole_ass_m60/",
@@ -14455,7 +14482,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
     "dispute": "dispute.sniper-stock-standard-stores",
@@ -14576,7 +14603,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -14638,7 +14665,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -14701,7 +14728,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -14762,7 +14789,7 @@
         "note": "Standard stock, in north Mariana County; no town and no variant named."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -14823,7 +14850,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15025,7 +15052,7 @@
         "note": "Vice City, Vice-Dale, Expanded selection; names no exclusive for it."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15087,7 +15114,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15148,7 +15175,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15209,7 +15236,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15271,7 +15298,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15333,7 +15360,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15456,7 +15483,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15519,7 +15546,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15581,7 +15608,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15644,7 +15671,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15706,7 +15733,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15766,7 +15793,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15828,7 +15855,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15890,7 +15917,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -15952,7 +15979,7 @@
         "note": "Standard stock, in Leonard County; no district and no variant named."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -16013,7 +16040,7 @@
         "note": "Same area."
       }
     ],
-    "first_seen": "2026-11-28",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-06",
     "version": null,
     "patched_by": null,
@@ -16253,7 +16280,7 @@
   },
   {
     "id": "arsenal.masks-per-protagonist",
-    "text": "Masks are bought per protagonist: Jason's mask is not Lucia's, so each needs their own.",
+    "text": "Jason and Lucia each need a mask of their own.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -16292,12 +16319,12 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-get-a-mask-in-grand-theft-auto-6/",
         "stance": "supports",
         "access": "read",
-        "basis": null,
-        "note": null
+        "basis": "assertion",
+        "note": "Each lead needs their own mask (wardrobe section)."
       }
     ],
     "first_seen": "2026-11-29",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -16482,7 +16509,7 @@
   {
     "id": "arsenal.low-point-nipper-38-where",
     "text": "The Low Point Nipper .38 is on a round metal roof vent on the flat roof beside the payday-loan shop in Little Cuba, reached as Lucia in Chapter 3.",
-    "detail": "Only Space4Games gives a spot. AlcastHQ, Detonated and Output Lag list it as not found yet.",
+    "detail": "Only Space4Games gives a spot; Detonated lists it as not found and Output Lag among guns with no confirmed pickup spot.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -16519,11 +16546,26 @@
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Round metal vent on the flat roof by the Little Cuba payday-loan shop; Lucia, Chapter 3."
+      },
+      {
+        "url": "https://detonated.com/gta-6-weapon-variant-locations",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Lists it as not found."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Among guns with no confirmed pickup spot."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -16531,7 +16573,7 @@
   {
     "id": "arsenal.ch3-practice-safe-revolver",
     "text": "Cracking the practice safe near the end of a Chapter 3 main mission earns Gil's Kalinga .50.",
-    "detail": "Dexerto and Screen Rant name the mission; neither gives its chapter, which comes from the Almanac's own mission notes. Screen Rant says the safe also holds cash. An existing Almanac claim says leaving the practice early forfeits it. Dexerto rates it damage 7, accuracy 4.3, handling 7.9, range 5, with a 7-round magazine.",
+    "detail": "Dexerto, Screen Rant, PowerPyx and VGC all tie it to the practice safe opened at the end of Safe Word, not to the safe taken from the house; PowerPyx gives the chapter. PowerPyx and VGC add $1,500 in cash; Screen Rant gives no amount. An existing Almanac claim says leaving the practice early forfeits it. Dexerto rates it damage 7, accuracy 4.3, handling 7.9, range 5, with a 7-round magazine.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -16575,16 +16617,28 @@
         "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/gils-kalinga-50/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Reward for opening the practice safe at the end of Safe Word; stats; no chapter."
       },
       {
         "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Open the practice safe in Safe Word; cash too, no amount; no calibre or chapter."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Chapter 3; opening the practice safe at the end gives the pistol, with $1,500 inside."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-safe-word-mission-walkthrough-how-to-steal-the-practice-safe/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Completing the three practice stages gives the pistol and $1,500; the house safe is only hauled away."
       }
     ],
-    "first_seen": "2026-11-22",
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -16998,7 +17052,7 @@
   {
     "id": "arsenal.ch4-vyb-building-k17",
     "text": "DWNPLY's K17 is inside the VYB building during a Chapter 4 story mission, and the building stays shut once that mission ends.",
-    "detail": "One source, and it hedges. AlcastHQ and Detonated list it as not found; Space4Games says the pickup is unconfirmed. Output Lag places the mission in Chapter 3; the Almanac's mission list has it in Chapter 4.",
+    "detail": "Output Lag hedges it ('should') and files it among unconfirmed spots; in one relayed thread the poster places it there and a second collector missed it too. Detonated lists it as not found; Space4Games says the pickup is unconfirmed. Output Lag places the mission in Chapter 3; the Almanac's mission list has it in Chapter 4.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -17036,24 +17090,39 @@
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Hedged: should be inside VYB during the mission, and VYB stays locked after."
       },
       {
         "url": "https://www.reddit.com/r/GTA/comments/1y93e67/i_have_116130_variants_but_missed_one_in_a/",
         "stance": "supports",
         "access": "relay",
         "basis": "testimony",
-        "note": "Two collectors place it inside VYB during the story mission and could not get back in."
+        "note": "Relayed: the poster places it inside VYB during the mission and could not get back in; a second collector missed it too."
       },
       {
         "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://detonated.com/gta-6-weapon-variant-locations",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Lists it as not found."
+      },
+      {
+        "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Says the pickup point is unconfirmed."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -17207,8 +17276,8 @@
   },
   {
     "id": "arsenal.dumpster-k17-mcd-where",
-    "text": "The Dumpster K17 MCD comes from an encounter with a man living in a dumpster.",
-    "detail": "Only Space4Games names a source for it, and it gives no place. AlcastHQ, Detonated and Output Lag list it as not found yet.",
+    "text": "The Dumpster K17 MCD comes from encounters with the man in the dumpster.",
+    "detail": "Space4Games names the encounter but no place. In one relayed thread a player got it after several meetings, having given him supplies from a stash bag; another got an unnamed automatic pistol for $1,000 at a later meeting. Detonated and Output Lag list it as not found.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -17245,7 +17314,8 @@
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "From the encounter with the man in the dumpster; no place."
       },
       {
         "url": "https://www.reddit.com/r/GTA/comments/1y55q00/i_was_running_from_the_cops_and_this_random_dude/",
@@ -17253,6 +17323,20 @@
         "access": "relay",
         "basis": "testimony",
         "note": "Two first-hand comments: the pistol came from the Dumpster Man at a later meeting."
+      },
+      {
+        "url": "https://detonated.com/gta-6-weapon-variant-locations",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Lists it as not found."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Among guns with no confirmed pickup spot."
       }
     ],
     "first_seen": "2026-11-21",
@@ -17861,8 +17945,8 @@
   },
   {
     "id": "arsenal.ch4-planning-room-1922",
-    "text": "Raul's 1922 is on the upstairs table under the lamp in Raul's planning room in Stockyard, which can be visited after a Chapter 4 story mission.",
-    "detail": "Detonated has no spot but says the in-game description names Raul's Stockyard planning room. AlcastHQ lists it as not found.",
+    "text": "Raul's 1922 waits on the upper floor of Raul's planning room in Stockyard, on the table with the lamp over it; Output Lag says the room opens to visits after a Chapter 4 story mission.",
+    "detail": "Detonated gives no spot but says the in-game description points to Raul's Stockyard planning room.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -17901,23 +17985,26 @@
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Upper-floor table with a lamp in the Stockyard planning room; visitable after a Chapter 4 mission."
       },
       {
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Same room and table; no chapter given."
       },
       {
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Not found; the in-game text points to the planning room (it spells the gun 1992)."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -18882,7 +18969,7 @@
   {
     "id": "arsenal.furry-dw-9-where",
     "text": "The Furry DW-9 comes from a random encounter with a furry crew in Vice City.",
-    "detail": "Detonated puts the encounter on Mirimar Drive in Crosstown; Space4Games has it in a gun case in the crew's garage on northern Starfish Island after a rescue. Relayed players describe these as stages of one encounter, ending in a choice of the gun or cash. AlcastHQ lists it as not found.",
+    "detail": "Detonated puts the encounter on Mirimar Drive in Crosstown and says it spawns at random; Space4Games has the gun in a black case on a workbench in the crew's garage on northern Starfish Island, after a rescue. Relayed players describe these as stages of one encounter, ending in a choice of the gun or cash. Output Lag files it among unconfirmed spots and says it may not appear for everyone.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -18922,19 +19009,22 @@
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Random furry event on Mirimar Drive, Crosstown."
       },
       {
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Hedged: a random furry-crew encounter in Vice City that may not appear for everyone."
       },
       {
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Gun case in the crew's garage, northern Starfish Island, after a rescue."
       },
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1eibh/i_wish_the_furry_random_encounter_would_turn_into/",
@@ -18958,7 +19048,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -18966,7 +19056,7 @@
   {
     "id": "arsenal.midlife-crisis-vf5-where",
     "text": "The Midlife Crisis VF5 is tied to a smuggling operation at an airstrip in Kelly County.",
-    "detail": "Only Space4Games names a place, without the exact spot. AlcastHQ, Detonated and Output Lag list it as not found.",
+    "detail": "Only Space4Games names a place, without the exact spot; Detonated lists it as not found and Output Lag among guns with no confirmed pickup spot.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -19003,11 +19093,26 @@
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Kelly County airstrip, tied to a smuggling operation."
+      },
+      {
+        "url": "https://detonated.com/gta-6-weapon-variant-locations",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Lists it as not found."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Among guns with no confirmed pickup spot."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -19015,7 +19120,7 @@
   {
     "id": "arsenal.ch4-shoot-reward-w-10-a",
     "text": "Bae-Luxe's W-10 is a reward for finishing a Chapter 4 story mission at a music-video shoot in Tequesta, alongside Roxy's W-10.",
-    "detail": "AlcastHQ and Screen Rant list it as not found yet.",
+    "detail": "Output Lag hedges that both should unlock; Detonated lists it as not found.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -19055,17 +19160,26 @@
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Finish the Tequesta shoot mission in Chapter 4 for both W-10s."
       },
       {
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Chapter 4 shoot reward, hedged: both should unlock."
+      },
+      {
+        "url": "https://detonated.com/gta-6-weapon-variant-locations",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Lists it as not found."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -19227,7 +19341,7 @@
   {
     "id": "arsenal.ch4-shoot-reward-w-10-b",
     "text": "Roxy's W-10 is a reward for finishing a Chapter 4 story mission at a music-video shoot in Tequesta, alongside Bae-Luxe's W-10.",
-    "detail": "AlcastHQ and Detonated list it as not found yet.",
+    "detail": "Output Lag hedges that both should unlock; Detonated lists it as not found.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -19268,17 +19382,26 @@
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Finish the Tequesta shoot mission in Chapter 4 for both W-10s."
       },
       {
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Chapter 4 shoot reward, hedged: both should unlock."
+      },
+      {
+        "url": "https://detonated.com/gta-6-weapon-variant-locations",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Lists it as not found."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -19286,7 +19409,7 @@
   {
     "id": "arsenal.tyrones-w-10-where",
     "text": "Tyrone's W-10 is Tyrone's reward for helping him shut down a rival operation.",
-    "detail": "Output Lag hedges it; AlcastHQ and Detonated list it as not found. Chapter is that of Tyrone's first appearance.",
+    "detail": "Output Lag hedges it and files it among unconfirmed spots; Detonated lists it as not found. No guide read gives a chapter: the Almanac sets it to when Tyrone first appears.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -19323,17 +19446,26 @@
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "A reward from Tyrone for helping shut down a rival operation; no chapter."
       },
       {
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Hedged: should be a reward from Tyrone for that job."
+      },
+      {
+        "url": "https://detonated.com/gta-6-weapon-variant-locations",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Lists it as not found."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -20199,8 +20331,8 @@
   },
   {
     "id": "arsenal.ch4-yacht-locker-cqb-556",
-    "text": "Raul's CQB 556 is handed over from a locker on Raul's yacht during a late Chapter 4 story mission.",
-    "detail": "AlcastHQ lists it as not found. Output Lag calls it not missable, as it is handed to Jason.",
+    "text": "Raul's CQB 556 is handed over from a locker on Raul's yacht during a Chapter 4 story mission.",
+    "detail": "Output Lag calls it not missable, since it is handed over; Space4Games has Jason take it from the locker; Detonated says it is handed to you in one of Raul's missions and kept on his yacht.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -20239,23 +20371,26 @@
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Jason takes it from a yacht locker in a Chapter 4 story mission; not missable."
       },
       {
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Jason takes it from the yacht locker during a named Chapter 4 mission."
       },
       {
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Handed over during one of Raul's missions; kept on his yacht."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -20263,7 +20398,7 @@
   {
     "id": "arsenal.ch4-yacht-armory-556",
     "text": "Raul's Heist 556 is in the armory on Raul's yacht in Chapter 4.",
-    "detail": "No guide has shown the pickup; Detonated says the in-game description names the yacht armory. AlcastHQ lists it as not found.",
+    "detail": "Output Lag and Space4Games give the yacht armory without describing the pickup, and Output Lag marks its missability unconfirmed; Detonated lists it as not found, saying the in-game description points to the yacht armory.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -20302,23 +20437,26 @@
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Armory on the yacht, Chapter 4; missable not confirmed."
       },
       {
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Armory on the yacht; no chapter."
       },
       {
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Not found; the in-game text points to the yacht armory."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -20880,8 +21018,8 @@
   },
   {
     "id": "arsenal.copperheads-w-14-where",
-    "text": "The Copperheads W-14 is in a shipping container full of sporting goods in Millport.",
-    "detail": "AlcastHQ lists it as not found yet.",
+    "text": "In Millport, a shipping container stocked with sports equipment holds the Copperheads W-14.",
+    "detail": null,
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -20918,23 +21056,26 @@
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "World find: a Millport shipping container of sports goods."
       },
       {
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Free roam: a Millport container of sports gear."
       },
       {
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Millport: the container holding sports gear."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -22178,7 +22319,7 @@
   {
     "id": "arsenal.candy-suxxx-bat-where",
     "text": "The Candy Suxxx Bat is at Gil's home in Peacock Estates.",
-    "detail": "Only Space4Games gives a place. AlcastHQ and Output Lag list it as not found.",
+    "detail": "Only Space4Games gives a place; Output Lag lists it among guns with no confirmed pickup spot.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -22214,11 +22355,19 @@
         "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "Gil's home in Peacock Estates."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Among guns with no confirmed pickup spot."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -22894,7 +23043,8 @@
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "basis": "assertion",
+        "note": "No trophy or achievement asks for uniques; update 1.003 added or removed none."
       }
     ],
     "first_seen": "2026-11-20",

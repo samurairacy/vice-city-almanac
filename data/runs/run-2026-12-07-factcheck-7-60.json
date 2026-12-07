@@ -1,0 +1,926 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-60",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5",
+  "domains": [
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Fact-check 7, shard 60: 55 notes (dispute sides on chapters, payouts, trackers, garages and map placement; fishing, golf and race-challenge notes), each read clause by clause against every cited page, one request per page. GTABase and AlcastHQ not requested; two Insider Gaming pages refused (403); GamesRadar read in a browser tab; relayed threads checked against relay records 20 and 29 and the 5 Dec seed summary."
+ },
+ "checks": [
+  {
+   "claim": "story-structure.ch1-house-cutoff-home-sweet-home",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. VGC's houses page (read): Jason and Lucia leave Brian's house in Home, Sweet Home; the Starlet Motel follows at the end of Chapter 1. The detail's advice is the Almanac's own."
+  },
+  {
+   "claim": "story-structure.ch4-m03-dealer-washington-beach",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Wrong, corrected. VGC's Company Cars guide (read; asked twice of the one copy): Washington Beach appears only for the Y Hotel lobby where Santino is; Status Auto Imports is 'a local dealership' with no district. Text now says so; two asks that placed the dealer in Washington Beach removed. The dispute now has no page for its Washington Beach side: for the overseer."
+  },
+  {
+   "claim": "story-structure.ch4-m26-boundary-sunset",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx (read): starting Sunset moves the game into Chapter 5. VGC's Chapter 4 list (read): completing it advances to Chapter 5, and it calls Sunset the point of no return; it lists Starting From Zero after it. The link notes keep start and finish apart."
+  },
+  {
+   "claim": "story-structure.hyde-island-total-15000",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text (small). VGC (read): rewards list $15,000; cash reward received at the boathouse; no BuckMe payment mentioned. 'Bag' is KeenGamer's word (read; it adds $15,000 by BuckMe, the other side). GTABase not requested (blocked)."
+  },
+  {
+   "claim": "story-structure.overnight-charges-necklace-pay-instead",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text. VGC (read): the motel owner comes to speak to the pair; pay the rent owed or give the necklace as collateral; unlikely to have the cash. No front desk, no motel name. Beebom (read): $900 owed after Overnight Charges; reception desk is where Lucia pays later to recover it; charges rise. 'Starlet Motel front desk' cut, with its ask."
+  },
+  {
+   "claim": "vehicles-travel.advanced-tracker-unlock-chapter-3",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. Beebom (read): reach Chapter 3, Randy's questline, 18 vehicles, last drop the Mamba GT. VICE step list (read): Clonin' Keys, Makin' Gs in Chapter 3, Wish List deliveries, then the Mamba GT. SlashGear (read): Randy met in Chapter 3; Pay 'n' Spray takes advanced trackers after the Mamba GT. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "vehicles-travel.advanced-tracker-unlock-chapter-4",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. VICE (read): its intro ties the unlock to Photo/Shoot in Chapter 4, delivering enough cars and the Mamba GT; its step list says Chapter 3, so it stays a mention. Beebom (read) contradicts. Both GTABase pages not requested (blocked); nothing read contradicts them beyond the dispute."
+  },
+  {
+   "claim": "vehicles-travel.boat-leave-helm-moving",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. AllThingsHow (read): double-tap Triangle leaves the wheel and keeps course; holding Triangle makes the vehicle stop completely. The ChatGPT row is the 5 Dec seed summary (docs/research/seed-leads.md), which gives the boat half."
+  },
+  {
+   "claim": "vehicles-travel.dominator-buggy-grassrivers",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx (read): a garage in Grassrivers, Mariana County; marked shortly after Thrillbillies, roughly within one in-game day."
+  },
+  {
+   "claim": "vehicles-travel.dominator-buggy-watson-bay",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. Push Square's Wyman page (read): the '67 Vapid Dominator is collected from the Paradise garage in Watson Bay, Mariana County, in Chapter 2. AlcastHQ not requested (blocked)."
+  },
+  {
+   "claim": "vehicles-travel.garage-count-21",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Revised detail. LibertyCity (read): 21 names, ungrouped. PowerPyx (read): 20, no Scuttlebutt Drive. KeenGamer (read): 20, not 19, no Diablo Roofing; Caledonia Boulevard is the GTA+ garage. The grouping is labelled as ours; the GTABase map credit is dropped (not cited here); KeenGamer link note corrected."
+  },
+  {
+   "claim": "vehicles-travel.partner-follow-two-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Revised text and detail. games.gg (now read, not a snippet): order your partner to follow and they drive the requested car behind you; Randy's requests are the examples; nothing on two deliveries in one trip, which is only in the 5 Dec seed summary. Kept as a lead, the cautious grade (the read tier 4 page would allow anecdotal)."
+  },
+  {
+   "claim": "vehicles-travel.randy-wishlist-18-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text and detail. Beebom (read): 18 rare and exotic vehicles; the questline ends with a last drop for the Mamba GT; it does not say the Mamba GT is outside the 18. The detail's GTABase credit named a page this note does not cite, and is cut."
+  },
+  {
+   "claim": "vehicles-travel.reward-tempesta-auto-registered",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. Push Square (read): the Tempesta is registered to you automatically, so no worry about losing it. PowerPyx (read) contradicts."
+  },
+  {
+   "claim": "vehicles-travel.reward-tempesta-register-or-sell",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text. PowerPyx (read): sell for about $27,150 or register for $11,600; it never says the car arrives unregistered, so that is now given as what its figures imply. Push Square (read) contradicts. PowerPyx places the mission that hands the car over in Chapter 4; the note's window starts at 3 (for the overseer)."
+  },
+  {
+   "claim": "vehicles-travel.robbery-car-value-charred-toros",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "disputed",
+   "note": "Unverifiable. Rests on GTABase's vehicle page, not requested (blocked). GTA BOOM (read) gives $20,195 and the same $8,950 registration, the other side of the dispute. Text stays."
+  },
+  {
+   "claim": "vehicles-travel.scooter-bros-premium-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Revised detail; first_seen set to 20 Nov (Rosenberry Rooms' update date). Rosenberry Rooms (now read): $12,500 once. eGamers (now read) gives no Premium price, so its link moves from contradicts to mentions. Kept as a lead, the cautious grade (one read tier 4 page would allow anecdotal)."
+  },
+  {
+   "claim": "vehicles-travel.standard-tracker-no-reporting",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text (small). Shacknews (read): the standard tracker does not track your location and blocks modification until the car is registered; 'never' and 'only' were ours. Beebom (read) contradicts."
+  },
+  {
+   "claim": "vehicles-travel.standard-tracker-reports-when-stationary",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text. Beebom (read): the standard tracker alerts police after the car stays still for 'a few seconds'. Shacknews (read) contradicts, as the link says."
+  },
+  {
+   "claim": "vehicles-travel.stolen-sale-values-lower",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text and detail. GTA BOOM (read): Gauntlet $19,665 and $8,500; Toros $20,195 and $8,950. Dexerto (read): Zorrusso $10,000. GTABase pages not requested (blocked); the $11,000 Zorrusso figure and the Emerus figures are on no page this note cites."
+  },
+  {
+   "claim": "vehicles-travel.store-n-bolt-later-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Revised detail. FandomWire (read): requires Dubious Provenance in Chapter 3. PowerPyx and KeenGamer (read): all eight purchasable garages after Daily Driver. Relay record 20 (M8, P6, P7) matches the two thread rows. 'This is why' softened to 'may be'."
+  },
+  {
+   "claim": "vehicles-travel.tank-wanted-three-stars",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text (small). PowerPyx (read): taking a tank gives an instant three stars. GamesRadar (read in a browser tab): two stars from the break-in until you fire, then five and six."
+  },
+  {
+   "claim": "vehicles-travel.wish-list-16-entries",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx (read): 16 numbered entries, Zorrusso first; Coquette D10, Mamba GT and Thrax linked as separate pages; the Pfister Neon is not mentioned."
+  },
+  {
+   "claim": "vehicles-travel.wish-list-20-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text. Push Square (read): 20 vehicles; the Mamba GT is not on the original list but is added in a later mission; the Thrax is the final car. 'Collected 0 of 20' is the page's own checklist line, not the in-game menu, so that clause and its ask are cut."
+  },
+  {
+   "claim": "vehicles-travel.wish-list-pay-dexerto-figures",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Text held: Dexerto (read) Windsor Drop $15,100, Growler $5,700, Banshee $6,650, Baller ST-D $7,050, Neon $6,600. PowerPyx (read) differs. Detail: 'nine other cars' rested on pages not cited; Dexerto's Vitello and Dubsta pages (read) match PowerPyx's payouts and are linked as mentions."
+  },
+  {
+   "claim": "vehicles-travel.wish-list-pay-powerpyx-figures",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx (read): Windsor Drop $7,100, Growler $12,100, Banshee $3,150, Baller ST-D $20,200. Dexerto pages (read) differ."
+  },
+  {
+   "claim": "vehicles-travel.wish-list-pay-range",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text and detail. PowerPyx (read): payouts $3,150 to $20,200, a good-condition bonus with no amount; the Thrax and Zorrusso job figures are not on this page. Dexerto Vitello $17,150 and Dubsta $5,650 (read) match. The relayed two-car figure had no link here. Three asks on the cut figures removed."
+  },
+  {
+   "claim": "vehicles-travel.wyman-deviant-fee-1000",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx (read): '72 Deviant, no scans, Wyman calls after a few in-game days, $1,000 by BuckMe, collect at the scrapyard. Push Square (read): no scans, $1,000 by BuckMe, scrapyard; no wait given. GamesRadar (read in a browser tab) gives $1,500."
+  },
+  {
+   "claim": "vehicles-travel.wyman-deviant-fee-1500",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. GamesRadar (read in a browser tab of my own; the fetch tool got no text): after some time Wyman offers a fifth classic, a Schyster Deviant, for $1,500. PowerPyx and Push Square (read) give $1,000."
+  },
+  {
+   "claim": "world-activities.bay-islands-vice-beach",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. AllThingsHow (read): 'Vice Beach and its islands', spelling Waxman as Maxman. gta.wiki Leonida (read): Vespucci, Waxman and Dalton in the Vice Beach navigation box, none in the Vice City one."
+  },
+  {
+   "claim": "world-activities.bay-islands-vice-city",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx's map list (read): Waxman Island and Dalton Island under Vice City. PowerPyx's ferry page (read): the ferry runs between the two islands in Vice City."
+  },
+  {
+   "claim": "world-activities.bayside-apartment-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Text held. gta.wiki (read): apartment 201, Bayside, at Catalan Boulevard and Delphino Circle. Output Lag (read): Bayside, Chapter 3. GameLeap (read): Catalan Boulevard, Bayside, Chapter 3. The Droid Guy (read) reports a second placement near the Jack of Hearts in Crosstown, credited to PowerPyx; added to the detail without naming the uncited guide."
+  },
+  {
+   "claim": "world-activities.capri-county-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. Insider Gaming's POI page (read): Capri and Port Gellhorn under Kelly County. AllThingsHow (read): Capri south of Port Gellhorn on the west coast, no county."
+  },
+  {
+   "claim": "world-activities.capri-county-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx's map list, gta.wiki Leonida and dlcompare (all read) put Capri in Mariana County."
+  },
+  {
+   "claim": "world-activities.dodos-rising-strand",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "disputed",
+   "note": "Unverifiable. Rests only on GTABase's side-missions list, not requested (blocked). Nothing read contradicts it beyond the dispute. Text stays. No source has a date, so first_seen stays empty."
+  },
+  {
+   "claim": "world-activities.earbud-prices",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. The Click (read): $119 for black or white earbuds, $139 for other colours, at Zekes Gadgets in Hamlet, quoted from another site; prices vary by model and store."
+  },
+  {
+   "claim": "world-activities.fish-hotspots-guides-differ",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Text held: U7BUY (read): hotspots are recommended areas, not the only spawns; move within the same water; purple markers. NoobFeed (read): fish appear in other suitable water. Detail: the three species' places match U7BUY, NoobFeed and Dexerto's visible rows (tarpon); 'Florida gar' is on no cited page and is cut; the other three names are U7BUY's."
+  },
+  {
+   "claim": "world-activities.fishing-36-pins-35-species",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Revised text. U7BUY (read): some interactive maps show 36 pins because the spadefish has a second spot. NoobFeed (read): some maps add an extra spadefish location. 'Maps show' was sharper than both."
+  },
+  {
+   "claim": "world-activities.fishing-lure-matches-fish",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. U7BUY (read): one recommended lure per species by water and size; greater amberjack on the small saltwater lure. NoobFeed (read): saltwater for the coast, freshwater for lakes and rivers, larger lures can help with larger fish. Dexerto's fish page (read): greater amberjack marine, large."
+  },
+  {
+   "claim": "world-activities.full-golf-courses-closed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Text held: games.gg (read) says both courses are private with security guards, you cannot walk on, and neither counts for 100%. Detail: FinalBoss is not cited here and the Leaf Links hunt is on no cited page, so both are now given as the dispute's other side and the Almanac's own notes. Relay record 29 (L16, L18) matches the thread rows."
+  },
+  {
+   "claim": "world-activities.full-golf-courses-have-records",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. FinalBoss (read): Leaf Links and Mount Hailes golf challenges; the standard courses have their own records; it does not say a round can be played, and the note labels that as a suggestion. Relay record 29 (L18, L19) matches both thread rows."
+  },
+  {
+   "claim": "world-activities.griffin-range-investor-encounter",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx's Jackson page (read): all three golds in one range challenge; a lift to a business presentation and a bulletproof-underwear test; $10,000 after; not a mission, not a Strangers & Freaks entry, not needed for 100%."
+  },
+  {
+   "claim": "world-activities.hamlet-county-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Text held: Insider Gaming's POI page (read) lists Hamlet, Boone Speedway and the T.H. Power Station under Mariana County. Detail corrected: PowerPyx's Delights Dancers page (read) files its Hamlet card under Vice-Dale with a Mariana location line; Vice City Narcos (read) gives a Mariana location line; Liberty City Swingers and the counts are on pages not cited here."
+  },
+  {
+   "claim": "world-activities.hamlet-county-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Text held: PowerPyx's map list, gta.wiki Leonida and dlcompare (all read) put Hamlet in Vice-Dale County; gta.wiki's airports section also puts Hamlet in Mariana (now in its link note). Detail corrected: Los Santos Corkers (read) files its two Hamlet cards under Vice-Dale; the 'seven' and 'three' rested on pages not cited here."
+  },
+  {
+   "claim": "world-activities.knife-flights-how",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Text held; detail wrong, corrected. games.gg (read; updated 28 Nov): the method as the note gives it; 40 flights, 39 named by building, and the 40th placed at a condominium tower listed as Aurum or Aurium Condominiums. The detail said the 40th was not identified."
+  },
+  {
+   "claim": "world-activities.leonida-auto-world-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. GTA Xtreme (read): Randy's car lot, Leonida Auto World, in Balsero in north-western Vice City. VICE (read): the Mamba GT is delivered there (link note corrected: not the Wish List cars generally). Insider Gaming's warehouse page answered 403 (blocked)."
+  },
+  {
+   "claim": "world-activities.peacock-estates-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Revised text. gta.wiki Peacock Bay (read): Peacock Estates only in the navigation box, no description; Peacock Bay is a Vice City neighbourhood. Insider Gaming's POI page (read): Vice-Dale County, name only. 'An area of mansions' was on no page: cut, with eight asks about mansions and rich areas."
+  },
+  {
+   "claim": "world-activities.permit-keys-beside-southwind",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. gta.wiki Leonida Keys (read): Permit Keys in the known keys list. gta.wiki Southwind (read): side streets run out to sea toward the Permit Keys."
+  },
+  {
+   "claim": "world-activities.permit-keys-under-southwind",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx's map list (read): Permit Keys as a sub-item of Southwind, Mariana County."
+  },
+  {
+   "claim": "world-activities.race-challenge-boone-speedway",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. games.gg (read): south-west Hamlet; gold 21 s, silver 32 s, bronze 55 s; $400 rental. PowerPyx (read): steal an off-road buggy parked outside; no gold time."
+  },
+  {
+   "claim": "world-activities.race-challenge-mud-club-drag",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Revised text (small). games.gg (read): gold 8 s, silver 10 s, bronze 12 s. PowerPyx (read): about 7.5 s on a fully tuned Sanchez, and no way without nitrous; the nitrous is restored."
+  },
+  {
+   "claim": "world-activities.rydeme-unlock-chapter-1",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Revised text (small). GTA BOOM (read): Chapter 1, after Buck Me; 'shortly' was ours. The page is dated 9 Oct 2026, before release."
+  },
+  {
+   "claim": "world-activities.rydeme-unlock-chapter-2",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. games.gg phone apps (read): RydeMe at Chapter 2, no mission. PowerPyx tips (read): the RydeMe app after Chapter 2. The detail keeps the ambiguity."
+  },
+  {
+   "claim": "world-activities.wetman-bay-in-grassrivers",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "disputed",
+   "note": "Unverifiable. Rests on Insider Gaming's illegal-operations page, which answered 403 (blocked). Nothing read contradicts it beyond the dispute (PowerPyx's map files Wetman Bay under Pelican Valley). Text stays."
+  },
+  {
+   "claim": "world-activities.wetman-bay-in-pelican-valley",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. PowerPyx's map list (read): Wetman Bay under Pelican Valley (Swamps), Mariana County, with Cottonmouth Lake and Gullet Marsh."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://alcasthq.com/?p=87929",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://allthings.how/?p=365131",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/gta-6-map-leonida-official/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-2-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-vehicle-trackers/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b2c0-0dd0-83ec-ad64-4d1f3f253b89",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://egamers.io/gta-6-moses-mission-guide-scanning-for-trackers-using-the-slim-jim-and-registering-lucias-car/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-golf-mini-golf-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-all-knife-flight-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-golf-course-locations-and-mini-golf/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-beat-advanced-trackers-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Bayside_Apartments",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Leonida",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Leonida_Keys",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Peacock_Bay",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Southwind",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-leonida-carrier-warehouse-all-key-valuables",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-map-location-poi",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://libertycity.net/map/gta6/garages/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-safehouses/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-safehouses-list-unlock-1295219",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/fish/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/fishing-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/coupes/buckingham-windsor-drop/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/bravado-banshee/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/pfister-growler/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/pfister-neon/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/granforma-zorrusso/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/pegassi-vitello/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/benefactor-dubsta/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/gallivanter-baller-st-d/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-safehouses-properties",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-tank-rhino/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wymans-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gta-xtreme.com/en/gta-6-randy-location",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/can-you-buy-cars-in-gta-6-how-to-acquire-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-sell-cars-and-other-vehicles-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/manhunt-hyde-island",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/charred-toros",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/devils-rope-gauntlet",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/side-missions/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-hog-stars-garage-robbery-1f9d",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-la-perle-trap-house-robbery-2c7d",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-phone-apps-fb38",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-manhunt-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.noobfeed.com/articles/gta-6-fishing-spots",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ferry-terminals-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-jackson-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-los-santos-corkers-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-military-tank-location/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-vice-city-narcos-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yb99dw/you_can_play_golf/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4urve/missing_one_garage_to_purchase/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y57vvj/how_the_hell_do_i_golf_at_leaf_links/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7s5f2/anyone_else_disappointed_you_cant_play_full_golf/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1yc51to/store_n_bolt_garage_not_available/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rosenberryrooms.com/?p=376039",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151427/disable-vehicle-trackers-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.slashgear.com/2323394/how-to-register-car-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=120950",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.u7buy.com/blog/gta-6-fishing-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-advanced-tracker-removal/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-4-mission-list-every-mission-in-order-point-of-no-return/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-just-moved-in-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-manhunt-mission-how-to-find-hyde-island-and-kill-the-hunter/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

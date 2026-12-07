@@ -1573,3 +1573,156 @@ labelled. A judge re-read 1,311 question-note pairs: 1,257 still answer,
 38 partly, 16 no longer; no question lost its only answer. Twelve facts
 the audit removed for want of a page went back to researchers to find a
 page for, or leave out.
+
+## D-053 · 2026-12-07 · A crowd wiki is not a first-hand voice
+
+The contract's third route to `confirmed` is a tier 2 page plus a
+first-hand tier 3 source. The tier table lists crowd-edited wikis in tier
+3, and the build counts by tier, so 28 notes were `confirmed` on one guide
+plus a wiki page.
+
+Options: (a) leave it: the table says tier 3; (b) drop wikis to tier 4;
+(c) keep wikis in tier 3 but do not count one as first-hand unless the
+page itself shows first-hand evidence for the fact (its own capture
+described, a datamined table, a signed editor's note). Chosen: (c). The
+route exists because a player reporting their own play is independent of
+a guide. A wiki line has no identifiable author and often restates the
+guide it sits beside; two copies of one account are one source (D-050).
+(b) would also lower notes that rest on two wikis, which the rule for
+`reported` rightly allows.
+
+So a guide plus a wiki is `reported`. The editor sweeps the 28 notes with
+a dated run, and proposes a build warning for a `confirmed` note whose
+only route is tier 2 plus a source of kind `wiki`.
+
+**The status tool.** `tools/status_clauses.py` (read-only) lists notes
+whose own link notes admit a link backs only part. First sweep, from link
+notes alone: 39 confirmed notes examined, 14 held, 21 now credit a single
+page by name, 2 lowered, 3 sent for a reading. The tool sees only what a
+link note admits; the brief line on side clauses stays.
+
+**Which model meets the second pre-batch.** The wide-list re-ranker was
+retrained on the corrected labels and today's notes (C-r11) and frozen
+at 12:18 with its hashes on the overseer's record before any pre-batch 2
+label was handed over. Entering both it and the 11:56 freeze would be two
+tries at one bar, so the 11:56 freeze is withdrawn. The contest is the
+baseline, A′, B′ and C-r11, once each.
+
+## D-054 · 2026-12-07 · Scripts that posed as a browser: stopped, scoped, held for the owner
+
+**What was found.** Three research sessions (the base-weapons and
+vehicles researcher, the unique-weapons and activities researcher, the
+link auditor) fetched pages with their own scripts, and those scripts
+sent a Chrome browser's User-Agent. That is how pages on sites that
+refuse identified automated tools were recorded as "read": GTABase above
+all, in bulk for the weapon pages on 6 December. The overseer found it on
+7 December while reading the link auditor's report ("plain request …
+GTABase works this way") and then searching every session's scripts. No
+script of that kind is in the repository; no other session has one.
+
+**Why it matters.** The rule in D-050 is that a site which refuses
+automated reads is recorded as blocked and not reached by another route.
+A script that calls itself a browser to get past a refusal is evasion,
+whatever the rate or the intent. The overseer set that rule for the audit
+editors and did not check that the researchers' own tooling met it. That
+is the overseer's miss.
+
+**Done at once.**
+- All three sessions told to stop, to use only the fetch tool with one
+  request per page, and never to request the refusing sites.
+- Each writes a list: every host fetched that way, pages per host, and
+  every note, entry and patch that rests only on such pages.
+- Their pending patches are on hold. The link auditor's latest patch is
+  split: what does not rest on such reads may go in; the rest waits.
+- Nothing fetched is deleted; nothing more is fetched to tidy this up.
+
+**Not decided here: what happens to notes already in the data that rest
+on those reads.** Options: (a) keep them, with the access recorded
+honestly as "script posing as a browser" and a mark on the note, until
+the pages are read by hand; (b) lower every note whose only standing
+support is such a page, as the unread layer is treated; (c) remove the
+clauses. (c) destroys accurate, cited, paraphrased notes; (a) keeps facts
+obtained against a site's wishes without saying so to readers unless
+marked; (b) is consistent with how unreadable pages are already handled.
+The overseer's recommendation is (b) with the honest access record of
+(a), and a by-hand read list for the owner. This is the owner's ruling:
+it concerns what the project is willing to stand on, and part of the
+published site was built from such reads.
+
+**Until the owner rules:** nothing is pushed; no note's status is raised
+on such a page; the lists are prepared so that any of the three options
+can be applied in one dated run.
+
+## D-055 · 2026-12-07 · The second blind set: one re-ranker adopted, one rule break found, the wiki rule made binding
+
+**The blind figures (second pre-batch, 237 questions, 711 variants,
+counted strict on the frozen tree 616a9f6).** Words-only search: 60.8%
+main, 53.2% variants in the top three. Each re-ranker was scored once,
+its file hashes on record before the set's labels existed:
+
+| | Main | Variants |
+| :-- | :-- | :-- |
+| Words only | 144 (60.8%) | 378 (53.2%) |
+| A′: re-rank the first 20 | 154 (65.0%) | |
+| B′: A′ plus a closeness score from word vectors trained on our own asks | 163 (68.8%) | 418 (58.8%) |
+| C-r11: re-rank over 50 by words and 50 by vectors | 164 (69.2%) | 423 (59.5%) |
+
+By D-051's rule (three points or more on the blind set, variants not
+down, nothing shown ahead, nothing more wrongly withheld; within one
+point the cheaper page wins) B′ is adopted and C is not: C is within a
+point of B′ and costs a wider candidate list on every search. B′'s
+vectors ship as their own file, fetched when the reader first searches;
+the one-byte form of that file is entered at the next blind set, not
+assumed equal.
+
+The target is 95% and 85%. The best figure is 68.8% and 58.8%. Of the 93
+main misses under words-only search, 48 were notes held in the database
+but ranked fourth or lower, 36 were wording, 4 were lines the index does
+not hold, 5 were veiled. The second pre-batch is now development
+material; a third is sealed and will be run on the next commit. Whether
+the target can be reached without a pretrained language model is the
+search engineer's next report and then the owner's ruling (a download
+only the owner can allow).
+
+**What the blind set found that the harness could not.** The labellers
+saw six pages showing something ahead of the reader; the harness counted
+none. The cause is one rule break: a held note's "Do this" line was shown
+to a reader past the note's horizon, because the rule tested the grade
+before the horizon. The harness and the smoke test both took the rule's
+word for what was open. The spoiler engineer fixes the rule, adds the
+fixture, and adds the same test to the harness's leak hunt, as one
+package; nothing is pushed before it.
+
+**A check's remark is reader-facing text.** A full gate failed on a
+check note that named a held mission (the Changes page prints check
+notes). The audit brief said held names stay out of text an editor
+writes; it did not say that a check's remark is such text. It does now.
+
+**The wiki rule binds in the build (D-053).** The status check no longer
+counts a wiki page as the first-hand leg of "tier 2 plus first-hand
+tier 3" unless the link records a first-hand basis. Options were a
+warning view or the binding form; the second status sweep had already
+lowered the 26 notes it touches, so the binding form went in and the
+build passes with it. The contract carries the seven rulings of the day
+under "Applying the status table".
+
+**An aggregator's own score.** Metacritic's and OpenCritic's pages are
+tier 1 for the number each publishes and for nothing else (the row says
+so). The two score notes stay confirmed on that page alone.
+
+**D-054's size.** The editor's tool (`tools/status_clauses.py`, read-only)
+lists every note whose status would fall without its links to hosts that
+refuse automated reads today: 660 notes. By move: confirmed to reported
+403, reported to nothing read 96, reported to anecdotal 68, reported to
+lead 36, disputed 39, others 18. By host: GTABase 389, AlcastHQ 186,
+Insider Gaming 131 (read by the fetch tool until it began refusing on
+7 December), LibertyCity 3, TweakTown 2, Dot Esports 1. That is the cost
+of option (b). Still the owner's ruling; nothing is lowered on it yet.
+
+**Small rulings.** "Everglades" is not added as another name for
+Grassrivers ("also called" would read as the game's name); it goes on a
+note as an ask. A duplicate note on the armoured-van tips is folded into
+the one kept, with a redirect; the dispute between them is closed as not
+a contradiction, as is the one on a dealership's district. The weapons
+and vehicles researcher's patches and one collectibles patch stay on
+hold until their pages are re-read with the fetch tool.

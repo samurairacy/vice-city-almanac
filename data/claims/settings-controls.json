@@ -1278,10 +1278,10 @@
   },
   {
     "id": "settings-controls.deadzone-default-4",
-    "text": "Both stick deadzones default to 4.",
-    "detail": "Beebom's PS5 list (DualSense section) gives 4 for each stick, and GTA BOOM puts the default at about 4; playday's Xbox list gives 5 on a 0 to 10 scale, so the default may differ by platform. A screenshot of an untouched Controller screen on each console would settle it.",
+    "text": "Beebom's PS5 settings list gives 4 as the default for both stick deadzones; GTA BOOM also puts the default at about 4.",
+    "detail": "playday's Xbox Series X|S list gives 5 on a 0 to 10 scale. No page says the default differs by console.",
     "kind": "fact",
-    "status": "reported",
+    "status": "disputed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -1332,15 +1332,15 @@
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.deadzone-default",
     "impact": 1
   },
   {
     "id": "settings-controls.deadzone-default-5",
-    "text": "Both stick deadzones default to 5 on a 0 to 10 scale.",
-    "detail": null,
+    "text": "playday's Xbox Series X|S options list gives both stick deadzones a range of 0 to 10 with 5 as the default.",
+    "detail": "Beebom's PS5 list and GTA BOOM give 4; no page says the default differs by console.",
     "kind": "fact",
-    "status": "anecdotal",
+    "status": "disputed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -1379,13 +1379,13 @@
         "url": "https://beebom.com/gta-6-best-controller-settings/",
         "stance": "contradicts",
         "access": "read",
-        "note": "Default 4."
+        "note": "Default 4, given in its DualSense (PS5) section."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.deadzone-default",
     "impact": 1
   },
   {
@@ -2099,10 +2099,10 @@
   },
   {
     "id": "settings-controls.feel-not-input-lag",
-    "text": "Several writers argue the weighty feel comes from animation-driven movement and the 30fps cap rather than raw input lag, so settings help only partly.",
-    "detail": "Seen in search summaries only; the pages were not opened. Search budget ran out before follow-up.",
+    "text": "FRVR's reviewer blames the stiff feel of older Rockstar games on how movement animations blend rather than on input lag, and finds GTA 6 the best-feeling of them though it aims for 30fps.",
+    "detail": "FRVR's view comes from a few hours' play and does not discuss settings. GTABase, which links sluggish aiming to the Standard response curve and the 30fps target, could not be opened on 7 Dec.",
     "kind": "sentiment",
-    "status": "lead",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -2120,11 +2120,9 @@
       "input lag",
       "character feels heavy",
       "controls feel sluggish",
-      "laggy controls fix",
       "game feels floaty",
       "30fps input delay",
       "animation priority movement",
-      "responsive controls setting",
       "why controls slow like rdr2",
       "movement feels delayed"
     ],
@@ -2133,8 +2131,8 @@
       {
         "url": "https://frvr.com/blog/features/gta-6-finally-fixes-rockstars-fatal-flaw-as-the-game-boasts-the-series-most-responsive-controls-yet/",
         "stance": "supports",
-        "access": "snippet",
-        "note": "Search summary: movement handling, not input lag, explains the feel."
+        "access": "read",
+        "note": "Old stiffness from animation blending, not input lag; GTA 6 feels best; nothing on settings."
       },
       {
         "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
@@ -2144,7 +2142,7 @@
       }
     ],
     "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2616,8 +2614,8 @@
   },
   {
     "id": "settings-controls.base-ps5-dips",
-    "text": "Digital Foundry found the PS5 Pro holds 30fps more consistently than the base PS5, which can dip below its target.",
-    "detail": "Search summaries put base PS5 and Pro at about 1440p internal with drops to around 23fps on base PS5 (TweakTown); those pages returned 403.",
+    "text": "A related VGC headline says the PS5 Pro holds 30fps while the base PS5 struggles to; VGC's own Xbox report notes that Digital Foundry made a separate video on the two PlayStation versions.",
+    "detail": "Read on VGC's Xbox Series S article, where the PS5 story appears only as a linked headline. No page read for this note gives PS5 resolution or frame-rate figures.",
     "kind": "meta",
     "status": "lead",
     "spoiler": 0,
@@ -2639,7 +2637,6 @@
       "should i get ps5 pro for this",
       "game stutters on ps5",
       "fps going below 30",
-      "what resolution does ps5 run",
       "choppy gameplay standard ps5",
       "pro worth it for performance"
     ],
@@ -2653,7 +2650,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2779,9 +2776,9 @@
   {
     "id": "settings-controls.motion-blur-default-10",
     "text": "Motion Blur Strength defaults to 10 (maximum).",
-    "detail": null,
+    "detail": "GTABase gives 10. playday's Xbox list gives a range of 3 to 10 with 3 as the default, but its range clashes with Beebom and Red Bull advising 0 or 1.",
     "kind": "fact",
-    "status": "reported",
+    "status": "disputed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -2817,21 +2814,21 @@
         "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
         "stance": "contradicts",
         "access": "read",
-        "note": "Lists 3-10 with default 3; looks garbled."
+        "note": "Xbox list: 3 to 10, default 3; no legend or method; dated 18 Nov."
       }
     ],
-    "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.motion-blur-default",
     "impact": 1
   },
   {
     "id": "settings-controls.motion-blur-default-3",
-    "text": "Motion Blur Strength defaults to 3.",
-    "detail": "Beebom and Red Bull recommend 0 or 1, so the slider must reach 0, which conflicts with playday's 3-10 range.",
+    "text": "Motion Blur Strength defaults to 3 on Xbox, playday says.",
+    "detail": "playday lists the slider as 3 to 10 and says nothing of its method. Beebom and Red Bull advise 0 or 1, which a 3-to-10 range would not allow. GTABase gives a default of 10.",
     "kind": "fact",
-    "status": "anecdotal",
+    "status": "disputed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -2865,12 +2862,24 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Default 10."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Recommends Motion Blur Strength 0 or 1."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Suggests lowering motion blur; calls 0 the crispest."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.motion-blur-default",
     "impact": 1
   },
   {
@@ -3076,7 +3085,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3389,7 +3398,7 @@
   },
   {
     "id": "settings-controls.cinematic-cam-frequency",
-    "text": "Kill-shot and crash cinematic cameras have a frequency slider (1-5, default 3); lower it if the cut-aways break the flow of fights and chases.",
+    "text": "The kill-shot and vehicle-crash cinematic cameras each have a frequency slider (1 to 5, default 3); Red Bull suggests turning them down if the cut-aways interrupt fights and chases.",
     "detail": null,
     "kind": "recommendation",
     "status": "anecdotal",
@@ -3434,7 +3443,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3665,7 +3674,7 @@
   },
   {
     "id": "settings-controls.units-clock",
-    "text": "Units for distance, weight, temperature and the 12/24-hour clock are set under UI > Units of Measurement.",
+    "text": "Units for distance, weight, temperature and the 12/24-hour clock are set under Display > Units of Measurement.",
     "detail": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -3710,7 +3719,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5724,6 +5733,12 @@
         "stance": "supports",
         "access": "read",
         "note": "L3 + R3 while aiming shows non-vital areas in yellow (kneecaps, arms); does not mention Focus."
+      },
+      {
+        "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-combat",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Shoot arms or legs to incapacitate; a yellow X hit marker marks it. No button."
       }
     ],
     "first_seen": "2026-11-20",
@@ -8100,7 +8115,7 @@
   },
   {
     "id": "settings-controls.no-hdr-change-in-updates",
-    "text": "Neither update's notes list a change to the HDR picture: the only HDR item in 930.087.001 fixes directional audio indicators that could stick on screen, alongside general graphics fixes.",
+    "text": "Neither update's notes list a change to the HDR picture. The only HDR item in 930.087.001 fixes directional audio indicators that could stick on screen; Push Square lists no HDR item in the first update.",
     "detail": "If HDR looks washed out or too dark, set the three HDR sliders again for your TV.",
     "kind": "meta",
     "status": "confirmed",

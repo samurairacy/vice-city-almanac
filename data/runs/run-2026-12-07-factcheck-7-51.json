@@ -1,0 +1,839 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-51",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 51 of fact-check 7",
+  "domains": [
+   "vehicles-travel"
+  ],
+  "note": "Source audit, wider pass, shard 51: 55 vehicles-travel notes (Standout spots, class lists, vehicle-log values, missables, delivery, fuel and Auto Drive), every cited page re-read where it would open; relayed sources against relay records 19 and 20 and seed-leads.md. GTABase and AlcastHQ not requested; two GamesRadar pages read in the built-in browser."
+ },
+ "checks": [
+  {
+   "claim": "vehicles-travel.standout-where-seaspray-emerus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): Progen's Seaspray Emerus, found in a garage in Capri; Dexerto ranks it 2nd of the 174 Standouts it rates for speed, so one of its ten fastest. GTABase (GTABase not requested (it refuses automated reads)) and AlcastHQ (AlcastHQ not requested (it refuses automated reads)) unread; nothing read contradicts them. Held."
+  },
+  {
+   "claim": "vehicles-travel.standout-where-splattered-vitello",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): a paint-sprayed Pegassi Vitello outside a matching house in Capri; Dexerto ranks it 10th of the 174 Standouts it rates for speed, so one of its ten fastest. GTABase and AlcastHQ not requested. Held."
+  },
+  {
+   "claim": "vehicles-travel.standout-where-status-rsx",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): Grotti's Status RSX at Gellhorn International Raceway, Key Cloner access; Dexerto ranks it 4th of the 174 Standouts it rates for speed, so one of its ten fastest. The recovery truck is not on Dexerto: it rests on GTABase and AlcastHQ, not requested; nothing read contradicts it. Held."
+  },
+  {
+   "claim": "vehicles-travel.vehicle-counts-which-is-which",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx's vehicle hub (read, 25 Nov): 557 = 277 base + 280 Standouts, 200 base for 100%, the class counts hold. No cited page gave the garage figures; PowerPyx's garage guide (read, 18 Nov; already cited by the Chapter 3 missables note) gives 26 slots and is linked, first_seen to 18 Nov; 18 and 19 are credited to the vehicle-slots dispute. GTABase and AlcastHQ (281) not requested. Text held."
+  },
+  {
+   "claim": "vehicles-travel.wyman-cars-are-standouts",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "PowerPyx's Wyman guide (read, 30 Nov) names the Survivor Riata, Endurance Mamba GT and Revival Kit Car and the Buggy as a prerequisite, but never calls them Standouts. The Standout claim and the other three names rest on AlcastHQ (AlcastHQ not requested (it refuses automated reads)). One tier 2 source for the main claim: confirmed to reported. Text stays; the detail says what rests where."
+  },
+  {
+   "claim": "vehicles-travel.missable-cars-chapter-3",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Beebom Chapter 3 (read, 24 Nov): pink Growler from the laptop code in the Bayside apartment, Del Rio Boulevard Garage in La Perle, register free, before Chapter 3 ends; Y Hotel high-end cars lost once you move in (text: before Chapter 3 ends; table: before Chapter 4). PowerPyx garages (read): Growler, garage and code, no deadline. 'Free garage' and the uncited player report fixed; the report is now linked to relay record 20, P3. Main claim on Beebom alone: confirmed to reported."
+  },
+  {
+   "claim": "vehicles-travel.missable-cars-chapter-4",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Wrong name: Beebom Chapter 4 (read, 2 Dec) has Randy's Mamba GTC, not Mamba GT; dealership cars at the chapter's start, bike and Randy's cars before it ends, bike $3,150 at a chop shop. VGC Company Cars (read, 2 Dec): two of five, visit whenever, no deadline. PowerPyx Dre'Quan (read): SFB 1000 behind La Perle's Pay 'n' Spray. Link notes corrected."
+  },
+  {
+   "claim": "vehicles-travel.scooter-bros-premium-free-deliveries",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Beebom impound (read, 23 Nov): three free daily deliveries and one impound delivery; no price, not said to be one-off. Rockstar's GTA+ page (read): Scooter Bros Premium upgrades listed, no numbers. eGamers (read, was snippet): only the Scooter Bros app; now 'mentions'. 'One-off', the GTA+ five and both prices were on no cited page: cut, with one ask."
+  },
+  {
+   "claim": "vehicles-travel.taxi-speed-up-5",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Engadget (read, 20 Nov): $5 to make the driver go faster, $100 to skip. Player.One (read, 25 Nov): a smaller payment to hurry, $100 skip. Held."
+  },
+  {
+   "claim": "vehicles-travel.transit-stops-on-map",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Engadget (read): bus stops and train stations are found in the map's Vehicles tab. Held."
+  },
+  {
+   "claim": "vehicles-travel.garage-buy-by-sign",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "FandomWire (read, 24 Nov): the Real Estate app, or scan the garage's QR code with WAiNK in person; no sale sign. Relay record 20, P8: scanning the sale sign made a missing listing appear. Text now says QR code; the sign report moves to the detail."
+  },
+  {
+   "claim": "vehicles-travel.muscle-throttle-control",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "GamingBolt (read, 7 Sep): Nelson said powerful RWD and muscle cars feel great but some need a bit more care on the throttle. The dropped 'some', the hedge and 'to stay straight' are restored or cut; now attributed to him."
+  },
+  {
+   "claim": "vehicles-travel.refuel-fast-nelson",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GamingBolt (read): Nelson, Rockstar North co-studio head, in a TGG demo called the fill-up pretty fast and said players could not complain; the article reads that as not annoying. Held."
+  },
+  {
+   "claim": "vehicles-travel.push-beached-boat",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Insider Gaming (read, 23 Nov): walk into the boat to push, hold Square/X to shove at full strength, may take tries; may damage the boat's rotor (not 'propeller'). The L1 jet-ski lead is in seed-leads.md (first research summary). Text reworded to the page."
+  },
+  {
+   "claim": "vehicles-travel.fuel-debate-pre-release",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Kotaku (read, 19 Aug): leaked footage showed a draining fuel gauge; some asked for an off switch, roleplay players said it forces tactical choices; FUEL? thread with 230+ comments. Held."
+  },
+  {
+   "claim": "vehicles-travel.class-bikes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 25 Nov): 29, the menu path and the names in menu order match; scan with WAiNK or drive once. Dexerto's index (read in part) lists 23 in that class's menu. Held."
+  },
+  {
+   "claim": "vehicles-travel.class-muscle-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 25 Nov): 26, the menu path and the names in menu order match; scan with WAiNK or drive once. Dexerto's index (read in part) lists 24 in that class's menu. Held."
+  },
+  {
+   "claim": "vehicles-travel.class-sedans",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 25 Nov): 29, the menu path and the names in menu order match; scan with WAiNK or drive once. Dexerto's index (read in part) lists 28 in that class's menu. Held."
+  },
+  {
+   "claim": "vehicles-travel.class-vans",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 25 Nov): 14, the menu path and the names in menu order match; scan with WAiNK or drive once. Dexerto's index (read in part) lists 14 in that class's menu. Held."
+  },
+  {
+   "claim": "vehicles-travel.class-suvs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 25 Nov): 23, the menu path and the names match, the unnamed one last; scan with WAiNK or drive once. Dexerto's index (read in part) lists 22. Held against its sources; only the casing of 'SUVs' in the text is fixed."
+  },
+  {
+   "claim": "vehicles-travel.class-transport-vehicles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 25 Nov): 6 and the menu path hold, but its unnamed entry is first in the menu, not last; the detail's order is corrected. Dexerto's index (read in part) lists the five named ones."
+  },
+  {
+   "claim": "vehicles-travel.enduro-value",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): no tracker, sells $650, registers $2,400. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-western-nightblade",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): no tracker, $2,500, $9,250. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-karin-futo",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): registers $4,750; no tracker or sale value listed. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-buckingham-windsor-drop",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): advanced tracker, $15,100, $31,650. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-declasse-vamos",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): no tracker, $1,600, $6,000. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-bravado-gauntlet-hellfire",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): standard tracker, $9,200, $28,400. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-declasse-yosemite-1500",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): registers $5,750; nothing else listed. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-ocelot-jugular",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): standard tracker, $9,650, $28,550. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-bravado-banshee",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): standard tracker, $6,650, $24,500. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-invetero-coquette-d10",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): advanced tracker, $8,500, $28,150. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-pfister-growler",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): standard tracker, $5,700, $29,450. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-pfister-neon",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): advanced tracker, $6,600, $24,250. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-grotti-itali-rsx",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): advanced tracker, $16,600, $40,650. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-pegassi-tempesta",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): advanced tracker, $16,300, $38,750. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-pegassi-vitello",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): advanced tracker, $17,150, $43,750. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-annis-hellion",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): no tracker, $550, $4,400. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-benefactor-dubsta",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): standard tracker, $5,650, $20,750. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-buckingham-jubilee",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): advanced tracker, $15,650, $34,900. Held."
+  },
+  {
+   "claim": "vehicles-travel.log-values-gallivanter-baller-st-d",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's vehicle page (read): standard tracker, $7,050, $27,600. Held."
+  },
+  {
+   "claim": "vehicles-travel.zorrusso-register-cost",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): Granforma Zorrusso registers for $87,400 and sells for $10,000. The $11,000 rests on GTABase (GTABase not requested (it refuses automated reads)); nothing read contradicts it. Held."
+  },
+  {
+   "claim": "vehicles-travel.first-flight-gone-fishing",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 18 Nov): Jason, second main mission after the Prologue, seaplane, slow with L2/LT to land, then Brian's Marina. VGC (read, 18 Nov): Jason's first playable mission, Donnie's plane, over the Keys, land at Brian's Marina. GamesRadar Rhino (read in the browser, 23 Nov): tanks at Mile Zero from the start, jets beside them; no Lazer name, no licence. 'First fly' is now our stated reading; the licence and Lazer clauses are cut, with two asks."
+  },
+  {
+   "claim": "vehicles-travel.wyman-buggy-uncollected-bug",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GamesRadar Wyman (read in the browser, 3 Dec): a 2 Dec note on a potential bug, players who leave the Buggy for some time cannot collect it and hear nothing from Wyman; it will update. Relay record 19, V8: Buggy collected in Chapter 4, no messages. Held."
+  },
+  {
+   "claim": "vehicles-travel.wyman-quest-after-upgrade",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GamesRadar Wyman (read in the browser): upgrading to the Ultimate Edition later still lets you do the mud race and start the restorations. Held."
+  },
+  {
+   "claim": "vehicles-travel.drifter-elegy-register-or-sell",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Gfinity (read, 30 Nov): Pay 'n' Spray $14,250, sell $4,235, text held. Its condition is unlocking Moses in Port Gellhorn in Chapter 2, not a garage opening: the detail is corrected."
+  },
+  {
+   "claim": "vehicles-travel.mod-shop-repair-first",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Gfinity repair guide (read, 25 Nov): mod shops need a car with no issues, so you pay a repair fee before modifying. Held."
+  },
+  {
+   "claim": "vehicles-travel.keyless-needs-key-cloner",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "SlashGear (read, 20 Nov): keyless cars need a key cloner, available in Chapter 3. VGC Moses (read, 19 Nov): the Slim Jim does not work on keyless cars, primarily high-end supercars and hypercars. 'Cannot be hotwired' rests on GTABase (GTABase not requested (it refuses automated reads)). Main claim on SlashGear and GTABase. Held."
+  },
+  {
+   "claim": "vehicles-travel.unowned-trunk-transport-only",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "SlashGear (read): valuables in an unowned car's trunk are lost, tied to abandoning or destroying the car. The loadout and wasted-or-busted clauses rest on GTABase (GTABase not requested (it refuses automated reads); two pages, one publisher). One tier 2 source for the main claim: confirmed to reported. Text stays; detail says what rests where."
+  },
+  {
+   "claim": "vehicles-travel.auto-drive-obeys-traffic",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "VGC Auto Drive (read, 25 Nov): never as fast as driving yourself; a way to sit back and enjoy the view; nothing on traffic laws. The traffic-law clause rests on GTABase (GTABase not requested (it refuses automated reads)). Confirmed to reported. Text stays."
+  },
+  {
+   "claim": "vehicles-travel.condition-raises-sale-price",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Shacknews (read, 18 Nov): repair at a gas station, sell at a Pay 'n' Spray. Gfinity (read): have Moses repair before selling to him. Neither says condition changes the price; that rests on GTABase (GTABase not requested (it refuses automated reads)). Confirmed to reported. Text stays."
+  },
+  {
+   "claim": "vehicles-travel.check-fuel-hold-left",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Both cited pages are GTABase. GTABase not requested (it refuses automated reads). Nothing read contradicts the note. Text stays; recorded as not verified."
+  },
+  {
+   "claim": "vehicles-travel.fences-buy-stolen-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "The one cited page is GTABase. GTABase not requested (it refuses automated reads). Nothing read contradicts the note. Text stays; recorded as not verified."
+  },
+  {
+   "claim": "vehicles-travel.stolen-cars-partial-tank",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "The one cited page is GTABase; 'scan or check stats' is our advice. GTABase not requested (it refuses automated reads). Nothing read contradicts the note. Text stays; recorded as not verified."
+  },
+  {
+   "claim": "vehicles-travel.auto-drive-not-in-chases",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "The one cited page is GTABase. VGC Auto Drive (read for another note) says nothing on chases or off-road. GTABase not requested (it refuses automated reads). Nothing read contradicts the note. Text stays; recorded as not verified."
+  },
+  {
+   "claim": "vehicles-travel.auto-drive-unrestricted",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "GTABase plus the first research summary (seed-leads.md lists an Unrestricted Auto Drive option). VGC Auto Drive (read for another note) does not mention it. GTABase not requested (it refuses automated reads). Nothing read contradicts the note. Text stays; recorded as not verified."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://alcasthq.com/?p=87929",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-3-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-get-car-back-from-impound/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b157e22-2cc4-83ec-b34f-ecdc080e4a54",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://egamers.io/gta-6-moses-mission-guide-scanning-for-trackers-using-the-slim-jim-and-registering-lucias-car/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://engadget.com/2323486/gta-6-fast-travel-trick-price",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamingbolt.com/?p=652305",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/flip-cars-gta-6-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kotaku.com/the-first-big-gta-6-debate-is-here-cars-needing-gas-2000725870",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/bikes/72-dinka-enduro/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/bikes/western-nightblade/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/coupes/85-karin-futo/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/coupes/buckingham-windsor-drop/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/muscle-cars/74-declasse-vamos/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/muscle-cars/bravado-gauntlet-hellfire/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/pickups/declasse-yosemite-1500/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sedans/ocelot-jugular/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/bravado-banshee/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/invetero-coquette-d10/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/pfister-growler/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sports-cars/pfister-neon/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/granforma-zorrusso/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/grotti-itali-rsx/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/pegassi-tempesta/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/pegassi-vitello/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/95-annis-hellion/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/benefactor-dubsta/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/buckingham-jubilee/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/gallivanter-baller-st-d/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/fine-art/splattered-vitello/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/stock-car/seaspray-emerus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/stock-car/status-rsx/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-tank-rhino/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wymans-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-how-to-get-the-fast-furious-nissan-skyline-annis-elegy-90",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-how-to-repair-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-car-stealing-guide-how-to-steal-sell-keep-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-fuel-system-explained-how-vehicle-refuelling-works",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-sell-cars-and-other-vehicles-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-store-weapons-in-your-vehicle-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/seaspray-emerus",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/splattered-vitello",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/status-rsx",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/zorrusso",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.player.one/gta-6-fast-travel-guide-how-skip-paradise-taxi-rydeme-rides-100-plus-cheaper-bus-train-option-164632",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-bikes-motorcycles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-muscle-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-sedans/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-suvs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-transport-vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-vans/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y67x41/has_anyone_had_trouble_buying_the_store_n_bolt/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3hvxd/how_to_trigger_the_wyman_classic_cars_quest/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7alu8/why_isnt_vanessas_garage_coming_up/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/VI/gta-plus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151427/disable-vehicle-trackers-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.slashgear.com/2323394/how-to-register-car-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-gone-fishing-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-moses-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/how-to-auto-drive-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

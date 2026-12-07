@@ -1523,6 +1523,11 @@ SELECT cs.claim_id,
        am.counts_as_evidence,
        s.tier,
        s.published_on,
+       -- D-053: a tier 3 page is first-hand when its link records a
+       -- first-hand basis, or, with no basis recorded, when it is not a
+       -- wiki (a post or a video is a person reporting their own play).
+       CASE WHEN cs.basis IN ('observed', 'tested', 'testimony')
+              OR (cs.basis IS NULL AND s.kind <> 'wiki') THEN 1 ELSE 0 END AS first_hand,
        CASE WHEN s.tier = 3
             THEN 'source:'    || COALESCE(o.source_id, s.source_id)
             ELSE 'publisher:' || COALESCE(o.publisher_id, s.publisher_id)
@@ -1536,7 +1541,9 @@ LEFT JOIN source  AS o  ON o.source_id = s.copy_of_source_id;
 -- Only read access counts above lead, except D-009: a supporting tier 3
 -- source with relay access lifts a claim to anecdotal at most, however
 -- many agree. Independence: by publisher for tiers 1, 2 and 4, by
--- original source for tier 3; copies count as their original.
+-- original source for tier 3; copies count as their original. The
+-- "tier 2 plus first-hand tier 3" route counts only first-hand tier 3
+-- pages (D-053): a wiki line is not first-hand by itself.
 CREATE VIEW v_claim_evidence AS
 WITH counted AS (
   SELECT c.claim_id,
@@ -1549,6 +1556,7 @@ WITH counted AS (
          COUNT(DISTINCT CASE WHEN v.stance = 'supports' AND v.counts_as_evidence = 1 AND v.tier = 1 THEN v.independence_key END) AS indep_t1,
          COUNT(DISTINCT CASE WHEN v.stance = 'supports' AND v.counts_as_evidence = 1 AND v.tier = 2 THEN v.independence_key END) AS indep_t2,
          COUNT(DISTINCT CASE WHEN v.stance = 'supports' AND v.counts_as_evidence = 1 AND v.tier = 3 THEN v.independence_key END) AS indep_t3,
+         COUNT(DISTINCT CASE WHEN v.stance = 'supports' AND v.counts_as_evidence = 1 AND v.tier = 3 AND v.first_hand = 1 THEN v.independence_key END) AS indep_t3_first_hand,
          COUNT(DISTINCT CASE WHEN v.stance = 'supports' AND v.counts_as_evidence = 1 AND v.tier = 4 THEN v.independence_key END) AS indep_t4,
          -- D-009: a tier 3 thread relayed to us (Reddit via ChatGPT)
          COUNT(CASE WHEN v.stance = 'supports' AND v.access = 'relay' AND v.tier = 3 THEN 1 END) AS relay_t3,
@@ -1564,7 +1572,7 @@ WITH counted AS (
 )
 SELECT counted.*,
        CASE
-         WHEN indep_t1 >= 1 OR indep_t2 >= 2 OR (indep_t2 >= 1 AND indep_t3 >= 1) THEN 'confirmed'
+         WHEN indep_t1 >= 1 OR indep_t2 >= 2 OR (indep_t2 >= 1 AND indep_t3_first_hand >= 1) THEN 'confirmed'
          WHEN indep_t2 >= 1 OR indep_t3 >= 2                                     THEN 'reported'
          WHEN indep_t3 >= 1 OR indep_t4 >= 1 OR relay_t3 >= 1                    THEN 'anecdotal'
          WHEN support_count >= 1 OR mention_count >= 1                           THEN 'lead'

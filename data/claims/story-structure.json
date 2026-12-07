@@ -857,7 +857,9 @@
    "can i save anywhere",
    "load game option",
    "go back to autosave",
-   "manual save pause menu"
+   "manual save pause menu",
+   "save without sleeping",
+   "save from the menu or sleep"
   ],
   "entities": [
    "system:save-game"
@@ -1224,13 +1226,13 @@
     "url": "https://powerpyx.com/gta-6-is-there-mission-replay",
     "stance": "supports",
     "access": "read",
-    "note": null
+    "note": "No mission replay; keep a save at the start and end of each chapter; 15 slots, 10 for that, 5 spare."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": null
+    "note": "Advises a manual save at the start and end of each chapter."
    },
    {
     "url": "https://www.dexerto.com/wikis/gta-6/how-to-save/",
@@ -1390,8 +1392,8 @@
  },
  {
   "id": "story-structure.no-gold-medals",
-  "text": "Missions have no gold medal ratings or optional objectives to chase.",
-  "detail": null,
+  "text": "Missions have no gold medal ratings. Whether a mission has an optional bonus objective is in that mission's tips.",
+  "detail": "PowerPyx's replay page says there are no gold medals and says nothing about optional objectives inside missions.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 0,
@@ -1423,7 +1425,7 @@
     "url": "https://powerpyx.com/gta-6-is-there-mission-replay",
     "stance": "supports",
     "access": "read",
-    "note": null
+    "note": "No mission gold medals; silent on optional objectives inside missions."
    },
    {
     "url": "https://www.gtabase.com/missions/gta-6/",
@@ -1433,7 +1435,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -2279,7 +2281,7 @@
  },
  {
   "id": "story-structure.ch1-transition-ue-vehicles",
-  "text": "Jason's Ultimate Edition vehicles are no longer available after the move into Chapter 2.",
+  "text": "After the move into Chapter 2, Jason's Ultimate Edition vehicles are out of reach for a while; VGC calls the restriction temporary.",
   "detail": null,
   "kind": "warning",
   "status": "reported",
@@ -2318,11 +2320,11 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-1-warning-read-this-before-finishing-chapter-1-of-gta-6/",
     "stance": "supports",
     "access": "read",
-    "note": null
+    "note": "Jason's Ultimate Edition vehicles out of reach for part of Chapter 2; calls it temporary."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -3479,7 +3481,7 @@
   "text": "Island Dreams in Chapter 1 leads into Kenton's treasure questline.",
   "detail": null,
   "kind": "fact",
-  "status": "reported",
+  "status": "confirmed",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": null,
@@ -3880,7 +3882,7 @@
  },
  {
   "id": "story-structure.ch2-pay-rent-early",
-  "text": "Paying the motel rent early in Overnight Charges returns Lucia's necklace (if bought in Chapter 1); paying late raises the charges.",
+  "text": "After Overnight Charges, paying Linda's $900 room bill at reception as Lucia gets back the necklace she handed over, if Jason bought one; Beebom says the bill grows if you leave it too long.",
   "detail": null,
   "kind": "tip",
   "status": "disputed",
@@ -3928,7 +3930,7 @@
    }
   ],
   "first_seen": "2026-11-23",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": "dispute.ch2-necklace-collateral",
   "impact": 1
@@ -4594,7 +4596,7 @@
  },
  {
   "id": "story-structure.ch3-gil-kalinga",
-  "text": "Gil's Kalinga .50 and $1,500 are earned during the safecracking practice in Safe Word; leaving early forfeits them.",
+  "text": "Gil's Kalinga .50 and $1,500 come from opening the practice safe at the end of Safe Word; Beebom warns that quitting the practice before the safe opens misses the pistol.",
   "detail": null,
   "kind": "warning",
   "status": "confirmed",
@@ -4655,17 +4657,17 @@
     "url": "https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Kalinga .50 and $1,500 from the practice safe."
+    "note": "Pistol and $1,500 from the practice safe, the last step; reward conditional on finishing the practice; you may quit to end the mission."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-safe-word-mission-walkthrough-how-to-steal-the-practice-safe/",
     "stance": "supports",
     "access": "read",
-    "note": "$1,500 and the Kalinga .50."
+    "note": "Completing the practice stages gives the pistol and $1,500; nothing on leaving early."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -5772,7 +5774,7 @@
    }
   ],
   "first_seen": "2026-12-02",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": "dispute.steroids-duration",
   "impact": 1
@@ -5780,9 +5782,9 @@
  {
   "id": "story-structure.ch4-vaults-unlock",
   "text": "That's Where the Money Is, a Chapter 4 optional, unlocks the vault jobs.",
-  "detail": null,
+  "detail": "PowerPyx and KeenGamer both count eight large vaults; PowerPyx says the mission appears at the very end of Chapter 4.",
   "kind": "fact",
-  "status": "reported",
+  "status": "confirmed",
   "spoiler": 1,
   "chapter_from": 4,
   "chapter_to": null,
@@ -6883,7 +6885,7 @@
  },
  {
   "id": "story-structure.gone-fishing-start",
-  "text": "Gone Fishing follows the Prologue directly: Jason starts on a fishing boat with Cal off the Keys.",
+  "text": "Gone Fishing follows the Prologue directly: Jason starts out on a boat with Cal.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -6930,11 +6932,11 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-gone-fishing-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Opens on a fishing boat with Cal."
+    "note": "Opens on a boat with Cal; the second mission, Jason's first playable."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -7207,7 +7209,7 @@
  },
  {
   "id": "story-structure.lab-fees-start",
-  "text": "Lab Fees appears after Gone Fishing at a shop marker in Key Lento; Brian phones as you get close.",
+  "text": "Lab Fees appears after Gone Fishing at a shop marker in Key Lento; you phone Brian once you are near the shop.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -7245,24 +7247,24 @@
     "url": "https://www.powerpyx.com/gta-6-lab-fees-collect-brians-rent-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "After Gone Fishing; call Brian at the Key Lento shop marker."
+    "note": "After Gone Fishing; you call Brian before entering the Key Lento shop."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-lab-fees-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Brian phones as you approach the marked shop."
+    "note": "You call Brian near the shop, a trinket shop behind the surf shop."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "story-structure.lab-fees-unlocks",
-  "text": "Lab Fees ends at Brian's lockup at the bottom of the Keys, where you can sell drugs early in the game. PowerPyx says fences such as Brian buy stolen drugs, jewellery and marked bills, and more open as the story goes on.",
+  "text": "VGC says Lab Fees ends at Brian's lockup at the bottom of the Keys, where you can sell drugs early in the game. PowerPyx says fences such as Brian buy stolen drugs, jewellery and marked bills, and more open as the story goes on.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -7372,7 +7374,7 @@
   "id": "story-structure.just-a-scratch-start",
   "text": "Just a Scratch appears after Gone Fishing: drive Jason's car to Coastal Auto Care in Key Lento and talk to Joey.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": 1,
@@ -7415,11 +7417,11 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-just-a-scratch-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Marked at Coastal Auto Care; drive into the shop."
+    "note": "Coastal Auto Care marked on the map; enter the shop; no trigger or Joey."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -7490,7 +7492,7 @@
  },
  {
   "id": "story-structure.unwanted-attention-start",
-  "text": "Unwanted Attention appears after Gone Fishing: find Cal, who is fishing near Key Lento, and ride with him to Hamlet.",
+  "text": "Unwanted Attention appears after Gone Fishing: find Cal (on the beach in north Key Lento, says PowerPyx; fishing on a nearby bridge, says VGC) and ride with him to Hamlet.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -7529,7 +7531,7 @@
     "url": "https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "After Gone Fishing; Cal on the beach north of Key Lento."
+    "note": "After Gone Fishing; Cal on the beach in the north of Key Lento."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-unwanted-attention-mission-walkthrough/",
@@ -7539,7 +7541,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -7597,7 +7599,8 @@
  },
  {
   "id": "story-structure.unwanted-attention-tip",
-  "text": "In Unwanted Attention the car must stay drivable; a respray and an outfit change clear the Heat before the drop-off.",
+  "text": "In Unwanted Attention the car must stay drivable or the mission fails; respray it at a Pay 'n' Spray before handing it over, then change clothes to clear the Heat.",
+  "detail": "PowerPyx has the headwear and glasses change after the drop-off and the cash pickup; VGC says the mission ends once the Heat is gone.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -7615,7 +7618,6 @@
    "unwanted attention heat",
    "car must stay drivable",
    "how to lose the heat",
-   "cant deliver the car too much heat",
    "repaint car mission",
    "car got too damaged mission failed",
    "drop off not working",
@@ -7633,7 +7635,7 @@
     "url": "https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Respray, new headwear and glasses lower recognition."
+    "note": "Respray before the drop-off; headwear and glasses changed after it to shake recognition."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-unwanted-attention-mission-walkthrough/",
@@ -7643,7 +7645,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -7707,7 +7709,7 @@
  },
  {
   "id": "story-structure.pipework-unlocks",
-  "text": "After Pipework, Brian calls a few minutes later, which starts Hey Arnold!",
+  "text": "Brian phones soon after Pipework: VGC has the call come as you leave, PowerPyx says to wait a few minutes. PowerPyx says that call marks Hey Arnold!",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -7742,17 +7744,17 @@
     "url": "https://www.powerpyx.com/gta-6-hey-arnold-meet-brian-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "After Pipework, wait a few minutes for Brian's call."
+    "note": "After Pipework, wait a few minutes for Brian's call, which marks Hey Arnold!."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-pipework-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Brian phones as you leave."
+    "note": "Brian phones as you leave; does not say what the call starts."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -8063,9 +8065,10 @@
  },
  {
   "id": "story-structure.feng-shui-start",
-  "text": "Feng Shui starts at Jason's house after Island Dreams, once Cal's text arrives.",
+  "text": "Feng Shui starts at Jason's house, where Cal is waiting, once a text arrives after Island Dreams.",
+  "detail": "PowerPyx's summary gives the text as Cal's, but its walkthrough names Kyle as the sender. VGC says only that Jason heads home to meet Cal.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": 1,
@@ -8102,17 +8105,17 @@
     "url": "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "After Island Dreams; text arrives; starts at Jason's house."
+    "note": "After Island Dreams a text arrives (Kyle in the walkthrough, Cal in the summary); starts at Jason's house."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-feng-shui-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "At Jason's House with Cal."
+    "note": "Jason heads home to meet Cal; no trigger given."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -8446,7 +8449,7 @@
   "id": "story-structure.get-lucias-clothes-start",
   "text": "Get Lucia's Clothes starts with a call from Andy some time after Feng Shui; meet her at a bar in north Key Lento and take the bag of clothes.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": 1,
@@ -8488,18 +8491,18 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-coming-home-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "The bar where Andi works is one of the errands."
+    "note": "The bar where Andi (so spelled) works is one of the errands."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "story-structure.get-lucias-clothes-tip",
-  "text": "Keep the bag of Lucia's clothes in your car's trunk: you need it when you collect her in Coming Home.",
+  "text": "Put the bag of Lucia's clothes in your car's trunk and bring it when you collect her in Coming Home; PowerPyx says she changes into them at the bar.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -8516,7 +8519,6 @@
   "asks": [
    "where to keep lucia's clothes",
    "clothes bag in the trunk",
-   "coming home needs the clothes",
    "forgot lucia's clothes",
    "what to do with the bag of clothes",
    "lost lucia's clothes bag",
@@ -8536,7 +8538,7 @@
     "url": "https://www.powerpyx.com/gta-6-get-lucias-clothes-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Keep the bag in the trunk for Coming Home."
+    "note": "Put the bag in the trunk; bring the clothes when you pick up Lucia."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-coming-home-mission-walkthrough/",
@@ -8546,7 +8548,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -8600,9 +8602,9 @@
  },
  {
   "id": "story-structure.pick-up-groceries-errands-relationship",
-  "text": "Each of the Chapter 1 errands for Lucia raises your relationship with her; with all of them done she starts at three of four hearts after Coming Home.",
+  "text": "PowerPyx says the Chapter 1 errands for Lucia improve your relationship with her, and that with all five done it starts at three of four after Coming Home.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": null,
@@ -8641,17 +8643,17 @@
     "url": "https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Relationship starts at 3/4 if all optional tasks are done."
+    "note": "The optional missions improve the relationship; all five done starts it at 3/4."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-coming-home-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Skipping the errands hurts the relationship with Lucia."
+    "note": "The errands affect the relationship with Lucia and can be skipped."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -8659,6 +8661,7 @@
  {
   "id": "story-structure.coming-home-start",
   "text": "Coming Home's marker is at the prison in Hamlet. PowerPyx has the mission begin with a phone call the morning after Feng Shui, from Lucia on one page and from the prison on another.",
+  "detail": "PowerPyx's Coming Home page has Lucia call to say she will be released soon, then call again once she is out, after Jason passes time; its Feng Shui page has Hamlet Correctional make the morning call. VGC's Coming Home and Feng Shui pages do not mention a call.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -8703,6 +8706,13 @@
     "stance": "supports",
     "access": "read",
     "note": "Pick-up at the prison; errands come first."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Feng Shui page: the morning call comes from Hamlet Correctional."
    }
   ],
   "first_seen": "2026-11-18",
@@ -8865,9 +8875,9 @@
  },
  {
   "id": "story-structure.clean-up-after-donnie-start",
-  "text": "Clean Up After Donnie starts with Donnie's phone call the morning after Coming Home: search the marked swamp area south-west of Hamlet for a package.",
+  "text": "Clean Up After Donnie starts with Donnie's call the morning after Coming Home: search the marked area in the swamps of south-west Hamlet for his package.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": 1,
@@ -8902,17 +8912,17 @@
     "url": "https://www.powerpyx.com/gta-6-clean-up-after-donnie-donnies-drop-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Phone call the morning after Coming Home; swamps south-west of Hamlet."
+    "note": "Phone call the morning after Coming Home; swamps in Hamlet's south-west."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-clean-up-after-donnie-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Donnie phones; marker on a riverbank where the package should be."
+    "note": "Starts at a marker on a riverbank where the package should be; no call named."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -8976,7 +8986,7 @@
   "id": "story-structure.clean-up-after-donnie-tip",
   "text": "In Clean Up After Donnie the fight with the gang at the shack cannot be avoided; a sniper rifle inside the shack helps against the boats that arrive later.",
   "kind": "tip",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": 1,
@@ -9013,13 +9023,13 @@
    },
    {
     "url": "https://www.powerpyx.com/gta-6-clean-up-after-donnie-donnies-drop-walkthrough/",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
-    "note": "Three gang members guard the shack."
+    "note": "Three gang members guard the shack; nothing on avoiding them, the rifle or the boats."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -9028,7 +9038,7 @@
   "id": "story-structure.buck-me-start",
   "text": "Buck Me starts with a call from Lucia about half a day after Coming Home; go to the Fleeca bank in Key Lento.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": 1,
@@ -9070,11 +9080,11 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-buck-me-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Needs Lucia out; a local bank."
+    "note": "Jason heads to a local bank, where Lucia joins him; no trigger or branch named."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -9640,7 +9650,7 @@
   "id": "story-structure.day-release-start",
   "text": "Day Release starts with Mattia's call after Down to Earth: order a drink at the back of the Rusty Anchor bar in Key Lento.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": 1,
@@ -9683,11 +9693,11 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-day-release-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Starts at a bar."
+    "note": "Begins meeting Lucia at a bar; no call or bar name given."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -10187,7 +10197,7 @@
  },
  {
   "id": "story-structure.building-a-life-unlocks",
-  "text": "Building a Life unlocks nothing; with Day Release also done, Brian has Swamped ready.",
+  "text": "Swamped, Brian's next job, waits on Building a Life as well as Day Release and Clear Skies; the Swamped guide names nothing else that Building a Life opens.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -10229,7 +10239,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -10440,6 +10450,7 @@
  {
   "id": "story-structure.swamped-tip",
   "text": "In Swamped's boat chase, get very close before the jump or it will not trigger, then mash the button prompt.",
+  "detail": "PowerPyx: too far off and the jump will not trigger, and a button-mash follows. VGC: get close enough in another fanboat to jump across, or shoot the driver.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -10480,11 +10491,11 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-swamped-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Ram, jump across from another boat, or shoot the driver."
+    "note": "Get close enough in another fanboat to jump across, or shoot the driver; no ramming."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -10598,9 +10609,9 @@
  },
  {
   "id": "story-structure.don-gone-unlocks",
-  "text": "Don Gone ends with a call from Brian once you leave the area; Lucia then calls about Recalibration.",
+  "text": "Don Gone ends when Jason phones Brian after leaving the area; Lucia's call about Recalibration comes during or after Don Gone.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": null,
@@ -10616,7 +10627,6 @@
    "what comes after don gone",
    "how to start recalibration",
    "brian's call after don gone",
-   "brian never called",
    "leave the area for call",
    "lucia calls recalibration",
    "recalibration not showing",
@@ -10635,24 +10645,25 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-don-gone-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Leaving the area triggers Brian's call that ends the mission."
+    "note": "After leaving the area Jason calls Brian, which ends the mission; no Lucia call."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Lucia calls during or after Don Gone."
+    "note": "Lucia calls during or after Don Gone and Donnie's Lost Drugs."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "story-structure.donnies-lost-drugs-start",
-  "text": "Donnie's Lost Drugs is optional and appears after Swamped: dive to a sunken boat off Key Lento's north coast and take the bag from its rear compartment.",
+  "text": "Donnie's Lost Drugs opens after Swamped (PowerPyx): dive to Donnie's sunken boat, which PowerPyx places off Key Lento's north coast and off Corsair Key, and take the bag from a compartment at its back.",
+  "detail": "PowerPyx's mission page also gives the open sea north-east of Mariana County, and does not say whether its three wordings are one spot. KeenGamer places the wreck near Corsair Key and has the mission follow Don Gone; PowerPyx's full walkthrough lists it straight after Don Gone and does not mark it optional, while its mission page calls it an optional main mission.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -10690,11 +10701,23 @@
     "url": "https://www.powerpyx.com/gta-6-donnies-lost-drugs-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Optional, after Swamped; sunken boat off the north coast."
+    "note": "After Swamped; three location wordings (north-east of Mariana County, Corsair Key, Key Lento's north coast); bag at the boat's back."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Wreck near Corsair Key; puts the mission after Don Gone."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Lists it straight after Don Gone, without an optional label."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -10750,7 +10773,7 @@
   "id": "story-structure.recalibration-start",
   "text": "Recalibration starts with Lucia's call during or after Don Gone and begins when Jason gets home; it is a day of fishing with Cal.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": 1,
@@ -10786,17 +10809,17 @@
     "url": "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Lucia calls; starts when Jason gets home."
+    "note": "Lucia calls during or after Don Gone; the mission starts on getting home."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-recalibration-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Fishing with Cal, then follow Lucia."
+    "note": "Fishing with Cal; starts by heading to Cal's house; no call mentioned."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -10857,7 +10880,7 @@
  {
   "id": "story-structure.recalibration-lock-in",
   "text": "Treat starting Recalibration as the Chapter 1 point of no return: Tourist Trap follows it automatically, and free roam in Chapter 1 ends there.",
-  "detail": "GTABase and GameBrief also say cash carried into Recalibration is lost (see economy.recalibration-cash-timing). VGC says Tourist Trap does not time out and free roam continues until you start it.",
+  "detail": "PowerPyx's Recalibration guide also says pocket cash taken into that mission is lost (see economy.recalibration-cash-timing). GamesRadar instead calls Tourist Trap the point of no return, starting when you collect Lucia from work, and lists a meeting with Cal after Recalibration.",
   "kind": "warning",
   "status": "disputed",
   "spoiler": 1,
@@ -11226,7 +11249,7 @@
  },
  {
   "id": "story-structure.discharge-time-tip",
-  "text": "In Discharge Time, use Focus Mode often and shoot the wheels of pursuing cars so they crash into each other.",
+  "text": "In Discharge Time, use Focus Mode as much as you can in the hospital fight, and shoot the wheels of chasing cars: VGC says a disabled car can veer into others.",
   "kind": "tip",
   "status": "reported",
   "spoiler": 2,
@@ -11261,7 +11284,7 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-discharge-time-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Use Focus a lot; wheels make cars crash into others."
+    "note": "Focus as much as possible in the hospital; shot wheels can send cars into others."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-discharge-time-walkthrough/",
@@ -11271,7 +11294,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -11598,7 +11621,8 @@
  },
  {
   "id": "story-structure.play-nurse-before-breakfast-run",
-  "text": "Before Breakfast Run you must clear the other early Chapter 2 jobs: Overnight Charges, Ambulance Chaser, Just Moved In, Girls' Trip, Moses, New Look, How Do I Look?, Painkiller Supplier, Behind on Payments, Slam Dunk and Daily Driver.",
+  "text": "Breakfast Run opens after the early Chapter 2 jobs; PowerPyx lists Overnight Charges, Ambulance Chaser, Just Moved In, Girls' Trip, Moses, New Look, How Do I Look?, Painkiller Supplier, Behind on Payments, Slam Dunk and Daily Driver.",
+  "detail": "PowerPyx gives these as the steps that lead to Breakfast Run, with an optional gun pickup among them, and does not say whether every one is required.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -11651,7 +11675,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -11761,7 +11785,8 @@
  },
  {
   "id": "story-structure.overnight-charges-necklace-pay-instead",
-  "text": "At the Starlet Motel front desk early in Chapter 2 you can pay what the room owes instead of giving up Lucia's necklace, though you are unlikely to have the money then.",
+  "text": "Early in Chapter 2, when the motel owner comes to collect, VGC says you can pay the rent owed instead of handing over Lucia's necklace, though you are unlikely to have that much cash yet.",
+  "detail": "VGC names neither the motel nor a desk. Beebom puts the debt at $900 after Overnight Charges and says Lucia can pay it later at reception to get the necklace back; the charges rise the longer you wait.",
   "kind": "warning",
   "status": "disputed",
   "spoiler": 1,
@@ -11780,7 +11805,6 @@
    "motel room bill",
    "keep lucia's necklace",
    "do i have to give the necklace",
-   "starlet motel front desk",
    "can i save the necklace",
    "pay the motel",
    "is the necklace missable",
@@ -11797,17 +11821,17 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-just-moved-in-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Pay the rent owed, or leave the necklace; paying unlikely affordable."
+    "note": "The motel owner calls by: pay the rent owed or give up the necklace; you probably cannot pay yet."
    },
    {
     "url": "https://beebom.com/gta-6-chapter-2-missables-items/",
     "stance": "mentions",
     "access": "read",
-    "note": "Paying early returns the necklace (page read in an earlier run)."
+    "note": "$900 owed after Overnight Charges; pay at reception as Lucia to recover the necklace; charges rise if you wait."
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": "dispute.ch2-necklace-collateral",
   "impact": 2
@@ -12126,7 +12150,7 @@
  },
  {
   "id": "story-structure.girls-trip-unlocks",
-  "text": "After Girls' Trip, Moses, New Look, How Do I Look?, Painkiller Supplier and the optional Pick Up a Gun appear.",
+  "text": "After Girls' Trip, PowerPyx lists Moses, New Look, Painkiller Supplier and the optional Pick Up a Gun as opening; its Painkiller Supplier page also names How Do I Look? among the jobs to do while you wait.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -12179,10 +12203,16 @@
     "stance": "supports",
     "access": "read",
     "note": "Marked after Girls' Trip."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Listed after Girl's Trip; names How Do I Look? among the jobs to do while waiting for Dunk."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -12292,7 +12322,7 @@
  },
  {
   "id": "story-structure.pick-up-a-gun-unlocks",
-  "text": "Pick Up a Gun unlocks nothing new; it hands Lucia a weapon early in Chapter 2.",
+  "text": "Pick Up a Gun rewards Lucia with a gun early in Chapter 2; PowerPyx names nothing else it unlocks, and it counts toward the optional missions needed for 100%.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -12326,11 +12356,11 @@
     "url": "https://www.powerpyx.com/gta-6-pick-up-a-gun-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Reward is a gun."
+    "note": "Reward is a gun; no unlock named; counts toward the 100 optional missions."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -12480,7 +12510,7 @@
  },
  {
   "id": "story-structure.new-look-unlocks",
-  "text": "New Look and How Do I Look? unlock nothing new; they count toward the jobs needed before Breakfast Run.",
+  "text": "New Look and How Do I Look? are on PowerPyx's list of jobs that lead up to Breakfast Run; the guide names nothing either of them unlocks.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -12520,7 +12550,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -13428,7 +13458,7 @@
  },
  {
   "id": "story-structure.impounded-vehicle-start",
-  "text": "Impounded Vehicle is marked after Coffee Break: Lucia's car is in the impound beside the Port Gellhorn police station.",
+  "text": "Impounded Vehicle is marked after Coffee Break: Lucia's car is at the impound near the Port Gellhorn police station.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -13465,11 +13495,11 @@
     "url": "https://www.powerpyx.com/gta-6-impounded-vehicle-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "After Coffee Break; impound beside the police station."
+    "note": "After Coffee Break; impound near the police station."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -13520,9 +13550,9 @@
  },
  {
   "id": "story-structure.prepare-for-vice-city-start",
-  "text": "Prepare for Vice City starts in the Starlet Motel coffee room after Coffee Break and asks you to hold at least $15,000.",
+  "text": "Prepare for Vice City starts in the Starlet Motel coffee room after Coffee Break and asks you to build up at least $15,000; its brief says to put the cash in BuckMe.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 2,
   "chapter_to": 2,
@@ -13557,7 +13587,7 @@
     "url": "https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Coffee room after Coffee Break; hold $15,000."
+    "note": "Coffee room after Coffee Break; reach at least $15,000; deposit in BuckMe."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-coffee-break-walkthrough/",
@@ -13567,7 +13597,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -14052,9 +14082,10 @@
  },
  {
   "id": "story-structure.dealers-choice-unlocks",
-  "text": "After Dealer's Choice, Dubious Provenance, Mami Knows Best, Join a Street Race and Get Your Wheels open.",
+  "text": "After Dealer's Choice, Dubious Provenance and Mami Knows Best open, and a few minutes later a text marks Join a Street Race.",
+  "detail": "Only Dubious Provenance is on two guides (PowerPyx and VGC); the other two rest on PowerPyx. PowerPyx's menus list Get Your Wheels next, but no page read says what opens it.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 3,
   "chapter_to": null,
@@ -14073,7 +14104,6 @@
    "what to do after dealer's choice",
    "new missions after dealer's choice",
    "how to unlock street racing",
-   "get your wheels mission start",
    "mami knows best unlock",
    "missions available chapter 3",
    "stuck whats next chapter 3",
@@ -14109,11 +14139,11 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-dubious-provenance-walkthrough-should-you-trust-halifax/",
     "stance": "supports",
     "access": "read",
-    "note": "After Dealer's Choice."
+    "note": "Dubious Provenance after Dealer's Choice; says nothing of other missions."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -14340,7 +14370,7 @@
  },
  {
   "id": "story-structure.dubious-provenance-start",
-  "text": "Dubious Provenance opens after Dealer's Choice: start at the bag in the Bayside apartment closet; the later parts come over the next few in-game days in Capri.",
+  "text": "Dubious Provenance opens after Dealer's Choice: start at the bag in the Bayside apartment closet. Its later parts, the first in Capri, wait on in-game time: do other missions or sleep until the prompt or call comes.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -14378,17 +14408,17 @@
     "url": "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Bag in the closet; parts 2 and 3 in Capri."
+    "note": "Bag in the closet; Part 2 starts in Capri, Part 3 when Evelyn makes contact."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-dubious-provenance-walkthrough-should-you-trust-halifax/",
     "stance": "supports",
     "access": "read",
-    "note": "Bag in the closet; parts with in-game time between them."
+    "note": "Bag in the closet; later parts wait on in-game time or a call; the antiques shop is in Capri."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -14673,7 +14703,7 @@
  },
  {
   "id": "story-structure.mami-knows-best-unlocks",
-  "text": "After Mami Knows Best, Lorena calls Lucia, which starts Send Money to Lorena; Mia's next job comes many in-game days later.",
+  "text": "After Mami Knows Best, Lorena phones Lucia, which starts Send Money to Lorena; Mia's next job can take many in-game days to turn up.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -14722,14 +14752,14 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "story-structure.mami-knows-best-tip",
-  "text": "In Mami Knows Best, shoot the alligator fast, using Focus, or the mission fails; the excavator claw can grab and throw cars.",
+  "text": "In Mami Knows Best, shoot the alligator quickly, with Focus if it helps, or the mission fails; the excavator's claw can pick up cars and bash them about.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -14765,24 +14795,25 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-mami-knows-best-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Shoot the alligator fast or it fails."
+    "note": "Shoot the gator quickly or Mia is lost and the mission fails; recommends Focus Mode."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-mami-knows-best-catch-up-with-mia-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Shoot fast; claw closes with R1/RB."
+    "note": "Shoot the gator quickly; R1/RB closes the claw, which picks cars up to smash them."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "story-structure.get-your-wheels-start",
-  "text": "Get Your Wheels appears after Dealer's Choice with no marker: register a car at a Pay 'n' Spray or recover an impounded one.",
+  "text": "Get Your Wheels has no marker: register a car at a Pay 'n' Spray or recover an impounded one. GAMES.GG has it appear after Dealer's Choice; PowerPyx says so too, and also that it appears on reaching the Bayside apartment.",
+  "detail": "PowerPyx gives both triggers on one page: its summary box says it is added to the map tasks after Dealer's Choice, seen only from the map's story icon; its start section says it is there at the start of Chapter 3, on arriving at the Bayside apartment. Both pages say Lucia or Jason can do it.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -14818,10 +14849,17 @@
     "stance": "supports",
     "access": "read",
     "note": "After Dealer's Choice; no marker; register or recover."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-get-your-wheels-mission/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "After Dealer's Choice; no marker; Pay 'n' Spray or Scooter Bros."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -15120,7 +15158,7 @@
  },
  {
   "id": "story-structure.here-kitty-kitty-start",
-  "text": "Here, Kitty Kitty opens after the first part of Dubious Provenance: as Jason, go back to Tyrone's complex in La Perle.",
+  "text": "Here, Kitty Kitty opens after the first part of Dubious Provenance, back at Tyrone's complex. PowerPyx puts the complex in La Perle; VGC says to switch to Jason.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -15168,7 +15206,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -15227,7 +15265,7 @@
  },
  {
   "id": "story-structure.here-kitty-kitty-tip",
-  "text": "In Here, Kitty Kitty, paying the neighbour $20 or breaking the door both work; in the chase, use melee on the residents, since gunfire brings police.",
+  "text": "In Here, Kitty Kitty, paying the man at the flat's door $20 or breaking in both get you the lead; in the chase, use melee on the residents, since gunfire brings police.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -15262,17 +15300,17 @@
     "url": "https://www.powerpyx.com/gta-6-here-kitty-kitty-speak-with-tyrone-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Pay $20 or break in; melee the attackers."
+    "note": "Bribe the man at the doorway $20 or break in; melee the vagrants, no need to shoot."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-here-kitty-kitty-mission-walkthrough-how-to-find-charles/",
     "stance": "supports",
     "access": "read",
-    "note": "$20 or break the door; melee, gunfire draws police."
+    "note": "$20 to the man outside or break the door; melee, gunfire draws police."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -15328,7 +15366,7 @@
  },
  {
   "id": "story-structure.send-money-to-lorena-unlocks",
-  "text": "Send Money to Lorena gives nothing back; a few days later Lorena asks for more (Send More Money to Lorena).",
+  "text": "Send Money to Lorena gives nothing back; a few in-game days later a message from Lorena brings the next task, Send More Money to Lorena.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -15374,14 +15412,14 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
  },
  {
   "id": "story-structure.send-more-money-to-lorena-start",
-  "text": "Send More Money to Lorena arrives by message a few in-game days after the first transfer: send another $5,000 through BuckMe in one transfer.",
+  "text": "Send More Money to Lorena arrives by message a few in-game days after the first transfer: sending another $5,000 through BuckMe completes it at once.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -15405,7 +15443,6 @@
    "buckme transfer mission",
    "lorena wants more cash",
    "mission send money not completing",
-   "must send in one transfer",
    "lorena payment chapter 3"
   ],
   "entities": [
@@ -15419,20 +15456,21 @@
     "url": "https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Message a few days later; $5,000 in one transfer; mandatory."
+    "note": "A message a few in-game days later; another $5,000 by BuckMe completes it; mandatory."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "story-structure.send-more-money-to-lorena-unlocks",
-  "text": "Send More Money to Lorena is required for the story and gives nothing back; keep $5,000 in checking for it.",
+  "text": "PowerPyx's walkthrough calls Send More Money to Lorena a mandatory story mission; it gives nothing back, so keep $5,000 to hand for it.",
+  "detail": "PowerPyx's first-transfer page sends the money from checking; this page names no account. PowerPyx's Lorena character page calls both transfers optional; Beebom lists both in its Chapter 3 story order with no optional mark.",
   "kind": "fact",
-  "status": "reported",
+  "status": "disputed",
   "spoiler": 1,
   "chapter_from": 3,
   "chapter_to": null,
@@ -15447,7 +15485,6 @@
   "asks": [
    "is sending money to lorena required",
    "story stuck lorena",
-   "keep 5000 in checking",
    "lorena money mission",
    "do i get money back from lorena",
    "not enough money for story mission",
@@ -15466,12 +15503,30 @@
     "stance": "supports",
     "access": "read",
     "note": "Mandatory; no reward; costs $5,000."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "The first $5,000 goes from the checking account."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-lorena-caminos-character/",
+    "stance": "contradicts",
+    "access": "read",
+    "note": "Calls both Chapter 3 transfers optional quests."
+   },
+   {
+    "url": "https://beebom.com/gta-6-missions-list-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Story-order list: both transfers numbered in its Chapter 3 table with no optional mark; silent on skipping. Updated 2026-11-25."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
-  "dispute": null,
+  "dispute": "dispute.lorena-transfers-required",
   "impact": 2
  },
  {
@@ -15695,7 +15750,7 @@
  },
  {
   "id": "story-structure.top-billing-unlocks",
-  "text": "Top Billing gives no cash or weapon and unlocks nothing of its own.",
+  "text": "Top Billing pays no cash and gives no special weapon; neither guide lists any reward for it.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -15739,14 +15794,14 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
  },
  {
   "id": "story-structure.top-billing-tip",
-  "text": "In Top Billing, get into the party house from the back; open the kitchen door so the dog draws the guard away, and use the switch on the green power box on the street corner.",
+  "text": "In Top Billing, Lucia goes in by the back: open the kitchen door to let the dog out, which draws away the woman barring the way; later Jason cuts the power at the green box on the street corner.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -15782,24 +15837,24 @@
     "url": "https://www.powerpyx.com/gta-6-top-billing-watch-the-real-dimez-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Back door; dog distracts the guard; power box on a corner."
+    "note": "Back door; letting the dog out lures the woman at the door; Jason cuts power at a corner box."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-top-billing-walkthrough-how-to-complete-the-mission-and-rewards/",
     "stance": "supports",
     "access": "read",
-    "note": "Kitchen back door for the dog; switch on the green box."
+    "note": "Kitchen door lets the dog out; Jason later uses the green box on the corner."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "story-structure.boobie-time-start",
-  "text": "Boobie Time opens after the first part of Dubious Provenance: go to the Jack of Hearts in Crosstown as Jason.",
+  "text": "Boobie Time opens after the first part of Dubious Provenance, at the Jack of Hearts in Crosstown. PowerPyx says to go as Jason.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -15849,7 +15904,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -15996,7 +16051,8 @@
   ],
   "entities": [
    "mission:yasmanis-jewelry-jobs",
-   "gear:snap-gun"
+   "gear:snap-gun",
+   "activity:jewelry-jobs"
   ],
   "sources": [
    {
@@ -17240,7 +17296,7 @@
  },
  {
   "id": "story-structure.heist-planning-unlocks",
-  "text": "Heist Planning closes when the chapter's heist is done; it lists Sinfrontera National Bank, Security Expert, Company Property, Safe Word, The Missing Link and Hidden Charges.",
+  "text": "Heist Planning lists six steps: Sinfrontera National Bank, Security Expert, Company Property, Safe Word, The Missing Link and Hidden Charges. It completes itself shortly after you start the chapter's heist mission.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -17280,11 +17336,11 @@
     "url": "https://www.powerpyx.com/gta-6-heist-planning-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Sub-steps listed; completed by the heist."
+    "note": "Added after Security Expert; six steps; completes itself shortly after the heist mission starts."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -17347,7 +17403,8 @@
  },
  {
   "id": "story-structure.company-property-crates",
-  "text": "Every crate you keep in Company Property's truck section becomes a charge for Hidden Charges, up to three; lose crates and you have fewer.",
+  "text": "In Company Property's truck section, the cargo you keep decides how many explosive charges you have for Hidden Charges, three at most; lose crates and you get fewer.",
+  "detail": "Neither guide says it is one charge per crate. Keeping all the cargo also earns a Professional bonus (both guides).",
   "kind": "warning",
   "status": "confirmed",
   "spoiler": 1,
@@ -17368,7 +17425,6 @@
    "crates fell off the truck",
    "does losing crates matter",
    "how many charges can i get",
-   "keep all three crates",
    "company property truck tips",
    "what happens if i drop crates",
    "max charges hidden charges",
@@ -17389,11 +17445,11 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-company-property-walkthrough-how-to-save-the-weapons-cargo/",
     "stance": "supports",
     "access": "read",
-    "note": "Up to three charges, one per crate saved."
+    "note": "Up to three charges for the cargo kept; does not say one per crate."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -17561,7 +17617,8 @@
  },
  {
   "id": "story-structure.the-missing-link-start",
-  "text": "The Missing Link opens after Company Property: Andrea texts, and after a wait you meet at Sloppy Molly's in Watson Bay as Lucia.",
+  "text": "The Missing Link opens after Company Property: as Lucia, on her own, meet Andrea at Sloppy Molly's in Watson Bay.",
+  "detail": "Both guides put the wait inside the mission: Andrea waits on a message from her contact. Neither says Andrea texts you to start it.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -17577,15 +17634,12 @@
   ],
   "asks": [
    "how to start the missing link",
-   "andrea's text",
    "sloppy molly's",
    "missing link not showing up",
    "next mission after company property",
-   "waiting for text from andrea",
    "how long to wait for andrea",
    "watson bay bar meeting",
    "missing link mission marker",
-   "andrea never texted",
    "which character starts the missing link"
   ],
   "entities": [
@@ -17599,7 +17653,7 @@
     "url": "https://www.powerpyx.com/gta-6-the-missing-link-meet-andrea-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "After Company Property; Andrea texts; Sloppy Molly's, Watson Bay."
+    "note": "After Company Property; Lucia alone; Sloppy Molly's, Watson Bay; the text Andrea waits for comes from her contact."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-the-missing-link-walkthrough/",
@@ -17609,15 +17663,15 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "story-structure.the-missing-link-choice",
-  "text": "Either choice at the end of The Missing Link completes the mission. The Professional bonus needs the man kept alive: lower him all the way into the water during the questioning and he dies, taking the bonus with him.",
-  "detail": "VGC says he must not be killed for the bonus, and the final choice includes dropping him into the alligator pool; it does not say outright whether that choice loses the bonus. PowerPyx ties the bonus to the questioning and says to pick either ending.",
+  "text": "Either choice at the end of The Missing Link completes the mission. The Professional bonus needs the man kept alive through the questioning; VGC says lowering him all the way into the water kills him and costs the bonus.",
+  "detail": "VGC says fully lowering him kills him and loses the bonus, but is silent on whether the alligator-pool ending loses it. PowerPyx ties the bonus to getting through the questioning without killing him and says to pick either ending.",
   "kind": "mechanic",
   "status": "confirmed",
   "spoiler": 2,
@@ -17816,9 +17870,9 @@
   "sources": [
    {
     "url": "https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
-    "note": "Karim calls after Cooties."
+    "note": "Ends the mission; names no call and no condition; its next link is Hidden Charges."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/",
@@ -17889,7 +17943,7 @@
  },
  {
   "id": "story-structure.hidden-charges-unlocks",
-  "text": "Each cell tower you charge in Hidden Charges adds time before the police arrive in the Chapter 3 heist; all three give about 11 minutes.",
+  "text": "Each cell tower you charge in Hidden Charges adds time before the police arrive in the Chapter 3 heist; VGC puts all three at nearly 11 extra minutes.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -17925,17 +17979,17 @@
     "url": "https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Each tower lengthens the timer; about 11 minutes with all three."
+    "note": "More charges, a longer heist time limit; up to three, by cargo saved in Company Property; no figure."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-hidden-charges-walkthrough-how-to-plant-all-three-explosives/",
     "stance": "supports",
     "access": "read",
-    "note": "Each charge adds time; all three almost 11 minutes."
+    "note": "Each charge, more time before police respond; all three almost 11 minutes more."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -17995,7 +18049,7 @@
  },
  {
   "id": "story-structure.bricked-up-start",
-  "text": "Bricked Up opens after Hidden Charges: Boobie asks you back to the Bayside apartment.",
+  "text": "Bricked Up opens once Hidden Charges is done (PowerPyx adds: and the rest of Chapter 3's main missions); Boobie then asks you back to the Bayside apartment.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -18033,7 +18087,7 @@
     "url": "https://www.powerpyx.com/gta-6-bricked-up-return-to-the-apartment-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "After Hidden Charges; Bayside apartment."
+    "note": "After Hidden Charges and the other Chapter 3 main missions; Bayside apartment."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-bricked-up-walkthrough-how-to-get-the-bonus-reward-in-bricked-up/",
@@ -18043,7 +18097,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -18104,7 +18158,7 @@
  },
  {
   "id": "story-structure.south-leonida-real-estate-start",
-  "text": "South Leonida Real Estate comes many in-game days after Mami Knows Best: as Lucia, find the note on the door of Mia's office in Hamlet.",
+  "text": "South Leonida Real Estate can take many in-game days to appear after Mami Knows Best; when it does, go as Lucia to Mia's office in Hamlet and read the note on its door.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -18146,7 +18200,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -18333,7 +18387,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": "dispute.cartel-heist-payout",
   "impact": 2
@@ -18387,8 +18441,8 @@
  },
  {
   "id": "story-structure.the-cartel-heist-tip",
-  "text": "In The Cartel Heist, a perfect vault run needs all ten large cash bundles before the alarm plus the three bags outside the vault; loose bills and deposit boxes do not count.",
-  "detail": "Graded 3 because the only source's address names a story outcome.",
+  "text": "In The Cartel Heist, VGC's perfect vault run takes all ten large cash stacks before the alarm plus the three bags outside the vault; it says to skip loose bills and believes the deposit boxes add nothing.",
+  "detail": "Graded 3 because the only source's address names a story outcome.\nVGC says missing a stack seems to stop the getaway truck arriving, with no way back but a reload.",
   "kind": "tip",
   "status": "reported",
   "spoiler": 3,
@@ -18422,11 +18476,11 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-the-cartel-heist-walkthrough-save-nicole-perfect-ending/",
     "stance": "supports",
     "access": "read",
-    "note": "Ten large bundles before the alarm, plus three bags."
+    "note": "Ten large stacks before the alarm, three bags outside; deposit boxes thought not to count."
    }
   ],
   "first_seen": "2026-11-28",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -18622,7 +18676,8 @@
  },
  {
   "id": "story-structure.ambulance-chaser-unlocks",
-  "text": "Ambulance Chaser pays nothing and opens nothing of its own; it is one of the jobs to clear before Breakfast Run.",
+  "text": "Ambulance Chaser pays nothing, and its guide names nothing it opens; PowerPyx lists it among the jobs that lead up to Breakfast Run.",
+  "detail": "PowerPyx's Ambulance Chaser page gives the reward as none and does not mention Breakfast Run; its Take Care of Jason page puts the job in that list, twice.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -18668,7 +18723,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -18725,7 +18780,7 @@
  },
  {
   "id": "story-structure.afternoon-delight-unlocks",
-  "text": "Afternoon Delight opens nothing new; its $10,000 counts toward the $15,000 you need to leave for Vice City.",
+  "text": "No guide read names anything Afternoon Delight opens; VGC says its $10,000 goes toward the $15,000 Jason and Lucia need for the move to Vice City.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -18764,7 +18819,7 @@
    }
   ],
   "first_seen": "2026-11-21",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -19051,7 +19106,8 @@
  },
  {
   "id": "story-structure.buy-lucia-a-necklace-unlocks",
-  "text": "Lucia keeps the necklace you buy her, and early in Chapter 2 it can be left at the Starlet Motel desk against the room bill.",
+  "text": "The necklace bought for Lucia comes back early in Chapter 2: if the rent owed at the motel cannot be paid, it is handed over as collateral.",
+  "detail": "PowerPyx says only that it helps later in Chapter 2, as collateral. VGC's Just Moved In guide ties it to the unpaid rent and expects most players to be short of the cash. Neither page says where in the motel it is handed over.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -19068,14 +19124,12 @@
   "asks": [
    "what happens to the necklace",
    "can i pawn lucia's necklace",
-   "necklace at the motel desk",
    "why buy the necklace",
    "trade necklace for room",
    "motel bill necklace",
    "does lucia keep the necklace",
    "necklace chapter 2 use",
    "pay motel with necklace",
-   "starlet motel desk",
    "necklace purpose"
   ],
   "entities": [
@@ -19088,17 +19142,17 @@
     "url": "https://www.powerpyx.com/gta-6-buy-lucia-a-necklace-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "You keep the necklace; in Chapter 2 it can be put up as collateral."
+    "note": "Helps later in Chapter 2: Lucia can put it up as collateral."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-just-moved-in-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Leave the necklace as collateral."
+    "note": "Unpaid motel rent means giving up the necklace as collateral."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -19414,7 +19468,7 @@
  },
  {
   "id": "story-structure.ch4-o1-start",
-  "text": "Pool Day starts by itself after Another Life, as Jason, with Lucia waiting on the hotel balcony; refusing or walking off only delays it, as she calls you back.",
+  "text": "Pool Day follows Another Life once you are back as Jason, with no marker: Lucia waits on the balcony, calls you back if you leave the apartment, and if you say no she waits until you agree.",
   "kind": "fact",
   "status": "disputed",
   "spoiler": 1,
@@ -19436,7 +19490,6 @@
    "after another life what next",
    "lucia keeps calling me",
    "can i skip pool day",
-   "pool mission hotel",
    "balcony mission",
    "ignore lucia call",
    "how pool day begins"
@@ -19463,7 +19516,7 @@
  },
  {
   "id": "story-structure.ch4-o1-required",
-  "text": "Company Cars and Lawyer Up open only after Pool Day: Valentina's call at its end puts both on the map.",
+  "text": "Company Cars and Lawyer Up both need Pool Day done. At its end Valentina calls and two missions are marked on the map; PowerPyx does not name them, and VGC ties her call to Lawyer Up.",
   "action": "Go to Lucia on the hotel balcony as soon as Chapter 4 opens and accept her invitation.",
   "kind": "fact",
   "status": "confirmed",
@@ -19501,7 +19554,7 @@
     "url": "https://www.powerpyx.com/gta-6-pool-day-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Valentina's call brings the next two missions to the map."
+    "note": "Valentina's call marks the next two missions on the map; does not name them."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/",
@@ -19513,7 +19566,13 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-lawyer-up-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Lawyer Up comes after Pool Day."
+    "note": "Lawyer Up comes after Pool Day; Valentina calls shortly after it."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Company Cars requires Pool Day."
    }
   ],
   "first_seen": "2026-11-19",
@@ -19792,6 +19851,12 @@
     "stance": "supports",
     "access": "read",
     "note": "Valentina's call at the end of Pool Day brings the next missions."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Valentina's call after Pool Day; Abe's Downtown office: reception, then upstairs."
    }
   ],
   "first_seen": "2026-11-19",
@@ -19802,7 +19867,7 @@
  },
  {
   "id": "story-structure.ch4-m04-lawyer",
-  "text": "In Lawyer Up you meet the lawyer Abe Gonzalez at his office Downtown; his fees are what the Chapter 4 story later waits on.",
+  "text": "In Lawyer Up you meet the lawyer Abe Gonzalez at his office Downtown; he agrees to take on the pair's legal trouble in return for a favour later.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 2,
@@ -19822,11 +19887,7 @@
    "lawyer up what happens",
    "where is the lawyer's office",
    "lawyer office downtown",
-   "why does chapter 4 need money",
-   "lawyer fees chapter 4",
-   "how to pay the lawyer",
    "attorney mission",
-   "chapter 4 waiting on cash",
    "what is the lawyer for"
   ],
   "entities": [
@@ -19839,7 +19900,7 @@
     "url": "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Meet Abe Gonzalez at his Downtown office; a walk-and-talk."
+    "note": "Abe Gonzalez's Downtown office: reception, his assistant, then upstairs; help for a favour."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-lawyer-up-mission-walkthrough/",
@@ -19983,7 +20044,7 @@
  },
  {
   "id": "story-structure.ch4-m05-tip",
-  "text": "On Party Hard's party floor you have a silenced pistol with no spare ammo: use Focus without aiming to spot gunmen through walls, and crouch along the left to the stairwell; being seen starts a shootout, not a fail.",
+  "text": "In Party Hard's stealth section you have a silenced pistol and no spare ammo: crouch along the left side to the stairwell, and use Focus without aiming to see gunmen through walls; being spotted starts a shootout, not a fail.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -20019,13 +20080,13 @@
     "url": "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "No spare ammo; Focus to highlight enemies; crouch past the first stairwell."
+    "note": "Silenced pistol, no spare ammo; Focus un-aimed highlights enemies; crouch down the left side to the stairwell."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-party-hard-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Focus through walls; crouch along the left; being spotted starts a shootout."
+    "note": "Focus un-aimed shows gunmen through walls; crouch left to the stairwell, then on to the party floor; being seen means a shootout, not a fail."
    }
   ],
   "first_seen": "2026-11-19",
@@ -20091,7 +20152,7 @@
   "id": "story-structure.ch4-m06-start",
   "text": "Heavy Lifting comes from Raul shortly after Lawyer Up: fetch a hard drive from your locker at the Crosstown storage, then take it to his houseboat in Leonard County.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 4,
   "chapter_to": 4,
@@ -20127,7 +20188,7 @@
     "url": "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Raul after Lawyer Up; Crosstown locker; houseboat in Leonard County."
+    "note": "Raul shortly after Lawyer Up; locker reached by lift; houseboat in Leonard County."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-heavy-lifting-walkthrough/",
@@ -20524,7 +20585,7 @@
  },
  {
   "id": "story-structure.ch4-m08-pair-window",
-  "text": "From the end of Making Gainz, Jason and Lucia cannot be seen together in public until VCIA Takedown is done; only the Y Hotel room is shared. Do dates and other couple activities first.",
+  "text": "Once Making Gainz is over, Jason and Lucia can meet only in their Y Hotel room, never in public, until VCIA Takedown is complete; PowerPyx suggests doing whatever else you want before starting Making Gainz.",
   "kind": "warning",
   "status": "reported",
   "spoiler": 1,
@@ -20563,7 +20624,7 @@
     "url": "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "After this mission the pair cannot be together in public until VCIA Takedown; only the Y Hotel room."
+    "note": "No time together in public until VCIA Takedown, only the Y Hotel room; suggests delaying the mission until other activities are done."
    }
   ],
   "first_seen": "2026-11-20",
@@ -20699,6 +20760,7 @@
  {
   "id": "story-structure.ch4-m10-start",
   "text": "Too Much Baggage follows Making Gainz, as Jason: talk to the guard at the airport entrance, park, and meet Andrea in the nearby office.",
+  "detail": "PowerPyx gives the Making Gainz prerequisite; VGC calls it an early Chapter 4 mission.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -20805,7 +20867,7 @@
  },
  {
   "id": "story-structure.ch4-m10-tip-2",
-  "text": "To plant Too Much Baggage's device: along the south wall to the last double doors on the left, down the hall, through the blue security-office door, then behind the toilet in the restroom.",
+  "text": "To plant Too Much Baggage's device: head south along the wall to the last double doors on the left, down the hall, through the blue security-office door, then behind the toilet in the restroom.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -20826,7 +20888,6 @@
    "too much baggage device placement",
    "hide it in the bathroom",
    "which door to the security room",
-   "south wall double doors",
    "where to put the device toilet",
    "too much baggage walkthrough",
    "too much baggage stuck",
@@ -20858,8 +20919,9 @@
  {
   "id": "story-structure.ch4-m11-start",
   "text": "Watch It follows Making Gainz, for Jason: Dre'Quan waits at a store in Washington Beach.",
+  "detail": "PowerPyx gives the Making Gainz prerequisite and Washington Beach; VGC sends you to a jewellery store.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 4,
   "chapter_to": 4,
@@ -20967,8 +21029,9 @@
  {
   "id": "story-structure.ch4-m11-tip",
   "text": "In Watch It's car-park fight, move away from any burning car: Dre'Quan can die if one catches fire near him, which fails the mission. Leave quickly after, as police arrive.",
+  "detail": "The fire warning is VGC's; PowerPyx's walkthrough does not mention it. Both say to clear out before the police arrive.",
   "kind": "tip",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 4,
   "chapter_to": 4,
@@ -21163,6 +21226,12 @@
     "stance": "supports",
     "access": "read",
     "note": "Permanent boost to Lucia's Health, Stamina and Focus."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Lists the reward as none; names no stat boost."
    }
   ],
   "first_seen": "2026-12-03",
@@ -21317,7 +21386,7 @@
  },
  {
   "id": "story-structure.ch4-m14-unlocks",
-  "text": "After Dirty Work Lucia waits for Nate's call, which comes only once Jason's open story missions are done, including Child's Play finished while playing as Lucia; Power Play follows.",
+  "text": "After Dirty Work, Lucia waits for Nate's call, which comes only once Jason's open story missions and Child's Play are done; the call starts Power Play.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -21338,7 +21407,6 @@
    "what to finish before power play",
    "waiting for nate's call",
    "dirty work next mission",
-   "child's play as lucia",
    "finish jason missions first",
    "nate not calling chapter 4",
    "stuck chapter 4 no missions",
@@ -21356,7 +21424,7 @@
     "url": "https://www.powerpyx.com/gta-6-nate-will-be-in-touch-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "The call needs Jason's open missions and Child's Play done as Lucia; next Power Play."
+    "note": "Call taken as Lucia; needs Jason's five open missions and Child's Play; starts Power Play."
    }
   ],
   "first_seen": "2026-11-24",
@@ -21423,7 +21491,7 @@
  },
  {
   "id": "story-structure.ch4-m15-tip",
-  "text": "In Adventures in Babysitting, don't run over fleeing civilians: hitting them damages Jason's Criminal Profile. In the helicopter the rifle has unlimited ammo; fire rockets only when the lock turns red.",
+  "text": "In Adventures in Babysitting, mind the fleeing civilians: VGC says killing one by mistake costs Jason's Criminal Profile heavily. In the helicopter the rifle has unlimited ammo; wait for the lock to turn red before firing a rocket.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -21444,7 +21512,6 @@
    "helicopter mission rockets lock",
    "babysitting mission hard",
    "infinite ammo helicopter mission",
-   "running over people mission",
    "rockets not hitting",
    "how to beat the helicopter part",
    "don't hit pedestrians mission",
@@ -21459,13 +21526,13 @@
     "url": "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Hitting fleeing civilians lowers the Criminal Profile; unlimited rifle ammo; red lock."
+    "note": "Watch for fleeing civilians to keep a good Criminal Profile; unlimited rifle ammo; fire once the square turns red."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-adventures-in-babysitting-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Killing civilians damages the Criminal Profile; unlimited ammo; red lock."
+    "note": "Killing civilians by mistake hurts the Criminal Profile; unlimited ammo; wait for red before a rocket."
    }
   ],
   "first_seen": "2026-11-20",
@@ -21476,7 +21543,7 @@
  },
  {
   "id": "story-structure.ch4-m16-start",
-  "text": "Fresh Evidence opens once Watch It and Adventures in Babysitting are done: Jason meets Dre'Quan at the Jack of Hearts office in Crosstown, and the job waits for night.",
+  "text": "Fresh Evidence opens once Watch It and Adventures in Babysitting are done: Dre'Quan contacts Jason, who meets him at the Jack of Hearts office in Crosstown. In the mission they wait for nightfall before the break-in.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -21496,7 +21563,6 @@
    "fresh evidence waits for night",
    "dre'quan meeting crosstown",
    "fresh evidence not starting",
-   "mission locked until night",
    "mission after adventures in babysitting",
    "crosstown office mission",
    "fresh evidence marker missing",
@@ -21516,13 +21582,13 @@
     "url": "https://www.powerpyx.com/gta-6-fresh-evidence-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Needs Watch It and Adventures in Babysitting; Jack of Hearts office; at night."
+    "note": "Needs Watch It and Adventures in Babysitting; Jack of Hearts office; the mansion approach waits for night."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-fresh-evidence-walkthrough-how-to-complete-the-puzzle/",
     "stance": "supports",
     "access": "read",
-    "note": "Jason's office at the Jack of Hearts; wait for nightfall."
+    "note": "Dre'Quan's office at the Jack of Hearts in Crosstown; they wait for nightfall before the break-in."
    }
   ],
   "first_seen": "2026-11-20",
@@ -21588,7 +21654,7 @@
   "id": "story-structure.ch4-m16-reward",
   "text": "Fresh Evidence pays $10,000. A rock-paper-scissors game decides who opens the basement door; if you lose, you solve its symbol puzzle.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 4,
   "chapter_to": 4,
@@ -21627,7 +21693,7 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-fresh-evidence-walkthrough-how-to-complete-the-puzzle/",
     "stance": "supports",
     "access": "read",
-    "note": "Rock-paper-scissors: win and Dre'Quan does it, lose and you solve it."
+    "note": "Rock-paper-scissors: win and Dre'Quan opens it, lose and you solve it; no reward amount."
    }
   ],
   "first_seen": "2026-11-20",
@@ -21733,7 +21799,7 @@
  },
  {
   "id": "story-structure.ch4-m17-start",
-  "text": "Power Play opens after Child's Play: Lucia asks for Kordell at the reception desk of his place in Salton; Jason takes over partway.",
+  "text": "Power Play opens after Child's Play: Lucia goes to the crew's base in Salton, where the receptionist sends her down the hall, and Jason takes over partway.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -21771,7 +21837,7 @@
     "url": "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "After Child's Play; Kordell; reception, Salton; switch to Jason."
+    "note": "After Child's Play; the crew's base in Salton; the receptionist points Lucia down the hall; then switch to Jason."
    }
   ],
   "first_seen": "2026-11-20",
@@ -21782,7 +21848,7 @@
  },
  {
   "id": "story-structure.ch4-m17-reward",
-  "text": "Power Play pays $40,000. As Jason, use the Snap Gun on the planning-room door to stay quiet, and photograph the shirts, the bags by the garage door and the back of the whiteboard.",
+  "text": "Power Play pays $40,000. As Jason, open the planning-room door quietly with the Snap Gun; the shirts and the bags by the garage door can be photographed too, but the plans are on the back of the whiteboard.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -21818,7 +21884,7 @@
     "url": "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "$40,000; Snap Gun; photograph shirts, bags and the whiteboard."
+    "note": "$40,000; the Snap Gun opens the planning room quietly; the plans are on the back of the whiteboard, other photos optional."
    }
   ],
   "first_seen": "2026-11-20",
@@ -22020,7 +22086,7 @@
  },
  {
   "id": "story-structure.ch4-m22-start",
-  "text": "Team Building follows Power Play: Kordell asks Lucia to meet him at the Ajax Gym.",
+  "text": "Team Building comes after Power Play, when Kordell wants Lucia to come and see him at the Ajax Gym.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -22069,7 +22135,7 @@
  },
  {
   "id": "story-structure.ch4-m22-tip",
-  "text": "In Team Building's cage fight, block or dodge and punch only in the openings; after two fighters a third brings Kordell in.",
+  "text": "In Team Building's cage fight, block and dodge, then keep hitting until each fighter goes down; when a third fighter heads for the cage, Kordell arrives to help.",
   "kind": "tip",
   "status": "reported",
   "spoiler": 1,
@@ -22106,7 +22172,7 @@
     "url": "https://www.powerpyx.com/gta-6-team-building-meet-kordell-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Block or dodge, punch in openings; two fighters, then a third."
+    "note": "Block and dodge, keep hitting; a third fighter brings Kordell in to help."
    }
   ],
   "first_seen": "2026-11-21",
@@ -22117,7 +22183,7 @@
  },
  {
   "id": "story-structure.ch4-m23-start",
-  "text": "Fully Catered comes from Raul once Close Surveillance and Delivery Method are both done: go to the airport.",
+  "text": "Raul gives Fully Catered, which takes you to the airport. PowerPyx lists Power Play as its requirement and says it is marked a little after Close Surveillance and Delivery Method.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -22156,7 +22222,14 @@
     "url": "https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Raul after Close Surveillance and Delivery Method; VCIA."
+    "note": "Raul; requirement given as Power Play; marked a little after Close Surveillance and Delivery Method; the airport."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-fully-catered-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Power Play is the requirement; usually appears shortly after Close Surveillance and Delivery Method."
    }
   ],
   "first_seen": "2026-11-21",
@@ -22309,7 +22382,7 @@
  },
  {
   "id": "story-structure.ch4-m19-reward",
-  "text": "Headliners gives Brass Knuckles and the DWNFALL trophy; its upstairs brawler is the toughest melee fight in the game, so dodge and take a knife from the bar counter.",
+  "text": "Headliners gives Brass Knuckles and the DWNFALL trophy. PowerPyx calls the big man upstairs the strongest melee opponent in the game: dodge his blows, and use a knife from the bar counter on him.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -22346,7 +22419,7 @@
     "url": "https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Brass Knuckles; DWNFALL; toughest melee enemy; knife from the bar."
+    "note": "Brass Knuckles; DWNFALL; calls the big man upstairs the strongest melee opponent; knife from the bar."
    }
   ],
   "first_seen": "2026-11-21",
@@ -22358,7 +22431,7 @@
  {
   "id": "story-structure.ch4-m24-start",
   "text": "VCIA Takedown opens once Headliners and every preparation mission are done; PowerPyx lists twelve preparations across both leads. Raul gives the mission: go to the planning room as either lead.",
-  "detail": "PowerPyx's twelve: Making Gainz, Blood Sweat and Gear, Amateur Hour, Cash Injections, Power Play and Team Building for Lucia; Too Much Baggage, Adventures in Babysitting, Close Surveillance and Delivery Method for Jason; Dirty Work and Fully Catered with no lead named. Its Heist Plans in Place page says Nate calls the morning after Headliners.",
+  "detail": "PowerPyx's twelve: Making Gainz, Blood Sweat and Gear, Amateur Hour, Cash Injections, Power Play and Team Building for Lucia; Too Much Baggage, Adventures in Babysitting, Close Surveillance and Delivery Method for Jason; Dirty Work and Fully Catered with no lead named. Its Heist Plans in Place page, a waiting mission in between, names Fully Catered and the other preparations as its requirement and gives two calls: a message from Raul the morning after Fully Catered, and Nate calling the morning after Headliners.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -22408,7 +22481,7 @@
     "url": "https://www.powerpyx.com/gta-6-heist-plans-in-place-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Needs the prep missions and Headliners; Nate calls the morning after Headliners."
+    "note": "Requires Fully Catered and the other preparations; Raul messages after Fully Catered, Nate calls after Headliners."
    }
   ],
   "first_seen": "2026-11-21",
@@ -22677,7 +22750,7 @@
  },
  {
   "id": "story-structure.ch4-m26-tip",
-  "text": "In Sunset's dock fight, switch between Jason and Lucia so each covers the other, take the helicopter down early, and swap characters when one runs out of rifle ammo.",
+  "text": "In Sunset's dock fight, switch between Jason and Lucia so each covers the other, and try to bring the helicopter down to ease the rest; ammo runs short in the boat section, so swap characters when one's rifle is empty.",
   "kind": "tip",
   "status": "reported",
   "spoiler": 1,
@@ -22713,7 +22786,7 @@
     "url": "https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Switch to cover each other; helicopter first; ammo is scarce."
+    "note": "Switch to cover each other on the dock; try to down the helicopter; ammo short in the boat part."
    }
   ],
   "first_seen": "2026-11-21",
@@ -23350,7 +23423,7 @@
  },
  {
   "id": "story-structure.ch5-m06-start",
-  "text": "Honest Abe starts the first time you leave the penthouse after Operation Savage Glory: drive to the law office Downtown. Free roam returns when you leave it.",
+  "text": "Honest Abe starts the first time you leave the penthouse after Operation Savage Glory: go to Abe's office Downtown. It is only a cutscene, and leaving the office gives you the open world back.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -23386,7 +23459,7 @@
     "url": "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Triggers on leaving the penthouse after Operation Savage Glory; Downtown office; open world after."
+    "note": "Triggers on leaving the penthouse after Operation Savage Glory; Abe's office Downtown; a cutscene; open world after."
    }
   ],
   "first_seen": "2026-11-21",
@@ -23397,7 +23470,8 @@
  },
  {
   "id": "story-structure.ch5-m07-commit",
-  "text": "After Honest Abe comes the last free roam: pay the $150,000 fee in BuckMe, then return to the law office Downtown. Accepting the prompt at its door ends free roam until the story is over; you can postpone.",
+  "text": "After Honest Abe comes the last free roam: pay the $150,000 fee in BuckMe, then go back to Abe's law office. Accepting the prompt at its door ends free roam until the story is over; you can postpone.",
+  "detail": "PowerPyx gives the fee and calls this the last free roam; Game Rant gives the Proceed or Postpone choice at the office door.",
   "kind": "warning",
   "status": "confirmed",
   "spoiler": 1,
@@ -23885,7 +23959,7 @@
  },
  {
   "id": "story-structure.ch5-m08-branch-pp",
-  "text": "At the end of Protective Custody a prompt offers Shoot or Take the Deal; PowerPyx says shooting leads to the bridge branch of the final mission and the deal to the penthouse branch.",
+  "text": "At the end of Protective Custody you can shoot or wait for a Take Deal prompt; PowerPyx says shooting leads to the bridge branch of the final mission and the deal to the penthouse branch.",
   "kind": "mechanic",
   "status": "disputed",
   "spoiler": 3,
@@ -23932,6 +24006,7 @@
  {
   "id": "story-structure.ch5-m08-branch-be",
   "text": "Beebom says all but one ending need the shot in Protective Custody, so the tower choices of the final mission also come after shooting.",
+  "detail": "Insider Gaming reaches the choice at the tower's base in two endings that shoot, but also in its worst ending, which needs the shot held.",
   "kind": "mechanic",
   "status": "disputed",
   "spoiler": 3,
@@ -23972,9 +24047,9 @@
    },
    {
     "url": "https://insider-gaming.com/all-gta-6-endings-explained-how-to-get-best-ending/",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
-    "note": "Endings with the tower choices also shoot in Protective Custody."
+    "note": "Two shooting endings reach the tower-base choice; so does the worst ending, with no shot."
    }
   ],
   "first_seen": "2026-11-23",
@@ -24034,7 +24109,7 @@
  },
  {
   "id": "story-structure.ch5-m08-deal-ie",
-  "text": "Insider Gaming says you can hold fire in Protective Custody only with a Professional profile; otherwise the shot happens on its own.",
+  "text": "Insider Gaming ties holding fire in Protective Custody to a Professional profile: with any other profile, it says, the shot seems to happen on its own.",
   "kind": "mechanic",
   "status": "disputed",
   "spoiler": 3,
@@ -24310,9 +24385,9 @@
  },
  {
   "id": "story-structure.ch4-m03-dealer-bayside",
-  "text": "Beebom places Status Auto Imports, the dealership in Company Cars, in Bayside.",
+  "text": "Beebom places Status Auto Imports, where the Y Hotel concierge sends the pair for free cars at the start of Chapter 4, in Bayside.",
   "kind": "fact",
-  "status": "disputed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 4,
   "chapter_to": 4,
@@ -24326,14 +24401,10 @@
   ],
   "asks": [
    "where is status auto imports",
-   "company cars dealership location",
    "car dealership bayside",
-   "company cars where",
    "status auto location",
-   "dealership mission bayside",
    "where is the car dealership",
    "status auto imports map",
-   "dealer mission chapter 4",
    "bayside car showroom"
   ],
   "entities": [
@@ -24359,9 +24430,10 @@
  },
  {
   "id": "story-structure.ch4-m03-dealer-washington-beach",
-  "text": "VGC places Status Auto Imports, the dealership in Company Cars, in Washington Beach.",
+  "text": "VGC's Company Cars guide gives no district for Status Auto Imports: the mission starts at the Y Hotel in Washington Beach, and the dealership is only called a local one.",
+  "detail": "This note used to say VGC puts the dealership in Washington Beach; the page does not. Washington Beach is where the mission starts. The other side of this dispute holds the only district a guide gives.",
   "kind": "fact",
-  "status": "disputed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 4,
   "chapter_to": 4,
@@ -24376,10 +24448,8 @@
   "asks": [
    "where is status auto imports",
    "company cars dealership location",
-   "status auto imports washington beach",
    "free car dealership location",
    "where to pick free car chapter 4",
-   "car dealer washington beach",
    "status auto map",
    "dealership mission chapter 4",
    "find status auto",
@@ -24396,7 +24466,7 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/",
     "stance": "supports",
     "access": "read",
-    "note": "Status Auto Imports dealership, Washington Beach."
+    "note": "Starts at the Y Hotel in Washington Beach; the dealership is a local one, with no district."
    }
   ],
   "first_seen": "2026-12-02",
@@ -24637,7 +24707,7 @@
  },
  {
   "id": "story-structure.ch1-house-cutoff-discharge-time",
-  "text": "Insider Gaming, as The Droid Guy reports it, says you lose Jason's house only after Discharge Time, the mission after Home, Sweet Home.",
+  "text": "Insider Gaming, as The Droid Guy reports it, says Jason is forced out of his house at the end of Chapter 1, after Discharge Time.",
   "detail": "Insider Gaming's own page was not read; the claim rests on a tier-4 page quoting it.",
   "kind": "fact",
   "status": "disputed",
@@ -24659,8 +24729,7 @@
    "what to do before leaving the house",
    "is jason's house locked later",
    "jason home access",
-   "lose house which mission",
-   "home sweet home then what"
+   "lose house which mission"
   ],
   "entities": [
    "location:jasons-house",
@@ -24750,7 +24819,7 @@
  {
   "id": "story-structure.ch1-cryptid-strand-parts",
   "text": "Kirk's Strangers & Freaks strand has three missions: it can start in Chapter 1, but the last one opens only in Chapter 2.",
-  "detail": "The parts are Search for the Skunk Ape (also listed as Skunk Apeology 101), Search for Tree Effigies, and Help Kirk Find Mr. Mangrove (Advanced Skunk Apeonomics).",
+  "detail": "The parts are Search for the Skunk Ape (also listed as Skunk Apeology 101), Search for Tree Effigies, and Help Kirk Find Mr. Mangrove (Advanced Skunk Apeonomics).\nEither lead can start the first (GAMES.GG, FinalBoss); who may play the last is in dispute.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -24795,13 +24864,19 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
     "stance": "supports",
     "access": "read",
-    "note": "All three of the cryptid hunter's missions: starts, effigies, ending choices and pay."
+    "note": "All three missions: starts, effigies, ending choices and pay; names Jason only in its introduction and sets no character rule."
    },
    {
     "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-side-missions-list-strangers-and-freaks-questlines/",
     "stance": "supports",
     "access": "read",
     "note": "Hub: 15 questlines with parts and chapters; updated 2026-11-29."
+   },
+   {
+    "url": "https://finalboss.io/gta-6-skunk-ape-questline",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Either protagonist can start the first mission."
    }
   ],
   "first_seen": "2026-11-18",
@@ -24812,8 +24887,8 @@
  },
  {
   "id": "story-structure.ch1-cryptid-strand-start",
-  "text": "In Chapter 1, the first night hunt starts from a flyer at Skeeter's in Hamlet: call the number on it, then go to the Pelican River marker in Mariana County after dark.",
-  "detail": "VGC also lists a flyer at the Rusty Anchor in Key Lento and games.gg one at a Fleeca bank. VGC and FinalBoss say meeting the creature in the open world also prompts the call. Either protagonist can do it (FinalBoss, games.gg).",
+  "text": "In Chapter 1, the first night hunt starts from a flyer at Skeeter's in Hamlet: reading it adds the hunter to your contacts, and calling him marks the Pelican River meeting point in Mariana County, after dark.",
+  "detail": "VGC also lists a flyer at the Rusty Anchor in Key Lento and games.gg one at a Fleeca bank.\nVGC says running into the creature in the open world makes the hunter get in touch; FinalBoss gives following it off the road south of Hamlet as another way in.\nEither protagonist can do it (FinalBoss, games.gg); VGC's introduction pairs Jason with the hunter but sets no rule.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -24863,13 +24938,13 @@
     "url": "https://finalboss.io/gta-6-skunk-ape-questline",
     "stance": "supports",
     "access": "read",
-    "note": "Three-part walkthrough; updated 2026-12-01."
+    "note": "Flyer at Skeeter's, call from contacts, or follow the creature south of Hamlet; updated 1 Dec."
    },
    {
     "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-skunk-ape-mission-guide/",
     "stance": "supports",
     "access": "read",
-    "note": "Three-part walkthrough with rewards."
+    "note": "Flyers at Skeeter's and a Fleeca bank; reading one adds the hunter's contact; after dark only."
    }
   ],
   "first_seen": "2026-11-20",
@@ -25006,7 +25081,7 @@
  },
  {
   "id": "story-structure.ch2-cottonmouth-start",
-  "text": "From Chapter 2, the last Skunk Ape mission starts at Cottonmouth Lake in Mariana County, at night only, a few in-game days after the hunter's text.",
+  "text": "From Chapter 2, the last Skunk Ape mission starts at Cottonmouth Lake in Mariana County, at night only; the hunter texts to mark it a few days after the effigy search.",
   "detail": null,
   "kind": "fact",
   "status": "confirmed",
@@ -25048,7 +25123,7 @@
     "url": "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Third mission: start, protagonist, endings and pay, trophy credit."
+    "note": "Cottonmouth Lake, night only, Chapter 2 on; the text that marks it comes a few days on."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
@@ -25060,7 +25135,7 @@
     "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-skunk-ape-mission-guide/",
     "stance": "supports",
     "access": "read",
-    "note": "Three-part walkthrough with rewards."
+    "note": "The hunter texts a few days after the effigies; Cottonmouth Lake, at night."
    },
    {
     "url": "https://finalboss.io/gta-6-skunk-ape-questline",
@@ -25127,7 +25202,7 @@
     "url": "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
     "stance": "contradicts",
     "access": "read",
-    "note": "Says whichever protagonist did the earlier missions plays it."
+    "note": "Says whichever lead did the earlier quests plays it, though another line says only as Lucia."
    }
   ],
   "first_seen": "2026-11-20",
@@ -25138,7 +25213,7 @@
  },
  {
   "id": "story-structure.ch2-cottonmouth-either-protagonist",
-  "text": "The last cryptid mission is played by whichever protagonist did the hunter's earlier missions.",
+  "text": "PowerPyx says the last cryptid mission goes to whichever lead did the hunter's earlier missions, though another line on the same page says only Lucia can play it.",
   "detail": null,
   "kind": "fact",
   "status": "disputed",
@@ -25177,7 +25252,7 @@
     "url": "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Third mission: start, protagonist, endings and pay, trophy credit."
+    "note": "Whichever lead did the earlier quests; one line says only as Lucia. Endings, pay, trophy credit."
    },
    {
     "url": "https://finalboss.io/gta-6-skunk-ape-questline",
@@ -25395,7 +25470,7 @@
   "text": "To unlock the bunker retest, break into the fenced compound north of Lake Leonida in Leonard County once (it is not marked), then wait a few in-game days for a text.",
   "detail": null,
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": null,
@@ -25432,7 +25507,7 @@
     "url": "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Unlock by a first break-in, route, $10,000 reward, hurricane weather, trophy credit."
+    "note": "Any chapter; north side of Lake Leonida, North Leonard County; the first break-in is unmarked; Freddie messages after a few in-game days."
    },
    {
     "url": "https://www.gtabase.com/gta-6/strangers/retest-freddies-defenses",
@@ -25444,7 +25519,7 @@
     "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-retest-freddies-defenses-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Route and $10,000 reward; updated 2026-11-27."
+    "note": "Any chapter; north of Lake Leonida; the first visit is unmarked; no wait time given."
    }
   ],
   "first_seen": "2026-11-22",
@@ -25455,10 +25530,10 @@
  },
  {
   "id": "story-structure.lake-leonida-first-break-in",
-  "text": "On the first break-in at the Lake Leonida compound, use the loader to shove the orange container on the east side off a tunnel stair, then find the mines with Focus and shoot the two drones.",
+  "text": "On the first break-in at the Lake Leonida compound, use the loader on the east side to push aside the container over the tunnel stairs, then walk round or shoot the beeping mines and down the two drones.",
   "detail": null,
   "kind": "tip",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": null,
@@ -25473,7 +25548,6 @@
   ],
   "asks": [
    "how to break into the compound",
-   "orange container",
    "drones at the bunker",
    "mines",
    "lake leonida compound",
@@ -25482,7 +25556,6 @@
    "loader container",
    "tunnel stairs blocked",
    "can't get into compound",
-   "use focus to see mines",
    "first break-in help"
   ],
   "entities": [
@@ -25496,7 +25569,7 @@
     "url": "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Unlock by a first break-in, route, $10,000 reward, hurricane weather, trophy credit."
+    "note": "East side: the loader moves the container off a stairway; mines show a red light and beep; two drones."
    },
    {
     "url": "https://www.gtabase.com/gta-6/strangers/retest-freddies-defenses",
@@ -25516,7 +25589,7 @@
   "text": "On the retest the tunnel is sealed: climb the north-east water tower, drop onto the roof below, and bring an automatic weapon for two waves of drones.",
   "detail": null,
   "kind": "tip",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": null,
@@ -25549,7 +25622,7 @@
     "url": "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Unlock by a first break-in, route, $10,000 reward, hurricane weather, trophy credit."
+    "note": "Tunnel sealed; north-east water tower, jump to the building below; automatic weapon; drones in two waves."
    },
    {
     "url": "https://www.gtabase.com/gta-6/strangers/retest-freddies-defenses",
@@ -25561,7 +25634,7 @@
     "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-retest-freddies-defenses-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Route and $10,000 reward; updated 2026-11-27."
+    "note": "Tunnel sealed; north-east water tower; automatic weapon; drones in waves, count not given."
    }
   ],
   "first_seen": "2026-11-22",
@@ -25743,7 +25816,7 @@
     "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-retest-freddies-defenses-mission-walkthrough/",
     "stance": "contradicts",
     "access": "read",
-    "note": "Gives $10,000."
+    "note": "Gives $10,000; no $5,000 anywhere on the page."
    }
   ],
   "first_seen": "2026-12-07",
@@ -25909,7 +25982,7 @@
     "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/",
     "stance": "supports",
     "access": "read",
-    "note": "Hub: 24 strands, 69 entries by chapter; which count for the trophy; missable tags."
+    "note": "Hub: files the retest under Any Chapter and counts it for the trophy."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/",
@@ -27586,7 +27659,7 @@
  {
   "id": "story-structure.ch1-shirley-cutoff-moment",
   "text": "Shirley's two favours close for good the moment Tourist Trap starts, so finish both before you begin it.",
-  "detail": "games.gg puts it more loosely: lost once Chapter 1 ends. Neither favour counts for a trophy or the 100% checklist (PowerPyx).",
+  "detail": "FinalBoss calls both favours Chapter 1 only and says to finish them before Tourist Trap. PowerPyx says neither is needed for any trophy or for completion. Its scooter page words the cutoff once as starting Tourist Trap and once as entering Chapter 2.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -27648,7 +27721,7 @@
  },
  {
   "id": "story-structure.ch1-shirley-rum-start",
-  "text": "Shirley first calls Jason on the way to Pipework in Chapter 1; buy her rum at Three Sheets Liquor, south of her place in Key Lento.",
+  "text": "Shirley first calls Jason over on his way to Pipework in Chapter 1; her rum comes from Three Sheets Liquor, which the map marks to the south once you take the errand.",
   "detail": null,
   "kind": "fact",
   "status": "reported",
@@ -27689,7 +27762,7 @@
     "url": "https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Call on the way to Pipework; Three Sheets Liquor; Focus; closes when Tourist Trap starts."
+    "note": "Call on the way to Pipework; Three Sheets Liquor, marked to the south; Focus; closes when Tourist Trap starts."
    },
    {
     "url": "https://finalboss.io/gta-6-strangers-and-freaks",
@@ -27706,7 +27779,7 @@
  },
  {
   "id": "story-structure.ch1-shirley-scooter",
-  "text": "About a day after the rum errand Shirley asks for her neighbour's scooter, parked at a house behind hers across the water; it pays nothing.",
+  "text": "About a day after the rum errand Shirley calls you over again, now for the scooter of the neighbour whose house sits over the water behind hers; the favour pays nothing.",
   "detail": null,
   "kind": "fact",
   "status": "reported",
@@ -27869,7 +27942,7 @@
     "url": "https://www.keengamer.com/articles/guides/gta-6-manhunt-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Two ways in; $15,000 bag plus $15,000 by BuckMe; death costs money."
+    "note": "Two ways in; $15,000 bag plus $15,000 by BuckMe; dying may cost some money."
    }
   ],
   "first_seen": "2026-11-30",
@@ -27931,7 +28004,7 @@
     "url": "https://www.keengamer.com/articles/guides/gta-6-manhunt-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Two ways in; $15,000 bag plus $15,000 by BuckMe; death costs money."
+    "note": "Two ways in; $15,000 bag plus $15,000 by BuckMe; dying may cost some money."
    }
   ],
   "first_seen": "2026-11-30",
@@ -28002,7 +28075,7 @@
  },
  {
   "id": "story-structure.hyde-island-total-15000",
-  "text": "The Hyde Island mission pays about $15,000 in all, the cash in the boathouse bag.",
+  "text": "The Hyde Island mission pays about $15,000 in all: VGC lists that as its cash reward, received at the boathouse at the end.",
   "detail": null,
   "kind": "fact",
   "status": "disputed",
@@ -28062,7 +28135,7 @@
  },
  {
   "id": "story-structure.hyde-island-total-30000",
-  "text": "The Hyde Island mission pays $30,000 in all: $15,000 in the bag and another $15,000 through BuckMe.",
+  "text": "KeenGamer says the Hyde Island mission can pay $30,000 in all: $15,000 in the bag and another $15,000 through BuckMe.",
   "detail": null,
   "kind": "fact",
   "status": "disputed",
@@ -28186,8 +28259,8 @@
  },
  {
   "id": "story-structure.hyde-island-retry-after-failing",
-  "text": "Dying on Hyde Island costs some cash and puts you back on the mainland; sail back to try again.",
-  "detail": null,
+  "text": "Dying on Hyde Island sends you back to the mainland, and KeenGamer warns some cash may go with it; to try again, travel back to the island and start over.",
+  "detail": "KeenGamer suggests a manual save before setting out. VGC says only that you end up back in Vice City and have to return.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 2,
@@ -28230,7 +28303,7 @@
     "url": "https://www.keengamer.com/articles/guides/gta-6-manhunt-mission-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Two ways in; $15,000 bag plus $15,000 by BuckMe; death costs money."
+    "note": "Two ways in; $15,000 bag plus $15,000 by BuckMe; dying may cost some money."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-manhunt-mission-how-to-find-hyde-island-and-kill-the-hunter/",
@@ -30700,7 +30773,7 @@
     "note": "Jason throughout the strand."
    }
   ],
-  "first_seen": "2026-12-07",
+  "first_seen": "2026-12-01",
   "last_checked": "2026-12-07",
   "version": null,
   "dispute": "dispute.ch3-salton-first-race-protagonist",
@@ -31472,9 +31545,9 @@
  {
   "id": "story-structure.ch3-mud-club-last-job-pay",
   "text": "Billy's last job pays $10,000 and earns a bronze trophy of its own; it does not count for Strangers & Freaks.",
-  "detail": null,
+  "detail": "The $10,000 is on PowerPyx and GAMES.GG. The trophy is on PowerPyx, Push Square and TheGamer; the Strangers & Freaks point on PowerPyx and GAMES.GG.",
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 3,
   "chapter_to": null,
@@ -31541,7 +31614,7 @@
  {
   "id": "story-structure.ch3-mud-club-last-job-trophy",
   "text": "Billy's last job earns The Lone Rider, a hidden bronze trophy.",
-  "detail": null,
+  "detail": "Push Square's trophy guide marks it hidden; PowerPyx gives it as bronze without saying so.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 2,
@@ -32253,16 +32326,23 @@
     "url": "https://gamerant.com/gta-6-all-strangers-freaks-missions-locations/",
     "stance": "contradicts",
     "access": "read",
-    "note": "Files the four under Chapter 1."
+    "note": "Puts the protest missions in strands open from Chapter 1; does not use the name Dodos Rising."
    },
    {
     "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
     "stance": "contradicts",
     "access": "read",
     "note": "Files the strand under Chapter 3."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Lists all four Dodos Rising missions under Any Chapter."
    }
   ],
-  "first_seen": "2026-11-25",
+  "first_seen": "2026-11-18",
   "last_checked": "2026-12-07",
   "version": null,
   "dispute": "dispute.activist-strand-earliest-chapter",
@@ -32372,7 +32452,7 @@
     "url": "https://gamerant.com/gta-6-all-strangers-freaks-missions-locations/",
     "stance": "contradicts",
     "access": "read",
-    "note": "Files it under Chapter 1."
+    "note": "Puts the protest missions in strands open from Chapter 1; does not use the name Dodos Rising."
    }
   ],
   "first_seen": "2026-11-23",
@@ -32777,7 +32857,7 @@
     "url": "https://www.theclick.gg/?p=134441",
     "stance": "supports",
     "access": "read",
-    "note": "Switch to Lucia for this one; valve order; the rupture is scripted."
+    "note": "Head to Watson Bay as Lucia; valve order; the rupture is scripted."
    },
    {
     "url": "https://gamerant.com/gta-6-all-correct-valves-pipes-twin-flames-mission/",
@@ -32843,7 +32923,7 @@
     "url": "https://www.theclick.gg/?p=134441",
     "stance": "contradicts",
     "access": "read",
-    "note": "Switch to Lucia for it."
+    "note": "Has you go to Watson Bay as Lucia."
    }
   ],
   "first_seen": "2026-11-25",
@@ -32854,8 +32934,8 @@
  },
  {
   "id": "story-structure.watson-bay-valve-order",
-  "text": "Fracking site valves: first the lone valve at the end of the black pipe with the red stripe, then follow the lower pink pipe to the second valve from the left in the row of four. The blow-out after is scripted.",
-  "detail": "The pipes cross: trace the colours rather than the nearest valve (The Click).\nDo not go back and undo the valves after the rupture.",
+  "text": "The fracking site wants two valves: first the single one where the red-striped black pipe ends, then the one fed by the lower of the two pink pipes, second from the left among four. The blow-out that follows is scripted.",
+  "detail": "The pipes cross, so trace the colours rather than turning the nearest valve; and do not go back to undo the valves after the rupture (both The Click).",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 1,
@@ -32897,13 +32977,13 @@
     "url": "https://gamerant.com/gta-6-all-correct-valves-pipes-twin-flames-mission/",
     "stance": "supports",
     "access": "read",
-    "note": "Valve order; played as Jason; a Chapter 2 mission."
+    "note": "Same two valves; implies Jason and places it after Chapter 2 begins."
    },
    {
     "url": "https://www.theclick.gg/?p=134441",
     "stance": "supports",
     "access": "read",
-    "note": "Switch to Lucia for this one; valve order; the rupture is scripted."
+    "note": "Valve order; pipes cross; the rupture comes anyway; do not go back to the wheels."
    }
   ],
   "first_seen": "2026-11-25",
@@ -33020,8 +33100,8 @@
  },
  {
   "id": "story-structure.ch3-yasmani-tip-order",
-  "text": "Yasmani's Chapter 3 tips come in this order: Jewelry Jobs, ATM Jobs, Payday Loan Jobs, Steal the Gold Blammer; Bank Jobs and the security-van jobs follow in Chapter 4. None counts for Strangers & Freaks.",
-  "detail": null,
+  "text": "PowerPyx orders Yasmani's jobs: Jewelry, ATM, Payday Loan, Steal the Gold Blammer, Bank, then the security-van jobs. It places only the Jewelry Jobs in Chapter 3 and the van job in Chapter 4, and counts none for Strangers & Freaks.",
+  "detail": "Game Rant lists the same jobs in the same order under the jobs open from Chapter 3 on, with the van jobs as one entry, and says only of the Jewelry Jobs that they do not count for the trophy. PowerPyx marks the ATM, Gold Blammer and Bank jobs as skippable.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -33043,7 +33123,6 @@
    "does yasmani count for the trophy",
    "order of yasmani heists",
    "which robbery job comes next",
-   "when do bank jobs unlock",
    "security van robbery chapter",
    "gold blammer tip",
    "robbery tips list chapter 3",
@@ -33064,7 +33143,7 @@
     "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Lists the strand in this order; marks ATM, necklace and bank jobs as skippable."
+    "note": "Lists Yasmani's jobs in order; marks the ATM, Gold Blammer and Bank jobs skippable; only the Jewelry Jobs in its Chapter 3 list, the café wait in Chapter 4."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
@@ -33076,7 +33155,7 @@
     "url": "https://gamerant.com/gta-6-all-strangers-freaks-missions-locations/",
     "stance": "mentions",
     "access": "read",
-    "note": "Flags only the Jewelry Jobs as not counting."
+    "note": "Same jobs, same order, under Chapter 3 onward; flags only the Jewelry Jobs as not counting."
    }
   ],
   "first_seen": "2026-11-18",
@@ -33087,8 +33166,8 @@
  },
  {
   "id": "story-structure.ch3-rockridge-necklace-tip",
-  "text": "After at least one Payday Loans job for Yasmani, ask him for another tip: a gold necklace in one of four Rockridge stores. Take it from its locked case and sell it to him for $15,000.",
-  "detail": "PowerPyx names the store that had it. xboxplay says the store changes on reload and the map shows which one.\nThe store with it has armed staff and a back office.",
+  "text": "After at least one Payday Loans job, asking Yasmani for another tip may bring up a gold necklace in one of four Rockridge stores; take it from where it is locked up and sell it to him for $15,000.",
+  "detail": "PowerPyx found it at Vice City Gun & Pawn, in a locked box in the back room past the store's security. xboxplay says the store is drawn at random, can change on reload, and the map shows which one; of the four, it gives armed staff only to Gun & Pawn.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -33132,7 +33211,7 @@
     "url": "https://xboxplay.games/gta-6/gta-6-how-to-steal-the-gold-blammer-location-guide-77673",
     "stance": "supports",
     "access": "read",
-    "note": "The store holding the necklace changes on reload; $15,000."
+    "note": "Store drawn at random from four, may change on reload, shown on the map; sells to Yasmani for $15,000."
    }
   ],
   "first_seen": "2026-11-27",
@@ -33143,8 +33222,8 @@
  },
  {
   "id": "story-structure.ch4-yasmani-skippable-tips",
-  "text": "Yasmani's necklace and bank tips can be skipped: once the Chapter 4 cafe van job is done he may go straight to security-van tips, and nothing is locked.",
-  "detail": "PowerPyx advises taking his tips early.",
+  "text": "Yasmani's necklace and bank tips can be missed at no cost: finish the Chapter 4 job That's Where the Money Is first and he may skip straight to his last one, Tail the Security Van.",
+  "detail": "PowerPyx says the skip locks nothing for completion or progress, and advises doing his robbery tips at the first chance, which usually brings these extra jobs.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -33531,9 +33610,9 @@
   "sources": [
    {
     "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
-    "note": "Dunk's tips follow Slam Dunk."
+    "note": "Backs only the timing: Dunk's tips follow Slam Dunk. Names no stash places."
    },
    {
     "url": "https://www.theclick.gg/?p=121544",
@@ -33556,7 +33635,7 @@
  },
  {
   "id": "story-structure.ch2-gellhorn-stash-selling",
-  "text": "Dunk's tips pay nothing directly: sell what you take to Dunk, using the stash-bag prompt at the old car by his trailer, not the door. His rates for drugs are low.",
+  "text": "Dunk's tips lead to robberies, not payouts: sell the take to him with the Sell Stash Bag prompt at the old car beside his trailer, whether or not he is outside. Red Bull rates his prices for drugs and jewellery as low.",
   "detail": null,
   "kind": "fact",
   "status": "confirmed",
@@ -33592,19 +33671,19 @@
     "url": "https://www.theclick.gg/?p=121544",
     "stance": "supports",
     "access": "read",
-    "note": "Three tips after Slam Dunk; the third after the first two; sell at the old car."
+    "note": "Three tips after Slam Dunk, the third after the first two; sell at the old car beside the trailer, Dunk need not be outside."
    },
    {
     "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
     "stance": "supports",
     "access": "read",
-    "note": "Every fence: where, what they buy, when they open."
+    "note": "Dunk's drop box is his car's trunk; narcotics and jewellery rated low, marked bills very low."
    },
    {
     "url": "https://gamerant.com/gta-6-all-contacts/",
     "stance": "supports",
     "access": "read",
-    "note": "Dunk is a low-paying fence."
+    "note": "Dunk is a fence in Port Gellhorn with robbery-tip side jobs; no prices given."
    }
   ],
   "first_seen": "2026-11-24",
@@ -33615,7 +33694,7 @@
  },
  {
   "id": "story-structure.ch2-gellhorn-stash-way-in",
-  "text": "At both trailer parks, come in from behind the homes across the rough ground; the pill stash can be taken without clearing the park. Each robbery completes only once you leave the area.",
+  "text": "Reach both trailer-park stashes from the back of the park, not the main lane (at Lost Vista, over the muddy ground); the pills can be taken without clearing the park, and a robbery completes only when you leave the area.",
   "detail": null,
   "kind": "tip",
   "status": "anecdotal",
@@ -33674,7 +33753,7 @@
  },
  {
   "id": "story-structure.ch2-gellhorn-gas-station-tip-missing",
-  "text": "If Dunk's gas-station tip never appears, sell both trailer-park stashes at his trailer and check the map again.",
+  "text": "If Dunk's gas-station tip does not appear, GTA BOOM suggests dropping off both trailer-park stashes at his trailer, then checking the map again.",
   "detail": null,
   "kind": "bug",
   "status": "anecdotal",
@@ -33999,7 +34078,7 @@
     "url": "https://www.keengamer.com/articles/guides/gta-6-all-randys-wish-list-car-locations-and-rewards/",
     "stance": "supports",
     "access": "read",
-    "note": "Per-car pay; the follow-up jobs in order; Randy's line does not count for Strangers & Freaks."
+    "note": "Delivery Day after the Wish List, Mamba and Thrax; both protagonists; Balsero showroom; $25,000; per-car pay."
    },
    {
     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -34017,7 +34096,7 @@
  {
   "id": "story-structure.ch4-balsero-export-convoy-trophy",
   "text": "Randy's export job earns Supply & Demand, a bronze trophy.",
-  "detail": null,
+  "detail": "PowerPyx and Push Square's trophy guide give it as bronze; Push Square also marks it hidden.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -34058,13 +34137,19 @@
     "url": "https://www.keengamer.com/articles/guides/gta-6-all-randys-wish-list-car-locations-and-rewards/",
     "stance": "supports",
     "access": "read",
-    "note": "Per-car pay; the follow-up jobs in order; Randy's line does not count for Strangers & Freaks."
+    "note": "Delivery Day unlocks Supply & Demand; gives no grade."
    },
    {
     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
     "stance": "supports",
     "access": "read",
-    "note": "The follow-up jobs; both protagonists for the convoy."
+    "note": "Delivery Day needs both protagonists; $25,000 and the Supply & Demand trophy."
+   },
+   {
+    "url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+    "stance": "supports",
+    "access": "read",
+    "note": "Supply & Demand: bronze, hidden, for Randy's final mission."
    }
   ],
   "first_seen": "2026-11-18",
@@ -34381,10 +34466,10 @@
  },
  {
   "id": "story-structure.ch4-delivery-red-circles",
-  "text": "On Pete's runs keep out of the big red circles on the map: they bring a wanted level and cost time. Plan a route that ends near the hangar.",
+  "text": "On Pete's delivery runs keep out of the big red circles on the map, which bring a wanted level and waste time; GameRant adds that Pete keeps $3,000 if the plane is not returned to the hangar.",
   "detail": null,
   "kind": "tip",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 1,
   "chapter_from": 4,
   "chapter_to": null,
@@ -34421,19 +34506,25 @@
     "url": "https://www.powerpyx.com/gta-6-the-last-mile-backseat-pilot-deliver-packages-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Pete texts about half a day later; seven drops in two in-game hours; $20,000."
+    "note": "Big red circles bring a wanted level and waste time; fly back to the hangar after the drops."
    },
    {
     "url": "https://gamerant.com/gta-6-backseat-pilot-best-route-grand-theft-auto-6/",
     "stance": "supports",
     "access": "read",
-    "note": "Plan a route ending near the hangar; $3,000 off if the plane is not returned; landing-gear bug."
+    "note": "A planned loop of the drops; $3,000 off if the plane is not back at the hangar; landing gear may not drop. No red circles."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "Two runs offered together in either order, then a last run; deadlines 20:00, 14:00 and 08:00."
+    "note": "Red circles on the Avery Allen run bring a wanted level."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-petes-deliveries-missions-time-limits-rewards/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Avoid the large red circles: a wanted level and lost time."
    }
   ],
   "first_seen": "2026-11-18",
@@ -34445,7 +34536,7 @@
  {
   "id": "story-structure.ch4-two-delivery-runs-either-order",
   "text": "After the seaplane run Pete offers two runs at once, to do in either order: a Mariana County field pickup with a gunfight (deadline 20:00) and a Kelly County water pickup (deadline 14:00), $20,000 each.",
-  "detail": "Missing a deadline forfeits that run's pay; the deadlines are fixed clock times, so start early in the day.\nAt the field you do not need to win the gunfight: take the bag and leave.",
+  "detail": "Each run pays only if all seven packages are delivered by its deadline; GAMES.GG says each deadline allows about two in-game hours.\nAt the field you do not need to win the gunfight: take the bag and go.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -34467,7 +34558,6 @@
    "pete's deadlines",
    "do i have to win the gunfight",
    "missed deadline lost pay",
-   "start early in the day pete",
    "field pickup gunfight",
    "water pickup kelly county",
    "how much do pete's runs pay",
@@ -34492,13 +34582,13 @@
     "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-petes-deliveries-missions-time-limits-rewards/",
     "stance": "supports",
     "access": "read",
-    "note": "The three delivery runs; $20,000 each; deadlines."
+    "note": "Two runs at once, either order; 20:00 and 14:00, $20,000 each; no need to win the field fight; about two in-game hours per deadline."
    },
    {
     "url": "https://finalboss.io/gta-6-pilot-pete-the-last-mile",
     "stance": "supports",
     "access": "read",
-    "note": "All five Pete missions; Jason only; counts once all five are done."
+    "note": "Five-job chain; the two supplier runs open together after Backseat Pilot; 20:00 and 14:00; $20,000 each."
    }
   ],
   "first_seen": "2026-11-18",
@@ -35087,10 +35177,10 @@
  },
  {
   "id": "story-structure.ch3-dacitycoin-worthless-after-jump",
-  "text": "KeenGamer values DacityCoin still held after the launch party's final jump at $0 and warns not to expect it back after the strand; VGC expects it worthless by the mission's end.",
-  "detail": null,
+  "text": "DacityCoin still held after the launch party's final jump is worthless: KeenGamer lists it at $0 and says it does not recover after the strand, and VGC says it is worthless by the mission's end.",
+  "detail": "VGC bases this on reading the coin as a rug pull rather than on a step it shows. KeenGamer's best sale is just before the final stunt at $5.05 a coin ($25,250 for 5,000); VGC sells in the lift for $22,350.",
   "kind": "warning",
-  "status": "reported",
+  "status": "confirmed",
   "spoiler": 2,
   "chapter_from": 3,
   "chapter_to": null,
@@ -35614,7 +35704,7 @@
  },
  {
   "id": "story-structure.crosstown-standoff-hideout",
-  "text": "Finishing the fox-costume job opens the group's hideout, a mansion in northern Starfish Island, where you can take weapons, ammo and body armour.",
+  "text": "Finishing the fox-costume job opens the group's hideout, where you can take weapons, ammo and body armour. Beebom places it in a mansion in northern Starfish Island.",
   "detail": null,
   "kind": "fact",
   "status": "confirmed",
@@ -35889,7 +35979,7 @@
     "url": "https://www.videogameschronicle.com/guide/gta-6-secret-mission-in-capri-how-to-find-and-complete-the-hidden-mission/",
     "stance": "contradicts",
     "access": "read",
-    "note": "Says moving fast saves her."
+    "note": "Says you must be quick to save the living statue."
    }
   ],
   "first_seen": "2026-11-26",
@@ -35958,7 +36048,7 @@
  {
   "id": "story-structure.ch3-la-perle-lab-strand-tips",
   "text": "Search summaries of GTABase describe Tyrone's robbery tips after the gift: leads on narcotics to steal around Vice City, shown under Robberies on the map.",
-  "detail": "KeenGamer says finishing Tyrone's chain opens more chances to steal drugs around Vice City. One player reports a second call after the gift, after which Tyrone's buying rate rose from High to Highest.",
+  "detail": "KeenGamer's Kitty Litter guide says that once Tyrone's lab chain is done, more drug thefts open up across the city. One player reports a second call after the gift, after which Tyrone's buying rate rose from High to Highest.",
   "kind": "fact",
   "status": "lead",
   "spoiler": 2,
@@ -36001,9 +36091,16 @@
     "access": "relay",
     "basis": "testimony",
     "note": "First-hand: Tyrone called again after the gift; nothing on robbery tips."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-all-20-kitty-litter-lab-locations-and-how-to-destroy-them/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Finishing the lab chain: gold W-10, better narcotics prices, more drug thefts."
    }
   ],
-  "first_seen": "2026-12-07",
+  "first_seen": "2026-12-01",
   "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
@@ -36122,8 +36219,8 @@
  },
  {
   "id": "story-structure.ch1-rusty-anchor-cellmate-who",
-  "text": "Kat is Lucia's former cellmate and Mattia's partner. She is first met at the Rusty Anchor in Key Lento on the night of Lucia's release, in Coming Home.",
-  "detail": "The cast lists give her full name as Katerina Rosselli.",
+  "text": "Kat is Lucia's former cellmate and Mattia's girlfriend. PowerPyx places her first appearance in Coming Home: she and Mattia join Lucia and Jason at the Rusty Anchor on the night of Lucia's release.",
+  "detail": "Both cast lists name a Katerina Rosselli and no Kat; reading Katerina Rosselli as Kat is ours.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -36147,8 +36244,7 @@
    "who is mattia with",
    "kat character bio",
    "where do we first see kat",
-   "kat full name",
-   "friend at the bar in key lento"
+   "kat full name"
   ],
   "entities": [
    "character:ch1-rusty-anchor-cellmate",
@@ -36169,13 +36265,13 @@
     "url": "https://screenrant.com/gta-6-cast-voice-actors/",
     "stance": "mentions",
     "access": "read",
-    "note": "Gives her full name, Katerina Rosselli."
+    "note": "Lists Katerina Rosselli; no Kat."
    },
    {
     "url": "https://beebom.com/gta-6-voice-actors-cast/",
     "stance": "mentions",
     "access": "read",
-    "note": "Gives her full name, Katerina Rosselli."
+    "note": "Lists Katerina Rosselli; never uses Kat."
    }
   ],
   "first_seen": "2026-11-21",
@@ -36186,8 +36282,8 @@
  },
  {
   "id": "story-structure.ch1-mattia-who",
-  "text": "Mattia Tauro is a well-connected Italian, Kat's partner, who draws Jason into his business: they meet over pool at the Rusty Anchor in Coming Home, and he gives Day Release and Tourist Trap.",
-  "detail": "He also sends Jason to fetch bags from a locker at the Daycare Center and from the Community Center. PowerPyx once gives the surname as Turro; the cast lists give Tauro.",
+  "text": "Mattia Tauro is a well-connected Italian and Kat's partner: he and Jason first meet over pool at the Rusty Anchor in Coming Home, and he gives Day Release and Tourist Trap.",
+  "detail": "PowerPyx has Jason fetch a bag for him from a locker at the Daycare Center, and elsewhere speaks of the bag from the Community Center; it is not clear whether these are one errand or two. The page once gives the surname as Turro; its title and both cast lists give Tauro.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -36229,7 +36325,7 @@
     "url": "https://www.powerpyx.com/gta-6-mattia-tauro-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Italian, powerful and connected, Kat's boyfriend; pool at the Rusty Anchor in Coming Home; one bag errand placed in two buildings."
    },
    {
     "url": "https://screenrant.com/gta-6-cast-voice-actors/",
@@ -36353,7 +36449,7 @@
  {
   "id": "story-structure.ch1-pipework-tenant",
   "text": "In Pipework, Mandy is the tenant whose rent Jason collects for Brian; after he fixes her sink she hands him a box of cigars.",
-  "detail": null,
+  "detail": "Pages differ on what Jason gets: PowerPyx's Pipework walkthrough lists a Macizo Cigar picked up from the floor after Mandy throws it, and VGC's Pipework page says she pays him money.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -36390,7 +36486,19 @@
     "url": "https://www.powerpyx.com/gta-6-mandy-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Jason collects her rent for Brian and fixes her sink; she pays him with a box of cigars."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Calls her one of Brian's tenants; reward a Macizo Cigar picked up from the floor."
+   },
+   {
+    "url": "https://www.videogameschronicle.com/guide/gta-6-pipework-mission-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Jason fixes the sink, then collects money from Mandy."
    }
   ],
   "first_seen": "2026-11-21",
@@ -36401,7 +36509,7 @@
  },
  {
   "id": "story-structure.ch1-tourist-trap-officer",
-  "text": "Galecki is the police officer who questions you early in Tourist Trap.",
+  "text": "Galecki is the police officer whose interrogation you sit through in Tourist Trap.",
   "detail": "The cast lists call him Sergeant Pete Galeki; PowerPyx spells the surname Galecki.",
   "kind": "fact",
   "status": "reported",
@@ -36681,7 +36789,7 @@
  {
   "id": "story-structure.ch2-girls-trip-people",
   "text": "In Girl's Trip, Vicki takes Lucia to Dunk, Port Gellhorn's pill dealer; Zach is the man seen lurking around the Starlet Motel, watching guests.",
-  "detail": "Vicki also sells Lucia over-the-counter pills passed off as painkillers for $50.",
+  "detail": "Vicki also tries to pass ordinary pharmacy pills off to Lucia as painkillers, for $50.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -36742,7 +36850,7 @@
  },
  {
   "id": "story-structure.ch2-afternoon-delight-people",
-  "text": "In Afternoon Delight the club's male dancers Mario and Lucky perform on ladies' night, and Martin guards the back office.",
+  "text": "In Afternoon Delight, Mario and Lucky are male strippers at the club's ladies' night, and Martin is its security man, met in the back office only if Jason agrees to help the strippers.",
   "detail": null,
   "kind": "fact",
   "status": "reported",
@@ -36779,19 +36887,19 @@
     "url": "https://www.powerpyx.com/gta-6-mario-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Lead male stripper at ladies' night in Afternoon Delight."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-lucky-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Male stripper; on stage with Mario if Jason agrees to help."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-martin-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Strip-club security; met in the back office only if Jason helps."
    }
   ],
   "first_seen": "2026-11-21",
@@ -36803,7 +36911,7 @@
  {
   "id": "story-structure.ch2-port-gellhorn-pill-dealer-who",
   "text": "Dunk Porter is Port Gellhorn's pill dealer and a friend of Vicki's. He fences stolen goods from Slam Dunk on and later gives robbery tips.",
-  "detail": "PowerPyx places him at a car wash in Port Gellhorn; his surname comes from the Contacts list. This almanac's fence entry calls his spot Dunk's Trailer.",
+  "detail": "PowerPyx says he sells pills out of a car wash but does not say where the car wash is; his surname comes from the Contacts list. This almanac's fence entry calls his spot Dunk's Trailer.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -36841,7 +36949,7 @@
     "url": "https://www.powerpyx.com/gta-6-dunk-porter-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Pill dealer selling out of a car wash (place not given); Vicki's friend; a fence after Slam Dunk; robbery tips; surname from Contacts."
    }
   ],
   "first_seen": "2026-11-21",
@@ -36852,7 +36960,7 @@
  },
  {
   "id": "story-structure.ch2-slam-dunk-doctor",
-  "text": "Dr. Bill, a retired crooked doctor who used to supply Dunk with painkillers, is the man confronted at a convenience store in Slam Dunk; he owns a small dog, Peaches.",
+  "text": "Dr. Bill, a retired crooked doctor who once sold prescription pills illegally through Dunk, is the man confronted at a convenience store in Slam Dunk; he owns a small dog, Peaches.",
   "detail": "The Kolt & Associates bosses named in the mission are Declan and Guy. Screen Rant's cast list gives J. Anthony Crane as Dr. Bill.",
   "kind": "fact",
   "status": "reported",
@@ -36907,7 +37015,7 @@
  },
  {
   "id": "story-structure.ch2-mud-club-riders",
-  "text": "Billy's Thrillbillies crew includes Brittney and Ricky, met in the first Thrillbillies job, and Ian, Billy's partner in Twist Wrist, Smash, Grab.",
+  "text": "Billy's Thrillbillies biker crew includes Brittney and Ricky, first met in the optional Thrillbillies mission, and Ian, who rides with Billy on the job in Twist Wrist, Smash, Grab.",
   "detail": null,
   "kind": "fact",
   "status": "reported",
@@ -36945,19 +37053,19 @@
     "url": "https://www.powerpyx.com/gta-6-brittney-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Thrillbilly biker; first met in the optional Thrillbillies mission, Chapter 2."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-ricardo-ricky-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Thrillbilly biker; first met in Thrillbillies (Check Out the Mud Club), Chapter 2."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-ian-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "In Billy's biker gang; first met in Twist Wrist, Smash, Grab."
    }
   ],
   "first_seen": "2026-11-21",
@@ -37132,6 +37240,12 @@
     "stance": "supports",
     "access": "read",
     "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-viper-character/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Places M7 in Hamlet and Terro at its head."
    }
   ],
   "first_seen": "2026-11-21",
@@ -37142,7 +37256,7 @@
  },
  {
   "id": "story-structure.ch3-hamlet-m7-member-who",
-  "text": "Viper is a leading member of M7 who lives near the Hamlet house Lucia and Mia are fixing up; she appears in both of Mia's Chapter 3 missions.",
+  "text": "Viper, one of M7's main members in Hamlet, is first met in the backyard of the house Lucia and Mia are fixing up, and appears in both of Mia's Chapter 3 missions.",
   "detail": null,
   "kind": "fact",
   "status": "reported",
@@ -37163,10 +37277,8 @@
    "m7 member",
    "mia's missions characters",
    "who is the m7 woman",
-   "neighbour in hamlet",
    "viper character",
    "lucia and mia fixing house",
-   "who lives near the hamlet house",
    "viper gang leader",
    "mia missions viper"
   ],
@@ -37199,7 +37311,7 @@
  },
  {
   "id": "story-structure.ch3-lorena-who",
-  "text": "Lorena Caminos is Lucia's aunt, reached only by phone and in cutscenes; Lucia can send her two optional $5,000 BuckMe transfers in Chapter 3.",
+  "text": "Lorena Caminos is Lucia's aunt, met only by phone and in cutscenes; in Chapter 3 Lucia sends her two $5,000 BuckMe transfers, both optional on PowerPyx's character page, the second mandatory on its walkthrough.",
   "detail": null,
   "kind": "fact",
   "status": "reported",
@@ -37238,10 +37350,16 @@
     "url": "https://www.powerpyx.com/gta-6-lorena-caminos-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Lucia's aunt, seen only in cutscenes and by phone; calls both Chapter 3 transfers optional."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "note": "The second $5,000 BuckMe transfer, in Chapter 3; calls it a mandatory main mission."
    }
   ],
-  "first_seen": "2026-11-21",
+  "first_seen": "2026-11-18",
   "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
@@ -37299,7 +37417,7 @@
  },
  {
   "id": "story-structure.ch3-top-billing-people",
-  "text": "Backstage in Top Billing: DWNPLY, the Dimez's rival, with his manager Bush; Pooch filming; Levi; Jackie, who keeps Lucia from Roxy's door; and Kamal, inside with Roxy.",
+  "text": "In Top Billing, per PowerPyx: backstage, the Dimez's rival DWNPLY, his manager Bush, Pooch filming and Levi; at the party, Jackie turning Lucia away from Roxy's door, and Kamal in the room with Roxy.",
   "detail": "The cast lists spell Jackie as Jacki.",
   "kind": "fact",
   "status": "reported",
@@ -37368,6 +37486,18 @@
     "stance": "supports",
     "access": "read",
     "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+   },
+   {
+    "url": "https://screenrant.com/gta-6-cast-voice-actors/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Lists Jacki."
+   },
+   {
+    "url": "https://beebom.com/gta-6-voice-actors-cast/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Lists Jacki."
    }
   ],
   "first_seen": "2026-11-21",
@@ -37562,7 +37692,7 @@
  {
   "id": "story-structure.ch3-vape-shop-contact-who",
   "text": "Nico, in your phone as Vape & Smoke Shop, is put in touch by Yasmani; for a fee he collects stolen goods from your garages, paying less than selling them yourself.",
-  "detail": "When he first texts is an open question: PowerPyx and KeenGamer say after Yasmani's three jewelry jobs; other guides give other points.",
+  "detail": "PowerPyx says Yasmani passes him your number once the three Chapter 3 jewelry jobs are done; it gives no closer time for his first text.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -37600,7 +37730,7 @@
     "url": "https://www.powerpyx.com/gta-6-nico-vape-smoke-shop-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Yasmani passes him your number after the three jewelry jobs; garage pickups cost a fee and pay less."
    }
   ],
   "first_seen": "2026-11-21",
@@ -37844,7 +37974,7 @@
  {
   "id": "story-structure.ch3-villa-film-producer-who",
   "text": "Gil Reynolds founded the adult-film company Booty Bang. Safe Word takes you to his villa, where his Booty Bang-branded Kalinga .50 can be taken from his safe.",
-  "detail": "PowerPyx notes the surname Reynolds appears only in the pistol's description.",
+  "detail": "PowerPyx says the pistol's description is where the surname Reynolds first comes up.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -37893,7 +38023,7 @@
  {
   "id": "story-structure.ch3-polilla-negra-hideout-boss-who",
   "text": "Monty, also called Monterossa, is the man in charge at the La Polilla Negra hideout Lucia and Andrea go to; he is first met in First Impressions in Chapter 3.",
-  "detail": "His unique pistol, Monty's 1922, is printed Monty's 1992 Pistol in PowerPyx's walkthrough of The Missing Link.",
+  "detail": "PowerPyx's character page names his unique pistol Monty's 1922 Pistol.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -37933,7 +38063,7 @@
     "url": "https://www.powerpyx.com/gta-6-monty-monterossa-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Leader of the hideout Lucia and Andrea visit; first met in First Impressions, Chapter 3; his pistol is Monty's 1922 Pistol."
    }
   ],
   "first_seen": "2026-11-21",
@@ -37944,7 +38074,7 @@
  },
  {
   "id": "story-structure.ch3-street-race-organiser-who",
-  "text": "Santiago organises the street-race meets. After the first race in Join a Street Race he texts invitations to later races, and coming back lets you take on Yago.",
+  "text": "Santiago organises the street-race meets. After the first race, in Join a Street Race, he texts you an invitation to the next one, and returning to his races lets you take on Yago.",
   "detail": null,
   "kind": "fact",
   "status": "reported",
@@ -37982,7 +38112,7 @@
     "url": "https://www.powerpyx.com/gta-6-santiago-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Race organiser; first met in Join a Street Race; texts the next invitation; Race Against Yago."
    }
   ],
   "first_seen": "2026-11-21",
@@ -37993,8 +38123,8 @@
  },
  {
   "id": "story-structure.ch3-street-racing-crew-member-who",
-  "text": "Manuel races with the Hit 'n' Run VC crew and deals for the Guardia Brothers. A group-chat invite brings Jason to the first street race, and Manuel can be raced against.",
-  "detail": "He is met in person in Brother to Brother, Yago's last mission, as the contact for Yago's deal.",
+  "text": "Manuel races with the Hit 'n' Run VC crew and deals for the Guardia Brothers; a group-chat invitation brings you to a race with that crew, and Manuel is one of the racers you can face.",
+  "detail": "He is met in person in Brother to Brother, one of Yago's missions, as the contact for Yago's deal.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -38035,7 +38165,7 @@
     "url": "https://www.powerpyx.com/gta-6-manuel-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Hit 'n' Run VC racer and Guardia Brothers dealer; a group-chat race invite; met in person in Brother to Brother."
    }
   ],
   "first_seen": "2026-11-21",
@@ -38615,7 +38745,7 @@
  },
  {
   "id": "story-structure.ch4-airport-wine-authenticator",
-  "text": "Janice, a wine authenticator who travels between airports checking wine shipments held in the vaults, is met in VCIA Takedown.",
+  "text": "Janice, met in VCIA Takedown, is a wine authenticator: she moves between airports vouching for the wine consignments stored in their vaults.",
   "detail": null,
   "kind": "fact",
   "status": "reported",
@@ -38845,7 +38975,7 @@
  },
  {
   "id": "story-structure.ch4-amateur-hour-recruiter",
-  "text": "In Amateur Hour, Judd Beavan, who calls himself a recruiter, phones Lucia after her Snapmatic post about acting work and offers her a film role at Washington Beach.",
+  "text": "In Amateur Hour, Judd Beavan, whom PowerPyx calls a recruiter, phones Lucia after she posts on Snapmatic that she wants acting work, and offers her a film role at Washington Beach.",
   "detail": "The cast lists spell him Judd Beaven.",
   "kind": "fact",
   "status": "reported",
@@ -38886,6 +39016,18 @@
     "stance": "supports",
     "access": "read",
     "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+   },
+   {
+    "url": "https://screenrant.com/gta-6-cast-voice-actors/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Lists Judd Beaven."
+   },
+   {
+    "url": "https://beebom.com/gta-6-voice-actors-cast/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Lists Judd Beaven."
    }
   ],
   "first_seen": "2026-11-21",
@@ -39232,7 +39374,7 @@
  {
   "id": "story-structure.ch4-leonida-politician-who",
   "text": "Camila Fuentes is a powerful politician whom Jason and Lucia never meet in person: she is seen in footage late in Chapter 4 and on a video call in Chapter 5.",
-  "detail": "PowerPyx calls her the governor without saying of where; Screen Rant's and Beebom's cast lists and one player on a relayed thread call her a senator.",
+  "detail": "Her title is disputed: PowerPyx calls her the governor without saying of where; Beebom's and Screen Rant's cast lists call her a senator, Beebom crediting Rockstar's credits, and one player on a relayed thread does too.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 2,
@@ -39366,7 +39508,6 @@
    "disclosure forms",
    "lawyer up receptionist",
    "law firm receptionist",
-   "lawyer office front desk woman",
    "where to get disclosure forms",
    "where to collect the forms",
    "collect forms from front desk",
@@ -39384,7 +39525,7 @@
     "url": "https://www.powerpyx.com/gta-6-sandy-character/",
     "stance": "supports",
     "access": "read",
-    "note": "PowerPyx character page: who the person is, where they are first met, what they give."
+    "note": "Receptionist (a young man) at Lucretia Law Group; Jason fetches the disclosure forms from him after meeting Abe."
    }
   ],
   "first_seen": "2026-11-21",
@@ -40061,7 +40202,7 @@
  },
  {
   "id": "story-structure.whats-in-the-bag-short",
-  "text": "What's in the Bag? is a short Chapter 2 opener, mostly cutscene, played as Lucia in the Starlet Motel room. There is nothing to fail: the one step is to find and read a note.",
+  "text": "What's in the Bag? is a short Chapter 2 opener, mostly cutscene, played as Lucia in the Starlet Motel room. Its one on-screen objective is to read a note; neither guide mentions any way to fail it.",
   "detail": null,
   "action": null,
   "kind": "fact",
@@ -40118,8 +40259,8 @@
  },
  {
   "id": "story-structure.whats-in-the-bag-steps",
-  "text": "What's in the Bag? step by step: examine what is in the bag, move the statue in the room to reach the note, and read it. A hard drive turns up that you cannot use yet, as there is no computer.",
-  "detail": "Free roam as Lucia follows at once, with Take Care of Jason, Ambulance Chaser, Overnight Charges and Just Moved In nearby.",
+  "text": "What's in the Bag? step by step: look through what came out of the bag, move a small statue to find the note beneath it, and read it. A hard drive turns up that cannot be used yet, as there is no computer.",
+  "detail": "PowerPyx says finishing it opens play as Lucia in the open world and names Take Care of Jason as the next mission; its Just Moved In guide says that mission is marked straight after this one.",
   "action": null,
   "kind": "fact",
   "status": "confirmed",
@@ -40161,7 +40302,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Read the note; an object, then a hard drive, are inspected."
+    "note": "A small statue hides the note; a hard drive with no computer; next mission Take Care of Jason."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-whats-in-the-bag-walkthrough/",
@@ -40169,6 +40310,12 @@
     "access": "read",
     "basis": "assertion",
     "note": "Examine the bag's contents, move a statue, read the note; the hard drive waits for a computer."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-just-moved-in-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Just Moved In is marked as soon as What's in the Bag? ends."
    }
   ],
   "first_seen": "2026-11-18",
@@ -40180,7 +40327,7 @@
  {
   "id": "story-structure.meet-the-heders-tip",
   "text": "Meet the Heders' tricky part is the dock job: hold R2 (RT) and keep the cutter on the highlighted section, then in the chase ride close behind the truck and take the jump prompt.",
-  "detail": "Lucia drives the white van from the car park over the bridge to the dock gate. The right container is the yellow SCOOP one on top of the middle stack; the other containers do nothing.\nAfter the jump, reverse out of the back, lose the police (staying on the highway and not crashing helps) and park in the lockup to the north.",
+  "detail": "Lucia crosses the bridge to a car park, takes the white van there and drives it a short way south to the dock gate. The right container is the yellow SCOOP one on top of the middle stack; the others can be cut open for loot (PowerPyx) but do not move the mission on.\nAfter the jump, reverse the car out of the back, lose the police (PowerPyx: keep to the highway and avoid crashing) and park in the lockup to the north.",
   "action": null,
   "kind": "fact",
   "status": "confirmed",
@@ -40236,7 +40383,7 @@
  },
  {
   "id": "story-structure.ch5-m08-tip",
-  "text": "Protective Custody: Jason starts with one magazine, so drive over fallen enemies to collect their ammo; at the precinct take long guns from the armoury; to lose pursuers, cut through yards rather than fight.",
+  "text": "Protective Custody: Jason starts with one magazine, so pick up ammo by running over where enemies fall; at the precinct use the long guns found there; to shake pursuers, run across the yards rather than fight.",
   "detail": "Accepting the prompt at Abe's office runs the last two story missions back to back.",
   "action": "Make a manual save in its own slot before you accept Abe's prompt.",
   "kind": "fact",
@@ -40274,7 +40421,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Tips section."
+    "note": "Tips: one magazine; run over fallen enemies' ammo; long guns at the precinct; cross the yards; the final two missions run back to back."
    }
   ],
   "first_seen": "2026-11-22",
@@ -40422,7 +40569,7 @@
  {
   "id": "story-structure.ch4-mission-list",
   "text": "Chapter 4 has 25 story missions, and three lists agree on their order: Ocean Beach, Another Life, Company Cars, Lawyer Up, Party Hard, Heavy Lifting, Photo/Shoot, Making Gainz and onward.",
-  "detail": "In order: Ocean Beach, Another Life, Company Cars, Lawyer Up, Party Hard, Heavy Lifting, Photo/Shoot, Making Gainz, Watch It, Cash Injections, Amateur Hour, Dirty Work, Too Much Baggage, Adventures in Babysitting, Fresh Evidence, Power Play, Child's Play, Headliners, Close Surveillance, Delivery Method, Team Building, Fully Catered, VCIA Takedown, Sunset, and one more.\nPowerPyx's walkthrough also lists Pool Day, an optional It's a Date! and the fee for Abe among them; the three lists leave these out.\nPowerPyx's walkthrough numbering puts Blood Sweat and Gear and Too Much Baggage straight after Making Gainz.",
+  "detail": "In order: Ocean Beach, Another Life, Company Cars, Lawyer Up, Party Hard, Heavy Lifting, Photo/Shoot, Making Gainz, Watch It, Cash Injections, Amateur Hour, Dirty Work, Too Much Baggage, Adventures in Babysitting, Fresh Evidence, Power Play, Child's Play, Headliners, Close Surveillance, Delivery Method, Team Building, Fully Catered, VCIA Takedown, Sunset, and one more.\nPowerPyx's walkthrough also lists Pool Day, an optional It's a Date! and the fee for Abe among them; the three lists leave these out.\nPowerPyx's walkthrough numbering puts Blood Sweat and Gear and Too Much Baggage straight after Making Gainz, and puts Power Play, Close Surveillance, Delivery Method, Team Building, Fully Catered and Heist Plans in Place before Headliners. None of the four pages says which mission opens which.",
   "action": null,
   "kind": "fact",
   "status": "confirmed",
@@ -40519,7 +40666,7 @@
  {
   "id": "story-structure.missions-per-chapter",
   "text": "To work out how many story missions are left, count by chapter: Dexerto lists 22 in Chapter 1, 11 in Chapter 2, 26 in Chapter 3, 25 in Chapter 4 and 7 in Chapter 5, 91 in all.",
-  "detail": "VGC counts 13 in Chapter 2 and 28 in Chapter 3, as it lists a few activity entries too. Optional missions and phone tasks are not in either count.",
+  "detail": "VGC's walkthrough hub counts 13 in Chapter 2 and 28 in Chapter 3: it has a few entries Dexerto leaves out, which look to us like side strands (VGC does not label them). Neither page says whether optional missions or phone tasks are counted.",
   "action": "To see how many are left, find your current mission in its chapter's list and count the rest.",
   "kind": "fact",
   "status": "disputed",
@@ -40646,8 +40793,8 @@
  },
  {
   "id": "story-structure.ch4-open-together",
-  "text": "Chapter 4 missions need not follow the lists' order: after the first four (Ocean Beach to Lawyer Up), several missions and the VCIA Takedown preparation jobs are open at once, so you choose which to do first.",
-  "detail": "All three lists start Ocean Beach, Another Life, Company Cars, Lawyer Up, and put VCIA Takedown then Sunset near the end.\nCheck both characters: some jobs belong to one protagonist, Watch It to Jason (Insider Gaming).\nSunset is the point of no return: finish side jobs and save first (VGC).",
+  "text": "Chapter 4 need not follow the lists' order: after the opening missions (Ocean Beach through Lawyer Up), several missions and the VCIA Takedown prep jobs can be open at once, so your order may differ from any list.",
+  "detail": "VGC and Insider Gaming open with Ocean Beach, Another Life, Company Cars and Lawyer Up; PowerPyx puts Pool Day between Another Life and Company Cars. All three put VCIA Takedown and then Sunset near the end, PowerPyx with three entries between them.\nCheck both characters: some jobs belong to one protagonist, Watch It to Jason (Insider Gaming and PowerPyx).\nSunset is the point of no return: finish side jobs and save first (VGC).",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -40695,7 +40842,7 @@
     "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "The list mixes the VCIA Takedown jobs in among other missions; all lists begin with the same four."
+    "note": "Chapter 4 list opens Ocean Beach, Another Life, Pool Day, Company Cars, Lawyer Up; the VCIA Takedown jobs sit among other missions; order may differ slightly in game; Watch It marked Jason only."
    },
    {
     "url": "https://insider-gaming.com/gta-6-chapter-4-mission-list-every-mission-in-gta-6-chapter-4-in-order/",
@@ -40713,7 +40860,7 @@
  {
   "id": "story-structure.ch3-bank-call-wait-tip",
   "text": "If Raul hasn't called after Credit Check, wait: the step is Raul's Next Job, with no marker, and his call usually comes within an in-game day, so do other jobs or sleep to pass the time.",
-  "detail": "The call starts the bank job in Tequesta.",
+  "detail": "The call starts the bank job's scouting mission; PowerPyx names the bank (Sinfrontera National) but not its district.",
   "kind": "tip",
   "status": "reported",
   "spoiler": 1,
@@ -40755,7 +40902,7 @@
     "url": "https://www.powerpyx.com/gta-6-rauls-next-job-walkthrough/",
     "stance": "supports",
     "access": "read",
-    "note": "A waiting objective listed in the story list; Raul messages within about a day; do other missions or sleep."
+    "note": "No marker; Raul calls, typically within a day; do other quests or sleep; the call brings the Sinfrontera National Bank scouting job."
    }
   ],
   "first_seen": "2026-11-18",
@@ -40836,7 +40983,7 @@
  },
  {
   "id": "story-structure.ch5-m04-drive-tip",
-  "text": "In VC Baby, grab the key fob from the couch as soon as Lucia draws the guard away, take any car from the garage lift, and reach the north-east hospital inside just under four minutes.",
+  "text": "In VC Baby, grab the key fob from the couch once Lucia has Dardan distracted, take any car from the garage lift, and reach the north-east hospital inside just under four minutes.",
   "detail": "The limit is lenient if you do not crash.\nArriving in time earns a bonus.",
   "kind": "tip",
   "status": "reported",
@@ -42570,7 +42717,7 @@
  },
  {
   "id": "story-structure.ch3-salton-race-win-opens-next",
-  "text": "KeenGamer and Beebom say a win in the timed Freeway Run is what opens Yago's last mission.",
+  "text": "KeenGamer and Beebom say winning the time-limited race against Yago opens his last mission; KeenGamer names the race picked there the Freeway Run.",
   "detail": null,
   "action": "Make a manual save before the race and retry for first place.",
   "kind": "fact",
@@ -48059,5 +48206,467 @@
   "version": null,
   "dispute": null,
   "impact": 1
+ },
+ {
+  "id": "story-structure.leonida-politician-title-senator",
+  "text": "The cast lists of Beebom and Screen Rant title Camila Fuentes a senator; Beebom says its names come from Rockstar's official credits. Neither says what she is senator of.",
+  "detail": "PowerPyx's character page calls her a governor instead. One player on a relayed thread also calls her senator, quoting no in-game text.",
+  "kind": "fact",
+  "status": "disputed",
+  "spoiler": 2,
+  "chapter_from": 4,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "curious"
+  ],
+  "tags": [
+   "characters"
+  ],
+  "asks": [
+   "is camila fuentes a senator",
+   "camila fuentes senator or governor",
+   "what office does the politician hold"
+  ],
+  "entities": [
+   "character:leonida-politician"
+  ],
+  "sources": [
+   {
+    "url": "https://beebom.com/gta-6-voice-actors-cast/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Cast table: Senator; names from Rockstar's credits released at launch."
+   },
+   {
+    "url": "https://screenrant.com/gta-6-cast-voice-actors/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Cast list: Senator; no source for the list given."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-camila-fuentes-character/",
+    "stance": "contradicts",
+    "access": "read",
+    "note": "Calls her a governor."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA/comments/1ye3z55/the_white_house_is_in_gta_6/",
+    "stance": "mentions",
+    "access": "relay",
+    "note": "Relay record 23 (CH2): a player calls her Senator; no subtitle or Contacts entry quoted."
+   }
+  ],
+  "first_seen": "2026-11-19",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": "dispute.leonida-politician-title",
+  "impact": 1
+ },
+ {
+  "id": "story-structure.leonida-politician-title-governor",
+  "text": "PowerPyx's character page calls Camila Fuentes a governor; it does not say of where or where the title comes from.",
+  "detail": "Beebom's and Screen Rant's cast lists call her a senator, Beebom crediting Rockstar's credits.",
+  "kind": "fact",
+  "status": "disputed",
+  "spoiler": 2,
+  "chapter_from": 4,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "curious"
+  ],
+  "tags": [
+   "characters"
+  ],
+  "asks": [
+   "is camila fuentes a governor",
+   "camila fuentes governor"
+  ],
+  "entities": [
+   "character:leonida-politician"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-camila-fuentes-character/",
+    "stance": "supports",
+    "access": "read",
+    "note": "A governor and a powerful politician; no state named."
+   },
+   {
+    "url": "https://beebom.com/gta-6-voice-actors-cast/",
+    "stance": "contradicts",
+    "access": "read",
+    "note": "Senator, from Rockstar's credits."
+   },
+   {
+    "url": "https://screenrant.com/gta-6-cast-voice-actors/",
+    "stance": "contradicts",
+    "access": "read",
+    "note": "Senator."
+   }
+  ],
+  "first_seen": "2026-11-21",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": "dispute.leonida-politician-title",
+  "impact": 1
+ },
+ {
+  "id": "story-structure.penthouse-talk-which-mission",
+  "text": "PowerPyx's pages put what you learn of the robbers of Jason's house in different missions: its Alexi page in Starting From Zero in Chapter 4, on Giorgio's balcony; its Burim page in Bird in the Hand in Chapter 5, on the penthouse balcony.",
+  "detail": "PowerPyx's Alexi page has Giorgio reveal on his balcony that Alexi was Albanian Mafia, after which Dardan says the robbers were his friends. Its Burim page has Giorgio and Dardan reveal Burim's part on the penthouse balcony. Its Dardan page says Dardan, angry that Lucia killed his friends Alexi and Burim, tells you so while walking you round the penthouse, without naming the mission. PowerPyx's walkthroughs of both missions do not mention it. No other guide was read on this.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 3,
+  "chapter_from": 4,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious"
+  ],
+  "tags": [
+   "story",
+   "sources-differ"
+  ],
+  "asks": [
+   "when do you find out who burned the house",
+   "which mission tells you who robbed jason",
+   "who robbed us reveal mission",
+   "house fire answer which chapter",
+   "penthouse balcony reveal",
+   "starting from zero reveal",
+   "bird in the hand reveal",
+   "guides disagree on the reveal",
+   "learn who the robbers were",
+   "who attacked the house in chapter 1"
+  ],
+  "entities": [
+   "mission:starting-from-zero",
+   "mission:bird-in-the-hand",
+   "location:jasons-house"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-alexi-character/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "On Giorgio's balcony in Starting From Zero (Chapter 4) he reveals Alexi was Albanian Mafia; Dardan then says the robbers were his friends."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-burim-character/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Giorgio and Dardan reveal it on the penthouse balcony in Chapter 5, Bird in the Hand."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-dardan-character/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Dardan, angry Lucia killed his friends Alexi and Burim, tells you on the penthouse tour; no mission named."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The Starting From Zero walkthrough does not mention it."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The Bird in the Hand walkthrough does not mention it."
+   }
+  ],
+  "first_seen": "2026-11-21",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.ch4-m23-requirement",
+  "text": "PowerPyx and GAMES.GG give Power Play as Fully Catered's requirement. PowerPyx marks it slightly later than Close Surveillance and Delivery Method; GAMES.GG says it usually appears shortly after them.",
+  "detail": "If both are done at once, PowerPyx has it after them and GAMES.GG straight after. PowerPyx says Raul gets in touch some time after Power Play; GAMES.GG that Raul then contacts you. Neither page calls Close Surveillance or Delivery Method a requirement for it; they set when it appears. PowerPyx's VCIA Takedown page lists all four among the heist's required missions, so they are all needed before the heist. PowerPyx's Power Play page says nothing of what unlocks Fully Catered.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": 4,
+  "chapter_to": 4,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "chapter-4",
+   "unlock"
+  ],
+  "asks": [
+   "fully catered not showing",
+   "what unlocks fully catered",
+   "need power play for fully catered",
+   "raul catering truck job missing",
+   "fully catered requirement",
+   "do i need close surveillance first",
+   "order of the heist preps",
+   "airport prep mission not appearing",
+   "catering truck mission unlock",
+   "chapter 4 prep missions order"
+  ],
+  "entities": [
+   "mission:fully-catered",
+   "mission:power-play",
+   "mission:close-surveillance",
+   "mission:delivery-method",
+   "character:raul-bautista"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Requirement: Power Play; marked slightly later than Close Surveillance and Delivery Method, or after them if done at once."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-fully-catered-mission-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Finish Power Play first; usually appears shortly after the other two, or straight after both if done at once."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Lists Power Play, Close Surveillance, Delivery Method and Fully Catered among the heist's 13 required missions."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Power Play needs Child's Play; says nothing of Fully Catered."
+   }
+  ],
+  "first_seen": "2026-11-21",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 2
+ },
+ {
+  "id": "story-structure.ch3-yasmani-mission-order",
+  "text": "Guides count Boobie Time's place in Chapter 3 differently: Beebom calls it the chapter's eighth mission, Red Bull roughly the 12th main mission, and PowerPyx numbers it the 51st main mission of the game.",
+  "detail": "Red Bull also puts Here Kitty Kitty eighth, so its count runs differently from Beebom's. The Chapter 3 mission list note has Boobie Time eleventh of 26. Lists that count side jobs and phone tasks give different numbers (the Almanac's reading). It opens after the first part of Dubious Provenance (the note on how Boobie Time starts).",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": 3,
+  "chapter_to": 3,
+  "platform": null,
+  "audience": [
+   "casual",
+   "completionist"
+  ],
+  "tags": [
+   "chapter-3",
+   "sources-differ"
+  ],
+  "asks": [
+   "how far into chapter 3 is the yasmani mission",
+   "boobie time eighth or twelfth",
+   "when do i meet yasmani",
+   "how long until jewelry jobs",
+   "chapter 3 mission order",
+   "what number mission is boobie time",
+   "boobie time early or late in chapter 3",
+   "how many missions before boobie time",
+   "when do jewelry robberies open",
+   "boobie time mission position"
+  ],
+  "entities": [
+   "mission:boobie-time",
+   "chapter:chapter-3",
+   "character:yasmani"
+  ],
+  "sources": [
+   {
+    "url": "https://beebom.com/gta-6-fence-locations/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Yasmani opens after Chapter 3's eighth mission, Boobie Time."
+   },
+   {
+    "url": "https://beebom.com/gta-6-jewelry-stores-robberies-guide/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Boobie Time is the eighth mission in Chapter 3."
+   },
+   {
+    "url": "https://www.redbull.com/gb-en/gta-6-fence-locations-guide",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Roughly the 12th main mission of the chapter; puts Here Kitty Kitty eighth."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The 51st main mission in the game; Chapter 3."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.ch1-house-contents",
+  "text": "Guides cover only some of what you leave in Jason's house after Chapter 1: GamesFuze says you lose access to its five books and magazines; KeenGamer says a $5,000 envelope in a lockbox under the bedroom floor can still be collected.",
+  "detail": "Beebom says to collect and read them before Tourist Trap; GamesFuze adds that some of the same titles turn up elsewhere in Leonida. KeenGamer says Lucia can collect the envelope in Chapter 2, and that cash you put in the stash yourself is lost; GamesFuze says the cash under the bedroom floorboards is lost and mentions no envelope. SVG says a metal stash box still gives a small amount of cash, and Jason's pet snake is there if you go back. Whether wardrobe clothes last is disputed (the clothing dispute). KeenGamer puts owned guns in the Ammu-Nation locker and car trunks; none of the four pages, read 7 Dec 2026, says what happens to weapons left there.",
+  "action": null,
+  "kind": "warning",
+  "status": "reported",
+  "spoiler": 2,
+  "spoils_until": 1,
+  "chapter_from": 1,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "completionist",
+   "casual"
+  ],
+  "tags": [
+   "chapter-transition",
+   "safehouse"
+  ],
+  "asks": [
+   "can i go back for the books at jasons house",
+   "magazines left in the key lento house",
+   "is the lockbox still under the floor",
+   "can lucia get the rainy day money",
+   "guns i left at the house",
+   "where is jason's snake now",
+   "anything worth grabbing from the old house",
+   "items still at jason's place in chapter 2",
+   "did i miss the house books",
+   "old safehouse leftovers"
+  ],
+  "entities": [
+   "location:jasons-house",
+   "collectible:jasons-house-readables"
+  ],
+  "sources": [
+   {
+    "url": "https://gamesfuze.com/guides/gta-6-things-youll-lose-after-chapter-1-and-what-to-do-before/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "You lose access to the five books and magazines in the house; some titles turn up elsewhere."
+   },
+   {
+    "url": "https://beebom.com/gta-6-chapter-1-missable-items-activities/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Collect and read the books and magazines in the house before Tourist Trap; says Jason's money goes with the house, nothing of other items left inside."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "A $5,000 envelope in a lockbox under Jason's bedroom floorboards can be collected by Lucia in Chapter 2; cash you stashed is lost; no guns at the house mentioned."
+   },
+   {
+    "url": "https://www.svg.com/2325670/gta-6-chapter-1-ending-twist-lose-money-jason-car/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "A metal stash box still gives a small amount of cash; Jason's pet snake is there if you go back. Silent on weapons, clothes and collectibles left inside."
+   }
+  ],
+  "first_seen": "2026-11-20",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 2
+ },
+ {
+  "id": "story-structure.ch3-lorena-transfers-optional",
+  "text": "PowerPyx's Lorena character page calls both of Lucia's Chapter 3 transfers to Lorena, $5,000 each by BuckMe, optional quests.",
+  "detail": "PowerPyx's own walkthroughs file the first as a main mission and call the second mandatory; Beebom lists both in its Chapter 3 story order with no optional mark.",
+  "kind": "fact",
+  "status": "disputed",
+  "spoiler": 1,
+  "chapter_from": 3,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "completionist"
+  ],
+  "tags": [
+   "mission-unlock"
+  ],
+  "asks": [
+   "is sending money to lorena optional",
+   "can i skip lorena transfers",
+   "do i have to send lorena money",
+   "lorena transfers optional"
+  ],
+  "entities": [
+   "mission:send-more-money-to-lorena",
+   "system:buckme-checking"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-lorena-caminos-character/",
+    "stance": "supports",
+    "access": "read",
+    "note": "Both transfers are parts of optional quests."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/",
+    "stance": "contradicts",
+    "access": "read",
+    "note": "Calls the second transfer a mandatory main mission."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Files the first transfer as the 49th main mission; does not say mandatory or optional."
+   },
+   {
+    "url": "https://beebom.com/gta-6-missions-list-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "note": "Both transfers in its Chapter 3 story order, unmarked; silent on skipping."
+   }
+  ],
+  "first_seen": "2026-11-21",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": "dispute.lorena-transfers-required",
+  "impact": 2
  }
 ]

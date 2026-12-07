@@ -704,7 +704,7 @@
   {
     "id": "economy.checking-limit-raised-by-story",
     "text": "Checking-limit upgrades come from main-story progress: the BuckMe setup, one mission each in Chapters 2 and 3, and the start of Chapter 4.",
-    "detail": "Settle by depositing past a savings goal before the Chapter 2 limit mission and checking whether the limit moves. Three tier 2 guides back story gating; the earliest GTABase page and the first research summary tie limits to savings goals.",
+    "detail": "Settle by depositing past a savings goal before the Chapter 2 limit mission and checking whether the limit moves. Four tier 2 guides cited here tie the upgrades to the story (GTABase's later page, KeenGamer, Insider Gaming, Game Rant), though only GTABase and KeenGamer name each step; GTABase's earlier page ties each limit to a savings goal.",
     "kind": "mechanic",
     "status": "disputed",
     "spoiler": 1,
@@ -748,13 +748,15 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
         "stance": "supports",
         "access": "read",
-        "note": "Only main story counts; cannot buy a bigger account."
+        "basis": "assertion",
+        "note": "Only the main story raises it: Ch1 BuckMe, Ch2 and Ch3 missions, start of Ch4; no buying a bigger account."
       },
       {
         "url": "https://insider-gaming.com/gta-6-buckme-limits-when-increase/",
         "stance": "supports",
         "access": "read",
-        "note": "Upgrade arrived after a Chapter 2 story scene."
+        "basis": "assertion",
+        "note": "Silver notice came after a Chapter 2 story montage; story, not savings."
       },
       {
         "url": "https://www.gtabase.com/gta-6/articles/how-to-keep-your-money-safe-in-gta-6",
@@ -797,8 +799,8 @@
   },
   {
     "id": "economy.checking-limit-raised-by-savings-goals",
-    "text": "Each Family Savings goal you reach raises your checking limit ($5,000 saved unlocks $15,000, $10,000 unlocks $100,000, and so on).",
-    "detail": null,
+    "text": "Reaching a Family Savings goal raises your checking limit: the $10,000 goal comes with a $100,000 limit and the $100,000 goal with $500,000.",
+    "detail": "PowerPyx and Of Zen And Computing give the goal-and-limit table, and both say the $2,000,000 tier arrives at the start of Chapter 4 whatever you have saved; PowerPyx adds that each new goal opens only as the story moves on. GTABase's later page ties the limits to story missions instead.",
     "kind": "mechanic",
     "status": "disputed",
     "spoiler": 0,
@@ -826,7 +828,6 @@
       "bank won't hold more",
       "raise checking limit",
       "family savings rewards",
-      "5k savings unlock",
       "money cap bank",
       "checking account limit",
       "cant hold more money",
@@ -850,7 +851,8 @@
         "url": "https://www.ofzenandcomputing.com/gta-6-save-for-the-future-mission-guide/",
         "stance": "supports",
         "access": "read",
-        "note": "Same table."
+        "basis": "assertion",
+        "note": "Goal table: each goal raises the checking limit; Premium comes at Chapter 4 regardless."
       },
       {
         "url": "https://chatgpt.com/",
@@ -869,22 +871,26 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Goals raise the limit; the story opens each goal."
+        "note": "Upgrades at each savings level; new goals open with the story; Premium automatic at Chapter 4."
       },
       {
         "url": "https://www.reddit.com/r/GTAVI/comments/1y2lqjg/question_about_buckme_family_savings_during/",
         "stance": "supports",
-        "access": "relay"
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relayed: commenters link the checking cap to Family Savings; how is left open."
       },
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y2rtyx/buckme_limit/",
-        "stance": "supports",
-        "access": "relay"
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Listed by the relay among sources on balance caps; it reports nothing from it on goals."
       },
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6thtt/found_actual_money_glitch/",
-        "stance": "supports",
-        "access": "relay"
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Relayed: earnings above the checking cap wait as pending; nothing ties the cap to goals."
       },
       {
         "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
@@ -1128,7 +1134,8 @@
         "url": "https://insider-gaming.com/gta-6-buckme-limits-when-increase/",
         "stance": "supports",
         "access": "read",
-        "note": "Quotes the in-game notice naming Silver."
+        "basis": "assertion",
+        "note": "Shows the in-game notice: Silver checking account, $100,000 limit."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
@@ -1207,10 +1214,17 @@
         "stance": "contradicts",
         "access": "read",
         "note": "In-game notice says Silver."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Its table names the $10,000-goal, $100,000-limit tier BuckeDry."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.buckme-tier-names",
     "impact": 1
@@ -2262,7 +2276,7 @@
   {
     "id": "economy.interest-payments-blocked-bug",
     "text": "A bug could stop BuckMe interest payments from arriving.",
-    "detail": "Fixed in Title Update 930.087.001 (30 Nov 2026). If an earlier goal's interest never arrived, check again after updating.",
+    "detail": "Fixed in Title Update 930.087.001 (30 Nov 2026). The notes do not say whether interest blocked before the fix is paid afterwards.",
     "kind": "bug",
     "status": "patched",
     "spoiler": 0,
@@ -3436,7 +3450,8 @@
         "url": "https://www.gamebrief.net/gta-6/gta-6-chapter-1-ending-what-you-lose-keep",
         "stance": "supports",
         "access": "read",
-        "note": "Reports two creators (VeyronGTA, Rare Thief) saying clothes carry over."
+        "basis": "testimony",
+        "note": "VeyronGTA and Rare Thief say clothes carry over; GameBrief itself leans the other way (sources split)."
       },
       {
         "url": "https://chatgpt.com/",
@@ -3449,10 +3464,17 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Says store-bought clothing is lost."
+      },
+      {
+        "url": "https://finalboss.io/grand-theft-auto-vi-what-to-do-before-chapter-2-missables-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Bought weapons, clothing and character cosmetics carry over."
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.ch1-clothing",
     "impact": 3
@@ -3896,10 +3918,10 @@
   },
   {
     "id": "economy.chapter-1-money-loss-sentiment",
-    "text": "Many players were caught out by the Chapter 1 money wipe, which the game does not warn about, and a PSA thread spread on r/GTA6.",
-    "detail": null,
+    "text": "Many players were caught out by the Chapter 1 money wipe, judging by a widely upvoted PSA thread on r/GTA6; one creator says the game gave no warning.",
+    "detail": "The thread (20 Nov) is known to us by relay: commenters describe losing pocket cash, checking money and stash money at the change. GameBrief credits the no-warning point to the creator PlayTheory.",
     "kind": "sentiment",
-    "status": "lead",
+    "status": "anecdotal",
     "spoiler": 2,
     "spoils_until": 1,
     "chapter_from": 1,
@@ -3932,18 +3954,26 @@
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y0sv2n/something_you_should_know_about_the_end_of/",
         "stance": "supports",
-        "access": "snippet",
-        "note": "PSA thread title seen in search."
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relayed (record 03): about 6,600 upvotes; many commenters lost cash, checking or stash money."
       },
       {
         "url": "https://www.gamebrief.net/gta-6/gta-6-chapter-1-ending-what-you-lose-keep",
         "stance": "supports",
         "access": "read",
-        "note": "One creator said there was no warning."
+        "basis": "testimony",
+        "note": "PlayTheory says there was no warning; GameBrief cites the PSA thread."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b141d46-326c-83ec-a71c-acbd5e0ab4e0",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5337,7 +5367,7 @@
   {
     "id": "economy.randy-wish-list-22-cars",
     "text": "Randy's Wish List, viewable in the Reminders app, has 22 cars.",
-    "detail": null,
+    "detail": "The 22 and the Reminders app rest on GTABase, which refused our reads on 7 Dec. Push Square opens the list from Touch Pad > Robberies; PowerPyx says Randy can be texted for tips from the phone's Reminders section.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 1,
@@ -5376,14 +5406,15 @@
         "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
         "stance": "contradicts",
         "access": "read",
-        "note": "Says 18."
+        "basis": "assertion",
+        "note": "Says 18; text Randy from the Reminders section for tips."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
         "stance": "contradicts",
         "access": "read",
-        "basis": null,
-        "note": "Counts 20."
+        "basis": "assertion",
+        "note": "Counts 20, one car (the Mamba GT) added by a later mission; list under Touch Pad > Robberies."
       }
     ],
     "first_seen": "2026-11-18",
@@ -5993,7 +6024,7 @@
     "text": "A vault job gives an instant 4-star wanted level; escape on a fast motorbike, then switch vehicles to lose recognition.",
     "detail": null,
     "kind": "tip",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 1,
     "chapter_from": 4,
     "chapter_to": null,
@@ -6049,62 +6080,9 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
-    "impact": 2
-  },
-  {
-    "id": "economy.yasmani-van-tip",
-    "text": "Yasmani sells security-van tips for vault jobs for $10,000 once you have robbed two Payday Loans stores.",
-    "detail": null,
-    "kind": "fact",
-    "status": "disputed",
-    "spoiler": 1,
-    "chapter_from": 4,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "optimiser"
-    ],
-    "tags": [
-      "robbery",
-      "price"
-    ],
-    "asks": [
-      "security van tip",
-      "buy armored truck tip from yasmani",
-      "how to get van tips",
-      "how to start vault jobs",
-      "yasmani 10000 tip",
-      "unlock van tips",
-      "security truck robbery",
-      "vault job requirement",
-      "payday loans then van tip",
-      "buy tip from yasmani"
-    ],
-    "entities": [
-      "item:yasmani-security-van-tip",
-      "character:yasmani"
-    ],
-    "sources": [
-      {
-        "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
-        "stance": "supports",
-        "access": "read",
-        "note": "Price and prerequisite."
-      },
-      {
-        "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
-        "stance": "supports",
-        "access": "read",
-        "note": "Same."
-      }
-    ],
-    "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": "dispute.yasmani-van-tip-unlock",
     "impact": 2
   },
   {
@@ -6952,10 +6930,10 @@
   },
   {
     "id": "economy.taxi-fare",
-    "text": "A taxi fast-travel ride costs $100, more for longer trips, and it can take you to areas you have not found yet.",
+    "text": "Taxi and RydeMe fares rise with distance: Engadget puts a ride between Mariana and Lummox counties at over $750. Paying the driver $100 skips the journey. PowerPyx says a taxi can take you to areas you have not found yet.",
     "detail": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
@@ -6987,7 +6965,19 @@
         "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
         "stance": "supports",
         "access": "read",
-        "note": "$100 base, more for longer trips; undiscovered areas can be reached."
+        "note": "A $100 fast-travel fee paid by looking at the driver; longer trips cost more; areas not yet found can be reached."
+      },
+      {
+        "url": "https://engadget.com/2323486/gta-6-fast-travel-trick-price",
+        "stance": "supports",
+        "access": "read",
+        "note": "A distance-based fare plus an optional $100 skip; over $750 between Mariana and Lummox."
+      },
+      {
+        "url": "https://www.player.one/gta-6-fast-travel-guide-how-skip-paradise-taxi-rydeme-rides-100-plus-cheaper-bus-train-option-164632",
+        "stance": "supports",
+        "access": "read",
+        "note": "RydeMe's fare rises with distance; the $100 skip is on top of the normal fare (tier 4)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -7066,7 +7056,7 @@
   },
   {
     "id": "economy.scooter-bros-prices",
-    "text": "Scooter Bros delivery starts around $100; Scooter Bros Premium costs $12,500 and gives three free deliveries per in-game day.",
+    "text": "Scooter Bros Premium costs $12,500 and gives three free deliveries per in-game day. GTABase puts an ordinary Scooter Bros delivery at around $100.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -7112,7 +7102,7 @@
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7637,10 +7627,10 @@
   },
   {
     "id": "economy.stash-dupe-value-cap",
-    "text": "Duplicated bag value stops rising after about 8 to 12 repeats, and pushing past the peak can make the value fall.",
+    "text": "Duplicated bag value has a ceiling: Insider Gaming says it tops out after about 8 to 12 repeats, and Beebom says pushing past the peak makes it fall, so stop at the top.",
     "detail": "The first research summary's wrap-around claim is only loosely supported: Beebom says the value can drop, not that it overflows. GTABoom saw $118,800 in the Items wheel but was paid $122,400.",
     "kind": "exploit",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
@@ -7672,13 +7662,13 @@
         "url": "https://insider-gaming.com/how-to-gta-6-money-glitch-stash-bag-duplication/",
         "stance": "supports",
         "access": "read",
-        "note": "Tops out after 8 to 12."
+        "note": "Tops out after about 8 to 12 repeats; no fall mentioned."
       },
       {
         "url": "https://beebom.com/gta-6-unlimited-money-glitch/",
         "stance": "supports",
         "access": "read",
-        "note": "Value can drop past the peak; stop at the top."
+        "note": "Value drops if pushed too far; stop at the peak. No repeat count."
       },
       {
         "url": "https://www.player.one/gta-6-infinite-money-glitch-still-works-after-patch-how-duplicate-stash-bags-164683",
@@ -8678,7 +8668,7 @@
   },
   {
     "id": "economy.garage-pickup-after-payday-loans",
-    "text": "Red Bull and PC Gamer say the garage pick-up for loot opens only after two Payday Loans jobs for Yasmani, and that a fee comes out of the sale.",
+    "text": "Red Bull says the garage pick-up for loot opens after two Payday Loans jobs for Yasmani; StealthyGaming says the same and adds that it costs an extra fee.",
     "detail": null,
     "kind": "mechanic",
     "status": "disputed",
@@ -8699,7 +8689,6 @@
       "when does garage pickup open",
       "yasmani jobs unlock",
       "garage fence fee",
-      "cut taken from loot sale",
       "garage pickup worth it"
     ],
     "entities": [
@@ -8718,7 +8707,7 @@
         "url": "https://stealthygaming.com/?p=38083",
         "stance": "supports",
         "access": "read",
-        "note": "Reports PC Gamer: after two Payday Loans jobs, for a fee."
+        "note": "Credits PC Gamer for the two Payday Loans jobs and an extra fee, and PowerPyx for the pick-up coming with Yasmani."
       },
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y8ctc3/not_many_fences_in_the_game/",
@@ -8947,6 +8936,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Gold doubloons are among the wreck finds; Kenton pays about $200 a coin. No meteorites."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Doubloons found with the metal detector sell to Kenton Rees; no other buyer named."
       }
     ],
     "first_seen": "2026-11-19",
@@ -9130,7 +9125,7 @@
   },
   {
     "id": "economy.can-you-sell-property",
-    "text": "Garages are the property you can buy: eight, through the Vice City Real Estate app (VGC calls them the main type). Safehouses come with the story and cannot be bought. No guide read says a garage or other property can be sold.",
+    "text": "Garages are the property you can buy: eight of them, which VGC says are sold through the Vice City Real Estate app and calls the main type. Safehouses come with the story and cannot be bought. No guide read says property can be sold.",
     "detail": "Read on 7 Dec: VGC's property explainer, KeenGamer's garage guide and Gfinity's safehouse guide; none mentions selling property. KeenGamer does let you sell a registered vehicle to free space. The relay found no thread on reselling a garage.",
     "action": null,
     "kind": "open-question",
@@ -11342,7 +11337,7 @@
     "kind": "open-question",
     "status": "reported",
     "spoiler": 1,
-    "chapter_from": null,
+    "chapter_from": 3,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -11363,7 +11358,10 @@
       "main missions money total",
       "grinding vs progressing",
       "do i need to grind to finish the story",
-      "which pays better campaign or robberies"
+      "which pays better campaign or robberies",
+      "do heists pay more than side jobs",
+      "story heist money compared to bank vaults",
+      "heist payout vs grinding vaults"
     ],
     "entities": [
       "term:heist",
@@ -11433,6 +11431,361 @@
         "access": "read",
         "basis": "assertion",
         "note": "Income grows and bigger robberies open as the story moves on."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "economy.story-or-side-jobs-basics",
+        "note": "The grade-0 version, for readers before the story's heists."
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.after-story-spending",
+    "text": "What is left to buy once the story is over? EZG's blog lists garages, Scooter Bros Premium ($12,500), registration and mod-shop work. Red Bull's post-story guide lists things to do, not purchases.",
+    "detail": "EZG is a currency seller; its blog says what remains once garages, vehicles and upgrades are done is mostly preference or completion goals such as the shopping challenges. IGGM, another seller's blog, says purchases are few next to what you can earn: reports and guides point to garages as the main property rather than a broad choice of houses and businesses, and launch guides have found no stock trading like GTA V's. No guide from an established outlet read gives a list of purchases for after the story. Garage prices are in the garage notes (guides differ on the total); Dexerto's buying order is in the spending note. Read on 7 Dec: Dexerto, GAMES.GG, Red Bull, IGGM, EZG; two more pages would not load. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "money",
+      "spending",
+      "post-game",
+      "open-question"
+    ],
+    "asks": [
+      "what to buy after beating the game",
+      "nothing to spend money on",
+      "too much money what now",
+      "what to do with millions after the ending",
+      "endgame purchases",
+      "money useless post game",
+      "worth buying every garage at the end",
+      "post credits shopping",
+      "rich with nothing to buy",
+      "best buys once finished"
+    ],
+    "entities": [
+      "app:vice-city-real-estate",
+      "item:scooter-bros-premium"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-things-to-do-after-main-story",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Post-story guide: races, drones, golf, gang operations, vaults, hunts, collectibles, cheats; no purchase named."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-things-to-spend-money-on/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Scooter Bros Premium $12,500; luxuries can wait until money no longer matters."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-what-to-buy-best-ways-to-spend-your-money/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Garages from $4,000, all eight $160,000; an early and mid-game list, nothing after the story."
+      },
+      {
+        "url": "https://www.ezg.com/blog/what-to-spend-money-on-after-beating-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "After the story: garages, registration, mod-shop work, Scooter Bros Premium ($12,500), shopping challenges."
+      },
+      {
+        "url": "https://www.iggm.com/news/gta-6-money-endgame-spending-problem",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Few major purchases next to what you can earn, especially near and after the end."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.heist-crew-cut",
+    "text": "No guide read gives a rule for splitting a heist's pay, or a crew's or partner's share of a bank or vault job. KeenGamer says a bank's shown value is the loot's worth, not a set payment.",
+    "detail": "Read on 7 Dec: KeenGamer's bank guide, GameLeap's heist guide, NiaDB's heist and robbery pages, and four walkthroughs of the two story heists; none gives a rule for dividing heist pay. Selling loot is a separate matter: a partner selling alone may get less (see that note), and the fences' rates are in the fence notes. What the first heist pays is disputed (see that note). Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "money",
+      "heists",
+      "open-question"
+    ],
+    "asks": [
+      "does the crew take a cut",
+      "heist split percentage",
+      "how is heist money divided",
+      "crew share of the take",
+      "who gets the heist money",
+      "do partners take a share of robberies",
+      "percentage cut of a heist",
+      "take home pay from a heist",
+      "heist crew payout gta 6"
+    ],
+    "entities": [
+      "term:heist"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A bank's shown value is its loot's worth, not a guaranteed payment; no cut or split described."
+      },
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-heists-list",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Both story heists described; no sums and no shares."
+      },
+      {
+        "url": "https://meowdb.com/gta6/robberies",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No percentage for any partner, crew or fence; a partner selling alone gets a bit less."
+      },
+      {
+        "url": "https://meowdb.com/gta6/heists",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Heist cards with payouts; no rule for dividing them."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.second-heist-pay-dialogue",
+    "text": "After the Chapter 4 airport heist, one database page records a line two weeks later that we were paid our ten percent for the airport, and says no dollar sum shows on screen.",
+    "detail": "NiaDB is the only page read with this; it does not say ten percent of what. GAMES.GG's walkthrough gives the heist a $250,000 payout without mentioning a share. Read on 7 Dec. Asked of the relay.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 3,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "money",
+      "heists"
+    ],
+    "asks": [
+      "only got ten percent",
+      "airport heist payout split",
+      "how much do you keep from the second heist",
+      "second heist money share",
+      "airport job cut",
+      "were we paid a percentage",
+      "heist money less than expected",
+      "where did the heist money go"
+    ],
+    "entities": [
+      "term:heist"
+    ],
+    "sources": [
+      {
+        "url": "https://meowdb.com/gta6/heists",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A line after the Chapter 4 airport heist: paid our ten percent for the airport; no sum on screen."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-vcia-takedown-walkthrough-airport-heist-payout/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A $250,000 payout; no share mentioned."
+      }
+    ],
+    "first_seen": "2026-12-02",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.heist-loud-or-quiet-take",
+    "text": "No guide read says a quiet approach pays more in itself. PowerPyx says a clean run to the Chapter 3 heist's vault leaves time to loot every stack; GAMES.GG says opening a bank safe by its code preserves more than explosives do.",
+    "detail": "What the Chapter 3 heist pays is disputed (see that note); PowerPyx gives $120,000 with no conditions. GAMES.GG's walkthrough says killing armed enemies costs the heist's Professional rating, and does not say whether that rating costs money. NeonLightsMedia names one reward for an unseen jewellery-store robbery, the Sneakthief trophy, and says dye packs that come with bank and Payday Loans cash burst once you are too far from the building, unless you have the Dye Pack Jammer. Store robberies are in the stealth pay note. Read on 7 Dec. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "money",
+      "heists",
+      "stealth",
+      "open-question"
+    ],
+    "asks": [
+      "does stealth give more money in heists",
+      "loud vs quiet heist payout",
+      "going in guns blazing lose money",
+      "silent approach bigger take",
+      "does tripping the alarm cut the payout",
+      "killing guards less money heist",
+      "stealthy bank robbery reward",
+      "explosives destroy cash in the safe",
+      "professional rating heist money"
+    ],
+    "entities": [
+      "term:heist",
+      "activity:large-bank-vaults"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A perfect run up to the vault leaves time to loot every stack; $120,000 with no conditions."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-bank-heists-guide-vault-access-clean-getaways/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Finding a safe's code preserves more of its contents; explosives damage the loot; violence is not needed for profit."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-cartel-heist-walkthrough-payout-vault/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Killing armed enemies costs the Professional rating; it does not say the rating costs money."
+      },
+      {
+        "url": "https://neonlightsmedia.com/blog/gta-6-robberies-guide",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "An undetected jewellery job earns the Sneakthief trophy; dye packs burst away from the building without the jammer."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.story-or-side-jobs-basics",
+    "text": "FandomWire: story missions can't be replayed for their rewards once done. Side work repeats: Red Bull has Demolition Derby wins paying $3,800 to $6,300, and says early cash comes mostly from missions. No guide read totals the story's pay.",
+    "detail": "Red Bull: early cash barely stretches to a few upgrades; store robberies, open from Chapter 1, pay a few hundred dollars a store and a few thousand an hour; derby races repeat once Ambrosia Raceway is open; its figures are ballpark and vary between playthroughs. FandomWire calls the campaign one of the most reliable sources of larger payouts, and says some ways to earn are open early while others wait for later chapters. Insider Gaming says new ways to earn open as the story goes on, and tells a reader short of cash near the start to push on with it. Before launch Rockstar's Rob Nelson told Famitsu that mission pay alone would not be enough to move the story on (Notebookcheck). What later story jobs pay is in a related note. Read on 7 Dec: Red Bull, FandomWire, Insider Gaming, Notebookcheck; none totals the story's pay. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "beginner"
+    ],
+    "tags": [
+      "money",
+      "comparison",
+      "open-question"
+    ],
+    "asks": [
+      "do missions or side stuff pay more",
+      "should i grind or do the story",
+      "is it worth doing side missions for cash",
+      "do i need to grind to finish the story",
+      "grinding vs progressing",
+      "can i replay missions for money",
+      "does the story give enough money",
+      "early money from missions or side jobs",
+      "side jobs that pay again and again",
+      "story vs side activities money"
+    ],
+    "entities": [
+      "activity:demolition-derby",
+      "activity:store-robbery"
+    ],
+    "sources": [
+      {
+        "url": "https://fandomwire.com/best-ways-to-make-money-quickly-in-gta-6-ranked/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Story missions and heists cannot be replayed for their rewards once completed."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Derby wins pay $3,800 to $6,300 and the races repeat; early cash comes mostly from story missions; store robberies from Chapter 1 pay a few hundred a store."
+      },
+      {
+        "url": "https://www.insider-gaming.com/gta-6-money-making/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "More ways to earn open as the story goes on; a reader short of cash near the start is told to push on with it."
+      },
+      {
+        "url": "https://www.notebookcheck.net/GTA-6-Story-missions-alone-apparently-won-t-be-enough-to-finish-the-game.1395809.0.html",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Before launch Rob Nelson told Famitsu that completing missions alone would not give enough money to progress the story."
       }
     ],
     "first_seen": "2026-11-18",

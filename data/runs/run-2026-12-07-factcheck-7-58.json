@@ -1,0 +1,938 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-58",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "economy",
+   "law-crime",
+   "meta-tech",
+   "progression"
+  ],
+  "note": "Fact-check 7, shard 58 of the wider pass: 55 notes (economy, law-crime, meta-tech, progression), every reachable cited page opened once (WebFetch; Rockstar Support, Newswire and PC Gamer in a browser tab of the editor's own), GTABase and AlcastHQ recorded as blocked, relayed threads checked against relay records 14, 17 and 20."
+ },
+ "checks": [
+  {
+   "claim": "economy.savings-goal-other-conditions",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read Of Zen And Computing (22 Nov): the Happily Ever After ending needs $2,000,000 in Family Savings, the highest relationship level with Lucia and the Professional profile, all three read at the finale. The page states it without a hedge; the note's 'reportedly' is softer, not stronger. Held as written."
+  },
+  {
+   "claim": "economy.marked-bills-need-dye-pack-jammer",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read PowerPyx Payday Loans (18 Nov): the jammer from Credit Check is needed to fence marked bills from Payday Loans and banks. PowerPyx bank jobs (18 Nov): same for banks. VGC (19 Nov): the jammer comes from a mission robbing a bank with a side character. Held as written."
+  },
+  {
+   "claim": "economy.randy-wish-list-18-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read PowerPyx money guide (18 Nov): 18 high-end sports cars; text Randy through Reminders for more spots. Push Square (byline 29 Nov, not 18 Nov as the source row has): 20 vehicles, one of them said not to be on the original list. GTABase blocked (not requested). Held as written."
+  },
+  {
+   "claim": "economy.garage-pickup-after-payday-loans",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read Red Bull (3 Dec): garage pick-up after two Payday Loans jobs for Yasmani; no fee. StealthyGaming (2 Dec): credits PC Gamer for the two jobs and an extra fee, PowerPyx for the pick-up coming with Yasmani. PC Gamer is not cited here, so it is credited only in the link note. Relay record 20 (M18, P14): 20% fee and Chapter 3 drop boxes; no Payday Loans. Text reworded; one ask removed."
+  },
+  {
+   "claim": "law-crime.payday-window-grabs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read AllThingsHow (updated 30 Nov): +$180 per Triangle press on marked bills at the window; 'Crime reported' appears while still at the window. Held as written."
+  },
+  {
+   "claim": "law-crime.stick-up-count-33",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read AllThingsHow map (undated): 33 stick-ups across Leonida, each with an area; 31 show a take range, two a dash. 'Each with a take value' corrected."
+  },
+  {
+   "claim": "law-crime.kitty-litter-count-20",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read KeenGamer (1 Dec): 20 mapped locations. FandomWire (28 Nov): all 20. AllThingsHow (26 Nov): 20 lab buildings. FinalBoss (20 Nov, upd 1 Dec): 20, noting some guides count 19 plus the finale. Relay record 17 (item 22, R16): one player at 19, a hearsay comment on more than 20. Held as written."
+  },
+  {
+   "claim": "law-crime.kitty-litter-first-lab-jason",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read AllThingsHow (26 Nov): Destroy Synthetics Lab, a Jason-only job, in a trailer in a La Perle trailer park. FinalBoss (20 Nov): first job at the East La Perle trailer park, a trailer north-east of Tyrone's apartment. GTA BOOM (25 Nov): trailer park north of Tyrone's place, marked Jason-only. Held as written."
+  },
+  {
+   "claim": "law-crime.break-free-before-cuffs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read GAMES.GG (19 Nov, upd 28 Nov): you can break away before the cuffs lock; a successful escape keeps money and equipment; resisting raises the Wanted Level. Held as written."
+  },
+  {
+   "claim": "law-crime.gibson-brothers-safe-code",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read NiaDB robberies (29 Nov): Gibson Brothers code random per save, 'office computer, or ask the staff'. gta.wiki Bank Jobs (6 Dec): no Gibson-specific code; small-bank codes are on a sticky note, a computer screen or a guard. Held as written."
+  },
+  {
+   "claim": "law-crime.mill-station-from-chapter-1",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read Hold to Reset (28 Nov): in Grassrivers north of Watson Bay; open from Chapter 1 free roam; no mission to start. Text held. The detail credited KeenGamer's and PowerPyx's lists, which this note does not cite; the credit is dropped."
+  },
+  {
+   "claim": "law-crime.casa-guardia-safe-hatch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read Insider Gaming (27 Nov): down the ladder through the hatch, the big safe in front of you; by day a guard will often be stuffing the safe, otherwise it is locked (1965). 'May' matches 'often'. Held as written."
+  },
+  {
+   "claim": "law-crime.towable-atm-count-123",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read LibertyCity map (undated): 123 towable ATMs; its ATMs category lists 216. Held as written. No dated source, so first_seen stays empty."
+  },
+  {
+   "claim": "law-crime.stick-up-count-45",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read NiaDB stick-ups (27 Nov): 45 stores so far (35 convenience, 8 liquor, 2 restaurants); the list grows as you play. Held as written."
+  },
+  {
+   "claim": "law-crime.plate-reading-cameras-rumour",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read Newsweek (undated; release-week, photo caption 19 Nov): outlets read leaked footage as plate scans; cars can be traced by plates; Rockstar has not called it a plate reader and the reading is unconfirmed. 'Flag stolen cars to police' was sharper than the page. Text reworded to the page's account."
+  },
+  {
+   "claim": "law-crime.sneakthief-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read The Droid Guy (22 Nov, upd 2 Dec): Snap Gun on the back door, alarm panel off, shoot cameras; 'a camera or guard spotted you' is why the trophy fails. It credits this section to AlcastHQ. PowerPyx trophy guide (18 Nov, mentions): Snap Gun, no kicking, footage and alarm in the back room. GTABase blocked (not requested). Held as written; first_seen set to 18 Nov."
+  },
+  {
+   "claim": "law-crime.ptt-youngins-sites-chapter-3",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read Thumb Wars (about 2 Dec, '5 days ago'): Chapter 3 introduces the gang; Boobie sends two locations, this one and the Illegal Goods Store. KeenGamer Vice City robberies (1 Dec): none of the city's sites needs a story unlock once you reach the city. Text held; KeenGamer's account added to the detail."
+  },
+  {
+   "claim": "law-crime.jammer-less-bank-pays-less",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "disputed",
+   "note": "Rests on GTABase, blocked (not requested). Nothing read contradicts the clause directly, but KeenGamer's fence guide (19 Nov, read) says fences refuse marked bills until you own the jammer, the other side of the open dispute. Text and detail stay."
+  },
+  {
+   "claim": "law-crime.carter-mining-one-safe",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read GTA BOOM (3 Dec): the safe is the only marked key valuable; boat bag and cocaine extra. Beebom (25 Nov): one safe, about $14,000 inside; clearing the site nets $13,000 to $14,000. Text put the site figure on the safe; corrected."
+  },
+  {
+   "claim": "law-crime.yasmani-van-tip-after-vault-mission",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read PowerPyx tail-the-van (27 Nov): Chapter 4; after That's Where The Money Is... Yasmani offers van tips for $10,000. KeenGamer Payday Loans (1 Dec): tips once the Chapter 4 vault robberies open, and clearing the Payday Loans jobs is also required. GAMES.GG (18 Nov, upd 28 Nov): tips 'later', after his two Payday Loans jobs. GTABase blocked (not requested). Text held; KeenGamer's second condition added to the detail."
+  },
+  {
+   "claim": "law-crime.towable-atm-count-127",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read KeenGamer ATM guide (2 Dec): 227 ATMs, 127 towable; towable ones 'generally' outside buildings; indoor ones cannot be robbed this way. The hedge was dropped; restored."
+  },
+  {
+   "claim": "law-crime.yasmani-atms-daily",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read KeenGamer ATM guide (2 Dec): three special ATMs every in-game day, $10,000 to $13,000 each. Held as written."
+  },
+  {
+   "claim": "law-crime.yasmani-van-tip-after-payday-jobs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read GAMES.GG (18 Nov): tips 'later' after his two Payday Loans jobs. PowerPyx bank jobs (18 Nov): two Payday Loans first, tips after the Chapter 4 vault quest. AltChar (23 Nov): at least two Payday Loans stores. KeenGamer bank robbery (30 Nov): earlier jobs including Payday Loans; tips during Chapter 4. KeenGamer fence (19 Nov, mentions): the two Payday Loans unlock the tips. GTABase blocked (not requested). Text held; the Chapter 4 placing added to the detail."
+  },
+  {
+   "claim": "law-crime.casa-guardia-safe-top-office",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read KeenGamer Vice City robberies (1 Dec): the safe in the top-floor office next to the Cuban flag, code 1965. Relay record 14 (item 13, T21): upper level near the skylight; no flag. Held as written."
+  },
+  {
+   "claim": "law-crime.no-bank-jobs-before-jammer",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read KeenGamer fence guide (19 Nov): fences refuse marked bills until you own the jammer from Credit Check. GTABase blocked (not requested). Held as written."
+  },
+  {
+   "claim": "law-crime.randys-wish-list-18-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read KeenGamer steal-any-car (20 Nov): 18 expensive vehicles; keep them in good condition. Player.One (25 Nov): 18 high-end cars, each can pay $30,000 or more in perfect condition. Held as written."
+  },
+  {
+   "claim": "law-crime.stick-up-count-109",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read PowerPyx robbery types (23 Nov): 72 convenience, 14 liquor; the Progress menu tracks 23 fast-food joints, 21 on the map; no combined total. Convenience and liquor pages (18 Nov): 72 and 14. Relay record 17 (item 15, R9): restaurants on the map, not in the list or counter. The 107 to 109 sum is ours, now labelled."
+  },
+  {
+   "claim": "law-crime.garage-drop-off-chapter-3",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read GAMES.GG stash bags (21 Nov): reach Chapter 3 with Yasmani as a fence; leave goods at a garage and choose the fence. PowerPyx fences (18 Nov): same, in Chapter 3 after unlocking Yasmani. Held as written."
+  },
+  {
+   "claim": "law-crime.yasmani-atms-one-day",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read PowerPyx ATM jobs (27 Nov): the three ATMs are full for one in-game day; missing them still lets you pay for further tips and get his later jobs. 'Later ATM jobs' was sharper than the page."
+  },
+  {
+   "claim": "law-crime.store-robbery-three-stars",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read Red Bull (30 Nov): robbing stores and businesses listed under 3 stars; each level reached as a crime escalates. GAMES.GG (19 Nov): a store robbery gives 1 or 2 stars. Text held; the detail's ceiling-versus-start reading is ours and now says so."
+  },
+  {
+   "claim": "law-crime.carter-mining-two-safes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read VICE (4 Dec): two safes; the yellow note on the drug-packing table and the green note in the basement stash room; it does not pair notes with safes. The text gave the green note to the second safe; corrected."
+  },
+  {
+   "claim": "law-crime.kamar-devon-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read GTA BOOM (25 Nov): K17 on the kitchen counter, Argonaut watch at the counter with the monitors; no safe mentioned. xboxplay.games (24 Nov): two key valuables, K17 in a case on the kitchen counter, watch by the table monitor; no safe. Mentions: Dexerto (22 Nov), detonated (20 Nov), Output Lag (5 Dec), gta6playertools (2 Dec, kitchen counter). AlcastHQ blocked (not requested). 'Has no safe' was read from silence; reworded."
+  },
+  {
+   "claim": "meta-tech.critics-praise",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read Wikipedia: critics praised the visuals, sound design, detail, open world, characters and narrative; the Jason and Lucia relationship widely highlighted, the NYT calling it the main highlight. Held as written."
+  },
+  {
+   "claim": "meta-tech.fake-pc-downloads-warning",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read IBTimes (26 Nov): GitHub reportedly removed Project Leonida, an unofficial PC port, and its forks at Take-Two's request; no fake builds or archives. Wikipedia: early-access promises used for malware and fraud; legal action against unofficial ports on GitHub; a PC port confirmed in December 2026. Fake builds and password-locked archives were on no page; text reworded, IBTimes now supports, two asks removed."
+  },
+  {
+   "claim": "meta-tech.labour-controversy",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read Wikipedia: 34 dismissed in October 2025 amid union-busting allegations; a later union recognition vote among British staff failed (BBC, 26 Nov). Held as written."
+  },
+  {
+   "claim": "meta-tech.launch-traffic",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read Wikipedia: Comcast's highest-traffic day, about a quarter from the game (PC Gamer reference: nearly a quarter at peak); PSN sign-in and download disruption hours before release. Held as written."
+  },
+  {
+   "claim": "meta-tech.physical-sales-records",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read Wikipedia: US over 1 million physical copies, the year's best-selling physical game; UK £32 million, biggest physical launch since 2018; Spain's biggest physical launch ever. No 'code-in-box'; the UK figure is not a record. Reworded."
+  },
+  {
+   "claim": "meta-tech.playstation-player-count",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read Wikipedia: over 39 million players on PlayStation 5, per Sony; no time frame in the text, references dated 23 and 24 Nov (Gematsu, Eurogamer). 'In its first days' replaced with the date."
+  },
+  {
+   "claim": "meta-tech.relationship-backlash",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read Wikipedia: right-wing and manosphere commentators objected to the relationship; a writer was harassed in a backlash over Lucia's inclusion, not over the relationship mechanics; no 'culture war'. GTABase blocked (not requested). Reworded."
+  },
+  {
+   "claim": "meta-tech.ties-ocarina-record",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read Wikipedia: 99 on Metacritic, tied with Ocarina of Time as the best-reviewed (GamesRadar+, IGN, 18 Nov). Held as written."
+  },
+  {
+   "claim": "meta-tech.tu-930-fix-count-124",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read NiaDB patch notes: 124 fixes (131 across both); section counts add to 124, no mismatch found today. Rockstar Support (read in a browser tab, 30 Nov): no total; 117 fix lines plus 7 sub-items. Text held; the Olhar Digital credit (not cited) dropped from the detail, one ask removed."
+  },
+  {
+   "claim": "meta-tech.bug-partner-bag-handoff",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Read Shacknews (23 Nov) and Rockstar Support launch updates (read in a browser tab, 23 Nov): fixed partners not handing over bags for sale to fences. Held as written."
+  },
+  {
+   "claim": "meta-tech.bug-buckme-interest",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Read Shacknews (30 Nov), Rockstar Support (browser tab, 30 Nov) and Game Informer (30 Nov): 930.087.001 fixed interest payments blocked for BuckMe balances. Held as written."
+  },
+  {
+   "claim": "meta-tech.bug-ultimate-content-missing",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Read Shacknews (30 Nov) and Rockstar Support (browser tab): some Ultimate Edition content not appearing at in-game stores and businesses, fixed in 930.087.001. ConsolePulse (30 Nov): 'some edition content'. Held as written."
+  },
+  {
+   "claim": "meta-tech.pre-load-date-12-nov",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "debunked",
+   "note": "Read Gematsu (24 Jun): digital pre-load from 12 Nov. Rockstar platforms FAQ (browser tab, 18 Nov): pre-load 10 Nov; code-in-box expected at retailers from 12 Nov. Newswire (browser tab, 3 Nov): same. Pre-order FAQ (browser tab, 26 Jun): no date. The detail cited a 10 Nov Newswire post no row links; dropped. Stays debunked."
+  },
+  {
+   "claim": "meta-tech.check-installed-version",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read The Click (30 Nov, upd 4 Dec): PS5 Options > Information; Xbox Manage game and add-ons > Updates; builds given as 'reported'. Text held; the qualifier restored in the detail."
+  },
+  {
+   "claim": "progression.steroids-last-rest-of-chapter",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read Beebom (2 Dec): accepting maxes Strength and changes her body for the rest of the chapter; silent on Chapter 5. PowerPyx (20 Nov): affects her physicality for the rest of the game. 'Only' was ours; text reworded to Beebom's account. Stays disputed."
+  },
+  {
+   "claim": "progression.ch2-farm-strawberry-temporary",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read PowerPyx (18 Nov): temporarily buffs all stats. Push Square (25 Nov): temporary stamina buff. FinalBoss (20 Nov, upd 1 Dec): temporary stat boost. Held as written; PowerPyx link note corrected (no Belville van on the page; $5,000 asked)."
+  },
+  {
+   "claim": "progression.cp-psycho-oddities",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read gta.wiki Criminal Profile (6 Dec): Psycho examples include desecrating a corpse, damaging cemetery headstones, poaching and shooting explosive barrels. Held as written."
+  },
+  {
+   "claim": "progression.cp-surrender-lost-at-violent",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read gta.wiki (6 Dec): at Violent police give no surrender option, even at one star. PC Gamer (read in a browser tab, 18 Nov; no text for the fetch tool): the surrender loss is listed under Psycho. GTABase blocked (not requested). Held as written."
+  },
+  {
+   "claim": "progression.dolores-chapter-2",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read gta.wiki Dolores (28 Nov): escapes the fire and nests under the stairs of the burned ruins, found there at any time after. Held as written."
+  },
+  {
+   "claim": "progression.rel-story-missions-not-enough",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read gta.wiki Relationship Status (6 Dec): Hot Together cannot be reached with missions alone; free-roam time together is needed. Held as written."
+  },
+  {
+   "claim": "progression.gym-list-and-prices",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read gta.wiki Weightlifting (30 Nov): Ajax $1,800, Zenith $900, Vice Seven $450, Venus $600, Grand Majestic $250, Muscle Sands free (Ocean Beach). NeonLightsMedia (27 Nov): nine gyms, Zenith $750. Beebom (20 Nov, mentions): some around $600. Text held; the detail hid the Zenith split and overstated 'only'."
+  },
+  {
+   "claim": "progression.partner-workout-session-ends",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read gta.wiki Weightlifting (30 Nov): tell the partner to finish at any time, or leave the gym or its vicinity. Held as written."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.ofzenandcomputing.com/gta-6-save-for-the-future-mission-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/how-to-make-money-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/in-en/gta-6-fence-locations-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://stealthygaming.com/?p=38083",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y8ctc3/not_many_fences_in_the_game/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/?p=375882",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/gta-6/map/stick-up/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-20-kitty-litter-lab-locations-and-how-to-destroy-them/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-all-kitty-litter-lab-locations-in-vice-city/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/?p=370160",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/grand-theft-auto-vi-how-to-find-all-20-kitty-litter-labs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/grandtheftauto/comments/1ycriwa/gta6_do_the_kitty_litter_labs_and_cals_fishing/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-tyrone-kitty-litter-labs-guide-dcaa",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/what-happens-when-you-die-or-get-arrested-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Bank_Jobs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/robberies",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://holdtoreset.com/how-to-find-the-mill-station-radar-base-and-get-the-experimental-drug-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-casa-guardia-all-key-valuables/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://libertycity.net/map/gta6/towable-atms/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/stick-ups",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://newsweek.com/gta-6s-new-police-system-ends-the-easy-getaway-with-flock-like-cameras-12743394",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-smash-n-grab-jewelry-stores-1295255",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://thethumbwars.com/gta-6-all-ptt-youngins-robbery-opportunities-in-chapter-3-and-how-to-complete-them/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-open-bank-vaults-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-carter-mining-boathouse-safe-code/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-carter-mining-boathouse-robbery-65f9",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-laundering-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-yasmani-tail-the-security-van-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-atm-robbery-guide-how-to-make-100k-fast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-payday-loan-store-locations-aZlQO5G368xU",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y5gvcc/luckiest_most_bumbled_job/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-steal-any-car-key-cloner-slim-jim-trackers/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-robbery-types/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-convenience-stores-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-liquor-stores-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y5tedj/why_do_stick_ups_not_have_a_completion_check_mark/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-stash-bags-where-to-sell-avoid-dye-packs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-kamar-devon-community-center-robbery-260f",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://xboxplay.games/gta-6/gta-6-kamar-devon-community-center-valuable-locations-77548",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/ptt-youngin-k17/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://detonated.com/gta-6-weapon-variant-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta6playertools.com/locations/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/take-two-removes-unofficial-gta-6-pc-projects-1834878",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-review-bombed-on-metacritic",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://meowdb.com/gta6/patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://consolepulse.com/multiplatform/gta/guides/gta-6-patch-notes-tracker",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gematsu.com/2026/06/grand-theft-auto-vi-pricing-ultimate-edition-and-pre-order-bonuses-announced",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/3iH5w2nKVFySqs7hrONlLS/grand-theft-auto-vi-pre-order-information",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/gta-6-update-not-showing/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-making-gainz/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-collect-chemicals-for-kyle-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-kyle-questline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Criminal_Profile",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-criminal-profile-explained-professional-to-psycho",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-criminal-profile-honor-system-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Dolores",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Relationship_Status",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Weightlifting",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/how-to-increase-stats-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

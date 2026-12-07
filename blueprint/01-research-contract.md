@@ -58,6 +58,62 @@ agree, and the app labels it as relayed. It rises above `anecdotal` only when
 a source we read ourselves supports it. A relayed claim with no thread URL is
 a `lead`.
 
+**Applying the status table (added 2026-12-07; D-050, D-052, D-053, D-054).**
+
+1. **The main claim sets the status.** A note says one main thing, the thing a
+   reader acts on: the place, the price, the requirement, the yes or no, what
+   opens a mission or what it opens. The table is applied to that claim. If the
+   main claim rests on one page, the note takes the status one page allows,
+   however many pages back its side details.
+   A side detail (a name, a wait, a second figure, a tip) carried by fewer
+   pages does not lower the note. The text or detail credits that page by
+   name: "PowerPyx puts the wait at a few days". An uncredited single-page
+   side detail is a fault, like overreach.
+   Every name in a detail ("PowerPyx says", "the update notes") must be a page
+   cited on the note.
+2. **Silence is not absence.** A page that does not list a thing does not say
+   it is missing. "Not sold at", "only at", "no ... in" and "the only" need a
+   page that says so: a list that calls itself complete, a stated exclusive,
+   or a test that looked and did not find. Otherwise write what the page lists
+   and whose list it is: "KeenGamer lists no store-only variant there".
+3. **An unfinished page gives a floor, not a total.** A count or list from a
+   page that marks itself in progress, partial or still being updated is "at
+   least N" or "N on PowerPyx's list, unfinished when read". No note resting
+   on such a page says "all", "every" or a total until a finished page or
+   Rockstar gives one.
+4. **Pre-release pages.** A page written before release from trailers,
+   previews, announcements or hands-on events keeps its tier as published.
+   Guides dated 18 Nov 2026, written from review copies of the finished game,
+   are not pre-release in this sense.
+   - Its link note says it is a preview.
+   - The check note says "pre-release".
+   - It supports what it could have seen: Rockstar's announcements, the
+     trailers, preview sessions. For how the released game plays, it is linked
+     as `mentions`, unless it reports a hands-on session in its own words.
+   - A page dated before release that describes released play is a dating
+     question. Record the dates the page shows, published and updated. Correct
+     `published` only to a first-publication date the page shows.
+5. **A wiki is not first-hand by itself.** A crowd-edited wiki is tier 3, but
+   the "tier 2 plus first-hand tier 3" route to `confirmed` needs a person
+   reporting their own play: a post, a comment, a video. A wiki line has no
+   identifiable first-hand author and often restates a guide, so tier 2 plus a
+   wiki page is `reported`.
+   The exception is a wiki page that shows first-hand evidence for that fact:
+   its own capture described, a datamined table, a signed editor's note. Then
+   the link note says so, the link's `basis` is `observed`, and it counts. A
+   wiki's source row has kind `wiki`. The build applies this: a wiki link
+   without a first-hand basis does not count toward `confirmed`.
+6. **A publisher's own figure.** An aggregator's page is the first-party
+   record of the score it publishes. Its source row is tier 1 for that number
+   and for nothing else it says.
+7. **A site that refuses is not read.** Pages are fetched with the fetch tool,
+   one request per page, as what it is. No script poses as a browser, and a
+   refusal is not worked around by another tool, route or session. The page is
+   recorded as blocked; a clause resting only on it stays if nothing read
+   contradicts it, the check says so, and the note is not raised on it. A site
+   that asks automated tools not to collect its content is recorded as "not
+   read, at the site's request".
+
 ## Claim kinds
 
 `fact` (a hard property of the game), `mechanic` (how a system behaves),

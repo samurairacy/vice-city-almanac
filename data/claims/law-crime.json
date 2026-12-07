@@ -1202,7 +1202,7 @@
   {
     "id": "law-crime.store-robbery-three-stars",
     "text": "Robbing a store or business is a three-star crime.",
-    "detail": "Red Bull's per-star list may describe the ceiling with resistance; GAMES.GG describes the starting level.",
+    "detail": "Our reading, not the guides': Red Bull describes each level as reached when a crime escalates, so its list may give where a robbery can end up, while GAMES.GG gives where one starts.",
     "kind": "mechanic",
     "status": "disputed",
     "spoiler": 0,
@@ -1248,7 +1248,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.store-robbery-star-level",
     "impact": 2
@@ -4991,10 +4991,10 @@
   },
   {
     "id": "law-crime.yasmani-van-tip-after-vault-mission",
-    "text": "Yasmani sells armoured-van locations for $10,000 once you finish That's Where The Money Is... late in Chapter 4.",
-    "detail": null,
+    "text": "Yasmani sells armoured-van tips for $10,000 once you have done his two Payday Loans jobs and finished That's Where The Money Is..., the optional late-Chapter-4 mission that opens vault robberies.",
+    "detail": "PowerPyx's bank-jobs and money guides and KeenGamer's Payday Loans and bank-robbery guides give both conditions. GAMES.GG and AltChar name only the Payday Loans jobs and put the tips later.",
     "kind": "mechanic",
-    "status": "disputed",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 4,
     "chapter_to": null,
@@ -5005,7 +5005,9 @@
     "tags": [
       "bank",
       "armoured-van",
-      "tip"
+      "tip",
+      "robbery",
+      "price"
     ],
     "asks": [
       "where to find armored trucks",
@@ -5023,7 +5025,8 @@
     ],
     "entities": [
       "character:yasmani",
-      "mission:thats-where-the-money-is"
+      "mission:thats-where-the-money-is",
+      "item:yasmani-security-van-tip"
     ],
     "sources": [
       {
@@ -5034,21 +5037,45 @@
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-laundering-explained/",
-        "stance": "contradicts",
+        "stance": "mentions",
         "access": "read",
-        "note": "Says the tip is available after two Payday Loans jobs."
+        "note": "Tips after two Payday Loans robberies, sold later; no chapter given for them."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
         "stance": "supports",
         "access": "read",
-        "note": "Sold once the Chapter 4 vault robberies open."
+        "note": "Payday Loans Jobs are the requirement; tips sold once the Chapter 4 vault robberies open."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-yasmani-tail-the-security-van-walkthrough/",
         "stance": "supports",
         "access": "read",
-        "note": "Finish the cafe van job, then pay Yasmani $10,000 for a van tip."
+        "note": "Requires the Chapter 4 mission, then $10,000 to Yasmani; Payday Loan jobs listed as an earlier step, no count."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Two Payday Loans robberies first; tips after the Chapter 4 vault-tutorial mission."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same two conditions."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Payday Loan jobs done; tips bought during Chapter 4; vaults need the late-Chapter-4 mission."
+      },
+      {
+        "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-payday-loan-store-locations-aZlQO5G368xU",
+        "stance": "mentions",
+        "access": "read",
+        "note": "After at least two Payday Loans stores, for vault jobs later on; no chapter."
       }
     ],
     "first_seen": "2026-11-18",
@@ -5059,10 +5086,10 @@
   },
   {
     "id": "law-crime.yasmani-van-tip-after-payday-jobs",
-    "text": "Yasmani sells armoured-van tips for $10,000 after two Payday Loans jobs for him.",
-    "detail": null,
+    "text": "Yasmani's two Payday Loans jobs are needed before he will sell his $10,000 armoured-van tips, but he sells them only later, in Chapter 4, once vault robberies open.",
+    "detail": "PowerPyx and KeenGamer tie the tips to the Payday Loans jobs and to a Chapter 4 mission; GAMES.GG, AltChar and KeenGamer's fence guide name only the jobs.",
     "kind": "mechanic",
-    "status": "disputed",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -5097,19 +5124,19 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-laundering-explained/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "After two Payday Loans robberies; the tips come later, no chapter."
       },
       {
         "url": "https://www.gtabase.com/gta-6/articles/how-to-open-bank-vaults-in-gta-6",
-        "stance": "contradicts",
+        "stance": "mentions",
         "access": "read",
-        "note": "Ties it to That's Where The Money Is... in Chapter 4."
+        "note": "Ties it to a Chapter 4 mission. Not re-read (refused site); stance changed on the recorded note alone, since that does not deny the jobs."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Mentions the $10,000 route tip without timing."
+        "note": "His two Payday Loan robberies unlock garage drop-offs and the $10,000 van tips; no chapter for the tips."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
@@ -5121,17 +5148,17 @@
         "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-payday-loan-store-locations-aZlQO5G368xU",
         "stance": "supports",
         "access": "read",
-        "note": "After at least two Payday stores."
+        "note": "After at least two Payday Loans stores, for vault jobs later on."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
         "stance": "supports",
         "access": "read",
-        "note": "After his earlier robbery jobs including Payday Loans."
+        "note": "Payday Loan jobs needed; tips sold during Chapter 4."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.yasmani-van-tip-unlock",
     "impact": 2
@@ -5141,7 +5168,7 @@
     "text": "100% completion requires robbing all 8 big banks and all 14 small banks.",
     "detail": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -5195,7 +5222,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5454,7 +5481,7 @@
     "text": "There are 35 Smash 'n' Grab targets (jewelry stores and pawn shops), and 100% completion and the A Long Road trophy need 34 of them.",
     "detail": "No guide read names a store that is left out.",
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": 3,
     "chapter_to": null,
@@ -6446,7 +6473,7 @@
   },
   {
     "id": "law-crime.plate-reading-cameras-rumour",
-    "text": "Traffic cameras read licence plates and flag stolen cars to police.",
+    "text": "Outlets reading leaked footage say traffic cameras scan licence plates, and Newsweek adds that cars can be traced by their plates; Rockstar has not called the feature a plate reader.",
     "detail": null,
     "kind": "rumour",
     "status": "anecdotal",
@@ -6486,7 +6513,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -8404,10 +8431,10 @@
   },
   {
     "id": "law-crime.la-cascara-firebug-locked",
-    "text": "La Cascara's Vapid Firebug Dominator is locked, so you get in by breaking a window and hotwiring it.",
-    "detail": "KeenGamer says the car is locked and suggests it as the getaway car; Insider Gaming also has you break a window and hotwire it. Neither page mentions a Slim Jim.",
+    "text": "To take La Cascara's Vapid Firebug Dominator, break a window and hotwire it; KeenGamer says the car is locked and recommends it as the getaway car.",
+    "detail": "Insider Gaming and KeenGamer both have you smash a window and hotwire it. Only KeenGamer says it is locked; it adds that the car has nitrous and that guards turn on you near it. Neither page mentions a Slim Jim.",
     "kind": "tip",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
@@ -11787,7 +11814,7 @@
   },
   {
     "id": "law-crime.kamar-devon-valuables",
-    "text": "Kamar Devon Community Center has no safe: take the PTT Youngin$ K17 from the kitchen counter and the Novak Laurent Argonaut watch by the monitors.",
+    "text": "Kamar Devon Community Center's two key valuables are the PTT Youngin$ K17, on the kitchen counter, and the Novak Laurent Argonaut watch, by the monitors; neither guide mentions a safe.",
     "detail": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -11861,11 +11888,11 @@
         "url": "https://gta6playertools.com/locations/unique-weapons",
         "stance": "mentions",
         "access": "read",
-        "note": "Names the Kamar Devon Community Center."
+        "note": "K17 in a weapon case on the kitchen counter inside the community center."
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -13051,8 +13078,8 @@
   },
   {
     "id": "law-crime.cigar-import-front-entry",
-    "text": "The Cigar Import Front is behind Palmis Liquor in La Perle. The entry keypad takes 1426 (KeenGamer) or a Snap Gun (GTA BOOM); GTA BOOM and VICE break the safe open without a code.",
-    "detail": "KeenGamer calls the keypad door the front door, says 1426 opens only the entrance, and says the safe's code must be found on site. GTA BOOM's entrance is a rear door by the car park; its safe paid $4,510, against a map take of $4,700 to $5,700.",
+    "text": "The Cigar Import Front is behind Palmis Liquor in La Perle. The entry keypad takes 1426 (KeenGamer), or use a Snap Gun or Break Open (GTA BOOM). GTA BOOM broke the safe open with no code, and VICE lists it as a no-code safe.",
+    "detail": "KeenGamer calls the keypad door the front door and says 1426 opens only the entrance; its table row can read as if 1426 were the safe's code. It says to find the safe's code inside but gives none and names no place, with Plant Explosive as its fallback; GTA BOOM found no note. GTA BOOM's entrance is a rear door by the car park; its safe paid $4,510, against a map take of $4,700 to $5,700.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -13097,7 +13124,7 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": "Front-door keypad 1426 opens only the entrance; the safe code is found on site."
+        "note": "Front-door keypad 1426 opens only the entrance; says the safe code is found inside, gives none; explosive fallback."
       },
       {
         "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
@@ -13746,7 +13773,7 @@
   },
   {
     "id": "law-crime.carter-mining-one-safe",
-    "text": "GTA BOOM says the Carter Mining safe is the boathouse's only marked key valuable; Beebom took about $13,000 to $14,000 from it.",
+    "text": "GTA BOOM says the Carter Mining safe is the boathouse's only marked key valuable; Beebom, describing one safe, puts about $14,000 in it and $13,000 to $14,000 on clearing the site.",
     "detail": null,
     "kind": "fact",
     "status": "disputed",
@@ -13781,7 +13808,7 @@
         "url": "https://beebom.com/gta-6-carter-mining-boathouse-safe-code/",
         "stance": "supports",
         "access": "read",
-        "note": "About $13,000 to $14,000 from clearing the boathouse; does not say whether other key valuables exist."
+        "note": "Describes one safe, about $14,000 inside; clearing the site nets $13,000 to $14,000; code 0886 or 9842."
       },
       {
         "url": "https://www.gtaboom.com/gta-6-carter-mining-boathouse-robbery-65f9",
@@ -13798,7 +13825,7 @@
   },
   {
     "id": "law-crime.carter-mining-two-safes",
-    "text": "VICE says Carter Mining Boathouse has two safes, the second's code on a green note in the basement stash room.",
+    "text": "VICE counts two safes at Carter Mining Boathouse and sends you to two notes for their codes, a yellow one on the drug-packing table and a green one down in the basement stash room; it does not pair notes with safes.",
     "detail": null,
     "kind": "fact",
     "status": "disputed",
@@ -13836,7 +13863,7 @@
       }
     ],
     "first_seen": "2026-12-04",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.carter-mining-safe-count",
     "impact": 1
@@ -13844,7 +13871,7 @@
   {
     "id": "law-crime.the-sirens-chest-smash-n-grab",
     "text": "The Siren's Chest is a jewelry store in Key Lento, Mariana County: come over from Maroon Key on Route 1A and it is just past the bridge, south-west of the town label. Map take $1,000 to $10,000, low security.",
-    "detail": null,
+    "detail": "PowerPyx opens jewelry stores after Yasmani's Jewelry Jobs, halfway through Chapter 3. AllThings files this store in a table headed Chapter 2 and gives no unlock point.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -13896,7 +13923,7 @@
         "url": "https://allthings.how/?p=369961",
         "stance": "supports",
         "access": "read",
-        "note": "Map card."
+        "note": "Map card; filed under a Chapter 2 heading with no unlock point given."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14219,7 +14246,7 @@
   {
     "id": "law-crime.donovan-banks-and-co-smash-n-grab",
     "text": "Donovan Banks & Co. is a jewelry store in Peacock Bay, Vice-Dale County, near the I-97 exit, with the highway on one side and the Oceanarium road on the other. Map take $14,000 to $25,000, medium security.",
-    "detail": null,
+    "detail": "PowerPyx opens jewelry stores after Yasmani's Jewelry Jobs, halfway through Chapter 3. AllThings files this store in a table headed Chapter 2 and gives no unlock point.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -14270,7 +14297,7 @@
         "url": "https://allthings.how/?p=369961",
         "stance": "supports",
         "access": "read",
-        "note": "Map card."
+        "note": "Map card; filed under a Chapter 2 heading with no unlock point given."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14282,7 +14309,7 @@
   {
     "id": "law-crime.plush-jewelers-smash-n-grab",
     "text": "Plush is a jewelry store in Tequesta, Vice-Dale County, east of I-97, north of the Tequesta label. Map take $9,000 to $20,000, medium security.",
-    "detail": null,
+    "detail": "PowerPyx opens jewelry stores after Yasmani's Jewelry Jobs, halfway through Chapter 3. AllThings files this store in a table headed Chapter 2 and gives no unlock point.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -14334,11 +14361,11 @@
         "url": "https://allthings.how/?p=369961",
         "stance": "supports",
         "access": "read",
-        "note": "Map card."
+        "note": "Map card; filed under a Chapter 2 heading with no unlock point given."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -16361,7 +16388,7 @@
     "text": "Where a store has a back-room safe, loot it as well as the display cases: guides warn that smashing the cases alone may not mark the Smash 'n' Grab complete.",
     "detail": "PowerPyx, gta.wiki, Power Up Gaming and The Droid Guy all hedge it; FinalBoss only says to loot the safe where the job has one.",
     "kind": "warning",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -16471,7 +16498,7 @@
     "text": "Find Smash 'n' Grabs under Map, Robberies, Smash 'n' Grabs: dark green markers are still to rob, bright green ones are done.",
     "detail": null,
     "kind": "tip",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -16532,7 +16559,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -16884,7 +16911,7 @@
         "url": "https://thedroidguy.com/gta-6-smash-n-grab-jewelry-stores-1295255",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Snap Gun on the back door, alarm panel off, shoot the cameras; a camera or guard spotting you stops the trophy. Credits this section to AlcastHQ."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
@@ -16899,7 +16926,7 @@
         "note": "Agrees on the Snap Gun and the back door."
       }
     ],
-    "first_seen": null,
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -18854,7 +18881,7 @@
     "text": "In a vault job, follow the armoured van to the bank, subdue the guard once the vault opens, take the cash cart, open the deposit boxes Focus highlights and pass full bags to your partner.",
     "detail": null,
     "kind": "strategy",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 1,
     "chapter_from": 4,
     "chapter_to": null,
@@ -18923,7 +18950,7 @@
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -18989,7 +19016,7 @@
     "text": "Bank safe codes are not the same in every game: look for the number on a sticky note or computer screen in the office, or get it from a guard or the staff.",
     "detail": null,
     "kind": "mechanic",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -19572,7 +19599,7 @@
     "text": "Quick Buck La Perle is a Payday Loans store in La Perle, Vice-Dale County. Map take $5,000 to $15,000, medium security.",
     "detail": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -19629,7 +19656,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -20377,7 +20404,6 @@
       "activity:store-robbery",
       "region:vice-dale-county",
       "location:palmis-liquor",
-      "location:cigar-import-front",
       "region:bayside",
       "region:ocean-beach",
       "region:tequesta"
@@ -20403,7 +20429,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -20604,8 +20630,8 @@
   },
   {
     "id": "law-crime.palmis-liquor-stick-up",
-    "text": "Palmis Liquor in La Perle is one of the ten Vice-Dale liquor stores on the stick-up list.",
-    "detail": null,
+    "text": "Palmis Liquor is one of the ten Vice-Dale liquor stores on PowerPyx's list, which it says can be robbed; KeenGamer puts it in La Perle, off Del Rio Boulevard.",
+    "detail": "PowerPyx gives no district; it puts takings at about $100 to $3,000 depending on the store. KeenGamer mentions the shop only as the cover for the Cigar Import Front in its back room.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -20642,17 +20668,17 @@
         "url": "https://www.powerpyx.com/gta-6-all-liquor-stores-locations/",
         "stance": "supports",
         "access": "read",
-        "note": "One of Vice-Dale's 10 liquor stores; no district given."
+        "note": "Number 6 of Vice-Dale's ten liquor stores; stores can be robbed in general; no district."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
-        "note": "Puts Palmis Liquor in La Perle, off Del Rio Boulevard."
+        "note": "La Perle, Del Rio Boulevard, as the shop over the Cigar Import Front; not treated as a stick-up."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -20764,7 +20790,7 @@
   },
   {
     "id": "law-crime.stick-up-count-109",
-    "text": "PowerPyx counts 72 convenience stores, 14 liquor stores and 23 fast-food joints in the Progress menu (21 on the map): 107 to 109 stick-ups in all.",
+    "text": "PowerPyx counts 72 convenience stores and 14 liquor stores to rob, and says the Progress menu tracks 23 fast-food joints though only 21 are on the map: 107 to 109 stick-ups by our sum.",
     "detail": null,
     "kind": "fact",
     "status": "disputed",
@@ -20887,7 +20913,7 @@
   },
   {
     "id": "law-crime.stick-up-count-33",
-    "text": "AllThings' Leonida map shows 33 stick-ups, each with an area and a take value.",
+    "text": "AllThings' Leonida map shows 33 stick-ups, each with its area and all but two with a take value.",
     "detail": null,
     "kind": "fact",
     "status": "disputed",
@@ -20928,7 +20954,7 @@
       }
     ],
     "first_seen": null,
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.stick-up-count",
     "impact": 1
@@ -21236,7 +21262,7 @@
   },
   {
     "id": "law-crime.towable-atm-count-127",
-    "text": "KeenGamer counts 127 towable ATMs among 227 ATMs in Leonida; the towable ones are outdoor machines, and indoor ATMs cannot be pulled.",
+    "text": "KeenGamer counts 127 towable ATMs among 227 ATMs in Leonida; the towable ones are generally outside buildings, and indoor machines cannot be robbed this way.",
     "detail": null,
     "kind": "fact",
     "status": "disputed",
@@ -21279,7 +21305,7 @@
       }
     ],
     "first_seen": "2026-12-02",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.towable-atm-count",
     "impact": 1
@@ -21852,7 +21878,7 @@
   },
   {
     "id": "law-crime.yasmani-atms-one-day",
-    "text": "PowerPyx says Yasmani's three marked ATMs stay up for one in-game day; missing them does not lock you out of later ATM jobs.",
+    "text": "PowerPyx says Yasmani's three marked ATMs stay full for one in-game day; missing them does not stop you buying his later tips or getting his later jobs.",
     "detail": null,
     "kind": "fact",
     "status": "disputed",
@@ -21893,7 +21919,7 @@
       }
     ],
     "first_seen": "2026-11-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.yasmani-atm-targets-daily",
     "impact": 1
@@ -23754,7 +23780,7 @@
     "text": "Vice City pawn shops with a back-room safe to crack, from mid Chapter 2: Dorado Pawn Shop, Down Town Pawn, Ernesto's Pawn, Fast Cash, Joyeria Empenos, Pawn City, Pawn Stash, Vice City Pawn, White Sands Jewelry Pawn.",
     "detail": "Districts (Power Up Gaming): Dorado Pawn Shop, Down Town Pawn and White Sands Jewelry Pawn in Rockridge; Ernesto's Pawn and Joyeria Empenos in Southside; Pawn City in Salton; Fast Cash in Little Cuba; Vice City Pawn in Crosstown; Pawn Stash in La Perle. That these districts are Vice City is the Almanac's map. Power Up Gaming says a code is written somewhere in the shop, where Focus can help pick it out, or comes from an employee who gives in when threatened; none of the guides read gives a code for these nine. Takes by store (PowerPyx): Dorado Pawn Shop $4,500 to $12,000; Down Town Pawn $1,000 to $10,000; Ernesto's Pawn $4,500 to $12,000; Fast Cash $1,000 to $10,000; Joyeria Empenos $4,500 to $12,000; Pawn City $1,000 to $10,000; Pawn Stash $4,500 to $12,000; Vice City Pawn $4,500 to $12,000; White Sands Jewelry Pawn $4,500 to $12,000. Just outside the city: Hamlet Pawn (Hamlet) and Casa De Empeno (Ocean Beach).",
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
@@ -24805,7 +24831,7 @@
   {
     "id": "law-crime.busted-if-either-arrested",
     "text": "In a chase with Jason and Lucia together, either one being arrested counts as Busted.",
-    "detail": "GAMES.GG says the game can show Busted even if the other one gets away. Beebom says keeping the two apart until things cool down clears the two-people sign; GAMES.GG says to split up and evade separately, with an escape route for each.",
+    "detail": "GAMES.GG says the game can show Busted even if the other one gets away. Beebom, writing before release from Rockstar's previews, says keeping the two apart until things cool down clears the two-people sign; GAMES.GG says to split up and evade separately, with an escape route for each.",
     "kind": "warning",
     "status": "reported",
     "spoiler": 0,
@@ -24844,7 +24870,7 @@
         "url": "https://beebom.com/gta-6-wanted-system-explained/",
         "stance": "supports",
         "access": "read",
-        "note": "If Jason or Lucia is arrested during a pursuit, the Busted screen appears."
+        "note": "Written before release from previews: an arrest of either Jason or Lucia in a pursuit brings up Busted."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-wanted-levels-how-to-lose-the-police/",
@@ -24931,7 +24957,7 @@
   {
     "id": "law-crime.mill-station-from-chapter-1",
     "text": "Mill Station Radar Base, north of Watson Bay, can be raided from Chapter 1 in free roam; no mission opens it.",
-    "detail": "One thin guide. KeenGamer's and PowerPyx's lists give its place but not when it opens.",
+    "detail": "Rests on one thin guide.",
     "action": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -25042,7 +25068,7 @@
   {
     "id": "law-crime.ptt-youngins-sites-chapter-3",
     "text": "Kamar Devon Community Center, a PTT Youngin$ site, comes up in Chapter 3, when Boobie sends you its location.",
-    "detail": null,
+    "detail": "KeenGamer says none of the Vice City robbery sites, this one included, needs a story unlock: they are open once you reach the city.",
     "action": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -25653,7 +25679,11 @@
       "crime in the middle of nowhere",
       "fewer cops outside the city",
       "county police jurisdictions",
-      "does location affect wanted level"
+      "does location affect wanted level",
+      "police in the swamp",
+      "cops in grassrivers",
+      "sheriff out in buckskin swamp",
+      "slower police response in the wilderness"
     ],
     "entities": [
       "system:wanted-level",
@@ -27426,8 +27456,8 @@
   },
   {
     "id": "law-crime.prisons-and-arrest",
-    "text": "Getting busted does not send you to prison: you are usually let go a short way from where you were caught. At Lucia's old prison in Hamlet you can talk at reception but not get back to the cells; a helicopter reaches its yard hoops.",
-    "detail": "Hamlet Correctional, called Hamlet Prison in the hoop guides (BoostBase says Rockstar's bio calls it Leonida Penitentiary), is in Hamlet, Vice-Dale County. Leonida State Prison, in Kelly County, is another prison with a hoop in its yard; Gfinity names its compound as a place where police helicopters spawn, and says breaching any heavily guarded compound brings a wanted level at once. BoostBase notes one guide claiming that surrendering sends you to jail, against the guides that recorded arrests. What being busted costs is in its own note. No guide read describes a prison break, a prison activity besides the hoops, or whether landing in a yard brings a wanted level. Asked of the relay.",
+    "text": "BoostBase says getting busted does not send you to prison: you are let go near where you were caught. Cultured Vultures knows no way back into Hamlet prison's cells; PowerPyx puts hoops in its yards, reached by helicopter.",
+    "detail": "Hamlet Correctional, called Hamlet Prison in the hoop guides (BoostBase says Rockstar's bio calls it Leonida Penitentiary), is in Hamlet, Vice-Dale County. Leonida State Prison, in Kelly County, is another prison with a hoop in its yard; Gfinity names its compound as a place where police helicopters spawn, and says breaching a heavily guarded compound brings a wanted level at once. The GTA Wiki, unsourced and marked for cleanup, lists trespassing into either prison as a four-star offence. BoostBase notes one guide claiming that surrendering sends you to jail, against the guides that recorded arrests; AllThingsHow also puts release on the street near the arrest. The Click, like PowerPyx, has four hoops in Hamlet's yards reached by helicopter. What being busted costs is in its own note. No guide read says whether the cell blocks or other insides beyond reception can be entered, or describes a prison break or a prison activity besides the hoops. Asked of the relay.",
     "action": null,
     "kind": "open-question",
     "status": "reported",
@@ -27501,6 +27531,13 @@
         "access": "read",
         "basis": "assertion",
         "note": "Leonida State Prison's compound is a place where a police helicopter spawns."
+      },
+      {
+        "url": "https://gta.wiki/w/Wanted_Level_in_GTA_VI",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Trespassing into either prison is listed as a four-star offence (unsourced)."
       }
     ],
     "first_seen": "2026-11-23",
@@ -27748,5 +27785,314 @@
     "version": null,
     "dispute": "dispute.arrest-impounded-stash-bags",
     "impact": 2
+  },
+  {
+    "id": "law-crime.mission-chases-come-back",
+    "text": "The Click: in some missions the next step waits until you lose the police; in The Impaler (Chapter 3) PowerPyx marks the drop-off only once you are clear of the police. AllThingsHow: being seen again where you fled brings the stars back.",
+    "detail": "For The Impaler's three stars PowerPyx gives an easy way out: follow the train tracks, which show on the map in the north of Ambrosia, into the rail tunnel, where police do not follow. In The Audacity (Chapter 3) you lose the police once you are out of the party, and the mission ends with a call when you are clear. The Click says a red Heat area after the stars clear is normal, not a stuck wanted level; it suggests restarting on the updated version, then retrying the checkpoint if the game offers one, and in free roam keeping an earlier working save in a separate slot. Missions that give you a wanted level are in their own note; the 30 November update fixed levels that rose or fell wrongly (The Click). No guide read says whether stars outlast a mission, or describes police that re-spawn by script. Asked of the relay.",
+    "action": null,
+    "kind": "mechanic",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "beginner"
+    ],
+    "tags": [
+      "wanted",
+      "police",
+      "missions"
+    ],
+    "asks": [
+      "wanted level keeps returning during a mission",
+      "stars come back after losing them",
+      "can't shake the cops in a story mission",
+      "police keep finding me mid mission",
+      "next objective won't appear until i lose police",
+      "impaler police chase",
+      "train tunnel lose cops ambrosia",
+      "do stars stay after mission passed",
+      "red heat after mission",
+      "chase restarts when spotted"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/?p=362929",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Heat stays round your last known position; being seen or committing a crime there brings the stars back."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-wanted-level-not-going-away/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Losing the police can be one step of a longer mission; a new sighting restarts a chase."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Three stars for the impound car; the drop-off is marked only once you have escaped; follow the tracks into the rail tunnel."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-the-audacity-attend-the-launch-party-walkthrough/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Once out of the party, lose the police; the mission completes on a call once you are clear."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.chapter-4-mission-chases",
+    "text": "PowerPyx: That's Where the Money Is… (Ch 4) gives four stars at once; once clear, swap cars off the main road and drop the disguise. VGC: in Power Play the first right avoids a roadblock. PowerPyx: Mansion Thrax, if seen, lose police first.",
+    "detail": "In That's Where the Money Is… PowerPyx has the partner drive, says the highway helps only with a very fast car, and warns of very frequent roadblocks. VGC: the police shoot vehicles up in Power Play, so take a car pointing down the road, not one facing you. Mansion Thrax is one of Randy's jobs: security who spot you call in the police, and PowerPyx suggests trying to knock out the nearby guards before taking the car. No guide read says whether stars carry past the end of these missions.",
+    "action": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "beginner"
+    ],
+    "tags": [
+      "wanted",
+      "police",
+      "missions"
+    ],
+    "asks": [
+      "four star bank robbery mission escape",
+      "chapter 4 police chase tips",
+      "roadblock on the highway mission",
+      "lose cops before delivering the car",
+      "change disguise after robbery",
+      "power play roadblock",
+      "mansion thrax police",
+      "how to escape the bank job chase"
+    ],
+    "entities": [
+      "system:wanted-level",
+      "mission:thats-where-the-money-is",
+      "mission:power-play"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Four stars at once; let the partner drive, swap cars in a car park off the main road, change out of the disguise."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-power-play-walkthrough-how-to-get-the-40000/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pick a car pointing down the road, not one facing you; the first right onto the motorway misses a roadblock."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-mansion-thrax-steal-the-truffade-thrax-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "If security spot you, police wait at the ferry dock; lose them before delivering the car."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.stick-ups-on-the-beach",
+    "text": "Beach stick-ups: in Ocean Beach the 247, LTD Food Mart, ¡Superprecios! Market, One Stop Liquor, Ocean Beach Liquor, Burger Shot and Pollo Diablo; in Washington Beach a 247 and RON Stop'N'Snack; Corked Wine Bank in Vice Beach.",
+    "detail": "Map-card takes (AllThingsHow): $500 to $2,000 at the convenience stores, $1,000 to $3,000 at the liquor stores and the two restaurants, whose cards also read dine-in only. PowerPyx spells the market !Superprecious!. The Click puts Corked Wine Bank under Ocean Beach, Vice Beach. PowerPyx lists A&L Surf Mart in Vice-Dale County between the Washington Beach and Ocean Beach stores; no page gives its area. AllThingsHow shows the Robberies progress screen counting fast-food joints on a page of their own; whether they count toward 100% is in the stick-up count notes. The beach jewellers and Casa De Empeno pawn shop are in their own notes.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "beginner"
+    ],
+    "tags": [
+      "robbery",
+      "stick-ups",
+      "locations"
+    ],
+    "asks": [
+      "which stores can you rob on the beach",
+      "ocean beach robbery spots",
+      "washington beach store to hold up",
+      "rob shops along vice beach",
+      "beach liquor store hold up",
+      "superprecios market",
+      "corked wine bank robbery",
+      "burger shot ocean beach rob",
+      "beach strip hold ups",
+      "south beach stores to rob"
+    ],
+    "entities": [
+      "activity:store-robbery"
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/?p=379937",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Map cards: the Ocean Beach and Washington Beach convenience and fast-food stores, with takes."
+      },
+      {
+        "url": "https://allthings.how/?p=364476",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Ocean Beach Liquor and One Stop Liquor in Ocean Beach, Corked Wine Bank in Vice Beach, all $1,000 to $3,000."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-convenience-stores-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Vice-Dale list: the 247 and Ron Stop'N'Snack in Washington Beach, the 247 and LTD Food Mart in Ocean Beach."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-liquor-stores-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "One Stop Liquor – Ocean Beach, Corked Wine Bank, Ocean Beach Liquor."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fast-food-stores-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Burger Shot and Pollo Diablo in Ocean Beach; says nothing on robbing them."
+      },
+      {
+        "url": "https://www.theclick.gg/?p=126448",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The three beach liquor stores under Ocean Beach, Vice Beach."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.stick-ups-in-the-swamp",
+    "text": "Convenience stores in Grassrivers and Buckskin Swamp: PowerPyx lists two Xero Food Marts in each, in Mariana and Kelly County, and its Xero Gas stations there for fuel. Insider Gaming names petrol stations among the shops to rob.",
+    "detail": "AllThingsHow's take list has one of the Grassrivers marts, at $500 to $2,000, and none in Buckskin Swamp; NiaDB's stick-up list has a Buckskin Swamp mart with no take. Elsewhere in Kelly County, by PowerPyx's lists, Ambrosia has a Xero Food Mart, Marbles and Ambrosia Liquors, and the county list adds Cane Grocery; the full lists are in the stick-up notes. Insider Gaming names no station, and no guide read describes robbing one in the swamp. That each gas station's shop is the Xero Food Mart of the same name is the Almanac's reading of the names; no page says so.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "robbery",
+      "stick-ups",
+      "locations"
+    ],
+    "asks": [
+      "gas stations to rob in the swamp",
+      "grassrivers store robbery",
+      "buckskin swamp shop to hold up",
+      "rural robberies in the everglades",
+      "rob a gas station out in the country",
+      "xero gas robbery swamp",
+      "swamp stick ups",
+      "where to rob near ambrosia"
+    ],
+    "entities": [
+      "activity:store-robbery"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-convenience-stores-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Xero Food Mart – Grassrivers (two) in Mariana; Xero Food Mart – Buckskin Swamp (two) in Kelly."
+      },
+      {
+        "url": "https://meowdb.com/gta6/stick-ups",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Its stick-up list has a Xero Food Mart in Buckskin Swamp, with no take on the card."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-gas-stations-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Xero Gas in Grassrivers and Buckskin Swamp (two each), places to refuel; nothing on robbing them."
+      },
+      {
+        "url": "https://allthings.how/?p=379937",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "One Xero Food Mart in Grassrivers at $500 to $2,000; no Buckskin Swamp row."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-liquor-stores-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Ambrosia Liquors in Kelly County."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fast-food-stores-locations/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Marbles in Ambrosia, Kelly County."
+      },
+      {
+        "url": "https://www.insider-gaming.com/gta-6-money-making/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Names petrol stations as one kind of shop to rob; names no station."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
   }
 ]

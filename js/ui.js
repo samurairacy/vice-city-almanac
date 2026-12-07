@@ -1041,6 +1041,17 @@
     return out;
   }
 
+  // How a note relation reads from its far end. The schema's labels read from
+  // the note that holds the relation; entity relations carry an inverse label
+  // in the data, note relations do not yet.
+  var REL_INVERSE = {
+    'supersedes': 'Superseded by',
+    'refines': 'Refined by',
+    'duplicates': 'Duplicated by',
+    'depends-on': 'Listed in',
+    'works-around': 'Worked around by'
+  };
+
   // claimFull(claim) — the body of #/c/<key>: statement, evidence, history,
   // patch effects, related notes. The view supplies the page head.
   function claimFull(claim, opts) {
@@ -1113,11 +1124,19 @@
     }
 
     if ((c.related || []).length) {
-      var byType = {};
-      c.related.forEach(function (r) { (byType[r.type] = byType[r.type] || []).push(r.claim); });
-      out += '<section>' + sectionHead('Related notes', { kicker: 'Connections' }) + Object.keys(byType).map(function (t) {
-        return '<h3 class="ev-h">' + esc(label('claim_relation_type', t)) + '</h3>' +
-          claimList(byType[t], { scope: sid('rel', c.key + ':' + t), compact: true, sort: 'none' });
+      // Grouped by type and direction: a relation reads from the note that
+      // holds it ("Depends on"), and the other way on the far note ("Listed in").
+      var byType = {}, order = [];
+      c.related.forEach(function (r) {
+        var g = r.type + (r.dir === 'in' ? ':in' : '');
+        if (!byType[g]) { byType[g] = []; order.push(g); }
+        byType[g].push(r.claim);
+      });
+      order.sort(function (a, b) { return (a.slice(-3) === ':in') - (b.slice(-3) === ':in'); });
+      out += '<section>' + sectionHead('Related notes', { kicker: 'Connections' }) + order.map(function (g) {
+        var inward = g.slice(-3) === ':in', t = inward ? g.slice(0, -3) : g;
+        return '<h3 class="ev-h">' + esc(inward ? (REL_INVERSE[t] || label('claim_relation_type', t)) : label('claim_relation_type', t)) + '</h3>' +
+          claimList(byType[g], { scope: sid('rel', c.key + ':' + g), compact: true, sort: 'none' });
       }).join('') + '</section>';
     }
 

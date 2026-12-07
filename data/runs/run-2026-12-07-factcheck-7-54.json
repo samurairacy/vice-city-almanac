@@ -1,0 +1,612 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-54",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 54 of fact-check 7",
+  "domains": [
+   "world-activities"
+  ],
+  "note": "Source audit, wider pass, shard 54: 55 world-activities notes (shoe-shop branches, salons and tattoos, the two shooting ranges, Under the Bridges and hoops, Bret's Target Decks and hunting weapons, car washes, challenges, Kenton Rees, the home gym, Capri Classic) from docs/qa/scratch/factcheck7/in-54.json, each read clause by clause against every cited page, one request per page through WebFetch (Dexerto pages read past their first 100,000 characters by fetch offset). GTABase not requested (blocked); the Reddit threads checked against relay record 22."
+ },
+ "checks": [
+  {
+   "claim": "world-activities.pilot-pete-deliveries-jason",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests only on GTABase's side-missions page, not requested (blocked). Nothing read contradicts it; text kept. No dated source, so first_seen stays empty."
+  },
+  {
+   "claim": "world-activities.random-events-secret-missions",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Both supporting pages are GTABase (random events; side missions), not requested (blocked). Dexerto's QR-code page (read, 22 Nov) is a mention only: a poster QR scanned with WAiNK leads to a secret mission at a sewage plant, as its link says. Nothing read contradicts the note; text kept."
+  },
+  {
+   "claim": "world-activities.tattoo-how-to-buy",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer tattoo shops (read, 27 Nov): hold L2/LT, then Triangle/Y for Tattoos & Piercings; choose the body area, then the design. Held as written."
+  },
+  {
+   "claim": "world-activities.hairstyles-not-kept",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Detail only. KeenGamer salons (read, 24 Nov) and Gfinity (read, 30 Nov) both say a paid hairstyle is not kept and returning to it costs again. The detail credited GAMES.GG, which is not cited on this note; the credit is dropped."
+  },
+  {
+   "claim": "world-activities.salon-nails-makeup",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Wrong in part. PowerPyx salons (read, 18 Nov): nails and makeup at beauty salons, and the five named salons are labelled beauty salons. KeenGamer salons (read, 24 Nov): nails at the five named; makeup also at some unisex salons (Barnacle Beauties, Pearl House). 'Not at unisex salons' is corrected; Gfinity (not cited here) also puts makeup at unisex salons."
+  },
+  {
+   "claim": "world-activities.callus-branches-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx footwear (read, 18 Nov) and KeenGamer clothing and shoes (read, 24 Nov): one Callus, Waning Sands. Held."
+  },
+  {
+   "claim": "world-activities.callus-branches-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Both footwear lists: one Callus, Capri. Held."
+  },
+  {
+   "claim": "world-activities.callus-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Both footwear lists: Callus in Decor District and two in Ocean Beach. Held."
+  },
+  {
+   "claim": "world-activities.podium-sports-branches-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Both footwear lists: one Podium Sports, Waning Sands. Held."
+  },
+  {
+   "claim": "world-activities.podium-sports-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Both footwear lists: Southside, Tequesta, Downtown, Ocean Beach x2. Held."
+  },
+  {
+   "claim": "world-activities.whs-branches-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Both footwear lists: one WHS, Port Gellhorn. Held."
+  },
+  {
+   "claim": "world-activities.whs-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Both footwear lists: Little Cuba, Downtown x2, Ocean Beach. Held."
+  },
+  {
+   "claim": "world-activities.griffin-range-unlock-order",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): Maze opens from 3-Point, Compound after Maze, Villa after Compound. Held."
+  },
+  {
+   "claim": "world-activities.range-course-3-point",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): three stations, a weapon each; gold 30/30/40 s; quick clears over perfect shots. Insider Gaming (read, 26 Nov) agrees on weapons and speed. Held."
+  },
+  {
+   "claim": "world-activities.range-course-alien",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): weapons and gold 8,000/4,500/6,000/14,000 as written. The two-body-shots-then-head tip is PowerPyx's (read, 18 Nov) and is now credited to it in the detail. Text held."
+  },
+  {
+   "claim": "world-activities.range-course-compound",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. KeenGamer ranges (read, 2 Dec): I/A/M, 60/45/55 s; clear each room; play Lucia for speed. Insider Gaming (read): aim for the head; Lucia faster. The detail credited PowerPyx's difficulty names without a link: PowerPyx (read, 18 Nov) does name Beginner, Intermediate, Master and is now linked as a mention. Headshot tip credited to Insider Gaming."
+  },
+  {
+   "claim": "world-activities.range-course-cops-and-robbers",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): sniper on all; 1,200/1,750/3,000/5,000; hitting police is penalised. PowerPyx (read): headshots. Tips credited by name in the detail. Text held."
+  },
+  {
+   "claim": "world-activities.range-course-hook",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. KeenGamer ranges (read, 2 Dec): gold 25/35/35 s; no weapons named. Insider Gaming (read): pistol, rifle, shotgun. The top-plate-first, clockwise tip is on PowerPyx (read, 18 Nov) only, which was not cited: now linked as a mention, and both side details credited by name."
+  },
+  {
+   "claim": "world-activities.range-course-hunting",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. KeenGamer ranges (read, 2 Dec): pistol, shotgun, tactical rifle, pistol; 2,500/5,000/8,000/10,000. PowerPyx (read): headshot small animals; bears about four body shots (three to four on Master). The detail had dropped 'about'. Insider Gaming (read): two or three torso shots, then the red spot or head; it was credited but not cited, now linked as a mention."
+  },
+  {
+   "claim": "world-activities.range-course-loop",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): gold 35/40/45 s. Insider Gaming (read): rifle, pistol, shotgun; reload right after the first shotgun wave. Side details credited to Insider Gaming in the detail. Text held."
+  },
+  {
+   "claim": "world-activities.range-course-market",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): pistol on all; gold 3/8/12/15 s or less; do not spend time on bullseyes. PowerPyx (read) agrees. Held."
+  },
+  {
+   "claim": "world-activities.range-course-maze",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. KeenGamer ranges (read, 2 Dec): I/A/M 30/35/40 s; learn the route. Insider Gaming (read): like Loop, assault rifle at the end, limited ammo. PowerPyx was credited for the difficulty names without a link; PowerPyx (read) names Beginner, Intermediate, Master and is now linked as a mention."
+  },
+  {
+   "claim": "world-activities.range-course-saloon",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): revolver, tactical rifle, revolver, tactical rifle; 4,000/7,500/6,500/8,000. PowerPyx (read): body before head keeps the multiplier, now credited by name. Text held."
+  },
+  {
+   "claim": "world-activities.range-course-villa",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. KeenGamer ranges (read, 2 Dec): gold with 50 s left on every difficulty; one continuous route. PowerPyx and Insider Gaming (read): targets appear only up close; Insider Gaming: shotgun indoors. PowerPyx was credited without a link; now linked as a mention."
+  },
+  {
+   "claim": "world-activities.range-course-zombie",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): SMG, shotgun, AR, shotgun; 6,000/6,000/8,000/10,000. PowerPyx (read): SMG body hits build the multiplier fastest, now credited by name. Text held."
+  },
+  {
+   "claim": "world-activities.range-golds-18-and-24",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx ranges (read, 18 Nov): intro says 54 and 72, course list 18 and 24, 42 needed for 100%. KeenGamer ranges (read, 2 Dec): 18 + 24 = 42; Free Fire Range does not count. Held."
+  },
+  {
+   "claim": "world-activities.range-weapon-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): Pocketblast DSG for 18 Griffin golds ($2,840), Nightmare KZ-59 for 24 Rodgers golds ($2,630), Hillinger M306 TMR for all 42 ($2,550, not stated in the note). Held."
+  },
+  {
+   "claim": "world-activities.rodgers-range-unlock-order",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer ranges (read, 2 Dec): Hunting opens Saloon, Market opens Cops & Robbers, Zombie opens Alien. Held."
+  },
+  {
+   "claim": "world-activities.under-the-bridges-by-county",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Under the Bridges (read, 26 Nov): 35/67/32/51/17, 202 in all. Held."
+  },
+  {
+   "claim": "world-activities.under-the-bridges-rules",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. PowerPyx (read, 26 Nov): plane or helicopter, airborne, not on the water, hitting the bridge likely voids it; Lapwing Mallard smallest; less traffic seems to be 10 PM to 5 AM, best for bridges over roads at night. The detail's helicopter dispute and slow-flight point come from r/Trophies thread A5 (relay record 22, AC15), not cited here: linked as a mention. The cited thread A6 (relay record 22) suggests the Mallard or Sea Sparrow and planes, as its link says."
+  },
+  {
+   "claim": "world-activities.basketball-hoops-by-county",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx hoops (read, 23 Nov): Mariana #1-18, Vice-Dale #19-67, Leonard #68-81, Kelly #82-95, Lummox #96-100. Read directly this time, so the detail's caveat is replaced. Text held."
+  },
+  {
+   "claim": "world-activities.hunting-weapon-mediator-foxes-coyotes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Detail only. Nine Dexerto animal pages (read, 20-25 Nov, past the first 100,000 characters by fetch offset) each name the Hawk & Little Mediator. PowerPyx decks (read, 27 Nov): Mediator for black coyote, black fox, black bobcat and silver coyote; W-22 for the golden fox; W-22 possible on the black pair with perfect shots. 'All nine' implied a complete set; reworded to the pages that name it."
+  },
+  {
+   "claim": "world-activities.night-only-animals",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx decks (read): the albino raccoon (deck 7) and the opossum (deck 8) appear only at night; it says nothing of raccoons in general or other animals. Text narrowed to those two."
+  },
+  {
+   "claim": "world-activities.target-deck-01-adrenal-glands-venison",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. PowerPyx decks (read): Bret's message gives Mount Kalaga Park, not National Park. Rest held: $885~, Wartham W-22, SM-69, pickup or the '72 Tulip Jason starts with, one carcass delivers all."
+  },
+  {
+   "claim": "world-activities.target-deck-02-hog-endocrine-glands",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. PowerPyx: after a couple of tries, save and reload (was 'a few'). Rest held: $2,350~, weapons, boar photo."
+  },
+  {
+   "claim": "world-activities.target-deck-03-cane-toad-venom-glands",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: $920~, all three with the W-22, swamps, gators, pistol ready, monitor may swim. Held."
+  },
+  {
+   "claim": "world-activities.target-deck-04-rattlesnake-venom-armadillo-shell",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. PowerPyx: the golden fox is hardest to find and may be in a field; the hedge was dropped. Rest held: $3,100~, Killtelligence set listed as Camo Hunting Outfit, animals spot you later. Dexerto golden fox (read, 25 Nov): Mediator."
+  },
+  {
+   "claim": "world-activities.target-deck-05-black-fur-predator-glands",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: $7,250~; Mediator recommended for black coyote and fox, W-22 with perfect shots; panther SM-69 in the thickest woods, shoot from range. Held."
+  },
+  {
+   "claim": "world-activities.target-deck-06-crocodile-meat-cottonmouth-glands",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: $1,100~; crocodile SM-69 photo; rabbit hardest, eaten by others, scent trail and Focus. Held."
+  },
+  {
+   "claim": "world-activities.target-deck-07-white-fur-feathers",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: $3,755~; raccoon after 19:30 only, study a normal raccoon; goose and otter in water, gators; geese flee. Held."
+  },
+  {
+   "claim": "world-activities.target-deck-08-boar-meat-bear-meat",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: $3,500~; opossum night only, all appear at night; red in Focus; bear roar; spotted boar in boar groups; photograph both. Held."
+  },
+  {
+   "claim": "world-activities.target-deck-10-musk-glands-gator-skin",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. PowerPyx: muskrat 'relatively common'; the qualifier is restored. Rest held: $5,600, weapons, mosaic duck in groups, albino alligator just under the surface."
+  },
+  {
+   "claim": "world-activities.target-deck-11-iguana-glands-turtle-meat",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: $4,000; red iguana rarest, near green or blue; turtle common; piebald with whitetail groups. Held."
+  },
+  {
+   "claim": "world-activities.target-deck-12-rare-pelts-rarer-glands",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. PowerPyx: the rabbit is one of the hardest, only a couple per area at a time, often near roads (the note said hardest of all). Rest held: $6,900, weapons, Gullet Marsh to Pelican River with Focus, caiman."
+  },
+  {
+   "claim": "world-activities.target-deck-13-snapmatic-panther",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: $15,000; Belpoint Island west of Capri by boat or helicopter; main road; head shot with the SM-69, photo. Held."
+  },
+  {
+   "claim": "world-activities.target-deck-14-snapmatic-coyote",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: $16,750; fields north of the big houses north of Belville; ditch water on the east side; scope; carry it in. Held."
+  },
+  {
+   "claim": "world-activities.target-deck-15-snapmatic-white-fox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: $18,250 and Bret's Rebel; field between highway and Emerald Springs park, near small ponds; carry it in; Rebel always at the shop, no need to register it. Held."
+  },
+  {
+   "claim": "world-activities.ron-car-wash-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx car washes (read, 18 Nov): RON in Salton, Balsero, Bayside; all six car washes placed in Vice City, no county named. The county is now marked as the Almanac's reading."
+  },
+  {
+   "claim": "world-activities.xero-car-wash-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx car washes (read): Xero in Southside and La Perle; Vice City, no county named. County marked as the Almanac's reading."
+  },
+  {
+   "claim": "world-activities.marksman-challenges",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx challenges (read, 18 Nov): 80 challenges; Pro Marksman is gold on Master in three different range events in a row without failing or quitting. KeenGamer ranges (read, 2 Dec) says the same. 'Different' restored."
+  },
+  {
+   "claim": "world-activities.sports-challenges",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. PowerPyx challenges (read): Pool Streak is three different locations in a day, not bars. Rest held."
+  },
+  {
+   "claim": "world-activities.vehicle-challenges-races-stunts",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx challenges (read): all six requirements as written. The Droid Guy (read, 22 Nov, updated 2 Dec): Rally Winner and Winning Streak only. Held."
+  },
+  {
+   "claim": "world-activities.contact-kenton-rees",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx contacts (read, 20 Nov): met in Island Dreams in Chapter 1; seven shipwreck treasure-diving sets, not seven sites; sells him meteorites and doubloons. The Click (read, 20 Nov): Chapter 1, Island Dreams, seven sets, selling rare finds. KeenGamer contacts (read, 23 Nov): Chapter 1, Island Dreams, leads to more wrecks; nothing on buying. Main claim on two tier 2 pages: confirmed kept; the sets and selling credited to PowerPyx."
+  },
+  {
+   "claim": "world-activities.jasons-house-gym-no-cardio",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx gyms (read, 20 Nov): basic workout equipment at home, no cardio equipment; gyms train strength and cardio. 'Weights' and outdoor exercise are on no cited page. Two asks removed (exercise outdoors, running for stamina)."
+  },
+  {
+   "claim": "world-activities.capri-classic-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx mod shops (read, 18 Nov): Capri Classic (Muscle Cars), Mariana County. Held."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.gtabase.com/side-missions/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/random-events/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/dont-flush-qr-code-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-character-customization-guide-all-barber-shops-tattoo-parlors-piercings-grillz",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-footwear-stores-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-shooting-range-locations-and-gold-medals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gold-medals-gta-6-shooting-challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=381132",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1yd1nup/gta_6_100_tips_and_tricks/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1y6gj9r/gta_6_any_luck_on_the_under_the_bridge_challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15984e-ddb8-83ec-8605-066f081e7bad",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/american-red-fox/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/black-fox/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/golden-fox/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/gray-fox/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/leonida-black-bobcat/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/leonida-bobcat/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/northern-black-coyote/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/northern-coyote/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/northern-silver-coyote/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-car-washes-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-unique-races-1295240",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=120925",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-mod-shops-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

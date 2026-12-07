@@ -1402,8 +1402,10 @@
       // words until what is left reads the same to the redactor.
       var kept = cut, guard = 0;
       while (kept && guard++ < 12 && redact(kept) !== kept) kept = kept.replace(/[\s,;:]*\S+$/, '');
-      if (kept) cut = kept.replace(/[\s,;:]+$/, '');
-      return (cut || s.slice(0, max - 1)) + '…';
+      // Should the words run out, or twelve not be enough, stand the fragment
+      // in rather than print it: redact is idempotent on its own output.
+      cut = kept && redact(kept) === kept ? kept.replace(/[\s,;:]+$/, '') : redact(cut);
+      return (cut || redact(s.slice(0, max - 1))) + '…';
     },
     reveal: reveal,
     redactInfo: redactInfo,
