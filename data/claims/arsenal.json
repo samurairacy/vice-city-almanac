@@ -23667,8 +23667,8 @@
   },
   {
     "id": "arsenal.missable-unique-variants",
-    "text": "Missable uniques: Output Lag marks Donnie's H&L .38 and Monty's 1922 as missable and expects Pete's KZ-59 to be; DWNPLY's K17 is one of its two easiest to miss, and two relayed players lost it for good.",
-    "detail": "Output Lag's reason: there is no mission replay, so a gun found inside a story mission is gone once the mission ends. Raul's CQB 556 is handed to you, so it cannot be missed. The Hunter's Laird 350 comes from a random encounter: AlcastHQ (read earlier; it refused on 7 Dec) marks it missable, but one relayed player found the event again in Chapter 2. The CPD Moreland 850 is called missable only by a promotional post for an outside wiki; no guide read places it.",
+    "text": "Missable uniques later in the story: Output Lag marks Monty's 1922 as missable and expects Pete's KZ-59 to be; DWNPLY's K17 is one of its two easiest to miss, and two relayed players lost it for good.",
+    "detail": "The Chapter 1 ones are in the note on early missable uniques. Output Lag's reason: there is no mission replay, so a gun found inside a story mission is gone once the mission ends. Raul's CQB 556 is handed to you, so it cannot be missed. The Hunter's Laird 350 comes from a random encounter: AlcastHQ (read earlier; it refused on 7 Dec) marks it missable, but one relayed player found the event again in Chapter 2. The CPD Moreland 850 is called missable only by a promotional post for an outside wiki; no guide read places it.",
     "kind": "warning",
     "status": "anecdotal",
     "spoiler": 1,
@@ -26173,5 +26173,65 @@
     "patched_by": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "arsenal.early-missable-uniques",
+    "text": "Early missable uniques: Output Lag marks Donnie's H&L .38 missable, as it lies inside a Chapter 1 story mission and there is no mission replay. The Hunter's Laird 350 comes from a random roadside encounter; AlcastHQ calls it missable.",
+    "detail": "One relayed player met the hunter's encounter again later in the story, so the rifle is not always lost. The uniques found later in the story are in the note on missable uniques.",
+    "kind": "warning",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "unique-weapons",
+      "missable"
+    ],
+    "asks": [
+      "missable unique weapons early",
+      "can i miss donnie's revolver",
+      "hunter's laird missable",
+      "chapter 1 missable guns",
+      "unique gun i might miss early",
+      "early weapons gone for good"
+    ],
+    "entities": [
+      "term:unique-variant",
+      "weapon:donnies-hl-38",
+      "weapon:hunters-laird-350"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Missable: Donnie's .38 yes; the Hunter's Laird a random encounter; a gun inside a story mission is gone once it ends."
+      },
+      {
+        "url": "https://alcasthq.com/gta-6-weapons-list/",
+        "stance": "mentions",
+        "access": "refused",
+        "note": "Marks Donnie's H&L .38 and the Hunter's Laird 350 missable."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y4osc3/help_spawning_helping_shot_hunters_quest/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "One player met the wounded-hunter event again later, so the Hunter's Laird 350 is not always lost."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "impact": 3
   }
 ]

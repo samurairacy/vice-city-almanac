@@ -10617,8 +10617,8 @@
   },
   {
     "id": "economy.robberies-compared",
-    "text": "Robberies by take: store tills a few hundred; pawn shops $1,000 to $12,000; ATMs $6,000 to $13,000; jewellery stores up to $25,000; Payday Loans $2,000 to $25,000; small banks $5,000 to $45,000; vaults $65,000 to $205,000.",
-    "detail": "Unlocks: stores and hideouts from the start; pawn shops after Coffee Break, mid Chapter 2; jewellery stores in Chapter 3; small banks and Payday Loans after Credit Check; ATM and bank cash comes as marked bills; vaults near the end of Chapter 4 (That's Where the Money Is...), with an instant four stars (PowerPyx; KeenGamer says they can bring one). PowerPyx's map ranges: most pawn shops $4,500 to $12,000, a few $1,000 to $10,000; jewellers from $1,000 to $10,000 up to $14,000 to $25,000, most at $9,000 or more. The figures are the map's take; the fence keeps a cut (KeenGamer). No guide read times each type.",
+    "text": "Robberies by take, beyond store tills and pawn shops: ATMs $6,000 to $13,000; jewellery stores up to $25,000; Payday Loans $2,000 to $25,000; small banks $5,000 to $45,000; vaults $65,000 to $205,000.",
+    "detail": "Store tills and pawn shops, which pay less, are in the note on early robbery takes. Unlocks: jewellery stores in Chapter 3; small banks and Payday Loans after Credit Check; ATM and bank cash comes as marked bills; vaults near the end of Chapter 4 (That's Where the Money Is...), with an instant four stars (PowerPyx; KeenGamer says they can bring one). PowerPyx's map ranges for jewellers: from $1,000 to $10,000 up to $14,000 to $25,000, most at $9,000 or more. The figures are the map's take; the fence keeps a cut (KeenGamer). No guide read times each type.",
     "action": null,
     "kind": "fact",
     "status": "confirmed",
@@ -12169,6 +12169,65 @@
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.robberies-early-takes",
+    "text": "Early robbery takes: store tills pay a few hundred dollars ($200 to $400 in Chapter 1, by Game Rant); pawn shops, which open partway through Chapter 2, show map takes of $1,000 to $12,000.",
+    "detail": "PowerPyx's map ranges: most pawn shops $4,500 to $12,000, a few $1,000 to $10,000. The robberies that open later are compared in the note on robbery takes.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser",
+      "beginner"
+    ],
+    "tags": [
+      "money",
+      "robbery",
+      "comparison"
+    ],
+    "asks": [
+      "early robbery money",
+      "how much do store robberies pay",
+      "pawn shop payout",
+      "best early robbery",
+      "what to rob early on",
+      "store or pawn shop"
+    ],
+    "entities": [
+      "activity:store-robbery",
+      "activity:pawn-shops"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stores a few hundred each."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-best-ways-to-make-money-fast-chapter-1/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Tills $200 to $400."
+      },
+      {
+        "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pawn shop map takes $1,000 to $12,000."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "impact": 1
   }
 ]
