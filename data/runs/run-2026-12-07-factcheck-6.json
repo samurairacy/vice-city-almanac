@@ -1,0 +1,1196 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-6",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "arsenal",
+   "completion",
+   "economy",
+   "law-crime",
+   "meta-tech",
+   "settings-controls",
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Editor's sample of 60 older notes to measure overreach after correction: drawn with seed 20261211 from the 2033 notes first recorded by runs dated 6 Dec, or by 7 Dec runs that are not area runs, relay folds, link runs or fact-checks, excluding every key in fact-checks 1 to 4, 4b, 3-editor and docs/qa/scratch/factcheck5; weighted two to one toward confirmed and reported. Every cited page opened one at a time, Reddit and ChatGPT sources checked against the relay records."
+ },
+ "checks": [
+  {
+   "claim": "world-activities.encounters-crimes-and-cops",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's NPC encounters page in two parts (updated 4 Dec 2026). Its Crimes and Cops category lists the same 14 names in the same order, with names only: no places or rewards in either part of the page. Held as written."
+  },
+  {
+   "claim": "completion.bad-luck-run-counts",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read KeenGamer's Payday Loans locations guide (1 Dec 2026). It says the Little Cuba re-run counts toward 7 of 7 only when the safe is taken on the same run, and that the trophy needs Lucia alone and an escape on foot. The note dropped the safe condition, and its trophy clause followed the page's wording too closely; reworded."
+  },
+  {
+   "claim": "story-structure.hyde-island-bag",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read VGC's Manhunt guide (30 Nov 2026) and KeenGamer's Manhunt walkthrough (2 Dec 2026); GTABase answered 403. Both pages put the bag on the boat in the west-side boathouse, say it returns your confiscated gear, and give $15,000 cash. Held as written. KeenGamer's link note was softened to match the page on death costs."
+  },
+  {
+   "claim": "vehicles-travel.wish-list-pay-agreed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Wish List walkthrough (25 Nov 2026) and seven Dexerto car pages (published 20 Nov 2026). All seven figures in the text match PowerPyx's reward and Dexerto's sell value. The detail's Coquette D10 at $8,500 and the remark about $30,000-plus guides are on no cited page; both were dropped, and damage cutting the pay was added from PowerPyx."
+  },
+  {
+   "claim": "arsenal.nite-raptor-k17-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto's Nite Raptor K17 page (22 Nov 2026), Detonated (updated 24 Nov), Outputlag (5 Dec), gta6playertools (2 Dec) and MeowDB (22 Nov); AlcastHQ answered 403. Three pages say only Black Eagle sells it, three put Black Eagle in Balsero, all give $2,050, and Dexerto carries the stats and magazine. Held as written."
+  },
+  {
+   "claim": "story-structure.home-sweet-home-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read VGC's Home Sweet Home walkthrough (18 Nov 2026) and PowerPyx's (18 Nov 2026). VGC carries the fire warning, the police and helicopter that make open roads hard, and the buildings you can sneak through; PowerPyx carries crouching through the dark. Held as written."
+  },
+  {
+   "claim": "story-structure.down-to-earth-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026) and VGC (18 Nov 2026). PowerPyx carries the unlock (both Clean Up After Donnie and Buck Me), Key Lento and Brian's office at the marina; VGC confirms the marina start with Brian. 'Brian's marina' is a light reading of 'his office at the marina'; held, VGC link note loses 'dock'."
+  },
+  {
+   "claim": "completion.underwater-discoveries-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx underwater discoveries (25 Nov 2026): 33 in all, Vice-Dale County has one, Kraken Sculpture. Held; the detail merely repeats the text."
+  },
+  {
+   "claim": "story-structure.ch3-new-club-venue",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx Big Mike (21 Nov 2026), Screen Rant cast (19 Nov 2026) and Beebom cast (25 Nov 2026). PowerPyx carries the Boobie Time venue scene; both cast lists credit Big Mike as himself. Held."
+  },
+  {
+   "claim": "world-activities.radio-vice-city-fm",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read VGC radio DJs (21 Nov 2026) and GFinity station list (23 Nov 2026). Both give Vice City FM as an 80s station hosted by Weird Al Yankovic and Brigitte Nielsen; neither says pop, so 'pop' is dropped and the in-game DJ names from VGC are added."
+  },
+  {
+   "claim": "law-crime.janjaks-garage-code",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read GTABoom (25 Nov 2026), Keengamer (2 Dec 2026), Dexerto (26 Nov 2026), Vice (4 Dec 2026) and IBTimes (22 Nov 2026). All five give 4444, four place it on a fridge note, and GTABoom puts the tall safe left of the office desk. Held; GTABoom alone hedges that a code could differ by game."
+  },
+  {
+   "claim": "story-structure.ch4-airport-hiring-officer",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx Omar Dawoud (21 Nov 2026): hiring officer for baggage handlers at VCIA, introduced by Andrea in Too Much Baggage, apartment bugged in Close Surveillance. Held."
+  },
+  {
+   "claim": "world-activities.off-the-hook-magazine-spots",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read u7buy's fishing guide (1 Dec 2026): it gives the Off the Hook magazine as the way to reveal extra fishing spots, with a copy in the shed beneath Jason's house and others at Billie's Key Lento Gift Shop and Wasteland Off-Road in Port Gellhorn. Every clause held; no change."
+  },
+  {
+   "claim": "law-crime.fleeca-peacock-bay-bank-job",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026: Small Banks, Vice-Dale County, $5k-$20k), KeenGamer (30 Nov 2026: small-bank table, $5,000-$20,000 potential payout), the GTA 6 Wiki (edited 6 Dec 2026: High security, take $5,000-$20,000, labelled large but robbery type Teller), FinalBoss (updated 1 Dec 2026: in its small-bank table) and Dexerto (24 Nov 2026: one of five rows shown). Every clause held; no change."
+  },
+  {
+   "claim": "vehicles-travel.mechanic-request-western-nightblade",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx's Steal Vehicles for Moses walkthrough (17 Nov 2026): the Final Chapter club holds a Western Nightblade in Ambrosia at one of its illegal-operation sites, and stolen cars go to Moses's shop in Port Gellhorn. Dexerto's car theft page (24 Nov 2026) only shows the bike as a vehicle card and its Nightblade page (20 Nov 2026) says Moses asks for it. No page calls him a mechanic, so the text now says shop. Asks that say 'mechanic' are kept: they are the reader's word for the shop, not a claim about it."
+  },
+  {
+   "claim": "story-structure.discharge-time-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026), which says the mission starts automatically right after Home Sweet Home at Vice City Hospital, and VGC (18 Nov 2026), which says it follows on from Home Sweet Home and opens at the hospital. Both clauses held; no change."
+  },
+  {
+   "claim": "settings-controls.subtitle-background-names",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Rockstar Support's accessibility page did not answer this run (three timeouts), so nothing was re-read. The earlier read (page updated 23 Nov 2026) recorded subtitle/caption size, an optional background and optional speaker names under UI. The text now says optional background rather than adjustable, pending a re-read. Rockstar Support did not answer three tries; re-read before restoring 'adjustable'."
+  },
+  {
+   "claim": "world-activities.waning-sands-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's world map (18 Nov 2026: Waning Sands under Leonard County, North-East Region), Insider Gaming (19 Nov 2026: listed under Leonard County) and dlcompare (24 Nov 2026: Evergreen Mall of Waning Sands in Leonard County, north-eastern Leonida). The text held. The detail named an uncited source and a coast no cited page gives, so it now reports only what the cited pages say."
+  },
+  {
+   "claim": "story-structure.company-property-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026) and VGC (25 Nov 2026). Both say to reload only when no vehicle is directly behind the truck and to put the damaged plane down in the colourful field to the right of the river. Nothing changed."
+  },
+  {
+   "claim": "world-activities.hats-and-sunglasses",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx clothing stores (18 Nov 2026), KeenGamer tactical outfits (24 Nov 2026) and Beebom Jason outfits (28 Nov 2026). Every shop-and-item pairing holds. The text called all five shops gun shops, but only Phil's Ammu-Nation is shown as one, so the wording was changed to drop that label."
+  },
+  {
+   "claim": "completion.cheat-nagasaki-carbon-rs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx cheats (18 Nov 2026) and The Loadout (updated 3 Dec 2026). PowerPyx carries the input, effect and unlock. The Loadout carries the effect and unlock, the loss of saving, trophies and achievements, and the Progress > Cheats menu after the credits, but no input. Nothing changed."
+  },
+  {
+   "claim": "completion.cards-liberty-city-wrath-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx Liberty City Wrath (5 Dec 2026) and Gfinity's card guide (updated 3 Dec 2026). PowerPyx carries all 16 placements under Vice City and Vice Beach, but never says Vice-Dale County. Gfinity agrees on 14 and puts Christian Yee Silver in Capri and Deep Red in Hamlet. The text now names the source and its headings, the detail records the disagreement, and the Gfinity link note's count was corrected. The county grouping is the Almanac's region map (Vice City and Vice Beach lie in Vice-Dale County), so the text keeps it; the disagreement goes into the detail."
+  },
+  {
+   "claim": "arsenal.explorers-knife-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (21 Nov 2026), Detonated (20 Nov, updated 24 Nov 2026), Outputlag (updated 5 Dec 2026), gta6playertools (2 Dec 2026) and space4games (updated 4 Dec 2026); AlcastHQ returned 403. Together they carry the flooded Emerald River caves, entry at Selkie Hole, scuba gear and a guide line, so the text holds. The broken detail claimed a Dexerto rating that does not exist, so it was replaced, and the text was reworded to move away from Dexerto's sentence."
+  },
+  {
+   "claim": "completion.ahol-chair-locations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx Ahol chairs (29 Nov 2026). It lists 9 chairs by number and neighbourhood and says they are not needed for 100%. 'All in Vice City' was on no page and was dropped, since the page gives no city or county and Ocean Beach and Washington Beach sit in Vice Beach in PowerPyx's other guides."
+  },
+  {
+   "claim": "law-crime.casa-guardia-safe-cash-desk",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read GTA BOOM (30 Nov 2026): down the stairs, through the doorway on the right, safe behind the cash desk, code 1965. The relay record for the r/GTAVI thread T21 (25 Nov, +1, first-hand) has a player enter by a broken skylight and loot a safe on an upper level overlooking the lower floor, which matches the contradicting link note. The note attributes the position to GTA BOOM and holds; the dispute stands."
+  },
+  {
+   "claim": "completion.cards-right-wing-americas-hero-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx (29 Nov 2026): 36-card set, two in Leonard County with written spots; Gfinity (3 Dec 2026, last 4.7k characters unread) puts the same two cards in the same areas with different spot wording. Text holds; the detail was reworded because it tracked PowerPyx's sentences too closely, and now names PowerPyx and notes Gfinity's differing spots."
+  },
+  {
+   "claim": "story-structure.ch1-cal-parrotfish-not-missable",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "anecdotal",
+   "note": "Read PowerPyx (19 Nov 2026, comments 20 Nov) and games.gg (posted 21 Nov, updated 28 Nov 2026). The return and post-story claims come only from the PowerPyx author's reply, which is hedged as a recollection; games.gg says the bet stays active after Chapter 1. Text revised to attribute the claim and drop 'cannot be missed', which no page states.",
+   "was": "reported"
+  },
+  {
+   "claim": "story-structure.overnight-charges-necklace-forced",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read PowerPyx (18 Nov 2026): optional necklace purchase, forced handover at the Starlet Motel front desk even on time-out, returned when the room is paid. Read VGC (19 Nov 2026, titled Just Moved In): pay the rent or give the necklace as collateral. Text revised to attribute the forced handover to PowerPyx, give VGC's account, and drop 'in Chapter 1', which neither page states."
+  },
+  {
+   "claim": "law-crime.illegal-ops-safe-opening",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Vice (4 Dec 2026), KeenGamer safe codes (2 Dec 2026), Dexerto (26 Nov 2026, read in two parts) and KeenGamer robberies (1 Dec 2026). Break Open, codes, noise, content damage and the Snap Gun limit are all on the pages; 'most' safes is on none (KeenGamer: compatible keypad safes; Dexerto: any). Text revised to give each source's scope."
+  },
+  {
+   "claim": "story-structure.coffee-break-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026): follows Breakfast Run, $2 coffee from the machine in the kitchen in the southern corner of the Starlet Motel property. Read VGC (20 Nov 2026): coffee machine in the motel kitchen, southern corner. Held."
+  },
+  {
+   "claim": "story-structure.emerald-springs-zoo-job",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx (25 Nov 2026; first attempt hung up, second loaded) and The Click (25 Nov 2026). PowerPyx carries Lucia, Emerald Springs in Kelly County, the egg for Jeff, the Sprunk and $5,000; The Click carries the payment by text after the mission, the delayed-payment reassurance and that this is the last Dodos Rising mission. Held; no change."
+  },
+  {
+   "claim": "vehicles-travel.best-all-round-car-vitello",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto best cars (published 22 Nov 2026) and the Vitello page (20 Nov 2026). They carry the five-stat sum, the Vitello at 31.6 of 50 (8.2+8.4+8.2+3.8+3) and the Emerus at 31.4; no other totals appear on either page. The detail's eight further totals were dropped and 'base' removed from the text."
+  },
+  {
+   "claim": "completion.flamingo-no-drop-wrong-beak",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx flamingo locations (1 Dec 2026) and The DroidGuy (22 Nov, updated 2 Dec 2026). Both carry the beak rule: black-and-white holds a package and counts, black-and-yellow is decorative and does not count, and PowerPyx says it cannot be destroyed. The opening 'drops no cocaine means decoration' was on no page and was rewritten; the inference moved to the detail as the Almanac's reading."
+  },
+  {
+   "claim": "meta-tech.play-while-installing",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Digital Trends (10 Nov 2026) and IBT UK (11 Nov 2026); checked relay record 28-coverage-vehicles-2.md (K3b, VW14: no thread found). Both pages carry the 212 GB size and the 19 November unlock and neither addresses playing during install, but Digital Trends says the pre-load is not the full release, so 'the whole game' was wrong and was replaced."
+  },
+  {
+   "claim": "law-crime.stick-up-liquor-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx liquor stores (18 Nov 2026), MeowDB stick-ups (updated 27 Nov 2026) and AllThings.how stick-ups (no date). PowerPyx lists exactly these two stores under Kelly County; the other two name Uncle Jack's Port Gellhorn as a stick-up but not Ambrosia Liquors and give no counties. Held; no change."
+  },
+  {
+   "claim": "vehicles-travel.robbery-car-value-bourbon-windsor",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "GTABase vehicle page answered 403 on 7 Dec; no other source is cited. The figures rest on that unopened page and nothing read contradicts them; the text now names GTABase, and the 'about 10% lower' figure, on no cited page, was dropped from the detail in favour of the dispute pointer."
+  },
+  {
+   "claim": "world-activities.tattoo-prices",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read KeenGamer (27 Nov 2026): standard ranges $53-$2,250 (Jason) and $55-$1,600 (Lucia), standard designs at multiple parlours, Signature sets per shop, top price $14,500, all ten listed studio ranges match. Detail's 'most designs' in three versions sharpened the page's 'depending on the tattoo', and the BuckMe sentence was too close to the page; reworded, and the eleventh studio (Electric Fang, Ultimate Edition) added."
+  },
+  {
+   "claim": "completion.underwater-discoveries-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx (25 Nov 2026): its Leonard County heading lists one underwater discovery, #33 Burg Facility 2, of 33 in total. The note holds as written."
+  },
+  {
+   "claim": "law-crime.fishing-shacks-location",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Insider Gaming (3 Dec), Magic Game World (24 Nov), games.gg (updated 29 Nov), Dexerto (22 Nov), Screen Rant (23 Nov), Detonated (20 Nov), Output Lag (5 Dec) and GTA6 Player Tools (2 Dec). Every clause is carried: Kingfishers, stilt shacks, Wetman Bay in southern Grassrivers, northwest of Key Lento, W-22 inside. Held; Screen Rant names the region Pelican Valley, a disagreement left recorded."
+  },
+  {
+   "claim": "completion.cards-right-wing-americas-hero-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx (29 Nov 2026), whose Vice-Dale section lists 11 of 36 cards with spots, and Gfinity (3 Dec 2026), which agrees on 10 of them. The note left Crosstown out of its list and filed the Crosstown card under Little Cuba; Crosstown added. Gfinity puts No. 10 on Oldby Island, so that one card rests on PowerPyx alone."
+  },
+  {
+   "claim": "meta-tech.stranger-missions-fix-not-named",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Shacknews (30 Nov 2026) and Game Informer (30 Nov 2026): both carry the 930.087.001 notes with fixes for stuck optional-mission progress and unavailable story missions, and neither mentions Strangers & Freaks or strangers. Held; text reworded only to move away from the patch-note wording."
+  },
+  {
+   "claim": "story-structure.girls-trip-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read VGC (19 Nov 2026): destroying Dunk's car fails the mission. Read PowerPyx (18 Nov 2026): choosing Defuse twice in a row avoids the fight. The text dropped 'twice'; restored, and the reputation gain added."
+  },
+  {
+   "claim": "completion.cheat-neon-jungle",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx all-cheats (18 Nov 2026) and The Loadout cheats list (updated 3 Dec 2026). PowerPyx carries the input, the effect, the 16-Girlypop unlock, the phone/L1+R1 entry method and the trophy/saving lock; The Loadout carries the effect, unlock, after-credits Progress > Cheats menu and the advice to save first (it shows no inputs). Held as written."
+  },
+  {
+   "claim": "world-activities.target-deck-09-turtle-shells-iguana-genes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx's Bret's Target Decks guide (27 Nov 2026). It carries the three animals, both weapons, the approximate $5,100, the rifle and the Killtelligence shirt, and the tips; the text holds, but the detail turned two hedged tips (blue iguana near green ones; one bobcat per wooded area) into rules, so the detail was reworded. The page spells the rifle 'Shrewsberry'; flagged for the overseer. PowerPyx spells the rifle Shrewsberry; the text's Shrewsbury is left for the overseer to check against the game's spelling."
+  },
+  {
+   "claim": "world-activities.no-theme-park-two-wheels",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read GGRecon (19 Nov 2026): no Disney-style theme park, rollercoasters described as left out. Read GTA-Xtreme's Ferris wheel page (29 Nov 2026): the Dock Ring and the Gellhorn Fun Fair wheel, locations, both WAiNK landmarks, guides split on riding, no guide ties a mission to them. Text holds; the detail's 'no mission is tied' was narrowed to what guides report."
+  },
+  {
+   "claim": "story-structure.merle-strand-walkthrough",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx's Final Flush walkthrough (22 Nov 2026): poster scan and text to start, the Gloriana Key sewage plant, the chamber and security, a permanent stamina increase, and that it closes the No Flushers questline. 'His only mission' was on no cited page and was replaced by 'ends the questline'; the PowerPyx Strangers hub (18 Nov 2026, not cited here) lists one Dr. Merle entry and could be added as a source."
+  },
+  {
+   "claim": "story-structure.lake-leonida-any-chapter",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Retest Freddie's Defenses walkthrough (22 Nov 2026): Any Chapter, startable by Lucia or Jason, prepper compound at Lake Leonida, $10,000, hurricane weather, trophy credit; the PowerPyx Strangers hub (18 Nov 2026) lists Freddie under Any Chapter with no single-protagonist tag. GTABase answered 403. Held as written."
+  },
+  {
+   "claim": "story-structure.cast-chapter-2-roles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read ScreenRant's cast list (19 Nov 2026: Vicki, Taryn Manning, no role) and Beebom's cast list from the launch credits (25 Nov 2026: Manning voices Vicki, Lucia's Port Gellhorn motel neighbour in Chapter 2). Neither page calls Vicki a dancer or says Lucia befriends her, so the role was rewritten to Beebom's description."
+  },
+  {
+   "claim": "completion.cards-americas-next-top-hooker-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's set guide (3 Dec 2026) and Gfinity's all-cards guide (3 Dec 2026). PowerPyx carries every clause: four Kelly County cards of 24, with numbers, rarities and spots; Gfinity independently places all four in the same spots. The note holds; only Gfinity's link note undercounted (2 of 4 instead of all 4)."
+  },
+  {
+   "claim": "law-crime.carter-mining-code-varies",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Beebom (25 Nov 2026), Vice (4 Dec 2026), GTABoom (3 Dec 2026) and KeenGamer (2 Dec 2026). All four agree the code varies and give the four codes between them; Beebom puts the safe at about $14,000 and the full site at $13,000 to $14,000. Detail revised so the range belongs to the site, not the safe."
+  },
+  {
+   "claim": "law-crime.kitty-litter-labs-salton",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read KeenGamer (1 Dec 2026), FandomWire (28 Nov 2026), Finalboss (updated 1 Dec 2026) and allthings.how (updated 26 Nov 2026). KeenGamer and Finalboss carry both labs with the Slator Towing and Alpha Rentals landmarks and the dumpster-to-window entry; FandomWire confirms two Salton labs and the dumpster entry. The note holds."
+  },
+  {
+   "claim": "world-activities.five-safehouses",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read VGC (24 Nov 2026), FandomWire (24 Nov 2026) and GameLeap (27 Nov 2026). All three list five story-given safehouses that cannot be bought, but none says one per chapter and their unlock lists contradict that reading (VGC has none for Chapter 2 and one from the start). Text revised to drop 'one for each chapter'; detail reworded away from GameLeap's sentence."
+  },
+  {
+   "claim": "economy.can-you-sell-property",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read VGC (24 Nov 2026), KeenGamer's garage guide (2 Dec 2026) and Gfinity's safehouse guide (updated 27 Nov 2026), and the relay record for the r/GTA6_News PSA (23 Nov, +3). All are silent on selling property; VGC calls garages the main purchasable property rather than the only one, and KeenGamer allows selling a registered vehicle. Text softened from 'only' and limited to property; detail trimmed to pages the note cites."
+  },
+  {
+   "claim": "completion.waink-sculptures-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx's sculpture scans guide (18 Nov 2026) and Game Checklists' WAiNK checklist (updated 3 Dec 2026). PowerPyx lists the five Mariana County scans by name and area; Game Checklists carries every written position. The note holds; two detail lines were reworded because they ran too close to Game Checklists."
+  },
+  {
+   "claim": "story-structure.cast-chapter-4-roles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Screen Rant's cast list (19 Nov 2026) and Beebom's cast list (25 Nov 2026). Both carry all five actor-role pairs, but neither says when in the story any of these characters appear. The Chapter 4 framing was dropped from the text because no cited page carries it."
+  },
+  {
+   "claim": "completion.cards-liberty-city-swingers-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Swingers page (5 Dec 2026) and Gfinity's all-cards guide (3 Dec 2026, read to 100,000 of 104,747 characters; every card entry was in the part read). PowerPyx files seven cards under Mariana County, but gives one of them, Juan Carlos Garcia, no town, and Gfinity places that card Downtown. The text now credits the count to PowerPyx and records the disagreement."
+  },
+  {
+   "claim": "law-crime.kitty-litter-count-14",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read PowerPyx's Kitty Litter lab page (18 Nov 2026). It states 14 labs but lists 13 across nine sections. Checked the Reddit thread through relay record 17 (chat 6b156988), which logs a first-hand comment (+1) on a 4 Dec thread from a player who had destroyed 19 labs. The note holds; only the empty PowerPyx link note needs filling."
+  },
+  {
+   "claim": "completion.cards-vice-city-flamingos-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Flamingos page (18 Nov 2026) and Gfinity's all-cards guide (3 Dec 2026). PowerPyx carries all six Mariana County cards and spots. Gfinity matches all six spots, though elsewhere it puts Watson Bay in Vice-Dale County. The text held. The detail was reworded because it followed PowerPyx too closely, and the Gfinity link note was corrected from 5 to 6."
+  },
+  {
+   "claim": "story-structure.ch4-m16-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Fresh Evidence walkthrough (20 Nov 2026) and VGC's walkthrough (3 Dec 2026). VGC carries every clause, including the living-room fridge and the mission failing if the workout-room guard is alerted. PowerPyx carries the meat and the bottle for the elevator guards. The note held; the PowerPyx link note was corrected to say elevator guards, not pool-bar guards."
+  },
+  {
+   "claim": "completion.cards-backyard-wrestling-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Backyard Wrestling page (3 Dec 2026) and Gfinity's all-cards guide (3 Dec 2026). PowerPyx's three Mariana County cards are at Watson Bay and Seabell Avenue; Grassrivers is only the alternate spot for a fourth card, J.D. Wild, so the text named a wrong place for the three. The text and detail were rewritten, the Gfinity link note was corrected, and Gfinity's Vice-Dale County placement of Watson Bay was recorded."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/npc-encounters/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/manhunt-hyde-island",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-manhunt-mission-how-to-find-hyde-island-and-kill-the-hunter/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-manhunt-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/pegassi-vitello/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/grotti-itali-rsx/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/pegassi-tempesta/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/buckingham-jubilee/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/sedans/ocelot-jugular/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/muscle-cars/bravado-gauntlet-hellfire/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/benefactor-dubsta/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/nite-raptor-k17/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://detonated.com/gta-6-weapon-variant-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta6playertools.com/locations/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-home-sweet-home-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-home-sweet-home-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-down-to-earth-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-big-mike-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-cast-voice-actors/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-voice-actors-cast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-radio-djs-and-podcast-hosts-every-famous-voice-on-gta-6s-radio/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/guides/gta-6-radio-stations-songs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-janjaks-garage-robbery-guide-f2fb",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-omar-dawoud-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.u7buy.com/blog/gta-6-fishing-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Bank_Jobs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-bank-jobs-vaults",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/bank-job-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/car-theft-mission-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/bikes/western-nightblade/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-discharge-time-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-discharge-time-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-map-location-poi/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-company-property-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-company-property-walkthrough-how-to-save-the-weapons-cargo/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-tactical-and-military-outfit-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/best-gta-6-jason-outfits/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-cheats/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://theloadout.com/gta-6-cheats-all-61-codes-and-how-to-unlock-them",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-liberty-city-wrath-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-all-collectible-cards-guide-sets-locations-100-rules",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/melee-weapons/explorers-knife/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ahol-chair-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y5gvcc/luckiest_most_bumbled_job/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-right-wing-americas-hero-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-catch-a-bigger-fish-cals-fishing-challenge/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-just-moved-in-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-coffee-break-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-coffee-break-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-dodo-rise-meet-with-the-dodos-contact-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134442",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-cocaine-flamingos-1295252",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://digitaltrends.com/gaming/gta-6-is-finally-ready-to-download-all-212gb-of-it",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://ibtimes.co.uk/gta-6-ready-pre-download-so-why-cant-you-play-ps5-owners-need-212gb-before-19-november-launch-1831510",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-liquor-stores-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/stick-ups",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/gta-6/map/stick-up/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/bourbon-windsor",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.magicgameworld.com/?p=151737",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/small-game-rifles/kingfishers-w-22/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-girls-trip-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ggrecon.com/articles/gta-6-no-theme-park-disney-world/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gta-xtreme.com/en/gta-6-ferris-wheel-location",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-final-flush-meet-at-franks-waffles-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/retest-freddies-defenses",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-americas-next-top-hooker-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-carter-mining-boathouse-safe-code/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-carter-mining-boathouse-robbery-65f9",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-20-kitty-litter-lab-locations-and-how-to-destroy-them/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-all-kitty-litter-lab-locations-in-vice-city/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/grand-theft-auto-vi-how-to-find-all-20-kitty-litter-labs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/?p=370160",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-safehouses-properties",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/how-do-safehouses-work-in-gta-6-customization-supplies-activities-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_News/comments/1y3mewv/psa_you_cant_actually_buy_houses_or_apartments_in/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b2c0-0dd0-83ec-ad64-4d1f3f253b89",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://game-checklists.com/gta6/waink-scans-checklist/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-liberty-city-swingers-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-all-kitty-litter-lab-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/grandtheftauto/comments/1ycriwa/gta6_do_the_kitty_litter_labs_and_cals_fishing/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b156988-5f34-83ec-b282-c5dfd4e6753e",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-fresh-evidence-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-fresh-evidence-walkthrough-how-to-complete-the-puzzle/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

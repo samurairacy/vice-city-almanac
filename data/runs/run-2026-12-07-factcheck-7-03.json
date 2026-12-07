@@ -1,0 +1,813 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-03",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for fact-check 7 shard 03",
+  "domains": [
+   "arsenal",
+   "community",
+   "completion"
+  ],
+  "note": "Source audit, wider pass, shard 03: 55 notes (39 arsenal, 6 community, 10 challenge notes), every cited page re-read where reachable; relayed threads against relay records 05, 08, 16 and 23."
+ },
+ "checks": [
+  {
+   "claim": "arsenal.combat-settings",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. GTA Boss weapons guide (read, 23 Nov): Targeting, Aim Assist Strength and Quick Draw under Settings > Gameplay > Combat. GTA Boss combat guide (read, 15 Nov, updated 23 Nov): the path, the Partial targeting mode and the strength slider."
+  },
+  {
+   "claim": "arsenal.loadout-limit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. GTA Boss (read): two sidearm, two longarm, one explosives, one melee, an in-hand and an equipment position; other guns wait in the trunk locker, garages or some shops. GTABase not read (refuses automated reads); nothing read contradicts it."
+  },
+  {
+   "claim": "arsenal.purchases-to-trunk",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Insider Gaming (read, 18 Nov): ammo, body armour and explosives packs go to your owned car's trunk automatically. GTA Boss (read): Buy & Send to Trunk for ammo and explosives packs only; its link note now says so."
+  },
+  {
+   "claim": "arsenal.stock-unlocks-by-buying",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Insider Gaming (read): buying more opens more stock, attachments included. GTA Boss (read): 'Buy 4 more guns to unlock' on later visits. FinalBoss (read, updated 1 Dec): read the requirement on a locked item; says nothing of buying (link note written). Relay record 16 (W2): some guns locked by story, others by purchases."
+  },
+  {
+   "claim": "arsenal.weapon-cosmetics",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in text. GTA Boss (read): Dye, Classic and Premium tabs, two-tone palettes, a dye at $150 and the Modern Tactical palette at $555, with no store named; 'one store charged' was ours. Reworded to the guide's figures."
+  },
+  {
+   "claim": "arsenal.expanded-stock",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Overreach in text. KeenGamer (read, 2 Dec): full catalogue only at the six Expanded stores, but the Laird 350 sniper is also sold at the Limited and Hunting stores; added. PowerPyx (read) and gta.wiki (read, edited 2 Dec): Expanded carries the most, neither says only; detail and link notes say so. Relay record 16 (W2) as before. Status stays disputed."
+  },
+  {
+   "claim": "arsenal.lmg-launchers-expanded-only",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. KeenGamer (read): six Expanded stores; LMGs, both grenade launchers and the rocket launcher only there. Dexerto LMG 6 page (read, dated 22 Nov) and H-AT page (read, dated 21 Nov): Expanded stores only, $15,250 and $16,000. PowerPyx (read): six Expanded stores."
+  },
+  {
+   "claim": "arsenal.store-big-shots",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. KeenGamer (read): East Hamlet, Expanded, full catalogue, Sand Storm ES9 and The Silver 1922. 'Nearly every standard gun' is on no cited page: replaced with KeenGamer's full catalogue. Dexerto's K17 page (read) sells the K17 at Big Shots and Chuck's, nothing more; its link note was too broad. GAMES.GG (read, updated 28 Nov): Hamlet, Expanded. PowerPyx's store list (read, 18 Nov) added: Expanded; first_seen to 18 Nov."
+  },
+  {
+   "claim": "arsenal.store-hamlet-traders",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. KeenGamer (read): Hamlet, Standard, no store-only variant. GAMES.GG (read; it carries an agent block, not acted on) says every store sells at least one exclusive, as its contradicting link records."
+  },
+  {
+   "claim": "arsenal.store-phils-ammu-nation",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. KeenGamer (read): Southside, Vice City; Expanded; Honky Tonk Mustang .357 and Star Spangled 556. GAMES.GG (read): Vice City, Expanded, no exclusive named; its link note made exact."
+  },
+  {
+   "claim": "arsenal.free-rocket-launcher",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Wrong name (spelling). KeenGamer early-game guide (read, 20 Nov): free Hauners H-AT and its four rockets in the Balsero bunker. KeenGamer weapons list (read, 27 Nov): unowned H-AT in the armoury near Griffin Shooting Range. FinalBoss (read): $16,000, buy at Expanded stores. Every page spells it Hauners; the text said Haunser."
+  },
+  {
+   "claim": "arsenal.hammer-pickup",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. KeenGamer weapons list (read): a world pickup, tool storage areas among the spots; no store price given. 'Often' was sharper than the page, and 'stores do not sell it' is now given as our reading of the list."
+  },
+  {
+   "claim": "arsenal.knives-price",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Overreach in text and detail; weakened. Dexerto knife pages (all six read, dated 19 Nov): Hunting $125, Bushcraft $230, EDC $275, Combat $285, Diving $300, Survival $315, all at Big Shots, the first, second and fifth also at Chuck's. KeenGamer weapons list (read) prices a switchblade at $290 at Ammu-Nation, so 'six' was not the whole count. The $160 baton and GTABase's knife are on no cited page: cut. Prices rest on one publisher: reported."
+  },
+  {
+   "claim": "arsenal.melee-key-lento-pickups",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. KeenGamer weapons list (read): bat against a beachfront deck railing, golf club under a porch with a golf practice area, wrench with no position; the hammer among tool storage pickups."
+  },
+  {
+   "claim": "arsenal.early-unique-priority",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. KeenGamer early-game guide (read, 20 Nov): the six named, in that order, as a priority list for the first two chapters."
+  },
+  {
+   "claim": "arsenal.mask-wear-style",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PC Gamer mask guide (read in the built-in browser, dated 21 Nov): the mask sits on the neck by default; set Wear Style to 1 in the items menu to cover the face. It does not say no other style covers it."
+  },
+  {
+   "claim": "arsenal.assassin-nipper-suppressor-value",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Beebom (read, 24 Nov): built-in suppressor, a free early suppressor, no combat. PC Gamer unique weapons (read in the built-in browser, 25 Nov): comes with a suppressor, an expensive mod early on; grab it once Key Lento is open."
+  },
+  {
+   "claim": "arsenal.uniques-in-illegal-operations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail only. PC Gamer (read): most gang stash houses hold a collectible weapon, usually near the safe; text holds. The detail's 'over 25, one per site' rested on AlcastHQ and Dexerto, neither cited here; Dexerto's unique-weapon map (read) lists none from Illegal Operations. Detail cut."
+  },
+  {
+   "claim": "arsenal.parachute-armor-slot",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx parachute guide (read, 18 Nov): same slot as body armour; R2/RT on the parachute in the item wheel."
+  },
+  {
+   "claim": "arsenal.parachute-passive",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx parachute guide (read): once on, hidden and passive in long falls; X/A opens it. The detail's $300 was on no page cited here: Dexerto's Parachute Bag page (read, 19 Nov) now linked."
+  },
+  {
+   "claim": "arsenal.chapter-3-toolkit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx equipment list (read, 19 Nov) gives Chapter 3 for the Pry Bar, Cut-Off Tool, Snap Gun, Key Cloner and Dye Pack Jammer; it gives no total, the five is our count of its list. The bare chatgpt.com mention has no relay record."
+  },
+  {
+   "claim": "arsenal.stores-sell",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx store list (read): weapons, ammunition, body armour and parachutes. PowerPyx equipment list (read): some Ammu-Nations sell masks. Dexerto body armour (read, $250) and Parachute Bag (read, $300) pages: sold at Big Shots and Chuck's."
+  },
+  {
+   "claim": "arsenal.tool-duffel-bag",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx equipment list (read): Chapter 1, Lab Fees; equipped automatically when you pick up stolen goods. Dexerto (read, 22 Nov): for marked bills, jewellery and narcotics to drop-offs."
+  },
+  {
+   "claim": "arsenal.tool-dye-pack-jammer",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx equipment list (read): Chapter 3, Credit Check. Dexerto (read, 25 Nov): disables dye packs automatically; essential for bank and payday-loan robberies."
+  },
+  {
+   "claim": "arsenal.tool-masks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Dexerto masks page (read): hides your face from the cops; take it off once out of sight. PowerPyx equipment list (read): some story robberies, some Ammu-Nations. PC Gamer (read): Chuck's and most Ammu-Nations."
+  },
+  {
+   "claim": "arsenal.tool-metal-detector",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx equipment list (read): Chapter 1, Island Dreams (Work for Kenton). Dexerto (read): works underwater; a tool for Kenton's treasure."
+  },
+  {
+   "claim": "arsenal.tool-slim-jim",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Shacknews (read, 18 Nov; footer bars use for AI training, noted): Chapter 2 from Moses; opens most cars without setting off the alarm, used on the driver's door, then the trunk. 'Kills the alarm' and the dropped 'most' were sharper than the page. PowerPyx (read) and Dexerto (read: quieter than force, but slower) hold the rest."
+  },
+  {
+   "claim": "arsenal.tool-snap-gun",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text and detail. PowerPyx equipment list (read): Chapter 3, Yasmani's jewellery jobs. Dexerto (read): a lockpick that draws less attention than brute force but takes patience; no page says it avoids alarms. The detail rested on an uncited search summary: replaced. One ask about alarms removed."
+  },
+  {
+   "claim": "arsenal.standard-melee-list",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx weapons list (read, 26 Nov): the nine named. GTABase (contradicting) not read."
+  },
+  {
+   "claim": "arsenal.uniques-count-found",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Dexerto map page (read, dated 24 Nov): 'all 54' found so far. PowerPyx weapons list (read): 94 of 130 named, 36 blank. 130 is PowerPyx's count and the total is disputed elsewhere (PC Gamer's menu shows 127): now credited. AlcastHQ not read (refuses automated reads)."
+  },
+  {
+   "claim": "arsenal.armor-first-store-shelf",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx armour guide (read, 18 Nov): right-hand wall of the first Key Lento store, or the clerk's Equipment section."
+  },
+  {
+   "claim": "arsenal.accessible-combat",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Push Square (read, 20 Nov): Settings > Gameplay; less damage taken, more dealt, trophies not disabled. PowerPyx tips (read): use it only when stuck or for post-story cleanup."
+  },
+  {
+   "claim": "arsenal.armor-manual-equip",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx tips (read) says only 'from the item wheel'; the buttons are on PowerPyx's armour guide (read: L1/LB, R1/RB, then X/A), now linked. GTA Boss (read): Put On from the Items tab, or put it on when buying at a shop. 'Does not go on by itself' reworded. GTABase not read."
+  },
+  {
+   "claim": "arsenal.armor-refill-habit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx tips (read): refill armour regularly at Ammu-Nations; greatly improves survival."
+  },
+  {
+   "claim": "arsenal.safe-charges",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx tips (read): explosive charges for safes are bought at Ammu-Nations."
+  },
+  {
+   "claim": "arsenal.zombix-adrenaline-inputs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx tips (read): L1+Square/LB+X for Zombix, half health; L1+Triangle/LB+Y for Adrenaline, a bigger boost. GTA Boss combat guide (read): Zombix fills to the normal-health line; no inputs."
+  },
+  {
+   "claim": "arsenal.non-lethal-shots",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Push Square (read): kneecaps and arms, L3+R3 shows yellow body parts, killing pushes the Criminal Profile toward aggressive. 'Armoured areas' and 'Focus' rest on GTABase, not read; nothing read contradicts them."
+  },
+  {
+   "claim": "arsenal.stealth-takedown",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Push Square (read): grab with R2 to knock out without killing. Sneaking behind and Square/X rest on GTABase, not read; nothing read contradicts them."
+  },
+  {
+   "claim": "arsenal.tool-slim-jim-trunk-raid",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Shacknews (read): trunks can be looted without taking the car; smashing a window is almost never the right call."
+  },
+  {
+   "claim": "community.comshot-key-lento-house",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Dexerto Comshot page (read, 22 Nov): a house on north-west Key Lento, upstairs en-suite, a note on the kitchen counter hints at it. Relay record 05 (item 24): a Key Lento house in Chapter 1, an unfinished packing checklist. AlcastHQ not read."
+  },
+  {
+   "claim": "community.unique-weapons-fixed-attachments",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PC Gamer (read): uniques typically come with attachments and cannot be customised. Relay record 05 (item 8): set modifications, and players discuss the trade-off with custom builds, not that modded guns outperform. Output Lag (read, updated 5 Dec): cannot be modified; now linked, first_seen to 20 Nov. AlcastHQ not read."
+  },
+  {
+   "claim": "community.one-variant-per-model",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. Output Lag (read): one version of each base gun in the loadout; picking up a unique replaces your copy until switched back at a locker; Triangle/Y opens Variants. Relay record 05 (items 4, 5, 21) as before."
+  },
+  {
+   "claim": "community.patch2-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Rockstar Support did not answer (timed out; blocked, not retried); nothing read contradicts it. Relay record 08 (items 40 to 55) lists Fully Catered, It's a Date's marker, frozen time in Chapter 2, phone first person, Xbox after resume, GPS, Focus, cars through terrain, vanishing markers; record 02 the sweaty characters, record 31 the BuckMe interest."
+  },
+  {
+   "claim": "community.race-against-yago-not-trophy-lock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. The Click (read, updated 5 Dec): Chapter 3, missable, not needed for 100%; no trophy named. Relay record 23 (T6): the PSA was edited to say a missed race does not stop the trophy (second-hand). GTABase not read. Status stays disputed."
+  },
+  {
+   "claim": "community.raul-call-making-gainz-softlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. StealthyGaming (read, updated 6 Dec): stuck near 72% waiting for Raul's call as Lucia, called the Raul's Plan soft-lock, a four-step workaround it says is not guaranteed. Relay record 08 (item 5): Making Gainz, still blocked after the 30 Nov update, save-editing fix unvalidated."
+  },
+  {
+   "claim": "completion.challenge-cop-tow",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads)."
+  },
+  {
+   "claim": "completion.challenge-custom-ride",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads)."
+  },
+  {
+   "claim": "completion.challenge-legendary-hunter",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads)."
+  },
+  {
+   "claim": "completion.challenge-mugging",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads). The quickest-ten line rests on AlcastHQ, not read."
+  },
+  {
+   "claim": "completion.challenge-mugging-spree",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads)."
+  },
+  {
+   "claim": "completion.challenge-oceanarium-jump",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads)."
+  },
+  {
+   "claim": "completion.challenge-pro-angler",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads). The skip-list line rests on AlcastHQ, not read; 70 of 80 for 100% is on PowerPyx."
+  },
+  {
+   "claim": "completion.challenge-pro-cyclist",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads)."
+  },
+  {
+   "claim": "completion.challenge-rail-tour",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads)."
+  },
+  {
+   "claim": "completion.challenge-serious-modder",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx challenges guide (read, 18 Nov): category and requirement as written; 80 challenges, 10 a category, 50 for One Last Thing, 70 for the 100% checklist. PowerPyx cheats (read): the category's two vehicles at 5 and at all, the Lazer at all challenges. AlcastHQ not read (refuses automated reads)."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://alcasthq.com/gta-6-challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://beebom.com/gta-6-secret-silenced-pistol-location/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b141d41-84a4-83ec-ad52-450d4d697154",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b141e95-6514-83ec-a931-22ffbb5aeb35",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b141f3b-28a8-83ec-8e3f-3dc6f13a3601",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b141fc4-c030-83ec-a90d-4ea94d69bdd6",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b142077-5488-83ec-9896-65235b29468c",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-ammu-nation-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/all-ammu-nation-gun-store-locations-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Weapon_shops_in_gta_6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-full-weapons-guide-types-and-how-to-buy/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://stealthygaming.com/?p=39173",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/body-armor/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/duffel-bag/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/dye-pack-jammer/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/masks/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/metal-detector/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/parachute-bag/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/slim-jim/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/snap-gun/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/unique-weapon-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/launchers/hauners-h-at/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/machine-guns/goodwin-lmg-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/melee-weapons/bushcraft-knife/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/melee-weapons/combat-knife/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/melee-weapons/diving-knife/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/melee-weapons/edc-knife/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/melee-weapons/hunting-knife/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/melee-weapons/survival-knife/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/klose-k17/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/unpacked-comshot-12/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-combat-stealth-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-weapons-loadout-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/race-against-yago",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-combat",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-24-gun-store-locations-and-where-to-buy-lmgs-snipers-and-launchers/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mask-location/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-weapons/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=370481",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=375611",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=379995",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-cheats/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-how-to-equip-body-armor/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y9a7u4/extensive_list_of_updates_in_todays_new_patch_1130/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y2dz6e/what_are_the_best_weapons_found_so_far/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y4iiwf/some_weapons_have_disappeared_and_im_confused/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y4oysc/how_remove_legendary_guns_from_the_trunk/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y63ol4/can_you_lose_a_unique_weapon_once_its_in_your_gun/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y95ys9/new_patch_notes_113026/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9v2ao/full_patch_notes_title_update_930087001/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yaza2x/can_someone_explain_to_me_why_my_bought_and_owned/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y95sud/gta_6_patch_notes_summary_nov_30_2026/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/RockstarSupport/comments/1ybbcgi/fixed_gta_vi_raul_wont_call_lucia_in_chapter_4/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1y6ofx8/grand_theft_auto_vi_psa_the_only_possibly/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/grandtheftauto/comments/1y2pfg9/when_will_more_weapons_be_unlocked/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151411/how-get-slim-jim-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/gta-6-race-against-yago-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

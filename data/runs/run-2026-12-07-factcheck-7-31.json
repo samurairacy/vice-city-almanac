@@ -1,0 +1,751 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-31",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5",
+  "domains": [
+   "world-activities"
+  ],
+  "note": "Fact-check 7, shard 31 of the wider pass: 55 world-activities notes from docs/qa/scratch/factcheck7/in-31.json, each read clause by clause against every cited page, one request per page (four Dexerto pages and the PowerPyx trophy guide read on past their first 100,000 characters by fetch offset). GTABase not requested; Rockstar Support did not answer and was not retried; Reddit and ChatGPT sources checked against relay record 22 and docs/research/seed-leads.md."
+ },
+ "checks": [
+  {
+   "claim": "world-activities.rain-despawns-animals",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx's Target Decks guide (27 Nov 2026): animals 'seem to' despawn in very bad weather such as heavy rain, light rain usually fine, sleep to change the weather. Read PowerPyx's Snapmatic guide (30 Nov 2026): all nine Snapmatic animals vanish in rain. The text had dropped the hedge; restored. Rockstar's 930.087.001 notes did not answer (blocked); the detail's patch-notes clause stays, as nothing read contradicts it."
+  },
+  {
+   "claim": "world-activities.cats-dogs-34-breeds",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx (26 Nov 2026): 17 cat and 17 dog breeds, usually random spawns in towns near where people live. Held as written."
+  },
+  {
+   "claim": "world-activities.clothing-same-brand-same-stock",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026): same-brand stock is 'usually' the same; hovering a map icon shows type and brand. 'Every branch' dropped the hedge; restored."
+  },
+  {
+   "claim": "world-activities.wardrobe-outfit-slots-15",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026): 15 favourite outfits can be saved to equip at once. Held as written; the dispute stays open."
+  },
+  {
+   "claim": "world-activities.contact-bret-vogel",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx contacts (20 Nov 2026), The Click (20 Nov, updated 24 Nov 2026) and KeenGamer (23 Nov 2026): Chapter 2, optional Veteran Hunted, Jason only, 15 Target Decks needed for 100% (PowerPyx). Held as written."
+  },
+  {
+   "claim": "world-activities.contact-brian-heder",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx, The Click and KeenGamer. Chapter 1, Gone Fishing, Jason's boss; PowerPyx says some main missions and fencing in Chapter 1. 'The first fence' and fencing at his lockup are on no page (KeenGamer only has lockup instructions during Lab Fees); cut, with the ask 'lockup fence'."
+  },
+  {
+   "claim": "world-activities.contact-donnie-carter",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx, The Click and KeenGamer. Chapter 1, Gone Fishing, Find the Lost Drugs, fences in Chapter 1, leaves after Swamped; KeenGamer calls him Brian's pilot. The trailer is on no page; cut, with its ask."
+  },
+  {
+   "claim": "world-activities.contact-dunk-porter",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx, The Click and KeenGamer. Chapter 2, Girl's Trip; fence; Chapter 3 robbery tips (PowerPyx: purple markers under Robberies). No page says the tips come by text; reworded, three asks that said so removed."
+  },
+  {
+   "claim": "world-activities.contact-moses-watkins",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx, The Click and KeenGamer. Chapter 2, Moses; buys stolen vehicles; KeenGamer says he sends Lucia vehicle requests. Held as written."
+  },
+  {
+   "claim": "world-activities.contact-pete-wozniak",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx, The Click and KeenGamer. Pilot, Chapter 3 Company Property, five Drug Drops from Chapter 4; PowerPyx says his line counts as a Stranger & Freak. Held as written."
+  },
+  {
+   "claim": "world-activities.contact-randy-kozlov",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx, The Click and KeenGamer. Met as Lucia in Car Service, Chapter 3; wish list after Clonin' Keys, Makin' GS; PowerPyx ties it to Supply & Demand. The Domestic Timbers garage is on none of the three pages; cut from the detail with two asks. Text held."
+  },
+  {
+   "claim": "world-activities.contact-tyrone-russo",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx, The Click and KeenGamer. Chapter 3, Here, Kitty Kitty; Jason-only synthetic-lab jobs. Held as written."
+  },
+  {
+   "claim": "world-activities.contact-yasmani-cabrera",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx, The Click and KeenGamer. Chapter 3, Boobie Time; Vice City fence; jewelry store, ATM, Payday Loans and security van jobs. No page says he fences jewelry or marked bills; reworded, two asks removed."
+  },
+  {
+   "claim": "world-activities.progress-contacts-ten",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx contacts (20 Nov 2026) and The Click (20 Nov, updated 24 Nov 2026): ten entries hidden until met, nine automatic, Bret via an optional mission; both give 33 phone names. Text held. The detail credited KeenGamer, not cited here, with 39 (its table read as partial), and 'calling does not fill the list' is on no page; detail rewritten, two asks removed."
+  },
+  {
+   "claim": "world-activities.ferry-waxman-dalton",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx ferry terminals (18 Nov 2026): Waxman Island and Dalton Island, Vice City, $50, starts fast travel. Held as written."
+  },
+  {
+   "claim": "world-activities.meditation-chapter-1-optional",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read PowerPyx meditation (18 Nov 2026): the Chapter 1 spot is not needed for the trophy or 100%; the catch-up spot is marked in Chapter 2 once both are playable and unlocks the others. The relay mention checked against docs/research/seed-leads.md (Chapter 1 missables list). Held; the link note no longer names Coffee Break, which the page as read did not."
+  },
+  {
+   "claim": "world-activities.story-starts-in-keys",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx meditation (18 Nov 2026; Jason's house spot is Chapter 1 only, no place given) and Shacknews (18 Nov 2026; the Key Lento safehouse in Jason's early play). No page read says where the story opens; text now says only Jason's Chapter 1 home, four story-start asks removed. Shacknews moves to supports. GTABase not requested (refuses automated reads); its mention is unverified."
+  },
+  {
+   "claim": "world-activities.pool-key-lento-absent",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx pool opponents (18 Nov 2026). Wrong: Delights can be played in Chapter 2 and is closed for a while after it ends; the note had it unavailable in Chapter 2. Corrected; graded 1 (a venue closing at a chapter change)."
+  },
+  {
+   "claim": "world-activities.race-challenge-tuning",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx race challenges (18 Nov 2026): SFB 1000 with nitrous at Two Wheel Fury, Sanchez at Dirt Merchants in Port Gellhorn with nitrous; recommendations. Held as written."
+  },
+  {
+   "claim": "world-activities.strip-clubs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx strip clubs (20 Nov 2026): three, as the note gives. Held as written."
+  },
+  {
+   "claim": "world-activities.activity-progress-menus",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx basketball (23 Nov 2026; R3 by region), stunt jumps (23 Nov 2026; R3 by region, Activities > Stunts), golf (18 Nov 2026; Activities > Sports) and drone races (18 Nov 2026; Activities > Top Fun Drones). 'Every activity' and 'many entries' were ours; reworded to the four pages and the two R3 entries."
+  },
+  {
+   "claim": "world-activities.cunning-stunts-250",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx stunt jumps (23 Nov 2026), Under the Bridges (?p=381132, 26 Nov 2026) and base jumps (20 Nov 2026): 250 for the trophy, 300 of 397 for 100%. Held as written."
+  },
+  {
+   "claim": "world-activities.stunt-jump-challenge-optional",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx stunt jumps (23 Nov 2026), FinalBoss (20 Nov, updated 1 Dec 2026) and dtgre (1 Dec, updated 2 Dec 2026). Text held. dtgre says the 30 Nov update addressed registration but players still report problems; the detail had it fixed. 'Nothing is used up' was ours. Detail rewritten."
+  },
+  {
+   "claim": "world-activities.stunt-jumps-by-county",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx stunt jumps (23 Nov 2026): 17, 55, 13, 29, 16, total 130. Held as written."
+  },
+  {
+   "claim": "world-activities.transit-runs-on-schedule",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Read Kotaku (19 Nov 2026; you wait for buses and trains, which can be late after a crime or crash) and PowerPyx train stations (18 Nov 2026; wait for the train). No page mentions a timetable; reworded and three timetable asks removed. Lateness rests on Kotaku alone (one tier 2 page), so confirmed drops to reported."
+  },
+  {
+   "claim": "world-activities.scuba-gear-on-boats",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx underwater discoveries (25 Nov 2026; scuba gear on the back of some boats) and Kenton sets (26 Nov 2026; make sure the boat has scuba gear). Held as written."
+  },
+  {
+   "claim": "world-activities.animal-crackers-races",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx unique races (18 Nov 2026), FinalBoss (20 Nov, updated 1 Dec 2026) and The Droid Guy (22 Nov, updated 2 Dec 2026): eight races, two at each of the four places, Lummox and Mariana; no unlock given. Held as written."
+  },
+  {
+   "claim": "world-activities.boone-and-ambrosia-races",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read the same three race pages: places, counts and types hold. The Droid Guy says 'no mission listed' and the others name none; 'no mission comes first' was sharper than that. Reworded."
+  },
+  {
+   "claim": "world-activities.gellhorn-raceway-series",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read the same three race pages: 11 races south of Port Gellhorn; introduction opens Keep it PG, five amateur races (PowerPyx, The Droid Guy); placing opens more (PowerPyx, FinalBoss). Held as written."
+  },
+  {
+   "claim": "world-activities.race-fees-and-profit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx unique races (18 Nov 2026): entry and rental fees, profit by winning. Held as written."
+  },
+  {
+   "claim": "world-activities.race-icons-within-100m",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx unique races and drone races (18 Nov 2026): blue icons within 100 m; Activities map filter. Held as written."
+  },
+  {
+   "claim": "world-activities.legendary-snapmatic-animals",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx Snapmatic animals (30 Nov 2026): nine, after the Target Decks, clue needed, payouts as given, not needed for trophies or 100%. Read The Click (1 Dec, updated 4 Dec 2026): Fair Game needs one unique animal; three uniques are Bret's last decks, five come as separate leads. Held; The Click's link note reworded to what it says."
+  },
+  {
+   "claim": "world-activities.unique-black-bear-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx Snapmatic animals (30 Nov 2026), Dexerto (25 Nov 2026, read in two parts by fetch offset) and The Click (1 Dec 2026). Text held. Dexerto recommends the SM-69 but does not say a hunting card names it; The Click does. Detail corrected and the route reworded away from PowerPyx's sentence."
+  },
+  {
+   "claim": "world-activities.unique-crocodile-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx Snapmatic animals, Dexerto (26 Nov 2026, two parts) and The Click. Text held (The Click gives the island). The Click does not match the Snapmatic Alligator to the Unique Crocodile; it gives the same place, so the match is now marked as ours. Hunting-card attribution moved to The Click. Reddit thread checked against relay record 22 (A10); not opened."
+  },
+  {
+   "claim": "world-activities.unique-panther-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx Snapmatic animals, Dexerto (26 Nov 2026, two parts) and The Click. 'West of Capri' is on no page; cut. Target Deck 13 is The Click's. Hunting-card attribution moved from Dexerto to The Click."
+  },
+  {
+   "claim": "world-activities.unique-swamp-alligator-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx Snapmatic animals, Dexerto (25 Nov 2026, two parts) and The Click. Text held. Hunting-card attribution moved from Dexerto to The Click; route reworded away from PowerPyx's sentence."
+  },
+  {
+   "claim": "world-activities.waink-nearby-cue",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx WAiNK scans (18 Nov 2026): vibration, sound, notification bottom right. Held as written."
+  },
+  {
+   "claim": "world-activities.catalan-key-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx world map (18 Nov 2026; under Vice City), Insider Gaming (19 Nov 2026; Vice-Dale County, name only) and gta.wiki (last edited 1 Dec 2026; barrier island, sport and tourism, tennis complex, Oceanarium). The island and what is on it rest on the wiki alone (tier 3); now attributed. Status stays: where it is rests on two tier 2 pages."
+  },
+  {
+   "claim": "world-activities.mile-zero-air-station-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx world map (18 Nov 2026; first under Mariana County), Insider Gaming (19 Nov 2026; Mariana), dlcompare (24 Nov 2026; Mariana runs to the air station) and AllThingsHow (updated 23 Nov 2026; row for the far south-western end of the keys). The south-western end rests on AllThingsHow alone (tier 4); now attributed. The county rests on two tier 2 pages, so the status stays. PowerPyx's link note had it 'with the southern keys'; corrected."
+  },
+  {
+   "claim": "world-activities.bars-122",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx bars (18 Nov 2026; counter 122, Vice-Dale 103 listed with 60 in Ocean Beach, buy and drink alcohol) and the world map (18 Nov 2026; 122). Held as written."
+  },
+  {
+   "claim": "world-activities.gyms-nine",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx gyms (20 Nov 2026): nine, all in Vice City, one-time fees matching every price in the detail; world map counts 9. Held as written."
+  },
+  {
+   "claim": "world-activities.map-size",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx world map (18 Nov 2026): 175 km2, 16 by 10.9 km, about 35% water. Held as written."
+  },
+  {
+   "claim": "world-activities.skyscrapers-multiple-floors",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx world map (18 Nov 2026): multiple floors in some skyscrapers by elevator. Held as written."
+  },
+  {
+   "claim": "world-activities.store-counts",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx world map and bars pages (18 Nov 2026): every count in the text and detail matches. Held as written."
+  },
+  {
+   "claim": "world-activities.train-stations-25",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx train stations (18 Nov 2026; 25, 17 in Vice-Dale, stations at each place named), the world map (25) and FinalBoss transit (20 Nov, updated 1 Dec 2026; lines, no total). Held as written."
+  },
+  {
+   "claim": "world-activities.cal-fishing-challenge",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx trophy guide (18 Nov 2026; first 100,000 of 127,463 characters): Cal's text after Feng Shui, icon west of Key Lento, Baited My Tackle. The parrotfish over 2 lb rests on GTABase alone; GTABase not requested (refuses automated reads); the clause stays, as nothing read contradicts it."
+  },
+  {
+   "claim": "world-activities.drone-races-42",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx drone races (18 Nov 2026) and the trophy guide (18 Nov 2026): 14 locations, 42 races, par rules, taxi except Dalton Island, left stick. Held as written. GTABase not requested (refuses automated reads)."
+  },
+  {
+   "claim": "world-activities.goodtime-state-trophy",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Push Square (29 Nov 2026; revealing the whole map unlocks it) and PowerPyx trophy guide (bronze, unfog the map). Held as written."
+  },
+  {
+   "claim": "world-activities.kenton-maritime-dispute",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx Kenton sets (26 Nov 2026; Maritime Dispute later in Chapter 3, Bobcat and Belpoint Strait, not missable, late Ch2 to early Ch3 call, free roam after the story) and the trophy guide (trophy; seems to open only once Chapter 3 is reached). Held; trophy-guide link note corrected ('appears after Chapter 3'). GTABase not requested (refuses automated reads)."
+  },
+  {
+   "claim": "world-activities.master-of-none-nine",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx trophy guide (18 Nov 2026). Wrong: the race has to be won, not merely tried. Text and detail corrected. GTABase not requested (refuses automated reads)."
+  },
+  {
+   "claim": "world-activities.real-estate-app-garages",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Push Square tips (20 Nov 2026; garages, during a story mission), GTA BOOM (9 Oct 2026; after Daily Driver, Chapter 2), GAMES.GG (27 Nov, updated 1 Dec 2026; garages only, no homes) and PowerPyx trophy guide (8 purchasable garages). Held as written. GAMES.GG's page carries a block addressed to AI agents (use its search API); not acted on."
+  },
+  {
+   "claim": "world-activities.strangers-freaks-not-in-100",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx trophy guide (Strangers & Freaks not needed for 100%) and, newly linked, PowerPyx's Strangers & Freaks page (18 Nov 2026; strands add toward the 100 optional tasks). Cal's challenges as optional tasks only rests on GTABase; GTABase not requested (refuses automated reads); held, as nothing read contradicts it."
+  },
+  {
+   "claim": "world-activities.strangers-freaks-trophy-8",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx trophy guide and Strangers & Freaks page (18 Nov 2026): the eight givers as named; Billy, Andy, Yasmani, Tyrone, Eddie Acosta and Shirley among those that do not count; started strands stay marked across chapters. Held as written. GTABase not requested (refuses automated reads)."
+  },
+  {
+   "claim": "world-activities.stunts-397",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx stunt jumps, Under the Bridges, base jumps and trophy guide, and GAMES.GG knife flights (23 Nov, updated 28 Nov 2026; 40, 397, 300). Held as written. Reddit thread checked against relay record 22 (A4). GAMES.GG's page carries a block addressed to AI agents; not acted on. GTABase not requested (refuses automated reads)."
+  },
+  {
+   "claim": "world-activities.ufo-trophy-starlet-motel",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read PowerPyx trophy guide (18 Nov 2026): road north-west of the Starlet Motel in Kelly County, after 2 AM, solo, not guaranteed. Held. The detail rests on GTABase alone; GTABase not requested (refuses automated reads); it stays, as nothing read contradicts it."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://allthings.how/gta-6-map-leonida-official/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15984e-ddb8-83ec-8605-066f081e7bad",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-all-race-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-stunt-jump-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-transit-map",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-all-knife-flight-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Catalan_Key",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-map-location-poi",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kotaku.com/heres-why-you-can-get-a-haircut-at-3-am-in-gta-6-2000757815",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-unique-races-1295240",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/unique-black-bear/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/unique-crocodile/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/unique-panther/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/unique-swamp-alligator/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dlcompare.com/gaming-news/gta-6-map-guide-5-counties-14-vice-city-districts-secrets-92710",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dtgre.com/2026/12/gta-6-stunt-jumps-not-counting-missing-reward-fix.html",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-unlock-secret-radio-stations-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/side-missions/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-phone-apps-fb38",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=381132",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-bar-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-cats-dogs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ferry-terminals-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-strip-club-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-waink-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-map-fog-explained-and-how-to-clear-it",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1ks8p/large_animal_pickup_cooldown_period_for_bret/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1ydguxp/gta_6_100_completion_a_long_road_trophy_stunt/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151389/how-to-go-fishing-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=120925",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

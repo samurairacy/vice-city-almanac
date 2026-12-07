@@ -1,0 +1,714 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-05",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for fact-check 7 shard 05",
+  "domains": [
+   "completion"
+  ],
+  "note": "Source audit, wider pass, shard 05: 55 completion notes, every cited page re-read where reachable; relayed threads against relay records 17, 18 and 27."
+ },
+ "checks": [
+  {
+   "claim": "completion.trophy-rarity-launch-week",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held. GameBrief (read): Exophase pulled 24 Nov, 107,240 PS5 and 18,086 Xbox players; platinum and the seven named trophies at 0.01% on PS5, platinum 0.00% on Xbox. NiaDB trophies (read): PlayStation's figures, 0.1% the lowest shown, many tied there."
+  },
+  {
+   "claim": "completion.activities-shared-or-per-character",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Wrong. Tech4Gamers (read): bought guns owned by both, uniques unlock for both, picked-up guns not kept, attachments and loadouts per character: 'guns bought or found' was wrong. GameLeap (read): meditation counts per lead, magazine styles split by lead; it does not say sets keep one tally. Timesaver (read): meditation per character; no gym, stats or one-lead strands. Gym, stats and the four strands were on no cited page: cut. Five asks removed."
+  },
+  {
+   "claim": "completion.races-collectibles-who-counts",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in text. Output Lag (read): the first street race is Jason or Lucia, two later race missions Jason only, so 'either character can enter a race' was too broad. The Click race page (read): counter per group, replays do not count: holds. GameLeap (read) does not say sets keep one tally for the pair: cut."
+  },
+  {
+   "claim": "completion.checklist-time-gtabase",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Wrong (detail). GTABase not requested (blocked); its 100 to 120 hours stays, as nothing read contradicts it, and Stealthy Gaming (read, now linked) gives the same range. PowerPyx roadmap (read): 200 hours, split 60 to 80 story, about 100 checklist, about 10 clean-up; the checklist itself needs every shooting gold and drone trial, so those do not set the platinum apart."
+  },
+  {
+   "claim": "completion.checklist-weighting",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Blocked. Rests on GTABase alone, not requested as briefed. PowerPyx's checklist pages (read) give no weighting and do not contradict it; left as written."
+  },
+  {
+   "claim": "completion.robbery-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Wrong. GTABase not requested (blocked). PowerPyx robbery types (read, now linked): Coffee Break halfway through Chapter 2 opens pawn shops, not early in the chapter; Yasmani's jobs open jewelry; Credit Check opens payday loans and the Dye Pack Jammer. PowerPyx bank jobs (read, now linked): small banks after Credit Check, vaults after a Chapter 4 optional mission at its very end. Moses and vehicle fencing rest on GTABase alone, now attributed. first_seen set to 18 Nov."
+  },
+  {
+   "claim": "completion.gamerscore-1000",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. GTABase not requested (blocked). GameBrief (read, now linked): the 54 achievements sum to 1,000G, A Long Road 100G the largest. NiaDB trophies (read, now linked): 1,000 Gamerscore. The 150/210/640 split and the 5G hidden ones rest on GTABase alone; nothing read contradicts them."
+  },
+  {
+   "claim": "completion.hidden-trophies-28",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. GTABase not requested (blocked). GameBrief (read, now linked): 28 hidden, 12 story and 16 side-story or free-roam. NiaDB trophies (read, now linked): 28 hidden. The per-trophy list rests on GTABase alone; PowerPyx's roadmap (read) does not mark hidden trophies."
+  },
+  {
+   "claim": "completion.hundred-percent-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. GTABase not requested (blocked); PowerPyx roadmap (read, now linked): A Long Road for reaching 100%. Stealthy Gaming and FinalBoss post-game pages (read): no reward named. Relay record 27 (MG4, J6): no scene, vehicle, outfit, item or message."
+  },
+  {
+   "claim": "completion.top-fun-one-win-each",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx roadmap (read): a win at every one of 14 locations, 42 races; the checklist needs all 42 (par on the first two at each, a finish on the third). GTABase not requested (blocked)."
+  },
+  {
+   "claim": "completion.cheats-61",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. GTABase not requested and TrueAchievements refused (403), both blocked. PowerPyx collectible database (read): 61 cheats. PowerPyx cheats list and The Loadout (read, both now linked): 10 player, 11 combat, 21 vehicle, 3 environment, 16 screen filter."
+  },
+  {
+   "claim": "completion.fisheye-cheat-100-fish",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. U7BUY (read): 100 catches in total, separate from Pro Angler's 35 species, cheats after the story. PowerPyx cheats list (read, now linked): Fisheye for catching 100 fish. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "completion.missing-persons-softlock",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail. IBTimes (read, 24 Nov): Jason greyed out after the final warehouse meeting in Missing Persons, still reported after 01.002.002; a tracker suggests a manual save from before, unconfirmed: text holds. The 930.087.001 fix was on no cited page: Shacknews's copy of the notes (read) linked. Relay record 18 (I8, L17): after the 30 Nov update Jason still could not be switched to and an older save did not help; detail says so. Rockstar Support's notes page timed out (not cited here)."
+  },
+  {
+   "claim": "completion.kenton-site-7-belpoint-strait",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Too close. KeenGamer (read): off Belpoint's southern tip, west of Bobcat Bight, five treasures, no wreck, deep: facts hold, but the location and oxygen clauses echoed its wording; rewritten. PowerPyx Kenton page (read): Belpoint Strait is set 7, in the last pair with Bobcat, marked after Maritime Dispute; KeenGamer's unnumbered table lists it sixth."
+  },
+  {
+   "claim": "completion.maximum-withdrawal-five-vaults",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx bank jobs and KeenGamer (read): five large vaults; NoobFeed and gta.wiki (read): rob five and escape; PowerPyx roadmap (read, now linked): five vaults and escape. 'Clean getaway' was sharper than 'escape': restored. All eight for 100%: KeenGamer, NoobFeed, gta.wiki, FinalBoss."
+  },
+  {
+   "claim": "completion.collectibles-none-missable-for-100",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Wrong. PowerPyx checklist guide (read): nothing missable, all doable after the story, but several lines need every item (underwater discoveries, shooting, drone trials, bank jobs and others), so 'each line leaves spares' was wrong. It says most magazines have duplicate copies in fixed spots, nothing on readables in closed places respawning: cut. One ask removed."
+  },
+  {
+   "claim": "completion.flamingo-respawn-open",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx checklist guide and GameLeap (read): any 100 of 125 needed, nothing permanently missable; 'only 100 count' was sharper. Neither says anything on flamingos or packages coming back: the open question holds. PowerPyx collectible database (read): 125, no respawn note."
+  },
+  {
+   "claim": "completion.checklist-35-lines",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 35 lines in Story & Tasks (12), Exploration & Activities (20), Discovery (3)."
+  },
+  {
+   "claim": "completion.checklist-bank-jobs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx checklist and bank jobs page (read): 22 of 22, 14 small and 8 large; gta.wiki and FinalBoss (read) agree. KeenGamer's bank guide (read) now linked as a second publisher."
+  },
+  {
+   "claim": "completion.checklist-bret",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 15 of 15 Bret's Target Decks."
+  },
+  {
+   "claim": "completion.checklist-cards",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx checklist (read): 15 of 18 card sets. Gfinity (read): 15 of 18, at least 372 cards. NiaDB (read): 15 of 18."
+  },
+  {
+   "claim": "completion.checklist-challenges",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 70 of 80 challenges."
+  },
+  {
+   "claim": "completion.checklist-discovery",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 200 of 277 base-model vehicles, 50 of 66 standard-issue weapons, 100 of 255 animals."
+  },
+  {
+   "claim": "completion.checklist-drones",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 42 of 42 drone time trials."
+  },
+  {
+   "claim": "completion.checklist-exclusions",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): standout vehicles, yellow-and-black-beaked flamingos, repeat hoops at one spot, the two big golf courses and finishing games all excluded; stunt challenges, hunting for studies, picking up cocaine and par on the third drone race not needed; starting and quitting a game counts."
+  },
+  {
+   "claim": "completion.checklist-fencing",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): $100,000 narcotics, $100,000 jewelry, $250,000 marked bills, $200,000 vehicles. Power Up Gaming (read): the $100,000 jewelry line."
+  },
+  {
+   "claim": "completion.checklist-flamingos",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 100 of 125. Push Square (read): 125 to find, no 100% figure. NiaDB (read): 100 needed."
+  },
+  {
+   "claim": "completion.checklist-games-sports",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 4 of 4 video games, 5 of 7 pool opponents, 2 of 3 mini golf, 90 of 100 hoops."
+  },
+  {
+   "claim": "completion.checklist-gang-ops",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 39 of 39 gang operations."
+  },
+  {
+   "claim": "completion.checklist-meditations",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 15 of 18 meditation spots. NiaDB (read): 15 of 18."
+  },
+  {
+   "claim": "completion.checklist-optional-tasks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 100 optional tasks, marked by map icons, Strangers & Freaks side quests among them; its roadmap (read) calls them optional missions."
+  },
+  {
+   "claim": "completion.checklist-payday-loans",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx checklist and Payday Loans page, KeenGamer (all read): all 7 needed. gta.wiki (read) agrees."
+  },
+  {
+   "claim": "completion.checklist-races",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 30 of 40 unique races, 10 of 13 race challenge golds."
+  },
+  {
+   "claim": "completion.checklist-readables",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 30 of 34 magazines, books and comics, the 7 book swaps counting toward it; book swap page (read) agrees. NiaDB (read): 27 listed, 30 needed."
+  },
+  {
+   "claim": "completion.checklist-shooting",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 42 of 42 shooting range golds."
+  },
+  {
+   "claim": "completion.checklist-stick-ups",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held, disputed as before. PowerPyx checklist (read): 50 of 91, different stores. The Click (read): 91 tracked, 50 different needed. FinalBoss (read): 50 of 91. NiaDB (read): 50 asked, 45 stores listed (link note fixed: it does not say different stores). PowerPyx robbery types (read): convenience, liquor and fast-food stores not needed for 100% (link note reworded). Relay record 17 (16, R10): the line reads to 50/50."
+  },
+  {
+   "claim": "completion.checklist-stunts",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 300 of 397 stunts."
+  },
+  {
+   "claim": "completion.checklist-styles",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist and styles page (read): 70 of 79. NiaDB (read): 70 needed."
+  },
+  {
+   "claim": "completion.checklist-underwater",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 33 of 33. How To Video Game (read): 33 for the checklist."
+  },
+  {
+   "claim": "completion.checklist-vaults",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx checklist (read): 8 of 8 vaults; gta.wiki and NoobFeed (read) agree. FinalBoss (read) says all 22 bank jobs, not the vaults by name (link note fixed). KeenGamer's bank guide (read) now linked as a second publisher."
+  },
+  {
+   "claim": "completion.checklist-waink",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. PowerPyx checklist (read): 100 of 108 WAiNK locations. NiaDB and How To Video Game (read): 100 needed, no total given."
+  },
+  {
+   "claim": "completion.1010-murals-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx (read): five murals, Southside Storage at Salton's south tip, code 1010, the 1010 Cheetah, pay to register or sell. Shacknews (read, 30 Nov): a custom '95 Grotti Cheetah, the Artist 1010 livery, SW 6th Street."
+  },
+  {
+   "claim": "completion.1010-not-waink",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx (read): not counted toward the 100 WAiNK scans or the checklist, but it does not say how the photo is taken. Shacknews (read, now linked): the phone's camera app. Text held with the link."
+  },
+  {
+   "claim": "completion.ahol-armchairs-locations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Ahol armchairs page (read, 29 Nov): count and districts hold, but it names districts only; 'all in Vice City' was ours, and the Almanac's own map puts Ocean Beach and Washington Beach in Vice Beach: cut."
+  },
+  {
+   "claim": "completion.ahol-bucket-locations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Ahol bucket page (read, 29 Nov): count and districts hold, but it names districts only; 'all in Vice City' was ours, and the Almanac's own map puts Ocean Beach and Washington Beach in Vice Beach: cut."
+  },
+  {
+   "claim": "completion.ahol-container-locations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Ahol container page (read, 29 Nov): count and districts hold, but it names districts only; 'all in Vice City' was ours, and the Almanac's own map puts Ocean Beach and Washington Beach in Vice Beach: cut. Link note fixed: only Container 73 has a written note."
+  },
+  {
+   "claim": "completion.ahol-fridge-locations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Ahol fridge page (read, 29 Nov): count and districts hold, but it names districts only; 'all in Vice City' was ours, and the Almanac's own map puts Ocean Beach and Washington Beach in Vice Beach: cut."
+  },
+  {
+   "claim": "completion.ahol-mattress-locations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Ahol mattress page (read, 29 Nov): count and districts hold, but it names districts only; 'all in Vice City' was ours, and the Almanac's own map puts Ocean Beach and Washington Beach in Vice Beach: cut."
+  },
+  {
+   "claim": "completion.ahol-pallet-locations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Ahol pallet page (read, 29 Nov): count and districts hold, but it names districts only; 'all in Vice City' was ours, and the Almanac's own map puts Ocean Beach and Washington Beach in Vice Beach: cut."
+  },
+  {
+   "claim": "completion.ahol-tv-locations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx Ahol tv page (read, 29 Nov): count and districts hold, but it names districts only; 'all in Vice City' was ours, and the Almanac's own map puts Ocean Beach and Washington Beach in Vice Beach: cut. Link note fixed: no TV has a written spot; TV 170 may be absent early on. One ask removed."
+  },
+  {
+   "claim": "completion.cheat-250000-money",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx cheats list (read): $250,000 Money: $250,000 at once, after the story; the input as given, hold L1/LB and press R1/RB on the phone; cheats in Progress > Cheats after the story; trophies, achievements and saving off. The Loadout (read): same effect and unlock, no inputs."
+  },
+  {
+   "claim": "completion.cheat-airboat-09",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx cheats list (read): Airboat 09: five survival challenges; the input as given, hold L1/LB and press R1/RB on the phone; cheats in Progress > Cheats after the story; trophies, achievements and saving off. The Loadout (read): same effect and unlock, no inputs."
+  },
+  {
+   "claim": "completion.cheat-all-explosive-weapons",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx cheats list (read): All Explosive Weapons: every explosive with full ammo, 100 grenades; the input as given, hold L1/LB and press R1/RB on the phone; cheats in Progress > Cheats after the story; trophies, achievements and saving off. The Loadout (read): same effect and unlock, no inputs."
+  },
+  {
+   "claim": "completion.cheat-bubblegum",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx cheats list (read): Bubblegum: purple and yellow with sparkles, all 24 Vice City Flamingos cards; Gfinity (read) agrees; the input as given, hold L1/LB and press R1/RB on the phone; cheats in Progress > Cheats after the story; trophies, achievements and saving off. The Loadout (read): same effect and unlock, no inputs."
+  },
+  {
+   "claim": "completion.cheat-cycle-weather",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx cheats list (read): Cycle Weather: after the story, effect not described (The Loadout: changes the current weather; 'steps through' follows the cheat's name); the input as given, hold L1/LB and press R1/RB on the phone; cheats in Progress > Cheats after the story; trophies, achievements and saving off. The Loadout (read): same effect and unlock, no inputs."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-100-completion-checklist/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-cheats/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://theloadout.com/gta-6-cheats-all-61-codes-and-how-to-unlock-them",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-collectible-guide-progress-database/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151516/1010-murals-locations-grotti-snapmatic-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-kentons-treasure-set-locations-and-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.u7buy.com/blog/gta-6-fishing-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-all-collectible-cards-guide-sets-locations-100-rules",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/collectibles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ahol-armchairs-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ahol-bucket-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ahol-container-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ahol-fridge-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ahol-mattress-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ahol-pallet-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-ahol-tv-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-bank-jobs-vaults",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Bank_Jobs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Payday_Loans",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-all-collectibles-and-what-you-need-for-100-completion",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.tech4gamers.com/gta-6/guides/shared-weapons-jason-lucia/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://timesaver.gg/blog/gta-6-side-activities",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-street-races-yago/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/gta-6-race-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=119044",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/stick-ups",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-robbery-types/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-styles-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://howtovideogame.com/gta-6-collectibles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamebrief.net/gta-6/gta-6-trophies-achievements-list",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/trophies",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://stealthygaming.com/?p=39602",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-ending-post-game",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/gta-6-patch-chapter-3-softlock-red-barn-exploit-1834362",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-cocaine-flamingo-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.trueachievements.com/news/gta-6-cheat-codes",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/gta-6-cheats-ps5-cheat-codes",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  }
+ ]
+}

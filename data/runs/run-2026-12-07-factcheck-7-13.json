@@ -1,0 +1,787 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-13",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "law-crime",
+   "meta-tech"
+  ],
+  "note": "Fact-check 7, shard 13 of the wider source audit: 55 notes (28 law-crime, 27 meta-tech), every cited supporting page opened once where it could be reached; GTABase not requested, as briefed; Reddit sources checked against relay records 28 and 29."
+ },
+ "checks": [
+  {
+   "claim": "law-crime.clear-vehicle-icon",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull (updated 30 Nov): switch vehicle or change its colour at Pay 'n' Spray. GAMES.GG store guide: switch car or Pay 'N' Spray. Newsweek: ditch or repaint the car. Dexerto's lose-the-police page: change vehicle, or respray or new plate at a mod shop. GTABase not requested. Held as written."
+  },
+  {
+   "claim": "law-crime.clear-weapon-icon",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull: drop or hide weapons; Dexerto: stash the weapon used. The sidearm and long-gun split rested on GTABase (not requested); GAMES.GG's wanted guide (read for another note) gives it: unequip a sidearm, long guns in the trunk or discarded. Linked; first_seen set to 20 Nov. Held as written."
+  },
+  {
+   "claim": "law-crime.five-star-response",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Red Bull: five stars from killing SWAT and destroying armoured vehicles and police aircraft; units aim for tyres, more units at roadblocks, more attack helicopters and SWAT; six stars from more killing at five. KeenGamer groups four and five stars and says the search zone grows. Held."
+  },
+  {
+   "claim": "law-crime.gray-stars-description-known",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull: grey means police are searching after a description, CCTV, or losing you in a chase; white means they see you. Newsweek: grey means some identifying details. Dexerto's pre-release page (mentions) predicted a solid grey with your description. GTABase not requested; the detail's GTABase remark stands on the earlier reading. Held."
+  },
+  {
+   "claim": "law-crime.heat-cools-with-time",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Text holds: Red Bull (cools gradually as you stay away and deal with what identifies you), KeenGamer (no timer; wait for attention to fade), GAMES.GG (no duration). Detail said all three say 'commit no crimes there'; that is GAMES.GG's alone. Detail reattributed."
+  },
+  {
+   "claim": "law-crime.heat-zone-persists",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Red Bull: Heat persists in the area; avoid returning while police search. Dexerto (13 Nov): Hot Areas, cops hang around; change car or look before going back. GAMES.GG store guide: a red heat area stays round the store, and robbing it again while that heat is active brings a faster response. Text had dropped the condition; restored. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.hollow-stars-unknown-suspect",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Engadget, Newsweek, Red Bull: hollow means a crime is known but not who did it. Red Bull: escaping quickly and destroying evidence can prevent escalation; KeenGamer (read for another note): leave at once. 'Avoid them entirely' was sharper than any page; reworded."
+  },
+  {
+   "claim": "law-crime.how-to-reach-six-stars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull: six stars from resisting and killing police and SWAT at five stars, stealing tanks and jets from military bases, destroying armoured vehicles; it takes significant destruction. GTABase (not requested) is the second source for continued destruction; nothing read contradicts it. Held."
+  },
+  {
+   "claim": "law-crime.killing-cops-escalates",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull: kills escalate the stars (an officer arresting you to three, SWAT to five). Dexerto: shooting cops raises the level. The Criminal Profile and wound-or-suppress clauses rest on GTABase (not requested); nothing read contradicts them (Newsweek, read for another note, says harming civilians lowers the Criminal Profile). Kept, as briefed."
+  },
+  {
+   "claim": "law-crime.no-bribes-or-fines",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer police guide (5 Dec): arrest or surrender costs pocket cash, a small BuckMe fee, unowned weapons, and the vehicle goes to impound; no fine or bribe. Red Bull: the same costs; no fine or bribe. Held."
+  },
+  {
+   "claim": "law-crime.no-cheat-to-lower-wanted",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Red Bull: no cheat lowers the wanted level; Raise Wanted unlocks after losing a three-star level 50 times, Raise Heat after 25; both need the story finished. Held."
+  },
+  {
+   "claim": "law-crime.one-and-two-star-responses",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Text holds against Red Bull (one star: officers try to arrest, basic physical force; two: patrol cars with lethal weapons) and Shacknews (nearby officers, pre-release). Detail: Beebom says 'relatively easy', and that leaving early prevents escalation, not that officers never lock on; the map search area is KeenGamer's lose-the-cops guide, now linked."
+  },
+  {
+   "claim": "law-crime.owned-weapons-recoverable",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull, GAMES.GG (death-or-arrest guide) and KeenGamer's police guide: owned weapons wait in the personal vehicle's trunk or an Ammu-Nation locker; GAMES.GG adds the trunk only if the car is not impounded. GTABase not requested. Held."
+  },
+  {
+   "claim": "law-crime.police-after-the-story",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "KeenGamer cheats guide (18 Nov): the cheats list appears once the credits roll; Raise Heat (25 three-star escapes) and Raise Wanted (50); none lowers it. Red Bull: no lowering cheat. KeenGamer police guide: nothing on the post-game. 'Work as before' was our inference stated as fact; reworded to what the guides do not say."
+  },
+  {
+   "claim": "law-crime.red-stars-heat-remains",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Engadget: red means near the crime scene, police do not know where you are. Red Bull: solid red means the chase stopped but they know who you are and search the area; black-and-red once you no longer match. GTABase not requested; its state name in the detail stands (Gfinity, read for another note, uses the same name). Held."
+  },
+  {
+   "claim": "law-crime.six-star-maximum",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Engadget (19 Nov): six stars, GTA V stopped at five. Red Bull: six levels. Shacknews (27 Aug, mentions): six from the Netflix footage. Held."
+  },
+  {
+   "claim": "law-crime.six-stars-cannot-be-evaded",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull: six stars cannot be escaped; it ends in death, arrest or reloading. Dexerto (24 Nov): appearance, vehicle and hiding tricks fail at six; a streamer cleared six stars through the night-only portal easter egg (the bunker gave him a tank). The bunker as a place that clears it, and 'splitting up', rest on GTABase (not requested); nothing read contradicts them. FandomWire (mentions): six stars designed to be inescapable. Held."
+  },
+  {
+   "claim": "law-crime.six-stars-military-map-wide",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull: the whole police and military force of Leonida engages. Engadget, per GameSpot: pursued across the entire map. Dexerto: jets draw missiles, hiding brings the army. Held."
+  },
+  {
+   "claim": "law-crime.split-up-to-clear-couple-icon",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull: the couple icon means police know the pair acted together; split up. Dexerto (13 Nov): splitting up helps lose police. GamesRadar+ (read for another note) adds that splitting up clears the Accomplice icon and that both are busted if either is caught; linked. Held."
+  },
+  {
+   "claim": "law-crime.three-star-response",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Text holds: Red Bull, three stars from shootouts with police and robbing stores; rifles and heavy weapons, K9, helicopters, roadblocks. Detail: Beebom says hypercar, not supercar, and a standard car is nearly hopeless in the city; GTA BOOM: put distance or a vehicle between you and the dogs. Detail corrected."
+  },
+  {
+   "claim": "law-crime.traffic-and-running-people-over",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto: running over pedestrians raises the level. Red Bull: hitting pedestrians is a one-star crime. PC Gamer (20 Nov, read in the browser): the writer floored it from a red light and wove through oncoming traffic; no police reaction described. Relay record 29, L10, matches the community line. Held."
+  },
+  {
+   "claim": "law-crime.wanted-star-colours",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Text holds against KeenGamer, Engadget, Red Bull, Gfinity and GAMES.GG. Detail credited AllThingsHow with the blue-in-a-chase, red-after reading; AllThingsHow says only that red or blue appears. GamesRadar+ (read for another note) has the map circle the other way round; linked as mentions and noted."
+  },
+  {
+   "claim": "law-crime.white-stars-active-pursuit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Engadget, per GameSpot: solid white, police have line of sight. Red Bull: white, they see you and pursue. Newsweek: solid white, identified. GTABase not requested. Held."
+  },
+  {
+   "claim": "law-crime.stash-bag-two-per-character",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Shacknews (18 Nov): each can carry up to two bags; the second takes a hand and limits weapon use. Relay record 29, L5: two bags full, loot left behind. Held."
+  },
+  {
+   "claim": "law-crime.break-open-safe-list",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VICE (4 Dec): the 14 entries match, Vespucci Mansion with both armory safes. Held."
+  },
+  {
+   "claim": "law-crime.sound4sound-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (27 Nov): Stockyard; the K17 in the storage room ahead of reception; the Bourbon Windsor by the back entrance; no big safe, a small break-in safe in the recording-booth room with over $5,000; enter from the back. VICE lists Sound4Sound among no-code safes. The five 'mentions' pages were not opened. Held."
+  },
+  {
+   "claim": "law-crime.mission-wanted-levels",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VGC (18 Nov): bursting out of the impound gate alerts police, the level is low and easy to lose. GamesRadar+ (read in the browser, 24 Nov): Heat areas clear after a while, barring certain story-mandated zones. Held."
+  },
+  {
+   "claim": "law-crime.gas-station-meth-front-valuable",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Specific misreading fixed. xboxplay (1 Dec): the storage-room deposit box (about $4,400) completes the key valuables; the Snap Gun is for the storage-room door, to avoid the noise of forcing it; the page does not say what opens the box. Insider Gaming (3 Dec, mentions): no key valuable listed, $6,300 to $10,500. Two asks removed."
+  },
+  {
+   "claim": "meta-tech.exploit-survived-tu-930",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GamesRadar+ (1 Dec, read in the browser): the stash-bag value-doubling glitch still worked after the second patch; the writer checked it. ChatGPT summary not re-read. Held."
+  },
+  {
+   "claim": "meta-tech.no-mission-replay",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Wikipedia: no standard mission replay for earlier chapters (citing Kotaku and Clarín); one GamesRadar+ writer missed GTA V's replay option. 'Critics singled out' was stronger than one writer, and 'no mission replay option' stronger than 'no standard replay for earlier chapters'. The rewards inference is cut."
+  },
+  {
+   "claim": "meta-tech.tu-930-fix-count-117",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Digital Trends (30 Nov): 117 fixes. Rockstar's notes (read in the browser): no total; 117 top-level lines in ten sections. NiaDB (read for another note) counts 124. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-phased-rollout",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Digital Trends: rolling out in phased waves before reaching all players. No page says who had it on 30 November; reworded."
+  },
+  {
+   "claim": "meta-tech.tu-930-visual-downgrade-claims",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Digital Trends (30 Nov): players on Reddit and X compared builds and reported softer textures, shorter draw distance, more pop-in and fewer NPCs; fans suspect lower resolution, reduced ray tracing or changed upscaling for a steadier 30 fps; no Rockstar response, no Digital Foundry test. Rockstar's notes (read in the browser) list graphics fixes and acknowledge no downgrade. Held."
+  },
+  {
+   "claim": "meta-tech.30fps-on-all-consoles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Text holds: Wikipedia (Rockstar confirmed 30 fps on all consoles, Aug 2026), Dexerto (PS5 and Pro target 30), GTA BOOM (every version 30, no 60 fps mode), TechRadar, Rockstar's pre-load post (targets 30 fps; read in the browser). Detail: TechRadar's Digital Foundry reasoning is CPU and GPU frame time, not CPU limits alone."
+  },
+  {
+   "claim": "meta-tech.cut-fridge-restocking",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Wikipedia: reference 113, GamesRadar+ 30 Aug 2026, says a fridge-restocking system was cut because the game had grown too realistic; the body says grocery and safehouse restocking were dropped as needless complexity. Held."
+  },
+  {
+   "claim": "meta-tech.cut-prostitutes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Wikipedia: the ability to hire sex workers, present since GTA III, was removed (Shacknews, Kotaku, Polygon, 18 Nov). Held."
+  },
+  {
+   "claim": "meta-tech.edition-prices",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Gematsu and Shacknews (24 Jun): $79.99 Standard, $99.99 Ultimate; Wikipedia cites Reuters for $79.99. Neither names the currency region; 'US prices' kept as the plain reading of a dollar price from Take-Two's announcement. Held."
+  },
+  {
+   "claim": "meta-tech.no-pc-version-at-launch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "IBTimes UK (20 Nov): no PC announcement, pre-order, price or requirements, and no listing on Steam, Epic or the Rockstar Games Launcher. TheGamer: no Rockstar PC announcement. Wikipedia: no Windows release scheduled as of November. Held."
+  },
+  {
+   "claim": "meta-tech.online-expected-2027",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Digital Trends (13 Nov): Twitch's Dan Clancy (September) and a Bloomberg Originals documentary place multiplayer about a year after launch; Rockstar has said nothing. Wikipedia: Schreier on an online mode plan. Held."
+  },
+  {
+   "claim": "meta-tech.pc-march-2027-with-online",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Wikipedia: some reports suggest March 2027 with GTA VI Online (GameGPU, 25 Nov). Held."
+  },
+  {
+   "claim": "meta-tech.pc-q1-2027-report",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "IBTimes UK: GamesBeat, four anonymous sources, Q1 2027, first published 13 Oct, updated 18 Nov; unconfirmed; GTA V about 19 months, RDR2 about 12. TheGamer repeats it. Wikipedia cites Tom's Hardware and The Verge. Held."
+  },
+  {
+   "claim": "meta-tech.pc-version-confirmed-via-takedowns",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PC Gamer (4 Dec, read in the browser): 1 Dec notices, 11 repositories, over 7,000 forks, console builds out from about 20 Nov, a PC build ahead of Take-Two's commercial release; no date. TheGamer (4 Dec): the same notice wording. Wikipedia cites PC Gamer. The X post (mentions) was not opened. Held."
+  },
+  {
+   "claim": "meta-tech.release-date-and-platforms",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "IBTimes UK and Gamer Guides: worldwide on 19 Nov for PS5 and Xbox Series X|S. Rockstar's pre-load post (10 Nov, read for another note) and Wikipedia add Xbox Cloud Gaming on Xbox One, so 'only' was too sharp. Text reworded; Newswire linked; first_seen set to 10 Nov."
+  },
+  {
+   "claim": "meta-tech.single-player-only",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Wikipedia lists it as single-player and cites IGN (24 Jun) on Rockstar's single-player wording. Digital Trends: Rockstar has said nothing about multiplayer. GTABase not requested. Held."
+  },
+  {
+   "claim": "meta-tech.south-korea-rating",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Wikipedia: the game was nearly banned in South Korea; committee members objected to its sexual content, and the board felt pressure not to be the only country to refuse it. Held."
+  },
+  {
+   "claim": "meta-tech.patch-trackers",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "NiaDB: fixes, reported sizes, version numbers (counts 124 fixes in 930.087.001). ConsolePulse: Rockstar's notes only, no sizes, one update label. TechGenyz: relays RockstarINTEL's per-platform versions. Text said all three log sizes and versions; reworded."
+  },
+  {
+   "claim": "meta-tech.prelaunch-update-01-002-001",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "MP1st (16 Nov): 1.002.001, about 600 MB on PS5, after a 1.002 update the week before. RockstarINTEL (23 Nov, mentions): pre-launch patches, plural. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-download-size",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Digital Trends: 1.178 GB on PS5 and PS5 Pro, 2.34 GB on Xbox Series X|S. Olhar Digital: the same two figures. NiaDB: PS5 1.178 GB, Xbox about 2.3 GB. Held."
+  },
+  {
+   "claim": "meta-tech.bug-cannot-lose-wanted-level",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar Support launch updates (read in the browser; the en-US address is the same article): 23 Nov fix for being unable to lose the Wanted Level. Shacknews and FandomWire agree. Held."
+  },
+  {
+   "claim": "meta-tech.bug-deadlift-bar",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar Support and Shacknews: 23 Nov fix for the gym deadlift bar. Held."
+  },
+  {
+   "claim": "meta-tech.bug-story-calls-not-arriving",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar Support and Shacknews: 23 Nov fix for phone calls not triggering, including those that progress the story or unlock missions. Held."
+  },
+  {
+   "claim": "meta-tech.launch-update-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support, Shacknews, Game Informer and NiaDB: the same seven fixes on 23 Nov. Held."
+  },
+  {
+   "claim": "meta-tech.known-faults-status",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews: 23 Nov fixes; 30 Nov fixes include swap locks, all mission blips removed, many crashes. Beebom tracker (28 Nov): Chapter 4 call softlock with a workaround, no fix named. GAMES.GG bugs list: CE-108255-1 not in the 01.002.002 notes, money glitch still works. Rockstar's 930 notes (read for another note) do not name the code. Held."
+  },
+  {
+   "claim": "meta-tech.no-music-changes-listed",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews and Push Square: no radio or music item in either update (Rockstar's 930 notes, read for another note, agree: audio items only). GTA BOOM (15 Nov): licensed tracks leave when deals lapse; 34 commissioned tracks are less likely to go. Relay record 28, K5, matches. Held."
+  },
+  {
+   "claim": "meta-tech.phone-wont-open-or-close",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Shacknews, Push Square and Rockstar's 930 notes (now linked): fixes for the phone that would not come out and would not go away. The Droid Guy (3 Dec): blocked in cutscenes and scripted scenes, 'may' be with a menu or map open, unconfirmed list; no D-pad Up anywhere. Text and detail corrected; one ask removed. Relay record 28, K2, matches."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.engadget.com/2322564/gta-6-wanted-level-star-system-details/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://newsweek.com/gta-6s-new-police-system-ends-the-easy-getaway-with-flock-like-cameras-12743394",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/how-to-lose-the-police/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-lose-the-cops-and-clear-your-wanted-level/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-wanted-levels-how-to-lose-the-police/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-wantedheat-level-system-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://allthings.how/?p=363244",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-wanted-system-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/150518/grand-theft-auto-6-wanted-level-system",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/wanted-system-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/wanted-levels-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gtaboom.com/how-to-lose-the-cops-in-gta-6-every-way-to-shake-the-police-4ff9",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-cheat-codes-for-ps5-and-xbox-and-how-to-unlock-them/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/what-happens-when-you-die-or-get-arrested-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/help-i-cant-stop-obeying-traffic-laws-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-unwanted-attention-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wanted-levels-heat/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151417/how-stash-bags-work-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-sound4sound-studio-all-key-valuables/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://xboxplay.games/gta-6/gta-6-247-gas-station-meth-front-walkthrough-loot-77729",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://digitaltrends.com/gaming/rockstar-rolls-out-117-fixes-for-gta-6-ends-up-downgrading-visuals-on-gaming-consoles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://digitaltrends.com/gaming/yet-another-report-claims-gta-6-online-multiplayer-experience-arrives-next-year",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/gta-vi-pc-release-early-2027-report-1833680",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.thegamer.com/gta-6-pc-port-confirmed/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/while-issuing-takedowns-against-thousands-of-unofficial-gta-6-port-projects-online-take-two-casually-confirmed-its-own-commercial-release-of-gta-6-on-pc/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamerguides.com/grand-theft-auto-vi/timeline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gematsu.com/2026/06/grand-theft-auto-vi-pricing-ultimate-edition-and-pre-order-bonuses-announced",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/149778/grand-theft-auto-6-price-standard-ultimate-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/gta-6s-ps5-pro-upgrade-is-bigger-than-you-might-expect-3429387",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/digital-foundry-finds-that-gta-6-indeed-runs-best-on-ps5-pro-b72f",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://techradar.com/gaming/analysts-say-getting-gta-6-to-run-at-60fps-is-extremely-unlikely-on-console-hardware-as-rockstar-confirms-30fps-limit",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6s-latest-money-making-scheme-survived-the-patch-and-im-usd1-million-richer-as-a-result/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameinformer.com/2026/11/24/grand-theft-auto-vi-update-addresses-bugs-affecting-autosaving-weather-story-progression",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://consolepulse.com/multiplatform/gta/guides/gta-6-patch-notes-tracker",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://techgenyz.com/?p=358288",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://mp1st.com/news/gta-6-update-1-002-001-released-homebrew-community-gains-ground-latest-ps5-firmware",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://rockstarintel.com/first-gta-vi-patch-release-time-revealed-download-size-confirmed/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://olhardigital.com.br/2026/11/30/games-e-consoles/gta-6-atualizacao-1-003-correcoes-patch-notes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-bugs-tracker/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-bugs-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-rockstar-fix-for-players-not-escape-cops/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/how-gta-6-fixes-rockstar-games-problem-with-games-losing-its-music-b380",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-open-phone-1308154",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/japanese-vtuber-actually-escapes-gta-6s-impossible-6-star-wanted-level-3431071/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/can-you-recover-from-a-6-star-wanted-level-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/some-information-regarding-gta-6-online-has-recently-leaked",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9h8hu/cop_reacts_to_reckless_driving_100_hours_first/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4hrts/can_i_get_biggermore_stash_bags/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9dhrm/new_update_didnt_fix_any_of_my_issues/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1yby3zs/anyone_else_having_this_phone_bug/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}

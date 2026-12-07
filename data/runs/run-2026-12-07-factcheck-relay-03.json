@@ -1,0 +1,1283 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-relay-03",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "community"
+  ],
+  "note": "Editor's relay pass, shard 03 of 5: notes whose only evidence is relayed Reddit threads (keys in docs/qa/scratch/factcheck7/other-populations.json, 'relay'), each checked against its relay record under docs/research/chatgpt/, without web reads. Retrievals list the relayed thread URLs these notes cite, as reached through the records."
+ },
+ "checks": [
+  {
+   "claim": "community.condition-bonus-exceeds-value",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 06-vehicles.md item 15 (3 Dec, about 9,526 upvotes): one player's $5,000 bonus on a $3,000 car, with several others unable to repair at the recommended station. Text now attributes the example to one player, the unsupported 'meme thread' label is dropped and the repair dispute is added."
+  },
+  {
+   "claim": "community.gas-station-repair-partial",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 06-vehicles.md items 16 (Oops, about 134 upvotes, cosmetic versus mechanical repair corroborated) and 17 (4 Dec, about 4 upvotes, two commenters, figures differ). The bodywork-versus-engine point stays; the percentage is now attributed to the two commenters."
+  },
+  {
+   "claim": "community.cross-character-car-corruption",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 06-vehicles.md item 27 (25 Nov, about 25 upvotes, single bug report, over $100,000 lost across several cars, trigger unconfirmed); 01-thread-index.md lists the URL only. Text now attributes it to one player and no longer states the cross-character trigger as fact."
+  },
+  {
+   "claim": "community.car-lineup-customisation-complaints",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 06-vehicles.md items 31 (about 238 upvotes, wheel finishes disputed, Donk shop suggested), 32 (about 454 upvotes, some vehicles with less bodywork choice) and 11 (r/GTACars, about 565). Text now names the two threads and narrows the GTA V comparison to some cars."
+  },
+  {
+   "claim": "community.raceway-trailer-farming",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 06-vehicles.md item 34 (25 Nov, about 243 upvotes, detailed single strategy report, no independent earnings measurement, unverified after 30 Nov). Text now attributes the figure to the poster and the detail records the lack of replication."
+  },
+  {
+   "claim": "community.bus-fast-travel",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 06-vehicles.md item 36 (21 Nov, about 103 upvotes, detailed single report; one commenter adds taxis as the dearer option). Text now attributes the bus mechanics to the poster and restores the Chapter 1 context."
+  },
+  {
+   "claim": "community.tourist-trap-ch1-cutoff",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read 07-missables-trophies.md item 1 and its Chapter 1 summary (principal cutoff, earlier individual cutoffs exist), 17-missions-robberies.md item 1 (M1, +865, compiled, not a test) and 01-thread-index.md #3. Status stays disputed; text now notes the earlier cutoffs and attributes the save advice."
+  },
+  {
+   "claim": "community.no-mission-replay",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 21 (r/GTA6unmoderated, about 1 vote, a reply confirms), its correction table ('no replay facility reported') and follow-up (g), plus the r/Trophies thread titles in 01-thread-index.md. Text now attributes the finding to the threads."
+  },
+  {
+   "claim": "community.platinum-forgiving-not-game",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read the opening and closing summary of 07-missables-trophies.md (stronger evidence that the Platinum is forgiving than that the game is). Text now carries the attribution and drops 'many'."
+  },
+  {
+   "claim": "community.andy-pickup-chapter1",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 5 (r/grandtheftauto, 27 Nov, about 4,132 upvotes): two players lost later Andy content after skipping her pickup. Text and detail match the record; no change."
+  },
+  {
+   "claim": "community.ch1-transition-ue-vehicles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 6 (multiple owners discussed the loss; permanent loss versus reacquisition not established). Text now attributes the loss to those owners; detail unchanged."
+  },
+  {
+   "claim": "community.wyman-ch2-missions-not-lost",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 7 (one player completed them in Chapter 3; others had difficulty triggering them). Text now credits the single report instead of stating a rule."
+  },
+  {
+   "claim": "community.thrillbillies-mud-club-ch3",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 8 ('not necessarily' lost; one player completed it partway through Chapter 3). Text now attributes it to that player."
+  },
+  {
+   "claim": "community.ch2-ambulance-task-not-needed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 9 (28 Nov, about 1 upvote; the poster's penalty and a 2 Dec explanatory reply) and the Long Road table (optional tasks, 100 required). Text now attributes the explanation to the reply."
+  },
+  {
+   "claim": "community.vicki-dance-disputed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 11 (several could not trigger it; another found it still available after local wanted restrictions cleared; disputed). Text now gives one voice for availability and drops the location the record does not give."
+  },
+  {
+   "claim": "community.arthur-morgan-hat",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 13 (single counter-report, Chapter 3) and the contradictions list in 01-thread-index.md (recurring yard sales in Chapter 5, no thread named). Text now gives the two voices separately."
+  },
+  {
+   "claim": "community.xbox-achievements-postgame",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 16 (28 Nov, about 668 votes; the completionist confirmed it in reply to a question). Text now attributes the claim to that player."
+  },
+  {
+   "claim": "community.house-repairs-before-coming-home",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 22 (guide-derived; reportedly before Coming Home) and the M1 row of 17-missions-robberies.md (+865, compiled from guides and reports). Text now attributes the deadline to the guide."
+  },
+  {
+   "claim": "community.macizo-cigars-pipework",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 23 (should be obtained during Pipework; no independent confirmation). Text now attributes the advice and restores the guide's weaker wording."
+  },
+  {
+   "claim": "community.ring-the-bell-before-swamped",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 26 (guide advice; later availability unverified) and 17-missions-robberies.md item 5 (M4 and M5 copy outside lists; trigger and cutoff: no thread found). Text now attributes the advice and records the missing thread."
+  },
+  {
+   "claim": "community.checking-out-motel-cutoff",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 28 (guide-derived; access to individual collectibles disputed). Text now attributes the cutoff to the list; detail unchanged."
+  },
+  {
+   "claim": "community.antique-statue-followup",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 32 (first-hand report from a commenter who postponed it). Text now credits the single report."
+  },
+  {
+   "claim": "community.ch3-missables-list",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md items 33 to 35 (Monty's 1992 Pistol; $3,500 bag; Snapmatic garage and 1010 Cheetah; guide-derived, deadlines unestablished) and the M4 row of 17 (derivative list, +396). The pistol's number is corrected to the record's and the items are attributed to one list; the overseer should check the name against the weapon entity."
+  },
+  {
+   "claim": "community.ch4-missables-list",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md items 36 to 38 (Bad Driver!, This is a Free Call From... and the Shitzu Typhoon Squalo, each 'potentially missable', guide-derived) and the Chapter 4 preamble on thin evidence. 'Flagged as missable' and the detail match the record; no change."
+  },
+  {
+   "claim": "community.ch4-cutoffs-making-gainz-sunset",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md items 39 (single report) and 41 (guide-derived) and the Chapter 4 summary (distinction unverified). Text now gives one source for each cutoff."
+  },
+  {
+   "claim": "community.finale-separate-save",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 42 (guide-derived) and follow-up thread 2 (finishing the story returns players to the pre-finale state; multiple commenters). Text now attributes the advice and the detail adds the related report."
+  },
+  {
+   "claim": "community.long-road-100-thresholds",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read section 5 of 07-missables-trophies.md (checklist of 30 Nov, about 592 upvotes; thresholds not independently audited). Every figure matches; text now attributes them to the checklist."
+  },
+  {
+   "claim": "community.long-road-fencing-650k",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read the fencing table in section 5 of 07-missables-trophies.md (all four figures and the total match). Text now attributes them to the checklist."
+  },
+  {
+   "claim": "community.meditation-18-for-trophy",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read the note in section 5 of 07-missables-trophies.md (15/18 for 100%; trophy reportedly 18), 04-progression.md item 52 and 23-trophies-characters.md TR4 (players at 17/18). Text now attributes both counts."
+  },
+  {
+   "claim": "community.platinum-200-hours",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read section 6 of 07-missables-trophies.md (about 200 hours, 4/10, 55 trophies, 0 multiplayer; difficulty from volume) and the 1xzgwa7 entry in 01-thread-index.md (18 Nov, 902 votes). Text now attributes the estimate to those threads."
+  },
+  {
+   "claim": "community.patch-version-naming",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md (version table, item 31, and the three source threads of section 4) and 24-systems-saves.md SY1 (no update after 30 Nov by 7 Dec; PS5 01.003.000, title update 930.087.001). The detail's subreddits are corrected and the later relay's date added."
+  },
+  {
+   "claim": "community.ch3-character-switch-softlock",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md item 1 (at least five replies; addressed in the 30 Nov notes), 18-missions-late-strangers.md I8 (L17 to L20) and 24-systems-saves.md SY3, which found no thread on a stuck save freed or still stuck and so differs from record 18. Text holds; the detail loses the PS5 label, marks the Xbox fix as for a related fault and adds the failed older save."
+  },
+  {
+   "claim": "community.meet-the-heders-crates",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md item 2 (22 Nov, about 13 upvotes; several confirmed; mission restart mixed; workarounds) and the section 6 checklist (the Lucia start is one player's). Text is reworded and the detail attributes the Lucia fix."
+  },
+  {
+   "claim": "community.ps5-ce-108255-1-autosave-crash",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md items 6, 7, 29 and 31 and 24-systems-saves.md SY4 and SV3 (S7, 3 Dec, crash on loading; reset, reinstall and cloud copy failed). The withdrawn-cause counter-report and the start-over cure are added, and the start date is no longer implied."
+  },
+  {
+   "claim": "community.company-cars-vehicle-vanishes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md item 8 (1 Dec, about 3 upvotes; multiple players lost Jason's or Lucia's car; one recovered it via the marker; cache clearing failed; reports through 4 Dec). Text now attributes the recovery to one player."
+  },
+  {
+   "claim": "community.lod-popin-after-second-patch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md items 11 (3 Dec, about 106 upvotes; confirmed on PS5 Pro and Series X in crowded areas; intent unknown), 10 (disappearing traffic; others fine on base PS5 and Slim) and 34. Text and detail match; no change."
+  },
+  {
+   "claim": "community.graphics-downgrade-debate",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 01-thread-index.md #34 (PS5 Pro improvement, one poster), #35 (01.002.002 downgrade, some corroborate), #36, #37 (video-output reset, unconfirmed) and #39 (PS5 Pro degradation), with 08 items 11 and 12. Text now gives one voice for the improvement and adds the opposing PS5 Pro report."
+  },
+  {
+   "claim": "community.weather-stuck-clear",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md items 14 (first hotfix introduced abrupt transitions for some), 15 (satirical post; a 529-upvote reply saw rain) and 16 (numerous still affected), and 24-systems-saves.md SY5. Text now separates the hotfix's abrupt changes from the missing rain, and the 50-hour case is credited to one reply."
+  },
+  {
+   "claim": "community.manual-reload-loses-items",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md items 20 (28 Nov, about 6 upvotes; one player, repeatedly; no independent confirmation) and 21 (Tyrone camera softlock, single report). Text now attributes the behaviour to the one player."
+  },
+  {
+   "claim": "community.garage-hidden-after-chapter",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md items 22 (comment of about 3 upvotes under the 930.087.001 thread; self-corrected UI fault) and 23 (Scooter Bros location fault). Text now credits the single report and the detail says what the second thread covers."
+  },
+  {
+   "claim": "community.hotfix1-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 08-bugs-patches.md items 35 to 39 (patch-documented fixes for autosaving, mission calls, wanted levels, the deadlift bar and loot bags), the r/xbox reply of about 381 upvotes and item 7 (PS5 crashes worse), plus 28 CV6. Text and detail match; no change."
+  },
+  {
+   "claim": "community.patch2-reception",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read section 5 of 08-bugs-patches.md (progression fixes welcomed; LOD pop-in, disappearing traffic, blur and companion AI regressions) and 01-thread-index.md #38. Text matches; no change."
+  },
+  {
+   "claim": "community.keep-rotating-saves",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read section 6 of 08-bugs-patches.md (rotating saves; earlier saves recovered several blockers), item 5 (Raul blocker fixed only by save editing) and 18 I8 (L17, an older save did not help). Text now attributes the advice and drops 'the only fix'."
+  },
+  {
+   "claim": "community.accessibility-settings-keep-trophies",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md items 18 and 19 and follow-up (a) (r/GTA6, 23 Nov, about 19 upvotes; multiple commenters agree, separating cheats from accessibility settings). Text and detail match; no change."
+  },
+  {
+   "claim": "community.cheats-disable-saving",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 48 and follow-up (e) (29 Nov, about 213 upvotes; the author's own report; trophy eligibility after reload untested). Text now attributes the three points to the poster."
+  },
+  {
+   "claim": "community.combine-collectibles-sweep",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 49 and the practical-advice paragraph (4 Dec, about 203 upvotes; a player reporting the Platinum; categories listed). Text and detail match; no change."
+  },
+  {
+   "claim": "community.choices-trophy-counter",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read 07-missables-trophies.md item 47 and follow-up (d), 23-trophies-characters.md TR1 (T3: no fix) and 32-secrets-phone-vehicles-weapons-3.md VW20 (Q13: poster's edit, unlocked after hitting pedestrians). Status stays disputed; the explanation is attributed to the commenter and the detail now sets out all three relay readings."
+  },
+  {
+   "claim": "community.side-content-ch3-4",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md item 50, follow-up (g) and follow-up thread 2, and 11-mid-late-game.md item 26 (several recommend 91 to 92%). Text is reworded away from the title and the detail counts the voices correctly."
+  },
+  {
+   "claim": "community.y-hotel-letter-cutoff",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md follow-up thread 1 (30 Nov, about 1 upvote; several first-hand reports; one player about two hours; armoured truck as an earlier stop; Chapter 5 autosave workaround, single report). Text now attributes the duration."
+  },
+  {
+   "claim": "community.ch4-joint-activities-restricted",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read follow-up thread 2 in 07-missables-trophies.md (joint activities restricted: multiple commenters; save before the gym-related Raul mission: single report). Text now separates the two."
+  },
+  {
+   "claim": "community.advanced-trackers-after-photo-shoot",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read follow-up thread 2 in 07-missables-trophies.md (a specific commenter's explanation; the 20 plus 2 dispute) and item 40 (single report). Text now attributes the unlock; detail unchanged."
+  },
+  {
+   "claim": "community.post-credits-state",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read follow-up thread 2 in 07-missables-trophies.md (pre-finale state: multiple commenters; replaying for other endings: community reports) and 27-missions-characters-2.md MG6 (J10, +175). Text matches; no change."
+  },
+  {
+   "claim": "community.platinum-after-story",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 07-missables-trophies.md follow-up thread 3 (tracker at Progress > Stats > 100% Completion; Platinum after the story supported by community reports), thread 4 and item 16. Text matches; no change."
+  },
+  {
+   "claim": "community.underwater-discoveries-no-detector",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read follow-up thread 4 in 07-missables-trophies.md (1 Dec, about 14 upvotes; most discoveries independent of Kenton; filter, Focus, no metal detector; scuba from Kenton's boat). Text now restores 'most' and attributes it."
+  },
+  {
+   "claim": "community.sandbox-vs-simulation-divide",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read the opening and section 11 of 09-sentiment.md (the central disagreement as ChatGPT frames it). Text now carries the attribution."
+  },
+  {
+   "claim": "community.thirty-fps-unacceptable",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read 09-sentiment.md items 1 (20 Nov, about 1,178 upvotes; some prefer to wait for PC) and 4 (19 Nov, about 514) and the synthesis. Status stays disputed; the quitting clause is now one voice."
+  },
+  {
+   "claim": "community.thirty-fps-acceptable",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read 09-sentiment.md items 3 (about 99), 5 (about 181) and 7 (about 901) and their pushback. Status stays disputed; text holds, the detail no longer ranks the pushback by platform."
+  },
+  {
+   "claim": "community.deadzone-1-responsiveness",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md item 2 (19 Nov, about 110 upvotes; the poster's later update) and the settings-presets paragraph of 24-systems-saves.md (S9; one player against). Text now attributes the claim and the detail adds the opposing voice."
+  },
+  {
+   "claim": "community.criminal-profile-design-debate",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md items 8 to 11 (29,071 and 22,006-upvote threads; professionalism reading with about 15 upvotes) and section 8 (not proof it is the most criticised across Reddit). Text now limits the ranking to the relay's sample."
+  },
+  {
+   "claim": "community.wanted-system-loved",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md items 13 (about 4,734; a 1,134-upvote comment) and 14 (about 105), the debate matrix (both sides strong) and the 1yarxhj entry in 05-weapons.md (about 648; +39 dispute). Text now names the threads and the detail drops 'minority' and adds the dispute."
+  },
+  {
+   "claim": "community.realism-tedium-complaint",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md items 15 to 17 (chores, QTEs, a slow opening; r/videogames about 518, rebuttal about 688) and 14. Text and detail match; no change."
+  },
+  {
+   "claim": "community.story-pacing-split",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md items 18 to 21 (praise thread about 3,957; flat-story and last-chapter retrospectives from 26 and 29 Nov). Text and detail match; no change."
+  },
+  {
+   "claim": "community.map-density-debate",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md items 23 and 24 (about 2,448 upvotes; rebuttal about 402; interiors and dynamic events praised). Text and link notes match; no change."
+  },
+  {
+   "claim": "community.emergent-encounters-loved",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md item 25 (26 Nov, about 4,909 upvotes; a gym trip became encounters, a lucrative discovery and a street race) and 23. The robbery in the example is replaced with what the record gives."
+  },
+  {
+   "claim": "community.tiny-details-loved",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md item 26 (about 338 upvotes; eating animations, TV screen damage, leaking fluids; unverified observations) and 01-thread-index.md #6. Text drops the added 'cracking' and the detail notes the evidence level."
+  },
+  {
+   "claim": "community.no-sleep-away-from-home",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md item 27 (thread about 4,522; complaint about 3,367; vehicle sleep about 1,232; taxi and RydeMe pushback). Text now ties the ranking to the thread and the detail adds the pushback."
+  },
+  {
+   "claim": "community.honeymoon-annoyances",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md item 27 ('other complaints in the thread'). Text now ties the list to that thread."
+  },
+  {
+   "claim": "community.criticism-culture-debate",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 09-sentiment.md items 31, 32 and 7 (metacommunity discussion on both sides). Text matches; no change."
+  },
+  {
+   "claim": "community.hideout-respawn-hours",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 14-robberies.md items 1 and 4, 15-robberies-2.md item 19 and 21-shops-robberies-collectibles.md RB8 (S17: reports conflict, including a +10 'one in-game day'). Text adds the conflicting figure and both link notes are corrected for dates and the omitted counter-claim."
+  },
+  {
+   "claim": "community.hideout-respawn-same-chapter",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 14-robberies.md item 2 (several reports: T1 20 Nov +15 first-hand and 21 Nov +2; T4 Kingpin in Chapter 2). Text and link note match; no change."
+  },
+  {
+   "claim": "community.kingpin-bowling-returns-in-chapter-2",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 14-robberies.md item 2 (T4: the poster, a 23 Nov confirmation and a 3 Dec comment that the valuables were gone). Text drops the unsupported timing and counts the voices."
+  },
+  {
+   "claim": "community.hideout-loot-what-returns",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 14-robberies.md item 3 (T5: uniques 'generally' do not return; a +2 and a +20 comment agree; T6 abandoned vehicle recovered), 21 RB9 and 26 VE10 (H20: registered and sold Standouts back). Text restores the hedge and the vehicle exception; link note corrected."
+  },
+  {
+   "claim": "community.hideout-vehicle-abandoned-recovered",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read 14-robberies.md item 3 (T6, T7), 21 RB9 (S17 reply dates), 26 VE10 (H20 registered and sold returning; H21 +62 untested) and 32 S7. Status stays disputed; the text no longer states the registered-or-sold rule as fact, the unsupported comparison with world cars is dropped and the link note dates are corrected."
+  },
+  {
+   "claim": "community.hideout-lost-unique-not-returned",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 14-robberies.md item 6 (T11 Brooks rifle not recovered; T12 Royal Ruby Emerus lost) and 16-weapons.md item 19 (W20 a shotgun back the next day; W23 both guns found in the boot; uniques kept as locker variants). The 'never comes back' clause is contradicted and is replaced, and the conflict between records 14 and 16 is stated."
+  },
+  {
+   "claim": "community.hideout-yellow-not-guarantee",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read 14-robberies.md item 1 (T22: Saber Shipping Yard yellow with the safe empty; single report) and 15-robberies-2.md item 19 (stealth clear +2, stay away a week +3). Text is attributed and hedged, detail and link note match; stays a lead."
+  },
+  {
+   "claim": "community.lets-go-bowling-over-three-visits",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read 14-robberies.md item 5 (T8, 29 Nov comment, first-hand, three visits, trophy on the third) and 15-robberies-2.md item 14 (no 3-of-3 failure found). Text and detail match; stays a lead."
+  },
+  {
+   "claim": "community.kingpin-valuables-gone-after-restart",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 14-robberies.md items 5 and 2 (T4: two 30 Nov comments, a 2 Dec checkpoint-restart comment, a 3 Dec comment) and 15 item 14. Text now counts the comments and drops 'for good'; detail unchanged."
+  },
+  {
+   "claim": "community.safe-not-emptied-not-counted",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read 14-robberies.md item 6 (T15 3 Dec first-hand; T16 missed watch by the revolving staircase) and 15-robberies-2.md item 25 (no second report). Text now attributes the finding; stays a lead."
+  },
+  {
+   "claim": "community.casa-guardia-stuck-3-of-4",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 14-robberies.md item 6 (T9: the PS5 poster at Casa Guardia and Watson Bay; a 1 Dec commenter at 3 of 4; vehicle and grey-site comments). Text now counts the two voices; detail unchanged."
+  },
+  {
+   "claim": "community.brooks-second-safe-credits-valuable",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read 14-robberies.md items 6 and 7 (T10's 26 Nov first-hand comment: the upstairs safe in the larger western building credited the valuable) and 15 item 24 (screenshots unreadable). Text and detail match; stays a lead."
+  },
+  {
+   "claim": "community.brooks-hidden-package",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read 15-robberies-2.md item 24 (T13, 24 Nov first-hand: a Sahara Package collected again on a later visit; could be mistaken for a tracked valuable). Text now attributes it; stays a lead."
+  },
+  {
+   "claim": "community.missing-marker-scouting-call",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read 15-robberies-2.md item 17 (T23, 25 Nov first-hand; a 26 Nov commenter did not confirm). Text now attributes the recovery; stays a lead."
+  },
+  {
+   "claim": "community.exotic-animals-back-rooms-relock",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 15-robberies-2.md item 17 (T24: poster and a second player locked out; a third back in once the icon returned, +2; a 27 Nov comment still waiting). Text now counts the voices."
+  },
+  {
+   "claim": "community.sticky-bombs-in-hideout-warehouses",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read 15-robberies-2.md item 18 (T25: a 25 Nov comment, +7, bombs picked up in robbery-site warehouses; the poster later found a shop; T26: explosives used without a code). Text and detail match; stays a lead."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yc3wkt/everytime_i_try_to_deliver_a_car_to_randy/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y8278m/oops/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yd1nl5/anyone_else_had_this_issue_its_kind_of_annoying/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4wkzz/registered_cars_resetting_and_becoming_totally/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y72ci3/like_seriously_what_happened_to_the_random_cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y627a9/is_the_car_customization_cookiecutter/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTACars/comments/1y4ox91/missing_customization/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y59z82/chapter_2_money_making_tip/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y1lnm5/i_found_fast_travel/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y0sv2n/something_you_should_know_about_the_end_of/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/grandtheftauto/comments/1y6ry6u/all_missables_and_points_of_no_return_gta_6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1y3kzz6/grand_theft_auto_vi_spoilerfree_chapter_1/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0ide1/how_do_you_100_if_theres_missables_and_you_cant/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1xzgwa7/grand_theft_auto_vi_platinum_breakdown_long_not/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1y6ofx8/grand_theft_auto_vi_psa_the_only_possibly/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1y8uygf/gta_6_a_long_road_100_checklist/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/grandtheftauto/comments/1y7vc5r/finished_gta_6_i_used_this_100_missable_list/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7klru/chapter_2_quest_that_i_missed/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/grandtheftauto/comments/1y1mrn4/list_of_all_missables_in_gta_6_aggregated_from/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/xboxachievements/comments/1y7c54n/first_person_to_mythic_gta_6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y87llf/best_points_to_stop_story_progression_for_freeroam/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1y6urru/gta6_meditation_trophy/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PS5HelpSupport/comments/1y951ht/new_patch_for_gta_6_available_will_be_rolling_out/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9v2ao/full_patch_notes_title_update_930087001/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y95ys9/new_patch_notes_113026/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y3ex8c/1002002_hotfix_what_did_they_fix_exactly/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/xbox/comments/1y3koac/gta_6_patch_note_01002002/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y579hw/game_is_soft_locked_in_chapter_3/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1yandh2/game_still_softlocked_after_nov_30th_update/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y99e90/chapter_3_softlock_fixed/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2j55q/warning_you_can_softlock_your_game_at_chapter_3/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y2gu83/anyone_else_get_a_bug_on_a_mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PS5HelpSupport/comments/1y23wq4/gta_vi_ps5_ce1082551_crash_at_the_first_autosave/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PS5HelpSupport/comments/1y1ekf0/gta_vi_ps5_crash_right_after_intro_the_save_is/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PS5HelpSupport/comments/1y52wvq/anyone_elses_gta6_crashing_worse_then_before/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PS5HelpSupport/comments/1yc4h92/gta_vi_crashing_with_ce1082551_in_my_case_it_was/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ya4ow8/company_cars_mission_vehicle_disappeared/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yc1mx2/the_vehicle_lod_popin_is_terrible_on_ps5_since/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1ybw9bb/bruh_wth_they_keep_disappearing/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ybleze/constant_bugs_after_latest_update/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1ycooco/gta_weather_vanishing_and_cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4agu2/they_ninja_downgraded_the_graphics_in_latest/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9o1je/is_anyone_else_experiencing_a_significant/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9f5u1/the_graphics/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9arho/ps_5_pro_graphics_improved_after_latest_v3_patch/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/playstation/comments/1y4i85c/grand_theft_auto_vi_update_addresses_bugs/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ya0q3a/has_the_weather_bug_been_fixed_for_you/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9ct0s/confirmed_latest_patch_fixed_the_weather_just_a/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y803tn/the_way_game_saves_works_is_extremely_frustrating/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1ybc1gh/why_arent_all_garages_always_displayed_its/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ya10dn/gta_6_was_running_perfectly_until_yesterday_what/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/XboxSeriesS/comments/1y96z7y/what_are_your_thoughts_on_todays_gta_6_update/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/RockstarSupport/comments/1ybbcgi/fixed_gta_vi_raul_wont_call_lucia_in_chapter_4/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y3vhg7/does_enabling_accessible_combat_and_reduced/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y84p00/the_cheats_in_this_game_penalise_fun/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1yd1nup/gta_6_100_tips_and_tricks/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1ybbije/gta_vi_trophy_bugged/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6wzfl/people_who_have_beat_the_game_whens_the_best_time/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y61vwp/those_of_you_who_have_finished_the_game_wheres/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9b3gd/about_end_of_chapter_4_and_start_of_chapter_5/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3saga/just_a_heads_up_unlike_every_other_gta_game_there/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1y3d52l/gta_vi_can_i_finish_the_story_first_and_go_for/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1ya7a7r/you_dont_need_everything_for_100_completion_here/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/OutOfTheLoop/comments/1y17cdp/whats_going_on_with_gta6_and_playing_nicely/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1qc0z/why_is_criticizing_gta_6_becoming_so_unacceptable/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3bsuu/i_honestly_feel_awful_for_much_of_the_gta_fan_base/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y03uju/im_incredibly_disappointed_in_vi_tbh_no_story/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y1jlwn/gta_6_complainers_are_miserable/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y12grk/i_honestly_cant_play_this_at_30fps_major_headaches/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1xzv0ks/played_for_around_30_minutes_cant_do_it/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/rockstar/comments/1y04hte/30_fps_isnt_bad_its_gorgeous/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y8n0om/im_okay_with_the_game_performance/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y10gt8/they_hate_to_see_us_having_fun_lol_i_wonder_whats/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y0bg1u/i_love_the_game_so_far_but_the_performance_is/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3uu28/i_really_do_not_like_the_criminal_profile_system/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1yaivex/what_are_yalls_honest_opinions_on_the_criminal/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y2tzvo/what_do_you_all_think_of_the_criminal_profile/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y2l5ds/what_are_peoples_thoughts_on_the_criminal_profile/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y08a93/so_what_do_you_all_think_of_the_new_wanted_system/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yarxhj/just_a_test_of_the_wanted_system/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/videogames/comments/1y0mfq9/does_anyone_else_find_gta_6_boring/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0k3jz/anyone_else_noticing_that_gta_6_feels_a_little/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y25vnn/greatest_game_off_all_time/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y5whmw/i_finished_the_entire_gta_vi_story_and_honestly/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y88igy/110_hours_later_gta_6_went_from_the_best_game_ive/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y6vfwd/im_around_60_done_with_the_story_and_im_pretty/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7xfsn/im_still_unsure_of_how_i_feel_about_this_map/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y5dunc/this_map_feels_much_bigger_than_the_last_game_and/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y6abi1/i_just_wanted_to_go_to_the_gym/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/grandtheftauto/comments/1y6y5wq/coolest_tiny_details_youve_noticed/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y14z4l/does_anyone_know_of_more_hidden_immersive_features/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y80hzp/now_that_the_honeymoon_period_is_over_what_are/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0ihlu/illegal_operation_not_respawning/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y169y1/chapter_2_help_thread/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ybeo4u/dying_during_robbery_do_key_valuables_reset/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y5c51r/gang_robberies_reset_timer/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2i8pn/lost_kingpin_bowling_loot_can_i_rob_it_again/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ycrirf/does_yellow_mean_theres_still_more_loot_left/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y59ko7/do_standout_vehicles_respawn/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y56fpb/i_just_lost_my_unique_smuggler_caracara_for_the/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y4nlj4/are_the_standout_vehicles_in_the_menu_permanently/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y36zyi/guns_disappearing/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5qkc1/help_did_i_permanently_lose_the_unique_royal_ruby/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ya60dt/having_issue_with_illegal_operations_resetting/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PatchCrazy/comments/1y1v18g/hit_kingpin_bowling_mission_guide_gta_6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1yaxlhb/removed/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1yaqmks/removed/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9j5du/some_illegal_operation_bugged/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y57oh7/bug_clunker_556_weapon_case_missingmoved_at/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PatchCrazy/comments/1y2ftcr/how_to_collect_all_brook_boatworks_valuables_gta_6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y4wkmk/solution_missing_illegal_ops/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2h3eu/can_you_reenter_the_back_of_the_exotic_animals/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y5jtoc/where_and_when_can_i_buy_sticky_bombs/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}

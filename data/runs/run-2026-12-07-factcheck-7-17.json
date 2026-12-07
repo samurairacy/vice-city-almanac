@@ -1,0 +1,721 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-17",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high)",
+  "domains": [
+   "progression",
+   "settings-controls"
+  ],
+  "note": "Source audit, the wider pass, shard 17: 55 progression and settings notes, every cited page opened once (WebFetch), GTABase recorded as blocked without a request, Rockstar Support timed out, Reddit and ChatGPT sources checked against relay record 28."
+ },
+ "checks": [
+  {
+   "claim": "progression.switch-together-instant",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer (read, 18 Nov): instant when the pair share a scene, an aerial camera move across the map when apart; it also describes swapping to the passenger while driving. GTABoss (read): about a second, in a moving or stopped car; it does not say the car keeps rolling, so that link note is corrected. Text held."
+  },
+  {
+   "claim": "progression.gym-membership-shared",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read, 18 Nov): front desk on the first visit, shared, bought once. KeenGamer (read): reception desk, shared. NeonLightsMedia (read, tier 4): paid once per gym at the front desk on the first visit. Held. Shacknews carries a notice that its content may not be used for AI training or text generation (listed in the report)."
+  },
+  {
+   "claim": "progression.ch1-meditation-trophy-not-needed",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "PowerPyx trophy guide (read): the optional Chapter 1 meditation at Jason's house is confirmed not needed; only the purple map spots count. Beebom (read, 20 Nov): skipping it could lock you out of the trophy (hedged). Dispute stands; held."
+  },
+  {
+   "claim": "progression.cp-actions-trophy",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "PowerPyx trophy guide (read): 500 actions that affect the Criminal Profile, of every kind; it expects the trophy while doing the other trophies and the 100% checklist. 'Most players get it naturally' dropped that condition; reworded."
+  },
+  {
+   "claim": "progression.gunslinger-trophy",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "PowerPyx trophy guide (read): five enemies in one Combat Focus activation; top up Focus beforehand with food, drink or a wash; Level 4 comes naturally from other trophies. It does not say to reach Level 4 first; reworded."
+  },
+  {
+   "claim": "progression.max-strength-both-trophy",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "PowerPyx trophy guide (read): max Strength on both at once, possible after Coffee Break, partner workouts at double speed. It says nothing of Strength dropping: the detail's missed-window advice is cut, with the asks 'lose strength if i skip' and 'strength decay'. Text held."
+  },
+  {
+   "claim": "progression.rel-no-trophies",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx trophy guide (read): the relationship status does not matter for trophies. Held."
+  },
+  {
+   "claim": "progression.adrenaline-strongest-buff",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx tips (read): L1+Triangle / LB+Y, a bigger health boost. Insider Gaming fitness (read, 18 Nov): fills stamina and slows its drain, overpowers health for a time, helps Focus. GTABase's two pages not requested (blocked by rule); 'strongest' and slower Focus drain rest on them and stay. Slower health drain is on no page: cut."
+  },
+  {
+   "claim": "progression.eat-start-of-day",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx tips (read): food or drink at the start of each day boosts stats. Held."
+  },
+  {
+   "claim": "progression.market-range-fastest-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx stats page (read): Rodgers Ranch & Shooting Range, Kelly County, north-east edge of Port Gellhorn; $5 waiver; Market Range Beginner; 5 seconds; Quit and go again, infinitely. PowerPyx tips (read): particularly fast. Beebom stats (read): 4% or more a try, even on failure. FinalBoss (read): back to the event menu and relaunch. Held. The bare chatgpt.com lead was not reopened."
+  },
+  {
+   "claim": "progression.sleep-spam-ruins-stats",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "PowerPyx tips (read): repeated sleep without food or exercise ruins stats fast. Text held. The detail's advice on skipping time is ours: now said so."
+  },
+  {
+   "claim": "progression.zombix-half-health",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx tips (read): L1+Square / LB+X, only half health. Insider Gaming fitness (read): the fastest way to regain health, no cap named. Held."
+  },
+  {
+   "claim": "progression.cp-professional-actions",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "VGC (read, 25 Nov): non-lethal, unspotted. Insider Gaming (read, 18 Nov): non-lethal, stealth, crimes done cleanly; no footage or alarms. gta.wiki (read, edited 6 Dec): adds leaving before police, few or no deaths, camera footage, alarms. Push Square tips (read, 20 Nov): killing pushes aggressive, non-lethal advised. GTABase not requested (blocked by rule). The wiki-only clauses are now credited to it; status held on VGC and Insider Gaming."
+  },
+  {
+   "claim": "progression.cant-sleep-open",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "KeenGamer sleep guide (read, 19 Nov): sleep in a safehouse bed, pick morning, evening or night, full Health and Stamina; it does not say other beds never work, so 'only' is cut. Thread K25 checked against relay record 28 (F3): beds stop working in Chapters 3 to 5, switching helped for a while, another bed worked, reloading did not. Held there."
+  },
+  {
+   "claim": "progression.cp-hard-to-climb-back",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "VGC (read): the more you lean into a playstyle the harder it can be to go back; Violent back to Hardened needs serious changes. The hedge was dropped and the second clause followed the page; reworded."
+  },
+  {
+   "claim": "progression.rel-check-in-text",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "VGC relationship guide (read, 19 Nov): hold Right on the D-pad to send a quick check-in, which helps maintain the relationship. It does not call this the partner menu; cut."
+  },
+  {
+   "claim": "progression.rel-effects",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC (read): low levels miss important dialogue and some missions. Insider Gaming (read, 24 Nov): dialogue choices, intimacy. gta.wiki (read): mission dialogue and story elements. Held."
+  },
+  {
+   "claim": "progression.rel-lowering-actions",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read): time apart, ignoring texts and calls, leaving the partner while out, not showing up, refusing invitations, staying out all night. Dexerto (read): neglecting calls and messages, too long apart. VGC (read): ignoring, and the game warns when apart too long. GTABase not requested. Held."
+  },
+  {
+   "claim": "progression.rel-shared-activities",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC (read): main missions together make a huge difference; robberies, evading police, working out, basketball, pool. Insider Gaming (read): partner activities such as mini-golf. gta.wiki (read): free-roam time the primary way; pool, gym, dates. GTABase not requested. Held."
+  },
+  {
+   "claim": "settings-controls.cinematic-mode-hud",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Only source is GTABase (mentions), not requested by rule; the visual detail rests on a search summary, as the detail says. Nothing read contradicts it. Stays a lead."
+  },
+  {
+   "claim": "settings-controls.accessibility-full-list",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom controller settings (read, 20 Nov): Tap Assist, Hold Delay, Hold Assist, per-action Hold/Press rows, Fishing, Auto Equip Helmet, with defaults. playday (read): the same with ranges. GGRecon (read): tap and hold assists, auto-equip helmet. Rockstar's accessibility page did not answer (blocked). Held."
+  },
+  {
+   "claim": "settings-controls.adaptive-triggers-off-competitive",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Beebom (read): both Off for combat and races (On for story), crisp triggers and less finger fatigue. Dexerto (read): both Off in its DualSense table, no reason given. The reason was given as both guides'; now Beebom's."
+  },
+  {
+   "claim": "settings-controls.aim-assist-range-0-5",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Beebom (read): 0 to 5, default 4. GTA BOOM (read): roughly 0 to 5. playday (read): 0 to 4, default 4. Dispute stands; held."
+  },
+  {
+   "claim": "settings-controls.aim-sensitivity-below-look",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Beebom (read): aim one step below look. Red Bull (read, 24 Nov): look at default 7 or higher, aim 5 to 6. Dexerto (read): look 8/7, aim 5/5. 'One or two steps' fit none exactly; now one to three."
+  },
+  {
+   "claim": "settings-controls.aircraft-inversion-default-on",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Beebom (read): Aircraft Movement On by default, independent of camera inversion; Off if you nose-dive. Dexerto (read): On, no reason. 'Flight-stick style' in the detail was ours; cut. Text held."
+  },
+  {
+   "claim": "settings-controls.camera-bob-comfort",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Red Bull (read): bob default 10, suggest 3 to 5, shake off (no reason captured in the one read). Beebom (read): bob 5 or lower for less bounce when sprinting, shake off for a steady crosshair. playday (read): 1 to 10, default 10. Motion sickness was on no page read; reasons now credited."
+  },
+  {
+   "claim": "settings-controls.controller-tab-path",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): set Control Scheme on the first tab, then R1/RB to Controller, with sensitivity, inversion, deadzones and DualSense rows. Beebom (read): Pause > Settings > Controller. Push Square secret controls (read, 25 Nov): Settings > Controller > DualSense Wireless Controller Features. Held."
+  },
+  {
+   "claim": "settings-controls.fishing-hold",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): Settings > Gameplay > Accessibility, Fishing to Hold instead of right-stick spinning. Red Bull (read): Hold saves endless stick circles. playday (read): Rotate, Hold, Pull. Held."
+  },
+  {
+   "claim": "settings-controls.free-aim-keeps-assists",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): Free Aim does not switch off Shooting Assist or Drive-By Assist; turn them off by hand. GTA BOOM (read): pair Free Aim with Aim Assist 0. Held."
+  },
+  {
+   "claim": "settings-controls.motion-blur-lower",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Beebom (read): 0 or 1, tied to 30fps console builds. Red Bull (read): zero is crispest, a low value keeps some film look. GTABase not requested. '0-2' was on no page; now zero or close to it."
+  },
+  {
+   "claim": "settings-controls.movement-speed-default-walk",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): default Walk, a slow walk at every push; Jog or Run advised. playday (read): Walk, Fast Walk, Jog, Run. GTA BOOM (read): move it off the default Walk. Held."
+  },
+  {
+   "claim": "settings-controls.movement-speed-fast-walk",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom (read): Jog or Run, a light tilt still walks. GTA BOOM (read): change it from Walk. Fast Walk rests on GTABase (not requested by rule); nothing read contradicts it. Held."
+  },
+  {
+   "claim": "settings-controls.sensitivity-defaults-7",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Beebom (read) and NerdsChalk (read): 7 on all six sliders. Red Bull (read): look and aim default 7. GTA BOOM (read): look and aim run 0 to 14; no page gives the acceleration range. The scale is now GTA BOOM's, for look and aim."
+  },
+  {
+   "claim": "settings-controls.speed-limiter-default-on",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Beebom (read): On by default, a soft resistance stop on R2; Off for races, On for cruising. Dexerto (read): Off. No page read says players mistake it for a stuck car (only an unopened search title does); moved to the detail as such."
+  },
+  {
+   "claim": "settings-controls.targeting-lock-on-for-beginners",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Beebom (read): Lock-On for casual play. GTA BOOM (read): Lock-On for casual or driving-heavy play. VGC easy mode (read, 19 Nov): lock-on makes shooting easier. No cited page compares it with Accessible Combat or enemy health; kept as the Almanac's reading, said so."
+  },
+  {
+   "claim": "settings-controls.targeting-modes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "GTA BOOM (read): Lock-On, Partial (default), Free Aim, each described. Beebom (read): default Partial. Red Bull (read): Partial, Lock-On forgiving, Free Aim manual. VGC (read): lock-on eases shooting. The three descriptions followed GTA BOOM's words; rewritten."
+  },
+  {
+   "claim": "settings-controls.vehicle-camera-high",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Beebom (read): Camera Height 3 (High) for a clearer look over cars and trucks at speed. Engadget (read, 19 Nov): hold D-pad Down to pick one of three heights. GTABase not requested; its link note says traffic visibility. 'Avoid crashes' was on no page read or link note; cut."
+  },
+  {
+   "claim": "settings-controls.hud-bars-top-left",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Beebom icons page (read): the three bars top left, visible only when a value changes or with the weapon wheel open; oxygen underwater with a scuba tank; stars, cash and BuckMe top right; no armour bar. It says nothing of the minimap; that clause is cut."
+  },
+  {
+   "claim": "settings-controls.phone-selfie-poses",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom photo mode (read, 19 Nov): six poses and seven expressions for Jason in selfies; rear camera up to 5x zoom, grid lines, 17 filters. Held."
+  },
+  {
+   "claim": "settings-controls.hold-triangle-partner-back-seat",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Push Square secret controls (read): holding Triangle puts your own character in the back seat. Beebom secret controls (read, 25 Nov): hold Triangle/Y at the passenger door to hold it for the partner. 'Seats you as a passenger' came from the ChatGPT summary; text now gives each guide's account."
+  },
+  {
+   "claim": "settings-controls.help-menu-lead",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "GAMES.GG 20 things (read this time, posted 22 Nov, updated 28 Nov): the Help screen covers a few hidden mechanics under tabs such as Vehicles and Wanted & Heat. 'Many' was sharper than the page; reworded, link set to read. Status left at lead (see report). The page carries a block addressed to AI agents; not acted on."
+  },
+  {
+   "claim": "settings-controls.ps5-look-after-first-patch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read, 29 Nov): first patch 23 Nov; close the game, HDR off and 1080p, restart, restore both, load; players split; Rockstar silent on the latest reports. Held."
+  },
+  {
+   "claim": "settings-controls.climb-out-of-water-open",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GAMES.GG swimming (read, 19 Nov): click the left stick to swim faster, R1/RB dive, X/A surface; Classic puts Surface on Square; nothing on climbing out. Relay record 28 (CV2): no thread found. Held. The page carries a block addressed to AI agents; not acted on."
+  },
+  {
+   "claim": "settings-controls.boat-vehicle-menu-extras",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Insider Gaming vehicles (read, 23 Nov): boats have fewer options, plus Underglow and an Anchor that keeps the boat stable while you dive for loot. 'Still' was sharper than 'stable'; now steady."
+  },
+  {
+   "claim": "settings-controls.cheats-block-trophies",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Kotaku (read, 20 Nov): unlike cheats, the accessibility options do not disable trophies or saving. Beebom cheats (read, 18 Nov): a block for the current session, reasoned from GTA V and RDR2; saving still works. The session clause is now Beebom's expectation, not a fact."
+  },
+  {
+   "claim": "settings-controls.no-difficulty-setting",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC easy mode (read): no overall difficulty option; Accessible Combat and Reduced Vehicle Damage on the Gameplay tab. Kotaku (read): both under Gameplay > Accessibility. GGRecon (read, 20 Nov): works much like an easy mode. Held."
+  },
+  {
+   "claim": "settings-controls.aim-response-curves-four",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTA BOOM (read): four curves, each described; Standard 'a safe default'. playday (read): Standard, Linear, Precision, Aggressive. NerdsChalk (read): four, Standard and Linear shown. GTABase not requested. Beebom (read, not cited before) gives Standard as the default; link added."
+  },
+  {
+   "claim": "settings-controls.audio-accessibility",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "playday (read): Mono Audio, Tinnitus Reduction, Mute Licensed Music under Setup; Screen Narration and Audio Descriptions under Narration. Red Bull (read): Tinnitus Reduction and Mute Licensed Music. Rockstar accessibility page did not answer (blocked). Held."
+  },
+  {
+   "claim": "settings-controls.camera-tab-sections",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "playday (read): On Foot, Land & Water Vehicles with driver and passenger, Aircraft, Underwater, Cinematic, Comfort. Player.One (read): the same sections. Engadget (read): on foot, vehicles with driver and passenger speeds, aircraft. Held."
+  },
+  {
+   "claim": "settings-controls.minimap-always-on",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Red Bull (read): keep the minimap always visible rather than Dynamic. playday (read): Minimap and Compass each On, Dynamic or Off. No page read recommends a Compass value; the text now advises the Minimap only."
+  },
+  {
+   "claim": "settings-controls.phone-display-first-person",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "playday (read): Phone Display, Default or First Person, under Camera > Comfort. Engadget (read): camera settings can show the phone in first person. Held."
+  },
+  {
+   "claim": "settings-controls.settings-tabs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Player.One (read, 18 Nov): eight categories from Rockstar's guide, Restore Default and Restore All at the bottom. playday (read): the same names. Rockstar's settings page did not answer (blocked); text rests on its earlier reading. The detail's 'both sources are tier 4' was stale; Player.One and Rockstar are one source. Status held on Rockstar."
+  },
+  {
+   "claim": "settings-controls.subtitles-three-modes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "playday (read): Off, Mission Only, On. Red Bull (read): on, at the widest setting, to follow chatter outside missions. Held."
+  },
+  {
+   "claim": "settings-controls.touchpad-camera-option",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "playday (read): View Button, Map or Camera. GTA BOOM camera glitch (read, 23 Nov): Touch Pad Button from Map to Camera, used in a glitch; no camera-distance function stated. The camera-distance clause rests on GTABase alone (not requested by rule); nothing read contradicts it. Held, unverified."
+  },
+  {
+   "claim": "settings-controls.visual-accessibility",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "playday (read): High Contrast Shaders, Brightness Reduction, Protan/Deutan/Tritan, UI Text Size in four sizes, Default or Large blips and markers. GGRecon (read): high contrast shaders, larger UI text, colour-blind modes. Player.One (read): shaders under Display. Rockstar accessibility page did not answer (blocked). Held."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://beebom.com/do-cheats-disable-trophies-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-best-controller-settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-1-missable-items-activities/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-icons-meters-meanings-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-photo-mode/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-secret-controls/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/how-to-increase-stats-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://dexerto.com/gta/gta-6-players-say-simple-ps5-settings-trick-fixes-graphics-downgrade-after-first-patch-3431987",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-increase-stats",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-guide-20-things-game-doesnt-tell-you/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-swim-faster/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Criminal_Profile",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Relationship_Status",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/all-criminal-profiles-explained-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-car-bike-boat-systems/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/jason-lucia-relationship-max-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://nerdschalk.com/best-controller-settings-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/lucia-and-jason-relationship-how-to-improve-their-bond/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ggrecon.com/articles/gta-6-easy-mode-accessibility-options/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-stamina-guide-how-to-work-out-and-increase-cardio/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/how-to-skip-time-and-sleep-in-gta-6-day-length-and-best-time-for-crimes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/how-to-switch-between-jason-and-lucia-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.player.one/gta-6-confirms-high-contrast-shaders-camera-comfort-settings-theyre-spread-across-different-164539",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151398/working-out-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-criminal-profiles-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-jason-lucia-relationship-levels-explained-how-to-improve-jason-and-lucias-relationship/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-criminal-profile-explained-professional-to-psycho",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-focus-ability-explained-how-it-works-what-it-does",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-jason-and-lucia-s-relationship-system-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/side-missions/gta-6/gym-working-out",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5v9h4/cant_sleep_on_bed_anyone_knows_how_to_fix_it/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}

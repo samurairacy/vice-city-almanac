@@ -1374,6 +1374,12 @@
       var s = redact(String(text || ''));
       if (!max || s.length <= max) return s;
       var cut = s.slice(0, max - 1).replace(/\s+\S*$/, '');
+      // The cut must not leave the front of an open name that, standing
+      // alone, spells a held one ("Peacock" from "Peacock Estates"): drop
+      // words until what is left reads the same to the redactor.
+      var kept = cut, guard = 0;
+      while (kept && guard++ < 12 && redact(kept) !== kept) kept = kept.replace(/[\s,;:]*\S+$/, '');
+      if (kept) cut = kept.replace(/[\s,;:]+$/, '');
       return (cut || s.slice(0, max - 1)) + '…';
     },
     reveal: reveal,

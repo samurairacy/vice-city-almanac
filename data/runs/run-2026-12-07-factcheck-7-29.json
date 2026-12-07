@@ -1,0 +1,811 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-29",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5",
+  "domains": [
+   "world-activities"
+  ],
+  "note": "Fact-check 7, shard 29 of the wider pass: 55 world-activities notes from docs/qa/scratch/factcheck7/in-29.json, each read clause by clause against every cited page, one request per page (Dexerto's fishing and hunting lists also opened once in the browser to load their on-demand rows). GTABase not requested; Reddit and ChatGPT sources checked against relay records 16 and 28."
+ },
+ "checks": [
+  {
+   "claim": "world-activities.mario-box-caps",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto's Super Mario page (22 Nov 2026) and The Loadout's 23 secrets (26 Nov 2026). Both support every clause (J cap for Jason, L for Lucia; hit from below). The sentence followed The Loadout's wording and shape; reworded."
+  },
+  {
+   "claim": "world-activities.sea-monster-skeleton",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto's Leviathan page (4 Dec 2026) and The Loadout (26 Nov 2026). Dexerto gives the seabed west of Bobcat Key's sand spit, ribcage, wing-shaped bones and a toothed skull, and graffiti on a storage-room wall near Southwind. Held as written."
+  },
+  {
+   "claim": "world-activities.no-vehicle-side-jobs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read gta6bugs (27 Nov 2026) and BoostBase (21 Nov 2026). No regular job, taxi, paramedic or firefighter work; contacts pay (gta6bugs names Kyle, Bret, Kenton and Pete, and Kyle's $400 and $1,000). Vigilante work is on neither page: cut, with the two asks that rested on it."
+  },
+  {
+   "claim": "world-activities.no-darts-or-bowling",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (23 Nov 2026; Rob Nelson to VGC: no resources for darts and bowling), Insider Gaming (24 Nov 2026), GAMES.GG (23 Nov 2026; Kingpin lanes unusable, bar dartboard not interactive) and Timesaver (22 Nov, updated 1 Dec 2026; pool 5 of 7). Text held. The detail's Kingpin robbery site and Ten Pin bike-kick are on no cited page; reworded to what Timesaver and GAMES.GG say. GAMES.GG's page carries a block addressed to AI agents (use its search API); not acted on."
+  },
+  {
+   "claim": "world-activities.hunting-61-by-class",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's hunting list (26 Nov 2026; 61 names, 8 Unique, Progress > Animals > Hunting) and Dexerto's hunting list (updated 5 Dec 2026; 61 entries with habitat tags, read in two parts by fetch and once in the browser to load the rest of the list). Neither labels classes: the 35/20/5/1 split is the Almanac's count from the names, and the text now says so. Dexerto's link note ('each with its class') corrected."
+  },
+  {
+   "claim": "world-activities.hunting-animals-61",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (26 Nov 2026) and Dexerto (updated 5 Dec 2026). 61 on both; PowerPyx gives the Progress > Animals > Hunting path. Held as written."
+  },
+  {
+   "claim": "world-activities.hunting-swamp-only-animals",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's hunting list (updated 5 Dec 2026), all 61 entries. The page tags habitats; it does not say an animal lives only there. Wetland-only entries number 16, not 15: the Unique Swamp Alligator was missing. Text reworded to the tag; detail corrected."
+  },
+  {
+   "claim": "world-activities.easter-egg-places-47",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's easter-egg index (updated 2 Dec 2026; 35 entries) and its map page (published 24 Nov 2026), which says 47 are pinned so far. The map page is now linked and first_seen set to its date. 'Expect more than any list shows' was our reading; the text now says so."
+  },
+  {
+   "claim": "world-activities.christine-car",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's Christine page (24 Nov 2026). Albany Driveshaft Devanity, after the 1958 Plymouth Fury, in the small garage opposite a North Leonard County farmhouse. The page gives red headlights, not red eyes; corrected."
+  },
+  {
+   "claim": "world-activities.driscoll-tower-parachute",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's Driscoll Tower page (29 Nov 2026): Downtown, same block as the Fleeca branch; lobby lift, short stairs, parachute and a collectible card on the helipad. Held as written."
+  },
+  {
+   "claim": "world-activities.ghost-ship-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's ghost ship page (23 Nov 2026). Every step in the text and detail is on the page (binoculars, blue book in the house north-west, 1:30 AM, boat to the eastern point, Cursed Knife, the ship seen from the lighthouse). Held as written."
+  },
+  {
+   "claim": "world-activities.outpost-giant-crab",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's giant crab page (21 Nov 2026). Text held (Gullet Marsh outpost, power, floorboard password, journal, the crab pins you, scripted, cannot be killed). The page contradicts itself on the safe (cash in its steps, a jet ski in its table); the detail now gives both."
+  },
+  {
+   "claim": "world-activities.haunted-car",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's haunted car page (2 Dec 2026). It says one of the roads at night and maps six spots; 'lonely' is not on it. It names no reward rather than saying none. Text and detail reworded; the Criminal Profile line is attributed to players, as on the page."
+  },
+  {
+   "claim": "world-activities.immortal-man",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's immortal man page (22 Nov 2026). Players report he survives shots that would kill an NPC; the page says there is no confirmation he is unkillable. 'Reportedly cannot be killed' was sharper than the page; reworded, and the link note too."
+  },
+  {
+   "claim": "world-activities.kraken-wreck-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's Kraken page (22 Nov 2026): wrapped around a sunken vessel south-east of Gloriana Key, scuba gear, static, cannot attack, no known way to kill it, no reward. Held as written."
+  },
+  {
+   "claim": "world-activities.merman",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's merman page (22 Nov 2026): a Shoeless Keys island north-west of Key Lento; asks you to spray water on his tail; spoiling the shot makes him aggressive; no reward. Held as written."
+  },
+  {
+   "claim": "world-activities.pet-cemetery",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's Pet Sematary page (20 Nov 2026): woods in southern Grayson near SR-73; follow animal sounds; scan the stones with WAiNK for a Curiosity. Held as written."
+  },
+  {
+   "claim": "world-activities.ch3-farm-strand-comic-nod",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's Red Hulk page (21 Nov 2026): Kyle's last strand mission, a red creature like Marvel's Red Hulk, $5,000 for killing him, a hug that hurts and pays nothing, and both outcomes complete the strand. Held as written."
+  },
+  {
+   "claim": "world-activities.hell-party-extra-rewards",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's Satan page (24 Nov 2026): four rewards, Chapter 2, alone, midnight to 4 AM, come back if the garage is shut. The house is in northern Port Gellhorn, on Gellhorn Avenue, not north of the town; corrected."
+  },
+  {
+   "claim": "world-activities.mario-box-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's Super Mario page (22 Nov 2026). The box sits over a bong on a purple tarp; you hit the bong, then look up for the smoke and the box. 'Follow the smoke' made the smoke a landmark and dropped the bong; reworded. Detail held ($400 lock box, fiddly jump)."
+  },
+  {
+   "claim": "world-activities.ufo-house",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's UFO house page (24 Nov 2026). Text held (west Ambrosia, rear ladder, after 2 AM, roof chair, lights out, a UFO). 'If you have not had one yet' is not on the page, and Dexerto calls The Truth Is Out There an achievement; detail reworded."
+  },
+  {
+   "claim": "world-activities.fish-hotspots-kelly-county",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's fishing locations (24 Nov 2026) by fetch, and its full 36-row table in the browser (it loads on demand). Every place matches; the Ambrosia fish is named Sea Rock Bass, not rock sea bass; corrected. The county grouping is the Almanac's."
+  },
+  {
+   "claim": "world-activities.fish-hotspots-key-lento-keys",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's fishing table (all 36 rows). Every species and place in the text matches, and the Shoeless Keys striped bass. Southwind's county and the 'bites best' definition are on no cited page; detail reworded."
+  },
+  {
+   "claim": "world-activities.fish-hotspots-mariana-county",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's fishing table (all 36 rows). Every place in the text matches. The detail's 'full names' are not the map's (Spanish Mackerel, Red Northern Snapper, Atlantic Herring); replaced with the map's names, and the county grouping marked as ours."
+  },
+  {
+   "claim": "world-activities.fish-hotspots-north-and-vice-city",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto's fishing table (all 36 rows; the Waxman Island pin says Florida Gar) and its fish list (updated 4 Dec 2026; Leonida Gar). Text held. The detail named pages the note does not cite (U7BUY, NoobFeed, the gar's own page); cut to the fish list."
+  },
+  {
+   "claim": "world-activities.fishing-hotspots-36",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's fishing locations (all 36 hotspots found so far are pinned; the table has 36 rows, two for striped bass) and U7BUY (1 Dec 2026; 35 species, and a 36-pin explanation through the spadefish). Held as written; U7BUY's link note made exact."
+  },
+  {
+   "claim": "world-activities.encounters-animal",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's NPC encounters index (updated 4 Dec 2026) in two parts: its menu lists the same 19 animal encounters in the same order, names only. Held as written."
+  },
+  {
+   "claim": "world-activities.encounters-florida-man",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's NPC encounters index (updated 4 Dec 2026): the same 12 Florida Man moments, names only. Held as written."
+  },
+  {
+   "claim": "world-activities.encounters-index-eight-kinds",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's NPC encounters index (updated 4 Dec 2026): 82 encounters in eight categories, counts 19, 12, 14, 7, 8, 8, 8, 6. Held as written."
+  },
+  {
+   "claim": "world-activities.encounters-road-and-sea",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's NPC encounters index (updated 4 Dec 2026): the same 6 road and sea encounters. Held as written."
+  },
+  {
+   "claim": "world-activities.encounters-supernatural",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's NPC encounters index (updated 4 Dec 2026): the same 8 supernatural and cryptid encounters. Held as written."
+  },
+  {
+   "claim": "world-activities.swamp-witch-encounter",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Dexerto's Swamp Witch page (4 Dec 2026): night, the eastern road through Cottonmouth Lake swamp, howling at the moon, asks you back, three meetings, swamp water at the second. Held as written."
+  },
+  {
+   "claim": "world-activities.vice-city-story-timing",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read GameLeap's regions page (20 Nov 2026; Vice City reached in Chapter 3, nothing on earlier access). GTABase (two pages) not requested, recorded as blocked. VGC's property guide and FandomWire's safehouse guide, read for other notes, give a Bayside, Vice City safehouse from Chapter 3; both now linked. 'You can drive to the city earlier' rested on GTABase's implication and was stated as fact; now attributed. Status left at anecdotal (see the report)."
+  },
+  {
+   "claim": "world-activities.pegassi-towers-chapter-5",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Read GameLeap (27 Nov 2026; Tequesta Retreat, Chapter 5), VGC (24 Nov 2026; Pegassi Tower, Chapter 5, hypercars and a helicopter) and FandomWire (24 Nov 2026; Tequesta Retreat, late-game, no chapter). Text holds, but Chapter 5 rests on VGC alone at tier 2, so the note drops to reported. The detail's garage sentence cited PowerPyx and KeenGamer, which the note does not cite; cut."
+  },
+  {
+   "claim": "world-activities.safehouse-offers",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read FandomWire (24 Nov 2026; sleep, bathe, change outfits; storage through garages) and GameLeap (27 Nov 2026; save, rest, change clothes; no garage slots). Washing off blood is on neither page; cut, with the two blood asks."
+  },
+  {
+   "claim": "world-activities.y-hotel-room-701",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read VGC's property guide (free room, start of Chapter 4), FandomWire (Suite 701), GameLeap (Chapter 4), The Droid Guy's safehouse list (Chapter 4 mission, per GTABase), and the two walkthroughs earlier seen only as snippets: VGC's (28 Nov 2026; the opening mission of Chapter 4, Room 701 on the seventh floor, wardrobe, kitchen counter, balcony, concierge Santino) and The Droid Guy's (22 Nov 2026; Room 701, seventh floor). Text held. The hotel gym membership is on no cited page; cut, with its ask. The two links move from snippet to read."
+  },
+  {
+   "claim": "world-activities.choose-where-you-wake",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Gfinity (updated 27 Nov 2026; cannot buy, unlocked through the story; nothing on choosing) and Insider Gaming (19 Nov 2026; story-driven moves; no return to Jason's house; later moves guessed). 'Cannot go back to an earlier one' generalised what Insider says of the first house; reworded. The open question stands."
+  },
+  {
+   "claim": "world-activities.no-theme-park-open",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read GGRecon (19 Nov 2026; Rob Nelson to VGC: too much work and no story reason; nothing on a fair or water park), Dexerto (30 Sep 2026; MacPherson to Game Informer: Orlando parks left out), PowerPyx's landmark list (Gellhorn Fun Fair, Port Gellhorn, no description) and SVG (20 Nov 2026; Emerald Springs theme park listed, not described). ChatGPT relay checked against record 28 (CV12: no thread). Held as written."
+  },
+  {
+   "claim": "world-activities.animal-study-binoculars",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026): binoculars from the weapon wheel, D-pad Up, hold R1/RB, 100 of 255, no hunting needed, each dog and cat breed separate. 'Story progress counts' is not on it. GTABase not requested (it refuses automated reads), recorded as blocked; nothing read contradicts the clauses resting on it. Detail trimmed."
+  },
+  {
+   "claim": "world-activities.basketball-hoops-100",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx (23 Nov 2026): 100 hoops, 49 in Vice-Dale, 90 needed, throw the ball in to count it. The Hamlet Prison hoops can be flown into; only the Washington Beach rooftop is reached by helicopter. Detail corrected. GTABase not requested (it refuses automated reads), recorded as blocked; nothing read contradicts the clauses resting on it."
+  },
+  {
+   "claim": "world-activities.brets-target-decks-15",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx (27 Nov 2026): 15 decks, all needed, about $885 to $18,250, the named rewards, Jason solo, save and reload if Bret does not text. It does not call the W-22 a pistol; detail trimmed and the pistol ask removed. GTABase (two pages) not requested, recorded as blocked."
+  },
+  {
+   "claim": "world-activities.golf-courses",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026): two full courses (Leaf Links, Mount Hailes at Waning Sands), three mini golf, at least 2 mini golf for 100%. GTABase not requested (it refuses automated reads), recorded as blocked; nothing read contradicts the clauses resting on it. Held as written."
+  },
+  {
+   "claim": "world-activities.kenton-sets-7",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (26 Nov 2026): 7 sets (shipwrecks), purple chests, 5 needed, hover shows treasures found, the first story wreck does not count, turn-ins unlock sites, Progress > Contacts > Kenton Rees. GTABase (two pages) not requested, recorded as blocked. Held as written."
+  },
+  {
+   "claim": "world-activities.meditation-18-spots",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026): 18 meditations at 10 spots, 15 needed; the first spot (early-story only) and the last count once, so eight spots count twice, and the first does not count for the trophy. 'Each spot counts twice' was sharper than the page; corrected. GTABase not requested (it refuses automated reads), recorded as blocked; nothing read contradicts the clauses resting on it."
+  },
+  {
+   "claim": "world-activities.pool-opponents-7",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026): 17 tables, 7 opponents at the seven bars named, 5 needed. GTABase not requested (it refuses automated reads), recorded as blocked; nothing read contradicts the clauses resting on it. Held as written."
+  },
+  {
+   "claim": "world-activities.race-challenges-13-golds",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026), GAMES.GG (updated 28 Nov 2026) and FinalBoss (updated 1 Dec 2026): 13 challenges, bronze, silver and gold, 10 golds for 100%. GTABase not requested (it refuses automated reads), recorded as blocked; nothing read contradicts the clauses resting on it. Held as written."
+  },
+  {
+   "claim": "world-activities.shooting-ranges-two",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026; Griffin north-west Vice City, Rodgers Ranch north-east of Port Gellhorn, 18 plus 24 golds, all needed), KeenGamer (2 Dec 2026; 42, all needed) and Insider Gaming (26 Nov 2026; six courses each, 42 for the platinum). GTABase not requested (it refuses automated reads), recorded as blocked; nothing read contradicts the clauses resting on it. Held as written."
+  },
+  {
+   "claim": "world-activities.underwater-discoveries-33",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (25 Nov 2026; 33, 29 in Mariana County, jets, ships, a submarine, an underwater hotel, all needed) and How To Video Game (24 Nov 2026; 33 on its checklist). GTABase not requested (it refuses automated reads), recorded as blocked; nothing read contradicts the clauses resting on it. Held as written; How To Video Game's empty link note filled."
+  },
+  {
+   "claim": "world-activities.map-icon-glossary",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase's icon glossary alone, not requested (it refuses automated reads) and recorded as blocked. Nothing read this run contradicts it. Held, unverified."
+  },
+  {
+   "claim": "world-activities.ghost-events-night",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Rests on GTABase's random events page, not requested and recorded as blocked; read Dexerto's haunted car page (2 Dec 2026; night roads and fog, six map spots, no stalling). Dexerto's ghost-ship guide, read for another note, puts the lighthouse on Little Hardin Island in Leonard County, so the detail's Millport is now set against it. Text held unverified."
+  },
+  {
+   "claim": "world-activities.random-event-rewards",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTABase's random events page not requested, recorded as blocked. The Laird 350 clause checked against relay record 16 (W16, 26 Nov comment: drove the wounded hunter to Ambrosia Hospital and got the rifle). Nothing read contradicts the rest. Held, partly unverified."
+  },
+  {
+   "claim": "world-activities.random-events-560",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase's random events page alone, not requested and recorded as blocked. Nothing read contradicts it. Held, unverified."
+  },
+  {
+   "claim": "world-activities.ufo-trophy-capri-ghost",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Rests on GTABase's random events page, not requested and recorded as blocked. Dexerto's UFO house page, read for another note, ties The Truth Is Out There to first alien contact at the UFO house, which is the other side of this dispute. Held as disputed."
+  },
+  {
+   "claim": "world-activities.skunk-ape-kirk",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PC Gamer's guide hub (3 Dec 2026; first sighting just north of Key Lento) and VGC's Skunk Ape walkthrough (22 Nov 2026; Kirk, three missions, effigies in Pelican Valley, can start in Chapter 1 but finishes in Chapter 2). GTABase not requested, recorded as blocked; Strangers & Freaks rests on it. 'Chapter 1 strand' was sharper than VGC; corrected."
+  },
+  {
+   "claim": "world-activities.street-races-via-dre-quan",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx (18 Nov 2026): Chapter 3, Dre'Quan's group chat, Yago's optional Join a Street Race. GTABase not requested, recorded as blocked. Held as written."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/super-mario-bros/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/npc-encounters/supernatural-and-cryptids/the-leviathan/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta6bugs.com/guides/can-you-get-a-job-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.boostbasegg.com/gta-6/guides/can-you-get-a-job-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/gta-6-boss-explains-why-classic-mini-games-from-previous-games-are-missing-3430575/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-darts-bowling/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/news/grand-theft-auto-6-darts-bowling/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://timesaver.gg/blog/gta-6-side-activities",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/christine-stephen-king/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/driscoll-tower/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/ghost-ship/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/giant-crab-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/haunted-car/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/immortal-man-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/kraken-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/merman-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/pet-sematery-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/red-hulk-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/satan-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/ufo-house-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/fishing-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/fish/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.u7buy.com/blog/gta-6-fishing-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/npc-encounters/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/npc-encounters/cults-and-weirdos/the-swamp-witch/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-map-regions-leonida",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/side-missions/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-unlock-secret-radio-stations-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-safehouses-properties",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-safehouses-list-unlock-1295219",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-ocean-beach-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-ocean-beach-mission-1294402",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/how-do-safehouses-work-in-gta-6-customization-supplies-activities-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/when-do-you-get-new-safehouse-gta-6-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ggrecon.com/articles/gta-6-no-theme-park-disney-world/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/rockstar-says-gta-6-wont-include-disney-world-or-universal-studios-3413694/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.svg.com/2321415/gta-6-map-guide-key-locations-leonida-secrets/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-all-race-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-shooting-range-locations-and-gold-medals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gold-medals-gta-6-shooting-challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://howtovideogame.com/gta-6-collectibles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-icons-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/random-events/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y4osc3/help_spawning_helping_shot_hunters_quest/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-egg-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

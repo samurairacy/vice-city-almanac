@@ -1,0 +1,582 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-14",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "meta-tech"
+  ],
+  "note": "Fact-check 7, shard 14 of the wider source audit: 55 meta-tech notes (updates and patch notes, editions, saves, performance), every cited supporting page opened once where it could be reached; GTABase not requested, as briefed; the ChatGPT link checked against relay record 28."
+ },
+ "checks": [
+  {
+   "claim": "meta-tech.saves-across-updates",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Shacknews (both copies), Game Informer and Push Square: fixes only, nothing on old saves or a new game. Player.One: Rockstar has not said whether lost progress returns; the article does not say whether missed calls arrive. 'Some PS5 players report saves that will not load since 30 November' was on no supporting page; the ChatGPT link is a mentions link, and relay record 28 (VW15) found no thread tying a save to an update beyond the CE-108255-1 loops. Moved to the detail as a pointer to the community note; two asks removed."
+  },
+  {
+   "claim": "meta-tech.updates-fixes-only",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews's launch copy: seven fixes. Shacknews and Game Informer copies of 930.087.001: every line a fix (one 'improvement' where a reboot resolves a duplicate mission). Held as written."
+  },
+  {
+   "claim": "meta-tech.updates-no-aim-changes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Push Square and Shacknews: no aim-assist or aiming-control line; long-range damage, throwing arcs in cover, throwing knives, pool and mini golf aiming, binocular and ADS graphics are listed. 'Changes' stated the notes' silence as fact; reworded to what the notes list."
+  },
+  {
+   "claim": "meta-tech.updates-no-cheat-changes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Push Square and Shacknews: no line mentions cheats. 'Cheats still work' and 'no cheat has been changed' were our inference; reworded to the notes' silence."
+  },
+  {
+   "claim": "meta-tech.updates-no-payout-changes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Push Square and Shacknews: BuckMe interest, store prices displayed wrongly, the stunt-jump reward; no payout or price change. 'Changed' was our inference from silence, and the launch update's fence-bag fix was called 'none about money'. Reworded."
+  },
+  {
+   "claim": "meta-tech.bug-activities",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's 930.087.001 notes (read): range targets, Pool and Mini Golf aiming, falling off the boat while fishing, JoySystem games, scuba oxygen. Shacknews the same. Olhar Digital lists the same except the shooting range; its link note corrected. Held."
+  },
+  {
+   "claim": "meta-tech.bug-autosave-not-working",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "patched",
+   "note": "Rockstar's launch notes and Shacknews: the game was not autosaving correctly; 930.087.001 fixed the 'unable to autosave' warning showing incorrectly. 'Silently' was on no page; cut."
+  },
+  {
+   "claim": "meta-tech.bug-black-screens-and-crashes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes: black-screen issues, a significant number of crash issues, missing or out-of-sync audio. Shacknews the same; Olhar Digital describes fewer freezes and black screens. Held."
+  },
+  {
+   "claim": "meta-tech.bug-camera-gallery-full",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "patched",
+   "note": "Rockstar's notes and Shacknews: all the phone's apps displayed as unavailable, not some; gallery shown as full in the Camera app. Corrected."
+  },
+  {
+   "claim": "meta-tech.bug-catering-truck-duplicate",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "patched",
+   "note": "Rockstar's notes: an improvement where rebooting resolves 'Fully Catered' appearing twice. Shacknews and Game Informer both name it 'Catering Truck'. Text held. The detail credited the Chapter 4 placing to GTABase, not cited here; now points to the mission's entry. Game Informer link note corrected."
+  },
+  {
+   "claim": "meta-tech.bug-chapter-2-time-of-day-and-clothes-bag",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "patched",
+   "note": "Rockstar's notes: Chapter 2 time of day not progressing, and in a separate line Jason sometimes losing the bag with Lucia's clothes, with no chapter. The sentence scoped both to Chapter 2; reworded, one ask removed."
+  },
+  {
+   "claim": "meta-tech.bug-custom-weapons-in-missions",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes and Shacknews: custom weapons could not be taken into missions; certain weapons could not be equipped or used; specific weapons could not be bought. Held."
+  },
+  {
+   "claim": "meta-tech.bug-first-person-after-phone",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes and Shacknews: stuck in first-person view after using the phone. Held."
+  },
+  {
+   "claim": "meta-tech.bug-gps-routing",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes and Shacknews: turn audio too early, incorrect destinations, no route line on the minimap. Held."
+  },
+  {
+   "claim": "meta-tech.bug-its-a-date-blip",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes, Shacknews and ConsolePulse: the blip for 'It's a Date' disappearing. Held."
+  },
+  {
+   "claim": "meta-tech.bug-missing-tourists-switch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes, Shacknews and Game Informer's copy: Chapter 3, unable to switch after 'Missing Tourists'. Held."
+  },
+  {
+   "claim": "meta-tech.bug-missions-unavailable",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "patched",
+   "note": "Rockstar's notes: the first three of 21 headline lines are progress blockers in all chapters, stuck optional missions and story missions not available. 'Were the headline fixes' and 'never became available' were sharper than the page. Reworded; the update-first advice kept as the note's tip."
+  },
+  {
+   "claim": "meta-tech.bug-reduced-vehicle-damage-setting",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes and Shacknews: unrealistic vehicle damage with 'reduced vehicle damage' on. Held."
+  },
+  {
+   "claim": "meta-tech.bug-stash-bag-after-dye-pack",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes and Shacknews: stash bags could not be picked up after holding an exploded dye pack. Held."
+  },
+  {
+   "claim": "meta-tech.bug-stuck-in-stores-and-pay-n-spray",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes and Shacknews: stuck in stores, garages and elevators; forced out of a car in a Pay 'n' Spray. Held."
+  },
+  {
+   "claim": "meta-tech.bug-stunt-jumps-and-progress-menu",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes and Shacknews: Stunt Jumps registering wrongly so the all-jumps reward did not unlock; Progress Menu entries wrong. Held."
+  },
+  {
+   "claim": "meta-tech.bug-vehicle-weight",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes: vehicles with incorrect weight. Held."
+  },
+  {
+   "claim": "meta-tech.bug-wanted-without-witnesses",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's notes and Shacknews: Wanted applied with no witnesses among several Wanted Level faults, plus incorrect police behaviour. Olhar Digital the same. Held."
+  },
+  {
+   "claim": "meta-tech.bug-weather-stuck",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Rockstar's launch notes and Shacknews: weather not changing for long periods. 930.087.001: weather progression stuck or changing very rapidly. Held."
+  },
+  {
+   "claim": "meta-tech.patch-notes-live-on-support",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Rockstar Support: two notes articles, 'Launch Updates' (one dated entry, 23 Nov) and Title Update 930.087.001. Newswire index (read 7 Dec): no patch posts. Gamer Guides credits both patches to Rockstar Support; ConsolePulse cites the Support articles. 'One article per update' was sharper than the pages; reworded, search tip extended."
+  },
+  {
+   "claim": "meta-tech.patch-timeline-two-updates",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Rockstar Support: two notes articles (23 and 30 Nov). Gamer Guides and ConsolePulse list these two; Game Informer calls 930.087.001 the second update. PS5 copies also got 01.002.000 on 13 Nov with no notes (GGRecon, MP1st, read for another note), so the count is now of updates with Rockstar notes. The detail's PCWorld clause rested on a page this note does not cite; cut."
+  },
+  {
+   "claim": "meta-tech.tu-930-character-swap-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's notes: swaps forced or blocked, dying on a swap, partner warping during play or after swaps, prompts unavailable after swaps. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-graphics-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's notes: 17 lines under Graphical and Visual Fixes, counted 7 Dec; the detail's items all on the page; no downgrade mentioned. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-notes-structure",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Recounted 7 Dec: Headline 21, Player 21, Partner 7 (one with seven sub-items), NPC 19, Police 4, Stores and Clothing 7, Gameplay 6, Graphics 17, Vehicles 9, UI 6: 117 in ten sections; no total printed. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-npc-world-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Rockstar's notes: NPCs and animals standing still; NPCs (not animals) appearing dead or alive wrongly; spawning in front; pathing; bars or clubs not enterable or empty; fish floating or vanishing. 'Wrongly dead ... animals' was not on the page; reworded, one ask removed."
+  },
+  {
+   "claim": "meta-tech.tu-930-partner-behaviour-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's notes: Partner Behavior section and its seven sub-items, as the note says. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-player-state-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's notes: warped, permanently sweaty, temporary loss of control, sunk or floating, invisible (player or partner), unable to take out the phone; collision and map-boundary headline. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-release",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's notes: 30 Nov, PS5 and Xbox Series X|S, fixes only. Shacknews dated 30 Nov; Game Informer calls it the second update; Olhar Digital calls it the biggest since launch with no new missions or content. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-traffic-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's notes: vehicles appearing suddenly or clipping, disappearing in front, wrong traffic speeds, erratic trailers and mounted machine guns, vehicle LOD pop-in. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-ui-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's notes: all mission blips removed, region UI, hot tub sit prompt, Store Menu tiles (headline). Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-wardrobe-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's notes: owned clothing disappearing from the wardrobe; temporary clothing persisting too long. Held."
+  },
+  {
+   "claim": "meta-tech.tu-930-weapon-combat-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's notes: long-range attacks without damage, invisible or floating weapons, throwing arcs in cover, throwing knives, unarmed paired takedowns; detail items also on the page. Held."
+  },
+  {
+   "claim": "meta-tech.xbox-resume-frame-rate-bug",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "patched",
+   "note": "Rockstar's notes, Shacknews and Game Informer: wrong frame rate on Xbox Series X and S after resuming. Dexerto's headline names Quick Resume; its notes line does not. 'A full restart is the usual remedy' was on no page; cut."
+  },
+  {
+   "claim": "meta-tech.launch-bonus-cutoff",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Rockstar's platforms page: digital pre-orders and purchases before 20 Nov get the pack and a GTA+ month; physical pre-orders list the pack only. Launch post (19 Nov): last day for the pack and the free GTA+ month. The text said the pack came only with digital purchases, against its own second half; reworded."
+  },
+  {
+   "claim": "meta-tech.ultimate-edition-contents",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Gematsu (24 Jun) and Rockstar's platforms page: the same 16 items; the detail's descriptions are on Gematsu. Held."
+  },
+  {
+   "claim": "meta-tech.ultimate-edition-digital-only",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's platforms page: no physical Ultimate Edition; Standard owners buy the Upgrade on the PlayStation or Microsoft store after redeeming their code. Held."
+  },
+  {
+   "claim": "meta-tech.ultimate-items-by-chapter",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar's platforms page: bonuses threaded through the story, with new items behind each chapter. Held."
+  },
+  {
+   "claim": "meta-tech.launch-update-version-number",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "NiaDB: 01.002.002 on PS5 and Xbox for 23 Nov, marked as reported; Rockstar's notes print no console version. Rockstar's launch page (read): no version. Digital Trends only embeds a thread title setting launch against 1.002.002; its link note corrected. esports.gg refused (403). Push Square (read for another note) lists 01.002.002 on 23 Nov; linked. Held."
+  },
+  {
+   "claim": "meta-tech.move-save-to-another-ps5",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PlayStation Support: upload saved data to cloud storage and download it on another console signed in to the account. The Droid Guy (posted 21 Nov, updated 26 Nov): the same steps, upload by hand before switching, and Data Transfer under Settings > System > System Software. Held."
+  },
+  {
+   "claim": "meta-tech.no-cross-save",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "The Droid Guy: no confirmation that saves cross PlayStation and Xbox, no Rockstar word either way. GIGA (13 Nov): no official confirmation; Rockstar has not commented on either feature. Held."
+  },
+  {
+   "claim": "meta-tech.xbox-cloud-saves-automatic",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "The Droid Guy, citing Microsoft's support page: saves go to the cloud automatically while connected, no subscription; check the sync finished before leaving the first console. Held."
+  },
+  {
+   "claim": "meta-tech.fell-through-map-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "The Droid Guy (updated 2 Dec): reload the last save, then close and relaunch fully; save before tight or fenced spots; do not reset the console unless saves are backed up; no Rockstar fix found. Game Informer's copy (mentions): vehicles falling through the ground, stuck in stores, garages and lifts. Held."
+  },
+  {
+   "claim": "meta-tech.series-x-steadier-than-ps5",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "TweakTown, the one supporting page, refused (403); not retried. The clause stays: GTA BOOM (read for another note) gives the other side already named in the detail, Series X dipping a touch below base PS5 in the heaviest shootouts. No first_seen; set to TweakTown's 25 Nov. Pre-load Newswire post (mentions) not requested."
+  },
+  {
+   "claim": "meta-tech.newswire-for-announcements",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Gamer Guides' timeline: trailers, release dates and delays, the pre-order date, the launch and the album credited to the Newswire; patches to Rockstar Support. Newswire index (read 7 Dec): launch, album, store, pre-load, festival, trailer, score and radio posts; no patch notes. Held. No first_seen, and neither source has a publication date; left unset."
+  },
+  {
+   "claim": "meta-tech.no-update-since-30-nov",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "ConsolePulse (30 Nov): 930.087.001 latest. Gamer Guides (updated 1 Dec): last patch entry 30 Nov. Neither reaches 6 Dec, so the text now gives what the trackers show and when. NoobFeed (mentions) not requested."
+  },
+  {
+   "claim": "meta-tech.gta-plus-month-auto-renews",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Gematsu: digital pre-orders of any edition on PlayStation Store or Microsoft Store, one redemption per account, renews monthly at the regular price unless cancelled; perks listed are GTA Online ones and the Games Library. Rockstar's GTA+ page (mentions, read): story perks (Elegy and Crosstown garage, 10% on vehicle sales, transit perks, 10% at some shops). Held."
+  },
+  {
+   "claim": "meta-tech.prelaunch-update-01-002-000",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "GGRecon (14 Nov): version 1.002 on PS5 from 13 Nov, about 1.07 GB, in two stages, no notes. MP1st (13 Nov): 1.002.000, about 1 GB, half of users first, no changelog. 'Players who pre-loaded got it before launch night' is on neither page; cut."
+  },
+  {
+   "claim": "meta-tech.cloud-saves-storage",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTABase, the one cited page, not requested (blocked); the clause stays. Rockstar's platforms page (read for other notes): Xbox Cloud Gaming on Series X|S and Xbox One uses Series S graphics settings. Linked; first_seen set to 18 Nov."
+  },
+  {
+   "claim": "meta-tech.online-leak-feb-2027",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GTABase, the one cited page, not requested (blocked). Nothing read contradicts it; held as written."
+  },
+  {
+   "claim": "meta-tech.ps5-performance",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "GTA BOOM: 1440p spatial upscale to 4K, ray-traced GI and reflections, high-20s dips in heavy traversal and combat. Dexerto (Digital Foundry): 1440p, RT lighting and reflections, occasional very minor drops. 'Driving' for traversal was sharper than the page; reworded."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/VI/gta-plus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151462/gta-6-launch-update-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://olhardigital.com.br/2026/11/30/games-e-consoles/gta-6-atualizacao-1-003-correcoes-patch-notes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.player.one/gta-6s-first-post-launch-update-fixes-broken-story-phone-calls-autosaves-just-four-days-after-164566",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://consolepulse.com/multiplatform/gta/guides/gta-6-patch-notes-tracker",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamerguides.com/grand-theft-auto-vi/timeline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://digitaltrends.com/gaming/rockstar-rolls-out-117-fixes-for-gta-6-ends-up-downgrading-visuals-on-gaming-consoles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/update-patch-notes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-cloud-saves-transfer-another-console-1293245",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-stuck-fell-through-map-1293000",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.giga.de/games/gta-6-crossplay-cross-save-kommt-die-funktion-fuer-ps5-und-xbox--01M5Z0W2ZNS2V4JE4ARDQZV9CE",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gematsu.com/2026/06/grand-theft-auto-vi-pricing-ultimate-edition-and-pre-order-bonuses-announced",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ggrecon.com/articles/gta-6-update-1-002-before-launch/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://mp1st.com/news/gta-6-receives-update-1-002-it-looks-like-rockstar-might-rolling-out-patches-waves",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/gta-6s-ps5-pro-upgrade-is-bigger-than-you-might-expect-3429387",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/digital-foundry-finds-that-gta-6-indeed-runs-best-on-ps5-pro-b72f",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://esports.gg/guides/grand-theft-auto-6/gta-6-patch-notes-now-live-update-01-002-002-fixes-weather-crashes-and-more/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://tweaktown.com/news/114880/gta-6-runs-better-on-xbox-series-x-than-ps5-despite-sony-declaring-it-plays-best-on-ps5",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-play-gta-6-on-pc-or-phone-with-xbox-remote-play",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/some-information-regarding-gta-6-online-has-recently-leaked",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  }
+ ]
+}

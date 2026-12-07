@@ -1,0 +1,847 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-02",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 02 of fact-check 7",
+  "domains": [
+   "arsenal"
+  ],
+  "note": "Source audit, wider pass, shard 02: 55 arsenal notes (unique-weapon spots, gun stores, Dexerto ranks and stats, combat and loadout mechanics, armour and attachments), every cited page re-read where it would open; relayed sources against relay records 16 and 28. AlcastHQ refused (403); GTABase not requested."
+ },
+ "checks": [
+  {
+   "claim": "arsenal.unique-variant-count-127",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "PC Gamer (read in a tab of the browser pane; WebFetch got no article text): 127 variants, tracked under Menu > Progress > Weapons > Variants. detonated (read): 127 plus Ultimate Edition extras. Relay record 16, W6: counters out of 130; holds. PC Gamer link note written."
+  },
+  {
+   "claim": "arsenal.masks-where-sold",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GAMES.GG (read, updated 29 Nov): Big Shots shows six masks; thrift and high-end clothing stores sell them; Stock 305 is Ultimate Edition only. The page carries an 'agent' block telling AI tools to use its search API; not acted on."
+  },
+  {
+   "claim": "arsenal.ground-pickup-fails",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GamesFuze (read): no carrying the whole arsenal; extra guns in the trunk, Manage Weapons at the locker. Game Informer (read): the 930.087.001 notes fix being unable to equip or use certain weapons; no pickup fix. Relay record 28, VW13: no thread for firearms. The Game Informer page carries a metadata block for AI agents; not acted on."
+  },
+  {
+   "claim": "arsenal.brians-1922-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in text. space4games (read): back room of Brian's garage in Hamlet, after the main story. Output Lag (read): the same spot, hedged ('should turn up'). KeenGamer (read, 2 Dec): back office of McClane Garage, eastern Hamlet near Big Shots, after the story or Chapter 5. PowerPyx garages (read, 18 Nov): inside from Chapter 2. AlcastHQ and detonated were named in the detail but are not cited; cut. Link notes rewritten."
+  },
+  {
+   "claim": "arsenal.cursed-knife-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in detail, and too close. Dexerto (read): sunken boat off the island's eastern point, logbook, dive at 1:30 AM; no stats. VGC (read): from 10 PM, ghosts, journal by the fireplace, boat with scuba gear due east, fog and engine cut-out, metal detector in the dark. VICE (read): 10 PM to 4 AM, wreck east of St. Lucia Lighthouse on Little Hardin Island. Gfinity (read): midnight onwards, metal detector. Output Lag (read): wreck on the seabed east of the lighthouse; the text had followed its sentence. AlcastHQ is not cited here; cut. VICE's page carries a block addressed to AI tools; not acted on."
+  },
+  {
+   "claim": "arsenal.gun-nut-sms-01-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in detail, and too close. Output Lag (read): gun case on the kitchen counter of a collector's beach house in south-east Key Lento, owner armed; the text repeated it. detonated (read): near The Wonder Whale, armed man. gta6playertools (read): gun nut's beach house near the Wonder Whale store. NiaDB (read): open case on a kitchen counter, no place; its page asks AI tools for credit. AlcastHQ not cited here; cut."
+  },
+  {
+   "claim": "arsenal.missable-unique-variants",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in text. Output Lag (read, updated 5 Dec): Donnie's .38 and Monty's 1922 'Yes', Pete's KZ-59 'Should be', DWNPLY's K17 among the two easiest to miss (no confirmed spot), Hunter's Laird 'Random encounter', CPD Moreland 850 unplaced; no mission replay; Raul's CQB 556 handed over. Relay record 16: W8 (K17 lost by two collectors), W16 (hunter event found again in Chapter 2), W10 (promotional post only). AlcastHQ refused (403); its missable marks stay as earlier read."
+  },
+  {
+   "claim": "arsenal.mister-mangrove-laird-350-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in detail, and too close. Output Lag (read): Kirk gives it to Lucia at the start of Help Kirk Find Mr. Mangrove, Chapter 2; the text followed it. detonated (read): on his helicopter, Lucia, Chapter 2, night, near Cottonmouth Lake. space4games (read): Kirk hands it over as the search starts. AlcastHQ not cited here; cut."
+  },
+  {
+   "claim": "arsenal.ammunation-24-stores",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx (read, 18 Nov): 24 stores, 6 Expanded, 15 Standard, 2 Hunting, 1 Limited. gta.wiki (read): the same 24 names, tiers TBA. FinalBoss (read): 24 by county."
+  },
+  {
+   "claim": "arsenal.expanded-stores",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx and FinalBoss (read): the same six Expanded stores."
+  },
+  {
+   "claim": "arsenal.first-store-chucks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx's store list (read): Chuck's is the only Limited store. FinalBoss (read): Jason goes to Chuck's in Gear Up. PowerPyx's parachute page (read): the first gun store in Key Lento you visit in the story. PowerPyx's Gear Up page (read): Chapter 1, the gun store near Jason's house in Key Lento, unnamed; link note written."
+  },
+  {
+   "claim": "arsenal.store-map-filters",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx (read): Everyday, Premium, Hunting and Pawn; a shirt icon for clothes, a fish icon for rods."
+  },
+  {
+   "claim": "arsenal.convict-kalinga-50-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in detail, and too close. gta6playertools (read, 2 Dec): end of a flooded mine tunnel through a shack north of the prison, Port Gellhorn; the text repeated it. space4games (read): a collapsed tunnel near the prison. Output Lag and detonated (read) list it unplaced; they were named but not cited, and are now linked as mentions. AlcastHQ not cited; cut."
+  },
+  {
+   "claim": "arsenal.donnies-knife-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in detail. space4games (read): farm in Big Pine. Output Lag (read): no confirmed spot. The 129 list and the '130th' reading rested on AlcastHQ, not cited; cut with two asks. Relay record 16, W9: by the pig pen after the Chapter 1 mission; holds."
+  },
+  {
+   "claim": "arsenal.ammo-types",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto's pry-bar page (read): the wiki's Equipment menu lists nine ammo types matching the note. The link note said 'Equipment menu', which could read as the game's; reworded."
+  },
+  {
+   "claim": "arsenal.cockroach-stash-tequesta",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read, 21 Nov): unlocked storage unit in a Tequesta apartment complex opposite the Vice Seven Condominiums Gym, behind toilet paper: GLR40, Kalinga .50 ('Kolinga'), Cockroach Xtreme 556, armour, and a safe with a $3,000 card; no fight. Dexerto (read): one-car garage in the Sunrise Motel courtyard, behind toilet paper. detonated (read) places the GLR40 at the same spot as the rifle; its link note is corrected. Output Lag and gta6playertools (read): the rifle only. AlcastHQ refused (403). The stash's other items rest on Insider Gaming alone."
+  },
+  {
+   "claim": "arsenal.duke-556-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): $1,450, sold at Big Shots and Chuck's Tackle & Shot; carbine rifle; 30 rounds, 5.56x45mm, full auto; 5/6/5.8/6.2; 41st of 136. GTABase not requested (blocked): its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.duke-mustang-357-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $1,800, magnum revolver, sold at Big Shots and locked until other guns are bought there; 6 rounds, .357 Magnum, semi-auto; 5.7/4.5/8/5.5; 33rd of 136. It does not mention Chuck's at all, so 'Chuck's does not stock it' was our reading; reworded. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.class-best-standard",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Dexerto pages (read): overall ranks Kalinga .50 28, Akulus 23, VF5 75, AZ1200 79, VF-G1 36 hold; class ranks differ (VF5 1st of 21 SMGs, Kalinga 2nd of 25 pistols, AZ1200 3rd of 28 shotguns, VF-G1 4th of 21 assault rifles). No page names a best standard gun: the grouping is ours and now says so. M306 TMR (13th; Dexerto's page, read, also carries text addressed to AI agents, not acted on) and FF-SR (3rd) were on no cited page; both linked. Morgan 22nd holds."
+  },
+  {
+   "claim": "arsenal.uniques-quality-varies",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read): Cruel Huntsman's SM-69 4th of 136, Conspiracist Type 9 118th."
+  },
+  {
+   "claim": "arsenal.fairview-ff-sr-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $2,950 at Big Shots; combat sniper rifle; 10 rounds, .338 Magnum, bolt action; 8/8.3/2.9/8.4; 3rd of 136. It does not mention Chuck's, so 'Chuck's does not stock it' was our reading; reworded. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.ff-sr-best-base",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Dexerto (read): 3rd of 136, sold at Big Shots for $2,950; it does not call it the best gun to buy, and the two above it are on no page read. 'Highest of any gun you can buy' cut."
+  },
+  {
+   "claim": "arsenal.fortune-son-laird-350-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): $950 at Big Shots and Chuck's Tackle & Shot; sporting sniper rifle; 5 rounds, 6.5mm, bolt action; 6.5/8.8/3.6/8.4; 7th of 136. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.laird-350-value",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Dexerto (read): Laird 350 $950, 7th of 136; FF-50 $3,975, 7th of 136. Neither page calls the Laird the cheapest sniper or a best buy; the value call is now ours, and the price comparison uses the SM-69 ($1,850) and FF-SR ($2,950) pages, read and linked."
+  },
+  {
+   "claim": "arsenal.kingfishers-laird-rank",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read): 6th of 136; 1st of 14 in Best Handling Sniper Rifles."
+  },
+  {
+   "claim": "arsenal.top-ranked-free-uniques",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail. Dexerto (read): Cruel Huntsman's SM-69 4th, Kingfishers Laird 350 6th, Swamp Bait Akulus 23rd of 136; each found in the world or looted, none priced. The Killtelligence SM-69's 11th is on no cited page; cut."
+  },
+  {
+   "claim": "arsenal.stat-figures-dexerto",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Dexerto pages (read): FF-SR 8/8.3/2.9/8.4, Shrewsbury SM-69 6.8/8.4/3.1/8.4, Laird 350 6.5/8.8/3.6/8.4, FF-50 8.5/7.8/2.5/8.5, ES18 4.2/4.6/7.7/4.8, K17 MCD 4/3.2/7.7/4.2, VF5C 4.2/4/7.9/4, Hind 5.4/3.5/7.1/4.5: all as written. The GTABase side was not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.hawk-little-mediator-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): $900 at Big Shots and Chuck's; tactical rifle; 17 rounds, 9mm, semi-auto; 4.8/7.8/5.6/7; 19th of 136; the ten attachment slots as listed. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.ch2-guns-missing-from-wheel",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Overreach in text. dtgre (read today; earlier snippet only; 25 Nov, updated 26 Nov): many guns missing from the wheel; owned guns 'should generally' be at the Gellhorn Outfitters locker under Manage Weapons; guns in an owned vehicle listed as a possible problem, with advice to check the trunk; guns taken from enemies 'may' disappear. Hedges restored; first_seen set to 25 Nov. Left a lead: tier 4 read would allow anecdotal (for the overseer)."
+  },
+  {
+   "claim": "arsenal.selling-weapons",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GameLeap (read): nothing bought is lost, back from a locker or your vehicle; no selling. GamesFuze (read): bought guns permanent, pickups lost when dropped, wasted or busted; no selling. Relay record 28, VW12: no thread found."
+  },
+  {
+   "claim": "arsenal.morgan-ultimate-edition",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read, 22 Nov): Ultimate Edition, his and hers; 6 rounds, .44 Magnum; 22nd of 136, 1st of 13 revolvers; no seller listed. GamesRadar+ (read in a tab of the browser pane; WebFetch got no article text): lists it as an Ultimate Edition unlock. Neither says it is not sold in stores; reworded. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.focus-drain-combat-only",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone, not requested (blocked). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "arsenal.focus-refill-profile",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTA Boss combat guide (read): non-lethal incapacitations refill Focus for Professional or Hardened, headshots for Violent or Psycho. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.focus-vehicles-police",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTA Boss (read): weak points in yellow, fuel tank or engine (battery on electric cars), police in blue; strong rifle or shotgun breaks one in one or two shots. Tyres and the minimap clause rest on GTABase (not requested, blocked); nothing read contradicts them."
+  },
+  {
+   "claim": "arsenal.aim-controls",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTA Boss (read): aim L2/LT, shoot R2/RT, R3 zoom while aiming, D-pad Left swaps shoulder. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.cop-killing-escalates",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone, not requested (blocked). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "arsenal.cover-controls",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTA Boss (read): R1/RB takes cover; it does not give the corner or pop-out inputs, which rest on GTABase (not requested, blocked). Nothing read contradicts them."
+  },
+  {
+   "claim": "arsenal.melee-block-counter",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone, not requested (blocked). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "arsenal.quick-swap",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone, not requested (blocked). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "arsenal.stealth-crouch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone, not requested (blocked). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "arsenal.compare-ground-weapon",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone, not requested (blocked). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "arsenal.field-attachments",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read, 18 Nov): suppressors and flashlights can be removed in the world, other parts only at Ammu-Nation. Fitting them anywhere rests on GTABase (not requested, blocked); nothing read contradicts it. Link note written."
+  },
+  {
+   "claim": "arsenal.loadout-open",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): hold L1/LB, R1/RB for the item wheel; armour and parachute. Masks and headphones rest on GTABase (not requested, blocked)."
+  },
+  {
+   "claim": "arsenal.owned-shared-protagonists",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read): both can use a bought gun; modifications and equipping are per character. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.owned-weapons-recoverable",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read): a dropped or lost owned gun comes back from an owned car's trunk or a weapon locker. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.personal-trunk-outfits",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull (read, 5 Dec): up to five outfits in a personal vehicle's trunk, added through the wardrobe. Gamer Tweak (read): five, personal vehicle only. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.swap-needs-locker-or-trunk",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "was": "confirmed",
+   "note": "Blocked. Insider Gaming and PowerPyx (read) say owned guns can be taken back from a locker or trunk, not that either is needed to change what you carry; both links moved to mentions. The clause rests on GTABase alone (not requested, blocked), one tier 2 page: confirmed lowered to reported."
+  },
+  {
+   "claim": "arsenal.unowned-weapons-temporary",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read): unowned guns cannot be owned or modified, the trunk holds them only for a while. GamesFuze (read; now linked): unowned pickups are lost when dropped, wasted or busted. 'Cannot recover' rests on GTABase (not requested, blocked)."
+  },
+  {
+   "claim": "arsenal.armor-from-emergency-vehicles",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTA Boss (read): police cars, police pickups and ambulances can be searched for body armour among other things. Beebom (read): a police cruiser's trunk."
+  },
+  {
+   "claim": "arsenal.ammo-pack",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read): $950, refills all standard ammo types, sold at Big Shots and Chuck's. GTA Boss (read): $950, refills all standard types, stored in the vehicle with a count out of 3."
+  },
+  {
+   "claim": "arsenal.armor-carry-multiple",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GTA Boss (read): the slot holds more than one piece, count such as 1 / 2. Beebom (read, 20 Nov; now linked): with two or more bought, a spare replaces a damaged one from the wheel; first_seen moved to 20 Nov. The evidence would allow reported; not raised."
+  },
+  {
+   "claim": "arsenal.armor-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): $250 at Big Shots and Chuck's Tackle & Shot. GTA Boss (read): $250. Beebom (read): from $250 by design and colour, at any Ammu-Nation."
+  },
+  {
+   "claim": "arsenal.attachment-categories-vary",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in text. GTA Boss (read, 23 Nov): 12 categories for the Duke 556, 9 for the Mediator. Dexerto's Mediator page (read) lists 10 slots; now linked as a mention and the counts credited to GTA Boss."
+  },
+  {
+   "claim": "arsenal.attachment-types",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read): grips, magazines, optics, muzzle attachments and tactical attachments among others. GTA Boss (read): a list of 12 categories that includes barrels, stocks and triggers. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.buckme-only-items",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in text. GTA Boss (read): bundles, shop-exclusive variants, the Explosives Pack and many regular guns take BuckMe only. 'Variants' sharpened to the page's shop-exclusive variants."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-weapons/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://detonated.com/gta-6-weapon-variant-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4487s/unique_weapon_variants_found_count_not_increasing/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-get-a-mask-in-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamesfuze.com/guides/gta-6-weapons-system-explained-buy-keep-customize/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/melee-weapons/cursed-knife/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-cursed-knife-ghost-ship-easter-egg-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-cursed-knife-ghost-ship-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-how-to-find-the-ghost-ship-unlock-the-cursed-knife",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta6playertools.com/locations/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y93e67/i_have_116130_variants_but_missed_one_in_a/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y4osc3/help_spawning_helping_shot_hunters_quest/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAGameIntel/comments/1yb0c58/some_of_gta_6s_unique_weapons_are_missable_here/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Weapon_shops_in_gta_6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-ammu-nation-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=370481",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y627mr/donnies_cap_and_knife/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/pry-bar/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/best-secret-loot-location-early-game-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/cockroach-xtreme-556/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/duke-556/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/service-carbine",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/duke-mustang-357/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/mustang-357-revolver",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/fairview-kalinga-50/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/scorpio-akulus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/vom-feuer-vf5/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/girardi-az1200/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/vom-feuer-vf-g1/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/cruel-huntsmans-sm-69/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/conspiracist-type-9/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/fairview-ff-sr/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/ff-sr",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/fortune-son-laird-350/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/bolt-action-sniper",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/fairview-ff-50/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/kingfishers-laird-350/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/swamp-bait-akulus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/girardi-es18/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/klose-k17-mcd/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/vom-feuer-vf5c/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/kozlov-hind/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/shrewsbury-sm-69/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/tactical-rifles/hawk-little-mediator/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/mediator",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dtgre.com/2026/11/gta-6-chapter-2-lost-weapons-money-recovery.html",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-weapons-guide-unique-variants-ammu-nation-best-picks",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/hawk-little-morgan/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-weapons/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/morgan-revolver",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-focus-ability-explained-how-it-works-what-it-does",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-combat",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-combat-stealth-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-weapons-loadout-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-full-weapons-guide-types-and-how-to-buy/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/us-en/gta-6-character-customisation-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamertweak.com/how-to-store-outfits-in-gta-6-car/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=379995",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-body-armor/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/ammo-pack/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/equipment/body-armor/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/tactical-rifles/hillinger-m306-tmr/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

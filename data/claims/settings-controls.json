@@ -2,7 +2,7 @@
   {
     "id": "settings-controls.settings-tabs",
     "text": "Settings are split into Control Scheme, Controller, Gameplay, Display, UI, Camera, Audio and Account tabs, with Restore Default and Restore All at the bottom.",
-    "detail": "Both sources are tier 4; tab names are consistent with the menu paths in Beebom, GTABase and Red Bull.",
+    "detail": "Player.One reports the list from Rockstar's support guide, so those two are one source; the playday dump uses the same names. Rockstar's page did not answer on 7 Dec 2026; the tabs and buttons rest on the earlier reading in its link note.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -244,7 +244,7 @@
   {
     "id": "settings-controls.reduced-vehicle-damage-bug-fixed",
     "text": "Title Update 930.087.001 fixed cars taking unrealistic damage while Reduced Vehicle Damage was enabled.",
-    "detail": "Patched on 30 Nov 2026 (PS5 01.003.000, Xbox 1.0.3.0 per secondary reports). Before the patch the toggle could misbehave.",
+    "detail": "Patched on 30 Nov 2026: Push Square lists the fix under PS5 update 01.003.000; no cited page gives the Xbox number. Before the patch, cars could take unrealistic damage with the setting on.",
     "kind": "bug",
     "status": "patched",
     "spoiler": 0,
@@ -287,6 +287,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Headline: unrealistic damage with 'reduced vehicle damage'. The page prints no console version numbers."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "note": "PS5 update 01.003.000, 30 Nov: the Reduced Vehicle Damage fix."
       }
     ],
     "first_seen": "2026-11-30",
@@ -366,7 +372,7 @@
   },
   {
     "id": "settings-controls.other-assists-trophies-unverified",
-    "text": "Simplified Mini Games, Auto Drive (Unrestricted) and Lock-On targeting also leave trophies enabled.",
+    "text": "Whether Simplified Mini Games, Auto Drive (Unrestricted) and Lock-On targeting keep trophies on is untested: ChatGPT's summary names only two other assists, and r/GTA6 commenters speak of accessibility settings in general.",
     "detail": "No source confirms each toggle individually. Worth a hands-on check: enable one, earn a trophy.",
     "kind": "fact",
     "status": "lead",
@@ -410,19 +416,19 @@
         "url": "https://chatgpt.com/",
         "stance": "supports",
         "access": "relay",
-        "note": "The first research summary says assists do not disable trophies."
+        "note": "The first research summary says Accessible Combat and Reduced Vehicle Damage keep trophies; it does not name these three."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "settings-controls.cheats-block-trophies",
-    "text": "Cheats, unlike the accessibility toggles, switch off trophies and achievements for the session; keep a clean save before experimenting.",
-    "detail": "Sources disagree on saving: Kotaku says cheats block saving, Beebom says you can still save. Cheat specifics belong to the cheats domain.",
+    "text": "Cheats switch off trophies and achievements, which the accessibility toggles do not; Beebom expects the block to last only for the session, judging by GTA V and RDR2. Keep a clean save before experimenting.",
+    "detail": "Kotaku contrasts the accessibility options with cheats, which by implication also stop saving; Beebom says you can still save. Cheat specifics belong to the cheats domain.",
     "kind": "warning",
     "status": "reported",
     "spoiler": 0,
@@ -468,7 +474,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -587,8 +593,8 @@
   },
   {
     "id": "settings-controls.simplified-mini-games-tools-lead",
-    "text": "Simplified Mini Games also covers the Slim Jim, Snap Gun, safe cracking and pool minigames.",
-    "detail": "Only the gym, hotwiring and basketball are named by read sources.",
+    "text": "ChatGPT's first summary lists the Slim Jim, Snap Gun, safe cracking and pool among the minigames that Simplified Mini Games covers; no read source names them.",
+    "detail": "Only the gym, hotwiring and basketball are named by read sources. In one relayed thread a player got the longer Cartel Heist vault timer only with the setting off, which suggests it reaches that minigame.",
     "kind": "mechanic",
     "status": "lead",
     "spoiler": 0,
@@ -630,7 +636,7 @@
       }
     ],
     "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -1014,7 +1020,7 @@
   },
   {
     "id": "settings-controls.default-run-on-l3",
-    "text": "In the Default scheme you run by clicking the left stick (L3), not by holding Cross/A as in GTA V.",
+    "text": "In the Default scheme you run by clicking the left stick (L3); Cross (A), the run button of GTA V's layout, no longer runs unless you switch to Classic.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -1067,7 +1073,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -1123,7 +1129,7 @@
         "url": "https://beebom.com/gta-6-best-controller-settings/",
         "stance": "supports",
         "access": "read",
-        "note": "Classic moves run back to X/A."
+        "note": "Classic: run to X/A, jump to Square/X, crouch to L3/LS, melee to Circle/B; like GTA 5."
       }
     ],
     "first_seen": "2026-11-20",
@@ -1134,7 +1140,7 @@
   },
   {
     "id": "settings-controls.sensitivity-defaults-7",
-    "text": "All six sensitivity and acceleration sliders start at 7 on a 0 to 14 scale.",
+    "text": "All six sensitivity and acceleration sliders start at 7; GTA BOOM puts the look and aim sliders on a 0 to 14 scale.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -1196,7 +1202,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1204,7 +1210,7 @@
   {
     "id": "settings-controls.aim-response-curves-four",
     "text": "Aim Response Curve has four options: Standard (default), Linear, Precision and Aggressive.",
-    "detail": "Precision is slow on small pushes and fast at full tilt; Aggressive is fast even on tiny pushes; Linear is 1:1 (GTA BOOM).",
+    "detail": "Precision is slow on small pushes and fast at full tilt; Aggressive is fast even on tiny pushes; Linear is 1:1 (GTA BOOM). Beebom's controller guide lists only three, without Aggressive.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -1256,10 +1262,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Default is standard."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Lists three options, Standard, Linear and Precision; Standard is the default."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1546,7 +1558,7 @@
   {
     "id": "settings-controls.aircraft-inversion-default-on",
     "text": "Aircraft Movement inversion ships switched On, independently of camera inversion, so planes may pitch the opposite way to what you expect.",
-    "detail": "Dexerto recommends On (flight-stick style). It is a preference: switch it Off if you want stick-up to mean nose-up.",
+    "detail": "Dexerto's table leaves it On, with no reason given. It is a preference: switch it Off if you want stick-up to mean nose-up.",
     "kind": "warning",
     "status": "reported",
     "spoiler": 0,
@@ -1589,7 +1601,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1651,7 +1663,7 @@
   },
   {
     "id": "settings-controls.targeting-modes",
-    "text": "Targeting offers Lock-On (snaps to the nearest target), Partial (default, soft slowdown near targets) and Free Aim (no pull).",
+    "text": "Targeting offers Lock-On (jumps to the closest target), Partial (the default: a gentle drag on the reticle around targets) and Free Aim (fully manual).",
     "detail": null,
     "kind": "mechanic",
     "status": "confirmed",
@@ -1711,14 +1723,14 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
   },
   {
     "id": "settings-controls.targeting-lock-on-for-beginners",
-    "text": "Players who struggle in gunfights can switch Targeting to Lock-On, a lighter fix than Accessible Combat that leaves enemy health untouched.",
+    "text": "If gunfights are a struggle, set Targeting to Lock-On, which Beebom and GTA BOOM suggest for casual play. The Almanac's reading: unlike Accessible Combat, it eases aiming and leaves enemy health alone.",
     "detail": null,
     "kind": "recommendation",
     "status": "reported",
@@ -1771,15 +1783,15 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "settings-controls.responsiveness-raise-acceleration",
-    "text": "The usual fix for heavy-feeling aim is to raise Look and Aim Acceleration well above 7, switch to Linear and lower both deadzones.",
-    "detail": "GTABase argues the Standard curve is what feels sluggish. A slow ramp is magnified by the 30fps cap.",
+    "text": "For aim that feels heavy, GTABase and GTA BOOM suggest raising Look and Aim Acceleration above the default 7 (GTA BOOM says 10 to 14), choosing the Linear curve and lowering both deadzones.",
+    "detail": "GTABase, which we could not read on 7 Dec, is recorded as arguing that the Standard curve is what feels sluggish. GTA BOOM calls Standard a safe default, blames acceleration and deadzones, and says a slow build-up reads as sluggish at 30 fps.\nNot every guide agrees: Beebom keeps acceleration near the default (Look 6 to 7, Aim 5 to 6).",
     "kind": "recommendation",
     "status": "reported",
     "spoiler": 0,
@@ -1821,11 +1833,17 @@
         "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
         "stance": "supports",
         "access": "read",
-        "note": "Acceleration 10-14, deadzones 1-2, Linear pairs with high acceleration."
+        "note": "Acceleration 10 to 14 (default about 7), deadzones 1 to 2, Linear with high acceleration; Standard a safe default."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Recommends Look acceleration 6 to 7 and Aim 5 to 6, near the default; deadzones 2 to 3; Linear or Precision."
       }
     ],
     "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -1968,7 +1986,7 @@
   },
   {
     "id": "settings-controls.reddit-responsive-preset",
-    "text": "A widely shared r/GTA6 preset uses look 12, aim 14, acceleration 14, left deadzone 2, right deadzone 0-1 and the Precision curve.",
+    "text": "ChatGPT's first summary credits an r/GTA6 thread (20 Nov) with a preset of look 12, aim 14, acceleration 14, left deadzone 2, right deadzone 0 to 1 and the Precision curve; the thread has not been relayed or read.",
     "detail": "Values sit inside the 0-14 slider range confirmed by GTA BOOM and playday, and match GTA BOOM's 10-14 acceleration advice. Needs a direct read of the thread.",
     "kind": "recommendation",
     "status": "lead",
@@ -2009,7 +2027,7 @@
         "url": "https://www.reddit.com/r/GTA6/comments/1y1do7i/everything_i_did_to_make_gta_6_more_responsive_on/",
         "stance": "supports",
         "access": "relay",
-        "note": "Thread as described by ChatGPT; not opened."
+        "note": "Named in ChatGPT's first summary (20 Nov); no relay record covers it."
       },
       {
         "url": "https://chatgpt.com/",
@@ -2019,14 +2037,14 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "settings-controls.right-deadzone-zero-recentring-lead",
-    "text": "A right-stick deadzone of 0 can stop the vehicle camera from recentring behind the car while driving.",
+    "text": "ChatGPT's first summary, citing an r/GTA6 preset thread, warns that a right-stick deadzone of 0 can stop the car camera recentring while driving; no read source says so.",
     "detail": "Plausible (any stick noise counts as manual camera input) but no read source says it. If confirmed, the advice is right deadzone 1.",
     "kind": "bug",
     "status": "lead",
@@ -2231,8 +2249,8 @@
   },
   {
     "id": "settings-controls.speed-limiter-default-on",
-    "text": "The Adaptive Speed Limiter ships switched on, which some players mistake for the car being stuck slow under light throttle.",
-    "detail": "A search result titled 'Car stuck at 20 mph on PS5? Adaptive Speed Limiter fix' (dtgre.com) suggests this confusion is common; not opened.",
+    "text": "The Adaptive Speed Limiter is on by default and adds a soft stop partway down R2; Beebom keeps it for cruising and turns it off for races, and Dexerto turns it off.",
+    "detail": "A search result titled 'Car stuck at 20 mph on PS5? Adaptive Speed Limiter fix' (dtgre.com) suggests players take it for the car being stuck slow; that page was not opened, and no page read says so.",
     "kind": "warning",
     "status": "reported",
     "spoiler": 0,
@@ -2278,14 +2296,14 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "settings-controls.adaptive-triggers-off-competitive",
-    "text": "Beebom and Dexerto both switch Adaptive Triggers Resistance and Vibration off for crisper shooting and less finger fatigue.",
+    "text": "Beebom and Dexerto both set Adaptive Triggers Resistance and Vibration to Off. Beebom's reason is snappier triggers and less finger strain in fights and races; it keeps them on for story play.",
     "detail": null,
     "kind": "recommendation",
     "status": "reported",
@@ -2331,7 +2349,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2398,8 +2416,8 @@
   },
   {
     "id": "settings-controls.thirty-fps-all-consoles",
-    "text": "GTA VI targets 30fps on every console, PS5 Pro included, and there is no Performance mode to choose.",
-    "detail": "No source describes any graphics mode menu. Digital Foundry thinks 60fps is unlikely on console because of the CPU.",
+    "text": "Rockstar gives GTA VI a 30fps target on current consoles; Wccftech reports that this covers PS5 Pro too and that there is no Performance mode to choose.",
+    "detail": "No source describes any graphics mode menu. Rockstar's post lists PS5 Pro's extras as visual ones only. Digital Foundry, as VGC reports it, measured 30fps targets on both Xbox consoles.",
     "kind": "meta",
     "status": "confirmed",
     "spoiler": 0,
@@ -2448,7 +2466,7 @@
       }
     ],
     "first_seen": "2026-11-10",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2857,7 +2875,7 @@
   },
   {
     "id": "settings-controls.motion-blur-lower",
-    "text": "Lower Motion Blur Strength to 0-2 for a sharper image when turning, accepting that blur also hides some 30fps judder.",
+    "text": "Lower Motion Blur Strength to zero or close to it for a sharper image when turning, accepting that blur also hides some 30fps judder.",
     "detail": null,
     "kind": "recommendation",
     "status": "confirmed",
@@ -2908,7 +2926,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3186,7 +3204,7 @@
   },
   {
     "id": "settings-controls.vehicle-camera-high",
-    "text": "Set vehicle camera height to High to see over traffic and avoid crashes; it can also be changed while driving from the hold-D-pad-Down menu.",
+    "text": "Set vehicle camera height to High for a clearer view over the cars and trucks ahead at speed; one of three heights can also be picked while driving from the hold-D-pad-Down menu.",
     "detail": null,
     "kind": "recommendation",
     "status": "confirmed",
@@ -3239,14 +3257,14 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "settings-controls.camera-bob-comfort",
-    "text": "Camera Bob defaults to 10; dropping it to 3-5 and turning Camera Shake off reduces motion sickness and steadies aim.",
+    "text": "Camera Bob defaults to 10. Red Bull suggests 3 to 5 with Camera Shake off; Beebom says 5 or lower calms the screen's bounce when sprinting, and shake off stops blasts jolting the crosshair.",
     "detail": null,
     "kind": "recommendation",
     "status": "reported",
@@ -3303,7 +3321,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3423,8 +3441,8 @@
   },
   {
     "id": "settings-controls.notifications-on",
-    "text": "Switch on all HUD and progress notifications early so you see collectible finds and every change to your Criminal Profile and relationship.",
-    "detail": null,
+    "text": "PowerPyx suggests switching on all notifications in the UI settings, so you hear of collectible finds and of how your actions move your Criminal Profile; the HUD list also has a Relationship toggle.",
+    "detail": "Red Bull is narrower: keep Help Text, Reminder Tips and mission updates on at the start, and mute the less useful progress notifications once the screen feels busy.",
     "kind": "recommendation",
     "status": "reported",
     "spoiler": 0,
@@ -3483,14 +3501,14 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "settings-controls.minimap-always-on",
-    "text": "Set Minimap and Compass to On rather than Dynamic so the map never hides when you need it.",
+    "text": "Set the Minimap to On rather than Dynamic so it never hides when you need it; the Compass offers the same On, Dynamic and Off choices.",
     "detail": null,
     "kind": "recommendation",
     "status": "reported",
@@ -3534,7 +3552,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3595,7 +3613,7 @@
   },
   {
     "id": "settings-controls.npc-subtitles-reveal-events-lead",
-    "text": "Turning subtitles fully On reveals ambient NPC chatter that hints at nearby random events.",
+    "text": "ChatGPT's first summary says that showing subtitles for all NPC speech lets you overhear passers-by hinting at nearby random events; no player thread or guide read confirms it.",
     "detail": null,
     "kind": "tip",
     "status": "lead",
@@ -3640,7 +3658,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3699,7 +3717,7 @@
   },
   {
     "id": "settings-controls.aim-sensitivity-below-look",
-    "text": "Keep aim sensitivity one or two steps below look sensitivity: fast camera swings while exploring, finer corrections when aiming.",
+    "text": "Keep aim sensitivity a little below look sensitivity (the guides set it one to three steps lower): quick camera swings while exploring, finer corrections when aiming.",
     "detail": null,
     "kind": "recommendation",
     "status": "confirmed",
@@ -3751,7 +3769,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3815,10 +3833,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Control table."
+      },
+      {
+        "url": "https://www.powerpyx.com/?p=379718",
+        "stance": "supports",
+        "access": "read",
+        "note": "Set Auto Drive to Unrestricted, mark a waypoint, then D-pad Down, Options, hold Circle/B; hold Circle/B again to stop. Cinematic camera only, not in aircraft; R2 speeds up."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -3923,7 +3947,7 @@
         "url": "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
         "stance": "supports",
         "access": "read",
-        "note": "States it outright."
+        "note": "First person only in very limited circumstances; hopes Rockstar adds a proper mode."
       },
       {
         "url": "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b",
@@ -3935,7 +3959,7 @@
         "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
         "stance": "supports",
         "access": "read",
-        "note": "Inspect is a static first-person view."
+        "note": "No traditional first-person mode; inspect is a first-person look while standing still."
       }
     ],
     "first_seen": "2026-11-19",
@@ -4819,10 +4843,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Toggle radio."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "Radio Menu on hold D-pad Left in the on-foot, swimming and parachute tables."
       }
     ],
-    "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4889,7 +4919,7 @@
   },
   {
     "id": "settings-controls.vehicle-menu-extras-lead",
-    "text": "The vehicle menu also controls interior light, engine on/off, underglow and aircraft systems.",
+    "text": "ChatGPT's first summary says an extended vehicle menu also handles the interior light, engine on and off, underglow and aircraft systems; no player thread or guide read confirms the list.",
     "detail": null,
     "kind": "hidden-feature",
     "status": "lead",
@@ -4933,7 +4963,7 @@
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5387,8 +5417,8 @@
   },
   {
     "id": "settings-controls.hold-triangle-partner-back-seat",
-    "text": "Holding Triangle (Y) when entering a car with your partner seats you as a passenger; Beebom says holding it at the passenger door holds it open for the partner.",
-    "detail": "Two tier 2 sources describe hold-Triangle at a car differently; may be context-dependent. Needs a hands-on check.",
+    "text": "Push Square says holding Triangle (Y) as you get into a car with your partner puts you straight in the back seat; Beebom says holding it at the passenger door holds the door open for the partner.",
+    "detail": "The two tier 2 guides describe hold-Triangle at a car differently; it may depend on which door you stand at. The first research summary (ChatGPT) said it takes the passenger seat. Needs a hands-on check.",
     "kind": "hidden-feature",
     "status": "anecdotal",
     "spoiler": 0,
@@ -5439,7 +5469,7 @@
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5611,7 +5641,7 @@
   },
   {
     "id": "settings-controls.focus-while-driving-lead",
-    "text": "Focus can also be triggered while driving with L3 + R3.",
+    "text": "ChatGPT's first summary says Focus works while driving with L3 + R3; one relayed r/GTA6 reply describes using Focus to take fast corners, without naming the buttons.",
     "detail": "In vehicles L3 is horn/nitrous per GTABase; unverified.",
     "kind": "mechanic",
     "status": "lead",
@@ -5651,7 +5681,7 @@
       }
     ],
     "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5905,10 +5935,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Show HUD & objective."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "note": "On-foot table: D-pad Down for Objective / Minimap."
       }
     ],
-    "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -6021,7 +6057,7 @@
   },
   {
     "id": "settings-controls.rydeme-skip",
-    "text": "In a RydeMe taxi, hold L2 (LT) to look at the driver, then hold Triangle (Y) to skip the trip for $100.",
+    "text": "In a RydeMe taxi, hold L2 (LT) to look at the driver, then hold Triangle (Y) to skip the trip; both guides give the fee as $100 and say longer trips cost more.",
     "detail": null,
     "kind": "tip",
     "status": "confirmed",
@@ -6066,7 +6102,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6178,10 +6214,10 @@
   },
   {
     "id": "settings-controls.help-menu-lead",
-    "text": "The pause menu's Help section documents many mechanics the game never prompts, under tabs such as Vehicles and Wanted & Heat.",
-    "detail": "Page not opened; search budget ran out. A screenshot of the Help menu tabs would settle it.",
+    "text": "The pause menu's Help screen explains in writing a few mechanics the game does not point out, under tabs such as Vehicles and Wanted & Heat.",
+    "detail": "GAMES.GG (read 7 Dec 2026) names those two tabs and a Recognition page under Wanted & Heat; it does not list the Help screen's full contents. A screenshot of the Help menu tabs would settle it.",
     "kind": "tip",
-    "status": "lead",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -6218,19 +6254,19 @@
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-guide-20-things-game-doesnt-tell-you/",
         "stance": "supports",
-        "access": "snippet",
-        "note": "Search summary only."
+        "access": "read",
+        "note": "Help screen covers a few unprompted mechanics; names the Vehicles and Wanted & Heat tabs."
       }
     ],
-    "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "settings-controls.controls-gtabase-table",
-    "text": "The default layouts for every context (on foot, combat, melee, cars, aircraft, bicycles, swimming, parachute) can be viewed in Settings > Control Scheme.",
+    "text": "The layouts for each context (on foot, aiming, melee, land and water vehicles, aircraft, bicycle, swimming, parachute) can be previewed under Settings > Control Scheme.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -6279,7 +6315,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -6341,7 +6377,7 @@
   },
   {
     "id": "settings-controls.shoot-r1-in-vehicles",
-    "text": "In cars, on bikes, in aircraft and under a parachute you shoot with R1 (RB), not R2, which accelerates.",
+    "text": "In cars, on bikes, in aircraft and under a parachute you shoot with R1 (RB), not R2, which is the accelerator or throttle (and a brake under a parachute).",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -6389,7 +6425,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6632,7 +6668,7 @@
   },
   {
     "id": "settings-controls.subtitle-background-names",
-    "text": "Subtitles and closed captions can be resized, given an adjustable background, and labelled with the speaker's name.",
+    "text": "Subtitles and closed captions can be resized, shown with an optional background, and labelled with the speaker's name.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -6673,7 +6709,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6823,8 +6859,8 @@
   },
   {
     "id": "settings-controls.updates-no-settings-change-listed",
-    "text": "Neither the 23 November launch update nor Title Update 930.087.001 lists any change to settings; no guide read reports an update resetting them or settings not saving.",
-    "detail": "If something feels different after an update, open Pause > Settings and check the tab it lives on.\nPlayers report only HDR values going back to the defaults, and some blame clearing the console cache rather than the update.",
+    "text": "Beyond a fix to how Reduced Vehicle Damage behaves, neither the 23 November launch update nor Title Update 930.087.001 lists a settings change, and no guide read reports an update resetting settings or failing to save them.",
+    "detail": "If something feels different after an update, open Pause > Settings and check the tab it lives on.\nOne relayed thread (28 Nov) reports HDR values back at their defaults after the first update; other players in it saw no change, and some blame clearing the console cache rather than the update.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -6871,6 +6907,24 @@
         "stance": "mentions",
         "access": "read",
         "note": "Players' reports after the 23 November patch and their console workaround; says nothing of settings being reset; no comment from Rockstar."
+      },
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "30 Nov notes: the only setting named is the Reduced Vehicle Damage fix."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "note": "Both updates: no settings item beyond the Reduced Vehicle Damage fix in 01.003.000."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y7in29/psa_check_hdr_settings_after_that_update/",
+        "stance": "mentions",
+        "access": "relay",
+        "note": "Posted 28 Nov (+125), first-hand: HDR values back at default after the first update; others in the thread saw no change, one blames a cache clear."
       }
     ],
     "first_seen": "2026-11-23",
@@ -6982,6 +7036,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "Places Subtitles & Captions in the UI tab."
+      },
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "30 Nov notes: no subtitle item."
       }
     ],
     "first_seen": "2026-11-23",
@@ -6992,7 +7052,7 @@
   },
   {
     "id": "settings-controls.hdr-sliders-and-defaults",
-    "text": "HDR is set by three sliders, Max Brightness, Black Levels and Paper White (600, 50 and 50 by default); the game ignores the console's own HDR calibration.",
+    "text": "HDR is set by three sliders, Max Brightness, Black Levels and Paper White (600, 50 and 50 by default); HDTVTest's tests suggest the game ignores the console's own HDR calibration.",
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
@@ -7053,7 +7113,7 @@
   {
     "id": "settings-controls.hdr-baseline-1000-nit",
     "text": "For a TV of 1,000 nits or more, HDTVTest suggests Max Brightness 2,000, Black Levels about 20 and Paper White 35, then fine-tuning in play.",
-    "detail": "Turn the room lights off first.\nSet Max Brightness to 2,000: at 1,000 the in-game sun only reaches about 600 nits.\nSet Black Levels to 0, then raise it until the checkerboard just shows (about 20 on HDTVTest's monitor).\nSet Paper White to 35: the default 50 makes menus and fades too bright and flattens the picture.\nBelow 50 Paper White also lowers peak brightness and makes Black Levels lift the blacks, so adjust them together.\nCheck cutscenes, menus and bright skies, and fine-tune for your own TV.",
+    "detail": "Turn the room lights off first.\nSet Max Brightness to 2,000: with Paper White below 50, a setting of 1,000 leaves the in-game sun at about 600 nits.\nSet Black Levels to 0, then raise it until the checkerboard just shows (about 20 on HDTVTest's monitor).\nSet Paper White to 35: the default 50 makes menus and fades too bright and flattens the picture.\nBelow 50 Paper White also lowers peak brightness and makes Black Levels lift the blacks, so adjust them together.\nCheck cutscenes, menus and bright skies, and fine-tune for your own TV.",
     "kind": "recommendation",
     "status": "reported",
     "spoiler": 0,
@@ -7109,8 +7169,8 @@
   },
   {
     "id": "settings-controls.hdr-dark-is-by-design",
-    "text": "HDTVTest found the darkness is not broken HDR: SDR looks the same side by side, and an in-game exposure effect darkens some scenes.",
-    "detail": "Also check that the console and TV agree on RGB range (Limited or Full): a mismatch crushes blacks.",
+    "text": "HDTVTest judged the darkness to be the game's own look, not broken HDR: SDR looked about as dark side by side, and an in-game exposure or darkening effect appears to dim some scenes.",
+    "detail": "HDTVTest calls it likely a creative decision, and says the effect seems somewhat stronger with HDR on in some conditions.\nAlso check that the console and TV agree on RGB range (Limited or Full): a mismatch crushes blacks.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -7156,8 +7216,8 @@
   },
   {
     "id": "settings-controls.dialogue-over-music",
-    "text": "Audio > Volume has separate sliders for Master, SFX, UI, Dialogue, Music and Media; if voices are too quiet over the music, raise Dialogue and lower Music.",
-    "detail": "No source lists a dialogue boost or dynamic-range option.\nThe Setup section holds Mono Audio, Tinnitus Reduction, Controller Speaker, GPS Voice, Mute Licensed Music and Vehicle Radio.",
+    "text": "The sound settings have separate volume bars for Master, SFX, UI, Dialogue, Music and Media; if voices are lost under the music, raise Dialogue and lower Music.",
+    "detail": "Red Bull suggests keeping Dialogue high; turning Music down as well is the Almanac's suggestion. No source lists a dialogue boost or dynamic-range option.\nThe Setup section holds Mono Audio, Tinnitus Reduction, Controller Speaker, GPS Voice, Mute Licensed Music and Vehicle Radio.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -7201,7 +7261,13 @@
         "url": "https://insider-gaming.com/gta-6-best-sound-settings/",
         "stance": "supports",
         "access": "read",
-        "note": "Names the six volume bars and the Setup items; no dialogue boost."
+        "note": "Names the six volume bars and the Setup items; no dialogue boost, no mixing advice."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+        "stance": "supports",
+        "access": "read",
+        "note": "Suggests a high Dialogue volume, and Tinnitus Reduction for headsets."
       }
     ],
     "first_seen": "2026-11-20",
@@ -7212,8 +7278,8 @@
   },
   {
     "id": "settings-controls.no-handling-setting",
-    "text": "There is no handling or driving-assist setting: nothing changes how cars handle. You can change the vehicle camera, stick deadzones, trigger resistance and the speed limiter.",
-    "detail": "Title Update 930.087.001 fixed vehicles having the wrong weight, so make sure the game is updated.",
+    "text": "No settings list read has a handling option, so nothing there changes how cars handle (our reading of the lists). The driving settings they show include the vehicle camera, stick deadzones, trigger resistance and the speed limiter.",
+    "detail": "Rockstar's settings pages, which did not answer on 7 Dec, were earlier read as listing every tab with none for handling. Dexerto's controller guide recommends deadzone 2 and trigger resistance and the speed limiter off, and Engadget describes follow speeds for the vehicle camera. None names a handling or steering option. Reduced Vehicle Damage and Auto Drive are driving settings of another kind, and Kotaku mentions, without naming them, options that make boosting easier.\nTitle Update 930.087.001 fixed vehicles having the wrong weight, so make sure the game is updated.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7271,6 +7337,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Vehicle physics: fixed an issue that gave vehicles incorrect weight."
+      },
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "30 Nov notes: fixes an issue giving vehicles incorrect weight."
+      },
+      {
+        "url": "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Camera settings include follow speeds for land and water vehicles; no handling option."
+      },
+      {
+        "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Mentions, without naming them, options that make boosting while driving easier."
       }
     ],
     "first_seen": "2026-11-18",
@@ -7419,8 +7503,8 @@
   },
   {
     "id": "settings-controls.oxygen-meter-and-scuba",
-    "text": "Underwater an oxygen meter shows at the top left; with scuba gear on, air should not run out (Rockstar fixed a bug that drained it). No source gives breath time or a depth limit.",
-    "detail": "No player thread found on 7 December gives a breath time or depth limit either.",
+    "text": "Underwater an oxygen meter shows at the top left, for both your breath and any tank in use; the 30 Nov update fixed players running out of oxygen while wearing scuba gear. No source gives a breath time or a depth limit.",
+    "detail": "Beebom's text says the meter shows whenever you are underwater; its table says only with a scuba tank. It says the oxygen falls the longer you stay submerged, without figures.\nNo player thread found on 7 December gives a breath time or depth limit either.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -7443,7 +7527,6 @@
       "scuba gear air running out",
       "how deep can i dive",
       "oxygen bar top left",
-      "diving gear unlimited air",
       "can you drown",
       "swimming underwater time limit",
       "scuba oxygen bug"
@@ -7470,6 +7553,12 @@
         "stance": "supports",
         "access": "read",
         "note": "The oxygen meter sits top left and only shows underwater."
+      },
+      {
+        "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+        "stance": "supports",
+        "access": "read",
+        "note": "30 Nov notes: fixes running out of oxygen while wearing scuba gear."
       }
     ],
     "first_seen": "2026-11-30",
@@ -7480,7 +7569,7 @@
   },
   {
     "id": "settings-controls.scuba-gear-where-ch1",
-    "text": "Scuba gear is picked up at the Key Lento dive shop and from the small boat at the protagonists' pier, once the Chapter 1 diving job has started.",
+    "text": "After the Chapter 1 mission that introduces diving, scuba gear can be picked up at the Key Lento dive shop or from the small boat at the pier outside Jason's house.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -7573,6 +7662,12 @@
         "stance": "supports",
         "access": "read",
         "note": "The Default PS5 layout, table by table."
+      },
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Focus is L3 + R3 by default (LS + RS on Xbox)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -7584,7 +7679,7 @@
   {
     "id": "settings-controls.boats-use-car-controls",
     "text": "To drive a boat, use the car controls: left stick steers, R2 (RT) throttles, L2 (LT) brakes and reverses. Double-tap Triangle (Y) to leave the helm under way.",
-    "detail": "Hold Triangle (Y) to stop first and then step off.\nShooting a hull lets water in, and enough damage sinks the boat (KeenGamer).",
+    "detail": "GTABase, unread on 7 Dec, says to hold Triangle (Y) to stop first and then step off.\nKeenGamer says bullets can hole a small boat's hull and let water in, and that enough damage can sink it.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -7645,7 +7740,7 @@
   },
   {
     "id": "settings-controls.boat-vehicle-menu-extras",
-    "text": "A boat's Vehicle Menu (hold D-pad Left) adds Underglow and Anchor; the anchor keeps the boat still while you dive.",
+    "text": "A boat's Vehicle Menu (hold D-pad Left) adds Underglow and Anchor; the anchor keeps the boat steady while you dive.",
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
@@ -7692,7 +7787,7 @@
   {
     "id": "settings-controls.map-set-own-waypoint",
     "text": "To set your own waypoint, open the map (touchpad on PS5; on Xbox, Beebom names the Menu button and the controller settings the View button), move the cursor to a spot or icon and press X (A on Xbox): a pink route runs on the minimap.",
-    "detail": "Auto Drive will drive you to the mark once Auto Drive is set to Unrestricted in Settings (PowerPyx).",
+    "detail": "PowerPyx says Auto Drive will take a car or boat to the mark, and first sets Settings > Gameplay > Auto Drive to Unrestricted so that it works anywhere. Its waypoint marker is green.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -7763,7 +7858,7 @@
   {
     "id": "settings-controls.cant-exit-vehicle-open",
     "text": "Get out with Triangle (Y on Xbox); in a race you cannot get out and use Reset instead. No guide read documents other times exiting is blocked, or a fault that stops it.",
-    "detail": "If the car is stuck and a RESET prompt shows, hold the touchpad (View on Xbox) to reset it (AllThingsHow).\nRead 7 Dec 2026: KeenGamer's car-flipping guide and AllThingsHow's stuck-vehicle guide; neither covers a blocked exit.\nA players' tips thread says pressing Triangle (Y) twice gets you out with the engine left running; it is not offered as a fix for a dead exit button (relayed).\nNo player thread was found on 7 December about a blocked exit.",
+    "detail": "When a RESET prompt shows, hold the touch pad until the screen goes black: AllThingsHow's example is a boat stuck on a sandbar in a mission. KeenGamer gives View as the Xbox button for Reset.\nRead 7 Dec 2026: KeenGamer's car-flipping guide and AllThingsHow's stuck-vehicle guide; neither covers a blocked exit.\nA players' tips thread says pressing Triangle (Y) twice gets you out with the engine left running; it is not offered as a fix for a dead exit button (relayed).\nNo player thread was found on 7 December about a blocked exit.",
     "kind": "open-question",
     "status": "reported",
     "spoiler": 0,
@@ -7806,7 +7901,7 @@
         "url": "https://allthings.how/?p=360510",
         "stance": "supports",
         "access": "read",
-        "note": "A stuck car with a RESET prompt is reset by holding the touchpad until the screen goes dark."
+        "note": "A boat stuck on a sandbar: hold the touch pad at the RESET prompt until the screen goes black."
       },
       {
         "url": "https://www.reddit.com/r/PS5/comments/1y52h1t/gta6_gameplay_tips_i_wish_i_knew_from_the_start/",
@@ -7884,8 +7979,8 @@
   },
   {
     "id": "settings-controls.hud-bars-top-left",
-    "text": "The health (heart), stamina (lightning) and Focus (eye) bars sit at the top left, not by the minimap, and show only when they change or the weapon wheel is open.",
-    "detail": "Underwater an oxygen meter joins them.\nWanted stars, cash and the BuckMe balance show at the top right.\nNo guide read describes a separate armour bar.",
+    "text": "The health (heart), stamina (lightning) and Focus (eye) bars sit at the top left and show only when a value changes or the weapon wheel is open.",
+    "detail": "Underwater with a scuba tank an oxygen meter joins them.\nWanted stars, cash and the BuckMe balance show at the top right.\nNo guide read describes a separate armour bar.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -8005,7 +8100,7 @@
   },
   {
     "id": "settings-controls.no-hdr-change-in-updates",
-    "text": "Neither update changes the HDR picture: 930.087.001's one HDR item fixes directional audio indicators that could freeze, beside general graphics fixes.",
+    "text": "Neither update's notes list a change to the HDR picture: the only HDR item in 930.087.001 fixes directional audio indicators that could stick on screen, alongside general graphics fixes.",
     "detail": "If HDR looks washed out or too dark, set the three HDR sliders again for your TV.",
     "kind": "meta",
     "status": "confirmed",
@@ -8067,7 +8162,7 @@
   },
   {
     "id": "settings-controls.map-hide-done-open",
-    "text": "The map index sorts icons into nine categories you can filter, and marks new finds with an orange diamond until you select them. No guide read says finished activities can be hidden.",
+    "text": "The map index sorts discovered places into nine categories you can browse, and marks new finds with an orange diamond until you select them. No guide read says finished activities can be hidden.",
     "detail": "Read 7 Dec 2026: NoobFeed's map icon guide and AllThingsHow's objective log guide; neither mentions hiding finished activities.\nNo player thread was found on 7 December either.",
     "kind": "open-question",
     "status": "anecdotal",
@@ -8128,8 +8223,8 @@
   },
   {
     "id": "settings-controls.wont-run-l3",
-    "text": "Character won't run? On the Default controls you sprint by clicking the left stick (L3); choose the Classic scheme to sprint by tapping X or A, as in GTA V.",
-    "detail": "GAMES.GG lists jumping when you meant to run among the rules that look like bugs: on Default the old GTA V habit makes you jump instead.\nGfinity says sprinting often builds stamina so you can sprint for longer, and gym work and good food help.",
+    "text": "Character won't run? On the Default controls you run or sprint by clicking the left stick (L3); the Classic scheme, laid out like GTA V's, sprints with a tap of X or A. On Default, pressing X or A out of habit jumps instead.",
+    "detail": "GAMES.GG lists jumping when you meant to run among the rules that look like bugs, and puts it down to old button habits.\nGfinity says sprinting often, the gym and healthy food build stamina, so you can sprint for longer.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -8154,7 +8249,6 @@
       "stamina runs out fast",
       "change control scheme",
       "l3 to run",
-      "why does my character stop sprinting",
       "default vs classic controller layout"
     ],
     "entities": [
@@ -8211,10 +8305,7 @@
       "end a call early",
       "how do calls work",
       "how to call my partner",
-      "decline a call",
-      "missed a story call",
       "use the phone",
-      "reject incoming call",
       "call contact xbox",
       "how to summon partner"
     ],

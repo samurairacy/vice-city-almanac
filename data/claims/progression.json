@@ -76,7 +76,7 @@
  {
   "id": "progression.four-levels-per-stat",
   "text": "Each stat has four levels, and the normal maximum is Level 4.",
-  "detail": "No source publishes the health, stamina or Focus value added per level. The only known way past Level 4 is the optional steroids Lucia can take in Making Gainz (Chapter 4).",
+  "detail": "No source read publishes the health, stamina or Focus value each level adds.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 0,
@@ -98,7 +98,6 @@
    "stat cap",
    "max out stats",
    "upgrade stamina limit",
-   "steroids stat boost",
    "what does leveling stats give",
    "how much health per level"
   ],
@@ -190,7 +189,7 @@
     "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching",
     "stance": "supports",
     "access": "read",
-    "note": "Each has a separate stats screen."
+    "note": "Each character has their own fitness stats (tier 4)."
    }
   ],
   "first_seen": "2026-11-20",
@@ -327,7 +326,7 @@
  },
  {
   "id": "progression.stat-icons",
-  "text": "On the HUD and profile, Strength is a pink heart, Cardio a green lightning bolt and Focus a purple eye.",
+  "text": "In each character's stats profile, Strength shows as a pink heart, Cardio as a green lightning bolt and Focus as a purple eye.",
   "detail": null,
   "kind": "fact",
   "status": "confirmed",
@@ -340,11 +339,9 @@
    "ui"
   ],
   "asks": [
-   "pink heart icon on hud",
    "what does the green lightning bolt mean",
    "purple eye icon",
    "stat symbols on screen",
-   "hud symbols meaning",
    "stamina icon",
    "eye symbol on screen",
    "which icon is strength",
@@ -379,7 +376,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -519,7 +516,7 @@
  },
  {
   "id": "progression.daily-workout-three-exercises",
-  "text": "A full daily workout is three exercises; extra sets after that add nothing to that day's progress.",
+  "text": "Three exercises make up one day's workout; further sets the same day add nothing to that day's progress.",
   "detail": null,
   "kind": "mechanic",
   "status": "confirmed",
@@ -579,7 +576,7 @@
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -702,10 +699,10 @@
  },
  {
   "id": "progression.separate-strength-cardio-windows",
-  "text": "Strength and Cardio each have their own workout window and timer, so both can be trained on the same day.",
-  "detail": null,
+  "text": "Strength and Cardio run on separate workout windows, each with its own timer, shown in the Fitness app.",
+  "detail": "Dexerto and NeonLightsMedia (tier 4) say each stat has its own window. KeenGamer shows the time left in a window but does not say there are two. No guide says outright that both can be trained on the same day; that is the Almanac's reading of separate windows.",
   "kind": "mechanic",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 0,
   "chapter_from": null,
   "chapter_to": null,
@@ -751,11 +748,11 @@
     "url": "https://www.keengamer.com/articles/guides/gta-6-stamina-guide-how-to-work-out-and-increase-cardio/",
     "stance": "supports",
     "access": "read",
-    "note": "Fitness app shows remaining time in the window."
+    "note": "The Fitness app shows a window's time left; does not say Strength and Cardio have separate ones."
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -897,7 +894,7 @@
  {
   "id": "progression.three-days-per-level",
   "text": "Three consecutive days of full workouts raise a stat by one level and visibly change the physique.",
-  "detail": "If true, Level 1 to Level 4 takes about nine in-game days of unbroken training per stat. Not yet confirmed by a tier 2 guide.",
+  "detail": "The Almanac's arithmetic, not a guide's: at that rate Level 1 to Level 4 would take about nine in-game days of unbroken training per stat. gta.wiki gives the three days for Strength; NeonLightsMedia (tier 4) puts the daily cap at roughly three days of full workouts per level. No tier 2 guide read gives the pace.",
   "kind": "mechanic",
   "status": "anecdotal",
   "spoiler": 0,
@@ -944,7 +941,7 @@
    }
   ],
   "first_seen": "2026-11-30",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -1255,7 +1252,7 @@
  {
   "id": "progression.sleep-spam-ruins-stats",
   "text": "Sleeping over and over without eating or working out drags your stats down fast.",
-  "detail": "Matters most when using sleep to skip to a mission time or to daylight: eat and train between sleeps.",
+  "detail": "PowerPyx gives no figures. The Almanac's reading: if you sleep to skip to a mission time or to daylight, eat and train between sleeps.",
   "kind": "warning",
   "status": "reported",
   "spoiler": 0,
@@ -1296,14 +1293,14 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "progression.sleep-restores",
-  "text": "Sleeping at a safehouse restores health and Focus and gives a temporary stamina boost.",
+  "text": "Sleep at a safehouse to refill health and Focus; you also wake with a stamina boost that wears off.",
   "detail": null,
   "kind": "mechanic",
   "status": "confirmed",
@@ -1362,7 +1359,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -1370,7 +1367,7 @@
  {
   "id": "progression.sleep-deprivation",
   "text": "Characters who skip sleep tire faster, so regular sleep is part of keeping them effective.",
-  "detail": "Rob Nelson (pre-release, to TGG, via GamesRadar+) said a health app shows whether the character is well rested and that this affects regeneration of certain attributes. The size of the penalty is undocumented.",
+  "detail": "Gfinity's sentence on sleep is garbled; that the characters tire faster without it is the Almanac's reading of that sentence. Rob Nelson (pre-release, to TGG, via GamesRadar+) said a health app shows whether the character is well rested and that this has some effect on how certain attributes regenerate. The size of the penalty is undocumented.",
   "kind": "mechanic",
   "status": "reported",
   "spoiler": 0,
@@ -1414,7 +1411,7 @@
    }
   ],
   "first_seen": "2026-09-05",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -1523,7 +1520,7 @@
  {
   "id": "progression.failed-set-locks-machine",
   "text": "Running a gauge to zero mid-set drops the weight and fails the set, and that machine stays locked until you train elsewhere and recover.",
-  "detail": "The wiki names the draining gauge as Focus; other guides talk about stamina draining during sets. Treat the gauge identity as unconfirmed.",
+  "detail": "gta.wiki names the draining gauge as Focus, and says lighter weights stay available when you are worn out. No other cited page describes a failed set.",
   "kind": "mechanic",
   "status": "anecdotal",
   "spoiler": 0,
@@ -1562,15 +1559,15 @@
    }
   ],
   "first_seen": "2026-11-30",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
  },
  {
   "id": "progression.cardio-minigame-score-90",
-  "text": "Treadmill, bike and boxing cardio are timing minigames that need a score of at least 90 to succeed.",
-  "detail": null,
+  "text": "Treadmill and exercise-bike workouts are a timing minigame that counts only with a score of at least 90; Beebom sets the same 90 mark for boxing.",
+  "detail": "gta.wiki says punching bags have no minigame or meter: you hit them with the normal fist controls.",
   "kind": "mechanic",
   "status": "confirmed",
   "spoiler": 0,
@@ -1584,7 +1581,6 @@
   "asks": [
    "treadmill minigame score",
    "how to pass treadmill",
-   "boxing timing minigame",
    "failed bike workout",
    "cardio score needed",
    "how to pass the workout",
@@ -1616,15 +1612,15 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "progression.gym-rest-hold-circle",
-  "text": "Holding Circle (B) during a gym workout lets the character rest and regain stamina faster.",
-  "detail": "No guide read today mentions a rest button. The Reddit thread needs a direct read.",
+  "text": "An r/GTA6 PSA with several hundred upvotes says holding Circle (B on Xbox) during a gym workout rests the character so stamina refills faster; replies welcome it, and no one times the gain.",
+  "detail": "No guide read today mentions a rest button. The thread is relayed with its URL, so the claim could rise to anecdotal.",
   "kind": "tip",
   "status": "lead",
   "spoiler": 0,
@@ -1662,17 +1658,17 @@
     "url": "https://chatgpt.com/",
     "stance": "supports",
     "access": "relay",
-    "note": "Lead from the first research summary."
+    "note": "Lead from the first research summary; the thread itself is relayed in the progression and thread-index records."
    },
    {
     "url": "https://www.reddit.com/r/GTA6/comments/1y7ry9t/psa_when_your_working_out_in_a_gym_if_you_hold_o/",
     "stance": "supports",
     "access": "relay",
-    "note": "Thread title suggests holding O in a gym; content not seen."
+    "note": "Relayed (28 Nov, about 645 upvotes): hold O or B to rest and refill stamina; replies welcome it, no measurement."
    }
   ],
   "first_seen": "2026-11-28",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -1736,6 +1732,12 @@
     "stance": "supports",
     "access": "relay",
     "note": "Lead from the first research summary: home gym and protein bars in Ch1."
+   },
+   {
+    "url": "https://gta.wiki/w/Weightlifting",
+    "stance": "supports",
+    "access": "read",
+    "note": "A small outdoor home gym at Jason's house; home and outdoor gyms need no membership."
    }
   ],
   "first_seen": "2026-11-18",
@@ -2275,8 +2277,8 @@
  },
  {
   "id": "progression.ch2-motel-outdoor-gym",
-  "text": "The Starlet Motel in Port Gellhorn has a free outdoor gym, useful once Jason's house is gone.",
-  "detail": null,
+  "text": "The Starlet Motel in Port Gellhorn has a small outdoor gym, free to use like the game's other outdoor and home gyms.",
+  "detail": "gta.wiki gives no chapter for it.",
   "kind": "fact",
   "status": "anecdotal",
   "spoiler": 2,
@@ -2320,7 +2322,7 @@
    }
   ],
   "first_seen": "2026-11-30",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -2377,8 +2379,8 @@
  },
  {
   "id": "progression.partner-workout",
-  "text": "Once both can visit a gym together, training one character makes the partner work out automatically, so both progress in one visit.",
-  "detail": "Available from Chapter 2 once both are playable together; PowerPyx's trophy guide dates it from Coffee Break.",
+  "text": "When Jason and Lucia go to a gym together, the one you are not playing trains alone while you work out, so both make progress in a single visit.",
+  "detail": "From Chapter 2, once you can switch between them; PowerPyx's trophy guide dates it from Coffee Break. gta.wiki adds that the partner's stats rise along with yours.",
   "kind": "strategy",
   "status": "confirmed",
   "spoiler": 1,
@@ -2443,10 +2445,16 @@
     "stance": "supports",
     "access": "relay",
     "note": "Lead from the first research summary."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+    "stance": "supports",
+    "access": "read",
+    "note": "Both characters from Coffee Break; the other one trains while you do."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -2566,7 +2574,7 @@
  {
   "id": "progression.max-strength-both-trophy",
   "text": "The Personal Best trophy needs maximum Strength on Jason and Lucia at the same time; partner gym sessions are the efficient route.",
-  "detail": "Because missed windows lower Strength, keep both characters on a training rhythm until the trophy pops.",
+  "detail": "PowerPyx: possible once you can switch between the two (after Coffee Break). Bring your partner to the gym: while one trains, the other trains too, so both rise at double speed. The guide says nothing about Strength dropping.",
   "kind": "tip",
   "status": "reported",
   "spoiler": 1,
@@ -2587,11 +2595,9 @@
    "both maxed strength at once",
    "work out together",
    "couple gym",
-   "lose strength if i skip",
    "jason and lucia gym",
    "fastest way max strength",
    "personal best tips",
-   "strength decay",
    "max stats for the platinum",
    "do i have to max my stats",
    "train every stat for trophies",
@@ -2612,7 +2618,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -2744,7 +2750,7 @@
  },
  {
   "id": "progression.diet-weight-rules",
-  "text": "A regular balanced diet holds weight steady, overeating or junk food adds weight, and under-eating or skipping meals loses it.",
+  "text": "Weight follows your eating: regular, balanced meals keep it level, junk food or eating too much puts it on, and too little food or irregular meals takes it off.",
   "detail": null,
   "kind": "mechanic",
   "status": "confirmed",
@@ -2790,15 +2796,15 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "progression.cardio-leans-strength-bulks",
-  "text": "Cardio with a balanced diet makes a character leaner, while strength training builds visible muscle.",
-  "detail": null,
+  "text": "Cardio without strength work makes a character leaner, while putting strength exercises first builds muscle.",
+  "detail": "Gfinity's terms: cardio and sprinting without strength exercises sheds muscle and leans the body; prioritising strength training tones it. No page read ties the leaner look to a balanced diet, as this note once did. GTABase, also cited, could not be read (it refuses automated reads).",
   "kind": "mechanic",
   "status": "confirmed",
   "spoiler": 0,
@@ -2846,15 +2852,15 @@
    }
   ],
   "first_seen": "2026-11-21",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
  },
  {
   "id": "progression.lucia-body-changes-less",
-  "text": "Lucia's body responds to the same system but changes less dramatically than Jason's.",
-  "detail": null,
+  "text": "Kotaku judges that Lucia's body shifts less than Jason's at maximum weight, though her change is still easy to see.",
+  "detail": "Kotaku's writer set a player's maximum-weight Lucia, posted on Reddit, beside her default look. No measurements are given.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 0,
@@ -2890,7 +2896,7 @@
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -2949,7 +2955,7 @@
  },
  {
   "id": "progression.adrenaline-strongest-buff",
-  "text": "Adrenaline (L1+Triangle, LB+Y) is the strongest buff: it refills health, stamina and Focus and slows their drain for a while.",
+  "text": "Adrenaline (L1+Triangle, LB+Y) is the strongest buff: it tops up health, stamina and Focus, and for a while stamina and Focus drain more slowly.",
   "detail": null,
   "kind": "mechanic",
   "status": "confirmed",
@@ -3010,7 +3016,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -3817,7 +3823,7 @@
  },
  {
   "id": "progression.gunslinger-trophy",
-  "text": "The Gunslinger trophy needs five enemies downed in one Combat Focus use; raise Focus to Level 4 first.",
+  "text": "The Gunslinger trophy needs five enemies downed in one Combat Focus use. Top up Focus first with food, drink or a wash at home; it gets easier as the Focus stat climbs toward Level 4.",
   "detail": null,
   "kind": "tip",
   "status": "reported",
@@ -3858,7 +3864,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -4072,7 +4078,7 @@
  },
  {
   "id": "progression.fishing-unlock",
-  "text": "Fishing becomes available once the story reaches Cal's fishing invitation in Chapter 1.",
+  "text": "Beebom says fishing opens only once Cal invites you to fish with him in the story; it does not say in which chapter.",
   "detail": null,
   "kind": "fact",
   "status": "disputed",
@@ -4092,10 +4098,8 @@
    "can't fish yet",
    "when does fishing open",
    "fishing locked early game",
-   "which chapter is fishing",
    "fishing invite mission",
    "fishing side activity start",
-   "is fishing in chapter 1",
    "fishing rod not working early"
   ],
   "entities": [
@@ -4111,7 +4115,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": "dispute.fishing-unlock",
   "impact": 1
@@ -4232,8 +4236,8 @@
  },
  {
   "id": "progression.feed-dolores-focus",
-  "text": "Feeding Jason's snake Dolores a mouse at his Key Lento house gives a small Focus gain, about once a day.",
-  "detail": "One search summary put it at 3% Focus; not read on an opened page.",
+  "text": "Feeding Jason's snake Dolores a mouse at his Key Lento house raises his Focus; gta.wiki says she can be fed once a day.",
+  "detail": "Neither page gives the amount: GameRiv says it has not been established, and it names no daily limit. One search summary put it at 3%; not read on an opened page.",
   "kind": "hidden-feature",
   "status": "anecdotal",
   "spoiler": 1,
@@ -4289,7 +4293,7 @@
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -4411,8 +4415,8 @@
  },
  {
   "id": "progression.meditation-spots",
-  "text": "There are 10 meditation spots and 18 sessions: eight spots once per character, the Chapter 1 balcony with Lucia, and Ascent Mountain last.",
-  "detail": "Spots show as purple map icons; progress under Progress > Collections > Exploration > Meditations. Ascent Mountain (summit of Mount Kalaga) opens only after all others. 100% needs any 15 of 18.",
+  "text": "There are 10 meditation spots and 18 sessions: eight spots once per character, the Chapter 1 session with Lucia at Jason's house, and Ascent Mountain last.",
+  "detail": "Spots show as purple map icons once you are close; progress under Progress > Collections > Exploration > Meditations. Ascent Mountain (summit of Mount Kalaga) appears only after all others. 100% needs any 15 of 18. KeenGamer calls the free-roam spots nine in one place and eight in another; its totals add up with eight.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 0,
@@ -4433,7 +4437,6 @@
    "number of meditation places",
    "purple icon on map",
    "final meditation",
-   "meditation on the balcony",
    "meditation progress menu",
    "last meditation won't unlock"
   ],
@@ -4449,7 +4452,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -4617,7 +4620,7 @@
     "url": "https://www.keengamer.com/articles/guides/gta-6-meditation-spots-all-18-locations-and-rewards/",
     "stance": "supports",
     "access": "read",
-    "note": "Says it affects the full trophy goal."
+    "note": "The trophy, 'the stricter goal', needs every spot; does not say the Chapter 1 scene counts."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
@@ -4688,8 +4691,8 @@
  },
  {
   "id": "progression.permanent-boost-quests",
-  "text": "Hidden side quests and Easter eggs grant one-off stat boosts that last the whole playthrough and never decay.",
-  "detail": null,
+  "text": "A handful of optional quests and secrets, several of them hidden, each raise a stat once, and the gain stays for the rest of the playthrough.",
+  "detail": "The lists differ in length: VGC and Dexerto give five each, Beebom eight. Dexerto contrasts them with trained Strength and Cardio, which fall back when workouts are missed.",
   "kind": "mechanic",
   "status": "confirmed",
   "spoiler": 0,
@@ -4742,7 +4745,7 @@
    }
   ],
   "first_seen": "2026-11-29",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -5004,7 +5007,7 @@
  },
  {
   "id": "progression.ufo-all-three-stats",
-  "text": "The alien UFO questline is the only boost that raises health, stamina and Focus at once; it starts at a flashing car near the Starlet Motel at night.",
+  "text": "Of the stat boosts the guides list, only the alien UFO questline raises health, stamina and Focus together; it starts at a car with flashing lights near the Starlet Motel late at night.",
   "detail": "Beebom: keep playing the same character throughout, and sleep to trigger the dream puzzle. Also awards The Truth Is Out There.",
   "action": "From Chapter 2, investigate the car with flashing lights that can appear by the road near the Starlet Motel at night, and keep playing the same character until it is over.",
   "action_spoiler": 1,
@@ -5065,7 +5068,7 @@
    }
   ],
   "first_seen": "2026-11-29",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -5771,8 +5774,8 @@
  },
  {
   "id": "progression.cp-cracked-icon-warning",
-  "text": "As you near Irredeemable, the Psycho icon cracks; stop the violence and make a manual save before it shatters.",
-  "detail": null,
+  "text": "As Psycho tips toward Irredeemable, its icon starts to crack as a warning. Ease off the violence: once it shatters the profile is locked, and only a save from before then gets you out.",
+  "detail": "Dexerto: the crack means you must change your behaviour, and loading a save made before reaching Irredeemable avoids the permanent lock. gta.wiki: the icon cracks during extreme violence at Psycho, then shatters.",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 0,
@@ -5825,7 +5828,7 @@
    }
   ],
   "first_seen": "2026-11-23",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -5897,7 +5900,7 @@
  },
  {
   "id": "progression.cp-hard-to-climb-back",
-  "text": "The longer you commit to a violent style, the harder it is to climb back; Violent to Hardened takes a serious change of play.",
+  "text": "The longer you lean into one style, the harder the profile can be to shift back; VGC says returning from Violent to Hardened takes a real change of habits.",
   "detail": null,
   "kind": "mechanic",
   "status": "reported",
@@ -5935,14 +5938,14 @@
    }
   ],
   "first_seen": "2026-11-25",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
  },
  {
   "id": "progression.cp-professional-actions",
-  "text": "Non-lethal takedowns, stealth, clean getaways, low-casualty jobs, destroying camera footage and disabling alarms push toward Professional.",
+  "text": "Non-lethal takedowns, staying unseen and clean jobs push your Criminal Profile toward Professional; the community wiki adds leaving before police arrive, few or no deaths, wiping camera footage and disabling alarms.",
   "detail": null,
   "kind": "mechanic",
   "status": "confirmed",
@@ -6008,7 +6011,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -6542,7 +6545,7 @@
     "url": "https://www.dexerto.com/gta/rockstar-explains-why-gta-6-added-its-criminal-profile-system-3431455/",
     "stance": "supports",
     "access": "read",
-    "note": "Rob Nelson via Eurogamer."
+    "note": "Dexerto's own summary: the profile sets how hard police respond. Nelson, to Eurogamer, explains why it exists."
    },
    {
     "url": "https://www.dexerto.com/wikis/gta-6/criminal-profile-system/",
@@ -6628,7 +6631,7 @@
  },
  {
   "id": "progression.cp-actions-trophy",
-  "text": "The Actions Speak Louder trophy needs 500 actions that change your Criminal Profile, good or bad; most players get it naturally.",
+  "text": "The Actions Speak Louder trophy needs 500 actions that change your Criminal Profile, good or bad; PowerPyx expects it to come on its own while you chase the other trophies and the 100% checklist.",
   "detail": null,
   "kind": "tip",
   "status": "reported",
@@ -6848,8 +6851,8 @@
  },
  {
   "id": "progression.police-description-couple",
-  "text": "Police descriptions include your clothes, car and whether you travel as a couple, so splitting up or changing outfits helps shake them.",
-  "detail": "Pre-release statement; not yet re-checked against a post-launch guide.",
+  "text": "A pre-release Insider Gaming report said police may get a description of your clothes, your vehicle and whether you are out as a pair, and reasoned that changing clothes or splitting up may help you lose them.",
+  "detail": "Pre-release (27 August 2026); not yet re-checked against a post-launch guide. The report does not credit the description detail to Rob Nelson: it comes after a mention of his IGN interview, as the writer's summary. Changing outfits or splitting up is the writer's own inference.",
   "kind": "mechanic",
   "status": "reported",
   "spoiler": 0,
@@ -6884,11 +6887,11 @@
     "url": "https://insider-gaming.com/gta-6-reactive-npcs-criminal-profiles-police/",
     "stance": "supports",
     "access": "read",
-    "note": "Pre-release, relaying Rob Nelson to IGN."
+    "note": "Pre-release: police 'may' get a description; the outfit and split-up advice is the writer's inference."
    }
   ],
   "first_seen": "2026-08-27",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -7420,7 +7423,7 @@
  },
  {
   "id": "progression.rel-check-in-text",
-  "text": "When apart, a quick check-in message from the partner menu (hold D-pad Right) helps keep the relationship up.",
+  "text": "When the two are apart, a quick check-in message (hold D-pad Right) helps keep the relationship up.",
   "detail": null,
   "kind": "tip",
   "status": "reported",
@@ -7461,7 +7464,7 @@
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -7901,8 +7904,8 @@
  },
  {
   "id": "progression.rel-locks-after-story",
-  "text": "After the story ends, the relationship locks at the highest level reached.",
-  "detail": null,
+  "text": "Once the story ends, the relationship level stops changing and stays where it was at the end.",
+  "detail": "gta.wiki says it locks on the last level reached; XboxPlay.games says reloading a hand save from before the end can change it; The Tab says only that it is locked.",
   "kind": "mechanic",
   "status": "anecdotal",
   "spoiler": 1,
@@ -7958,7 +7961,7 @@
    }
   ],
   "first_seen": "2026-11-26",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -8094,7 +8097,7 @@
  {
   "id": "progression.rel-late-story-detail",
   "text": "If the bond has broken, a Chapter 5 story mission offers Jason a Stay Together or Split Up choice that leads to different endings.",
-  "detail": "Beebom says the trigger is the heart between the two portraits breaking after long neglect.",
+  "detail": "Beebom says the bond has to break first: avoid time together and ignore each other's calls and messages until the heart shown between the two breaks. It gives no length of time.",
   "kind": "mechanic",
   "status": "disputed",
   "spoiler": 3,
@@ -8148,15 +8151,15 @@
    }
   ],
   "first_seen": "2026-11-24",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": "dispute.relationship-breakup",
   "impact": 2
  },
  {
   "id": "progression.dates-go-out",
-  "text": "With both at home, pick Go Out, or call your partner from the partner menu and invite them to a map activity, for dates such as mini-golf, dancing or scuba diving.",
-  "detail": null,
+  "text": "For a date, go home with both characters and pick Go Out, or choose an activity on the map and invite your partner; Dexerto names mini-golf, dancing and scuba diving.",
+  "detail": "gta.wiki quotes Rob Nelson, before release, saying players make their own dates: the zoo, kayaking or a walk along the beach. No page read says the invitation goes through the partner menu.",
   "kind": "tip",
   "status": "reported",
   "spoiler": 0,
@@ -8204,7 +8207,7 @@
    }
   ],
   "first_seen": "2026-11-30",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -8315,8 +8318,8 @@
  },
  {
   "id": "progression.switch-unlock-chapter-2",
-  "text": "Free switching between Jason and Lucia opens in Chapter 2, at the back-to-back missions Breakfast Run and Coffee Break.",
-  "detail": null,
+  "text": "You can swap between Jason and Lucia at will from Chapter 2, around Breakfast Run and the Coffee Break mission that follows it.",
+  "detail": "KeenGamer says straight after Breakfast Run; GTABoss (tier 4) says at the end of Coffee Break, which comes right after it.",
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
@@ -8365,19 +8368,19 @@
     "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching",
     "stance": "supports",
     "access": "read",
-    "note": "Prompt appeared shortly after Breakfast Run (tier 4)."
+    "note": "Switching from the end of Coffee Break, straight after Breakfast Run (tier 4)."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
  },
  {
   "id": "progression.switch-restrictions",
-  "text": "Missions marked J or L lock you to that character until they end, and a greyed-out portrait means the other one is busy.",
-  "detail": null,
+  "text": "Some missions need Jason or Lucia in particular, and switching stays off until they end; a greyed-out portrait means the other one is busy, for example leaving in a RydeMe.",
+  "detail": "KeenGamer: the game says which character a mission needs before it starts. No page read marks these missions J or L.",
   "kind": "mechanic",
   "status": "reported",
   "spoiler": 0,
@@ -8392,13 +8395,11 @@
    "cant switch during mission",
    "grey portrait",
    "character busy",
-   "j or l mission",
    "can't switch characters in a mission",
    "switch wheel greyed out",
    "why can't i swap to lucia right now",
    "stuck playing as jason",
    "character swap not working",
-   "letter next to mission name meaning",
    "can you change character mid story mission",
    "switching rules like gta 5",
    "protagonist swap locked",
@@ -8416,7 +8417,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -8466,7 +8467,7 @@
     "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching",
     "stance": "supports",
     "access": "read",
-    "note": "About one second; car keeps rolling (tier 4)."
+    "note": "About a second together; works whether the car is moving or stopped (tier 4)."
    }
   ],
   "first_seen": "2026-11-18",
@@ -8567,13 +8568,13 @@
     "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching",
     "stance": "supports",
     "access": "read",
-    "note": "Lists options by situation from an Xbox playthrough (tier 4)."
+    "note": "Lists the options by situation; names no platform (tier 4)."
    },
    {
     "url": "https://www.keengamer.com/articles/guides/how-to-switch-between-jason-and-lucia-in-gta-6/",
     "stance": "supports",
     "access": "read",
-    "note": "Menu holds the commands for the AI partner."
+    "note": "Hold D-pad Right for the menu; names switching and calling the partner back."
    },
    {
     "url": "https://chatgpt.com/",
@@ -8632,7 +8633,7 @@
     "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching",
     "stance": "supports",
     "access": "read",
-    "note": "'Ask Lucia to drive' option (tier 4)."
+    "note": "An on-foot partner-menu option, 'You drive', hands the partner the wheel (tier 4)."
    }
   ],
   "first_seen": "2026-11-18",
@@ -8643,7 +8644,7 @@
  },
  {
   "id": "progression.partner-weapon-handoff",
-  "text": "From the partner menu you can give or take weapons and have the partner follow in a separate vehicle.",
+  "text": "ChatGPT's first summary says the partner menu (hold D-pad Right) lets you give the partner weapons or take them back; an r/PS5 tips post adds that the partner can be told to follow in another car.",
   "detail": "Unverified; GTABoss lists Split Up & Take as a car option but no weapon exchange.",
   "kind": "mechanic",
   "status": "lead",
@@ -8682,7 +8683,7 @@
    }
   ],
   "first_seen": "2026-12-05",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -8690,7 +8691,7 @@
  {
   "id": "progression.cash-per-character",
   "text": "Cash in hand is per character: Jason and Lucia each carry their own, and each has a separate BuckMe checking account. Family Savings is the one pot they share.",
-  "detail": "Earlier this note said the BuckMe balance is shared. KeenGamer (30 Nov) and Gfinity (30 Nov) say each lead has their own checking account, with Family Savings shared; GTABoss once saw the same BuckMe balance on both, and GAMES.GG says they share an account.",
+  "detail": "Earlier this note said the BuckMe balance is shared. KeenGamer (30 Nov) and Gfinity (30 Nov) say each lead has their own checking account, with Family Savings shared. GTABoss (tier 4) agrees that cash on hand is separate but says both draw on one BuckMe balance.",
   "kind": "mechanic",
   "status": "confirmed",
   "spoiler": 0,
@@ -8730,7 +8731,7 @@
     "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching",
     "stance": "supports",
     "access": "read",
-    "note": "Jason $0 and Lucia $3,151 cash, both showing the same BuckMe balance (tier 4)."
+    "note": "Cash on hand is per character; says both share one BuckMe balance; no figures (tier 4)."
    },
    {
     "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
@@ -8755,7 +8756,7 @@
  },
  {
   "id": "progression.ch1-transition-fitness",
-  "text": "Jason's fitness is reduced when the story moves from Chapter 1 to Chapter 2.",
+  "text": "ChatGPT's first summary lists Jason's fitness among what drops when the story moves from Chapter 1 to Chapter 2; no player thread or guide read confirms it.",
   "detail": "No guide read today mentions a stat reset at the chapter change. It may confuse the loss of the home gym, or decay from missed windows during the transition.",
   "kind": "mechanic",
   "status": "lead",
@@ -8797,7 +8798,7 @@
    }
   ],
   "first_seen": "2026-12-05",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -8866,8 +8867,8 @@
  },
  {
   "id": "progression.stats-drop-only-in-play",
-  "text": "Fitness only slips when workout windows pass unused: the windows run on the in-game clock, and missing them regularly is what lowers a level.",
-  "detail": "No source reports stats falling during time away from the game: every drop described comes from in-game windows going by while you play. Each window opens about one in-game day after the last workout. No guide read on 7 December says whether the windows keep running after the story ends; the gym stays open then.",
+  "text": "Guides tie fitness loss to workout windows going unused: each window runs on a timer, and missing them again and again can cost a level. None reports stats dropping while the game is switched off.",
+  "detail": "Dexerto says regularly missing windows can lower fitness levels; Insider Gaming says progress is lost if you do not train before the window's timer runs out. gta.wiki puts the next window at about the same time the following in-game day. No guide read on 7 December says whether the windows keep running after the story ends.",
   "action": null,
   "action_spoiler": null,
   "kind": "mechanic",
@@ -8893,7 +8894,6 @@
    "stats drop offline",
    "fitness decay timer",
    "stats after the story",
-   "gym after ending",
    "missed workout window"
   ],
   "entities": [
@@ -8915,6 +8915,12 @@
     "access": "read",
     "basis": null,
     "note": "Lose progress if you do not exercise before the window's timer ends."
+   },
+   {
+    "url": "https://gta.wiki/w/Weightlifting",
+    "stance": "supports",
+    "access": "read",
+    "note": "The next window opens at about the same time the following day."
    }
   ],
   "first_seen": "2026-11-18",
@@ -8927,7 +8933,7 @@
  {
   "id": "progression.no-gta-v-skills",
   "text": "Each character has only three stats, Strength, Cardio and Focus. GTA V's driving, flying, shooting, stealth and lung-capacity skills are not in the game.",
-  "detail": "KamiLabs says so outright. Beebom and The Droid Guy list the same three and no others.",
+  "detail": "KamiLabs sets GTA V's seven skills (stamina, shooting, strength, stealth, flying, driving, lung capacity) against GTA VI's three; which ones are gone is read from that contrast. Beebom and The Droid Guy list the same three and no others.",
   "kind": "fact",
   "status": "anecdotal",
   "spoiler": 0,
@@ -9185,7 +9191,7 @@
  {
   "id": "progression.relationship-lowest-costs",
   "text": "At the lowest level, The Tab reports, you get none of the Focus bonuses that follow the final missions, police open fire whatever the crime, and the pair argue more.",
-  "detail": "The Tab says the pair stay together through the story whatever the level, and that a neglected bond apparently sets up the worst ending, without saying how. Beebom ties a split to a broken bond and a choice in Chapter 5, not to a level.",
+  "detail": "The Tab says the pair stay together through the story whatever the level, and that a neglected bond apparently sets up the worst ending, without saying how; it names no source for any of this. Beebom says the pair can split in Chapter 5: the bond must break first (its heart icon breaks if the two avoid each other and ignore calls and messages), and then a choice is offered. It ties the split to that broken bond, not to a level.",
   "action": null,
   "kind": "fact",
   "status": "anecdotal",
@@ -9242,7 +9248,7 @@
  {
   "id": "progression.switch-greyed-out-why",
   "text": "Other character greyed out in the switch menu? Switching opens partway through Chapter 2; a mission for one lead locks it until it ends; and just after a swap the other may be leaving in a RydeMe, so wait and reopen the menu.",
-  "detail": "Hold D-pad Right to open the Partner Menu, then press R1 (RB); a quick tap of Right sets off placed explosives instead (KeenGamer).\nIf one character stays greyed out after a Chapter 3 mission, update the game: the 30 November update fixed a switching lock there.\nOne player could not switch inside a shared safehouse with both leads idle; a reply says it depends on what the partner is doing (one comment, relayed; a lead only).",
+  "detail": "Hold D-pad Right to open the Partner Menu, then press R1 (RB); a quick tap of Right sets off placed explosives instead (KeenGamer).\nIf a lead stays greyed out, check the game is up to date: the 30 November update fixed an issue that blocked character swaps (Shacknews's list of the notes).\nOne player could not switch inside a shared safehouse with both leads idle; a reply says it depends on what the partner is doing (one comment, relayed; a lead only).",
   "kind": "tip",
   "status": "confirmed",
   "spoiler": 0,
@@ -9263,7 +9269,6 @@
    "stuck playing one character",
    "partner unavailable to switch",
    "character in rydeme cant switch",
-   "switch bug chapter 3 update",
    "cant switch in safehouse",
    "how to open partner menu",
    "update fixed switching",
@@ -9293,6 +9298,12 @@
     "access": "relay",
     "basis": "testimony",
     "note": "One comment: switching blocked in a shared safehouse."
+   },
+   {
+    "url": "https://www.shacknews.com/article/151506",
+    "stance": "supports",
+    "access": "read",
+    "note": "30 November notes: a fix for character swaps being blocked."
    }
   ],
   "first_seen": "2026-11-18",
@@ -9309,7 +9320,7 @@
  },
  {
   "id": "progression.cant-sleep-open",
-  "text": "You can sleep only in a bed at one of your safehouses, choosing a wake-up time. No guide read says what stops you using your own bed; players report beds stop working later in the story.",
+  "text": "Sleeping in a safehouse bed skips time to a wake-up time you pick. No guide read says what stops a bed working; players report their beds stop offering sleep later in the story.",
   "detail": "Players' workarounds: switching character helped for a while, and a bed in another room worked; saving and reloading did not (one thread with several players, relayed).\nRead 7 Dec 2026: KeenGamer's sleep guide and players' threads on having nowhere to sleep away from home.\nNo guide or thread says whether an update fixed it.",
   "kind": "open-question",
   "status": "reported",
@@ -9373,7 +9384,7 @@
  },
  {
   "id": "progression.sudden-deaths-open",
-  "text": "Health refills by itself only to the line on its bar; Zombix, Adrenaline, food or sleep restore the rest. Air runs out underwater, sharks can lurk by wrecks, and players report alligators. No guide read lists other causes of sudden death.",
+  "text": "Health refills by itself only to the line on its bar; Zombix, Adrenaline, food or sleep restore the rest. Air runs out underwater, sharks may be near wrecks, and players report alligators killing swimmers. No guide read lists other causes.",
   "detail": "Quick-use Zombix with L1 and Square (LB and X on Xbox), Adrenaline with L1 and Triangle (AltChar).\nPlayers report alligators killing them while they swam for shore or just after reaching an island; swimming away does not reliably work (two threads, relayed).\nRead 7 Dec 2026: AltChar's healing guide and GAMES.GG's swimming guide; neither covers dying with no clear cause.\nNo player thread was found on 7 December either.",
   "kind": "open-question",
   "status": "anecdotal",
@@ -9544,31 +9555,31 @@
    },
    {
     "url": "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
     "basis": "assertion",
-    "note": "Stats are under Progress > Stats."
+    "note": "Stats in the pause menu's Jason & Lucia profile and the Fitness app."
    },
    {
     "url": "https://beebom.com/how-to-increase-stats-in-gta-6/",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
     "basis": "assertion",
-    "note": "Stats are under Progress > Stats."
+    "note": "Stats in the pause menu's Jason & Lucia profile and the Fitness app."
    },
    {
     "url": "https://www.dexerto.com/wikis/gta-6/workout-guide/",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
     "basis": "assertion",
-    "note": "Stats are under Progress > Stats."
+    "note": "Stats in the pause menu's Jason & Lucia profile and the Fitness app."
    },
    {
     "url": "https://www.keengamer.com/articles/guides/gta-6-stamina-guide-how-to-work-out-and-increase-cardio/",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
     "basis": "assertion",
-    "note": "Stats are under Progress > Stats."
+    "note": "Stats in the pause menu's Jason & Lucia profile and the Fitness app."
    },
    {
     "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y92vcx/actual_gameplay_time/",
@@ -9578,7 +9589,7 @@
     "note": "The statistics menu splits playtime by character (not said to be first-hand)."
    }
   ],
-  "first_seen": "2026-11-18",
+  "first_seen": "2026-11-26",
   "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,

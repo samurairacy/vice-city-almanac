@@ -133,8 +133,8 @@
   },
   {
     "id": "law-crime.crimes-need-witness-alarm-or-camera",
-    "text": "A crime only draws police if a witness reports it, an alarm goes off or a camera records it; an unseen crime in an empty place brings no stars.",
-    "detail": null,
+    "text": "Most crimes bring police only when a witness reports them, an alarm goes off or a camera catches them; with nobody to see it, a crime in an empty spot earns no stars.",
+    "detail": "Rob Nelson told IGN a witness or an alarm is needed; Engadget and Newsweek both relay that interview, so they are one source. Newsweek adds cameras, and VICE's pre-release explainer counts shop cameras too. Exceptions in other notes: a restricted area brings police at once, and GTABase says a tracked stolen car can give you away.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -211,8 +211,8 @@
   },
   {
     "id": "law-crime.witnesses-call-or-fight-back",
-    "text": "Bystanders who see a crime may flee and phone the police, and some will fight back, including with guns.",
-    "detail": null,
+    "text": "People who see a crime may run off and ring 911, while others step in to fight, the odd one armed; someone you hold up at gunpoint can also pull or snatch a gun.",
+    "detail": "Newsweek reports Rob Nelson's demo for IGN; the hold-up part is Nelson speaking to Eurogamer, via Dexerto. Dexerto's piece also has bystanders noticing a crime and edging away.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -248,7 +248,7 @@
         "url": "https://newsweek.com/gta-6s-new-police-system-ends-the-easy-getaway-with-flock-like-cameras-12743394",
         "stance": "supports",
         "access": "read",
-        "note": "Civilians flee and call 911; some fight back."
+        "note": "Rob Nelson's demo for IGN: onlookers may run and ring 911 or step in, a few armed."
       },
       {
         "url": "https://www.dexerto.com/gta/rockstar-explains-why-gta-6-added-its-criminal-profile-system-3431455/",
@@ -258,7 +258,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -314,7 +314,7 @@
   },
   {
     "id": "law-crime.hollow-stars-unknown-suspect",
-    "text": "Hollow stars mean police know a crime happened but do not yet know who did it; leaving fast can avoid them entirely.",
+    "text": "Hollow stars mean police know a crime happened but not who did it; getting away quickly, before anyone identifies you, can keep it from escalating.",
     "detail": null,
     "kind": "mechanic",
     "status": "confirmed",
@@ -504,8 +504,8 @@
   },
   {
     "id": "law-crime.flashing-stars-line-of-sight-lost",
-    "text": "Flashing stars mean police have lost sight of you but are still searching; being spotted again restarts the chase.",
-    "detail": null,
+    "text": "Flashing stars tell you the police have stopped seeing you but are still hunting; if they spot you again, the chase is back on.",
+    "detail": "Engadget, relaying GameSpot, says the stars flash once you break line of sight, and KeenGamer's wanted table reads them the same way. That being seen again restarts the chase rests on GTABase, which could not be read on 7 Dec.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -542,11 +542,17 @@
         "url": "https://www.engadget.com/2322564/gta-6-wanted-level-star-system-details/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Relays GameSpot: the stars flash once you break line of sight."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-lose-the-cops-and-clear-your-wanted-level/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Its wanted table reads flashing stars as a search after police lose sight of you."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -554,7 +560,7 @@
   {
     "id": "law-crime.red-stars-heat-remains",
     "text": "Red stars mean the chase is over but you are still marked in a Heat area where police may recognise you and resume.",
-    "detail": "Red Bull describes a black-and-red variant meaning you no longer match the description or the CCTV and witnesses are gone; GTABase calls it Heat & Suspect Unknown.",
+    "detail": "Red Bull describes a black-and-red variant meaning you no longer match the description or the CCTV and witnesses are gone; GTABase and Gfinity call it Heat & Suspect Unknown.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -605,10 +611,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Also a black-and-red variant once you no longer match the description."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-wantedheat-level-system-explained",
+        "stance": "supports",
+        "access": "read",
+        "note": "Red heat: after you lose the police the area stays alert, and being seen there or another crime brings them back. Names a black-with-red-outline state Heat & Suspect Unknown."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -616,7 +628,7 @@
   {
     "id": "law-crime.one-and-two-star-responses",
     "text": "At one star nearby officers try to arrest you with basic force; at two stars, for things like car theft or resisting arrest, patrol cars chase with lethal weapons.",
-    "detail": "One star comes from minor theft, firing a gun, pointing one at police, stealing cash or hitting someone with a car (Red Bull Gaming).\nLosing one or two stars: break line of sight, then leave the search area on the map. One star is easy to shake (Beebom).\nIf the stars are still hollow, leave before officers arrive and they never lock on to you.",
+    "detail": "One star comes from minor theft, firing a gun, pointing one at police, stealing cash or hitting someone with a car (Red Bull Gaming).\nLosing one or two stars: break line of sight, then get out of the search area shown on the map (KeenGamer). Beebom calls one star relatively easy to escape.\nIf the stars are still hollow, leaving before officers arrive keeps it from escalating (Beebom).",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -667,6 +679,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "One star is relatively easy to escape."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-lose-the-cops-and-clear-your-wanted-level/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "General escape steps: break line of sight, then leave the search area shown on the map."
       }
     ],
     "first_seen": "2026-08-27",
@@ -678,7 +696,7 @@
   {
     "id": "law-crime.three-star-response",
     "text": "Three stars, earned by shootouts with police or robbing stores, add rifle-armed officers, K9 dogs, helicopters and roadblocks.",
-    "detail": "Losing three stars: an ordinary car rarely outruns police in the city. Take a supercar or a fast motorbike, or leave the car and go on foot through alleys and over fences (Beebom, from pre-release previews).\nAgainst roadblocks and spike strips, avoid long straight roads; dogs follow you on foot, so keep moving or get into a vehicle (GTA BOOM).\nChange car, clothes and look only once no officer can see you.",
+    "detail": "Losing three stars: in the city a standard car can barely get away. Beebom, from pre-release previews, suggests a hypercar or a fast motorbike, or leaving the car and going on foot through alleys and over fences.\nAgainst roadblocks and spike strips, avoid long straight roads; dogs track you on foot, so keep moving or put a vehicle between you and them (GTA BOOM).\nChange car, clothes and look only once no officer can see you.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -1054,7 +1072,7 @@
   },
   {
     "id": "law-crime.bank-vault-robbery-four-stars",
-    "text": "Robbing a major bank puts you straight on four stars, so plan the getaway route and a vehicle swap before going in.",
+    "text": "Hitting a big bank vault brings an immediate four-star wanted level, so sort out an escape route and a change of vehicle before you go in.",
     "detail": null,
     "kind": "warning",
     "status": "confirmed",
@@ -1116,7 +1134,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -1172,7 +1190,7 @@
         "url": "https://nerdschalk.com/how-to-rob-convenience-store-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": "Two stars after its robbery."
+        "note": "Two stars still showing while hiding after its robbery; does not say what the robbery itself gave."
       }
     ],
     "first_seen": "2026-11-19",
@@ -1435,7 +1453,7 @@
         "url": "https://beebom.com/gta-6-wanted-system-explained/",
         "stance": "mentions",
         "access": "read",
-        "note": "Spare outfits saved to the car trunk let you change after a chase (pre-release previews)."
+        "note": "Outfits can be stored in a car's trunk to change without a clothing store; page last updated before release."
       }
     ],
     "first_seen": "2026-11-19",
@@ -1522,7 +1540,7 @@
   },
   {
     "id": "law-crime.pay-n-spray-costs-200",
-    "text": "A Pay 'n' Spray respray costs $200 and makes a recognised vehicle unknown to police again.",
+    "text": "A respray at Pay 'n' Spray costs $200 and clears police recognition of the car you bring in.",
     "detail": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -1677,9 +1695,15 @@
         "stance": "supports",
         "access": "read",
         "note": "Stash the weapon used."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-wanted-levels-how-to-lose-the-police/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Weapon icon: unequip a sidearm; long guns go in the trunk or are thrown away."
       }
     ],
-    "first_seen": "2026-11-30",
+    "first_seen": "2026-11-20",
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": null,
@@ -1737,6 +1761,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Pre-release."
+      },
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wanted-levels-heat/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Splitting up clears the Accomplice icon; if either is caught, both are busted."
       }
     ],
     "first_seen": "2026-11-13",
@@ -1865,7 +1895,7 @@
   },
   {
     "id": "law-crime.heat-zone-persists",
-    "text": "After you escape, the crime area stays a Heat zone; returning while you still match the description can bring the chase back, and robbing the same store again draws a faster response.",
+    "text": "After you escape, the crime area stays a Heat zone: going back while you still match the description can restart the chase, and robbing the same store again while its area is still hot brings police faster.",
     "detail": null,
     "kind": "mechanic",
     "status": "confirmed",
@@ -1934,7 +1964,7 @@
   {
     "id": "law-crime.heat-cools-with-time",
     "text": "Heat cools gradually while you stay away from the area and avoid matching what police know.",
-    "detail": "No guide gives a time. Red Bull Gaming, KeenGamer and GAMES.GG all say only that it fades while you stay away and commit no crimes there. GAMES.GG adds that repeat crimes in one area keep patrols there longer.",
+    "detail": "No guide gives a time. Red Bull Gaming and KeenGamer say it fades while you stay away and stop matching what police know. GAMES.GG says to spend the time elsewhere without new crimes there, and that repeat crimes in one area keep more patrols there, even after the stars clear.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -2044,11 +2074,17 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Police units are not on the minimap; watch the roads instead."
+      },
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/rockstar-boss-says-gta-6s-police-can-be-harder-to-shake-off-than-before-but-its-fun-because-it-forces-you-to-think-more/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Rob Nelson (via TGG): police are off the radar in a chase and show up with Focus."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-09-15",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -2371,8 +2407,8 @@
   },
   {
     "id": "law-crime.profile-shapes-police-aggression",
-    "text": "A worse Criminal Profile makes police more aggressive; at Psycho they are far more likely to open fire on sight.",
-    "detail": null,
+    "text": "The worse your Criminal Profile, the rougher the police response; from Psycho downward, officers are much quicker to shoot without warning.",
+    "detail": "Red Bull puts the shoot-on-sight behaviour at Psycho and Irredeemable and says you can no longer surrender at those levels. Dexerto relays Rob Nelson saying profile ratings shape the police response, without detail.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -2418,7 +2454,7 @@
         "url": "https://www.redbull.com/gb-en/gta-6-criminal-profile-levels-explained",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "At Psycho and Irredeemable police shoot on sight much more readily and surrender is gone."
       }
     ],
     "first_seen": "2026-11-26",
@@ -2541,8 +2577,8 @@
   },
   {
     "id": "law-crime.surrender-button",
-    "text": "When an officer closes in, a Surrender prompt appears: press R1 (RB on Xbox). It stops the level rising but costs the same as being busted, and it is gone at the Psycho profile tier.",
-    "detail": "GAMES.GG adds that surrendering does not hurt your Criminal Profile. AllThingsHow: on foot the prompt appears as an officer nears (one who runs straight at you tackles you with no prompt), in a car when he reaches your door; its surrender cost $37 from BuckMe against $36 for a tackle. In a mission, surrendering reloads the last checkpoint with the wanted level kept.",
+    "text": "As an officer gets near, a Surrender prompt shows: R1 (RB on Xbox) gives you up. That keeps your wanted level from climbing but costs what an arrest costs, and the option vanishes from the Psycho profile tier up.",
+    "detail": "GAMES.GG says to hold the button, and that surrendering does not hurt your Criminal Profile. AllThingsHow: the prompt shows on foot as an officer nears, and one who runs straight at you tackles you with no prompt; its surrender cost $37 from BuckMe against $36 for a tackle. In a mission, surrendering reloads the last checkpoint and the police are still after you.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 0,
@@ -2584,7 +2620,7 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/what-happens-when-you-die-or-get-arrested-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Hold R1 or RB to surrender; it stops things escalating and leaves the Criminal Profile alone."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
@@ -2659,7 +2695,7 @@
   {
     "id": "law-crime.busted-wasted-losses",
     "text": "Being Busted or Wasted costs your pocket cash, any weapons you do not own, the stash bags you carry, and a small fee from your BuckMe account.",
-    "detail": "AllThingsHow's tests put the fee at about half to three quarters of a per cent of the BuckMe balance ($650 at $130,000). No jail time or bail payment is described by any post-release source.",
+    "detail": "AllThingsHow lists the charges players saw, such as $650 at about $130,000 and $1,551 at $206,890; by our arithmetic that is roughly half to three quarters of a per cent of the balance. GAMES.GG ties the fee to arrests only, and says bags in an impounded car can be got back by collecting it promptly. No page read mentions jail time or bail.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -2802,7 +2838,7 @@
   },
   {
     "id": "law-crime.busted-impounds-vehicle",
-    "text": "When Busted, the vehicle you were driving goes to an impound lot; retrieve it yourself or pay Scooter Bros to deliver it, and fetch it quickly to recover stash bags in the trunk.",
+    "text": "When Busted, your vehicle can be impounded; collect it yourself or pay Scooter Bros to deliver it. Guides differ on stash bags in it: GAMES.GG says fetching it promptly gets them back, Red Bull that robbery bags are lost.",
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
@@ -2850,13 +2886,13 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/what-happens-when-you-die-or-get-arrested-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "The car you were driving is impounded; collect it promptly to recover what was stored."
       },
       {
         "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
         "stance": "supports",
         "access": "read",
-        "note": "Owned vehicles may be impounded; Scooter Bros can deliver."
+        "note": "Owned vehicles may be impounded; Scooter Bros can deliver; says robbery stash bags are lost on arrest."
       }
     ],
     "first_seen": "2026-11-19",
@@ -2868,7 +2904,7 @@
   {
     "id": "law-crime.respawn-nearest-safe-location",
     "text": "After Wasted or Busted you respawn at the nearest safe location, not at a hospital or police station.",
-    "detail": "GAMES.GG is post-release; Vandal relays a YouTuber's hands-off studio session in September. A first-hand player report would settle it.",
+    "detail": "GAMES.GG is post-release. BoostBase says guides release you near the arrest rather than at a station, and that no hospital has been seen after an arrest or a death. Vandal relays an Italian YouTuber who watched a session at the studio in September and reports a police station after arrest and a hospital after death. A first-hand player report would settle it.",
     "kind": "mechanic",
     "status": "disputed",
     "spoiler": 0,
@@ -2904,25 +2940,39 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/what-happens-when-you-die-or-get-arrested-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "You return at the nearest safe location; no hospital or police station named."
       },
       {
         "url": "https://vandal.elespanol.com/noticia/2026270007/asi-te-penalizara-gta-6-si-te-arrestan-o-mueres-en-combate-adios-a-tus-armas-y-a-una-buena-suma-de-dinero/",
         "stance": "contradicts",
         "access": "read",
         "note": "Pre-release studio visit: police station after arrest, hospital after death."
+      },
+      {
+        "url": "https://allthings.how/?p=363244",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Busted examples let you out on streets near the arrest, one beside a clinic; no police station named. Says nothing of where you wake after dying."
+      },
+      {
+        "url": "https://www.boostbasegg.com/gta-6/guides/can-you-go-to-jail-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Released near where you were caught."
       }
     ],
     "first_seen": "2026-09-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.respawn-location",
     "impact": 1
   },
   {
     "id": "law-crime.respawn-hospital-or-station",
-    "text": "After death you respawn at a hospital, and after arrest outside a police station.",
-    "detail": null,
+    "text": "A pre-release account has you respawn at a hospital after dying and outside a police station after an arrest.",
+    "detail": "Vandal (27 Sep) reports it from MikeShowSha, a creator who played at the studio; Rockstar did not confirm it. GAMES.GG, writing after release, says both send you back to the nearest safe location.",
     "kind": "mechanic",
     "status": "disputed",
     "spoiler": 0,
@@ -2957,7 +3007,7 @@
         "url": "https://vandal.elespanol.com/noticia/2026270007/asi-te-penalizara-gta-6-si-te-arrestan-o-mueres-en-combate-adios-a-tus-armas-y-a-una-buena-suma-de-dinero/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Pre-release: a creator's studio session; hospital after death, police station after arrest."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/what-happens-when-you-die-or-get-arrested-in-gta-6/",
@@ -2967,7 +3017,7 @@
       }
     ],
     "first_seen": "2026-09-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.respawn-location",
     "impact": 1
@@ -3212,7 +3262,7 @@
   },
   {
     "id": "law-crime.tu-930-robbery-store-fixes",
-    "text": "Title Update 930.087.001 fixed robbed stores staying closed too long or never closing, clerks not appearing, NPCs not reacting to robberies, and alarms and CCTV cameras that could not be destroyed.",
+    "text": "Title Update 930.087.001 fixed robbed stores staying shut too long or not shutting at all, clerks not appearing, NPCs ignoring robberies, and destroying alarms and CCTV not working properly.",
     "detail": null,
     "kind": "bug",
     "status": "patched",
@@ -3256,7 +3306,7 @@
         "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Stores: clerks missing, robbed stores shutting too long or not at all; NPCs not reacting; alarm and CCTV destruction."
       },
       {
         "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
@@ -3268,13 +3318,13 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "The update fixed store closing times and destroying alarms and CCTV."
       },
       {
         "url": "https://meowdb.com/gta6/stick-ups",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Lists the store-closing fix, though the page shows a last update of 27 Nov."
       }
     ],
     "first_seen": "2026-11-27",
@@ -3291,7 +3341,7 @@
   },
   {
     "id": "law-crime.rob-almost-any-store",
-    "text": "You can try to rob almost any shop you walk into, not only the targets marked on the map.",
+    "text": "Most shops you can walk into can be held up, not just the robbery targets marked on the map.",
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
@@ -3333,18 +3383,18 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Shops without a robbery icon can be held up too, most of those you can enter."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "law-crime.store-robbery-how-to",
-    "text": "Draw a gun and aim at the clerk; some empty the register for you, otherwise open it with Triangle (Y) and take every stack.",
+    "text": "Point a gun at the clerk. Some hand over the till's cash on their own; if yours does not, open the register with Triangle (Y) and grab all the money before you go.",
     "detail": null,
     "kind": "mechanic",
     "status": "anecdotal",
@@ -3383,15 +3433,15 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "law-crime.safe-codes-via-focus",
-    "text": "Store safe codes are kept on the premises or known by a staff member; use Focus (L3+R3) to spot who knows it, but searching gives police more time.",
-    "detail": null,
+    "text": "A shop's safe code is either written down somewhere inside or known to a member of staff; Focus (L3+R3) can pick out who might know it, though the hunt gives police longer to arrive.",
+    "detail": "Beebom points to sticky notes in back offices and treats threatening staff as a last resort.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -3430,7 +3480,7 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Code on site or with staff; Focus (L3+R3) shows who may know; searching costs time."
       },
       {
         "url": "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
@@ -3446,14 +3496,14 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "law-crime.explosives-open-safes-damage-cash",
-    "text": "Explosives open a safe without its code but destroy part of the cash inside.",
+    "text": "Blowing a safe open spares you finding the code, at the cost of damaged cash inside.",
     "detail": null,
     "kind": "mechanic",
     "status": "anecdotal",
@@ -3494,14 +3544,14 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
   },
   {
     "id": "law-crime.store-cooldown-after-robbery",
-    "text": "A robbed shop closes or becomes unavailable for a while, so you cannot hit the same store back to back.",
+    "text": "After you rob a shop it closes, and you must wait until it reopens before you can hold it up again.",
     "detail": "GAMES.GG gives a couple of in-game days and says stores on the same street can close too; update 930.087.001 fixed stores closing too long or not at all.",
     "kind": "mechanic",
     "status": "reported",
@@ -3537,7 +3587,7 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "A robbed shop is out of action for a while; no robbing it twice in a row."
       },
       {
         "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
@@ -3581,7 +3631,7 @@
   },
   {
     "id": "law-crime.liquor-store-back-door-alerts-owner",
-    "text": "Forcing a liquor store's back door alerts the owner, so test your exit route before relying on it.",
+    "text": "The Key Lento liquor store has a back door you can use as an exit, but forcing it open alerts the owner, so check it before counting on it.",
     "detail": null,
     "kind": "tip",
     "status": "anecdotal",
@@ -3621,15 +3671,15 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
   },
   {
     "id": "law-crime.masks-reduce-recognition",
-    "text": "Wearing a mask, hat or glasses during a robbery makes you harder to identify on camera and by witnesses.",
-    "detail": null,
+    "text": "Covering up with a mask, a hat or glasses before a robbery makes it harder for security cameras to recognise you.",
+    "detail": "Beebom says police cannot identify a hidden face from CCTV; GAMES.GG warns they can still know the clothes you robbed in. GTABase, which could not be read on 7 Dec, says a mask clears the appearance heat icon. No page read says a disguise fools witnesses.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -3654,7 +3704,6 @@
       "cctv recognize me",
       "sunglasses hide identity",
       "do hats help when robbing",
-      "witness description",
       "avoid getting identified",
       "balaclava robbery",
       "wear glasses during crime"
@@ -3669,13 +3718,13 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Mask, hat or glasses make camera recognition harder; police can still know your clothes."
       },
       {
         "url": "https://beebom.com/gta-6-jewelry-stores-robberies-guide/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Mask, eyewear and headwear; a hidden face cannot be identified from CCTV."
       },
       {
         "url": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
@@ -3685,7 +3734,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -3902,8 +3951,8 @@
   },
   {
     "id": "law-crime.bags-safe-in-trunk",
-    "text": "Stash bags in a vehicle trunk stay safe unless the vehicle is destroyed or impounded; a car fits up to six, motorbikes none.",
-    "detail": null,
+    "text": "Stash bags left in your own vehicle's trunk should be safe unless it is destroyed or impounded; trunks take two to six bags (six is the most seen so far), and motorbikes take none.",
+    "detail": "Shacknews calls a personal vehicle only somewhat safe. GTABase, which could not be read on 7 Dec, says trunk bags may be lost if you fail to escape the police.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -3940,7 +3989,7 @@
         "url": "https://www.shacknews.com/article/151417/how-stash-bags-work-gta6",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "A personal vehicle is somewhat safe unless destroyed or impounded; two to six bags; no motorcycles."
       },
       {
         "url": "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
@@ -3950,15 +3999,15 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "law-crime.loot-worthless-until-fenced",
-    "text": "Loot is worth nothing until a fence buys it; fences pay different rates per loot type, so hover their map icons and sell to the best payer.",
-    "detail": null,
+    "text": "Stolen goods earn nothing until a fence takes them, and each fence prices each kind of loot differently, so hover the fences' map icons and compare before you drive over.",
+    "detail": "GAMES.GG lists the drop-off goods under Robberies in the map menu.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -3997,7 +4046,7 @@
         "url": "https://www.shacknews.com/article/151417/how-stash-bags-work-gta6",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Each buyer prices each kind of goods differently; hover a buyer on the map to see."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-stash-bags-where-to-sell-avoid-dye-packs/",
@@ -4013,14 +4062,14 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
   },
   {
     "id": "law-crime.fence-drop-off-procedure",
-    "text": "To sell, lose any wanted level, drive the bag to the fence and leave it in the drop box; payment follows.",
+    "text": "To sell at one of the early fences, which take goods by drop box, shake off any wanted level, drive the bag over in your trunk and leave it in the box; payment follows.",
     "detail": null,
     "kind": "tip",
     "status": "anecdotal",
@@ -4059,7 +4108,7 @@
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4168,13 +4217,13 @@
         "url": "https://www.shacknews.com/article/151417/how-stash-bags-work-gta6",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Brian and Donnie take your first stash bags; no rates or place given."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-stash-bags-where-to-sell-avoid-dye-packs/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Brian's Lockup and Donnie's Trailer, Key Lento, pay the least."
       }
     ],
     "first_seen": "2026-11-18",
@@ -4241,7 +4290,7 @@
   {
     "id": "law-crime.fence-tyrone-narcotics",
     "text": "Tyrone in La Perle, unlocked in Chapter 3 by Here, Kitty Kitty, pays the best rate for narcotics.",
-    "detail": "Narcotics high, jewelry medium, marked bills medium; he pays cash on the spot at his apartment (Red Bull, StealthyGaming).",
+    "detail": "Narcotics high, jewelry medium, marked bills medium (PowerPyx, Red Bull, xboxplay.games). Red Bull says he pays cash on the spot at his apartment.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -4307,7 +4356,7 @@
   {
     "id": "law-crime.fence-yasmani-best-jewelry-bills",
     "text": "Yasmani in Little Cuba, unlocked in Chapter 3 by Boobie Time, pays the best rates for jewelry and marked bills.",
-    "detail": "Narcotics medium, jewelry high, marked bills high; cash on the spot at his shop (Red Bull, StealthyGaming).",
+    "detail": "Narcotics medium, jewelry high, marked bills high (PowerPyx, Red Bull, Beebom). Red Bull says he pays cash on the spot at his shop.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -4390,7 +4439,7 @@
   },
   {
     "id": "law-crime.some-fences-become-unavailable",
-    "text": "Some fences become permanently unavailable as the story moves on, so do not sit on loot meant for an early buyer.",
+    "text": "As the story goes on, some fences leave for good while new contacts open; once an early buyer has gone, sell to the ones your progress has unlocked.",
     "detail": null,
     "kind": "warning",
     "status": "anecdotal",
@@ -4415,8 +4464,6 @@
       "can't find my fence anymore",
       "missable fences",
       "loot buyer no longer available",
-      "sell stolen goods before story moves on",
-      "hoarding loot bad idea",
       "fence missing from map",
       "permanent fence loss"
     ],
@@ -4432,7 +4479,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4775,6 +4822,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Follow the armoured van."
+      },
+      {
+        "url": "https://gta.wiki/w/Bank_Jobs",
+        "stance": "supports",
+        "access": "read",
+        "note": "The vault opens only when a security van makes a delivery."
       }
     ],
     "first_seen": "2026-11-24",
@@ -4785,7 +4838,7 @@
   },
   {
     "id": "law-crime.bank-vault-payouts",
-    "text": "Big bank vaults pay roughly $65,000 to $205,000 each with the jammer; Lombank Downtown and the main Lombank Ocean Beach vault are the richest, at $135,000 to $205,000.",
+    "text": "Big bank vaults pay roughly $65,000 to $205,000 each; Lombank Downtown and the main Lombank Ocean Beach vault are the richest, at $135,000 to $205,000.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -4807,7 +4860,6 @@
       "lombank vaults compared",
       "richest bank",
       "how much is a bank job worth",
-      "signal jammer bank",
       "ocean beach bank",
       "is robbing banks worth it",
       "most money from robbery"
@@ -4837,7 +4889,7 @@
         "url": "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "A vault job pays up to $205,000."
       },
       {
         "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
@@ -4861,7 +4913,7 @@
         "url": "https://fandomwire.com/richest-banks-to-rob-in-gta-6-ranked/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Ranks six vaults, the two richest at $135k to $205k."
       },
       {
         "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations",
@@ -4877,7 +4929,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -5261,8 +5313,8 @@
   },
   {
     "id": "law-crime.jewelry-stores-take-values",
-    "text": "Twenty jewelry stores show a take value on their map icon, from about $1,000 at low-security Key Lento shops to $25,000 at the top Vice City stores.",
-    "detail": null,
+    "text": "Each of the twenty jewelry stores has a take value on its robbery card: $1,000 to $10,000 at the three low-security shops (one in Key Lento, two in Balsero), up to $14,000 to $25,000 at the ten richest.",
+    "detail": "KeenGamer counts 20 stores and gives each one's security; Beebom lists the ten at $14,000 to $25,000; KeenGamer's fence guide says a jewelry robbery pays $10,000 to $25,000.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -5299,7 +5351,7 @@
         "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "20 stores with security and take; three low-security at $1,000 to $10,000, ten at $14,000 to $25,000."
       },
       {
         "url": "https://beebom.com/gta-6-jewelry-stores-robberies-guide/",
@@ -5318,10 +5370,16 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://allthings.how/?p=369961",
+        "stance": "supports",
+        "access": "read",
+        "note": "Each store's card shows a security level and a take value."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5393,8 +5451,8 @@
   },
   {
     "id": "law-crime.smash-n-grab-count-35",
-    "text": "There are 35 Smash 'n' Grab targets (jewelry stores and pawn shops), and 34 count toward 100% and the A Long Road trophy.",
-    "detail": null,
+    "text": "There are 35 Smash 'n' Grab targets (jewelry stores and pawn shops), and 100% completion and the A Long Road trophy need 34 of them.",
+    "detail": "No guide read names a store that is left out.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -5416,7 +5474,6 @@
       "pawn shops",
       "34 or 35",
       "rob all stores 100",
-      "which one doesn't count",
       "pawn shop robbery",
       "robbery checklist",
       "jewelry store count"
@@ -5430,8 +5487,8 @@
       {
         "url": "https://thedroidguy.com/gta-6-smash-n-grab-jewelry-stores-1295255",
         "stance": "supports",
-        "access": "snippet",
-        "note": "Search summary only."
+        "access": "read",
+        "note": "35 (20 jewelry, 15 pawn); credits the 34-of-35 rule for 100% to PowerPyx."
       },
       {
         "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
@@ -5443,7 +5500,7 @@
         "url": "https://gta.wiki/w/Smash_'n'_Grabs",
         "stance": "supports",
         "access": "read",
-        "note": "35 rows; 34 for 100% and A Long Road."
+        "note": "35 rows; 34 of them needed for 100% and A Long Road."
       },
       {
         "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
@@ -5459,7 +5516,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -6133,7 +6190,7 @@
   {
     "id": "law-crime.gang-raidable-operation-counts",
     "text": "39 Illegal Operations count: Kingfishers 3, Kolt & Associates 5, M7 2, La Polilla Negra 2, Final Chapter 4, San4San 5, PTT Youngin$ 2, Guardia Brothers 3, and 13 run by other criminals.",
-    "detail": "PowerPyx and KeenGamer give every gang's count, and the Illegal Operations checklist lists each site by gang. GTABase's pages for San4San, PTT Youngin$ and Final Chapter MC did not load, so those three counts rest on the two guides alone. The Ultimate Edition Illegal Goods Store, run by PTT Youngin$, is extra and not counted.",
+    "detail": "PowerPyx, KeenGamer, NoobFeed and GAMES.GG give the same count for every gang, and the Illegal Operations checklist lists each site by gang. GTABase's gang pages were not requested in the 7 Dec check. The Ultimate Edition Illegal Goods Store, run by PTT Youngin$, is extra and not counted.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -6284,7 +6341,7 @@
         "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Names the eight gangs; no Other Criminals group."
       }
     ],
     "first_seen": "2026-11-20",
@@ -6497,8 +6554,8 @@
   },
   {
     "id": "law-crime.illegal-ops-all-key-valuables",
-    "text": "An Illegal Operation only counts as done when every key valuable is taken; a message confirms it. Taking the safe alone is not enough.",
-    "detail": "Key valuables are usually a unique weapon variant, a luxury watch, a named car and one or more safes. Drugs and loose cash are extra loot, not key valuables. Progress > Gangs tracks each gang.",
+    "text": "An Illegal Operation only counts as done once every key valuable is taken, so taking the safe alone is not enough.",
+    "detail": "PowerPyx: key valuables are usually unique weapon variants, luxury watches and a safe with cash; KeenGamer counts a car among one safehouse's four. KeenGamer: killing the guards and taking the drugs does not complete a site. Progress > Gangs tracks each gang.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -6521,7 +6578,6 @@
       "what do i need to take from hideout",
       "luxury watch hideout",
       "progress gangs menu",
-      "hideout complete message",
       "missing item hideout",
       "gang hideout checklist",
       "named car hideout"
@@ -6549,19 +6605,19 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-watson-bay-safehouse-walkthrough-safe-code-vf-g1-and-kamacho/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "The house counts only once all four key valuables, the car among them, are taken."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "law-crime.illegal-ops-respawn",
-    "text": "Illegal Operations (gang hideouts) respawn: a finished site greys out and returns after a cooldown no guide times. Valuables missed on one visit still count later, and KeenGamer says the take grows as the story advances.",
-    "detail": "KeenGamer shows a 'gang temporarily disbanded' state before the site regroups. games.gg calls the wait long. PowerPyx saw Kingpin Bowling return in Chapter 3 after a few in-game weeks; relayed player reports put the wait at about 7 to 8 hours of play, within the same chapter.",
+    "text": "Gang hideouts (Illegal Operations) respawn: a cleared site greys out and returns after a wait no guide times. A missed Kingpin Bowling valuable can be taken on its return, and KeenGamer says takes rise with the story.",
+    "detail": "KeenGamer shows a 'gang temporarily disbanded' state before the site regroups. PowerPyx and GAMES.GG put Kingpin Bowling's return a few in-game weeks into Chapter 3; relayed player reports put the wait at about 7 to 8 hours of play, within the same chapter. Relayed reports also say safes and ordinary loot come back with a site, while uniques already taken generally do not. Whether a valuable missed at other sites still counts later is on no page read.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -6601,31 +6657,31 @@
         "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Completed sites grey out and respawn after enough time."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "'Gang temporarily disbanded' state; a missed Kingpin valuable respawns later."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Cleared sites grey out and return after enough in-game time; takes climb with the story."
       },
       {
         "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Kingpin returns in Chapter 3 after a few in-game weeks; missed valuables can be taken then."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Kingpin returns several in-game weeks into Chapter 3; come back for anything missed."
       },
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0ihlu/illegal_operation_not_respawning/",
@@ -6655,7 +6711,7 @@
   },
   {
     "id": "law-crime.illegal-ops-safe-opening",
-    "text": "Safes without a keypad open with Break Open (rotate the right stick). Keypad safes need the code; a Sticky Bomb also opens most, loudly, and can damage the contents.",
+    "text": "Safes with a Break Open prompt open by turning the right stick. Keypad safes need the code; a Sticky Bomb opens compatible keypad safes (KeenGamer) or any safe (Dexerto), loudly, and can damage the contents.",
     "detail": "KeenGamer: the Snap Gun cannot stand in for a code on reinforced keypad safes. Dexerto: explosives open any safe.",
     "kind": "mechanic",
     "status": "confirmed",
@@ -6694,29 +6750,29 @@
         "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Break Open prompt: turn the right stick; keypad: find the code nearby; lists sites whose safes need no code."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Explosives on compatible keypad safes draw attention and can damage contents; Snap Gun is no substitute for a code on reinforced safes."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Any safe can be blown open with explosives, loudly, drawing guards and police."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Without the code, plant a Sticky Bomb at the keypad; the blast is loud and brings police quickly."
       }
     ],
     "first_seen": "2026-11-26",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6783,8 +6839,8 @@
   },
   {
     "id": "law-crime.illegal-ops-count-forty-with-store",
-    "text": "Indexes that say 40 Illegal Operations include the Ultimate Edition Illegal Goods Store; the 39 others are what 100% and Pest Control need.",
-    "detail": "PowerPyx and NoobFeed list 39 plus the store; Insider Gaming and Dexerto list 40 with the store included.",
+    "text": "Indexes that count 40 Illegal Operations include the Ultimate Edition Illegal Goods Store; the other 39 are the ones 100% completion needs.",
+    "detail": "PowerPyx and NoobFeed list 39 plus the store and say the store is not needed for 100%; Insider Gaming's table of 40 includes it. Pest Control asks only for one operation from each of the nine groups (NoobFeed).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -6824,19 +6880,19 @@
         "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "39 numbered, plus the store as an Ultimate Edition bonus not needed for 100%."
       },
       {
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "A table of 40 that includes the Illegal Goods Store."
       },
       {
         "url": "https://www.noobfeed.com/articles/gta-6-all-illegal-operations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "39 standard operations; the store is extra and not needed for 100%; Pest Control wants one per group."
       }
     ],
     "first_seen": "2026-11-18",
@@ -6848,7 +6904,7 @@
   {
     "id": "law-crime.safe-codes-fixed-per-game",
     "text": "Gang hideout safe codes are the same in every game, so published codes work; Avery Pawn and Carter Mining are exceptions and Chatfield and Palmer may differ.",
-    "detail": "Every code list read (KeenGamer x2, VGC, Dexerto, IBTimes, VICE, Beebom) gives the same codes for the same sites; Kingpin's 0300 is universal.",
+    "detail": "VGC says some safes have fixed combinations, the same for every player; IBTimes and Dexerto list the hideouts with fixed codes; KeenGamer's Vice City page says gang sites' codes work on every visit. Where the code lists read overlap, at the four sites compared, they give the same code, though KeenGamer offers two for Palmer. No guide compares two saves.",
     "kind": "mechanic",
     "status": "disputed",
     "spoiler": 0,
@@ -6936,14 +6992,14 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.hideout-safe-codes-fixed",
     "impact": 2
   },
   {
     "id": "law-crime.safe-codes-randomised-per-game",
-    "text": "KeenGamer's Pest Control guide says hideout safe codes are randomised each game and must be found on site or on a downed guard.",
+    "text": "KeenGamer's Pest Control guide says hideout safe combinations are randomised, and that the code may be written somewhere on site or found on a downed guard.",
     "detail": "A GTA BOOM loot page dated before release says the same; it is not used as evidence.",
     "kind": "mechanic",
     "status": "disputed",
@@ -6979,7 +7035,7 @@
         "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Combinations randomised; look on site or search a downed guard."
       },
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y04ht8/anybody_found_a_solution_to_this_yet/",
@@ -6989,7 +7045,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.hideout-safe-codes-fixed",
     "impact": 2
@@ -7120,8 +7176,8 @@
   },
   {
     "id": "law-crime.kingpin-bowling-safe-code",
-    "text": "The Kingpin Bowling office safe code is 0300. The safe is in the small north-east office: go through Staff Only, then Storage, then Office.",
-    "detail": "Beebom describes the safe as on the south side; IBTimes as the back office near the pins. A notepad in front of the safe points to Brooks Boatworks. Cash inside: games.gg found about $3,400, Beebom $3,000 to $7,000.",
+    "text": "The Kingpin Bowling office safe code is 0300. Four guides put the safe in a small north-east office; KeenGamer's gang guide reaches it through the Staff Only door behind the counter, then Storage, then Office.",
+    "detail": "Beebom has you enter from the south side and turn right for the safe room. KeenGamer puts a notepad on the table in front of the safe that points to Brooks Boatworks. Cash inside: GAMES.GG found about $3,400, Beebom $3,000 to $7,000.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -7156,7 +7212,7 @@
         "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "0300; small office in the north-east corner."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
@@ -7174,13 +7230,13 @@
         "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Code 0300 with its leading zero; no position given."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "0300; Staff Only, Storage, then Office; a notepad by the safe."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
@@ -7192,7 +7248,7 @@
         "url": "https://beebom.com/gta-6-kingpin-bowling-alley-safe-code/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "0300; enter from the south side; $3k to $7k inside."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
@@ -7208,7 +7264,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7622,7 +7678,7 @@
   {
     "id": "law-crime.kingpin-bowling-safe-cash",
     "text": "The Kingpin Bowling safe holds a few thousand dollars: games.gg found about $3,400 and Beebom $3,000 to $7,000.",
-    "detail": "Insider Gaming's map estimate for the whole site is $21,100 to $29,500, which includes the items. Pill bags on the centre tables sell to Dunk.",
+    "detail": "Beebom's author found about $5,900 on a first visit. Pill bags on the centre tables sell to Dunk (GAMES.GG).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -7666,7 +7722,7 @@
       }
     ],
     "first_seen": "2026-11-28",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7733,7 +7789,7 @@
   },
   {
     "id": "law-crime.brooks-boatworks-safe-code",
-    "text": "The Brooks Boatworks keypad safe code is 6823. It is on the upstairs wall map (hold L2/LT to read it), and the notebook in the Stash House safe gives it too.",
+    "text": "The Brooks Boatworks keypad safe code is 6823. It is on the wall map upstairs at the site, and the notebook in the Stash House safe gives it too.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -7757,8 +7813,7 @@
       "can't open boatworks safe",
       "boatworks keypad pin",
       "how to crack the brooks safe",
-      "boat shop safe code",
-      "zoom in on the wall map"
+      "boat shop safe code"
     ],
     "entities": [
       "location:brooks-boatworks",
@@ -7769,47 +7824,47 @@
         "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "6823; says nothing of where the code is found."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "6823, on the wall map in the upstairs office."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "6823, from the wall map inside the site."
       },
       {
         "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "6823; a map upstairs in the grey building lists all three Kolt codes."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "6823; the Stash House notebook also carries it."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "6823; says nothing of where the code is found."
       },
       {
         "url": "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "The code is in a small safe at a Kolt residential building."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7863,8 +7918,8 @@
         "note": "The second safe credited a valuable for one player; the count itself is still unshown."
       }
     ],
-    "first_seen": null,
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.brooks-boatworks-valuable-count",
     "impact": 1
@@ -8122,7 +8177,7 @@
     ],
     "entities": [
       "location:brooks-boatworks",
-      "weapon:haunser-h-at"
+      "weapon:hauners-h-at"
     ],
     "sources": [
       {
@@ -8446,13 +8501,13 @@
         "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
         "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Lists the June Warehouse safe among those needing no code."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
         "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Vatra and Caracara only; no safe listed."
       },
       {
         "url": "https://alcasthq.com/gta-6-weapons-list/",
@@ -8487,7 +8542,7 @@
   },
   {
     "id": "law-crime.june-warehouse-location",
-    "text": "June Warehouse is in south Port Gellhorn just west of the Delights strip club, off US-9 and Glenwood Avenue. Enter by the gap in the fence left of the north-west gate.",
+    "text": "June Warehouse is in the south of Port Gellhorn, a short way west of the Delights strip club near US-9 and Glenwood Avenue. Skip the north-west gate and follow the fence left to a gap you can slip through.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -8526,17 +8581,17 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "South Port Gellhorn west of Delights; a fence gap left of the north-west gate."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "West of the Delights club; no entry route."
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -8860,31 +8915,31 @@
         "url": "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Randomised; threaten counter staff until Safe Code? shows; 3156 in the writer's game."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-hit-avery-pawn-walkthrough/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "6499 for the writer, who thought it might be random."
       },
       {
         "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Pawn codes are unique to a save; green note above the calendar by the office door."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Randomised; a green sticky note, or a Safe Code? option with staff."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Says the code changes between robberies; threaten staff for it."
       }
     ],
     "first_seen": "2026-11-18",
@@ -9362,7 +9417,7 @@
         "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "Names the Fishing Shacks at Wetman Bay."
+        "note": "Names the Fishing Shacks operation at Wetman Bay; gives the region as Pelican Valley."
       },
       {
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
@@ -9374,7 +9429,7 @@
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "Names the Fishing Shacks at Wetman Bay."
+        "note": "Puts the rifle in the Kingfishers' fishing shack on an island in Wetman Bay."
       },
       {
         "url": "https://gta6playertools.com/locations/unique-weapons",
@@ -10249,7 +10304,7 @@
   {
     "id": "law-crime.watson-bay-safehouse-valuables",
     "text": "Watson Bay Safehouse has four key valuables: the La Polilla Negra VF-G1 off the kitchen, the safe under the microwave, the B&G Ark Royal Quantum watch by the monitors, and the Canis Black Moth Kamacho in the garage.",
-    "detail": "The Kamacho has no tracker: Moses pays about $16,315 for it or registers it for $6,700 (KeenGamer, Beebom).",
+    "detail": "The Kamacho has no tracker: Moses pays about $16,315 for it or registers it for $6,700 (KeenGamer; Beebom gives no figures).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -10293,7 +10348,7 @@
         "url": "https://beebom.com/gta-6-watson-bay-safehouse-safe-code/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Positions of the watch, rifle, safe and car; no prices."
       },
       {
         "url": "https://insider-gaming.com/gta-6-watson-bay-safehouse-all-key-valuables/",
@@ -10327,7 +10382,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -10507,13 +10562,13 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-watson-bay-safehouse-walkthrough-safe-code-vf-g1-and-kamacho/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "No tracker; Moses pays $16,315; registration $6,700."
       },
       {
         "url": "https://beebom.com/gta-6-watson-bay-safehouse-safe-code/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "The Kamacho is in the garage; no tracker or price given."
       },
       {
         "url": "https://www.gtabase.com/gta-6/vehicles/black-moth-kamacho",
@@ -10967,7 +11022,7 @@
         "url": "https://insider-gaming.com/gta-6-biker-hideout-all-key-valuables/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Revolver under a Final Chapter poster by the door, big safe (1982), chopper; also lists the meth."
       },
       {
         "url": "https://www.gtaboom.com/gta-6-biker-hideout-safe-code-walkthrough-dab6",
@@ -10985,25 +11040,25 @@
         "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "Names the Thirsty Wolf biker hideout."
+        "note": "Revolver in an open case in the hideout's main office, east of Ambrosia; no Thirsty Wolf name."
       },
       {
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "mentions",
         "access": "read",
-        "note": "Names the Thirsty Wolf biker hideout."
+        "note": "Biker Hideout in Leonard County, by Lake Leonida; no Thirsty Wolf name."
       },
       {
         "url": "https://gta6playertools.com/locations/unique-weapons",
         "stance": "mentions",
         "access": "read",
-        "note": "Names the Thirsty Wolf biker hideout."
+        "note": "Weapon case under the black flag in the back room of a biker bar near Ambrosia."
       },
       {
         "url": "https://meowdb.com/gta6/unique-weapons",
         "stance": "mentions",
         "access": "read",
-        "note": "Names the Thirsty Wolf biker hideout."
+        "note": "Revolver on a desk under a Final Chapter MC banner, biker bar near Ambrosia."
       }
     ],
     "first_seen": "2026-11-23",
@@ -11107,8 +11162,8 @@
   },
   {
     "id": "law-crime.irons-valuables",
-    "text": "Irons Building Supply in Ambrosia holds the Final Chapter KVGA-12 shotgun and a no-code safe; six bikers stand on its roof.",
-    "detail": null,
+    "text": "Irons Building Supply in Ambrosia holds the Final Chapter KVGA-12 shotgun and a no-code safe; climb to its roof and bikers show up there for a deal.",
+    "detail": "PowerPyx's trophy guide suggests the spot for Gunslinger: six of the bikers stand bunched together. It does not give the group's total.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -11145,13 +11200,13 @@
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Final Chapter KVGA-12 at Irons Building Supply, Ambrosia; no safe or roof detail."
       },
       {
         "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Lists Irons Building Supply among the safes needing no code."
       },
       {
         "url": "https://alcasthq.com/gta-6-weapons-list/",
@@ -11176,10 +11231,16 @@
         "stance": "mentions",
         "access": "read",
         "note": "Names Irons Building Supply."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Gunslinger: on the roof, bikers arrive for a deal; six stand close together."
       }
     ],
-    "first_seen": "2026-12-03",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -11480,31 +11541,31 @@
         "url": "https://www.gtaboom.com/gta-6-janjaks-garage-robbery-guide-f2fb",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Walkthrough: note on the fridge read 4444 for the author; tall safe left of the office desk."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Code 4444 from the fridge sticky note; safe in the room beside the garage office."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Table: La Perle, code 4444, sticky note on the office fridge."
       },
       {
         "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "La Perle, code 4444, check the fridge sticky note."
       },
       {
         "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Lists code 4444, La Perle, Chapter 1; codes not independently verified."
       }
     ],
     "first_seen": "2026-11-22",
@@ -11812,7 +11873,7 @@
   {
     "id": "law-crime.illegal-goods-store-loot",
     "text": "The Ultimate Edition Illegal Goods Store holds the Eris Fresh DSG, the Maibatsu Tropical Manchez and a no-code safe.",
-    "detail": "Insider Gaming names the weapon and bike; VICE names the safe. No venue guide was readable.",
+    "detail": "Insider Gaming names the weapon and the bike, which it prints as the Maibatsu Tropical Sanchez; the vehicle notes' sources call it the Tropical Manchez. VICE names the no-code safe and marks the store Ultimate Edition. No venue guide was readable.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -11851,37 +11912,37 @@
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Eris Fresh DSG and a Maibatsu Tropical Sanchez (its spelling) at the Illegal Goods Store."
       },
       {
         "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Lists the Ultimate Edition Illegal Goods Store among the safes needing no code."
       },
       {
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "mentions",
         "access": "read",
-        "note": "Ultimate Edition Illegal Goods Store."
+        "note": "Puts the Eris Fresh DSG at the Illegal Goods Store in Southside; no edition named."
       },
       {
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "Ultimate Edition Illegal Goods Store."
+        "note": "Puts the Eris Fresh DSG at the Illegal Goods Store in Southside; no edition named."
       }
     ],
     "first_seen": "2026-12-03",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
   },
   {
     "id": "law-crime.guardia-sites-raul-job",
-    "text": "Saber Shipping Facility, Saber Shipping Yard and Casa Guardia are a Chapter 3 job Raul gives Jason and Lucia.",
-    "detail": null,
+    "text": "Insider Gaming says Raul wants Jason and Lucia to rob three illegal operations in Chapter 3, the Saber Shipping Facility and Yard among them; the Facility's office map gives the safe codes for both and for Casa Guardia.",
+    "detail": "Neither page names the third operation outright or calls the three a single job; that Casa Guardia is the third is the Almanac's reading of the office map.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -11919,17 +11980,17 @@
         "url": "https://insider-gaming.com/gta-6-saber-shipping-facility-all-key-valuables/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "One of the places Raul wants Jason and Lucia to hit in Chapter 3; its office map gives three sites' safe codes."
       },
       {
         "url": "https://insider-gaming.com/gta-6-saber-shipping-yard-all-key-valuables/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "One of three operations Raul asks Jason and Lucia to rob; its code comes from the Facility."
       }
     ],
     "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -11973,13 +12034,13 @@
         "url": "https://insider-gaming.com/gta-6-saber-shipping-facility-all-key-valuables/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Upstairs office map holds the codes for all three Saber and Guardia sites."
       },
       {
         "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "1122; the office wall map gives clues to the other two codes."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
@@ -11991,13 +12052,13 @@
         "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Gives 1122 only; no map mentioned."
       },
       {
         "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Gives 1122 only; no map for the other two sites."
       }
     ],
     "first_seen": "2026-11-22",
@@ -12009,7 +12070,7 @@
   {
     "id": "law-crime.saber-facility-valuables",
     "text": "Saber Shipping Facility key valuables: the upstairs-office safe, the Guardia Brothers VF5 SMG and the B&G Ark Royal Ashore watch on the table opposite the computer.",
-    "detail": "KeenGamer and GTA BOOM also put an Ark Royal Ashore at Southside Trap House; both sites may hold one.",
+    "detail": "Insider Gaming has the VF5 in a weapon case on a table on the floor above the lobby. The Southside Trap House note records an Ark Royal Ashore there too, from other guides; the pages cited here place one only at this facility.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -12047,13 +12108,13 @@
         "url": "https://insider-gaming.com/gta-6-saber-shipping-facility-all-key-valuables/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Upper-office safe (1122), VF5 in a case above the lobby; watch named, not placed."
       },
       {
         "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Watch on the table across from the cash by the computer; safe 1122."
       },
       {
         "url": "https://alcasthq.com/gta-6-weapons-list/",
@@ -12087,7 +12148,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -12218,8 +12279,8 @@
   },
   {
     "id": "law-crime.saber-yard-valuables",
-    "text": "Saber Shipping Yard, across the water from Little Cuba, holds the office safe, the Guardian ES18 in a weapon case and the Dundreary Cherry Bomb Chino.",
-    "detail": "Insider Gaming: come in from the water.",
+    "text": "Saber Shipping Yard, on the water between Salton and Little Cuba, holds an office safe (8046), the Guardian ES18 and the Dundreary Cherry Bomb Chino; guides differ on whether the pistol sits in a case or in the safe.",
+    "detail": "Insider Gaming and Output Lag put the ES18 in a weapon case in a back room; Screen Rant puts it inside the back-office safe. GTA BOOM files the yard under Little Cuba, Insider Gaming under east Salton. Insider Gaming suggests coming in from the water, where there are fewer guards.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -12257,7 +12318,7 @@
         "url": "https://insider-gaming.com/gta-6-saber-shipping-yard-all-key-valuables/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Safe 8046; ES18 in a weapon case down the stairs; Chino in the front compound; come in by water."
       },
       {
         "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
@@ -12275,29 +12336,29 @@
         "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "AlcastHQ puts it in the back-office safe (code 8046) rather than a weapon case."
+        "note": "Puts the ES18 inside the back-office safe (8046), not a case."
       },
       {
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "mentions",
         "access": "read",
-        "note": "AlcastHQ puts it in the back-office safe (code 8046) rather than a weapon case."
+        "note": "Lists the ES18 at Saber Shipping Yard, Little Cuba; no spot given."
       },
       {
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "AlcastHQ puts it in the back-office safe (code 8046) rather than a weapon case."
+        "note": "ES18 in a gun case in a back room behind a white curtain."
       },
       {
         "url": "https://meowdb.com/gta6/unique-weapons",
         "stance": "mentions",
         "access": "read",
-        "note": "AlcastHQ puts it in the back-office safe (code 8046) rather than a weapon case."
+        "note": "ES18 in an open gun case on a warehouse bench; names no site."
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -12420,19 +12481,19 @@
         "url": "https://insider-gaming.com/gta-6-casa-guardia-all-key-valuables/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Safe, watch upstairs, FRA in the caged area downstairs; no car."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Names the Benefactor Nightlight Schafter, parked behind the building."
       },
       {
         "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Safe, watch by the roof route, FRA in a fenced area, Schafter out back."
       },
       {
         "url": "https://alcasthq.com/gta-6-weapons-list/",
@@ -12444,19 +12505,19 @@
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "mentions",
         "access": "read",
-        "note": "AlcastHQ: top floor of Casa Guardia."
+        "note": "Lists the FRA at Casa Guardia, Little Cuba; no room given."
       },
       {
         "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "AlcastHQ: top floor of Casa Guardia."
+        "note": "Lists the FRA as a key valuable at Casa Guardia; no room given."
       },
       {
         "url": "https://gta6playertools.com/locations/unique-weapons",
         "stance": "mentions",
         "access": "read",
-        "note": "AlcastHQ: top floor of Casa Guardia."
+        "note": "Puts the FRA in a small room across from the stairs."
       }
     ],
     "first_seen": "2026-11-27",
@@ -12550,7 +12611,7 @@
         "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Casa Guardia: down the stairs, through the right-hand doorway, safe behind the cash desk; code 1965."
       },
       {
         "url": "https://www.reddit.com/r/GTAVI/comments/1y5gvcc/luckiest_most_bumbled_job/",
@@ -13090,25 +13151,25 @@
         "url": "https://insider-gaming.com/gta-6-chatfield-storage-logistics-all-key-valuables/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "5800 on a laptop in a container near the tent; no email named."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "5800, marked as possibly varying; email on the container's laptop."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "5800; an email on a laptop in a yard container."
       },
       {
         "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "5800 on the laptop in the open container."
       },
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1y04ht8/anybody_found_a_solution_to_this_yet/",
@@ -13195,10 +13256,16 @@
         "stance": "mentions",
         "access": "read",
         "note": "Names Chatfield as where the pistol is."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Safe and ES9 upstairs, Emerus in a container in the yard; both Emerus cars can be registered once Moses opens registration in Chapter 2."
       }
     ],
-    "first_seen": "2026-12-04",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -13328,13 +13395,13 @@
         "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
         "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Both armory safes open without a code."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
         "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Two codeless armory safes, the Heathen on the wall, the Emerus in the garage."
       },
       {
         "url": "https://alcasthq.com/gta-6-weapons-list/",
@@ -13364,7 +13431,7 @@
         "url": "https://gta6playertools.com/locations/unique-weapons",
         "stance": "mentions",
         "access": "read",
-        "note": "Names Vespucci Mansion."
+        "note": "The Heathen is in the room with the two safes."
       }
     ],
     "first_seen": "2026-11-26",
@@ -13437,8 +13504,8 @@
   },
   {
     "id": "law-crime.gas-station-meth-front-valuable",
-    "text": "The Gas Station Meth Front is the 247 station in Emerald Springs. Its key valuable is the storage-room deposit box (about $4,400), which needs the Snap Gun.",
-    "detail": "xboxplay: an office deposit box ($1,300) and meth packs are extra.",
+    "text": "The Gas Station Meth Front is the 247 station in Emerald Springs. xboxplay counts the storage-room deposit box (about $4,400) as its key valuable, and uses the Snap Gun on the storage-room door because forcing it is noisy.",
+    "detail": "xboxplay also lists an office deposit box ($1,300) and four meth packs. Insider Gaming's list of illegal operations names no key valuable here and puts the site at $6,300 to $10,500 in cash. Neither page says what opens the storage-room box.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -13455,10 +13522,8 @@
     "asks": [
       "gas station meth front loot",
       "247 station deposit box",
-      "how to open the deposit box at the gas station",
       "emerald springs meth front",
       "meth lab gas station",
-      "snap gun deposit box",
       "meth packs",
       "office deposit box",
       "storage room box",
@@ -13477,25 +13542,25 @@
         "url": "https://xboxplay.games/gta-6/gta-6-247-gas-station-meth-front-walkthrough-loot-77729",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Storage-room box about $4,400; Snap Gun for the storage-room door; office box $1,300; meth packs."
       },
       {
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Emerald Springs; no key valuable listed; $6,300 to $10,500 in cash."
       }
     ],
     "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
   },
   {
     "id": "law-crime.walker-farm-valuable",
-    "text": "Walker Farm in Frogswater has a single key valuable, the safe by the computer screens (about $4,465); the mushrooms are not key valuables.",
-    "detail": null,
+    "text": "At Walker Farm in Frogswater, GTA BOOM found the safe on the table by the computer screens, paying $4,465; Insider Gaming's table lists only a cash range and no other key valuable.",
+    "detail": "GTA BOOM treats the mushrooms in the three rooms as a separate haul for a fence; neither page says whether they count as key valuables. Insider Gaming's take range is $6,900 to $13,300.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -13532,17 +13597,17 @@
         "url": "https://www.gtaboom.com/gta-6-walker-farm-robbery-safe-mushroom-stash-215b",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Safe beside the computer screens paid $4,465; mushrooms a separate haul."
       },
       {
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Table gives a cash range of $6,900 to $13,300 and no other valuables."
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -13618,7 +13683,7 @@
   {
     "id": "law-crime.carter-mining-code-varies",
     "text": "The Carter Mining Boathouse safe code differs between games: read it from the note on the drug-packing table. Guides saw 0886, 9842, 2020 and 2132.",
-    "detail": "Beebom took about $13,000 to $14,000 from the safe.",
+    "detail": "Beebom found about $14,000 in the safe, and puts the whole site at $13,000 to $14,000. Beebom's 9842 came from other players; Vice found a second note in the basement, and GTABoom found its note on a worktable near the door.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -13675,7 +13740,7 @@
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -16101,8 +16166,8 @@
   },
   {
     "id": "law-crime.smash-n-grab-needs-back-safe",
-    "text": "A Smash 'n' Grab only counts once you also loot the back-room safe where the store has one; smashing the display cases alone may leave it incomplete.",
-    "detail": null,
+    "text": "Where a store has a back-room safe, loot it as well as the display cases: guides warn that smashing the cases alone may not mark the Smash 'n' Grab complete.",
+    "detail": "PowerPyx, gta.wiki, Power Up Gaming and The Droid Guy all hedge it; FinalBoss only says to loot the safe where the job has one.",
     "kind": "warning",
     "status": "confirmed",
     "spoiler": 0,
@@ -16200,11 +16265,11 @@
         "url": "https://thedroidguy.com/gta-6-smash-n-grab-jewelry-stores-1295255",
         "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Relays PowerPyx's warning that cases alone may not count; lists an unlooted back-room safe as a cause."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -16320,19 +16385,19 @@
         "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "35 stores; 10, 6, 11 and 8 in the four take bands."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "The 20 jewelry stores in the same four bands (3, 1, 6, 10)."
       },
       {
         "url": "https://thedroidguy.com/gta-6-smash-n-grab-jewelry-stores-1295255",
         "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Repeats PowerPyx's bands."
       }
     ],
     "first_seen": "2026-11-18",
@@ -16408,7 +16473,7 @@
   },
   {
     "id": "law-crime.yasmani-jewelry-targets-fixed-codes",
-    "text": "The three jewelry stores Yasmani sends you to have safe codes that are the same in every game; other store safes need the code found on site.",
+    "text": "The three jewelry stores Yasmani sends you to have fixed safe codes; at other stores the code has to be found on site or got from a frightened employee.",
     "detail": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -16447,17 +16512,17 @@
         "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "The three Yasmani codes are fixed; elsewhere find the code or scare an employee."
       },
       {
         "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Three Yasmani objectives use safe codes; does not say they are fixed."
       }
     ],
-    "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -17871,7 +17936,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
         "stance": "supports",
         "access": "read",
-        "note": "County and take."
+        "note": "Take $135k to $205k; no county given for the vault banks."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
@@ -17901,7 +17966,7 @@
         "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations",
         "stance": "supports",
         "access": "read",
-        "note": "Same payout."
+        "note": "Same take; places all eight vault banks in Vice-Dale County."
       }
     ],
     "first_seen": "2026-11-18",
@@ -18035,7 +18100,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
         "stance": "supports",
         "access": "read",
-        "note": "County and take."
+        "note": "Entry 19, $135k to $205k; no county given for the vault banks."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
@@ -18065,7 +18130,7 @@
         "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations",
         "stance": "supports",
         "access": "read",
-        "note": "Same payout."
+        "note": "Main branch, same take; all eight vault banks in Vice-Dale County."
       }
     ],
     "first_seen": "2026-11-18",
@@ -18695,7 +18760,7 @@
   },
   {
     "id": "law-crime.bank-safe-codes-per-save",
-    "text": "Bank safe codes differ between games: look for the number on a sticky note, a computer screen or a guard in the office.",
+    "text": "Bank safe codes are not the same in every game: look for the number on a sticky note or computer screen in the office, or get it from a guard or the staff.",
     "detail": null,
     "kind": "mechanic",
     "status": "confirmed",
@@ -18735,23 +18800,23 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Free-roam safe combinations can change, so old codes may fail."
       },
       {
         "url": "https://gta.wiki/w/Bank_Jobs",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "The code is on a sticky note, a computer screen or a guard."
       },
       {
         "url": "https://meowdb.com/gta6/robberies",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "A random code per save; office computer, or ask the staff."
       }
     ],
     "first_seen": "2026-11-29",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -19418,7 +19483,7 @@
     "text": "A Payday Loans robbery only counts once both the teller's counter cash and the back-room safe are taken; counter cash alone leaves the store incomplete.",
     "detail": null,
     "kind": "warning",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -19461,29 +19526,29 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Says the job counts only once counter and safe are both looted."
       },
       {
         "url": "https://gta.wiki/w/Payday_Loans",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
-        "note": "Calls it a three-part job: counter, safe, escape."
+        "note": "Calls it a three-part job (counter, safe, escape); does not say a skipped step leaves it incomplete."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
-        "note": "Rob the counter and the back-room safe."
+        "note": "Tells you to rob the counter and the back-room safe; does not say both are needed to count."
       },
       {
         "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-payday-loan-store-locations-aZlQO5G368xU",
-        "stance": "supports",
+        "stance": "mentions",
         "access": "read",
-        "note": null
+        "note": "Gives counter, safe and escape as the steps; does not say both are needed."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -19739,7 +19804,7 @@
   },
   {
     "id": "law-crime.stick-up-convenience-vice-dale",
-    "text": "PowerPyx lists 37 convenience stores to stick up in Vice-Dale County, among them the Leonida Truck Stop, Hugo's Quick-Mart and Ocean Beach's !Superprecious! Market.",
+    "text": "PowerPyx lists 37 convenience stores to stick up in Vice-Dale County, among them the Leonida Truck Stop, Hugo's Quick-Mart and !Superprecious! Market.",
     "detail": "Stores, as PowerPyx names them: Leonida Truck Stop; Globe Oil Food Center – Hamlet; Righto Cash & Carry; Ramon's Groceries; LTD Food Mart – Hamlet; 247 – Hamlet; Xero Food Mart – Southside; Ron Stop'N'Snack – Southside; Wells Rosa; 247 – West Vice-Dale County; Xero Food Mart – Tequesta; Quick Picks Mini Mart; 247 – Downtown; Ron Stop'N'Snack – Little Cuba; Xero Food Mart – Salton; Ron Stop'N'Snack – Salton; Delgado & Sons; Ron Stop'N'Snack – Balsero (two stores); Globe Oil Food Center – Crosstown; Hugo's Quick-Mart; XYZ Market; Xero Food Mart – Crosstown; Emilio's Auto Center Food Store; Rico's Convenience Store; Xero Food Mart – Rockridge; Blessed Food Market; Vetiver Minimarket; 247 – Bayside; Xero Food Mart – La Perle; Ron Stop'N'Snack – Bayside; 247 – Washington Beach; Ron Stop'N'Snack – Washington Beach; A&L Surf Mart; 247 – Ocean Beach; LTD Food Mart – Ocean Beach; !Superprecious! Market.",
     "kind": "fact",
     "status": "reported",
@@ -19807,7 +19872,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -20405,7 +20470,7 @@
   },
   {
     "id": "law-crime.stick-up-count-91",
-    "text": "The game tracks 91 stores you can stick up; the 100% checklist shows stick-up progress out of 91.",
+    "text": "The map tracks 91 stick-up locations, of which 50 different ones count toward 100% (theclick); FinalBoss gives the progress as a total out of 91.",
     "detail": null,
     "kind": "fact",
     "status": "disputed",
@@ -20454,7 +20519,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.stick-up-count",
     "impact": 1
@@ -20700,8 +20765,8 @@
   },
   {
     "id": "law-crime.stick-up-back-safe",
-    "text": "Some stick-up stores have a back-room safe; the game says its code is sometimes kept on site or known by the staff.",
-    "detail": null,
+    "text": "The game's Stick Ups help, as NiaDB quotes it, says a store safe's code may be somewhere on the premises or known to a member of staff.",
+    "detail": "NiaDB does not say which stick-up stores have a safe or where it sits.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -20717,7 +20782,6 @@
       "safe-codes"
     ],
     "asks": [
-      "store back room safe",
       "convenience store safe code",
       "where to find the safe code in a shop",
       "gas station safe combination",
@@ -20726,8 +20790,6 @@
       "ask clerk for safe code",
       "make cashier open the safe",
       "store robbery extra money",
-      "safe in liquor store back",
-      "holdup back room safe",
       "where is the code in a store"
     ],
     "entities": [
@@ -20738,19 +20800,19 @@
         "url": "https://meowdb.com/gta6/stick-ups",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Quotes the in-game help: a safe code may be kept on site or known by staff. No back-room safe mentioned."
       }
     ],
     "first_seen": "2026-11-27",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
   },
   {
     "id": "law-crime.stick-up-take-bands",
-    "text": "Stick-up map cards show takes from $50 to $500 up to $1,000 to $3,000; most convenience stores read $500 to $2,000, and liquor stores pay up to about $3,000.",
-    "detail": null,
+    "text": "Stick-up map cards show takes from $50 to $500 up to $1,000 to $3,000; most convenience-store cards that show a figure read $500 to $2,000, and PowerPyx puts liquor stores at $100 to $3,000 depending on the store.",
+    "detail": "NiaDB saw a figure on 11 of its 35 convenience stores, 8 of them $500 to $2,000; the others showed none.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -20799,11 +20861,11 @@
         "url": "https://www.powerpyx.com/gta-6-all-liquor-stores-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "14 liquor stores, robbable for $100 to $3,000 depending on the store."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -21134,7 +21196,7 @@
         "url": "https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Hook, pull from the wall, drag until it breaks; a sticky bomb opens it."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-atm-robbery-guide-how-to-make-100k-fast/",
@@ -21152,7 +21214,7 @@
         "url": "https://insider-gaming.com/how-to-steal-an-atm-with-tow-trucks-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Tow truck hooks and yanks the ATM out; a grenade rather than a sticky bomb."
       }
     ],
     "first_seen": "2026-11-23",
@@ -21329,9 +21391,9 @@
   {
     "id": "law-crime.atm-regular-payout",
     "text": "A regular towable ATM holds roughly $6,000 to $10,000 in marked bills, sold to a fence; Yasmani pays the most for them.",
-    "detail": null,
+    "detail": "The range is KeenGamer's alone, and its table gives $7,000 to $8,000 for the same machines. PowerPyx gives no amount per ATM, but says Yasmani pays the highest rate for marked bills; KeenGamer recommends him for his rates.",
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 1,
     "chapter_from": 3,
     "chapter_to": null,
@@ -21370,7 +21432,7 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-atm-robbery-guide-how-to-make-100k-fast/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "About $6,000 to $10,000 in its text, $7,000 to $8,000 in its table."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/",
@@ -21542,7 +21604,7 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-atm-robbery-guide-how-to-make-100k-fast/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Three marked ATMs a day, about $30,000 to $39,000 together; no places named."
       }
     ],
     "first_seen": "2026-11-27",
@@ -21763,7 +21825,7 @@
         "url": "https://powerpyx.com/gta-6-all-kitty-litter-lab-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Gives 14 labs as the total; its sections list 13."
       },
       {
         "url": "https://www.reddit.com/r/grandtheftauto/comments/1ycriwa/gta6_do_the_kitty_litter_labs_and_cals_fishing/",
@@ -22809,8 +22871,8 @@
   },
   {
     "id": "law-crime.illegal-ops-take-ranking",
-    "text": "The illegal operation that pays the most, by Insider Gaming's map takes, is La Cascara Motel ($27,600 to $46,100), then the M7 Weed Grow ($17,600 to $36,200), Kingpin Bowling and the Industrial Weed Grow.",
-    "detail": "Kingpin Bowling $21,100 to $29,500; Industrial Weed Grow $15,200 to $28,500; next come Nova Auto Junkyard $20,700 to $27,100, Mill Station Radar Base $12,900 to $25,800, Casa Guardia $16,400 to $24,000 and Carter Mining Boathouse $13,000 to $22,000. Lowest: Fishing Shacks and Manatee Motel $1,700 to $1,900, Backroom Weed Front $2,300 to $2,400. Where guides disagree: Insider Gaming's own La Cascara guide puts that site near $15,000, and GTA BOOM's map takes run higher for Sunrise RV Park ($10,700 to $17,900), Biker Hideout ($10,100 to $11,100) and JanJak's Garage ($11,300 to $16,800). Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car. Hog Stars' Gauntlet alone sells for $19,665 (GTA BOOM).",
+    "text": "By what Insider Gaming's writer collected on one run of each, the best-paying illegal operation is La Cascara Motel ($27,600 to $46,100), then the M7 Weed Grow ($17,600 to $36,200), Kingpin Bowling and the Industrial Weed Grow.",
+    "detail": "Kingpin Bowling $21,100 to $29,500; Industrial Weed Grow $15,200 to $28,500; next come Nova Auto Junkyard $20,700 to $27,100, Mill Station Radar Base $12,900 to $25,800, Casa Guardia $16,400 to $24,000 and Carter Mining Boathouse $13,000 to $22,000. Lowest: Fishing Shacks and Manatee Motel $1,700 to $1,900, Backroom Weed Front $2,300 to $2,400. Where guides disagree: Insider Gaming's own La Cascara guide puts the site's loot at close to $15,000, and the take values GTA BOOM's map showed run higher for Sunrise RV Park ($10,700 to $17,900), Biker Hideout ($10,100 to $11,100) and JanJak's Garage ($11,300 to $16,800). Ranked by the top of each range. Insider Gaming's figures are what its writer took on one run, and the page says payouts can change. The Almanac's reading, not the page's: they seem to count item values but not selling the site's car. Hog Stars' Gauntlet alone sells for $19,665 (GTA BOOM).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -22860,7 +22922,7 @@
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": "Map take per site from one writer's run; the page says payouts can change."
+        "note": "Payout per site as its writer collected it on one run; warns that payouts can change."
       },
       {
         "url": "https://insider-gaming.com/gta-6-la-cascara-motel-key-valuables/",
@@ -22965,8 +23027,8 @@
   },
   {
     "id": "law-crime.kingfishers-hideouts-by-take",
-    "text": "Kingfishers hideouts ranked by Insider Gaming's map take: Sunrise RV Park $10,700 to $13,100, Fishing Shacks $1,700 to $1,900, Manatee Motel $1,700 to $1,900.",
-    "detail": "GTA BOOM's map take for Sunrise RV Park is higher, $10,700 to $17,900. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "text": "Kingfishers hideouts by what Insider Gaming's writer took on one run: Sunrise RV Park $10,700 to $13,100, Fishing Shacks $1,700 to $1,900, Manatee Motel $1,700 to $1,900.",
+    "detail": "GTA BOOM's map showed a higher take value for Sunrise RV Park, $10,700 to $17,900. Insider Gaming calls the motel the Manatee Hotel. Ranked by the top of each range. Insider Gaming's figures are what its writer took on one run, and the page says payouts can change. The Almanac's reading, not the page's: they seem to count item values but not selling the site's car.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -23003,13 +23065,13 @@
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": "Map take per site from one writer's run; the page says payouts can change."
+        "note": "Payout per site as its writer collected it on one run; warns that payouts can change."
       },
       {
         "url": "https://www.gtaboom.com/gta-6-sunrise-rv-park-robbery-guide-dc70",
         "stance": "mentions",
         "access": "read",
-        "note": "Map take $10,700 to $17,900."
+        "note": "Map take value on its run: $10,700 to $17,900, an estimate for the whole job."
       }
     ],
     "first_seen": "2026-12-03",
@@ -23020,8 +23082,8 @@
   },
   {
     "id": "law-crime.kolt-hideouts-by-take",
-    "text": "Kolt & Associates hideouts ranked by Insider Gaming's map take: La Cascara Motel $27,600 to $46,100, Kingpin Bowling $21,100 to $29,500, Stash House $10,000 to $13,200, June Warehouse $9,800 to $12,400, Brooks Boatworks $5,300 to $7,900.",
-    "detail": "Insider Gaming's own La Cascara guide puts that whole site near $15,000. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "text": "Kolt & Associates hideouts by Insider Gaming's one-run haul: La Cascara Motel $27,600 to $46,100, Kingpin Bowling $21,100 to $29,500, Stash House $10,000 to $13,200, June Warehouse $9,800 to $12,400, Brooks Boatworks $5,300 to $7,900.",
+    "detail": "Insider Gaming's own La Cascara guide puts the site's loot at close to $15,000. Ranked by the top of each range. Insider Gaming's figures are what its writer took on one run, and the page says payouts can change. The Almanac's reading, not the page's: they seem to count item values but not selling the site's car.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -23063,13 +23125,13 @@
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": "Map take per site from one writer's run; the page says payouts can change."
+        "note": "Payout per site as its writer collected it on one run; warns that payouts can change."
       },
       {
         "url": "https://insider-gaming.com/gta-6-la-cascara-motel-key-valuables/",
         "stance": "mentions",
         "access": "read",
-        "note": "Puts the whole La Cascara site near $15,000."
+        "note": "Puts the site's loot at close to $15,000."
       }
     ],
     "first_seen": "2026-12-03",
@@ -23080,8 +23142,8 @@
   },
   {
     "id": "law-crime.la-polilla-negra-hideouts-by-take",
-    "text": "La Polilla Negra hideouts ranked by Insider Gaming's map take: Watson Bay Safehouse $10,200 to $13,600, Palmer Fishing Warehouse $4,400 to $6,400.",
-    "detail": "Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "text": "La Polilla Negra hideouts by what Insider Gaming's writer took on one run: Watson Bay Safehouse $10,200 to $13,600, Palmer Fishing Warehouse $4,400 to $6,400.",
+    "detail": "Ranked by the top of each range. Insider Gaming's figures are what its writer took on one run, and the page says payouts can change. The Almanac's reading, not the page's: they seem to count item values but not selling the site's car.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -23117,7 +23179,7 @@
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": "Map take per site from one writer's run; the page says payouts can change."
+        "note": "Payout per site as its writer collected it on one run; warns that payouts can change."
       }
     ],
     "first_seen": "2026-12-03",
@@ -23128,8 +23190,8 @@
   },
   {
     "id": "law-crime.m7-hideouts-by-take",
-    "text": "M7 hideouts ranked by Insider Gaming's map take: M7 Weed Grow $17,600 to $36,200, Nova Auto Junkyard $20,700 to $27,100.",
-    "detail": "Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "text": "M7 hideouts by what Insider Gaming's writer took on one run: M7 Weed Grow $17,600 to $36,200, Nova Auto Junkyard $20,700 to $27,100.",
+    "detail": "Ranked by the top of each range. Insider Gaming's figures are what its writer took on one run, and the page says payouts can change. The Almanac's reading, not the page's: they seem to count item values but not selling the site's car.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -23167,7 +23229,7 @@
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": "Map take per site from one writer's run; the page says payouts can change."
+        "note": "Payout per site as its writer collected it on one run; warns that payouts can change."
       }
     ],
     "first_seen": "2026-12-03",
@@ -23178,8 +23240,8 @@
   },
   {
     "id": "law-crime.ptt-youngins-hideouts-by-take",
-    "text": "PTT Youngin$ hideouts ranked by Insider Gaming's map take: Kamar Devon Community Center $6,200 to $13,300, Southside Trap House $4,300 to $13,000, Illegal Goods Store $7,400 to $11,800.",
-    "detail": "The Illegal Goods Store is Ultimate Edition only and does not count toward 100%. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "text": "PTT Youngin$ hideouts by what Insider Gaming's writer took on one run: Kamar Devon Community Center $6,200 to $13,300, Southside Trap House $4,300 to $13,000, Illegal Goods Store $7,400 to $11,800.",
+    "detail": "The Illegal Goods Store is Ultimate Edition only and not needed for 100% (see the note on the 39 or 40 count). Ranked by the top of each range. Insider Gaming's figures are what its writer took on one run, and the page says payouts can change. The Almanac's reading, not the page's: they seem to count item values but not selling the site's car.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -23217,7 +23279,7 @@
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": "Map take per site from one writer's run; the page says payouts can change."
+        "note": "Payout per site as its writer collected it on one run; warns that payouts can change."
       }
     ],
     "first_seen": "2026-12-03",
@@ -23338,8 +23400,8 @@
   },
   {
     "id": "law-crime.other-criminals-vice-city-hideouts-by-take",
-    "text": "Unaffiliated hideouts in Vice City and Vice Beach, ranked by Insider Gaming's map take: Vespucci Mansion $11,600 to $20,000, Ocean Beach Lab $6,200 to $11,000, Chatfield Storage & Logistics $9,000 to $10,000; more in the detail.",
-    "detail": "Then Leonida Carrier Warehouse $5,000 to $6,000, Cigar Import Front $4,700 to $5,700, Slator Towing $3,000 to $4,000. PowerPyx groups these as Other Criminals. Ranked by the top of each range. Insider Gaming's figures come from one run, and the page says payouts can change; they seem to count item values but not selling the site's car.",
+    "text": "Unaffiliated hideouts in Vice City, by what Insider Gaming's writer took on one run: Vespucci Mansion $11,600 to $20,000, Ocean Beach Lab $6,200 to $11,000, Chatfield Storage & Logistics $9,000 to $10,000; more in the detail.",
+    "detail": "Then Leonida Carrier Warehouse $5,000 to $6,000, Cigar Import Front $4,700 to $5,700, Slator Towing $3,000 to $4,000. PowerPyx groups these as Other Criminals. Ranked by the top of each range. Insider Gaming's figures are what its writer took on one run, and the page says payouts can change. The Almanac's reading, not the page's: they seem to count item values but not selling the site's car.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -23384,7 +23446,7 @@
         "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": "Map take per site from one writer's run; the page says payouts can change."
+        "note": "Payout per site as its writer collected it on one run; warns that payouts can change."
       }
     ],
     "first_seen": "2026-12-03",
@@ -23453,7 +23515,7 @@
   {
     "id": "law-crime.vice-city-pawn-shop-safes",
     "text": "Vice City pawn shops with a back-room safe to crack, from mid Chapter 2: Dorado Pawn Shop, Down Town Pawn, Ernesto's Pawn, Fast Cash, Joyeria Empenos, Pawn City, Pawn Stash, Vice City Pawn, White Sands Jewelry Pawn.",
-    "detail": "The code comes from a threatened clerk or a note on site; no guide gives a fixed code for these stores. Takes by store: Dorado Pawn Shop $4,500 to $12,000; Down Town Pawn $1,000 to $10,000; Ernesto's Pawn $4,500 to $12,000; Fast Cash $1,000 to $10,000; Joyeria Empenos $4,500 to $12,000; Pawn City $1,000 to $10,000; Pawn Stash $4,500 to $12,000; Vice City Pawn $4,500 to $12,000; White Sands Jewelry Pawn $4,500 to $12,000. Just outside the city: Hamlet Pawn and Casa De Empeno.",
+    "detail": "Districts (Power Up Gaming): Dorado Pawn Shop, Down Town Pawn and White Sands Jewelry Pawn in Rockridge; Ernesto's Pawn and Joyeria Empenos in Southside; Pawn City in Salton; Fast Cash in Little Cuba; Vice City Pawn in Crosstown; Pawn Stash in La Perle. That these districts are Vice City is the Almanac's map. Power Up Gaming says a code is written somewhere in the shop, where Focus can help pick it out, or comes from an employee who gives in when threatened; none of the guides read gives a code for these nine. Takes by store (PowerPyx): Dorado Pawn Shop $4,500 to $12,000; Down Town Pawn $1,000 to $10,000; Ernesto's Pawn $4,500 to $12,000; Fast Cash $1,000 to $10,000; Joyeria Empenos $4,500 to $12,000; Pawn City $1,000 to $10,000; Pawn Stash $4,500 to $12,000; Vice City Pawn $4,500 to $12,000; White Sands Jewelry Pawn $4,500 to $12,000. Just outside the city: Hamlet Pawn (Hamlet) and Casa De Empeno (Ocean Beach).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -23502,7 +23564,7 @@
         "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
         "stance": "supports",
         "access": "read",
-        "note": "Lists every store; a store counts once its back-room safe is looted."
+        "note": "Every store by county with take bands; cases alone may not count without the safe."
       },
       {
         "url": "https://gta.wiki/w/Smash_'n'_Grabs",
@@ -23514,7 +23576,13 @@
         "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
         "stance": "supports",
         "access": "read",
-        "note": "Back-room safe on each store."
+        "note": "County lists and unlock points; loot the safe where a job has one. No takes."
+      },
+      {
+        "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Districts for all 15 pawn shops; codes from notes (Focus helps) or a threatened employee."
       }
     ],
     "first_seen": "2026-11-18",
@@ -23525,8 +23593,8 @@
   },
   {
     "id": "law-crime.vice-city-jewelry-store-safes",
-    "text": "Vice City jewelry stores with a back-room safe to crack, from Chapter 3: All That Glitters, Blanc & Giroux, Covgari, Crown Jewels, Icegem Diamonds & Watches, Peacock, Plush, Richardson Jewelry & Diamonds, Roval Jewelry, The Jewelry Place.",
-    "detail": "Takes by store: All That Glitters $9,000 to $20,000; Blanc & Giroux $14,000 to $25,000; Covgari $14,000 to $25,000; Crown Jewels $1,000 to $10,000; Icegem Diamonds & Watches $14,000 to $25,000; Peacock $9,000 to $20,000; Plush $9,000 to $20,000; Richardson Jewelry & Diamonds $4,500 to $12,000; Roval Jewelry $14,000 to $25,000; The Jewelry Place $1,000 to $10,000. Elsewhere in Vice-Dale (Vice Beach and Peacock Bay): Akoya Jewelers $14,000 to $25,000; Donovan Banks & Co. $14,000 to $25,000; Legendary Custom Jewelry $14,000 to $25,000; Marshal's $9,000 to $20,000; Rococo Rich $14,000 to $25,000. Codes come from a clerk or a note; on Yasmani's Jewelry Jobs, Richardson's is 6815 (PowerPyx).",
+    "text": "Vice City jewelry stores with a back-room safe, from Chapter 3: All That Glitters, Blanc & Giroux, Covgari, Crown Jewels, Donovan Banks & Co., Icegem, Peacock, Plush, Richardson, Roval Jewelry, The Jewelry Place.",
+    "detail": "None of the three guides cited first names districts. KeenGamer and Power Up Gaming give each store's district; which districts make up Vice City is the Almanac's own map, on which Peacock Bay, home of Donovan Banks & Co., is a Vice City district. Takes by store (PowerPyx): All That Glitters $9,000 to $20,000; Blanc & Giroux $14,000 to $25,000; Covgari $14,000 to $25,000; Crown Jewels $1,000 to $10,000; Donovan Banks & Co. $14,000 to $25,000; Icegem Diamonds & Watches $14,000 to $25,000; Peacock $9,000 to $20,000; Plush $9,000 to $20,000; Richardson Jewelry & Diamonds $4,500 to $12,000; Roval Jewelry $14,000 to $25,000; The Jewelry Place $1,000 to $10,000. Elsewhere in Vice-Dale, in Vice Beach: Akoya Jewelers, Legendary Custom Jewelry and Rococo Rich at $14,000 to $25,000, and Marshal's at $9,000 to $20,000. PowerPyx and gta.wiki say smashing the cases alone may not count: loot the back-room safe too. Power Up Gaming says a code can be found written down in the store or got from an employee who gives in when threatened. For Yasmani's Jewelry Jobs, PowerPyx gives Richardson's code as 6815.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -23582,7 +23650,7 @@
         "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
         "stance": "supports",
         "access": "read",
-        "note": "Lists every store; a store counts once its back-room safe is looted."
+        "note": "Every store by county with take bands; cases alone may not count without the safe."
       },
       {
         "url": "https://gta.wiki/w/Smash_'n'_Grabs",
@@ -23594,7 +23662,25 @@
         "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
         "stance": "supports",
         "access": "read",
-        "note": "Back-room safe on each store."
+        "note": "County lists and unlock points; loot the safe where a job has one. No takes."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Districts and take bands for all 20 jewelry stores; Donovan Banks & Co. in Peacock Bay."
+      },
+      {
+        "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Districts for every store; codes from notes in the store or a threatened employee."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Richardson's safe code on Yasmani's Jewelry Jobs: 6815."
       }
     ],
     "first_seen": "2026-11-18",
@@ -23605,7 +23691,7 @@
   },
   {
     "id": "law-crime.vice-city-payday-loans-safes",
-    "text": "Vice City Payday Loans stores with a back-room safe, from Credit Check: Payday Loans Store Little Cuba, Payday Loans Store Rockridge, Payday Loans Store Southside, Quick Buck La Perle. Each needs both the counter and the safe.",
+    "text": "Vice City Payday Loans stores with a back-room safe, from Credit Check: Payday Loans Store Little Cuba, Rockridge and Southside, and Quick Buck La Perle. KeenGamer says each counts only with counter and safe.",
     "detail": "Takes: Payday Loans Store Little Cuba $15,000 to $25,000; Payday Loans Store Rockridge $5,000 to $15,000; Payday Loans Store Southside $5,000 to $15,000; Quick Buck La Perle $5,000 to $15,000. Use a Snap Gun on a locked back door, and explosives last, since the blast trips the alarm. The other three are in Hamlet (two) and Port Gellhorn.",
     "kind": "fact",
     "status": "confirmed",
@@ -23733,7 +23819,7 @@
         "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
         "stance": "supports",
         "access": "read",
-        "note": "Grassrivers and South Leonida."
+        "note": "Smugglers from the Grassrivers who know the swamps; no sites."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
@@ -23831,7 +23917,7 @@
   {
     "id": "law-crime.m7-territory",
     "text": "M7 are based in Hamlet, where their compound is the Nova Auto Junkyard; their one other operation is a Weed Grow, which Insider Gaming places in east Lummox County.",
-    "detail": "PowerPyx and KeenGamer call the compound M7 Compound. M7 also turn up in Lucia's Chapter 3 house missions with Mia.",
+    "detail": "PowerPyx and KeenGamer call the compound M7 Compound. KeenGamer ties M7 to Lucia's story through a Chapter 3 mission.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -23885,6 +23971,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Every operation by gang, nine groups; no regions."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+        "stance": "supports",
+        "access": "read",
+        "note": "M7 Compound and one more site; the gang appears in a Chapter 3 mission of Lucia's."
       }
     ],
     "first_seen": "2026-11-18",
@@ -24260,8 +24352,8 @@
   },
   {
     "id": "law-crime.other-criminals-territory",
-    "text": "Besides the eight named gangs, thirteen illegal operations belong to no gang; the map files them as Other Criminals. They are spread from Key Lento and Port Gellhorn to Vice City, Mariana County and northern Lummox County.",
-    "detail": "Dexerto labels them Independent. They count as one of the nine groups for Pest Control.",
+    "text": "Besides the eight named gangs, thirteen illegal operations belong to no gang; guides group them as Other Criminals. They are spread from Key Lento and Port Gellhorn to Vice City, Mariana County and northern Lummox County.",
+    "detail": "Dexerto calls the Carter Mining Boathouse an independent operation. The group counts as one of the nine for Pest Control (KeenGamer).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -24336,7 +24428,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/illegal-operation-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "Labels the Carter Mining Boathouse Independent."
+        "note": "Describes the Carter Mining Boathouse as an independent operation in Lummox County."
       }
     ],
     "first_seen": "2026-11-18",
@@ -24533,7 +24625,7 @@
   {
     "id": "law-crime.vice-city-hideouts-open-on-arrival",
     "text": "The Vice City hideouts need no story unlock: once you reach the city, each one shows on the map when you enter its area. KeenGamer counts 17 operations in Vice-Dale County.",
-    "detail": "Sites KeenGamer lists for the city: La Perle Trap House, Parlor Apartments, Sound4Sound Studio, JanJak's Garage, Kamar Devon Community Center, Vespucci Mansion, Ocean Beach Lab, Leonida Carrier Warehouse. Thumb Wars has Boobie send you to Kamar Devon and the Illegal Goods Store in Chapter 3; that is a tip, not a lock. GAMES.GG's Leonida Carrier route assumes Chapter 3. You first reach Vice City at the start of Chapter 3.",
+    "detail": "Sites KeenGamer lists for the city include La Perle Trap House, Parlor Apartments, Sound4Sound Studio, JanJak's Garage, Kamar Devon Community Center, Vespucci Mansion, Ocean Beach Lab and Leonida Carrier Warehouse. Thumb Wars has the story point you to two of the city's sites in Chapter 3, without saying they are closed before that. On the Almanac's story notes, you first reach Vice City at the start of Chapter 3.",
     "action": null,
     "kind": "mechanic",
     "status": "reported",
@@ -24590,7 +24682,7 @@
         "stance": "mentions",
         "access": "read",
         "basis": "assertion",
-        "note": "Boobie points you to the two PTT Youngin$ sites in Chapter 3."
+        "note": "Boobie points you to the two PTT Youngin$ sites in Chapter 3; no lock stated."
       }
     ],
     "first_seen": "2026-12-01",
@@ -24890,7 +24982,7 @@
   },
   {
     "id": "law-crime.robbery-hostages",
-    "text": "In robberies you hold staff and customers at gunpoint, and on bank jobs your partner keeps the crowd in check. No guide read since release describes taking or tying up hostages; zip ties appear only in pre-release leak coverage.",
+    "text": "In robberies you threaten the staff at gunpoint, and on bank jobs your partner helps keep the crowd in check. No guide read since release describes taking or tying up hostages; zip ties appear only in pre-release leak coverage.",
     "detail": "Read on 7 Dec: Gfinity's robbery guide, KeenGamer's bank guide, GAMES.GG's bank guide. Zip-tie hostages: Screen Rant and IBTimes on leaked footage (search summaries only, not read). Asked of the relay.",
     "action": null,
     "kind": "open-question",
@@ -24929,14 +25021,14 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Staff held at gunpoint; partner handles crowd control; no hostages."
+        "note": "Threaten the staff for cash; work with your partner on crowds at banks; no hostages."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Partner and staff on bank jobs; no tying anyone up."
+        "note": "The partner handles crowd control at small banks; no tying anyone up."
       },
       {
         "url": "https://www.reddit.com/r/GTA6/comments/1yc7ndh/do_you_need_to_care_about_the_hostages/",
@@ -24959,8 +25051,8 @@
   },
   {
     "id": "law-crime.robberies-after-story",
-    "text": "After the story bank jobs stay open and vaults can be robbed again, hideouts come back after a cooldown, Tyrone keeps buying and robbed stores reopen after a while. Unique items such as weapon variants, watches and cards never come back.",
-    "detail": null,
+    "text": "Bank jobs stay open after the story, vaults can be robbed again and Tyrone keeps buying. Hideouts come back after a cooldown and robbed stores reopen after a while, but cars, weapon variants, watches and cards you took do not respawn.",
+    "detail": "GAMES.GG: bank jobs stay available after the story. KeenGamer: large vaults can be robbed again, illegal operations respawn after a cooldown, and Tyrone is still there after the story. Insider Gaming: a robbed store and its neighbours close for a while; a cleared hideout's gang moves back in; standout cars, weapon variants, watches and cards do not come back unless you failed to keep them the first time, though returning enemies at Brooks Boatworks brought a new variant. None of these pages says whether hideout and store resets change after the story.",
     "action": null,
     "kind": "mechanic",
     "status": "reported",
@@ -25021,7 +25113,7 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Stores close a while; gangs retake sites; unique items do not respawn."
+        "note": "Stores close for a while; gangs move back in; uniques stay gone unless first lost."
       }
     ],
     "first_seen": "2026-11-18",
@@ -25032,7 +25124,7 @@
   },
   {
     "id": "law-crime.jason-or-lucia-robbery-pay",
-    "text": "Robbery tools such as the Dye Pack Jammer work for both leads, and Bret's hunts are Jason's alone. No guide read says Jason or Lucia earns more from the same robbery.",
+    "text": "The Dye Pack Jammer works for both leads, and Bret's hunts are Jason's alone. No guide read says Jason or Lucia earns more from the same robbery.",
     "detail": "Read on 7 Dec: KeenGamer's ATM guide, Red Bull's money guide, Gfinity's robbery guide, Insider Gaming's money guide. Asked of the relay.",
     "action": null,
     "kind": "open-question",
@@ -25111,8 +25203,8 @@
   },
   {
     "id": "law-crime.restricted-areas",
-    "text": "Most crimes need a witness, but entering a high-security area such as Mile Zero Air Station, or taking a plane at the airport, brings police at once; base guards shoot on sight. No guide read lists every place that counts.",
-    "detail": "GamesRadar+ lists trespassing among the things that earn heat, without naming places. Read on 7 Dec: Screen Rant, PC Gamer, Beebom, GamesRadar+, GTABase, Insider Gaming.",
+    "text": "Most crimes bring police once reported, but entering a high-security area such as Mile Zero Air Station, or taking a plane at the airport, brings them at once; base guards shoot on sight. No guide read lists every place.",
+    "detail": "Places named so far: Mile Zero Air Station, the airport runway (its gate gives three stars, GAMES.GG), and Chatfield Storage & Logistics, which Gfinity calls a guarded compound; Gfinity says breaching one brings a wanted level at once. PC Gamer says being spotted on the base brings a wanted level and a gunfight; GamesRadar+ lists trespassing among the ways to earn heat. All seven cited pages were read on 7 Dec.",
     "action": null,
     "kind": "mechanic",
     "status": "confirmed",
@@ -25173,6 +25265,27 @@
         "access": "read",
         "basis": "assertion",
         "note": "Trespassing earns heat."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-where-to-find-supercars-military-vehicles-jets-helicopters",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Breaching a heavily guarded compound, or crossing onto the airport runway, brings a wanted level at once."
+      },
+      {
+        "url": "https://insider-gaming.com/military-base-gta-6-mile-zero-air-station/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Mile Zero is a restricted area; soldiers fire as you approach."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-airport-location-where-to-find/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The airport's runway gate gives three stars."
       }
     ],
     "first_seen": "2026-11-18",
@@ -25184,7 +25297,7 @@
   {
     "id": "law-crime.mile-zero-seen-stars",
     "text": "Being seen inside Mile Zero Air Station gives an instant five-star wanted level, says GTABase; GamesRadar's tank guide has two stars for the break-in.",
-    "detail": null,
+    "detail": "Read on 7 Dec: Red Bull's heat guide gives four stars for trespassing on a military base and six for taking a tank or jet; KeenGamer has the wanted level reach five stars while escaping with the Lazer, and six with further crimes. GamesRadar+'s Rhino tank guide gives two stars for breaking in, unchanged on taking a tank until you start firing. PC Gamer, Insider Gaming and Beebom give no count for being seen, though Insider Gaming and Beebom mention six stars as where a base raid can end. GTABase could not be read, so its five-star figure was not re-read.",
     "action": null,
     "kind": "mechanic",
     "status": "disputed",
@@ -25230,6 +25343,40 @@
         "access": "read",
         "basis": "assertion",
         "note": "A wanted level when spotted; no star count."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Trespass on a military base four stars; a tank or jet six."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-get-a-fighter-jet-plane-and-helicopter/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Escaping with the Lazer, the wanted level reaches five stars, six with more crimes."
+      },
+      {
+        "url": "https://insider-gaming.com/military-base-gta-6-mile-zero-air-station/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No count for being seen; six stars possible while escaping."
+      },
+      {
+        "url": "https://beebom.com/gta-6-military-base-location/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No count for being seen; the base raid as a way to six stars."
+      },
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-tank-rhino/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Two stars for the break-in; taking a tank adds none until you fire."
       }
     ],
     "first_seen": "2026-11-22",
@@ -25240,7 +25387,7 @@
   },
   {
     "id": "law-crime.police-by-area",
-    "text": "Each county has its own police, all on the same star and Heat rules. A crime in empty country may go unreported, while one in a crowd is phoned in at once. No guide read says the country sends fewer or slower police.",
+    "text": "Each county has its own police, all on the same star and Heat rules. A crime in empty country may go unreported, while one in a crowd can be phoned in at once. No guide read says the country sends fewer or slower police.",
     "detail": "Read on 7 Dec: KeenGamer's police guide (5 Dec), Screen Rant, Notebookcheck, GTABase's wanted guide, PowerPyx's tips (few police cars near wilderness rail lines), GamesRadar+, Dexerto, Gfinity, Beebom, Red Bull, SVG. The agencies are in their own note. Asked of the relay.",
     "action": null,
     "kind": "open-question",
@@ -25313,7 +25460,7 @@
   },
   {
     "id": "law-crime.gun-in-hand-draws-attention",
-    "text": "A gun in your hand alarms people and police and shows as its own heat icon, and witnesses can report threats; brandishing one in public can bring a wanted level. A long gun on your back is fine, though police may stop you over a rifle.",
+    "text": "A gun in your hand alarms people and shows as its own heat icon, and witnesses can report threats; brandishing one in public can bring a wanted level. A long gun on your back is fine, but police may react to a rifle being swung about.",
     "detail": null,
     "action": null,
     "kind": "mechanic",
@@ -25375,7 +25522,7 @@
         "stance": "mentions",
         "access": "read",
         "basis": "assertion",
-        "note": "Pre-release interview: people react to a gun in hand; a long gun on the back is fine; police may confront you over a rifle."
+        "note": "Rob Nelson to TGG, pre-release: people edge away from a gun in hand; a long gun on the back should be fine; police may react to a swung rifle."
       }
     ],
     "first_seen": "2026-11-19",
@@ -25526,7 +25673,7 @@
   {
     "id": "law-crime.wanted-star-colours",
     "text": "Wanted stars by colour: hollow, a crime is reported but police do not know who; solid white, they can see you; flashing, they have lost sight and are searching; red, the chase is over but the area is still hot.",
-    "detail": "Grey is read two ways: searching without sight of you (GAMES.GG, Red Bull) or police responding and visual lost (Gfinity, which names six states: Cops Responding, Suspect Unknown, In Pursuit, Visual Lost, Heat, Heat & Suspect Unknown). A black star with a red outline means the area is hot but police have no description that matches you. During a chase the wanted bar and minimap turn blue, and red after it (GAMES.GG, AllThingsHow). Each state has its own note.",
+    "detail": "Grey is read two ways: searching without sight of you (GAMES.GG, Red Bull) or police responding and visual lost (Gfinity, which names six states: Cops Responding, Suspect Unknown, In Pursuit, Visual Lost, Heat, Heat & Suspect Unknown). A black star with a red outline means the area is hot but police have no description that matches you. GAMES.GG says the wanted bar and minimap turn blue during a chase and red after it; AllThingsHow says only that red or blue appears; GamesRadar+ has the map circle the other way round, blue while a crime is investigated and red once you are chased. Each state has its own note.",
     "action": null,
     "kind": "mechanic",
     "status": "confirmed",
@@ -25602,6 +25749,12 @@
         "access": "read",
         "basis": "assertion",
         "note": "Compass and minimap turn red or blue."
+      },
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wanted-levels-heat/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Map circle blue while a crime is investigated, red once chased: the reverse of GAMES.GG."
       }
     ],
     "first_seen": "2026-11-19",
@@ -25708,7 +25861,7 @@
   },
   {
     "id": "law-crime.lose-the-helicopter",
-    "text": "To lose a police helicopter, break its line of sight: a tunnel such as the rail tunnel north of Ambrosia, an underpass or solid cover overhead. Firing at it makes it pull back; bringing it down adds stars.",
+    "text": "To lose a police helicopter, break its line of sight: a tunnel such as the rail tunnel north of Ambrosia, an underpass or tree cover. Firing at it makes it pull back; bringing it down adds stars.",
     "detail": "Helicopters join at three stars (KeenGamer, Red Bull). GameTyrant, whose date is unclear, says shooting works only at three or four stars before military helicopters come, and that a helicopter leaves to refuel and returns after a few minutes. No guide read says whether going inside a building loses it. The train-tracks note gives the routes.",
     "action": null,
     "kind": "strategy",
@@ -25923,7 +26076,7 @@
   {
     "id": "law-crime.police-agencies-by-area",
     "text": "Each area has its own police: VCPD and Vice Beach PD in Vice City, Vice-Dale PD, the Leonard and Kelly County Sheriffs, town forces in Port Gellhorn, Ambrosia, Capri, Key Lento and Watson Bay, and the Mariana County Sheriff.",
-    "detail": "KeenGamer (5 Dec): sheriffs patrol roads and wilderness outside town limits, and every agency follows the same six-star and Heat rules. The Mariana County Sheriff covers Grassrivers and the Keys. AllThingsHow shows Kelly County deputies making an arrest in Port Gellhorn. A community list (r/GTA, 21 Nov) also names a Lummox County Sheriff, Hamlet and Belville police, Waning Sands police and the Leonida Highway Patrol.",
+    "detail": "KeenGamer (5 Dec): sheriffs patrol roads and wilderness outside town limits, and every agency follows the same six-star and Heat rules. The Mariana County Sheriff covers Grassrivers and the Keys. A community list (r/GTA, 21 Nov) also names a Lummox County Sheriff, Hamlet and Belville police, Waning Sands police and the Leonida Highway Patrol.",
     "action": null,
     "kind": "fact",
     "status": "reported",
@@ -25983,7 +26136,7 @@
   },
   {
     "id": "law-crime.police-after-the-story",
-    "text": "No guide read describes any change to police after the credits: stars, Heat and the ways to lose them work as before. The end adds cheats, one that raises the wanted level and none that lowers it.",
+    "text": "No guide read says police behave differently after the credits, or that stars, Heat or the ways to lose them change. Finishing the story opens the cheats list: one cheat raises the wanted level, none lowers it.",
     "detail": "Read on 7 Dec: KeenGamer's police and cheats guides, Red Bull, GAMES.GG's six-star guide, SVG, Gfinity. The cheat that raises the level needs a three-star level lost 50 times. Asked of the relay.",
     "action": null,
     "kind": "open-question",
@@ -26045,8 +26198,8 @@
   },
   {
     "id": "law-crime.police-during-a-robbery",
-    "text": "Police come fast once a store alarm sounds, so switch off the panel first; forcing a locked door to reach it can alert them too. Hunting for a safe code gives them time, and how fast they come depends on the nearest units.",
-    "detail": "Stars for a store robbery: one or two by GAMES.GG, three by Red Bull; a big vault can bring four at once (KeenGamer). No guide read gives an arrival time. KeenGamer's day-and-night guide says police are slower at night.",
+    "text": "Where a store has an alarm panel, switch it off first: a live alarm brings police at once, and forcing a locked door to reach it can alert them too. Searching for a safe code buys them time; their speed depends on the nearest units.",
+    "detail": "Stars for a store robbery: one or two by GAMES.GG, three by Red Bull; a big vault can bring four at once (KeenGamer's bank guide). GamesFuze says not every store has a panel. No guide read gives an arrival time. Whether police are slower at night has its own note.",
     "action": null,
     "kind": "tip",
     "status": "reported",
@@ -26094,7 +26247,7 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Disabling the alarm panel helps prevent an immediate response; forcing a locked door can alert police."
+        "note": "Some stores have an alarm panel; switching it off avoids an instant police response, but forcing a locked door to it can bring them."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
@@ -26566,6 +26719,556 @@
         "claim": "law-crime.illegal-ops-respawn"
       }
     ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.drive-thru-robbery",
+    "text": "Restaurants are robbed like other stores, by aiming a weapon at the staff at the counter. No guide read describes holding up a drive-thru window from a car, what it would pay, or a mission that teaches it.",
+    "detail": "Read on 7 Dec without an answer: Gfinity's and GAMES.GG's robbery guides and VGC's walkthrough of the early hold-up mission, whose stops are a diner, a liquor store and a thrift store. One world encounter happens at a drive-thru; see the encounters note. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "robbery",
+      "fast-food",
+      "open-question"
+    ],
+    "asks": [
+      "rob the drive through window",
+      "hold up fast food from my car",
+      "drive thru stick up",
+      "rob burger place from car",
+      "robbing a restaurant drive thru",
+      "can you rob a fast food joint",
+      "point gun at drive thru worker",
+      "the game showed a drive thru robbery",
+      "fast food robbery money"
+    ],
+    "entities": [
+      "activity:store-robbery"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-robbery-guide-how-to-rob-stores-banks-and-npcs",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Restaurants are among the stores robbed by aiming at staff; no drive-thru."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Counter robberies; no drive-thru."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-breakfast-run-walkthrough/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The early hold-up mission's stops include no drive-thru."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.robbery-timers",
+    "text": "No guide read describes a countdown in a free-roam store robbery: the longer you stay, hunting a safe code say, the more time police have to arrive, and explosives bring them sooner. No guide read gives a store's police arrival time.",
+    "detail": "A robbery is reported by a witness, an alarm or a camera (see that note), and robbing a store again inside its Heat zone brings police faster (GAMES.GG). One guide says police tend to wait outside rather than come in (Output Lag). The 30 November update fixed alarms and CCTV not registering and stores closing wrongly after a robbery (Game Informer's copy of the notes). Missions and vaults do have clocks; see the timed hold-ups note. One page that sells a guide claims a clerk's hidden alarm pedal and set times; no other page read mentions them, so they are set aside. Read on 7 Dec: Gfinity, GAMES.GG, Output Lag. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "robbery",
+      "police",
+      "timer"
+    ],
+    "asks": [
+      "how long before cops show up during a robbery",
+      "robbery countdown",
+      "is there a timer when robbing a store",
+      "how long do i have to rob a shop",
+      "police response time robbery",
+      "how fast do cops arrive",
+      "when do police get to the store",
+      "take too long robbing",
+      "clock on screen during heist"
+    ],
+    "entities": [
+      "activity:store-robbery",
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-robbery-guide-how-to-rob-stores-banks-and-npcs",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Plan the exit before sirens; no countdown described."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hunting a safe code gives police longer to come; a robbed store's Heat zone brings a faster response."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-how-to-rob-stores-heists/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Police tend to wait outside; explosives on a safe bring them sooner."
+      },
+      {
+        "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The 30 November notes: alarms and CCTV not registering, stores closing wrongly after a robbery."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.timed-hold-ups",
+    "text": "Mission hold-ups can run against a clock: Breakfast Run (Chapter 2) gives about a minute at the diner and about 35 to 40 seconds at the liquor and thrift stores; in Credit Check the bank alarm gives about 20 seconds.",
+    "detail": "The lengths come from tier 4 pages (strategyguides.app, Output Lag); VGC confirms the timed stops without lengths. GTA BOOM adds a 30-second escape timer once a clerk at one of the later stops draws a shotgun. For free-roam vaults one page gives about 30 to 40 seconds to loot and leave, with four stars at once (Rare Thief). No page read says what happens when a timer runs out. By VGC, strategyguides.app and Output Lag, Breakfast Run is in Chapter 2.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "robbery",
+      "timer",
+      "missions"
+    ],
+    "asks": [
+      "breakfast run timer too short",
+      "running out of time robbing the diner",
+      "how many seconds in the liquor store",
+      "bank alarm how long until police",
+      "timer during mission robbery",
+      "fail the hold up for taking too long",
+      "how long to grab the cash in the vault",
+      "seconds before cops credit check"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-breakfast-run-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Each stop is timed; no lengths given."
+      },
+      {
+        "url": "https://www.strategyguides.app/guides/gta-6/gta-6-breakfast-run-walkthrough",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About a minute at the diner; about 35 to 40 seconds at the liquor and thrift stores."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-how-to-rob-stores-heists/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About 20 seconds from the bank alarm to the first police car in Credit Check."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-breakfast-run-walkthrough-2b07",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A 30-second escape once a clerk draws a shotgun."
+      },
+      {
+        "url": "https://rarethief.com/how-to-open-bank-vaults-in-gta-vi/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About 30 to 40 seconds to loot a free-roam vault and leave."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.lose-the-cops-no-stars",
+    "text": "Lose the cops usually comes with wanted stars and clears when they go; hollow stars mean police know of a crime but have no description of you yet. No guide read explains the goal showing with no stars.",
+    "detail": "Home Sweet Home (Chapter 1) asks you to get out of an area police are searching, with a helicopter overhead (VGC). A launch bug left some players unable to lose a wanted level (fixed 23 November), and the 30 November update fixed wanted levels rising or falling wrongly (The Click). Read on 7 Dec: AllThingsHow, KeenGamer, The Click, Red Bull, VGC. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "wanted",
+      "missions",
+      "open-question"
+    ],
+    "asks": [
+      "says lose the cops but i have no stars",
+      "lose the police objective stuck",
+      "no wanted level but told to escape",
+      "can't get rid of lose the cops",
+      "evade objective with empty stars",
+      "how do i finish lose the cops",
+      "mission says escape police but none chasing",
+      "outline stars not filled in"
+    ],
+    "entities": [
+      "system:wanted-level"
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/?p=362929",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The objective appears with the stars and ends when they clear."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-wanted-level-not-going-away/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stay unseen until the stars and the objective clear; restart if a mission stays blocked."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-lose-the-cops-and-clear-your-wanted-level/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hollow stars: a crime reported, no description of you."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/fahndungssystem-erklaert-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hollow stars: reported, no description."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-home-sweet-home-mission-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A Chapter 1 mission asks you to leave the area with a helicopter overhead."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.danger-by-area",
+    "text": "Dangerous places: Mile Zero Air Station and the airport runway give a wanted level at once, and base soldiers shoot; alligators attack people in Grassrivers, Buckskin Swamp and Pelican Valley; panthers roam Mount Kalaga.",
+    "detail": "One alligator can kill you on foot (AllThingsHow); they also patrol the water round the Fishing Shacks (KeenGamer). Gfinity says breaching any heavily guarded compound brings a wanted level at once, and counts Chatfield Storage & Logistics as one; the airport's runway gate gives three stars (GAMES.GG). Wildlife (Red Bull): crocodiles on the Keys coast, tigers reported round the Manatee Motel, wild boar in the woods mostly at night, highly aggressive bull sharks. Gangs: see the note on gangs on sight. Night: see the note on police at night; one AUTOMATON piece says some random events happen only at night. How many stars Mile Zero gives is disputed. No guide read says the country sends fewer or slower police; Screen Rant says only that a crime in an isolated place may go unreported.",
+    "action": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "danger",
+      "wildlife",
+      "restricted-areas"
+    ],
+    "asks": [
+      "dangerous parts of the map",
+      "where do i keep getting killed",
+      "safest areas to explore",
+      "where are the alligators",
+      "gator attack on land",
+      "places to avoid",
+      "army base shoots me",
+      "airport gives me stars",
+      "deadly animals locations",
+      "panther attack where"
+    ],
+    "entities": [
+      "location:mile-zero-air-station",
+      "location:vice-city-international-airport",
+      "region:grassrivers",
+      "region:pelican-valley",
+      "region:mount-kalaga-national-park"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/military-base-gta-6-mile-zero-air-station/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Mile Zero is restricted; soldiers fire as you approach."
+      },
+      {
+        "url": "https://beebom.com/gta-6-military-base-location/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Guards attack on sight at the base."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-where-to-find-supercars-military-vehicles-jets-helicopters",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Crossing onto the airport runway brings a wanted level at once; guarded compounds the same."
+      },
+      {
+        "url": "https://www.redbull.com/int-en/gta-6-wildlife",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Alligators in the three swamps attack people; panthers in Mount Kalaga and North Kelly County."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-fishing-shacks-walkthrough-all-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Alligators patrol the water round the Fishing Shacks."
+      },
+      {
+        "url": "https://allthings.how/?p=366656",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "An alligator can lunge and kill you on foot."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Trespass on a military base is a four-star crime; taking an aircraft four."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-airport-location-where-to-find/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The airport's runway gate gives three stars."
+      },
+      {
+        "url": "https://screenrant.com/gta-6-escape-cops-clear-heat-wanted-system/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A crime in an isolated place may go unreported."
+      },
+      {
+        "url": "https://automaton-media.com/articles/newsjp/20261126-480970/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Some random events happen only at night."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.gangs-hostile-on-sight",
+    "text": "No guide read says gang members attack on sight in their own district. One guide has you slip past or take out hideout guards while they are distracted; in one player's account a fight near a gang's base left that gang hostile.",
+    "detail": "Gfinity says only that you will keep clashing with gang members. The gangs' districts are in the territory notes. Read on 7 Dec without an answer: Gfinity's gang guide, KeenGamer's Fishing Shacks walkthrough, AUTOMATON. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "gangs",
+      "danger",
+      "open-question"
+    ],
+    "asks": [
+      "do gangs attack you in their hood",
+      "gang territory hostile",
+      "walking through gang area safe",
+      "why are gang members shooting at me",
+      "drive through rival turf",
+      "gang members aggressive on sight",
+      "are gangs friendly",
+      "gang war territory like san andreas"
+    ],
+    "entities": [
+      "activity:illegal-operation-raid"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-fishing-shacks-walkthrough-all-valuables/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Slip past or take out the guards while they are distracted."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Gangs and their districts; nothing on attacks on sight."
+      },
+      {
+        "url": "https://automaton-media.com/articles/newsjp/20261126-480970/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "One player's account: fighting off an attacker near a gang's base left that gang hostile."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.prisons-and-arrest",
+    "text": "Getting busted does not send you to prison: you are usually let go a short way from where you were caught. At Lucia's old prison in Hamlet you can talk at reception but not get back to the cells; a helicopter reaches its yard hoops.",
+    "detail": "Hamlet Correctional, called Hamlet Prison in the hoop guides (BoostBase says Rockstar's bio calls it Leonida Penitentiary), is in Hamlet, Vice-Dale County. Leonida State Prison, in Kelly County, is another prison with a hoop in its yard; Gfinity names its compound as a place where police helicopters spawn, and says breaching any heavily guarded compound brings a wanted level at once. BoostBase notes one guide claiming that surrendering sends you to jail, against the guides that recorded arrests. What being busted costs is in its own note. No guide read describes a prison break, a prison activity besides the hoops, or whether landing in a yard brings a wanted level. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "curious"
+    ],
+    "tags": [
+      "prison",
+      "busted",
+      "open-question"
+    ],
+    "asks": [
+      "can you go to jail",
+      "do you get sent to jail when arrested",
+      "go back inside the prison",
+      "visit lucia's prison",
+      "prison break mission",
+      "penitentiary location",
+      "what happens in jail",
+      "break into the jail",
+      "helicopter into prison yard"
+    ],
+    "entities": [
+      "system:busted-and-wasted",
+      "region:hamlet"
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/?p=363244",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Release points on the street near the arrest; no jail."
+      },
+      {
+        "url": "https://www.boostbasegg.com/gta-6/guides/can-you-go-to-jail-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No cell or prison; released near the arrest."
+      },
+      {
+        "url": "https://culturedvultures.com/gta-6-can-you-get-back-into-the-prison/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Drive to Hamlet Correctional and talk at reception; no way back into the cells."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Four hoops in Hamlet Prison's two yards, reached by helicopter."
+      },
+      {
+        "url": "https://www.theclick.gg/?p=134729",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Four Hamlet prison hoops by helicopter; one more at Leonida State Prison."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-where-to-find-supercars-military-vehicles-jets-helicopters",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Leonida State Prison's compound is a place where a police helicopter spawns."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }

@@ -691,7 +691,7 @@
     var first = open.filter(function (c) { return EXPLAIN_KINDS.indexOf(c.kind) >= 0; })[0] || open[0];
     var html = first
       ? '<a href="' + esc(href('claim', first.key)) + '">' + u.statusMark(first.status) +
-        '<span class="sr-only">' + esc(label('claim_status', first.status)) + ': </span>' + esc(clip(first.text, 110)) + '</a>'
+        '<span class="sr-only">' + esc(label('claim_status', first.status)) + ': </span>' + esc(VCA.vis.title(first.text, 110)) + '</a>'
       : '';
     var more = cs.length - (first ? 1 : 0);
     if (more) html += (html ? ' ' : '') + link(href('entity', e.key), esc(first ? '+' + plural(more, 'more note', 'more notes') : plural(more, 'note') + ' on its page'));
@@ -2127,7 +2127,7 @@
       var notes = rels.map(function (r) { return store().claim(r.claim); });
       var split = vis().split(notes, { scope: scope });
       var open = {};
-      split.shown.forEach(function (c) { open[c.key] = true; });
+      split.shown.forEach(function (c) { if (vis().claim(c, { scope: scope }).open) open[c.key] = true; }); // a row links the note by its key
       var placed = 0, total = e.sub && e.sub.totalCount;
       var rows = rels.filter(function (r) { return open[r.claim]; }).map(function (r) {
         var c = store().claim(r.claim);

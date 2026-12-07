@@ -1,8 +1,8 @@
 [
   {
     "id": "meta-tech.release-date-and-platforms",
-    "text": "GTA VI launched worldwide on 19 November 2026 on PS5 and Xbox Series X|S only.",
-    "detail": null,
+    "text": "GTA VI launched worldwide on 19 November 2026 for PS5 and Xbox Series X|S; on Xbox One it can be played only by streaming through Xbox Cloud Gaming.",
+    "detail": "Rockstar's pre-load post (10 Nov) adds Xbox Cloud Gaming on Xbox One and Series X|S, using Series S settings; Wikipedia gives the same. IBTimes UK says Rockstar's launch listings name only the two console families.",
     "kind": "meta",
     "status": "confirmed",
     "spoiler": 0,
@@ -48,10 +48,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Release section."
+      },
+      {
+        "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+        "stance": "supports",
+        "access": "read",
+        "note": "Pre-load post, 10 Nov: out 19 Nov; also streamable through Xbox Cloud Gaming on Xbox One."
       }
     ],
-    "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-10",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -583,7 +589,7 @@
   },
   {
     "id": "meta-tech.install-size",
-    "text": "GTA VI needs about 212 GB of free storage; after the 30 November update the Xbox install was reported at 211.9 GB.",
+    "text": "GTA VI asks for up to 212 GB of free space, the figure varying by console; after the 30 November update one report put the full Xbox install at 211.9 GB.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -640,7 +646,7 @@
       }
     ],
     "first_seen": "2026-11-03",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -747,10 +753,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Notes cloud play saves storage and streams the Series S version."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
+        "stance": "supports",
+        "access": "read",
+        "note": "Xbox Cloud Gaming on Series X|S and Xbox One runs with Series S graphics settings; nothing on storage."
       }
     ],
-    "first_seen": "2026-12-02",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -1449,7 +1461,7 @@
   {
     "id": "meta-tech.30fps-on-all-consoles",
     "text": "GTA VI targets 30 fps on every console, PS5 Pro included, and offers no 60 fps performance mode.",
-    "detail": "Digital Foundry considered 60 fps on these consoles extremely unlikely because of CPU limits. No graphics mode menu was reported by any source read.",
+    "detail": "Digital Foundry thought 60 fps extremely unlikely on these consoles: the hardware cannot free enough frame time without cutting back the world (TechRadar). Rockstar's pre-load post says the game targets 30 frames per second. No graphics mode menu was reported by any source read.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -1512,15 +1524,15 @@
       }
     ],
     "first_seen": "2026-08-29",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "meta-tech.ps5-performance",
-    "text": "On a base PS5, GTA VI renders at about 1440p upscaled to 4K, uses ray-traced lighting and reflections, and dips into the high 20s fps in heavy driving or combat.",
-    "detail": null,
+    "text": "On a base PS5, GTA VI renders at about 1440p upscaled to 4K, with ray-traced lighting and reflections, and can dip into the high 20s fps in heavy traversal and combat.",
+    "detail": "GTA BOOM: a spatial upscale, not the PS5 Pro's PSSR, holding 30 fps most of the time. Dexerto, reporting Digital Foundry's John Linneman: drops on the base console are occasional and slight, and it lacks the Pro's ray-traced shadows.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -1563,7 +1575,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -1761,7 +1773,7 @@
         "note": "Rockstar's own post says the game plays best on PS5, citing haptics, 3D audio and load times, not frame rate."
       }
     ],
-    "first_seen": null,
+    "first_seen": "2026-11-25",
     "last_checked": "2026-12-06",
     "version": null,
     "dispute": "dispute.series-x-vs-ps5-stability",
@@ -1819,7 +1831,7 @@
   {
     "id": "meta-tech.xbox-120hz-vrr-tip",
     "text": "On Xbox Series consoles, turning on 120 Hz output with VRR smooths GTA VI's frame dips on a compatible TV; PS5 system VRR does not engage at 30 fps.",
-    "detail": "VRR does not raise the 30 fps target; it only hides judder when the frame rate drops.",
+    "detail": "GTA BOOM says the Series S gains less from it. The page does not say VRR lifts the 30 fps target; that it only evens out the drops is the Almanac's reading.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -1860,7 +1872,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1868,7 +1880,7 @@
   {
     "id": "meta-tech.xbox-resume-frame-rate-bug",
     "text": "Resuming GTA VI on Xbox Series X|S, for example with Quick Resume, could leave it at the wrong frame rate until Title Update 930.087.001 fixed it.",
-    "detail": "Patched in 930.087.001 (30 Nov 2026). If the game still feels off after a resume, a full restart is the usual remedy.",
+    "detail": "Patched in 930.087.001 (30 Nov 2026). Rockstar's line does not name Quick Resume; Dexerto's headline does.",
     "kind": "bug",
     "status": "patched",
     "spoiler": 0,
@@ -1941,8 +1953,8 @@
   },
   {
     "id": "meta-tech.patch-timeline-two-updates",
-    "text": "As of 6 December 2026, GTA VI has had two updates: the Launch Update on 23 November and Title Update 930.087.001 on 30 November.",
-    "detail": "No update after 30 Nov was found in this run. No separate day-one patch is documented: PCWorld only told readers to expect one, and no tracker lists one before 23 Nov.",
+    "text": "As of 6 December 2026, GTA VI has had two updates with Rockstar notes since launch: the Launch Update on 23 November and Title Update 930.087.001 on 30 November.",
+    "detail": "No update after 30 Nov was found. The trackers read list nothing before 23 Nov, but PS5 copies got a pre-launch update, 01.002.000, on 13 Nov with no notes; its own note cites GGRecon and MP1st.",
     "kind": "meta",
     "status": "confirmed",
     "spoiler": 0,
@@ -2006,7 +2018,7 @@
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2115,7 +2127,7 @@
         "url": "https://digitaltrends.com/gaming/rockstar-rolls-out-117-fixes-for-gta-6-ends-up-downgrading-visuals-on-gaming-consoles",
         "stance": "supports",
         "access": "read",
-        "note": "Refers to the launch version 1.002.002 in a comparison thread."
+        "note": "Embeds a player thread setting the launch version against 1.002.002; gives the 30 Nov update as 1.003.000 on PS5 and 1.0.3.0 on Xbox."
       },
       {
         "url": "https://meowdb.com/gta6/patch-notes",
@@ -2134,6 +2146,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Read in full: the page prints no version number, as the claim says. It does not give 01.002.002."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists update 01.002.002 on 23 Nov, with its PS5 and Xbox download sizes."
       }
     ],
     "first_seen": "2026-11-23",
@@ -2411,7 +2429,7 @@
   },
   {
     "id": "meta-tech.tu-930-phased-rollout",
-    "text": "Title Update 930.087.001 rolled out in phased waves, so not every console received it on 30 November.",
+    "text": "Title Update 930.087.001 went out in phased waves, so it did not reach every player at the same moment.",
     "detail": null,
     "kind": "meta",
     "status": "reported",
@@ -2448,7 +2466,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2670,8 +2688,8 @@
   },
   {
     "id": "meta-tech.no-update-since-30-nov",
-    "text": "No update newer than 930.087.001 had been released by 6 December 2026.",
-    "detail": "Absence of evidence only; Rockstar Support could not be opened directly in this run. Recheck at the next run.",
+    "text": "The patch trackers read list Title Update 930.087.001, of 30 November 2026, as the latest update, with nothing newer by 1 December.",
+    "detail": "Absence of evidence only: ConsolePulse's tracker was last updated on 30 Nov and Gamer Guides' timeline on 1 Dec. Recheck at the next run.",
     "kind": "meta",
     "status": "anecdotal",
     "spoiler": 0,
@@ -2721,7 +2739,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2919,7 +2937,7 @@
   },
   {
     "id": "meta-tech.bug-autosave-not-working",
-    "text": "Autosaves could silently fail at launch; the 23 November Launch Update fixed it, and 930.087.001 then removed false 'unable to autosave' warnings.",
+    "text": "Autosaves could fail at launch; the 23 November Launch Update fixed it, and 930.087.001 then removed false 'unable to autosave' warnings.",
     "detail": "Until you know your version is current, make manual saves as well as relying on autosave.",
     "kind": "bug",
     "status": "patched",
@@ -3202,7 +3220,7 @@
   },
   {
     "id": "meta-tech.bug-missions-unavailable",
-    "text": "Story missions that never became available and optional missions that got stuck were the headline fixes of 930.087.001; if a mission is missing, update before restarting the chapter.",
+    "text": "Among 930.087.001's headline fixes are progress blockers in every chapter, stuck optional missions and story missions that were not available; if a mission is missing, install the update before restarting the chapter.",
     "detail": null,
     "kind": "bug",
     "status": "patched",
@@ -3278,7 +3296,7 @@
   {
     "id": "meta-tech.bug-catering-truck-duplicate",
     "text": "The mission 'Fully Catered' could appear twice and block completion; after Title Update 930.087.001, rebooting the game clears the duplicate.",
-    "detail": "Rockstar words this as an improvement where a reboot resolves the issue, not as a fix that prevents it. Shacknews' copy of the notes names the mission 'Catering Truck'; Rockstar's page, read 6 Dec, says 'Fully Catered', a Chapter 4 main mission in GTABase's list.",
+    "detail": "Rockstar words this as an improvement where a reboot resolves the issue, not as a fix that prevents it. Shacknews's and Game Informer's copies of the notes name the mission 'Catering Truck'; Rockstar's page, read 7 Dec, says 'Fully Catered'. The mission's own entry places it in Chapter 4.",
     "kind": "bug",
     "status": "patched",
     "spoiler": 1,
@@ -3327,7 +3345,7 @@
         "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
         "stance": "supports",
         "access": "read",
-        "note": "Same, reboot resolves it."
+        "note": "Copy of the notes: a reboot resolves the duplicate; names the mission 'Catering Truck'."
       }
     ],
     "first_seen": "2026-11-30",
@@ -3478,7 +3496,7 @@
   },
   {
     "id": "meta-tech.bug-chapter-2-time-of-day-and-clothes-bag",
-    "text": "In Chapter 2 time of day could stop advancing, and Jason could sometimes lose the bag holding Lucia's clothes; 930.087.001 fixed both.",
+    "text": "Time of day could stop advancing in Chapter 2, and, in a separate fault, Jason could sometimes lose the bag holding Lucia's clothes; 930.087.001 fixed both.",
     "detail": null,
     "kind": "bug",
     "status": "patched",
@@ -3504,7 +3522,6 @@
       "clothes bag bug fixed",
       "time frozen glitch",
       "patch fixed time bug",
-      "missing bag chapter 2",
       "sun not setting"
     ],
     "entities": [
@@ -4239,7 +4256,7 @@
         "url": "https://olhardigital.com.br/2026/11/30/games-e-consoles/gta-6-atualizacao-1-003-correcoes-patch-notes/",
         "stance": "supports",
         "access": "read",
-        "note": "Same activities."
+        "note": "Fishing, mini golf, pool, JoySystem games and scuba oxygen; no shooting range."
       }
     ],
     "first_seen": "2026-11-30",
@@ -4256,7 +4273,7 @@
   },
   {
     "id": "meta-tech.bug-camera-gallery-full",
-    "text": "The Camera app could wrongly report the photo gallery as full and some phone apps showed as unavailable; 930.087.001 fixed both.",
+    "text": "The Camera app could wrongly report the photo gallery as full, and every app on the phone could show as unavailable; 930.087.001 fixed both.",
     "detail": null,
     "kind": "bug",
     "status": "patched",
@@ -4379,8 +4396,8 @@
   },
   {
     "id": "meta-tech.old-problems-persist",
-    "text": "Some players report that older problems persist after 930.087.001 and that new ones have appeared.",
-    "detail": null,
+    "text": "A related-news teaser on NoobFeed, seen on 5 December, said players found old problems still there after Title Update 930.087.001 and new ones appearing. It was gone by 7 December, and no article read says so.",
+    "detail": "Kept as a lead to check, not a finding. Re-read on 7 Dec: the NoobFeed article body says nothing about problems persisting, and its related links had changed.",
     "kind": "sentiment",
     "status": "lead",
     "spoiler": 0,
@@ -4415,11 +4432,11 @@
         "url": "https://www.noobfeed.com/news/gta-6-update-visual-downgrade-claims-bugs",
         "stance": "supports",
         "access": "read",
-        "note": "Only in a related-news teaser dated 5 Dec, not in the article body."
+        "note": "Teaser seen 5 Dec; on 7 Dec neither the body nor the related links carried it."
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": "01.003.000",
     "dispute": null,
     "impact": 1
@@ -5117,8 +5134,8 @@
   },
   {
     "id": "meta-tech.no-mission-replay",
-    "text": "GTA VI has no mission replay option, which critics singled out as a removed feature.",
-    "detail": "Matters for completionists: mission-specific rewards cannot be retried later. The story-structure agent owns the details.",
+    "text": "GTA VI has no standard option to replay story missions from earlier chapters; a GamesRadar+ writer regretted losing GTA V's replay feature.",
+    "detail": "Wikipedia gives this citing Kotaku and Clarín. The first research summary said the same in early December.",
     "kind": "meta",
     "status": "anecdotal",
     "spoiler": 0,
@@ -5151,7 +5168,7 @@
         "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
         "stance": "supports",
         "access": "read",
-        "note": "Cites GamesRadar+ criticism of the removed mission-replay option."
+        "note": "No standard replay for earlier chapters (Kotaku, Clarín); one GamesRadar+ writer missed GTA V's option."
       },
       {
         "url": "https://chatgpt.com/",
@@ -5161,7 +5178,7 @@
       }
     ],
     "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5307,7 +5324,7 @@
   {
     "id": "meta-tech.age-verification-and-bans-not-found",
     "text": "No player bans or age-verification requirement for GTA VI were found in this run; the game is rated M by the ESRB.",
-    "detail": "Recorded as a known gap. A single-player game with no online mode has little ground for bans so far. Recheck when an online mode appears.",
+    "detail": "Recorded as a known gap. The Almanac's reading, not a source's: with no online mode there is little for a ban to apply to so far. Recheck when an online mode appears.\nVGC reports the ESRB M rating a few days before the PEGI listing of early October.",
     "kind": "meta",
     "status": "anecdotal",
     "spoiler": 0,
@@ -5347,18 +5364,24 @@
         "stance": "mentions",
         "access": "read",
         "note": "Controversy sections mention no player bans or age checks."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/news/gta-6-rating-pulled-after-revealing-sex-scenes-and-drug-use/",
+        "stance": "supports",
+        "access": "read",
+        "note": "ESRB M rating, given days before PEGI's 18 appeared."
       }
     ],
-    "first_seen": null,
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-10-03",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
   },
   {
     "id": "meta-tech.patch-notes-live-on-support",
-    "text": "Rockstar publishes GTA VI patch notes on Rockstar Support, not on the Newswire, under one article per update.",
-    "detail": "Search 'GTAVI Title Update' on support.rockstargames.com. The 930.087.001 notes name only the internal build; the Launch Updates page names no version at all. Neither prints console version numbers.",
+    "text": "Rockstar posts GTA VI's patch notes as articles on Rockstar Support, not on the Newswire: so far one for the launch updates and one for Title Update 930.087.001.",
+    "detail": "On support.rockstargames.com, search 'Grand Theft Auto VI Launch Updates' or 'GTAVI Title Update'. The 930.087.001 notes name only the internal build; the Launch Updates page names no version at all. Neither prints console version numbers.",
     "kind": "meta",
     "status": "confirmed",
     "spoiler": 0,
@@ -5418,7 +5441,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5625,8 +5648,8 @@
   },
   {
     "id": "meta-tech.patch-trackers",
-    "text": "Unofficial patch trackers such as NiaDB (meowdb.com), ConsolePulse and RockstarINTEL log GTA VI updates with player-reported sizes and console version numbers.",
-    "detail": "All tier 4: useful for version numbers and sizes that Rockstar does not publish, but treat their counts as their own.",
+    "text": "Unofficial trackers follow GTA VI updates: NiaDB (meowdb.com) logs fixes with reported sizes and console version numbers, ConsolePulse gathers Rockstar's notes, and TechGenyz relays RockstarINTEL's version numbers per platform.",
+    "detail": "All tier 4: useful for the version numbers and sizes Rockstar does not publish, but treat their counts as their own. NiaDB counts 124 fixes in 930.087.001 where Digital Trends gives 117.",
     "kind": "meta",
     "status": "anecdotal",
     "spoiler": 0,
@@ -5664,7 +5687,7 @@
         "url": "https://consolepulse.com/multiplatform/gta/guides/gta-6-patch-notes-tracker",
         "stance": "supports",
         "access": "read",
-        "note": "Patch tracker."
+        "note": "Gathers Rockstar's notes for both updates; no sizes, one update label."
       },
       {
         "url": "https://techgenyz.com/?p=358288",
@@ -5674,7 +5697,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5725,7 +5748,7 @@
   },
   {
     "id": "meta-tech.subreddits",
-    "text": "The main Reddit communities for GTA VI are r/GTA6, r/GTAVI and the looser r/GTA6unmoderated; r/Trophies and r/PS5 also host GTA VI guides.",
+    "text": "ChatGPT's first summary cites GTA VI threads in r/GTA6, r/GTAVI, r/GTA6unmoderated, r/Trophies and r/PS5; the later relays also draw often on r/GTA and r/GTA6_playbook.",
     "detail": "Not verified here: Reddit is read by another agent. Their character, size and moderation are a gap in this run.",
     "kind": "meta",
     "status": "lead",
@@ -5769,7 +5792,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5968,7 +5991,7 @@
   },
   {
     "id": "meta-tech.tu-930-npc-world-fixes",
-    "text": "Title Update 930.087.001 fixed frozen or wrongly dead NPCs and animals, NPCs spawning in view, bad pathing, empty or closed bars and clubs, and fish floating or vanishing.",
+    "text": "Title Update 930.087.001 fixed NPCs and animals standing frozen, NPCs shown dead or alive when they should not be, NPCs spawning in view, bad pathing, empty or closed bars and clubs, and fish floating or vanishing.",
     "detail": "Also fixed: NPCs not reacting to the player, kayak NPCs fleeing at high speed, unarmed NPCs miming weapon draws, friendly mission NPCs attacking you or falling through the ground, cranes, and unconscious NPCs dropping through boats.",
     "kind": "fact",
     "status": "confirmed",
@@ -5991,7 +6014,6 @@
       "npcs spawning in front of me",
       "pedestrians popping in",
       "npcs not reacting",
-      "dead animals glitch",
       "nightclub closed bug",
       "kayak people speeding away",
       "npc falling through ground",
@@ -6012,7 +6034,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -6255,7 +6277,7 @@
   {
     "id": "meta-tech.ps5-haptics-audio-loading",
     "text": "On PS5 the game adds DualSense haptics throughout (adjustable in accessibility settings), Tempest 3D Audio spatial sound and faster loading.",
-    "detail": "These, not frame rate, are what Rockstar cites when it says the game plays best on PS5. Digital Foundry's tests (via TweakTown) found Series X steadier than base PS5.",
+    "detail": "These, not frame rate, are what Rockstar cites when it says the game plays best on PS5.\nOn steadiness the reports differ: TweakTown says Digital Foundry found Series X steadier than a base PS5, while GTA BOOM's write-up of the same tests has the base PS5 a touch ahead in the heaviest scenes (see the Series X and PS5 dispute).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -6294,17 +6316,23 @@
         "stance": "mentions",
         "access": "read",
         "note": "Says the 'plays best on PS5' line rests on haptics, 3D audio and loading, while Digital Foundry found Series X steadier than base PS5."
+      },
+      {
+        "url": "https://www.gtaboom.com/digital-foundry-finds-that-gta-6-indeed-runs-best-on-ps5-pro-b72f",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Base PS5 a touch ahead of Series X in the heaviest scenes."
       }
     ],
     "first_seen": "2026-11-10",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
   },
   {
     "id": "meta-tech.launch-bonus-cutoff",
-    "text": "The Vintage Vice City Pack and a free month of GTA+ came only with digital purchases made by 19 November 2026; physical pre-orders got the pack but no GTA+ month.",
+    "text": "Digital pre-orders and purchases made by 19 November 2026 came with the Vintage Vice City Pack and a free month of GTA+; Rockstar's list for physical pre-orders gives the pack but no GTA+ month.",
     "detail": "The pack holds a '55 Vapid Stanier Sedan and Garage, outfits and hairstyles, and an exclusive weapon pattern. Rockstar's launch post called 19 Nov the last day for both.",
     "kind": "fact",
     "status": "confirmed",
@@ -6352,7 +6380,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -6593,7 +6621,7 @@
   {
     "id": "meta-tech.prelaunch-update-01-002-000",
     "text": "Six days before launch, on 13 November 2026, PS5 copies got update 01.002.000 (about 1.07 GB) in waves; Rockstar published no notes for it.",
-    "detail": "Players who pre-loaded got it before launch night. Nothing official says what it changed.",
+    "detail": "Nothing official says what it changed; MP1st guesses performance, stability and security. Both pages say about half of PS5 players got it first and the rest about 11 hours later.",
     "action": null,
     "action_spoiler": null,
     "kind": "meta",
@@ -6711,8 +6739,8 @@
   },
   {
     "id": "meta-tech.no-day-one-patch",
-    "text": "There was no separate day-one patch: the first update after the 19 November launch was 01.002.002 on 23 November; the two before it came out ahead of launch.",
-    "detail": null,
+    "text": "There was no separate day-one patch: the first update after the 19 November launch was 01.002.002, on 23 November.",
+    "detail": "GGRecon calls 01.002.002 the first update since launch, and Push Square's list of updates begins with it. Neither page says anything about updates that came before launch.",
     "action": null,
     "action_spoiler": null,
     "kind": "meta",
@@ -6738,8 +6766,6 @@
       "update history",
       "patch at release",
       "first patch date",
-      "pre launch updates",
-      "updates before release",
       "day 1 patch needed"
     ],
     "entities": [
@@ -6779,8 +6805,8 @@
   },
   {
     "id": "meta-tech.no-update-since-930",
-    "text": "No new update yet: nothing has followed Title Update 930.087.001 of 30 November and Rockstar has not dated the next one; as of 7 December the newest version is 01.003.000 on PS5, 1.0.3.0 on Xbox.",
-    "detail": "Rockstar has announced no date for the next update. This note is dated: re-check it on every run.",
+    "text": "Push Square's update list, last updated 1 December, ends with Title Update 930.087.001 of 30 November (01.003.000 on PS5, 1.0.3.0 on Xbox) and gives no date for the next update.",
+    "detail": "No page read gives a date for the next update or says Rockstar has announced one. A relayed Reddit fixes thread, edited 6 December, still gave 1.0.3.0 as the current version (a pointer only).\nThis note is dated: re-check it on every run.",
     "action": null,
     "action_spoiler": null,
     "kind": "meta",
@@ -6836,9 +6862,15 @@
         "access": "read",
         "basis": null,
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://digitaltrends.com/gaming/rockstar-rolls-out-117-fixes-for-gta-6-ends-up-downgrading-visuals-on-gaming-consoles",
+        "stance": "supports",
+        "access": "read",
+        "note": "The 30 Nov update as 1.003.000 on PS5 and 1.0.3.0 on Xbox."
       }
     ],
-    "first_seen": "2026-12-01",
+    "first_seen": "2026-11-30",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -6847,8 +6879,8 @@
   },
   {
     "id": "meta-tech.updates-no-payout-changes",
-    "text": "Neither post-launch update changed what jobs pay or what things cost: the only money items in the notes are fixes for BuckMe interest not paying and some store prices shown wrongly.",
-    "detail": "01.002.002 (23 Nov): seven fixes, none about money.\n930.087.001 (30 Nov): BuckMe interest could be blocked; some store prices displayed wrongly; the stunt-jump reward could fail to unlock.\nNo mission payout, sale price, fence rate or reward value is listed as changed.",
+    "text": "Neither post-launch update's notes list a change to what jobs pay or what things cost; their money lines fix BuckMe interest not being paid and some store prices displaying wrongly.",
+    "detail": "01.002.002 (23 Nov): seven fixes; none changes a price or payout, though one lets partners hand over bags to sell to fences again.\n930.087.001 (30 Nov): BuckMe interest could be blocked; some store prices displayed wrongly; the stunt-jump reward could fail to unlock.\nNo mission payout, sale price, fence rate or reward value is listed as changed.",
     "action": null,
     "action_spoiler": null,
     "kind": "meta",
@@ -6909,8 +6941,8 @@
   },
   {
     "id": "meta-tech.updates-no-cheat-changes",
-    "text": "Cheats still work after the updates: neither post-launch update mentions cheats, so no cheat has been changed or removed by a patch.",
-    "detail": null,
+    "text": "Neither post-launch update's notes mention cheats, so no patch is documented as changing or removing one.",
+    "detail": "The Almanac's reading of the two sets of notes (Push Square, Shacknews): no line names a cheat. No page read tests cheats after the updates.",
     "action": null,
     "action_spoiler": null,
     "kind": "meta",
@@ -6970,8 +7002,8 @@
   },
   {
     "id": "meta-tech.updates-no-aim-changes",
-    "text": "Neither post-launch update changes aim assist or the aiming controls; 930.087.001 fixed long-range shots doing no damage, throwing arcs from cover and graphical faults when aiming down sights.",
-    "detail": "If aiming feels different since 30 Nov, the listed changes are these: long-distance attacks now do damage; throwing arcs in cover and throwing knives fixed; aiming in pool and mini golf fixed; binocular and aim-down-sights graphics fixed. Aim settings themselves are unchanged.",
+    "text": "Neither post-launch update's notes list a change to aim assist or the aiming controls; 930.087.001 fixed long-range shots doing no damage, throwing arcs from cover and graphical faults when aiming down sights.",
+    "detail": "If aiming feels different since 30 Nov, the listed changes are these: long-distance attacks now do damage; throwing arcs in cover and throwing knives fixed; aiming in pool and mini golf fixed; binocular and aim-down-sights graphics fixed. Nothing in either set of notes mentions the aim settings.",
     "action": null,
     "action_spoiler": null,
     "kind": "meta",
@@ -7032,7 +7064,7 @@
   {
     "id": "meta-tech.ps5-cloud-saves-ps-plus",
     "text": "On PS5, saves go to the cloud only with PlayStation Plus: up to 100 GB of PS5 saves, synced to the newest copy when you close the game or rest the console with auto-sync on.",
-    "detail": "Auto-sync needs automatic updates and Stay Connected to the Internet in rest mode. Without PlayStation Plus the only copy is on the console.",
+    "detail": "Syncing in rest mode also needs automatic updates and Stay Connected to the Internet turned on, and Auto-Sync on in the saved-data settings (PlayStation Support).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -7135,7 +7167,7 @@
         "note": "Also Sony's Data Transfer tool for a whole console."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -7188,7 +7220,7 @@
         "note": "Cites Microsoft's support page: automatic while connected, no subscription."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -7249,7 +7281,7 @@
         "note": "No official word on cross-save or cross-progression."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-13",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -7389,8 +7421,8 @@
   },
   {
     "id": "meta-tech.phone-wont-open-or-close",
-    "text": "If the phone would not come out, or would not go away, Title Update 930.087.001 fixed both, so update first; the phone also cannot be used in cutscenes, scripted scenes or with the map open.",
-    "detail": "Still stuck after updating: press D-pad Up once in free roam, check the phone button under Settings > Controls, then restart the game (The Droid Guy).\nOne PS5 player, after an update, was left with a white phone screen that would not close; jumping into water freed control (one thread, relayed; a lead only).",
+    "text": "If the phone would not come out, or would not go away, Title Update 930.087.001 fixed both, so update first. The phone does not open in cutscenes or scripted scenes, and may not with a menu or the map up.",
+    "detail": "Still stuck after updating: The Droid Guy suggests tapping the phone button once rather than holding it, checking which button it is under Pause > Settings > Controls, then restarting the game. It says its list of blocked moments is not confirmed for GTA VI.\nOne PS5 player, after an update, was left with a white phone screen that would not close; jumping into water freed control (one thread, relayed; a lead only).",
     "kind": "bug",
     "status": "confirmed",
     "spoiler": 0,
@@ -7408,7 +7440,6 @@
       "phone won't put away",
       "phone doesn't appear when i press up",
       "cant put phone away",
-      "d-pad up does nothing",
       "phone stuck",
       "phone white screen",
       "phone bug",
@@ -7439,7 +7470,7 @@
         "url": "https://thedroidguy.com/gta-6-open-phone-1308154",
         "stance": "supports",
         "access": "read",
-        "note": "Not available in cutscenes, scripted scenes, with a menu or the map open, or in some mission moments."
+        "note": "Blocked in cutscenes and scripted scenes; may be with a menu or map open; list unconfirmed."
       },
       {
         "url": "https://www.reddit.com/r/GTAVI/comments/1yby3zs/anyone_else_having_this_phone_bug/",
@@ -7453,6 +7484,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread."
+      },
+      {
+        "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "stance": "supports",
+        "access": "read",
+        "note": "Fixes for the phone that would not come out and the phone that would not go away."
       }
     ],
     "first_seen": "2026-11-30",
@@ -7463,8 +7500,8 @@
   },
   {
     "id": "meta-tech.story-offline-no-ps-plus",
-    "text": "The story needs no PS Plus and plays offline on PS5: the PlayStation Store lists GTA VI as one player with offline play enabled. You need the internet to download it and get updates; PS Plus only adds cloud saves.",
-    "detail": "Sony describes a one-time online check of a digital game's licence (reported by The Droid Guy).\nAnother account on the same PS5 can play offline with Console Sharing and Offline Play turned on.\nXbox: no store page was read; The Droid Guy found nothing suggesting Game Pass or another subscription is needed for single-player.\nRead on 7 Dec: the PlayStation Store page, GAMES.GG, The Droid Guy.",
+    "text": "The story needs no PS Plus and runs offline on PS5: Sony's store page lists GTA VI for one player with offline play enabled. Getting the game needs the internet, and PS Plus is what gives PS5 saves cloud storage.",
+    "detail": "Boxed copies hold a download code, not a disc, so the game comes over your connection (The Droid Guy). Sony also describes a one-time online check of a digital game's licence (reported by The Droid Guy).\nAnother account on the same PS5 can play offline with Console Sharing and Offline Play turned on.\nGAMES.GG says cloud saves for GTA VI in particular had not been confirmed.\nXbox: no store page was read; The Droid Guy found no sign that Game Pass or another subscription is needed for single-player.\nRead on 7 Dec: the PlayStation Store page, GAMES.GG, The Droid Guy.",
     "action": null,
     "action_spoiler": null,
     "kind": "meta",
@@ -7533,8 +7570,8 @@
   },
   {
     "id": "meta-tech.play-while-installing",
-    "text": "The pre-load put the whole game, about 212 GB, on the console, yet it stayed locked until 19 November. No source read says whether you can start playing while it is still installing, or how much must install first.",
-    "detail": "Read on 7 Dec: Digital Trends and International Business Times UK on the pre-load. A relay question asks players.",
+    "text": "The pre-load, about 212 GB on PS5, could be downloaded early but stayed locked until midnight local time on 19 November; Digital Trends expected a launch-day update on top. No source read says if you can play while it still installs.",
+    "detail": "Read on 7 Dec: Digital Trends (10 Nov) and International Business Times UK (11 Nov) on the pre-load. A relay question to players found no thread on playing during install.",
     "action": null,
     "action_spoiler": null,
     "kind": "open-question",
@@ -7590,7 +7627,7 @@
         "stance": "mentions",
         "access": "read",
         "basis": null,
-        "note": "ChatGPT relay that surfaced the thread(s)."
+        "note": "Relay asked about playing while installing; no thread found."
       }
     ],
     "first_seen": "2026-11-10",
@@ -7602,8 +7639,8 @@
   },
   {
     "id": "meta-tech.saves-across-updates",
-    "text": "No update's notes ask for a new game or say old saves stop working, and Rockstar did not say if story calls missed before the first update arrive later. Some PS5 players report saves that will not load since 30 November.",
-    "detail": "Both updates fixed autosave faults: the first stopped autosaves failing, the second a false unable-to-autosave warning.\nThe player reports are in the community note on saves that will not load.\nRead 7 Dec: Shacknews's and Game Informer's copies of the notes, Push Square's patch notes, Player.One's launch-update report.",
+    "text": "No update's notes ask for a new game or say old saves stop working, and the notes do not say whether story calls missed before the first update arrive later.",
+    "detail": "Both updates fixed autosave faults: the first stopped autosaves failing, the second a false unable-to-autosave warning.\nPlayer.One says Rockstar has not said whether progress lost before the first update comes back.\nPlayers' reports of PS5 saves that will not load are in the community note on saves that will not load. Asked on 7 Dec, the relay found no thread tying a save that stopped loading to an update, apart from crash loops with error CE-108255-1 (relay record 28, VW15).\nRead 7 Dec: Shacknews's and Game Informer's copies of the notes, Push Square's patch notes, Player.One's launch-update report.",
     "action": null,
     "action_spoiler": null,
     "kind": "open-question",
@@ -7631,8 +7668,6 @@
       "is my save compatible with the patch",
       "missed calls after the update",
       "old save after patch",
-      "ps5 save wont load",
-      "corrupted save after november",
       "unable to autosave warning",
       "autosave failing fix",
       "lost progress update",
@@ -7677,7 +7712,7 @@
         "url": "https://www.player.one/gta-6s-first-post-launch-update-fixes-broken-story-phone-calls-autosaves-just-four-days-after-164566",
         "stance": "supports",
         "access": "read",
-        "note": "Rockstar did not say whether lost progress returns or whether missed calls arrive after the update."
+        "note": "Rockstar has not said whether progress lost before the update returns; the article does not say whether missed calls arrive later."
       },
       {
         "url": "https://chatgpt.com/c/6b15b214-8f04-83ec-b486-40e8637c3045",
@@ -7697,7 +7732,7 @@
   {
     "id": "meta-tech.ps5-data-read-error-steps",
     "text": "If a PS5 says it could not read the game's data (CE-108262-9): update the system software; if it persists, delete the game in Settings > Storage and reinstall; then try Safe Mode's Clear Cache and Rebuild Database.",
-    "detail": "Reinstalling normally keeps the save on the console; resetting the console deletes it. Check your cloud copy before deleting anything (The Droid Guy).\nNo source read ties a corrupted-data message to a particular GTA VI update.\nRead on 7 Dec: PlayStation Support's error page, The Droid Guy.",
+    "detail": "Reinstalling normally keeps the save on the console; resetting the console wipes it. The Droid Guy sends readers to its missing-save guide before they delete anything.\nNo source read ties a corrupted-data message to a particular GTA VI update.\nRead on 7 Dec: PlayStation Support's error page, The Droid Guy.",
     "action": null,
     "action_spoiler": null,
     "kind": "tip",
@@ -7896,7 +7931,7 @@
   },
   {
     "id": "meta-tech.stranger-missions-fix-not-named",
-    "text": "Update 930.087.001 fixed optional mission progress getting stuck and story missions not becoming available. No patch note read names Strangers & Freaks missions on their own.",
+    "text": "Update 930.087.001 fixed side missions whose progress could jam and story missions that failed to unlock. Neither patch-note page read names Strangers & Freaks missions.",
     "detail": "Read on 7 Dec 2026: Shacknews and Game Informer on 930.087.001; Rockstar's own page is already cited on the missions note.\nNo patch note read says whether a stranger who never called before the update will now appear. Relay question filed (collectibles-trophies-2, question 5).",
     "kind": "open-question",
     "status": "confirmed",
@@ -7936,7 +7971,7 @@
         "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
         "stance": "supports",
         "access": "read",
-        "note": "Reproduces Rockstar's 930.087.001 notes: the three headline mission fixes."
+        "note": "Carries Rockstar's 930.087.001 notes, including the fixes for blocked progress, stuck optional missions and unavailable story missions."
       },
       {
         "url": "https://gameinformer.com/2026/11/30/grand-theft-auto-vi-new-update-fixes-visual-bugs-framerate-issues-dynamic-weather",
@@ -8016,7 +8051,7 @@
   {
     "id": "meta-tech.loading-screen-stuck",
     "text": "Stuck on a loading screen: wait a few minutes after an update, then close the game fully and restart the console (not Rest Mode). Install pending updates; on PS5 move the game to internal storage and Restore Licences; reinstall last.",
-    "detail": "Before reinstalling, try PS5 Safe Mode > Clear Cache and Rebuild Database; do not choose Reset PS5, which can erase console data (GAMES.GG).\nA padlock on the game tile means a licence problem: Settings > Users and Accounts > Other > Restore Licences (The Droid Guy).\nIf the game closes to the home screen instead, it is a crash, not a load fault.\nSome PS5 players froze on the first frame when loading a save, or at start-up, and nothing they tried helped: cloud saves, offline play and a fresh profile did not (two threads, relayed).",
+    "detail": "Before reinstalling, The Droid Guy suggests clearing the cache from PS5 Safe Mode; GAMES.GG names the option Clear Cache and Rebuild Database, and warns that Reset PS5 can erase console data.\nA padlock on the game tile means a licence problem: Settings > Users and Accounts > Other > Restore Licences (The Droid Guy).\nIf the game closes to the home screen instead, it is a crash, not a load fault (The Droid Guy).\nSome PS5 players froze on the first frame when loading a save, or at start-up, and nothing they tried helped: cloud saves, offline play and a fresh profile did not (two threads, relayed).",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -8234,7 +8269,7 @@
   {
     "id": "meta-tech.looks-like-a-bug",
     "text": "Not a bug: a greyed-out character (story lock), a parked car you cannot take (needs a story tool), a gun gone from your hands (you carry two sidearms and two longarms), lower health or stamina (stats shrink without training).",
-    "detail": "Check the phone's car scanner (WAiNK) for what a car needs, a vehicle's trunk for long guns you put down, and the Fitness app for each stat's workout window (GAMES.GG).\nStash bags you carry are lost for good if you are killed; bags left in a vehicle may come back if it is impounded.",
+    "detail": "For each, GAMES.GG says what to check: the phone's vehicle-scanning app (it does not name the app) for what a car needs, your two-and-two carry limit and a vehicle's boot for a missing long gun, and the Fitness app for each stat's workout window.\nStash bags you carry are lost for good if you are killed; bags left in a vehicle may come back if it is impounded, with no guarantee.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -8355,8 +8390,8 @@
   },
   {
     "id": "meta-tech.phone-in-tight-spot-fall",
-    "text": "Taking the phone out while squeezed between a car and a fence can drop you through the world. Only restarting the game gets you out, so save before squeezing into tight spots.",
-    "detail": "Beebom took the report from one player on X.",
+    "text": "Taking the phone out while squeezed between a car and a fence dropped Jason through the world in one sighting Beebom reports. Only restarting the game got him back, so save before squeezing into tight spots.",
+    "detail": "Beebom credits a player on X with spotting it and cites no other report.",
     "kind": "bug",
     "status": "reported",
     "spoiler": 0,
@@ -8375,7 +8410,6 @@
       "dropped under the world",
       "phone glitch fall",
       "fell out of the map",
-      "glitch between car and wall",
       "falling forever bug",
       "how to get out of falling through world",
       "phone bug restart",
@@ -9466,7 +9500,7 @@
   {
     "id": "meta-tech.series-s-crashes-no-separate-fix",
     "text": "Title Update 930.087.001's notes (30 November) do not single out Xbox Series S: the crash and black-screen fixes cover every platform, and the fix for a wrong frame rate after resuming names Series X and S together. Update first.",
-    "detail": "The notes describe the frame-rate fault as following a resume; the resume note gives Quick Resume as an example, though the notes do not name it. Series S runs at a lower resolution and frame rate than Series X (the performance notes). Only the 30 November notes were read for this note.",
+    "detail": "The notes describe the frame-rate fault as following a resume; the resume note gives Quick Resume as an example, though the notes do not name it. Series S runs at a lower resolution and frame rate than Series X (the performance notes). Two articles were read besides the notes. GAMINGbible (3 December) says the official guidance it cites gives no evidence that Series S crashes more than Series X. In Pure Xbox's reader polls (25 November; figures as read on 7 December), about a third of 131 Series S voters had crashed at least once, against about two in five of 357 Series X voters. The steps to try have their own note.",
     "kind": "bug",
     "status": "confirmed",
     "spoiler": 0,
@@ -9500,6 +9534,18 @@
         "stance": "supports",
         "access": "read",
         "note": "Reprints the 930.087.001 notes: crash and black-screen fixes; the resume frame-rate fix for Series X and S."
+      },
+      {
+        "url": "https://www.gamingbible.com/news/platform/xbox/gta-6-xbox-crash-shutdown-fixes-234678-20261203",
+        "stance": "mentions",
+        "access": "read",
+        "note": "The official guidance it cites gives no evidence that Series S crashes more than Series X."
+      },
+      {
+        "url": "https://www.purexbox.com/news/2026/11/gta-6-appears-to-be-causing-issues-on-a-small-number-of-xbox-and-ps5-consoles",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Reader polls on crashes: Series S 27% several times, 8% once (131 votes); Series X 36% and 7% (357), as read 7 Dec."
       }
     ],
     "first_seen": "2026-11-30",
@@ -9513,6 +9559,63 @@
       {
         "type": "refines",
         "claim": "meta-tech.xbox-resume-frame-rate-bug"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.xbox-crash-steps",
+    "text": "Crashing on Xbox Series X or S? Two guides both advise installing the latest game and system updates, quitting the game fully and restarting the console, and starting it fresh rather than from Quick Resume.",
+    "detail": "GAMINGbible (3 December) says avoiding Quick Resume is not a guaranteed permanent fix. It adds: power-cycle the console by Microsoft's instructions, which it says keeps games and saves; check storage, and if crashes go on, consider a reinstall once the latest save has synced to the Xbox cloud; keep the console ventilated; if other demanding games crash too, go to Xbox Support, and if only this one does, Rockstar Support. PC Guide (dated 20 November) also lists a reinstall; it does not mention the 23 or 30 November updates (our reading: it was written before them).",
+    "kind": "tip",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "xbox keeps crashing what do i do",
+      "fix crashes on series x",
+      "game crashes to the xbox dashboard",
+      "should i turn off quick resume",
+      "power cycle the xbox",
+      "xbox shuts off while playing",
+      "reinstall without losing my save on xbox",
+      "rockstar or xbox support for crashes",
+      "freezing then black screen on xbox",
+      "xbox system update for the game"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.gamingbible.com/news/platform/xbox/gta-6-xbox-crash-shutdown-fixes-234678-20261203",
+        "stance": "supports",
+        "access": "read",
+        "note": "Update, quit fully then restart the console, system update, a fresh session after resuming; avoiding Quick Resume not a guaranteed permanent fix."
+      },
+      {
+        "url": "https://www.pcguide.com/news/gta-6-error-codes-crashing-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Close fully and restart the console, check game and system updates, launch normally instead of Quick Resume, reinstall."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "meta-tech.launch-crashes-console-workarounds"
+      },
+      {
+        "type": "refines",
+        "claim": "meta-tech.series-s-crashes-no-separate-fix"
       }
     ],
     "dispute": null,

@@ -1,0 +1,829 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-28",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 28 of fact-check 7",
+  "domains": [
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Fact-check 7, shard 28: 55 notes (Pay 'n' Spray branches, garages and the Chapter 1 car loss, Moses, phone apps, map shading, races, marinas, golf, regions, shops, updates, easter eggs), each read clause by clause against every cited page, one request per page. GTABase not requested; Rockstar Support timed out; ChatGPT sources checked against docs/research/seed-leads.md and relay record 28."
+ },
+ "checks": [
+  {
+   "claim": "vehicles-travel.pay-n-spray-branches-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx, The Click and GAMES.GG (all read) list the same 19 under the same county headings; Kelly County has Port Gellhorn and Ambrosia. Repair and respray on all three."
+  },
+  {
+   "claim": "vehicles-travel.pay-n-spray-branches-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx, The Click and GAMES.GG (all read) list the same 19 under the same county headings; Leonard County has Waning Sands alone."
+  },
+  {
+   "claim": "vehicles-travel.pay-n-spray-branches-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx, The Click and GAMES.GG (all read) list the same 19 under the same county headings; Lummox County has Grayson and Millport."
+  },
+  {
+   "claim": "vehicles-travel.pay-n-spray-branches-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx, The Click and GAMES.GG (all read) list the same 19 under the same county headings; Mariana County has Southwind, Key Lento, Watson Bay and Grassrivers."
+  },
+  {
+   "claim": "vehicles-travel.pay-n-spray-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx, The Click and GAMES.GG (all read) list the same 19 under the same county headings; Vice-Dale has the ten named (the pages spell one 'West-Vice Dale County')."
+  },
+  {
+   "claim": "vehicles-travel.pay-n-spray-locations-19",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx and The Click (read): 19 by county. GAMES.GG, a snippet before, now read: 19 across five counties; its link is now marked read. first_seen set to 18 Nov (PowerPyx), as it had none."
+  },
+  {
+   "claim": "vehicles-travel.respray-heat-not-stars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "The Click (read): a respray clears vehicle heat, not wanted stars or outfit recognition; break contact before driving in; a clearly different colour clears the heat icon."
+  },
+  {
+   "claim": "vehicles-travel.bonus-garages-editions",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VICE (read): Shore Court (pre-order, Ocean Beach), Paradise Garage (Ultimate, Watson Bay), GTA+ Crosstown (Chapter 3), Southside Storage (five 1010 Murals, one slot); no slot counts for the others. Rockstar's GTA+ page (read): Crosstown garage from Chapter 3. Shacknews (read): Ultimate's Dominator Buggy at a Watson Bay garage. Rockstar Support (mentions) timed out, not retried."
+  },
+  {
+   "claim": "vehicles-travel.cars-and-bikes-share-slots",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VICE (read): cars and motorcycles share the slots; each registered bike takes one."
+  },
+  {
+   "claim": "vehicles-travel.max-vehicles-18",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "VICE, GAMES.GG and GameLeap (read): 16 garage slots (eight bought, four story garages) plus two personal vehicles; bonus garages left out. GTABase (contradicts, 19 spots) not requested."
+  },
+  {
+   "claim": "vehicles-travel.ch1-transition-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. SVG (read): house, cars and all money lost; no car named. VGC Moses (read): Jason's car probably burnt out; Lucia registers a new one. No page names the Ganado, its upgrades or a garage rebuilt from Chapter 2; upgrades now marked as our reading. VGC Tourist Trap (mentions, read): locked in until Chapter 2. Ask 'ganado chapter 2' removed. Two tier 2 pages still carry the corrected text. first_seen moves to 19 Nov, the earliest supporting page (the 18 Nov link only mentions)."
+  },
+  {
+   "claim": "vehicles-travel.lucia-gets-registered-car-in-moses",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail. VGC (read): car outside the tech shop suggested; any car without a tracker, but Moses refuses one with an alarm; Moses registers it for her. The detail said any untracked car is accepted."
+  },
+  {
+   "claim": "vehicles-travel.moses-rejects-alarm-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VGC (read): Moses will not take a car with an alarm."
+  },
+  {
+   "claim": "vehicles-travel.scooter-bros-unlock-moses",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC (read): Scooter Bros app added at the end of Moses. Beebom impound guide (read): unlocked by finishing Moses's quest in Chapter 2."
+  },
+  {
+   "claim": "vehicles-travel.cinematic-cam-still-manual",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VGC (read): entering Cinematic Camera first leaves you driving until you hold the button on the Enable Auto Drive prompt; the writer hit a tree."
+  },
+  {
+   "claim": "world-activities.no-pet-ownership",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Overreach in text. The only cited source, the 5 Dec research summary (docs/research/seed-leads.md, relay record), mentions feeding Dolores, Jason's snake; it says nothing on owning other pets. The no-pets half came from unopened search summaries and is now attributed to them. Stays a lead."
+  },
+  {
+   "claim": "world-activities.app-contacts-calls",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Beebom (read): numbers of characters met; a call may be answered or go to voicemail. GAMES.GG (read): services such as Paradise Taxi; calls made without a specific reason often reach voicemail. The condition is restored; GAMES.GG now supports."
+  },
+  {
+   "claim": "world-activities.app-fitness-tracks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): strength, cardio, focus, nutrition, calorie balance, body composition and condition; sleep and tiredness per creator previews. GAMES.GG (read) tracks sleep and tiredness and now supports."
+  },
+  {
+   "claim": "world-activities.app-gallery",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): own photos, story photos, mission images. GAMES.GG (read): zoom and delete; now supports."
+  },
+  {
+   "claim": "world-activities.app-news-outlets",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): local stories, some on the player's actions. GAMES.GG (read): Weazel News, Vice City Horn, The Leonida Journal; now supports."
+  },
+  {
+   "claim": "world-activities.app-weather",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Beebom (read): conditions and forecasts, no area. GAMES.GG (read): current, hourly, two days, sunset, no area. 'Across Leonida' was on neither page."
+  },
+  {
+   "claim": "world-activities.app-whatup-missions",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): most characters reach you here to start missions. GAMES.GG (read): red dot for unread; now supports."
+  },
+  {
+   "claim": "world-activities.apps-from-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): the ten from the start as listed; Scooter Bros, BuckMe, RydeMe and Vice City Real Estate later. GAMES.GG (read, mentions): 15 with On Demand."
+  },
+  {
+   "claim": "world-activities.dating-app-not-yours",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): a Tinder-style app on other characters' phones, not the protagonists'."
+  },
+  {
+   "claim": "world-activities.parody-brands",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom brands (read): all pairings in text and detail as given (it also adds Hardee's to Burger Shot)."
+  },
+  {
+   "claim": "world-activities.enterable-buildings-darker-shade",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): dark blue against lighter blue on the map. Insider Gaming (read): blue-tinged against white or grey; a 20-building spot check. Push Square (read): dark against light grey; a commenter says some dark ones will not open. No page says the pause map; the tint theory is now marked ours."
+  },
+  {
+   "claim": "world-activities.reminders-view",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Push Square tips (read): Square on the phone opens Reminders: key messages, news articles, people waiting for replies."
+  },
+  {
+   "claim": "world-activities.waink-scan-posters-flyers",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Blocked in part. VGC (read): poster scans with WAiNK unlock The Vault and The Sniper of LaPerle; no flyers. The flyer clause rests on GTABase's random-events page, not requested; nothing read contradicts it, so it stays."
+  },
+  {
+   "claim": "world-activities.sharktooth-island-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VGC bunker guide (read): a small island north of Waning Sands; boat recommended, swimming possible; no county. detonated (read): the bunker on Sharktooth Island north of Waning Sands (another entry on the same page puts it at Tola Bay)."
+  },
+  {
+   "claim": "world-activities.races-hidden-until-placed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in text. FinalBoss (read): the next race in a series can stay hidden until you complete or place in an earlier one; check Progress > Activities > Racing after a win and move to an event without one. 'Same venue' and 'venues not won' were not its words."
+  },
+  {
+   "claim": "world-activities.marinas-what-to-do",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read): five marinas as named. FinalBoss (read): boats at these marinas and docks, Vice Beach Marina, Peacock Bay, Bayside, Balsero; anchor from the vehicle menu to fish; fishing and dives in Key Lento."
+  },
+  {
+   "claim": "world-activities.golf-how-to-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "SmartWorld (read): attendant, club and ball, Dino Golf the one free course, 18 or either nine, no mission. FinalBoss (read): approach a course and start; Dino Golf in Frogswater."
+  },
+  {
+   "claim": "world-activities.mount-kalaga-hunting-fishing",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Game Informer (read) relays Rockstar: prime hunting, fishing and off-road trails; no county. PowerPyx meditation spots (read) files the park under Lummox County, so its link now supports."
+  },
+  {
+   "claim": "world-activities.race-challenge-hamlet-bmx",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx (read): 3,000 air-time points before time runs out. GAMES.GG (read): northern Hamlet, north-east of Boone Speedway; 1,000 / 2,000 / 3,000."
+  },
+  {
+   "claim": "world-activities.race-challenge-waning-sands-motocross",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx (read): Sanchez at the start, 3,000 stunt points, all pink rings fast. GAMES.GG (read): northern Waning Sands near Richard Barebone State Park; 1,000 / 2,000 / 3,000."
+  },
+  {
+   "claim": "world-activities.shops-after-the-story",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): rewind to before the point of no return; banks, heists and shops all still robbable; nothing closes. GAMES.GG (read): back to the moment before the final sequence."
+  },
+  {
+   "claim": "world-activities.six-headline-regions",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail. Game Informer (read): the six areas, with Rockstar's words for Ambrosia (heart of Leonida, factories, a biker gang) and Grassrivers (deadlier predators); 'industrial heart' is not Rockstar's, and the Port Gellhorn description is Game Informer's. GAMES.GG map guide (read): the same six as tracked regions."
+  },
+  {
+   "claim": "world-activities.fishing-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Blocked in part. GTABase's icon guide, the source for pool, putting and the icon descriptions, was not requested; nothing read contradicts it. GAMES.GG phone apps (read): fishing and basketball (and meditation) raise Focus."
+  },
+  {
+   "claim": "world-activities.paradise-taxi-fast-travel",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx unfog guide (read): pick Paradise Taxi from phone contacts to fast travel, in Chapter 1. PowerPyx drone guide (read): taxi fast travel to every site but Dalton Island. GAMES.GG (read): Paradise Taxi in Contacts (it does not call it fast travel)."
+  },
+  {
+   "claim": "world-activities.phone-open-and-waink",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GAMES.GG (read): D-pad Up opens the phone, the D-pad moves between apps, holding opens WAiNK. Beebom (read): hold D-pad Up for WAiNK."
+  },
+  {
+   "claim": "world-activities.radio-22-stations",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. VGC (read): 22 stations, 20 music plus The Wipe and WKTT, listed alphabetically from Afrobank FM to Worldwide FM; 'from Flash FM to V-Rock' read as a range. GTABase radio page not requested."
+  },
+  {
+   "claim": "world-activities.metal-detector-doubloons",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx underwater (read): metal detector after Island Dreams (Work for Kenton), doubloons on the ocean floor, sold to Kenton Rees. PowerPyx Kenton sets (read): sets after Island Dreams. How To Video Game (read): the detector finds doubloons; it also has a pawn shop buying them."
+  },
+  {
+   "claim": "world-activities.enterable-building-count",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail. Insider Gaming (read): about 1,563 of about 5,588 (the creator's total), about 28%; shops most open, churches and hospitals least. The area figures are shares of built-up area, all approximate."
+  },
+  {
+   "claim": "world-activities.port-gellhorn-interiors-open",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Insider Gaming (read): shops most open; area shares but no building lists. SlashGear (read): whole-game interiors only. Relay record 28 (CV8): no thread found."
+  },
+  {
+   "claim": "world-activities.shops-open-24-7",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail. Kotaku (read): every store open 24/7; Katie Pica, convenience over realism, 'over 700 stores', robbery opportunities. It gives no transit timetable: buses and trains must be waited for and can run late."
+  },
+  {
+   "claim": "world-activities.pet-and-scold-dogs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Kotaku (read, Aug, pre-release): pet or scold dogs, stated by the writer. Rob Nelson is cited only for other details, so the link note is corrected."
+  },
+  {
+   "claim": "world-activities.shop-fixes-in-updates",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Shacknews, Gfinity and Push Square (read): clerks, robbed stores, prices displayed wrongly, Pay 'n' Sprays sometimes unavailable, specific weapons, owned clothes from the wardrobe, plus the detail's items. KeenGamer (read): launch update deadlift bar. 'Not working', all guns and 'did not change prices' were sharper than the notes."
+  },
+  {
+   "claim": "world-activities.real-florida-places",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach in detail. TechWiser (read): the text's pairs stated directly; Port Gellhorn is not based on one city, most comparisons point to Panama City and the Forgotten Coast; Mount Kalaga hedged. Tier 4 only, stays anecdotal."
+  },
+  {
+   "claim": "world-activities.developer-room-open",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto's index (read): 35 titles, no developer room or staff cameo. The Loadout (read): 23 secrets, none. Dexerto's Belville article (read): a conspiracy theorist's garage hideout, sure he is in a video game. Relay record 28 (CV11): no thread."
+  },
+  {
+   "claim": "world-activities.egg-nest-tower",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): radio tower in Bluegrass just north of Hamlet, highest platform, throw one egg over, a cutscene when it lands. The Loadout (read): the egg splatters a passing car in a short scene."
+  },
+  {
+   "claim": "world-activities.elevator-clown",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read): Haymarket building, Ocean Beach; red balloon on the left lift; call the right one, full of balloons; step in, close doors; no reward. The Loadout (read): West Ocean Beach, 10 PM to 2 AM, Carnival Ticket for free underpants."
+  },
+  {
+   "claim": "world-activities.film-and-tv-nods",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in detail. Dexerto's index (read) gives titles only. The places were checked on Dexerto's single-egg pages (read): Scarface, Dexter, Paul Walker's Eclipse, Pennywise, Marbelle Hotel, Christine, Pet Sematary and the Turtles, all as the detail gives them; the eight are now linked and first_seen moves to 20 Nov. The Loadout (read) differs on two and is credited."
+  },
+  {
+   "claim": "world-activities.final-mission-easter-eggs-open",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto's index (read): 35 titles, none tied to the last mission. The Loadout (read): 23, none. Relay record 28 (CV10): no thread."
+  },
+  {
+   "claim": "world-activities.jet-ski-dog",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. Dexerto (read): Gambit Bay, swim away from your boat, usually a few minutes, the dog drives you to a beach, follow him to a wallet of $1,218; the text followed its sentences and dropped 'usually'. The Loadout (read): adrift, returned to land; said to be based on a Fort Lauderdale dog."
+  },
+  {
+   "claim": "world-activities.lighthouse-keeper-ghosts",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto ghost ship (read): at night from the St. Lucia lighthouse, two ghosts argue and one pushes the other off. The Loadout (read): two keepers' ghosts, one killing the other. Dexerto does not call them keepers; The Loadout does."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://beebom.com/all-gta-6-phone-apps/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-brands-real-life-parody-counterparts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-free-roam-after-ending/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-get-car-back-from-impound/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://detonated.com/gta-6-weapon-variant-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-all-race-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-boats-marinas-jet-skis",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-golf-mini-golf-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameinformer.com/2025/05/06/rockstar-shows-off-six-major-areas-of-vice-city-in-grand-theft-auto-vi",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/can-you-continue-playing-gta-6-after-completing-the-main-story/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-map-unlock-how-to-reveal-full-map/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-all-garage-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/pay-n-spray-guide-grand-theft-auto-6-locations-services/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gtabase.com/gta-6/radio-stations/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://howtovideogame.com/gta-6-collectibles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/buildings-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kotaku.com/heres-why-you-can-get-a-haircut-at-3-am-in-gta-6-2000757815",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kotaku.com/pet-dog-gta-6-throw-poop-2000729352",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://techwiser.com/gta-6-real-life-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/gta-6-screenshot-hidden-in-san-andreas-back-in-2021-was-real-and-the-house-has-a-dark-secret-3429837/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/christine-stephen-king/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/dexter-easter-eggs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/easter-egg-nest-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/ghost-ship/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/jet-ski-dog/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/marbelle-hotel--silent-hill-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/paul-walkers-mitsubishi-eclipse/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/pennywise-killer-clown-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/pet-sematery-easter-egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/scarface/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/teenage-mutant-ninja-turtles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/how-to-know-which-buildings-you-can-enter/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/marina-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-safehouses-properties",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-update-930087001-patch-notes-all-fixes-changes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/can-you-buy-cars-in-gta-6-how-to-acquire-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-icons-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-unlock-secret-radio-stations-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/random-events/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/news/gta-6-gets-new-update-on-ps5-and-xbox-full-patch-notes-revealed/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-pay-n-spray-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-how-to-unfog-the-map-fast-best-plane/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/news/2026/11/gta-6s-map-has-a-useful-feature-ive-only-just-noticed",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/VI/gta-plus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/149778/grand-theft-auto-6-price-standard-ultimate-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.slashgear.com/2321396/gta-6-can-enter-more-buildings-than-gta-5/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.smartworld.it/news/gta-6-golf-minigolf-leonida-strutture.html",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.svg.com/2325670/gta-6-chapter-1-ending-twist-lose-money-jason-car/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=120866",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-all-radio-stations-genres-grand-theft-auto/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-moses-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-secret-radio-stations-unlock/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-tourist-trap-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/how-to-auto-drive-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

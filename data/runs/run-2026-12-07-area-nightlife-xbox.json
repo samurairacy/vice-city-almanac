@@ -1,0 +1,68 @@
+{
+ "run": {
+  "key": "run-2026-12-07-area-nightlife-xbox",
+  "kind": "sweep",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "meta-tech",
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "world-activities.club-nights-djs-open",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "meta-tech.xbox-crash-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "meta-tech.series-s-crashes-no-separate-fix",
+   "checked_on": "2026-12-07",
+   "outcome": "strengthened",
+   "status": "confirmed",
+   "note": "GAMINGbible's 3 Dec crash article and Pure Xbox's reader poll, now that both publishers have a tier"
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/all-nightclub-locations-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamingbible.com/news/platform/xbox/gta-6-xbox-crash-shutdown-fixes-234678-20261203",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gta6map.net/wiki/gta-6/guides/gta-6-clubs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcguide.com/news/gta-6-error-codes-crashing-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.purexbox.com/news/2026/11/gta-6-appears-to-be-causing-issues-on-a-small-number-of-xbox-and-ps5-consoles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

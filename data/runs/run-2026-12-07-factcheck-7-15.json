@@ -1,0 +1,787 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-15",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "meta-tech",
+   "progression"
+  ],
+  "note": "Fact-check 7, shard 15 of the wider source audit: 55 notes (19 meta-tech: performance, storage, editions, offline play, updates, ratings; 36 progression: stats, training, permanent boosts, Criminal Profile, relationship), every cited supporting page opened once where it could be reached; GTABase and AlcastHQ not requested, as briefed; RockstarINTEL (429) and TweakTown (403) refused."
+ },
+ "checks": [
+  {
+   "claim": "meta-tech.ps5-pro-performance",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (Digital Foundry's Linneman): 1440p internal, PSSR passes for native 4K, RT shadows on Pro, 24 fps only when multiple cars blew up; 'the best way to play by far'. GTA BOOM: Pro on top, the only version with RT shadows, about 24 fps only in extreme stress. Held as written."
+  },
+  {
+   "claim": "meta-tech.series-s-frame-rate",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GTA BOOM: table says often sub-30; mid-to-upper 20s while driving, mid-20s in most combat, around 20 or lower in the heaviest action. Held as written."
+  },
+  {
+   "claim": "meta-tech.series-s-performance",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto: 720p, FSR 4, 1080p, per Rockstar's developers via Wccftech. GTA BOOM: 720p with FSR 4 to roughly 1080p. Held as written."
+  },
+  {
+   "claim": "meta-tech.series-x-dips-lower-than-ps5",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "GTA BOOM: Series X 1440p with a spatial upscale to 4K, around 20 to 22 fps in heavy shootouts; base PS5 high 20s in heavy traversal and combat, a touch above Series X. Dexerto mentions link (resolution only) agrees. Held as written."
+  },
+  {
+   "claim": "meta-tech.xbox-120hz-vrr-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "GTA BOOM: 120Hz VRR with low framerate compensation smooths Series X dips on a compatible TV; helps Series S less; PS5 system VRR only above 48 fps. The detail's 'VRR does not raise the 30 fps target' was our reading; now labelled as such."
+  },
+  {
+   "claim": "meta-tech.install-size",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Rockstar's 3 Nov pre-load post (read in a browser tab of my own): up to 212 GB depending on the device. PCWorld: up to 212 GB, per Rockstar. IBTimes: up to 212 GB depending on the console, per Rockstar Support. Techgenyz: Xbox full install 211.9 GB. 'About' replaced by the pages' 'up to'."
+  },
+  {
+   "claim": "meta-tech.pre-order-bonus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Gematsu: all pre-orders include the pack; '55 Vapid Stanier with the Shore Court garage near Ocean Beach, outfits and hairstyles for both, the tropical pattern. Rockstar Support (browser tab): digital and physical pre-orders both list the pack. KeenGamer: Shore Court comes with the pack. Held as written."
+  },
+  {
+   "claim": "meta-tech.age-verification-and-bans-not-found",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Metacritic: Rated M, nothing on bans or age checks. Wikipedia (mentions) not requested. The detail's reasoning about bans was ours and now says so. first_seen was empty: VGC's rating report (read, 3 Oct; ESRB M days before PEGI) added and first_seen set to 3 Oct."
+  },
+  {
+   "claim": "meta-tech.old-problems-persist",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "NoobFeed (read 7 Dec): neither the article body nor the related-news teasers (now other stories) say old problems persist or new ones appeared; the 5 Dec teaser is gone. Text now says what was seen and when; stays a lead. Link note rewritten."
+  },
+  {
+   "claim": "meta-tech.tu-930-was-the-graphics-fix",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "NoobFeed (30 Nov): players debated whether the prior update made the game look worse; this patch spends much of itself on graphics fixes, in line with the downgrade talk. It gives no build number; its date matches 930.087.001. The framing is the outlet's, which the disputed status carries. Mentions links not requested. Held as written."
+  },
+  {
+   "claim": "meta-tech.story-offline-no-ps-plus",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PlayStation Store: 1 player, offline play enabled, a single-player experience. GAMES.GG: no PS Plus, no persistent connection; PS5 cloud saves a PS Plus benefit, GTA VI-specific support unconfirmed. The Droid Guy: no subscription needed, the game comes over your connection, one-time licence check, Console Sharing. 'Get updates' was on no page and 'PS Plus only adds cloud saves' was sharper than GAMES.GG: reworded."
+  },
+  {
+   "claim": "meta-tech.ps5-data-read-error-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PlayStation Support: error reading system software or application data; update, delete and reinstall from Settings > Storage, Safe Mode cache and database, then reset. The Droid Guy: same steps; reinstalling keeps saves, a reset does not; ties it to no update. 'Check your cloud copy' is not on the page (it points to its missing-save guide): detail fixed."
+  },
+  {
+   "claim": "meta-tech.ps5-cloud-saves-ps-plus",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PlayStation Support: PS Plus required, 100 GB, sync on closing a game or entering rest mode, both sides to the newest save. Automatic updates and Stay Connected apply to rest-mode sync, and Auto-Sync must be on; 'without PS Plus the only copy is on the console' is on no page and was cut."
+  },
+  {
+   "claim": "meta-tech.launch-update-size",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square: 603MB PS5, 1.6 GB Xbox. GGRecon: 603 MB PS5, Xbox closer to 1.6 GB; the PS5 and Xbox steps to check for updates. MeowDB: about 600 MB and 1.6 GB, from reports. RockstarINTEL refused (429): 1.0.2.2 and 'had to be installed' rest on it alone; nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "meta-tech.no-day-one-patch",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "GGRecon: the first update since the 19 Nov launch. Push Square's list starts at 01.002.002 and names no earlier update. RockstarINTEL refused (429). 'The two before it came out ahead of launch' is on no page read: cut; two asks removed."
+  },
+  {
+   "claim": "meta-tech.no-update-since-930",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Push Square (updated 1 Dec): nothing after 01.003.000, no next date; it gives no Xbox number. The 7 Dec 'as of' and 'Rockstar has not dated the next one' rested on no page read; the relayed thread is a mentions link. Text now dated to Push Square; Digital Trends (read; 1.0.3.0 on Xbox) linked, first_seen moved to its 30 Nov date."
+  },
+  {
+   "claim": "meta-tech.tu-930-console-version-numbers",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Digital Trends: 1.003.000 on PS5, 1.0.3.0 on Xbox, internal 930.087.001. Olhar Digital: 01.003.000 on PS5, 930.087.001 from the developer. Techgenyz: both console numbers via RockstarINTEL. Push Square: headed Update 01.003.000. Held as written."
+  },
+  {
+   "claim": "meta-tech.ps5-haptics-audio-loading",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Rockstar's 10 Nov pre-load post (browser tab of my own): haptics across the game, adjustable in accessibility settings, Tempest 3D Audio, faster loading, so it plays best on PS5. TweakTown refused (403). GTA BOOM (read for other notes) puts base PS5 a touch ahead of Series X in the heaviest scenes, so the detail's 'Series X steadier' now shows both reports; GTA BOOM added as a mentions link."
+  },
+  {
+   "claim": "meta-tech.age-ratings",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC (3 Oct): PEGI 18 listing quickly pulled; bloody violence with decapitation, frequent drug use, sexual content, private dances, harm to domestic animals, cocaine usable any time; ESRB M days earlier. Digital Trends: ESRB Mature 17+ with its descriptors; Australia R18+. Held as written."
+  },
+  {
+   "claim": "progression.regime-challenges",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto workout guide: both at Level 4 in the stat at the same time for five consecutive in-game days. PowerPyx: the same, 5 consecutive days. AlcastHQ not requested (blocked). Held as written."
+  },
+  {
+   "claim": "progression.circles-of-hell",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom: permanent health; the red-glowing garage in North Port Gellhorn; 10 PM to 4 AM; shut if your partner comes; re-enter at once after a death; Hellspawn Comshot 12, shirt, tattoo. VGC: health plus a unique weapon. Dexerto (permanent upgrades): health. Held as written."
+  },
+  {
+   "claim": "progression.iguana-wager-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom: woods east of Port Gellhorn, $250 wager, win it for Focus; the practice round alone gives nothing. Held as written."
+  },
+  {
+   "claim": "progression.kyle-strawberry",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Beebom: flyer outside the Starlet Motel reception, McKittrick Farm, choose Eat at once, permanent max stamina, $1,000, a chance of becoming missable. Dexerto: Kyle's mutated strawberry, stamina. Contradicting pages not requested. Held as written; still disputed."
+  },
+  {
+   "claim": "progression.permanent-boost-quests",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Dexerto: a one-off boost that sticks for the rest of the playthrough, five listed. Beebom: eight, several hidden. VGC: five, two described as hidden. The text followed Dexerto's sentence too closely and called every boost hidden: reworded, with the list lengths in the detail."
+  },
+  {
+   "claim": "progression.project-rumba-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom: Project Rumba, IAA Black Site, Chapter 3, keypad 085355, manual save before the chair, Focus. VGC: brainwashing mission in the President's Bunker quest, Focus. Held as written."
+  },
+  {
+   "claim": "progression.ufo-all-three-stats",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "VGC, Beebom and Dexerto each list the alien questline as their one entry raising all three; none says 'only'. Beebom: car with flashing lights near the Starlet Motel late at night, same character, sleep for the dream, The Truth Is Out There. 'Only' now scoped to the guides' lists."
+  },
+  {
+   "claim": "progression.ch1-meditation-trophy-needed",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Beebom: skipping could potentially lock you out of the trophy. KeenGamer: the trophy needs every spot and is the stricter goal, but it does not say the Chapter 1 scene counts; link note rewritten. PowerPyx's trophy guide (contradicts): confirmed not needed. Text held; still disputed."
+  },
+  {
+   "claim": "progression.cardio-minigame-score-90",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "gta.wiki: treadmill and bike share a timing minigame needing at least 90; punching bags have no exercise interface. Beebom: boxing needs at least 90. 'Boxing is a timing minigame' was on no page: reworded; one ask removed."
+  },
+  {
+   "claim": "progression.fishing-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Beebom: fishing opens once Cal invites you to fish; no chapter given. 'In Chapter 1' was on no cited page: cut; two chapter asks removed. Still disputed."
+  },
+  {
+   "claim": "progression.focus-does-not-decay",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom: no workout windows or daily limit for Focus. Dexerto workout guide: builds over sessions without a window. Dexerto permanent upgrades: only Focus is guaranteed to stick. Held as written."
+  },
+  {
+   "claim": "progression.focus-gain-by-activity",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom: approximate gains, meditation 12%, mini-golf 10%, pool 8%, fishing 5%, range 4%+, petting and basketball about 3%, about 1% per qualifying takedown or headshot; base not stated. Held as written."
+  },
+  {
+   "claim": "progression.stat-icons",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx: pink heart, green lightning bolt, purple eye, shown with the stats profile. Beebom: same icons, no place given. FinalBoss: in the Jason & Lucia profile, not said for the HUD. 'On the HUD' is on no page: cut; two asks removed."
+  },
+  {
+   "claim": "progression.stats-are-per-character",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom: separate fitness levels; training Jason does not train Lucia. GTA Boss: each has their own fitness stats (no stats screen mentioned; link note rewritten). GTABase not requested (blocked). Held as written."
+  },
+  {
+   "claim": "progression.where-to-view-stats",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx: Jason & Lucia menu, pick a character, scroll their profile. Beebom: Fitness app, or pause menu then Jason and Lucia. Dexerto: Fitness app or pause menu. KeenGamer: D-pad Up, Fitness app. Held as written."
+  },
+  {
+   "claim": "progression.cp-five-tiers",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC, Insider Gaming and Dexerto: five tiers, Professional to Irredeemable. gta.wiki: four normal states plus Irredeemable. GTABase not requested. Held as written."
+  },
+  {
+   "claim": "progression.cp-good-deeds",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "gta.wiki: tipping bartenders, change for vagrants, petting dogs, throwing away trash; a smiling devil with a halo. Dexerto: feeding strays, petting dogs or cats, trash in bins toward Professional. Held as written."
+  },
+  {
+   "claim": "progression.cp-irredeemable-permanent",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto news: repeated extreme violence can permanently lock Irredeemable. VGC: impossible to go back. Dexerto wiki: permanent; a save from before avoids the lock. GTABase not requested. Held as written."
+  },
+  {
+   "claim": "progression.cp-per-character",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto news (Nelson via Eurogamer): each protagonist has their own profile. Insider Gaming: check both characters' profiles. gta.wiki: each has their own, shown in the switch menu. GTABase not requested. Held as written."
+  },
+  {
+   "claim": "progression.feed-dolores-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "gta.wiki: Jason's snake in his Key Lento house, fed once a day, Focus increases, no amount. GameRiv: Focus gain, amount not established, no daily limit given. 'Small' and 'about once a day' went past the pages: reworded."
+  },
+  {
+   "claim": "progression.focus-training-activities",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming: basketball, fishing, golf, pool, meditation. Dexerto: fishing, range, golf putting and pool, meditation. GTABase not requested. Held as written."
+  },
+  {
+   "claim": "progression.four-levels-per-stat",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Beebom: four levels per stat. Dexerto: three stats raised to Level 4. GTABase not requested. The steroids clause is on no page read here and named a Chapter 4 mission in a grade-0 note: cut, with its ask."
+  },
+  {
+   "claim": "progression.jasons-house-home-gym",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews: the back deck of Jason's Key Lento safehouse; kettlebells, bench, deadlifts, pull-ups, squats. Beebom: backyard terrace, squat rack, bench, kettlebells, in the early missions. GTABase not requested. gta.wiki's Weightlifting page (read for other notes) says home gyms are free: linked. Text held."
+  },
+  {
+   "claim": "progression.meditation-per-character",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer: eight of ten spots take one session from each character, each counted separately. Held as written."
+  },
+  {
+   "claim": "progression.partner-menu-commands",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GTA Boss: You drive and Split up on foot; Wait in, Split up, Split up & take in a car; Regroup; distract the police when wanted. It names no platform, so 'from an Xbox playthrough' is cut from its link note. KeenGamer: hold D-pad Right; names switching and calling the partner back (link note rewritten). Text held."
+  },
+  {
+   "claim": "progression.partner-workout",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx stats guide, Beebom and KeenGamer: the other character finishes their workout automatically. gta.wiki: the partner trains on their own and their stats rise with yours. The opening echoed KeenGamer's sentence: reworded. The Coffee Break date was credited to PowerPyx's trophy guide, which the note did not cite; read and linked."
+  },
+  {
+   "claim": "progression.pet-animals-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom: petting about 3% Focus. gta.wiki Focus page: petting animals raises Focus. Dexerto: petting dogs or cats counts toward Professional. Held as written."
+  },
+  {
+   "claim": "progression.rel-four-levels",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC, Insider Gaming, Dexerto and gta.wiki: four levels, Running on Empty 1/4, Crazy in Love 3/4, Hot Together 4/4 (level 2 is named differently by different guides; the note does not name it). GTABase not requested. Held as written."
+  },
+  {
+   "claim": "progression.rel-raise-actions",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming: greeting, holding hands, the heart prompt to kiss, drinks and food, clothes and gifts, texts and calls, sleeping beside each other. VGC: R2 for hands, texts, sleeping together. Dexerto: heart icon and chime. GTABase not requested. Held as written."
+  },
+  {
+   "claim": "progression.three-stats-per-protagonist",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx: Strength max health, Cardio max stamina, Focus the time in Combat Focus slow motion. Beebom and Dexerto: the same three. GTABase not requested. Held as written."
+  },
+  {
+   "claim": "progression.rel-locks-after-story",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "gta.wiki: locks on the last level reached. XboxPlay.games: fixed at the post-ending level unless an earlier hand save is loaded. The Tab: locked, no level given. 'Highest level reached' was on no page: reworded."
+  },
+  {
+   "claim": "progression.ch2-motel-outdoor-gym",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "gta.wiki: a small outdoor gym at the Starlet Motel in Port Gellhorn; outdoor and home gyms are free. 'Useful once Jason's house is gone' was ours: cut. Grade left at 2."
+  },
+  {
+   "claim": "progression.failed-set-locks-machine",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "gta.wiki: Focus drains during a set; at zero the weight drops and the set fails; no new set on that equipment until Focus returns; lighter weights stay open. The detail's 'other guides' on stamina are not cited by the note: reworded."
+  },
+  {
+   "claim": "progression.fitness-app-contents",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto: levels, workout timers, body composition. Insider Gaming: the tracker shows caloric intake. gta.wiki: reminders when a workout is due. GTABase not requested. Held as written."
+  },
+  {
+   "claim": "progression.protein-sources",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx: protein shake in your fridge or a bar at fitness studios. gta.wiki: Fuel Tank and Throb bars $3, Blitz berry smoothie $5, from gym vending machines and the counter. Jason's cupboards rest on GTABase (not requested); nothing read contradicts. Held as written."
+  },
+  {
+   "claim": "progression.strength-lift-controls",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "gta.wiki: hold L2/LT and R2/RT together, release gradually, press X/A while working the triggers to finish a hard rep; letting go too fast drops the weight, costing health and Focus. GTABase not requested. Held as written."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.dexerto.com/gta/gta-6s-ps5-pro-upgrade-is-bigger-than-you-might-expect-3429387",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/digital-foundry-finds-that-gta-6-indeed-runs-best-on-ps5-pro-b72f",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcworld.com/article/3276995/gta-6-pre-load-starts-next-week-heres-what-to-do-before-then.html",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/gta-vi-pc-release-early-2027-report-1833680",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://techgenyz.com/?p=358288",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gematsu.com/2026/06/grand-theft-auto-vi-pricing-ultimate-edition-and-pre-order-bonuses-announced",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.metacritic.com/game/grand-theft-auto-vi/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.noobfeed.com/news/gta-6-update-visual-downgrade-claims-bugs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "changed"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/is-grand-theft-auto-6-on-ps-plus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-ps-plus-game-pass-internet-required-1293226",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.playstation.com/en-us/games/grand-theft-auto-vi/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108262-9/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-ps5-error-ce-108262-9-1293103",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ggrecon.com/articles/gta-6-update-01-002-002/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://digitaltrends.com/gaming/rockstar-rolls-out-117-fixes-for-gta-6-ends-up-downgrading-visuals-on-gaming-consoles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://olhardigital.com.br/2026/11/30/games-e-consoles/gta-6-atualizacao-1-003-correcoes-patch-notes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/news/gta-6-rating-pulled-after-revealing-sex-scenes-and-drug-use/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://digitaltrends.com/gaming/gta-6-pegi-rating-detailed-decapitation-drug-use/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/workout-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-permanent-stat-boosts-all-missions-and-activities-to-increase-health-stamina-and-focus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/permanent-stat-upgrades/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-1-missable-items-activities/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-meditation-spots-all-18-locations-and-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Weightlifting",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/how-to-increase-stats-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-increase-stats",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-stamina-guide-how-to-work-out-and-increase-cardio/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/how-to-switch-between-jason-and-lucia-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-criminal-profiles-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/all-criminal-profiles-explained-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/criminal-profile-system/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Criminal_Profile",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/rockstar-explains-why-gta-6-added-its-criminal-profile-system-3431455/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Dolores",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gameriv.com/gta-6-how-to-get-a-free-focus-boost-by-feeding-dolores-the-snake/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151398/working-out-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Focus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-jason-lucia-relationship-levels-explained-how-to-improve-jason-and-lucias-relationship/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/jason-lucia-relationship-max-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/lucia-and-jason-relationship-how-to-improve-their-bond/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Relationship_Status",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thetab.com/2026/11/26/finished-gta-6-already-here-are-all-the-things-you-can-still-do-in-leonida-afterwards",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://xboxplay.games/gta-6/gta-6-post-game-guide-cheats-world-state-100-tips-77708",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://rockstarintel.com/first-gta-vi-patch-release-time-revealed-download-size-confirmed/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://tweaktown.com/news/114880/gta-6-runs-better-on-xbox-series-x-than-ps5-despite-sony-declaring-it-plays-best-on-ps5",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://alcasthq.com/gta-6-challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-criminal-profile-explained-professional-to-psycho",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-jason-and-lucia-s-relationship-system-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-work-out-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/side-missions/gta-6/gym-working-out",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  }
+ ]
+}

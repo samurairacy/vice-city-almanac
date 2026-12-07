@@ -1,0 +1,1139 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-relay-05",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "community",
+   "completion",
+   "meta-tech",
+   "progression",
+   "settings-controls",
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Editor's relay pass, shard 05 of 5: notes whose only evidence is relayed Reddit threads (keys in docs/qa/scratch/factcheck7/other-populations.json, 'relay'), each checked against its relay record under docs/research/chatgpt/, without web reads. Retrievals list the relayed thread URLs these notes cite, as reached through the records."
+ },
+ "checks": [
+  {
+   "claim": "community.bret-large-animal-pickup-cooldown",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 22, HF4 (A10): one first-hand timed test (436 ft, 12 min 12 s, 5 Dec) and one estimate of 10 to 11 minutes (30 Nov). Text now counts the two voices instead of 'players'."
+  },
+  {
+   "claim": "community.bret-request-stuck-restart",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read record 22 HF4 (A12, A13) and record 30 MM1 (M1, the same bear thread). Detail rewritten so the restart fix is not called untested twice, the cooldown is attributed to one commenter, and the later comments are placed in the bear thread."
+  },
+  {
+   "claim": "community.hunting-big-single-payouts",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 22 HF3 and HF11 (A11): first-hand comments of $18,000 for an unnamed unique animal in Chapter 2 (30 Nov, +23) and $10,750 for a Pristine Bengal tiger near the Chapter 2 lodging (4 Dec, +1). Note matches; no change."
+  },
+  {
+   "claim": "community.large-saltwater-lure-chapter-4",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read record 22 HF8 (A15 to A17) and record 12 items 7 and 16 on the 4 Dec lure thread. Text now says no one shows the large lure before Chapter 4 instead of that it does not come earlier, and keeps the commenter who expects it in Chapter 3."
+  },
+  {
+   "claim": "community.cal-cobia-dare-missing",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 22 HF9 (A19, A20): two players never got the cobia dare; one of them tried the listed remedies. Text now gives the remedies to that one player."
+  },
+  {
+   "claim": "community.candy-cane-lure-not-in-inventory",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 22 HF6 and HF7 (A14): one first-hand comment (1 Dec, 0) and an untested reply (2 Dec, +1); Lake Leonida named without testing. Note matches; no change."
+  },
+  {
+   "claim": "community.actions-speak-louder-stuck-after-update",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read record 23 TR1 (T1, T3), record 32 VW20 (Q13, the same r/Trophies thread) and record 07's follow-up on that thread. The note said no fix was found, but the 499 poster later reported an unlock and a commenter explained a reload desync; text and detail now carry both."
+  },
+  {
+   "claim": "community.black-hole-wrecks-crashed-vehicles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read record 23 TR11 (T13, T14): one first-hand investigation tying the wrecks to crashed vehicles among the underwater discoveries, the completion claim the poster's own view. Text now attributes that view to the poster."
+  },
+  {
+   "claim": "community.utb-helicopter-counts",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read record 22 AC15 (A5): a first-hand comment (27 Nov, +6) did many bridges in a Buzzard using Focus; the opposing reports sit in the sister note. No change."
+  },
+  {
+   "claim": "community.utb-helicopter-no-credit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read record 22 AC15 (A5): first-hand, about ten helicopter bridges with no credit while planes counted (3 Dec, +1); flying too slowly fails to register (4 Dec, +1). Note matches; no change."
+  },
+  {
+   "claim": "community.knife-flights-black-dragon-mallard",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 22 AC14 and AC16 (A7, A8): one first-hand Mallard report (4 Dec, +3), one first-hand no-marker report (6 Dec, +1), and a separate unshown claim (A7). Text now counts one first-hand voice, and the detail places the Under the Bridges claim in A7."
+  },
+  {
+   "claim": "community.saved-outfits-vanish-ten-slot-fix",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 21 RB4 (S9 to S12), with record 08 item 9 and record 12 item 37 on the same threads. Counted the fix at three players, credited it to a commenter rather than the poster, and stopped saying it failed on Xbox, where it was not tried."
+  },
+  {
+   "claim": "community.armour-added-to-saved-outfits",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 21 RB4: S12 (26 Nov, +42, first-hand test, accessories and armour added to saved outfits) and an S9 comment (1 Dec, +1, armour overwrote outfits). Text now names the two voices."
+  },
+  {
+   "claim": "community.dont-trip-jacket-save-as-outfit",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read record 21 RB3 (S8, 24 Nov, +1,197, given as a procedure) and record 12 item 45 on the same post. Content held; the text was reworded because it tracked the record's sentence."
+  },
+  {
+   "claim": "community.yasmani-highest-from-tips",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 21 RB7 (S13 to S15) and record 31 RO40 (N14, the same first-hand thread). Text now counts one first-hand voice and one comment and gives the $2 million case instead of stating sales do not count."
+  },
+  {
+   "claim": "community.robbed-on-loot-runs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 21 RB7: S16 (28 Nov, +24, repeated attempts carrying loot to Tyrone) and S14 (2 Dec, +17, one attempt during a delivery). Text now counts the two voices."
+  },
+  {
+   "claim": "community.store-robbery-reset-exploit",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read record 21 RB8 (S18), record 03 item 30 and the record 01 index row: a reported mission-reset loop, no post-update confirmation. Text says the post describes the trick rather than shows it."
+  },
+  {
+   "claim": "community.kyle-last-mission-gone-after-death",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 27 MG2 (J1, 21 Nov, +41): first-hand, a second player the same. Content held; reworded because it copied the record's sentence."
+  },
+  {
+   "claim": "community.hidden-charges-items-after-death",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 27 MG2 (J2): three first-hand comments, a briefcase lost when the partner died, bags not found after dying, and one who kept the bags. Note matches; no change."
+  },
+  {
+   "claim": "community.ch4-vault-mission-restart-softlock",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 27 MG3 (J3 to J5): three first-hand softlocks after restarts; the J5 poster later fixed it with a console restart. Text no longer says the mission cannot be finished and gives that fix."
+  },
+  {
+   "claim": "community.capri-arrest-first-visit",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 27 MG10 (J11 to J13). Text keeps the first-visit detail for the J11 poster only, and the detail counts the arrest advice as one untested comment."
+  },
+  {
+   "claim": "community.top-relationship-no-meetup",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 27 CR1 (J17): one first-hand comment (27 Nov, +15), replies blaming story progress. Note matches; no change."
+  },
+  {
+   "claim": "community.mission-locked-while-wanted",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 27 MP1 (J18 to J20) and MP3: the poster and a commenter on Cal's mission, one more first-hand report, and one exception (J20). Text now counts the voices instead of stating a rule."
+  },
+  {
+   "claim": "community.greyed-icon-leads-together",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 27 MP3 (J22, J23, J18). Text now attributes the greyed-icon reading to one commenter and drops the separation advice, which was the relay's inference."
+  },
+  {
+   "claim": "community.robbery-hostages-may-call-police",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 29 RO7 (L2): two first-hand comments (3 Dec, +9 and +2); tying up not found. Text now attributes the claim and drops 'after you left'."
+  },
+  {
+   "claim": "community.threaten-repeat-after-update",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 29 RO7 (L3): first-hand before-and-after comparison (30 Nov, +281), update number not given. Note matches; no change."
+  },
+  {
+   "claim": "community.credit-check-mask-one-character",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 29 RO17 (L7): the poster and two comments with the same problem, and an untested wardrobe suggestion; none of the other mission clothes found. Note matches; no change."
+  },
+  {
+   "claim": "community.traffic-offences-warnings",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 29 RO19 (L10, L11): many first-hand comments, sirens and warnings, occasional stars, red lights warnings only, no reaction for some, wrong-way driving not found. Note matches; no change."
+  },
+  {
+   "claim": "community.garage-cars-vanish-after-930",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 28 VW10 (K18 to K21). Text held; the detail no longer says both Elegys are the membership car."
+  },
+  {
+   "claim": "community.traffic-same-model-clusters",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 28 VW6 (K13, K14). Text held; the detail now says 'after registering a car' and notes the unlinked source."
+  },
+  {
+   "claim": "community.moses-last-request-missing",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 28 VW7 (K15, K16) and record 30 MM2 (M2, the same thread at +14): Nightblade request never came, two fixes each failing for someone, a call after several days, no daily limit shown. Note matches; no change."
+  },
+  {
+   "claim": "community.private-jet-no-chase",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read record 28 VW9 (K17, 4 Dec, +1,198, first-hand). The location gap is the relay's, not the poster's; text says so."
+  },
+  {
+   "claim": "community.melee-dropped-in-gun-store",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read record 28 VW13 (K24, PS5, 1.002.001, first-hand test with steps, no workaround). Text held; the detail now marks the avoidance tip as ours."
+  },
+  {
+   "claim": "community.kenton-treasure-as-lucia",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 29 CT1 (L12): one comment (3 Dec, +2), apparently first-hand, test not described. Note matches; no change."
+  },
+  {
+   "claim": "community.kenton-treasure-not-sellable-bug",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 29 CT1 (L13): first-hand Chapter 3 bug (28 Nov, +2), treasure from two places with both leads then unsellable, already-delivered after reload. Note matches; no change."
+  },
+  {
+   "claim": "community.kenton-store-wont-open",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 29 CT5 (L15, 25 Nov, +10). Text now ties Chapter 3 to the poster and counts the two reload fixes."
+  },
+  {
+   "claim": "community.full-golf-security-chases-you",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read record 29 CT7 (L16, L17, L19, L20): first-hand chasing at Leaf Links and Mount Hailes, security after one to three holes, footage of an attack, no membership found. Note matches; no change."
+  },
+  {
+   "claim": "community.full-golf-cart-to-first-tee",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read record 29 CT7 (L17 to L19). Text now credits the method to one post and drops the firm security clause; the detail keeps the 9 against 18 holes difference."
+  },
+  {
+   "claim": "community.mod-shop-open-during-chase",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read record 31 RO29 (N3, 3 Dec, +35,429, first-hand). The glitch reading is now credited to the relay."
+  },
+  {
+   "claim": "community.death-fee-15000-at-high-balance",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 31 RO41 (N16): $15,000 a death with $71 carried, balance about $1.8 million per a commenter, another player losing a few hundred, a cap guessed, arrest fee not found. Note matches; no change."
+  },
+  {
+   "claim": "community.ch3-heist-vault-timer-retry",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 30 MM3 (M3, M4, M6): checkpoint restart to 55 s, Simplified Minigames off, the five-second claim and its dispute, and the unknowns. Note matches; no change."
+  },
+  {
+   "claim": "community.opening-about-an-hour",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 30 MM5 (M7): three comments of about 45 minutes, about an hour, an hour with cutscenes; not timed. Note matches; no change."
+  },
+  {
+   "claim": "community.side-stories-players-rate",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 30 MM7 (M10, 26 Nov, +126): Halifax and Andy's strand praised (+33 each), the hunter encounter memorable; not a poll. Note matches; no change."
+  },
+  {
+   "claim": "community.missions-players-rate",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read record 30 MM8 (M11, 30 Nov, +202; a commenter +14). Content held; reworded because it tracked the record's sentence."
+  },
+  {
+   "claim": "community.which-is-canon-players",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 30 MM9 (M12 to M14): three threads, two for one ending and one for the other, none citing Rockstar. Note matches; no change."
+  },
+  {
+   "claim": "community.ingame-playtime-below-console",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 30 MM16 (M16, M17): 56 against 33, 170 against about 80, Xbox about 30 more, 104 against about 35 per character, idle time untested. Note matches; no change."
+  },
+  {
+   "claim": "community.gellhorn-posters-clue-trail",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 32 S2 (Q7, Q8): posters, bunker of photographs, clues photographed, tip-line calls at three places per a commenter, fourth clue at the Ferris wheel, notices into Chapter 4. Note matches; no change."
+  },
+  {
+   "claim": "community.bunker-keypad-codes-reported",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 32 S5 (Q20, Q21): 3412 and the milk puzzle, apparently first-hand and unconfirmed; 3612 repeated and once apparently first-hand, little inside, purpose disputed. Note matches; no change."
+  },
+  {
+   "claim": "community.alder-creek-keypad-garage",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 32 S5 (Q1): the keypad garage, an empty search, 2727 suggested and failing. Note matches; no change."
+  },
+  {
+   "claim": "community.strand-bunker-keypad-order",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 32 S5 (Q19) and record 25 WE5 (G12, same thread): the staircase door first-hand, the strand link and the 1-to-4 keypad from comments, not shown. Note matches; no change."
+  },
+  {
+   "claim": "community.firebug-dominator-registered",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 32 S7 (Q2 to Q4): one player made it a personal vehicle via Moses, two commenters registered it first, one more owns it; trackers and police not stated. Note matches; no change."
+  },
+  {
+   "claim": "community.kamacho-lost-after-reload",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read record 32 S7 (Q5): two first-hand 29 Nov losses on reload, one locked in Moses' list, one registered; no fix. Note matches; no change."
+  },
+  {
+   "claim": "community.unique-car-name-on-register",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Read record 32 S7 (Q6, 20 Nov, +301): the registration warning and an untested reply about the Purple Drank Emerus. Note matches; no change."
+  },
+  {
+   "claim": "completion.cocaine-flamingo-count-116",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No ChatGPT record carries this; the source is the coverage map's GTABase layer list, which gives 116 flamingos (against 125 in PowerPyx). The note matches that figure; no change."
+  },
+  {
+   "claim": "completion.waink-curiosity-count-36",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No ChatGPT record carries this; the source is the coverage map's GTABase layer list, which gives 36 WAiNK curiosities (against 35). The note matches that figure; no change."
+  },
+  {
+   "claim": "completion.no-flusher-tag-count-17",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No ChatGPT record carries this; the source is the coverage map's GTABase layer list, which gives 17 No Flusher tags (against 15). The note matches that figure; no change."
+  },
+  {
+   "claim": "completion.ahol-count-113",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No ChatGPT record carries this; the source is the coverage map's GTABase layer list, which gives 113 Ahol (against 112). The note matches that figure; no change."
+  },
+  {
+   "claim": "completion.luxury-watch-count-37",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No ChatGPT record carries this; the source is the coverage map's GTABase layer list, which gives 37 luxury watches (against 34). The note matches that figure; no change."
+  },
+  {
+   "claim": "completion.meditation-gtabase-11-pins",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "No ChatGPT record carries this; the source is the coverage map's GTABase layer list, which gives 11 meditation places against 18 meditations. The note matches that figure; no change."
+  },
+  {
+   "claim": "completion.meteorite-count-321",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "No ChatGPT record carries this; the source is the coverage map's GTABase layer list, which gives 321 meteorites. The note matches that figure; no change."
+  },
+  {
+   "claim": "completion.doubloon-count-99",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read record 19 K7 and record 23 TR13 (the same thread, C8/T12) and the coverage map's GTABase layer count. Text now counts the two voices."
+  },
+  {
+   "claim": "completion.kenton-treasures-41-pins",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "No ChatGPT record carries this; the source is the coverage map's GTABase layer list, which gives 41 Kenton's Treasures. The note matches that figure; no change."
+  },
+  {
+   "claim": "meta-tech.subreddits",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (the first summary's cited sources) and the thread tables of the relay records. Text no longer ranks or characterises the subreddits and adds the two the relays use often."
+  },
+  {
+   "claim": "progression.gym-rest-hold-circle",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md and records 04 (items 6, 30) and 01 (row 47): the PSA is relayed with URL, date and votes. Text now attributes it to the thread, and the link note no longer says its content was unseen."
+  },
+  {
+   "claim": "progression.partner-weapon-handoff",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (progression list) and record 02 item 31 and its closing note. Text now attributes both parts; the r/PS5 post (1y52h1t) could be added as a source for the follow."
+  },
+  {
+   "claim": "progression.ch1-transition-fitness",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (economy list) and searched record 04 for a stat loss at the chapter change: none. Text now attributes the claim to the summary."
+  },
+  {
+   "claim": "settings-controls.other-assists-trophies-unverified",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (settings list) and record 07 items 18 and 19 with follow-up (a). The summary does not name these toggles; text now says so and keeps the general r/GTA6 statement."
+  },
+  {
+   "claim": "settings-controls.simplified-mini-games-tools-lead",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (settings list) and record 30 MM3 (M4). Text now attributes the list to the summary; the detail adds the vault report."
+  },
+  {
+   "claim": "settings-controls.reddit-responsive-preset",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (settings list); searched all relay records for 1y1do7i (none) and read record 24 SV11, a different preset thread. Dropped 'widely shared'."
+  },
+  {
+   "claim": "settings-controls.right-deadzone-zero-recentring-lead",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (settings list): the warning sits with the preset and is hedged. Text now attributes it."
+  },
+  {
+   "claim": "settings-controls.npc-subtitles-reveal-events-lead",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (display list) and record 25 SC2 (no thread; unlinked talk of subtitle clutter). Text now attributes the claim."
+  },
+  {
+   "claim": "settings-controls.vehicle-menu-extras-lead",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (hidden controls list) and searched records 02 and 06: no thread lists these options. Text now attributes the list."
+  },
+  {
+   "claim": "settings-controls.focus-while-driving-lead",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md and record 04 item 48 (28 Nov, reply +17). Text now attributes the buttons to the summary and adds the cornering reply."
+  },
+  {
+   "claim": "story-structure.ch1-readable-book-titles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (story-structure list); searched the relay records for the titles (none). Text now attributes the list and drops the house location, which no record gives."
+  },
+  {
+   "claim": "story-structure.ch1-house-repairs-missable",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md and record 07 item 22. Text now attributes the claim and keeps the earlier cut-off."
+  },
+  {
+   "claim": "story-structure.ch3-free-roam-sweet-spot",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md and record 11 items 1 to 6 (Chapter 3 against late Chapter 4). Text now attributes the claim and keeps the dispute."
+  },
+  {
+   "claim": "story-structure.partner-left-behind",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "anecdotal",
+   "note": "Read record 30 MG17 (no thread found), record 01 row 45 and record 02 item 45. The players' report of losing a level for walking off a joint mission is not in them; text now gives the Help-menu statement, and both Reddit rows should be access relay. Both Reddit rows reached us by relay, not by reading, and only one supports the new text, so the note is anecdotal.",
+   "was": "reported"
+  },
+  {
+   "claim": "vehicles-travel.waink-binocular-scan",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (vehicles list), record 21 CO8 (S24) and record 32 P5 (Q9). The detail's 'no source' was wrong; text and detail now carry the binocular scanning report and its limit."
+  },
+  {
+   "claim": "world-activities.map-legend-hourglass-gold-weapon",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md (map legend) and record 26 SL9 (no thread on hourglass missions). Text now attributes both icons to the summary."
+  },
+  {
+   "claim": "world-activities.shops-have-opening-hours-myth",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "debunked",
+   "note": "Read seed-leads.md ('Shops have opening hours') and record 21 SH5 (no thread of a shop closing at a set time). The debunked note states the summary's claim accurately; no change."
+  },
+  {
+   "claim": "world-activities.waink-cosmetic-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md, record 02 item 30 and record 21 CO7 (S21 to S23). Text now gives the relayed magazine unlocks and marks ads and QR codes as the summary's alone."
+  },
+  {
+   "claim": "world-activities.chapter3-free-roam",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Read seed-leads.md and record 11 items 1 to 6. Text now attributes the claim and keeps the Chapter 4 counter-view."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1ks8p/large_animal_pickup_cooldown_period_for_bret/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y26nvc/how_do_i_get_bret_to_collect_a_boar/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3hpyx/bretts_hunting_mission_bug/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9iwfi/shoutout_to_mvp_bret_for_being_a_true_friend_to/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1m7fj/how_do_you_unlock_the_medium_freshwater_and_large/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y64y47/gta6_have_i_lost_access_to_the_fishing_mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ycd65l/anybody_else_having_issues_with_fishing_lures_i/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ydnbxn/gta_6_cals_last_fishing_challenge/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ydw08c/cobia_not_biting/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y84ftl/gta_vi_challenges_bugged/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yahmw1/actions_speak_louder_achievement/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1ybbije/gta_vi_trophy_bugged/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yb8f9n/black_hole_wrecks_challenge/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y8zklz/black_hole_wrecks/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1y6gj9r/gta_6_any_luck_on_the_under_the_bridge_challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1yal3l8/gta_6_what_is_the_strategy_for_stunts_and_under/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ye9mb4/spoiler_alert_owning_planes_and_helis/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yb5jge/deleted_clothes/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y13wuc/gta_vi_anyone_else_having_the_bug_where_you_save/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9q2qb/owned_clothing_removed_and_forced_to_repurchase/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y5u1u1/two_frustrating_gta_vi_bugs_disappearing_cash_and/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y4f26i/fyi_the_dont_trip_leather_jacket_is_really_easy/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7q0ck/how_to_upgrade_tyrones_and_yasmanis_sales_rates/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yautwx/yasmani_highest_payout/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1ya7dhu/how_to_get_highest_for_sell_goods_at_yasmani/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y7pk9w/does_anyone_else_move_militant_when_making_drop/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/gtaglitches/comments/1y0e4wr/gta_6_store_robbery_money_loop_glitch/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y1ui6r/died_during_final_kyle_mission_in_gta_6_and_now/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/YouTubeGamerGuides/comments/1y2d3ex/hidden_charges_mission_walkthrough_gta_6_grand/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4s6lq/thats_where_the_money_is_bugged/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ya3wdt/chapter_4_side_mission_thats_where_the_money_is/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1ycj6wx/no_story_spoilers_but_there_are_robbery_spoilers/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1hupe/capri_secret_mission_steps_on_how_to_trigger/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1yaqznz/getting_arrested_in_capri_in_gta_6_skips_the/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5xi24/why_wont_it_let_me_make_them_meet_up/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0l410/go_see_cal_mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_News/comments/1y9fr62/police_will_ignore_npcs_who_randomly_start_fights/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y51zm6/gta_vi_wanted_level_reset_exploitkeep_stash_bags/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yb0bel/opinions_on_the_relationship_mechanics/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yehcxq/you_dont_have_to_do_solo_missions_solo/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yc7ndh/do_you_need_to_care_about_the_hostages/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9gmdc/something_i_noticed_that_i_really_like_about_the/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y5j2uz/i_cannot_find_mask_in_inventory/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9h8hu/cop_reacts_to_reckless_driving_100_hours_first/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ye1zfo/police_sometimes_come_after_you_in_situations/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9ux4g/missing_gta_car/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yb8p41/bugged_elegy/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1ybc1gh/why_arent_all_garages_always_displayed_its/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2a2f0/vehicle_disappeared_in_garage_need_help/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7c1iy/disappointed/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1yb4cxo/after_25_years_of_waiting_finally/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y30re7/moses_vehicle_request_bug/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3wa3w/final_moses_mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1yckox0/private_jet_with_no_cops_or_military_chase_i/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3g57f/gta_vi_bug_1_melee_weapons_dropped_in_ammunation/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yc570y/do_not_sleep_on_kentons_treasure_hunts/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7j6vh/kentons_treasure_bug_read/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y524pc/chapter_3_i_cant_enter_kentons_store_although_it/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y57vvj/how_the_hell_do_i_golf_at_leaf_links/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yapxr4/so_can_we_not_play_actual_golf/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7s5f2/anyone_else_disappointed_you_cant_play_full_golf/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yehqwk/i_just_wanted_to_play_a_nice_relaxing_round_of/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yb99dw/you_can_play_golf/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1ybyeol/got_a_wanted_level_entering_the_custom_shop_and/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ycycsm/why_do_i_lose_15000_buckme_every_single_time_i/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5k69n/cartel_heist_vault_timer_stuck_at_30s38s_how_to/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3g14o/the_cartel_heist_how_the_hell_do_you_get_55/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ybh31t/cartel_heist_perfect_heist_stop_restarting_the/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1xzwrzm/how_long_until_you_can_free_roam/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y62zrx/best_side_missions_to_do_in_gta_6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9juzm/all_mission_ratings_for_gta6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y61ips/ending/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yd6q1p/canon_ending/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ycaof6/whats_your_head_cannon_ending/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yd3a30/which_playtime_counter_is_more_accurate_ps5_or/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y7uc1w/how_much_have_you_played_gta_6_since_it_came_out/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y57yql/gtavi_gellhorn_missing_tourists/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4rb3a/secret_4th_creepy_photo_missing_person/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1v7eg/grassrivers_bunker/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2ea1c/has_anyone_found_how_to_get_into_this_bunker/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y5xbwk/need_help_to_get_the_key_pad_code/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ye8xhm/secret_bunker/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y4nlj4/are_the_standout_vehicles_in_the_menu_permanently/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y1jymw/what_was_the_first_car_you_registered/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y4muxv/which_unique_vehicles_are_worth_keeping/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y6z1dh/how_to_get_black_moth_kamacho/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y118ji/got_this_warning_when_i_went_to_register_a_cool/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yc45hw/underwater_treasures_challenge/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y7ry9t/psa_when_your_working_out_in_a_gym_if_you_hold_o/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y1do7i/everything_i_did_to_make_gta_6_more_responsive_on/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}

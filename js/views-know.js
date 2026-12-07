@@ -714,9 +714,13 @@
     split.shown.forEach(function (c) { open[c.key] = true; });
     var rows = run.changes.filter(function (ch) { return open[ch.claim]; }).map(function (ch) {
       var c = s.claim(ch.claim);
+      // split() also passes a held note whose action is safe. Such a note
+      // shows only its action, and is not a link: its address could spell
+      // what it holds back. The check's own remark stays out with it.
+      var v = vis().claim(c, { scope: scope });
+      var link = v.open ? '<a href="' + esc(href('claim', c.key)) + '">' + esc(c.text) + '</a>' : esc(c.action || '');
       return {
-        note: ch.note ? '<span class="stack"><a href="' + esc(href('claim', c.key)) + '">' + esc(c.text) + '</a><span class="muted">' + esc(ch.note) + '</span></span>'
-                      : '<a href="' + esc(href('claim', c.key)) + '">' + esc(c.text) + '</a>',
+        note: ch.note && v.open ? '<span class="stack">' + link + '<span class="muted">' + esc(ch.note) + '</span></span>' : link,
         from: ch.from ? u.statusChip(ch.from) : '<span class="muted">New</span>',
         to: u.statusChip(ch.to),
         outcome: esc(label('check_outcome', ch.outcome))

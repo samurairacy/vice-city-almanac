@@ -1,0 +1,828 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-cards",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "community",
+   "completion"
+  ],
+  "note": "Editor's pass over the 94 collectible-card notes outside the source-audit shards (keys in docs/qa/scratch/factcheck7/other-populations.json). Each of PowerPyx's 18 set pages and Gfinity's all-cards guide read once; a table of card, set, place and county built per guide and paired card by card; each note's count, places, detail and Gfinity tally checked against it. General card notes checked against PowerPyx's hub, 100% checklist and cheats page, meowdb and How To Video Game; the one relayed note against its relay record."
+ },
+ "checks": [
+  {
+   "claim": "completion.cards-americas-next-top-hooker-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's America's Next Top Hooker page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 8 of the 24 cards in Vice-Dale County, as the note says. Gfinity agrees on 4 of 8, names another place for 4; each difference is shown on its card, credited to Gfinity. Its old link note said 8 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-americas-next-top-hooker-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's America's Next Top Hooker page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 6 of the 24 cards in Mariana County, as the note says. Gfinity agrees on 3 of 6, names another place for 3; each difference is shown on its card, credited to Gfinity. Its old link note said 5 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-americas-next-top-hooker-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's America's Next Top Hooker page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 1 of the 24 cards in Leonard County, as the note says. Gfinity names the same place for this card. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-americas-next-top-hooker-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's America's Next Top Hooker page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 5 of the 24 cards in Lummox County, as the note says. Gfinity names the same place for all 5. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-backyard-wrestling-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Backyard Wrestling page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 12 cards in Vice-Dale County, as the note says. Gfinity names the same place for all 3. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-backyard-wrestling-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Backyard Wrestling page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 12 cards in Kelly County, as the note says. Gfinity names the same place for all 2. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-backyard-wrestling-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Backyard Wrestling page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 1 of the 12 cards in Leonard County, as the note says. Gfinity agrees on 0 of 1, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 1 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-backyard-wrestling-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Backyard Wrestling page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 12 cards in Lummox County, as the note says. Gfinity agrees on 1 of 3, names another place for 1, and gives no place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 2 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-delights-dancers-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Delights Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 8 of the 18 cards in Vice-Dale County, as the note says. Gfinity agrees on 6 of 8, names another place for 2; each difference is shown on its card, credited to Gfinity. PowerPyx's county headings for this set disagree with its own location lines; the note follows the location lines and says so. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-delights-dancers-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Delights Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 18 cards in Mariana County, as the note says. Gfinity names the same place for all 3. PowerPyx's county headings for this set disagree with its own location lines; the note follows the location lines and says so. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-delights-dancers-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Delights Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 4 of the 18 cards in Kelly County, as the note says. Gfinity agrees on 1 of 4, names another place for 1, and gives no place for 2; each difference is shown on its card, credited to Gfinity. Its old link note said 3 in the same area; it now gives the count. PowerPyx's county headings for this set disagree with its own location lines; the note follows the location lines and says so. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-delights-dancers-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Delights Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 1 of the 18 cards in Leonard County, as the note says. Gfinity names the same place for this card. PowerPyx's county headings for this set disagree with its own location lines; the note follows the location lines and says so. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-delights-dancers-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Delights Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 18 cards in Lummox County, as the note says. Gfinity names the same place for all 2. Its old link note said 1 in the same area; it now gives the count. PowerPyx's county headings for this set disagree with its own location lines; the note follows the location lines and says so. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-ed-comics-universe-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Ed Comics Universe page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 21 of the 36 cards in Vice-Dale County, as the note says. Gfinity agrees on 19 of 21, names another place for 2; each difference is shown on its card, credited to Gfinity. Its old link note said 11 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-ed-comics-universe-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Ed Comics Universe page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 5 of the 36 cards in Mariana County, as the note says. Gfinity agrees on 3 of 5, names another place for 2; each difference is shown on its card, credited to Gfinity. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-ed-comics-universe-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Ed Comics Universe page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 8 of the 36 cards in Kelly County, as the note says. Gfinity agrees on 7 of 8, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 5 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-ed-comics-universe-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Ed Comics Universe page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 1 of the 36 cards in Leonard County, as the note says. Gfinity names the same place for this card. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-ed-comics-universe-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Ed Comics Universe page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 1 of the 36 cards in Lummox County, as the note says. Gfinity names the same place for this card. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-jack-of-hearts-dancers-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Jack of Hearts Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 11 of the 36 cards in Vice-Dale County, as the note says. Gfinity agrees on 9 of 11, names another place for 1, and gives no place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 7 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-jack-of-hearts-dancers-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Jack of Hearts Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 7 of the 36 cards in Mariana County, as the note says. Gfinity names the same place for all 7. Its old link note said 4 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-jack-of-hearts-dancers-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Jack of Hearts Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 9 of the 36 cards in Kelly County, as the note says. Gfinity agrees on 8 of 9, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 5 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-jack-of-hearts-dancers-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Jack of Hearts Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 5 of the 36 cards in Leonard County, as the note says. Gfinity agrees on 4 of 5, names another place for 1; each difference is shown on its card, credited to Gfinity. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-jack-of-hearts-dancers-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Jack of Hearts Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 4 of the 36 cards in Lummox County, as the note says. Gfinity agrees on 2 of 4, names another place for 2; each difference is shown on its card, credited to Gfinity. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-penetrators-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Penetrators page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 15 of the 24 cards in Vice-Dale County, as the note says. Gfinity agrees on 14 of 15, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 12 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-penetrators-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Liberty City Penetrators page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 5 of the 24 cards in Mariana County, as the note says. Gfinity agrees on 4 of 5, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 3 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-penetrators-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Penetrators page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 1 of the 24 cards in Kelly County, as the note says. Gfinity names the same place for this card. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-penetrators-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Penetrators page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Leonard County, as the note says. Gfinity names the same place for all 3. Its old link note said 2 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-swingers-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Swingers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 8 of the 24 cards in Vice-Dale County, as the note says. Gfinity agrees on 7 of 8, names another place for 1; each difference is shown on its card, credited to Gfinity. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-swingers-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Swingers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Kelly County, as the note says. Gfinity names the same place for all 2. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-swingers-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Swingers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 5 of the 24 cards in Leonard County, as the note says. Gfinity agrees on 4 of 5, names another place for 1; each difference is shown on its card, credited to Gfinity. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-swingers-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Swingers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Lummox County, as the note says. Gfinity names the same place for all 2. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-wrath-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Wrath page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Mariana County, as the note says. Gfinity names the same place for all 3. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-wrath-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Liberty City Wrath page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 1 of the 24 cards in Kelly County, as the note says. Gfinity names the same place for this card. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-wrath-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Wrath page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Leonard County, as the note says. Gfinity names the same place for all 2. Its old link note said 1 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-liberty-city-wrath-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Liberty City Wrath page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Lummox County, as the note says. Gfinity names the same place for all 2. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-corkers-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Corkers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 12 of the 24 cards in Vice-Dale County, as the note says. Gfinity names the same place for all 12. Its old link note said 11 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-corkers-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Corkers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 5 of the 24 cards in Mariana County, as the note says. Gfinity names the same place for all 5. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-corkers-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Corkers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Kelly County, as the note says. Gfinity names the same place for all 2. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-corkers-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Corkers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Leonard County, as the note says. Gfinity names the same place for all 3. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-corkers-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Corkers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Lummox County, as the note says. Gfinity names the same place for all 2. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-panic-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Panic page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 12 of the 24 cards in Vice-Dale County, as the note says. Gfinity names the same place for all 12. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-panic-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Panic page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Mariana County, as the note says. Gfinity agrees on 1 of 3, names another place for 1, and gives no place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 3 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-panic-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Panic page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 4 of the 24 cards in Kelly County, as the note says. Gfinity names the same place for all 4. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-panic-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Panic page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Leonard County, as the note says. Gfinity names the same place for all 3. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-panic-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Los Santos Panic page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Lummox County, as the note says. Gfinity agrees on 1 of 2, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 2 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-pounders-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Los Santos Pounders page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 12 of the 24 cards in Vice-Dale County, as the note says. Gfinity's guide has no section for this set (or is not cited here), so PowerPyx is the only account. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-pounders-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Los Santos Pounders page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 4 of the 24 cards in Mariana County, as the note says. Gfinity's guide has no section for this set (or is not cited here), so PowerPyx is the only account. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-pounders-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Los Santos Pounders page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Kelly County, as the note says. Gfinity's guide has no section for this set (or is not cited here), so PowerPyx is the only account. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-pounders-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Los Santos Pounders page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Leonard County, as the note says. Gfinity's guide has no section for this set (or is not cited here), so PowerPyx is the only account. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-los-santos-pounders-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Los Santos Pounders page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Lummox County, as the note says. Gfinity's guide has no section for this set (or is not cited here), so PowerPyx is the only account. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-nine1nine-dancers-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Nine1Nine Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 13 of the 36 cards in Vice-Dale County, as the note says. Gfinity names the same place for all 13. Its old link note said 12 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-nine1nine-dancers-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Nine1Nine Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 6 of the 36 cards in Mariana County, as the note says. Gfinity agrees on 5 of 6, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 4 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-nine1nine-dancers-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Nine1Nine Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 8 of the 36 cards in Kelly County, as the note says. Gfinity agrees on 7 of 8, and gives no place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 4 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-nine1nine-dancers-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Nine1Nine Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 36 cards in Leonard County, as the note says. Gfinity agrees on 0 of 2, names another place for 2; each difference is shown on its card, credited to Gfinity. Its old link note said 1 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-nine1nine-dancers-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Nine1Nine Dancers page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 7 of the 36 cards in Lummox County, as the note says. Gfinity agrees on 6 of 7, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 5 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-right-wing-americas-hero-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Right Wing: America's Hero page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 7 of the 36 cards in Mariana County, as the note says. Gfinity agrees on 5 of 7, names another place for 2; each difference is shown on its card, credited to Gfinity. Its old link note said 4 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-right-wing-americas-hero-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Right Wing: America's Hero page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 11 of the 36 cards in Kelly County, as the note says. Gfinity agrees on 10 of 11, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 7 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-right-wing-americas-hero-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Right Wing: America's Hero page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 5 of the 36 cards in Lummox County, as the note says. Gfinity agrees on 3 of 5, names another place for 2; each difference is shown on its card, credited to Gfinity. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-the-legends-of-ratface-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's The Legends of Ratface page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 15 of the 36 cards in Vice-Dale County, as the note says. Gfinity names the same place for all 15. Its old link note said 12 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-the-legends-of-ratface-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's The Legends of Ratface page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 12 of the 36 cards in Mariana County, as the note says. Gfinity agrees on 10 of 12, names another place for 2; each difference is shown on its card, credited to Gfinity. Its old link note said 9 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-the-legends-of-ratface-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's The Legends of Ratface page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 4 of the 36 cards in Kelly County, as the note says. Gfinity agrees on 3 of 4, names another place for 1; each difference is shown on its card, credited to Gfinity. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-the-legends-of-ratface-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's The Legends of Ratface page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 36 cards in Leonard County, as the note says. Gfinity names the same place for all 3. Its old link note said 1 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-the-legends-of-ratface-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's The Legends of Ratface page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 36 cards in Lummox County, as the note says. Gfinity agrees on 0 of 2, names another place for 2; each difference is shown on its card, credited to Gfinity. Its old link note said 1 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-club-de-futbol-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Club de Futbol page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 19 of the 30 cards in Vice-Dale County, as the note says. Gfinity agrees on 18 of 19, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 11 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-club-de-futbol-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Club de Futbol page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 4 of the 30 cards in Mariana County, as the note says. Gfinity names the same place for all 4. Its old link note said 2 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-club-de-futbol-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Club de Futbol page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 30 cards in Kelly County, as the note says. Gfinity names the same place for all 2. Its old link note said 1 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-club-de-futbol-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Vice City Club de Futbol page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 30 cards in Leonard County, as the note says. Gfinity names the same place for all 3. Its old link note said 1 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-club-de-futbol-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Club de Futbol page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 30 cards in Lummox County, as the note says. Gfinity names the same place for all 2. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-flamingos-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Vice City Flamingos page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 8 of the 24 cards in Vice-Dale County, as the note says. Gfinity agrees on 7 of 8, names another place for 1; each difference is shown on its card, credited to Gfinity. Its old link note said 4 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-flamingos-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx's Vice City Flamingos page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 6 of the 24 cards in Kelly County; the note had 5, missing Mateo Caballero (Bronze) at Frogswater, so the count and place list were corrected. Gfinity names the same place for all 6. Its old link note said 2 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-flamingos-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Vice City Flamingos page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Leonard County, as the note says. Gfinity agrees on 2 of 3, names another place for 1; each difference is shown on its card, credited to Gfinity. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-flamingos-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Flamingos page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 1 of the 24 cards in Lummox County, as the note says. Gfinity names the same place for this card. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-manatees-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Vice City Manatees page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 12 of the 24 cards in Vice-Dale County, as the note says. Gfinity names the same place for all 12. Its old link note said 5 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-manatees-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Vice City Manatees page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 5 of the 24 cards in Mariana County, as the note says. Gfinity names the same place for all 5. Its old link note said 2 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-manatees-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Manatees page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Kelly County, as the note says. Gfinity names the same place for all 3. Its old link note said 2 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-manatees-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Manatees page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Leonard County, as the note says. Gfinity names the same place for all 2. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-manatees-lummox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Vice City Manatees page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 2 of the 24 cards in Lummox County, as the note says. Gfinity's guide has no section for this set (or is not cited here), so PowerPyx is the only account. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-narcos-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Vice City Narcos page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 14 of the 24 cards in Vice-Dale County, as the note says. Gfinity agrees on 12 of 14, names another place for 2; each difference is shown on its card, credited to Gfinity. Its old link note said 7 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-narcos-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Narcos page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 6 of the 24 cards in Mariana County, as the note says. Gfinity names the same place for all 6. Its old link note said 4 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-narcos-kelly",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's Vice City Narcos page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 1 of the 24 cards in Kelly County, as the note says. Gfinity names the same place for this card. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "completion.cards-vice-city-narcos-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Vice City Narcos page (one request) and Gfinity's all-cards guide (one request). PowerPyx puts 3 of the 24 cards in Leonard County, as the note says. Gfinity names the same place for all 3. Its old link note said 1 in the same area; it now gives the count. Detail rewritten card by card in our own words."
+  },
+  {
+   "claim": "community.card-sets-26-hours",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Checked against the relay record (07-missables-trophies, r/Trophies, 4 Dec, about 316 upvotes): the author gives about 26 hours on cards, a pick of 15 sets, and says sold cards keep their credit; the same record carries the travel and video-guide tips in the detail. Gfinity (read) also says a sold card keeps its credit. Held; one voice, as the note says."
+  },
+  {
+   "claim": "completion.cards-finite",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "note": "Read PowerPyx's card hub and Gfinity's all-cards guide. PowerPyx says cards are fixed pickups that cannot be farmed by buying, and that a sold card stays on the Collections list; the detail's line that selling a needed card breaks its set contradicted that and is replaced. Gfinity gives 480 cards in 18 sets and pawn sales but says nothing on buying or farming, so it mentions rather than supports the note's main point: one tier-2 source, reported.",
+   "was": "confirmed"
+  },
+  {
+   "claim": "completion.card-set-sizes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's card hub: 18 sets, 480 cards, sizes exactly as the note gives them; its 18 set pages hold 483 spots, three of them alternates. Gfinity says 480 cards in 18 sets, but its sections cover 17 sets and 456 cards with no Los Santos Pounders; the 17 it has match these sizes. Held."
+  },
+  {
+   "claim": "completion.cards-colour-variants-separate",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's card hub and Gfinity's all-cards guide: both treat each colour version as a card of its own counting toward the set. Held."
+  },
+  {
+   "claim": "completion.cards-372-minimum",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's card hub (100% needs at least 15 complete sets; sizes add to 480, so skipping the three 36-card sets leaves 372) and Gfinity's guide (15 of 18 sets, a minimum of 372 cards). Held."
+  },
+  {
+   "claim": "completion.cards-sell-keep-credit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's card hub (pawn pays about $20 to over $1,000 by rarity; a sold card stays on the Collections list) and Gfinity's guide ($20 to $1,000; selling keeps collection progress). Held; the upper figure follows PowerPyx."
+  },
+  {
+   "claim": "completion.cards-in-safes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Gfinity's all-cards guide: it advises finding a nearby code rather than blowing a safe, as the blast may damage the card; the note said destroy. Text corrected; the detail now counts the safe cards the guide lists (12, in six sets)."
+  },
+  {
+   "claim": "completion.cards-where-they-sit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's card hub (indoors on surfaces or stuck to walls; outdoors in yellow phone boxes on walls or tool boxes) and How To Video Game's collectibles page (yellow boxes outdoors). Held."
+  },
+  {
+   "claim": "completion.cards-tracker",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx's card hub (cards tracked on the Collections list, no path given), meowdb (Progress > Collections > Collectible Cards, 18 slots) and PowerPyx's 100% checklist (the same path). None says the screen numbers the cards, so that clause is cut, and the ask about card numbers with it. PowerPyx's 100% checklist added as a source for the path."
+  },
+  {
+   "claim": "completion.cards-not-counting-checks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's card hub (colour versions separate; a sold card stays listed), Gfinity's guide (colour versions separate; selling keeps progress), How To Video Game (every pickup is logged) and PowerPyx's 100% checklist (the menu path). No page reports a counting fault. Held; the 100% checklist is added for the menu path, which the cited pages did not give."
+  },
+  {
+   "claim": "completion.cards-dont-touch-my-deck",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's card hub (at least 3 complete sets), meowdb (silver trophy for three sets) and How To Video Game (trophy for three full sets). Held."
+  },
+  {
+   "claim": "completion.cards-chapter-lockouts",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "note": "Read Gfinity's all-cards guide (some cards become unreachable when the story moves on; save first; it names only Vicki of Delights Dancers) and PowerPyx's 100% checklist (nothing on the list is missable; it does not discuss cards closing). The closing cards rest on Gfinity alone, so PowerPyx mentions rather than supports: one tier-2 source, reported. The inference about 100% is labelled as ours in the detail.",
+   "was": "confirmed"
+  },
+  {
+   "claim": "completion.cards-no-set-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Gfinity's all-cards guide and PowerPyx's cheats page: each names a reward for Vice City Flamingos only (a bubblegum cheat). meowdb and How To Video Game also give no per-set reward, only the three-set trophy. Held."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1ycjing/gta_6_100_completion_a_long_road_trophy_tips_best/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-all-collectible-cards-guide-sets-locations-100-rules",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-americas-next-top-hooker-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-jack-of-hearts-dancers-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-liberty-city-penetrators-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-liberty-city-swingers-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-liberty-city-wrath-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-los-santos-corkers-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-los-santos-panic-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-los-santos-pounders-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-nine1nine-dancers-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-right-wing-americas-hero-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-legends-of-ratface-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-vice-city-club-de-futbol-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-vice-city-manatees-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-vice-city-narcos-collectible-card-set-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/collectibles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://howtovideogame.com/gta-6-collectibles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-cheats/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

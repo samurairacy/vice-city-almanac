@@ -1,0 +1,912 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-30",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5",
+  "domains": [
+   "world-activities"
+  ],
+  "note": "Fact-check 7, shard 30 of the wider pass: 55 world-activities notes from docs/qa/scratch/factcheck7/in-30.json, each read clause by clause against every cited page, one request per page (long Dexerto pages read from the article offset; a few follow-up questions answered from the fetch tool's 15-minute cache, no new request). GTABase not requested; the one Reddit thread checked against relay record 29."
+ },
+ "checks": [
+  {
+   "claim": "world-activities.thrillbilly-races-chapter-2",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's unique races (18 Nov 2026): Thrillbillies, Billy's optional questline, Chapter 2, introduces the Mud Club's 8 races (6 dirt track, 2 oval). GTABase's side-missions page not requested (blocked); nothing read contradicts it."
+  },
+  {
+   "claim": "world-activities.contacts-only-way-to-call",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read GTA BOOM's phone apps (9 Oct 2026): no dialler or keypad; Contacts is the only way to reach a service. GAMES.GG (27 Nov, updated 1 Dec 2026) names Paradise Taxi and Joey (repairs and delivery) in Contacts. GAMES.GG's page carries an 'agent' block telling AI tools to use its search API; not acted on."
+  },
+  {
+   "claim": "world-activities.cop-scanner-plugin",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read GAMES.GG's phone apps: story progress adds plugins under Settings > Third-Party Plugins; Cop Scanner shows police activity and nearby units. GTA BOOM: Settings handles plugins such as the police scanner. GAMES.GG link note held."
+  },
+  {
+   "claim": "world-activities.on-demand-and-headphones",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read GAMES.GG (On Demand plays podcasts, shows and other audio; headphones for listening on foot) and GTA BOOM (earbuds from Zeke's Gadgets play radio on foot). 'At the top of the radio menu' and 'unlocked playlists' rest on GTABase's radio page alone, not requested (blocked); nothing read contradicts them, so they stay."
+  },
+  {
+   "claim": "world-activities.phone-app-list",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read GAMES.GG (15 main apps, exactly the note's list; Cop Scanner and Key Cloner under Settings via the story), GTA BOOM (13 entries, unlocks per app) and Push Square (20 Nov 2026; Reminders opened with Square). Every clause on a cited page."
+  },
+  {
+   "claim": "world-activities.phone-cheats-after-story",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read GTA BOOM's phone apps: cheats after the main story, entered as a button combination with the phone open."
+  },
+  {
+   "claim": "world-activities.snapmatic-browse-only",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Beebom's phone apps (updated 22 Nov 2026): browse, follow, like, comment, visit profiles; cannot post. GTA BOOM and GAMES.GG agree on no posting."
+  },
+  {
+   "claim": "world-activities.waink-what-scans-show",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read GTA BOOM: lock type, alarm, tracker tier, tools needed, sell value, registration cost. GAMES.GG has the same fields except the tool; its link note ('same fields') corrected."
+  },
+  {
+   "claim": "world-activities.whatup-coordinates-markers",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read GTA BOOM: coordinates put a marker on the map; ignoring the partner strains the relationship. GAMES.GG says messages between the two affect the relationship but not what ignoring does; its link note ('same') corrected."
+  },
+  {
+   "claim": "world-activities.map-size-vs-gta5",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read IBTimes UK (30 Oct 2026; roughly twice GTA V, land nearly IV+V+RDR2 combined, credited to Rockstar via Edge, no area figure), Dexerto (12 Nov 2026; same ratios unattributed; much water, so land smaller) and Beebom (updated 18 Nov 2026; Edge comparisons, own GTA V estimate 75-80). IBTimes and Beebom repeat one Edge piece; Dexerto stands as a second tier 2 page, so confirmed stays."
+  },
+  {
+   "claim": "world-activities.tattoo-removal-no-surgery",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read GAMES.GG's tattoo shops (29 Nov, updated 1 Dec 2026: $250 for a bought tattoo; pre-existing character tattoos cannot be removed), KeenGamer's 11 studios (27 Nov 2026: $250 per design) and Gfinity's customization guide (30 Nov 2026: no surgery). Held. GAMES.GG 'agent' block not acted on."
+  },
+  {
+   "claim": "world-activities.tattoo-studios-11",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's tattoo studios (18 Nov 2026; counties, styles, orange heart, Map > Style > Tattoos, counter, different designs) and KeenGamer's 11 studios (towns and styles exactly as the detail)."
+  },
+  {
+   "claim": "world-activities.hair-salons-18",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's salons (18 Nov 2026; 6 unisex, 4 barber, 8 beauty; counties; orange scissors; Map > Style > Hair & Beauty) and KeenGamer's 18 salons (24 Nov 2026; towns and types as the detail)."
+  },
+  {
+   "claim": "world-activities.haircut-prices",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read KeenGamer's 18 salons: Jason standard $34-66, signature $30-112, creative $38-260; Lucia standard $52-95, signature $52-210, creative $80-215; colours $35-45; Lucia's extra colours $52-120; a bought style is not kept. Every figure matches."
+  },
+  {
+   "claim": "world-activities.jason-facial-hair-salons",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read KeenGamer's 18 salons: standard beards at Barnacle Beauties; signature facial hair at Captain Starlings, Crosstown Cutz, Clip & Fade and Salon Perez."
+  },
+  {
+   "claim": "world-activities.salon-signature-styles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's salons (standard at all; only signature styles differ) and KeenGamer's (signature and creative differ by salon). 'May only be sold in one place' went past both, and the sentence followed PowerPyx's shape; reworded. Ask 'hairstyle only at one salon' removed."
+  },
+  {
+   "claim": "world-activities.alpha-sports-branches-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Waning Sands, Leonard County, on both."
+  },
+  {
+   "claim": "world-activities.alpha-sports-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Downtown and four in Ocean Beach on both."
+  },
+  {
+   "claim": "world-activities.casual-one-off-stores",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). KeenGamer gives Downtown, Crosstown, La Perle and Stockyard; PowerPyx marks Stock 305 Ultimate Edition. Text held. Neither page mentions the Illegal Sneaker Trade: the detail now credits the robbery notes."
+  },
+  {
+   "claim": "world-activities.changing-rooms",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). PowerPyx: most clothing stores have a changing room. KeenGamer: changing rooms at participating stores and gyms, and the safehouse wardrobe."
+  },
+  {
+   "claim": "world-activities.clothes-bought-for-current-character",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read KeenGamer's clothing and shoe stores (24 Nov 2026) (purchases go to the wardrobe of the character you are playing; switch first) and GAMES.GG's clothes page (21 Nov, updated 27 Nov 2026; each lead has a wardrobe). GAMES.GG 'agent' block not acted on."
+  },
+  {
+   "claim": "world-activities.clothing-stores-67",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). 67 in five kinds with the note's counts; 17 shoe shops apart; chain counts and county split (54/8/4/1) match."
+  },
+  {
+   "claim": "world-activities.clothing-stores-from-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). KeenGamer: stores appear on the map as you explore; Stock 305 from Chapter 1 with the Ultimate Edition. PowerPyx: marked as the map unfogs, no gate. KeenGamer has one store visited during a story mission but does not say it is shut before then."
+  },
+  {
+   "claim": "world-activities.endzone-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Downtown, two in Ocean Beach, Washington Beach."
+  },
+  {
+   "claim": "world-activities.ferruccio-tucci-branches-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Waning Sands."
+  },
+  {
+   "claim": "world-activities.ferruccio-tucci-branches-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Capri."
+  },
+  {
+   "claim": "world-activities.ferruccio-tucci-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Two in Ocean Beach and one in the Decor District."
+  },
+  {
+   "claim": "world-activities.gun-and-mod-shops-sell-clothes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Some Ammu-Nation and mod shops sell clothes (T-shirt under Features); not among the 67. 'Some' kept."
+  },
+  {
+   "claim": "world-activities.mid-branches-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Waning Sands."
+  },
+  {
+   "claim": "world-activities.mid-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Two in Ocean Beach."
+  },
+  {
+   "claim": "world-activities.nola-branches-mariana",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Capri."
+  },
+  {
+   "claim": "world-activities.nola-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Peacock Bay, two in Ocean Beach, Decor District."
+  },
+  {
+   "claim": "world-activities.outfits-earned-not-bought",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read KeenGamer's masks (1 Dec 2026: Jason beats The Gentrifier at Backyard Wrestling near Hamlet for the luchador mask; Raul's Chapter 2 disguises sold in no shop), IGGM (3 Dec 2026) and KeenGamer's clothing guide. The clothing guide has the Vintage Vice City Pack's remaining rewards in Chapter 3 and Vice City Style as Ultimate Edition outfits in Chapter 4; 'two edition packs' was sharper. Reworded; link note corrected."
+  },
+  {
+   "claim": "world-activities.slinger-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). The six districts match."
+  },
+  {
+   "claim": "world-activities.souvenir-swimwear-stores",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). The 24 by town match KeenGamer. 'Along the Downtown waterfront' is on neither page; De'luge as the swimwear shop is KeenGamer's recommendation, now credited."
+  },
+  {
+   "claim": "world-activities.this-that-branches-leonard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Waning Sands."
+  },
+  {
+   "claim": "world-activities.this-that-branches-vice-dale",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). Decor District and two in Ocean Beach."
+  },
+  {
+   "claim": "world-activities.thrift-stores",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's clothing stores (18 Nov 2026) and KeenGamer's clothing and shoe stores (24 Nov 2026). The five and their towns match. 'The cheapest clothes' is on neither: PowerPyx gives no prices, KeenGamer calls them inexpensive. Reworded; ask 'cheapest clothes' removed."
+  },
+  {
+   "claim": "world-activities.ultimate-edition-shops",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's and KeenGamer's clothing, tattoo and salon pages (six). Stock 305, Electric Fang and Sara's from Chapter 1 (KeenGamer). The detail's two Ultimate Edition mod shops are on none of the six (asked of each): cut, with the ask 'car mod shops ultimate edition'. Wonder Whale line held (KeenGamer)."
+  },
+  {
+   "claim": "world-activities.home-displays",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read KeenGamer's garages (2 Dec 2026: Shore Court and Caledonia Boulevard, weapon locker and stolen-goods storage), Gfinity's safehouses (7 Oct, updated 27 Nov 2026: safehouse vehicles as weapon trunks; items can be added to interiors, undescribed) and VGC's property explainer (24 Nov 2026). No display, rack or trophy room on any."
+  },
+  {
+   "claim": "world-activities.griffin-range-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read KeenGamer's ranges (2 Dec 2026): Balsero, north-west Vice City, near the Black Eagle Ammu-Nation. PowerPyx (18 Nov 2026): north-west Vice City."
+  },
+  {
+   "claim": "world-activities.range-medals-unlock-cheats",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read KeenGamer's ranges: Max Ammo 25 bronze or better, Infinite Ammo 25 silver or better, No Reload 25 gold; usable once the main story is done."
+  },
+  {
+   "claim": "world-activities.range-rewards",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read KeenGamer's ranges. Its rewards table unlocks a course's wrap when every difficulty is completed, not golded: the note's condition was wrong. Prices are per wrap ($625 Griffin, $650 Rodgers Ranch). Tattoos for every gold at either range; Gold Plating for all 42. Corrected; link note written."
+  },
+  {
+   "claim": "world-activities.range-waiver-and-rental",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's ranges ($5 waiver from the clerk; $10 rental per challenge; rentals enough for every gold), KeenGamer and Insider Gaming (26 Nov 2026; $5 waiver, $10 rental when you lack the weapon, gold possible with rentals)."
+  },
+  {
+   "claim": "world-activities.club-back-rooms",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's Afternoon Delight (18 Nov 2026: backstage dressing room, back office, safe, at the Delights club) and Gfinity's robbery guide (20 Nov, updated 23 Nov 2026: no club among the targets). 'Delights Cabaret' is the Almanac's name for the venue, used across its notes."
+  },
+  {
+   "claim": "world-activities.base-jumps-rings",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's base jumps (20 Nov 2026): 25 parachute ring runs from radio towers, rooftops and mountains; 22 Vice-Dale, 1 Kelly, 2 Lummox; par time optional for 100%."
+  },
+  {
+   "claim": "world-activities.hunting-pristine-condition",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's hunts (27 Nov 2026: listed weapon plus red spots in Focus is Pristine; missing the spots or the wrong gun gives Good, which pays less), PowerPyx's animal list (26 Nov 2026: one shot with the right weapon; extra shots or the wrong weapon lower quality) and Dexerto's whitetail page (20 Nov 2026: one head or heart shot). 'Anything else drops to good' was wider than the pages; reworded."
+  },
+  {
+   "claim": "world-activities.hunting-rare-coats-separate",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read PowerPyx's hunts (piebald, mosaic, spotted, silver and soot-spotted usually among groups of the common animal; black coyote and fox count separately; albino raccoon at night, resembles the normal one) and The Click (1 Dec, updated 4 Dec 2026: rare coats are separate records). Albino, black, blue and red forms are not said to turn up among groups, and 'singly' is on no page; reworded. Link note added on PowerPyx's row."
+  },
+  {
+   "claim": "world-activities.hunting-scent-trails-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's hunts (scent trails; Focus L3+R3; boars, bears and panthers show a large red highlight; red spots mark shot targets) and Dexerto's whitetail page (Focus shows vital spots). 'Big game' widened PowerPyx's three animals; reworded."
+  },
+  {
+   "claim": "world-activities.hunting-sell-to-bret",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's hunts (Good or Pristine only, Pristine pays more; one carcass carried in delivers all in storage; boar, bear, black panther and crocodile by photo), Dexerto's whitetail page (Killtelligence Provisions, Mount Kalaga cabin, Jason only, Target Deck animals pay extra) and PowerPyx's animal list. Text held. The detail's alligators were on no cited page; they are on PowerPyx's legendary-animals page (30 Nov 2026), now linked."
+  },
+  {
+   "claim": "world-activities.hunting-unlock-veteran-hunted",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's animal list (sales need Veteran Hunted, Jason only; the mission unlocks the SM-69 at Ammu-Nation lockers), PowerPyx's hunts (Chapter 2; Bret gives the Killtelligence SM-69) and Dexerto's whitetail page (selling from Chapter 2 after Veteran Hunted). GTABase not requested (blocked)."
+  },
+  {
+   "claim": "world-activities.hunting-weapon-sm69-big-game",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read PowerPyx's hunts and Dexerto's twelve animal pages (each read once): all twelve recommend the SM-69. Text held. The detail's 'the game's hunting card' is on no page read; reworded to the guides that name the weapon."
+  },
+  {
+   "claim": "world-activities.hunting-weapon-w22-small-game",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's hunts and Dexerto's 32 animal pages (each read once): all 32 recommend the W-22."
+  },
+  {
+   "claim": "world-activities.large-carcass-photo",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read PowerPyx's hunts (boar, bear, black panther, crocodile photographed; Bret collects), PowerPyx's legendary animals (alligators and bear by photo; one alligator too heavy to carry) and Dexerto's whitetail page (Bret collects large animals)."
+  },
+  {
+   "claim": "world-activities.mission-clothing-rewards",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read IGGM (3 Dec 2026), Beebom's Jason outfits (28 Nov 2026), GAMES.GG's Ring the Bell! (21 Nov, updated 28 Nov 2026: unlocks the white shirt and cap to buy), PowerPyx's hunts (deck 4 camo set; deck 9 Provisions shirt), Beebom's Don Gone (updated 23 Nov 2026: optional aviators on the shelves by the bedroom door), VGC's Credit Check (24 Nov 2026) and relay record 29 (L7). IGGM puts the aviators on a bathroom shelf; the text no longer gives one guide's room as settled. GAMES.GG 'agent' block not acted on."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/side-missions/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-phone-apps-fb38",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gtabase.com/gta-6/radio-stations/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-icons-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/all-gta-6-phone-apps/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/gta-6-update-rockstar-confirms-map-twice-size-gta-5-1829061",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/leonida-map-size/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-map-size-compared-with-gta-5-rdr-2/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/best-tattoo-shops-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-character-customization-guide-all-barber-shops-tattoo-parlors-piercings-grillz",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-tattoo-studios-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-change-clothes-save-outfits/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-mask-locations-and-where-to-buy-masks/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.iggm.com/news/gta-6-how-to-unlock-hidden-outfits",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/how-do-safehouses-work-in-gta-6-customization-supplies-activities-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-shooting-range-locations-and-gold-medals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gold-medals-gta-6-shooting-challenges/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-afternoon-delight-rob-vickis-boss-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-robbery-guide-how-to-rob-stores-banks-and-npcs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/whitetail-deer/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/albino-american-alligator/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/albino-spectacled-caiman/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/american-alligator/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/american-black-bear/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/american-crocodile/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/leonida-black-panther/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/leonida-panther/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/piebald-whitetail-buck/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/spectacled-caiman/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/spotted-wild-boar/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/wild-boar/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/blue-axanthic-iguana/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/box-turtle/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/canada-goose/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/cane-toad/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/corn-snake/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/eastern-coral-snake/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/eastern-cottontail-rabbit/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/eastern-diamondback-rattlesnake/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/eastern-gray-squirrel/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/eastern-spotted-skunk/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/gloriana-opossum/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/green-iguana/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/gulf-coast-box-turtle/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/leonida-cottonmouth/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/leonida-kingsnake/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/leonida-wild-turkey/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/leonida-wild-white-tom/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/marsh-rabbit/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/mosaic-mottled-duck/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/mottled-duck/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/nile-monitor/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/nine-banded-armadillo/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/north-american-river-otter/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/northern-albino-raccoon/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/northern-raccoon/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/nutria/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/round-tailed-muskrat/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/snapping-turtle/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/softshell-turtle/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/soot-spotted-cottontail-rabbit/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/super-red-iguana/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/white-river-otter/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/best-gta-6-jason-outfits/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-ring-the-bell-mission-cal-rusty-anchor-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-don-gone-mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-credit-check-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y5j2uz/i_cannot_find_mask_in_inventory/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b2c0-0dd0-83ec-ad64-4d1f3f253b89",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}

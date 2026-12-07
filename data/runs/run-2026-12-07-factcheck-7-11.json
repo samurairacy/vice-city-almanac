@@ -1,0 +1,955 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-11",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 11 of fact-check 7",
+  "domains": [
+   "law-crime"
+  ],
+  "note": "Source audit, wider pass, shard 11: 55 law-crime notes (police and wanted system, car theft, store and hideout robberies), every cited page re-read where it would open; relayed sources against relay records 14 and 17. GTABase not requested; AlcastHQ not requested (403); Rockstar Support timed out. PC Gamer and four GamesRadar+ pages read in the built-in browser."
+ },
+ "checks": [
+  {
+   "claim": "law-crime.smash-n-grab-take-bands",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): 35 stores, 10 at $14k-25k (all jewelry), 6 at $9k-20k, 11 at $4.5k-12k (10 pawn shops and Richardson), 8 at $1k-10k. KeenGamer's jewelry list (read) agrees for its 20 stores. The Droid Guy (read, 22 Nov, updated 2 Dec) repeats PowerPyx's bands."
+  },
+  {
+   "claim": "law-crime.vice-city-jewelry-store-safes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "None of PowerPyx, gta.wiki or FinalBoss (read) names districts or says Vice City; they group by county. Districts from KeenGamer's jewelry list and Power Up Gaming (read); on the Almanac's region map Peacock Bay is a Vice City district, so Donovan Banks & Co. joins the list. Safe needed: PowerPyx and gta.wiki (cases alone may not count). The clerk-or-note and 6815 sentence was on no cited page: Power Up Gaming (read) and PowerPyx's Yasmani's Jewelry Jobs walkthrough (read) carry it and are now cited. Takes and unlock points hold."
+  },
+  {
+   "claim": "law-crime.vice-city-pawn-shop-safes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "List, takes and the mid-Chapter 2 unlock hold on PowerPyx, gta.wiki and FinalBoss (read), but none names districts or a code source. Power Up Gaming (read, 21 Nov) gives each shop's district and the note-or-threatened-employee route, and is now cited. Text unchanged; detail credits each part."
+  },
+  {
+   "claim": "law-crime.restricted-areas",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Screen Rant (read): high-security area such as a military base, or stealing a plane, brings police at once; most crimes need reporting. Beebom and Insider Gaming (read): guards attack on sight; Mile Zero marked restricted. Gfinity (read, 4 Dec): guarded compounds and the runway give a wanted level at once; Chatfield named. GAMES.GG (read): runway gate three stars. PC Gamer and GamesRadar+ gave a fetch tool no article text and were read in the built-in browser: wanted level and gunfight if spotted (PC Gamer, dated 19 Nov on the page); trespassing earns heat (GamesRadar+). Detail refreshed to record the reads."
+  },
+  {
+   "claim": "law-crime.tu-930-alarm-cctv-fix",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Shacknews (read, 30 Nov): alarm and CCTV destruction not working correctly; impound lot alarms not sounding. Rockstar Support did not answer within 30 seconds, recorded blocked; Shacknews reproduces the notes."
+  },
+  {
+   "claim": "law-crime.tu-930-robbery-store-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "patched",
+   "note": "Shacknews (read): clerks missing, robbed stores closing too long or not at all, NPCs not reacting during robberies, and alarm and CCTV destruction not working correctly. 'Could not be destroyed' was sharper than the notes; reworded. KeenGamer's Payday page (read) gives the store and alarm/CCTV fixes. NiaDB's stick-ups page (read) lists the store fix but shows a last update of 27 Nov, before the update. Rockstar Support timed out, blocked."
+  },
+  {
+   "claim": "law-crime.tu-930-wanted-witness-fixes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Shacknews (read): wanted levels not working correctly, including being marked wanted wrongly, levels rising or falling wrongly or not changing, and levels applied with no witnesses; police behaviour and dialogue; friendly mission NPCs running off when you become wanted. Rockstar Support timed out, blocked."
+  },
+  {
+   "claim": "law-crime.respawn-hospital-or-station",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Vandal (read, 27 Sep): from MikeShowSha, a creator who played at the studio; hospital after death, outside the police station after arrest; Rockstar has not confirmed it. The text stated one pre-release account as settled; it now says whose account it is. GAMES.GG (read): nearest safe location for both. Status stays disputed."
+  },
+  {
+   "claim": "law-crime.hold-ups-may-comply-or-resist",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read, 26 Nov), Rob Nelson to Eurogamer: you can aim at someone and rob them, they have a chance to comply, and some pull a gun or grab one."
+  },
+  {
+   "claim": "law-crime.profile-shapes-police-aggression",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. Red Bull (read): at Psycho and Irredeemable police are far likelier to fire on sight and surrender is gone; the text repeated its phrase. Dexerto (read): profile ratings affect police aggression, no detail. Reworded; Red Bull's two levels restored."
+  },
+  {
+   "claim": "law-crime.witnesses-call-or-fight-back",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. Newsweek (read; relays Rob Nelson's demo for IGN): bystanders may run and call 911, some fight back, a few armed; the text followed that sentence. Dexerto (read; Nelson to Eurogamer): held-up NPCs may pull or grab a gun; bystanders notice and edge away. Reworded, and the gun clause narrowed to each page."
+  },
+  {
+   "claim": "law-crime.brooks-boatworks-launcher",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto key assets (read past the menus): H-AT on the workbench by the ammo crates on the main warehouse's upper level; it does not count toward key assets. Insider Gaming (read): a rocket launcher in an upper room, not named or ranked."
+  },
+  {
+   "claim": "law-crime.brooks-boatworks-three-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Dexerto (read): three key assets, the Clunker 556, the main warehouse safe (6823) and the Smuggler Caracara; the green building's no-code safe is extra loot. Relay record 14 (T10): the second safe credited an outstanding valuable for one player; no count shown. first_seen was empty: set to the relayed thread's 25 Nov."
+  },
+  {
+   "claim": "law-crime.eight-gangs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Gfinity (read, 20 Nov): eight gangs, the same names (it says Final Chapter, not Final Chapter MC); no Other Criminals. Other Criminals, its 13 operations and the nine-group count rest on GTABase, not requested; nothing read contradicts them."
+  },
+  {
+   "claim": "law-crime.scan-cars-with-waink",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Jalopnik (read, 24 Nov): Cal installs WAiNK in Chapter 1; a scan shows lock, alarm, keyless, tracker, condition and value. The buttons and the tracker tier rest on GTABase, not requested; nothing read contradicts them."
+  },
+  {
+   "claim": "law-crime.smashing-window-sets-alarm",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read): a smashed window sets off the alarm; with the Slim Jim or Key Cloner it stays silent. KeenGamer (read): the alarm if the car has one, and civilians can witness and alert police. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.standard-tracker-blocks-mods",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Shacknews (read): Standard trackers do not track you, block mods until registered, and registering disables them. KeenGamer and Jalopnik (read) agree on mods; neither says it reports you. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.unlocked-car-better-getaway",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone, not requested (blocked). Nothing read contradicts it; left as written."
+  },
+  {
+   "claim": "law-crime.advanced-tracker-keep-speed",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer (read): reports you if you drive too slowly or stop too long; a red icon fills below the required speed; avoid traffic lights and roadblocks. Jalopnik (read): it beeps and you have a few seconds to speed up. Shacknews (read): drive fast. GTABase (two pages) not requested."
+  },
+  {
+   "claim": "law-crime.crimes-need-witness-alarm-or-camera",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Engadget (read) and Newsweek (read) both relay Rob Nelson to IGN (witness or alarm; Newsweek adds a camera and an empty area bringing no police): one interview, so one source. VICE (read, pre-release): witnesses and shop cameras; no alarms. GamesRadar+ interview (read in the browser): persistent memory, no witness rule. 'Only' cut: restricted areas and tracked cars bring police unseen. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.flashing-stars-line-of-sight-lost",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. Engadget (read, relaying GameSpot): stars flash once line of sight is broken. The text matched KeenGamer's lose-the-cops table line (read) word for word; reworded and KeenGamer cited. Being seen again restarting the chase rests on GTABase, not requested; nothing read contradicts it."
+  },
+  {
+   "claim": "law-crime.gun-in-hand-draws-attention",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "GamesRadar+ heat guide (read in the browser): brandishing a weapon in public gets you wanted; a weapon heat icon. KeenGamer (read): witnesses can report threatening behaviour. GamesRadar+ interview (read in the browser; Nelson to TGG): people move away from a gun in hand, a long gun on the back should be fine, and police may react to a rifle being swung around, not one on the back. Rifle clause reworded. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.hidden-indicator-and-hiding-spots",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "The arrow and the hiding spots rest on GTABase, not requested (blocked). Dexerto (read past the menus): turn down alleys or side streets to break line of sight. Nothing read contradicts it."
+  },
+  {
+   "claim": "law-crime.masks-reduce-recognition",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "GAMES.GG (read): mask, hat or glasses make CCTV recognition harder; police can still recognise your clothes. Beebom (read): mask, eyewear and headwear; CCTV cannot identify a covered face. Neither mentions witnesses: that clause and the ask 'witness description' are cut. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.pay-n-spray-may-refuse-tracked-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read): Pay 'n' Sprays refuse Advanced-tracker cars until Randy's Mamba GT; hover the icon to see which tracker icons it shows. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.police-not-on-minimap",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Engadget (read, relaying GameSpot) and GAMES.GG (read): police are not on the minimap. Focus: GamesRadar+'s interview (read in the browser, 15 Sep; Nelson via TGG): police show with Focus, not on radar; now cited, so first_seen moves to 15 Sep. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.shoot-helicopters-and-tyres",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone, not requested (blocked). KeenGamer's lose-the-cops guide (read for another note) mentions neither. Nothing read contradicts it."
+  },
+  {
+   "claim": "law-crime.bags-safe-in-trunk",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Shacknews (read): a personal vehicle is 'somewhat safe' while not destroyed or impounded; some vehicles take two bags, some six, six the most seen; no motorcycles. The hedge and the range were dropped; restored. GTABase not requested (its link note: trunk bags may be lost if you fail to escape)."
+  },
+  {
+   "claim": "law-crime.clean-robbery-improves-profile",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Red Bull (read): cleaner work (alarm off, tapes destroyed, gone before police) keeps you near Professional; mass violence pushes the other way; threatening rather than hurting is the clean way. Dexerto (read): robbery without unnecessary violence can move you toward Professional. That threatening costs nothing is stated on GTABase only, not requested; nothing read contradicts it."
+  },
+  {
+   "claim": "law-crime.illegal-operations-raids",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on two GTABase pages, not requested (blocked). Nothing read contradicts it."
+  },
+  {
+   "claim": "law-crime.loot-worthless-until-fenced",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. GAMES.GG (read): no cash value until a buyer takes it; fences pay different rates per loot type, which the text repeated. Shacknews (read): each buyer prices goods differently; hover a buyer on the map. Reworded. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.rob-almost-any-store",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "GAMES.GG (read): most enterable stores can be robbed, including shops with no map icon. 'Almost any' was sharper than 'most'; restored. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.safe-codes-via-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. GAMES.GG (read): the code may be kept on the premises or known by staff; L3+R3 Focus shows staff who may know; looking gives police more time. The text followed its sentences; reworded. Beebom (read): sticky notes in back offices; threatening staff a last resort; Focus only for alarms. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.black-site-bunker-drops-wanted",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone, not requested (blocked). Nothing read contradicts it."
+  },
+  {
+   "claim": "law-crime.vice-city-portal-clears-six-stars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read, 24 Nov): Haigure Tamao solved the 12-substation puzzle, entered the portal at Turtle Head Power Station (7 PM to 6 AM in game) with six stars, and the stars stayed gone on return; he used a tank from a separate secret. GTABase not requested."
+  },
+  {
+   "claim": "law-crime.mile-zero-seen-stars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "The five stars rest on GTABase, not requested. The two-star clause is on GamesRadar+'s Rhino tank guide (read in the browser, 23 Nov), which the note did not cite; now linked. Red Bull, KeenGamer, Insider Gaming, Beebom (read) as the detail says; PC Gamer (read in the browser) gives no count. Detail refreshed."
+  },
+  {
+   "claim": "law-crime.biker-hideout-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Insider Gaming (read): revolver under a Final Chapter poster by the door, big safe (1982), Avarus chopper; it also lists the meth on a side table. GTA BOOM (read): case below the Final Chapter wall hanging, tall safe, map take $10,100-11,100. 'Flag' is gta6playertools' word. Five mention links said each page names the Thirsty Wolf; none read does (AlcastHQ refused, 403): link notes rewritten."
+  },
+  {
+   "claim": "law-crime.saber-facility-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. Insider Gaming (read): upper-office safe (1122), VF5 in a case above the lobby, watch named. GTA BOOM (read): watch on the table opposite the cash by the computer. Neither cited page puts an Ark Royal Ashore at Southside Trap House, and KeenGamer is not cited here: detail reworded. Mention links (Dexerto, detonated, Output Lag, gta6playertools: read) name the facility; AlcastHQ refused."
+  },
+  {
+   "claim": "law-crime.saber-yard-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Insider Gaming (read): safe 8046, ES18 in a weapon case, Chino, approach by water; the yard is in east Salton by the water toward Little Cuba. GTA BOOM (read): files it under Little Cuba. Screen Rant (read) puts the ES18 inside the back-office safe; Output Lag (read) in a gun case; detonated and NiaDB (read) give no safe. The text now names the disagreement. Five mention links all carried a note about AlcastHQ; rewritten to what each page says. AlcastHQ refused (403)."
+  },
+  {
+   "claim": "law-crime.walker-farm-valuable",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "GTA BOOM (read, 30 Nov): Frogswater; safe on the table by the computer screens paid $4,465; mushrooms are a separate haul; no count of key valuables. Insider Gaming's table (read, 3 Dec): a cash range only. 'Single key valuable' and 'mushrooms are not key valuables' were ours; reworded."
+  },
+  {
+   "claim": "law-crime.marked-bills-fence-rates",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "NiaDB (read): Yasmani High, Tyrone Medium, Dunk Very Low, hover fences on the map. AllThingsHow (read): the same three from the Robberies menu cards; Yasmani best. KeenGamer's Payday page (read): Yasmani pays the most."
+  },
+  {
+   "claim": "law-crime.payday-counts-with-safe",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "note": "KeenGamer's Payday page (read) alone says the job counts only once counter and safe are looted. PowerPyx, gta.wiki and AltChar (read) describe robbing both without saying a skipped step leaves it incomplete; their links now mention. One tier 2 source: confirmed to reported.",
+   "was": "confirmed"
+  },
+  {
+   "claim": "law-crime.stick-up-store-closes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "NiaDB (read): the robbed store's card reads closed due to a robbery or nearby disturbance (the game's own text) and it reopens after a while; no time. KeenGamer's Payday page (read): the update fixed stores staying closed too long. Relay record 17 (R9): the timer icon has gone; no time."
+  },
+  {
+   "claim": "law-crime.vice-city-payday-loans-safes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx (read): seven stores, Credit Check unlock, takes; KeenGamer (read): districts, takes, Snap Gun, explosives last, counts only with counter and safe; gta.wiki (read): same list and takes. 'Each needs both' rests on KeenGamer alone; the text now says so."
+  },
+  {
+   "claim": "law-crime.brooks-boatworks-clunker",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto key assets (read): on the desk in the office of the raised building. KeenGamer Kolt (read): on the table in front of the whiteboard upstairs in the grey building. Insider Gaming (read): the small building to the right. Mentions (Dexerto weapon page, detonated, Output Lag, gta6playertools: read) name Brooks Boatworks; AlcastHQ refused."
+  },
+  {
+   "claim": "law-crime.brooks-boatworks-four-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "KeenGamer Kolt (read): four, the Clunker, the 6823 safe, the no-code green-building safe and the Caracara. KeenGamer Port Gellhorn (read): four, with a no-code dial safe. GTA BOOM (read): two safes, no count. Relay record 14 (T10) as the link says."
+  },
+  {
+   "claim": "law-crime.brooks-boatworks-location",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer Kolt (read): north Port Gellhorn waterfront, directly north of the Pay 'n' Spray, in through the eastern fence hole. Dexerto (read): both gates locked; break in the chain-link. Insider Gaming (read): a hole in the fence."
+  },
+  {
+   "claim": "law-crime.brooks-boatworks-safe-code",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "6823 on KeenGamer (both pages), Dexerto, IBTimes, VGC, GAMES.GG, Insider Gaming (all read). Upstairs wall map: KeenGamer's codes page, IBTimes, Dexerto. Stash House notebook: KeenGamer Kolt; Insider Gaming has the code in a small safe at a Kolt home. No page gives L2/LT: cut, with the ask 'zoom in on the wall map'."
+  },
+  {
+   "claim": "law-crime.illegal-ops-respawn",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx (read): sites grey out and respawn after enough time. KeenGamer Port Gellhorn (read): return after in-game time; takes climb with the story. KeenGamer Kolt (read): 'gang temporarily disbanded'. Missed valuables counting later is on PowerPyx's, GAMES.GG's and KeenGamer's Kingpin passages only; the text had made it general. Relay record 14 (T1, T5) as the links say."
+  },
+  {
+   "claim": "law-crime.june-warehouse-location",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Too close. KeenGamer Kolt (read): the location line and the fence gap left of the north-west gate; the text repeated the line almost word for word. KeenGamer Port Gellhorn (read): west of Delights only. Reworded."
+  },
+  {
+   "claim": "law-crime.june-warehouse-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer Kolt (read): Vatra in the case on the garage back wall near the fridge, the screwdriver safe beside it, the Caracara east of the garage. KeenGamer Port Gellhorn (read): Vatra and Caracara, no safe. VICE (read): June Warehouse's safe needs no code. Mentions read (detonated, Output Lag, gta6playertools); AlcastHQ refused."
+  },
+  {
+   "claim": "law-crime.kingpin-bowling-code-clue",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "GAMES.GG (read): the map upstairs in Brooks Boatworks' small grey workers' building lists the Kingpin, La Cascara and Brooks codes. KeenGamer (both pages), Dexerto, IBTimes (read): the Brooks map carries the code. Insider Gaming (read): a poster at Brooks with three codes. Beebom (read): the first watchtower, as its link says."
+  },
+  {
+   "claim": "law-crime.kingpin-bowling-escape",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): two stars; Let's Go Bowling unlocks a little after driving away with all three valuables. GAMES.GG and KeenGamer Kolt (read) agree."
+  },
+  {
+   "claim": "law-crime.kingpin-bowling-orca-watch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "GAMES.GG (read): small table in the office in the south-east section. PowerPyx (read): the south-east room. Insider Gaming (read): small table in an office by the lanes. KeenGamer Kolt (read): small corner table in the room left of the lanes, south side."
+  },
+  {
+   "claim": "law-crime.avery-pawn-safe-code",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC (read): randomised; threaten counter staff until Safe Code? appears; 3156 in the writer's game. VICE (read): pawn codes unique to a save; green note above the calendar by the office door. PowerPyx (read): 6499, maybe random. KeenGamer codes (read): randomised; KeenGamer Port Gellhorn (read): changes between robberies."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://allthings.how/?p=375882",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-jewelry-stores-robberies-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-kingpin-bowling-alley-safe-code/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-military-base-location/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b155b33-b848-83ec-9bdb-456cf9d8e6ed",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://detonated.com/gta-6-weapon-variant-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-airport-location-where-to-find/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-illegal-operations-list-all-gangs-and-hideouts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-stash-bags-where-to-sell-avoid-dye-packs/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/what-happens-when-you-die-or-get-arrested-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Payday_Loans",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Smash_'n'_Grabs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta6playertools.com/locations/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-biker-hideout-all-key-valuables/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-kingpin-bowling-alley-all-key-valuables/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-saber-shipping-facility-all-key-valuables/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-saber-shipping-yard-all-key-valuables/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/military-base-gta-6-mile-zero-air-station/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/robberies",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/stick-ups",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://newsweek.com/gta-6s-new-police-system-ends-the-easy-getaway-with-flock-like-cameras-12743394",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-escape-cops-clear-heat-wanted-system/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151426/stealing-cars-explained-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-smash-n-grab-jewelry-stores-1295255",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://vandal.elespanol.com/noticia/2026270007/asi-te-penalizara-gta-6-si-te-arrestan-o-mueres-en-combate-adios-a-tus-armas-y-a-una-buena-suma-de-dinero/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-payday-loan-store-locations-aZlQO5G368xU",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/japanese-vtuber-actually-escapes-gta-6s-impossible-6-star-wanted-level-3431071/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/rockstar-explains-why-gta-6-added-its-criminal-profile-system-3431455/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/brooks-boatworks-key-assets/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/how-to-lose-the-police/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/clunker-556/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/guardia-brothers-vf5/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.engadget.com/2322564/gta-6-wanted-level-star-system-details/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-tank-rhino/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wanted-levels-heat/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/how-to-get-a-six-star-wanted-level-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/rockstar-boss-says-gta-6-doesnt-just-let-you-easily-walk-around-with-guns-because-gta-5s-approach-doesnt-work-at-this-resolution/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/rockstar-boss-says-gta-6s-police-can-be-harder-to-shake-off-than-before-but-its-fun-because-it-forces-you-to-think-more/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-where-to-find-supercars-military-vehicles-jets-helicopters",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-car-stealing-guide-how-to-steal-sell-keep-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/can-you-recover-from-a-6-star-wanted-level-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-military-base-location",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/gangs/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/gangs/kolt-associates",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-biker-hideout-safe-code-walkthrough-dab6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-kolt-associates-illegal-businesses-guide-e882",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-walker-farm-robbery-safe-mushroom-stash-215b",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.jalopnik.com/2326363/gta-6-grand-theft-auto-car-theft-key-cloning-slim-jim-tracker/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-get-a-fighter-jet-plane-and-helicopter/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-lose-the-cops-and-clear-your-wanted-level/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-steal-any-car-key-cloner-slim-jim-trackers/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-military-base-location/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-hit-avery-pawn-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/gb-en/gta-6-criminal-profile-levels-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ycrirf/does_yellow_mean_theres_still_more_loot_left/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0ihlu/illegal_operation_not_respawning/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y57oh7/bug_clunker_556_weapon_case_missingmoved_at/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y5tedj/why_do_stick_ups_not_have_a_completion_check_mark/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151417/how-stash-bags-work-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-wanted-system-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

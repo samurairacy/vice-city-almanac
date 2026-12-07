@@ -1,0 +1,654 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-18",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 18 of fact-check 7",
+  "domains": [
+   "settings-controls"
+  ],
+  "note": "Source audit, wider pass, shard 18: 55 settings-controls notes (controls, settings, HDR, patch fixes), every cited page re-read where it would open; relayed sources against relay records 25 and 28. Rockstar Support timed out (two pages tried, two not requested); GTABase not requested."
+ },
+ "checks": [
+  {
+   "claim": "settings-controls.no-accessibility-added",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read; 930.087.001 only): no accessibility item, the only setting named is the Reduced Vehicle Damage fix. Push Square (read; both updates): no accessibility item in either, the same fix in 01.003.000. Both copy Rockstar's notes, so they are one source; Rockstar's own page did not answer."
+  },
+  {
+   "claim": "settings-controls.no-hdr-change-in-updates",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach: the notes list no HDR picture change, which is less than saying the picture is unchanged. Shacknews (read): one HDR item, directional audio indicators appearing static; texture, shadow, pop-in and other graphics fixes. Push Square (read): the same, nothing on HDR in 01.002.002. One source in two copies of Rockstar's notes."
+  },
+  {
+   "claim": "settings-controls.camera-fixes-tu",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Shacknews (read): camera turning incorrectly, clipping through walls and the player, detaching from the player; phone clipping into the body. Rockstar's page did not answer."
+  },
+  {
+   "claim": "settings-controls.first-person-phone-glitch-patched",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "GTA BOOM (read, updated 2 Dec): Touch Pad Button set to Camera, phone opened in the driver's seat, Camera tapped as the phone is put away; patched in 01.003.000 / 1.0.3.0 on 30 Nov. Shacknews (read): the stuck-in-first-person-after-the-phone fix. Rockstar's page did not answer."
+  },
+  {
+   "claim": "settings-controls.no-handling-setting",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach: no page says there is no handling setting; the text now gives the absence as our reading of the lists, and 'driving-assist' is cut. Dexerto (read): deadzones 2, trigger resistance off, speed limiter off, no handling item. Engadget (read; added): vehicle camera follow speeds. Kotaku (read; added as mentions): unnamed options that ease boosting. Shacknews (read; added): the vehicle-weight fix. Rockstar's three pages did not answer."
+  },
+  {
+   "claim": "settings-controls.oxygen-meter-and-scuba",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach: no page says scuba air cannot run out. Beebom (read): meter top left, for breath and the tank in use, falls the longer you stay under; text says underwater, table says with a scuba tank. Shacknews (read; added): fix for running out of oxygen in scuba gear. Rockstar did not answer; GTABase not requested. Ask 'diving gear unlimited air' removed."
+  },
+  {
+   "claim": "settings-controls.reduced-vehicle-damage-bug-fixed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "patched",
+   "note": "Detail: the console numbers were on no cited page. Push Square (read; added): PS5 01.003.000, 30 Nov, the fix. The Xbox number is cut. Shacknews (read): the fix. Rockstar did not answer."
+  },
+  {
+   "claim": "settings-controls.subtitles-reset-not-documented",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read): no subtitle item in 930.087.001; now linked. NerdsChalk UI page (read): Subtitles & Captions in the UI tab, Subtitles shown at Mission Only, 2 of 3; nothing on subtitles resetting. Both Rockstar patch pages and its settings page did not answer; nothing read contradicts their link notes."
+  },
+  {
+   "claim": "settings-controls.updates-no-settings-change-listed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach: 930.087.001 lists one settings item, the Reduced Vehicle Damage fix (Shacknews, read; Push Square, read; both added). Dexerto (read): nothing on settings resetting; Rockstar Support told one player to clear the cache. The HDR-reset line rested on no cited page: it is relay record 25 (G1), now linked as relayed. Rockstar's pages did not answer."
+  },
+  {
+   "claim": "settings-controls.xbox-resume-framerate-fixed",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "patched",
+   "note": "Shacknews (read): fixes an incorrect frame rate on Xbox Series X and S after resuming the game. Rockstar's page did not answer."
+  },
+  {
+   "claim": "settings-controls.restore-defaults-how",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rests on Rockstar's settings page alone, which did not answer on 7 Dec (the site timed out twice). Unread; nothing read contradicts it."
+  },
+  {
+   "claim": "settings-controls.dialogue-over-music",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach: Insider Gaming (read) names Master Volume, SFX, UI, Dialogue, Music and Media and the six Setup items, but gives no menu path and no mixing advice. Red Bull (read; added) says keep Dialogue high. Lowering Music is now labelled ours; the Audio > Volume path is cut. Rockstar's accessibility page did not answer."
+  },
+  {
+   "claim": "settings-controls.focus-trails-colourblind",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rests on Rockstar's accessibility page alone, which timed out on 7 Dec. Unread; nothing read contradicts it."
+  },
+  {
+   "claim": "settings-controls.gps-turn-indicator-voice",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rests on Rockstar's accessibility page alone, which timed out on 7 Dec. Unread; nothing read contradicts it. Insider Gaming (read for another note) lists a GPS Voice item under Setup."
+  },
+  {
+   "claim": "settings-controls.invert-swim-aircraft-map",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rests on Rockstar's accessibility page alone, which timed out on 7 Dec. Unread; nothing read contradicts it. Dexerto's controller guide (read for another note) shows an inverted-controls item for aircraft movement."
+  },
+  {
+   "claim": "settings-controls.reticle-centre-dot",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rests on Rockstar's accessibility page alone, which timed out on 7 Dec. Unread; nothing read contradicts it."
+  },
+  {
+   "claim": "settings-controls.scuba-gear-where-ch1",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach: Gfinity (read, updated 24 Nov) has the gear at the Key Lento shop and the small boat at the pier by Jason's house after the introductory mission, in Chapter 1; the note had 'once the job has started'."
+  },
+  {
+   "claim": "settings-controls.aim-down-sights-r3",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom secret controls (read): R3/RS while aiming, needs a suitable optic; shoulder swap with D-pad Left. Shacknews (read): Switch Shoulder hold D-pad Left; scope zoom in and out are holds on D-pad Up and Down, Zoom / Throw Path on R3. GTABase not requested; its taps rest on the earlier reading."
+  },
+  {
+   "claim": "settings-controls.aircraft-controls",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews aircraft table (read): Pitch / Roll left stick, Throttle Up R2, Throttle Down L2, Yaw Left Square, Yaw Right Circle, Undercarriage L3. No helicopter climb row: 'helicopters climb with R2' rests on GTABase (not requested), consistent with R2 as throttle; nothing read contradicts it."
+  },
+  {
+   "claim": "settings-controls.basic-controls-ps5-xbox",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read): run L3, jump/climb Cross, crouch Circle, cover R1, interact Triangle, aim hold L2, shoot R2, melee Square, loadout hold L1, phone D-pad Up, map touchpad, objective D-pad Down; vehicles R2/L2, handbrake Cross, exit Triangle. Focus L3+R3 and the Xbox names rest on GTABase (not requested); Beebom's controller page (read) also gives Focus L3+R3. Shacknews labels Pause 'Select'."
+  },
+  {
+   "claim": "settings-controls.boat-autopilot-walk",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom secret controls (read): double-tap Triangle/Y when leaving and the boat keeps moving in a straight line while you walk about. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.boats-use-car-controls",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Detail: KeenGamer hidden controls (read) says a small boat's hull can be holed and sunk; it does not mention holding to stop. Shacknews (read): one land/water table, R2 accelerate, L2 brake/reverse, L turn. GTABase not requested; the hold-to-stop clause is now credited to it."
+  },
+  {
+   "claim": "settings-controls.classic-scheme-changes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom controller settings (read): Classic keeps the GTA 5 scheme and moves run to X/A, jump to Square/X, crouch to L3/LS and melee to Circle/B; its link note now says so. Push Square tips (read): Classic is the GTA 5 approach. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.control-schemes-three",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read): Default, Classic and a Left-Handed option; no custom remapping. Dexerto (read): Default, Classic, left-handed. playday.one (read): the same three. Rockstar accessibility page did not answer; GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.controls-gtabase-table",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach: NerdsChalk (read) and playday.one (read) name the previews On Foot, Aiming, Melee, Land / Water Vehicles, Aircraft, Bicycle, Swimming, Parachute; NerdsChalk reaches them through Settings, then Control Scheme. The note had 'combat' and 'cars'. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.default-run-on-l3",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach: no page says GTA V runs by holding Cross. Shacknews (read): run L3, sprint no longer on Cross. Push Square tips (read): run on L3, Classic is the GTA 5 approach. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.dpad-down-wallet",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square tips (read): pressing Down shows wallet cash and the BuckMe balance. Shacknews controls (read; added): D-pad Down is Objective / Minimap; first_seen moves to its 18 Nov date. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.focus-l3-r3",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom controller settings (read): Focus L3 + R3 (LS + RS), and under Gameplay > Accessibility 'L3 + R3 (or Alternate)'. playday.one (read): Focus input 'LS+RS or View Button'. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.grab-takedown",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square tips (read): grab enemies with R2 and knock them out cleanly without killing, when playing stealthily. Shacknews melee table (read): Grapple R2. The Square (X) takedown and 'hold' rest on GTABase (not requested); nothing read contradicts them."
+  },
+  {
+   "claim": "settings-controls.headlights-circle",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews vehicles table (read): Headlights Circle. Push Square secret controls (read for other notes) also gives Circle for headlights at any time. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.inspect-first-person",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square secret controls (read): hold L2 and press R3, on foot and standing still, cannot move, R2 zooms while L2 is held, for reading signs. Beebom (read): hold L2/LT and press R3/RS, cannot move. Engadget (read): hold the left trigger and click the right stick for a closer look. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.leave-engine-running",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square secret controls (read) and Beebom (read): double-tap Triangle (Y) to get out with the engine running. Neither mentions holding to stop first: that clause rests on GTABase (not requested); nothing read contradicts it."
+  },
+  {
+   "claim": "settings-controls.quick-navigation-r3",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square tips (read): holding Down shows nearby shops, waypoints and story missions; R3 on one sets a GPS route. Shacknews (read): Quick Navigation hold D-pad Down. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.radio-double-tap",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square secret controls (read): double-tap Left toggles the radio, in a car or on foot with earbuds; holding Left opens the fuller radio controls. Beebom (read): double-tap D-pad Left. Shacknews (read for other notes): Radio Menu on hold D-pad Left in the on-foot, swimming and parachute tables. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.shoot-r1-in-vehicles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach: Shacknews tables (read) have Shoot on R1 for land and water vehicles, aircraft, bicycle and parachute, but R2 is throttle in aircraft and Brake Right under a parachute, not an accelerator. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.swim-and-dive-buttons",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews swimming table (read): Dive R1, Surface Cross, Swim Faster L3. Gfinity (read): R1/RB dive, X/A to the surface. KeenGamer hidden controls (read): hold Cross/A at the edge for a more elaborate dive. A plain Cross dive at the edge rests on GTABase (not requested)."
+  },
+  {
+   "claim": "settings-controls.switch-character",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests on GTABase alone (not requested). Unread; nothing read contradicts it. Shacknews (read for other notes) shows Partner Menu on hold D-pad Right but no switch row."
+  },
+  {
+   "claim": "settings-controls.vehicle-menu",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square secret controls (read): hold Left, right stick up to Vehicle; windows, headlights, and on boats the anchor. Beebom (read): hold D-pad Left and flick the right stick; windows, headlights, hazards, convertible roofs. GTABase not requested."
+  },
+  {
+   "claim": "settings-controls.responsiveness-raise-acceleration",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach: 'the usual fix' is on no page. GTA BOOM (read): acceleration 10 to 14 from a default of about 7, deadzones 1 to 2, Linear with high acceleration; Standard a safe default; delay reads as sluggish at 30 fps. Beebom controller settings (read; added as mentions) keeps acceleration near the default. GTABase not requested; its Standard-curve view is kept as recorded. first_seen stays 22 Nov: Beebom (20 Nov) is linked as mentions, not support."
+  },
+  {
+   "claim": "settings-controls.first-person-garage-glitch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "GTA BOOM (read, updated 2 Dec): a full owned garage, a second registered car parked at the shutter, drive out with the phone up; worked in the author's test after the 30 Nov patch. A manual save reload is the only return to third person it trusts; cutscenes reset the view every time."
+  },
+  {
+   "claim": "settings-controls.hdr-baseline-1000-nit",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail: HDTVTest (read, 21 Nov) ties the sun's 600 nits to Paper White below 50; the condition is restored. Baseline 2,000 / about 20 / 35, room lights off, checkerboard procedure, Paper White 50 measuring about 350 nits on UI and fades: hold. Wccftech (read) relays the same test."
+  },
+  {
+   "claim": "settings-controls.hdr-dark-is-by-design",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach: HDTVTest (read, 28 Nov) says SDR and HDR were basically equally dark, so not bodged tone mapping; there 'appears' to be an exposure or darkening filter, somewhat stronger with HDR on in some conditions; likely a creative decision. Hedges restored. RGB range advice holds."
+  },
+  {
+   "claim": "settings-controls.hdr-sliders-and-defaults",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach: HDTVTest (read, 21 Nov) says the game 'seems to' ignore console calibration; hedge restored. HDTVTest (read, 28 Nov): defaults 600, 50, 50. Wccftech (read) relays the same test, stating the console point flatly."
+  },
+  {
+   "claim": "settings-controls.cant-exit-vehicle-open",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail: AllThingsHow (read) resets a boat on a sandbar by holding the touch pad until the screen goes black; it does not name View. KeenGamer flip guide (read): exit with Triangle/Y; no exit in a race, hold touch pad or View to reset. Relay record 28 (CV1, K1) holds. Text held."
+  },
+  {
+   "claim": "settings-controls.map-hide-done-open",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Overreach: NoobFeed (read) lists the nine categories and the orange diamond that clears when an entry is selected, but says only that you can select a category and browse it, not filter the map. Relay record 28 (CV3): no thread on hiding finished activities."
+  },
+  {
+   "claim": "settings-controls.map-set-own-waypoint",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Detail: PowerPyx Auto Drive page (read) sets Auto Drive to Unrestricted so it works anywhere, green waypoint with X/A; not a condition of driving to the mark. Beebom waypoints (read): touchpad on PS5, Menu on Xbox, Set Destination with X/A, pink line on the minimap with the distance. playday.one (read): View Button set to Map or Camera. Text held."
+  },
+  {
+   "claim": "settings-controls.assists-pinpointed-by-powerpyx",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx tips (read): Accessible Combat and Reduced Vehicle Damage change the balance a lot; use them only if stuck on a mission or for collectible clean-up after the story. Red Bull (read): leave both off at first and try the game as intended."
+  },
+  {
+   "claim": "settings-controls.auto-drive-how",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx tips (read): waypoint, hold Down, Options/Menu, hold Circle/B, R2 to speed up. Beebom (read): the same inputs after setting a destination, in cinematic mode. Three speeds, L2, the default speed and the cancelling detail rest on GTABase (not requested); PowerPyx's Auto Drive page (read for another note) says holding Circle/B turns it off. Nothing read contradicts."
+  },
+  {
+   "claim": "settings-controls.brightness-calibration-night",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx tips (read): the game is very dark at night; raise brightness in Settings > Display > Brightness Calibration (it also suggests sleeping until morning). Red Bull (read): calibrate brightness on your own screen, not from others' numbers; HDR On When Supported."
+  },
+  {
+   "claim": "settings-controls.notifications-on",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach: PowerPyx (read) says turn on all notifications in UI settings for collectible finds and how actions affect the Criminal Profile; no relationship, no 'every change'. playday.one (read): a Relationship toggle among HUD notifications. Red Bull (read): help text, reminders and mission updates on at first; mute minor progress notifications later."
+  },
+  {
+   "claim": "settings-controls.quick-heals",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx tips (read): Zombix L1 + Square (LB + X), adrenaline L1 + Triangle (LB + Y)."
+  },
+  {
+   "claim": "settings-controls.rydeme-skip",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach: PowerPyx (read) and Push Square tips (read) give L2 to look at the driver and hold Triangle to skip for $100, and both say longer trips cost more; the qualifier is restored."
+  },
+  {
+   "claim": "settings-controls.waink-hold",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx tips (read): hold D-pad Up for WAiNK, faster than via the phone; with binoculars, look at an animal and hold R1/RB to study it. Shacknews (read for other notes): Waink App hold D-pad Up. Scanning a vehicle with R1 rests on GTABase (not requested); nothing read contradicts it."
+  },
+  {
+   "claim": "settings-controls.no-first-person-mode",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "GTA BOOM (read): only a few first-person moments (phone in a vehicle, scoped aiming, inspect), no setting for a first-person mode. Push Square (read): no traditional first-person mode. Engadget (read): first person only in very limited circumstances, a proper mode perhaps later. Text held; the Engadget link note ('states it outright') and Push Square's ('static', a reader's word) are corrected."
+  },
+  {
+   "claim": "settings-controls.accessible-combat-effect",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Kotaku (read): reduces enemy health and the damage done to the player. Push Square tips (read): less damage taken, enemies take more; warns it changes the balance. VGC (read): a warning shows before the change is saved, and unsaved settings revert. Rockstar accessibility page did not answer."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://allthings.how/?p=360510",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-best-controller-settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-icons-meters-meanings-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-secret-controls/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/how-to-set-and-track-waypoints-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b15b1ec-8574-83ec-8577-84384be14032",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://dexerto.com/gta/gta-6-players-say-simple-ps5-settings-trick-fixes-graphics-downgrade-after-first-patch-3431987",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-best-sound-settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://nerdschalk.com/best-controller-settings-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://nerdschalk.com/grand-theft-auto-vi-ui-settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://wccftech.com/grand-theft-auto-vi-hdr-calibration-broken-hdtvtest-vincent-teoh/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.engadget.com/2321960/gta-6-how-to-switch-camera-views/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-how-to-scuba-dive",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/side-missions/gta-6/scuba-diving",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/how-to-play-gta-6-in-first-person-with-the-camera-glitch-976b",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.hdtvtest.co.uk/news/gta-6-in-hdr-appears-too-dark-but-is-it-broken-or-not",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.hdtvtest.co.uk/news/is-gta-6-hdr-looking-flat-here-s-the-quick-fix",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-flip-your-car-back-over/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.noobfeed.com/articles/gta-6-icons-and-markers",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=379718",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y7in29/psa_check_hdr_settings_after_that_update/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PS5/comments/1y52h1t/gta6_gameplay_tips_i_wish_i_knew_from_the_start/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

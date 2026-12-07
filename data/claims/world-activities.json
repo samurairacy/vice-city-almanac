@@ -1,8 +1,8 @@
 [
   {
     "id": "world-activities.enterable-buildings-darker-shade",
-    "text": "On the pause map, buildings drawn in the darker shade can be entered; lighter-shaded buildings are closed.",
-    "detail": "Sources agree on the rule but name the colours differently (dark versus light blue, or dark versus light grey); the tint may depend on map view or display settings. A reader comment on Push Square says a few dark buildings still would not open, so treat it as a strong hint, not a guarantee.",
+    "text": "On the map, buildings drawn in the darker shade can be entered; the paler ones are closed.",
+    "detail": "Guides agree on the rule but name the colours differently: dark against light blue (Dexerto), blue-tinged against white or grey (Insider Gaming), dark against light grey (Push Square). The Almanac's guess is that the tint depends on the map view or display settings. Insider Gaming reports a creator who checked 20 buildings and found the map right every time, but a reader comment on Push Square says some dark buildings would not open, so treat it as a strong hint, not a guarantee.",
     "kind": "hidden-feature",
     "status": "confirmed",
     "spoiler": 0,
@@ -59,7 +59,7 @@
       }
     ],
     "first_seen": "2026-11-26",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -67,7 +67,7 @@
   {
     "id": "world-activities.enterable-building-count",
     "text": "A community count found about 1,563 of roughly 5,588 buildings enterable (28%), with shops the most open and churches and hospitals the least.",
-    "detail": "By area: Tequesta about 80% enterable, Downtown 62%, Ocean Beach 61%; Ambrosia 17% and the Tortoise Head power plant 0 of 60. The largest enterable building is the VCIA terminal. Two casinos are locked. This rebuts an earlier rumour of 70% enterable.",
+    "detail": "By share of built-up area that can be entered: Tequesta about 80%, Downtown about 62%, Ocean Beach about 61%, Ambrosia about 17%; none of the 60 buildings at the Tortoise Head power plant. The largest enterable building is the VCIA terminal. Two casinos are locked. The 5,588 total is the creator's estimate, not Rockstar's. The count does not bear out an earlier rumour that 70% could be entered.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -109,7 +109,7 @@
       }
     ],
     "first_seen": "2026-11-26",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -229,7 +229,7 @@
   {
     "id": "world-activities.six-headline-regions",
     "text": "Rockstar's six headline regions are Vice City, the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park.",
-    "detail": "These are marketing regions; the in-game map uses the five counties. Rockstar described Port Gellhorn as a faded vacation town, Ambrosia as the industrial heart of Leonida with a biker gang, and Grassrivers as wetland with predators.",
+    "detail": "Rockstar's descriptions, as Game Informer relays them: Ambrosia is the heart of Leonida, with factories and a local biker gang; Grassrivers holds predators deadlier than its alligators. Game Informer itself describes Port Gellhorn as a one-time holiday spot gone to seed. The in-game map is divided into five counties; the Almanac's reading is that these six are marketing areas, though GAMES.GG tracks the same six for map coverage.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -278,7 +278,7 @@
       }
     ],
     "first_seen": "2025-05-06",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -329,9 +329,9 @@
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Two meditation spots sit in the park, including the summit stone circle."
+        "note": "Files its two Mount Kalaga meditation spots, one in the summit stone circle, under Lummox County."
       }
     ],
     "first_seen": "2025-05-06",
@@ -342,8 +342,8 @@
   },
   {
     "id": "world-activities.story-starts-in-keys",
-    "text": "The story opens in the Leonida Keys, where Jason has a house in the Key Lento area.",
-    "detail": null,
+    "text": "In Chapter 1, Jason's home is a safehouse in Key Lento, in the Leonida Keys.",
+    "detail": "No page read says where the story opens. Shacknews refers to the Key Lento safehouse while you play as Jason early on, and PowerPyx's meditation guide has a spot at Jason's house that exists only in Chapter 1.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -356,17 +356,13 @@
       "safehouse"
     ],
     "asks": [
-      "where does the game start",
       "starting area",
-      "first island in the story",
       "starting location",
       "jason's house location",
       "key lento",
       "where is jason's home",
       "opening area of map",
-      "where does the story begin",
-      "first area leonida keys",
-      "beginning of the game location"
+      "first area leonida keys"
     ],
     "entities": [
       "region:leonida-keys",
@@ -382,9 +378,9 @@
       },
       {
         "url": "https://www.shacknews.com/article/151389/how-to-go-fishing-gta6",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Refers to the Key Lento safehouse."
+        "note": "Refers to the Key Lento safehouse while playing Jason early; no story-start location."
       },
       {
         "url": "https://www.gtabase.com/gta-6/articles/how-to-unlock-secret-radio-stations-in-gta-6",
@@ -394,15 +390,15 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "world-activities.vice-city-story-timing",
-    "text": "The story relocates to Vice City in Chapter 3, though you can drive to the city earlier in free roam.",
-    "detail": "No tier 1 or 2 source states the chapter in which the story moves to Vice City; the Chapter 3 figure comes from a tier 4 site and is consistent with the chapter placement of Vice City side missions.",
+    "text": "The story gives you a Vice City safehouse, in Bayside, at the start of Chapter 3; one GTABase guide implies the city can be reached before that in free roam.",
+    "detail": "VGC and FandomWire list a Bayside safehouse in Vice City from Chapter 3, and GameLeap says the city is reached in Chapter 3. Earlier access rests on GTABase's radio guide, which says a poster in the city can be scanned early; the Almanac reads that as the city being open before the story moves there.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 2,
@@ -451,10 +447,24 @@
         "stance": "mentions",
         "access": "read",
         "note": "Says The Vault poster can be scanned early once you reach Vice City, implying earlier access."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A Bayside apartment in Vice City is the safehouse from the start of Chapter 3."
+      },
+      {
+        "url": "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Its table puts the Bayside, Vice City safehouse in Chapter 3."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -754,7 +764,7 @@
   },
   {
     "id": "world-activities.map-legend-hourglass-gold-weapon",
-    "text": "An hourglass on a map icon marks time-sensitive content, and a gold weapon icon marks a collectible unique weapon.",
+    "text": "ChatGPT's first summary says an hourglass on a map icon marks time-limited content and a gold weapon icon marks a collectible unique weapon; neither has been checked.",
     "detail": "Not verified. GTABase's icon glossary and PowerPyx's tips do not mention either icon.",
     "kind": "fact",
     "status": "lead",
@@ -794,7 +804,7 @@
       }
     ],
     "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1114,7 +1124,7 @@
   {
     "id": "world-activities.shops-open-24-7",
     "text": "Every store in Leonida is open 24 hours a day, every day; Rockstar chose convenience over realism across its 700-plus stores.",
-    "detail": "Rockstar also wanted shops open at all hours for robberies. The article does not address bars, clubs or banks specifically. Transit, by contrast, keeps a timetable.",
+    "detail": "Rockstar also wanted shops open at all hours so there would be more chances to rob them. The article does not address bars, clubs or banks specifically. Transit, by contrast, is not on demand: buses and trains have to be waited for and can run late.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -1208,7 +1218,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -1376,10 +1386,10 @@
   },
   {
     "id": "world-activities.transit-runs-on-schedule",
-    "text": "Trains and buses follow a timetable: you wait for them at the stop, and crime or crashes can delay them.",
+    "text": "Trains and buses do not arrive on demand: you wait at the stop for one to come, and Kotaku says a crime or a crash can make them late.",
     "detail": null,
     "kind": "mechanic",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -1393,16 +1403,13 @@
     ],
     "asks": [
       "how do buses work",
-      "train timetable",
       "ride the train",
       "public transport gta 6",
       "bus never comes",
       "how long to wait for train",
-      "metro schedule",
       "can i take the bus",
       "bus running late",
-      "trains like real life",
-      "subway timetable"
+      "trains like real life"
     ],
     "entities": [
       "system:public-transport"
@@ -1412,7 +1419,7 @@
         "url": "https://kotaku.com/heres-why-you-can-get-a-haircut-at-3-am-in-gta-6-2000757815",
         "stance": "supports",
         "access": "read",
-        "note": "Contrasts 24/7 shops with scheduled transit."
+        "note": "You wait for buses and trains, which can run late after a crime or crash; shops never close."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-train-stations-locations/",
@@ -1422,7 +1429,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -1801,7 +1808,7 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
         "stance": "supports",
         "access": "read",
-        "note": "Same fields; tier 4."
+        "note": "Lock, alarm, tracker, condition, resale value, fence pay and registration; names no tool. Tier 4."
       }
     ],
     "first_seen": "2026-10-09",
@@ -2002,7 +2009,7 @@
   },
   {
     "id": "world-activities.waink-cosmetic-unlocks",
-    "text": "Scanning ads and QR codes with WAiNK can unlock cosmetic items.",
+    "text": "Players report that scanning style magazines with WAiNK unlocks hairstyles and, in one case, a tattoo; ChatGPT's first summary adds ads and QR codes, which no thread or guide read supports.",
     "detail": null,
     "kind": "hidden-feature",
     "status": "lead",
@@ -2041,7 +2048,7 @@
       }
     ],
     "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2203,7 +2210,7 @@
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
         "stance": "supports",
         "access": "read",
-        "note": "Same; tier 4."
+        "note": "A message with coordinates adds the place to the map; messages between the two can sway the relationship. Tier 4."
       }
     ],
     "first_seen": "2026-10-09",
@@ -2806,7 +2813,7 @@
   },
   {
     "id": "world-activities.radio-22-stations",
-    "text": "The radio has 22 stations: 20 music stations from Flash FM to V-Rock plus two talk stations, The Wipe and WKTT.",
+    "text": "The radio has 22 stations: 20 music stations, Flash FM and V-Rock among them, plus two talk stations, The Wipe and WKTT.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -2846,7 +2853,7 @@
         "url": "https://www.videogameschronicle.com/guide/gta-6-all-radio-stations-genres-grand-theft-auto/",
         "stance": "supports",
         "access": "read",
-        "note": "Lists 22 stations with genres, including The Wipe and WKTT."
+        "note": "22 stations in alphabetical order with genres: 20 music, plus The Wipe and WKTT as talk."
       },
       {
         "url": "https://gtabase.com/gta-6/radio-stations/",
@@ -2856,7 +2863,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3438,7 +3445,7 @@
         "url": "https://www.u7buy.com/blog/gta-6-fishing-guide/",
         "stance": "mentions",
         "access": "read",
-        "note": "36 pins because the spadefish has two."
+        "note": "Lists 35 species; says maps showing 36 pins count the spadefish twice."
       }
     ],
     "first_seen": "2026-11-25",
@@ -3630,8 +3637,8 @@
   },
   {
     "id": "world-activities.hunting-pristine-condition",
-    "text": "For a pristine carcass, kill the animal in one shot with its listed weapon while hitting the red target spots shown in Focus; anything else drops to good and pays less.",
-    "detail": null,
+    "text": "For a pristine carcass, kill the animal in one shot with its listed weapon, hitting the red target spots shown in Focus. Miss the spots or use another gun and it comes out Good, which Bret still buys for less.",
+    "detail": "PowerPyx's animal list adds that needing several shots also lowers the quality.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -3743,7 +3750,7 @@
   {
     "id": "world-activities.brets-target-decks-15",
     "text": "Bret offers 15 Target Decks, all needed for 100%, paying from about $885 to $18,250 plus guns, clothing and Bret's Rebel truck.",
-    "detail": "Rewards named: Wartham W-22 pistol (deck 1), Killtelligence clothing (4), Shrewsberry SMS-01 and a shirt (9), Bret's Rebel off-road truck (15). Hunts must be started as Jason playing solo; if Bret does not text, save and reload alone as Jason.",
+    "detail": "Rewards named: Wartham W-22 (deck 1), Killtelligence clothing (4), Shrewsberry SMS-01 and a shirt (9), Bret's Rebel off-road truck (15). Hunts must be started as Jason playing solo; if Bret does not text, save and reload alone as Jason.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -3765,7 +3772,6 @@
       "bret not texting",
       "rebel truck",
       "bret rewards",
-      "w-22 pistol unlock",
       "do i need all decks for 100",
       "can lucia hunt for bret",
       "hunting side quests"
@@ -3865,8 +3871,8 @@
   },
   {
     "id": "world-activities.rain-despawns-animals",
-    "text": "Heavy rain makes huntable animals despawn; sleep to move the day on and change the weather.",
-    "detail": "No update has been said to change how many animals appear: the 30 November notes only fix animals that froze or lay wrongly dead. If a hunting ground is empty, check the weather first.",
+    "text": "PowerPyx finds that huntable animals tend to vanish when the weather turns bad, such as heavy rain, while light rain usually leaves them about; sleeping at home moves on to the next day and changes the weather.",
+    "detail": "PowerPyx's legendary-animal guide says all nine Snapmatic animals disappear in rain. No update has been said to change how many animals appear: the 30 November notes only fix animals that froze or lay wrongly dead. If a hunting ground is empty, check the weather first.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -3907,7 +3913,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
         "stance": "supports",
         "access": "read",
-        "note": "Heavy rain despawns animals; sleep to change weather."
+        "note": "Animals seem to despawn in very bad weather such as heavy rain; light rain is usually fine; sleep to change it."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
@@ -4027,7 +4033,7 @@
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
         "stance": "mentions",
         "access": "read",
-        "note": "Three of the hunts are Bret's last Target Decks; the others come as separate leads, not only after the decks."
+        "note": "Three uniques are Bret's last Target Decks; the other five come as separate leads from him."
       }
     ],
     "first_seen": "2026-11-30",
@@ -4039,7 +4045,7 @@
   {
     "id": "world-activities.animal-study-binoculars",
     "text": "Study an animal by equipping binoculars from the weapon wheel, zooming with D-pad Up and holding R1/RB; 100 of 255 animals are needed for 100%.",
-    "detail": "Hunting is not required; story progress counts. Each cat and dog breed counts separately.",
+    "detail": "Hunting is not required. Each cat and dog breed counts separately.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -4086,7 +4092,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4175,7 +4181,7 @@
         "url": "https://kotaku.com/pet-dog-gta-6-throw-poop-2000729352",
         "stance": "supports",
         "access": "read",
-        "note": "Pre-release report relaying Rockstar's Rob Nelson."
+        "note": "Pre-release: the writer says dogs can be petted or scolded; Rob Nelson is cited only for other details, via a YouTuber and IGN."
       }
     ],
     "first_seen": "2026-08-28",
@@ -4186,8 +4192,8 @@
   },
   {
     "id": "world-activities.no-pet-ownership",
-    "text": "You cannot adopt or own a dog or cat; Jason's snake Dolores is the only pet in the game.",
-    "detail": "Only seen in search-result summaries of games.gg and Gfinity pages that were not opened.",
+    "text": "Jason keeps a pet snake, Dolores; search summaries of two guides, never opened, say no dog or cat can be adopted or owned.",
+    "detail": "The first research summary (ChatGPT, 5 Dec) mentions feeding Dolores and says nothing on owning other pets. The games.gg and Gfinity pages behind the search summaries were not opened, so the no-pets half is unchecked.",
     "kind": "fact",
     "status": "lead",
     "spoiler": 0,
@@ -4227,14 +4233,14 @@
       }
     ],
     "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
   },
   {
     "id": "world-activities.skunk-ape-kirk",
-    "text": "Kirk's Chapter 1 Strangers & Freaks strand sends you after the Skunk Ape, tracking tree effigies in Pelican Valley; the first sighting is just north of Key Lento.",
+    "text": "Kirk's Strangers & Freaks strand, open from Chapter 1 and finished in Chapter 2, sends you after the Skunk Ape, tracking tree effigies in Pelican Valley; the first sighting is just north of Key Lento.",
     "detail": null,
     "kind": "easter-egg",
     "status": "reported",
@@ -4294,7 +4300,7 @@
       }
     ],
     "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -4352,7 +4358,7 @@
         "url": "https://howtovideogame.com/gta-6-collectibles/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Its 100% table asks for 33 underwater discoveries."
       }
     ],
     "first_seen": "2026-11-24",
@@ -4585,7 +4591,7 @@
         "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
         "stance": "supports",
         "access": "read",
-        "note": "Trophy for completing it; appears after Chapter 3."
+        "note": "Trophy for Kenton's final mission, which seems to open only once Chapter 3 is reached."
       },
       {
         "url": "https://www.gtabase.com/side-missions/gta-6/",
@@ -4721,11 +4727,11 @@
   },
   {
     "id": "world-activities.pool-key-lento-absent",
-    "text": "If the Rusty Anchor pool player is not there, come back later or reload; Delights Cabaret's opponent is unavailable in Chapter 2 but returns later.",
+    "text": "If the Rusty Anchor's pool player is not there, come back later or reload. Delights Cabaret closes for a while once Chapter 2 ends, so a player not beaten there by then waits until it reopens.",
     "detail": null,
     "kind": "tip",
     "status": "reported",
-    "spoiler": 0,
+    "spoiler": 1,
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
@@ -4760,7 +4766,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
         "stance": "supports",
         "access": "read",
-        "note": "Both tips given."
+        "note": "Rusty Anchor player not always there; Delights can be revisited once it reopens after Chapter 2."
       }
     ],
     "first_seen": "2026-11-18",
@@ -4772,7 +4778,7 @@
   {
     "id": "world-activities.basketball-hoops-100",
     "text": "There are 100 basketball hoops (49 in Vice-Dale County); grab the ball beside a hoop and score once to tick it, and 90 count for 100%.",
-    "detail": "Some need a helicopter: Hamlet Prison courtyards and Washington Beach rooftops. Track them under Progress > Activities > Sports > Basketball (R3 for per-county view).",
+    "detail": "The Washington Beach rooftop hoops are reached by helicopter; the Hamlet Prison courtyard hoops can be flown into. Track them under Progress > Activities > Sports > Basketball (R3 for a per-region view).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -4816,10 +4822,23 @@
         "stance": "supports",
         "access": "read",
         "note": "90 of 100 Basketball Hoops."
+      },
+      {
+        "url": "https://www.reddit.com/r/videogames/comments/1y6fc44/i_present_to_you_one_of_the_hardest_things_in_gta/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 31: both baskets on the court at the Hamlet prison count as two of the 100 hoops."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s) (record 31)."
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5279,7 +5298,7 @@
         "note": "Lists the 13 by venue; 10 golds for 100%."
       }
     ],
-    "first_seen": null,
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -5489,7 +5508,7 @@
   {
     "id": "world-activities.stunt-jump-challenge-optional",
     "text": "Simply performing a stunt jump completes it; the small challenge shown when you hover its icon is optional.",
-    "detail": "A jump counts once you land it: its map icon turns white. If the icon stays purple, that try did not count; nothing is used up, so go again with a cleaner run or another vehicle. If landed jumps still do not register, the 30 November update fixed stunt-jump tracking; the regional counts under Progress > Activities > Stunts show where one is missing.",
+    "detail": "A jump counts once you land it: its map icon turns from purple to white. If it stays purple, FinalBoss suggests another try with a cleaner approach or a different vehicle. dtgre says the 30 November update addressed jumps that failed to register, though players still report tracking problems and Rockstar has not said whether earlier jumps get credit. Press R3 on Stunt Jumps under Progress > Activities > Stunts to see the counts by region and find the missing ones.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -5537,7 +5556,7 @@
         "url": "https://www.dtgre.com/2026/12/gta-6-stunt-jumps-not-counting-missing-reward-fix.html",
         "stance": "mentions",
         "access": "read",
-        "note": "Fan site: retry only the missing jumps; the regional counters find them; the November fix."
+        "note": "Fan site: retry only unfinished jumps, find them by regional counts; the 30 Nov update addressed registration, problems still reported."
       }
     ],
     "first_seen": "2026-11-20",
@@ -5548,8 +5567,8 @@
   },
   {
     "id": "world-activities.meditation-18-spots",
-    "text": "There are 18 meditations at 10 spots; each spot counts twice if done as both Jason and Lucia, and 15 are needed for 100%.",
-    "detail": "The trophy Positive Mental Attitude needs every spot. The final spot on the Mount Kalaga summit is only marked after all others are done.",
+    "text": "There are 18 meditations at 10 spots; eight of the spots count twice if done as both Jason and Lucia, and 15 are needed for 100%.",
+    "detail": "The trophy Positive Mental Attitude needs every spot except the first. The final spot, on the Mount Kalaga summit, is only marked after all others are done.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -5595,7 +5614,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5637,7 +5656,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
         "stance": "supports",
         "access": "read",
-        "note": "Alternate spot after Coffee Break in Chapter 2."
+        "note": "Chapter 1 spot not needed for trophy or 100%; a catch-up spot marked in Chapter 2 opens the rest."
       },
       {
         "url": "https://chatgpt.com/",
@@ -6060,8 +6079,8 @@
   },
   {
     "id": "world-activities.master-of-none-nine",
-    "text": "The Master of None trophy needs one go at each of nine activities: fishing, hunting, golf, shooting range, pool, basketball, a video game, a race and a stunt.",
-    "detail": "The race can be a car race, a race challenge or a drone race.",
+    "text": "The Master of None trophy asks you to try each of nine activities once (fishing, hunting, golf, a shooting range, pool, basketball, a video game and a stunt) and to win one race.",
+    "detail": "The race win can come from a car race, a race challenge or a Top Fun drone race.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -6104,7 +6123,7 @@
         "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
         "stance": "supports",
         "access": "read",
-        "note": "Lists the nine types."
+        "note": "Nine activity types; the race has to be won."
       },
       {
         "url": "https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series",
@@ -6391,7 +6410,7 @@
   {
     "id": "world-activities.ghost-events-night",
     "text": "Ghost encounters happen at night on lonely roads in places such as Emerald Springs, Hamlet, Ambrosia, Millport and Draper Island, often stalling your car.",
-    "detail": "The Millport lighthouse ghost ship leaves clues to a cursed knife in the ocean.",
+    "detail": "GTABase's list includes a lighthouse ghost ship that leaves clues to a cursed knife in the ocean, placed at Millport as earlier recorded; Dexerto's ghost-ship guide puts that lighthouse on Little Hardin Island in Leonard County.",
     "kind": "easter-egg",
     "status": "reported",
     "spoiler": 0,
@@ -6417,7 +6436,8 @@
       "creepy events",
       "supernatural encounters",
       "night time events",
-      "ghost locations map"
+      "ghost locations map",
+      "where are the ghosts"
     ],
     "entities": [
       "activity:random-events",
@@ -6724,6 +6744,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Strangers & Freaks cleanup is a separate post-100% step."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The strands add toward the 100 optional tasks on the 100% list."
       }
     ],
     "first_seen": "2026-11-18",
@@ -6891,7 +6917,7 @@
   },
   {
     "id": "world-activities.activity-progress-menus",
-    "text": "Every activity has a Progress menu page (for example Progress > Activities > Sports or > Stunts), and pressing R3 on many entries shows a per-county breakdown.",
+    "text": "Activities have their own pages in the Progress menu, such as Progress > Activities > Sports, Stunts or Top Fun Drones; on some entries, including Basketball and Stunt Jumps, pressing R3 shows progress by region.",
     "detail": null,
     "kind": "hidden-feature",
     "status": "reported",
@@ -6949,14 +6975,14 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "world-activities.chapter3-free-roam",
-    "text": "Chapter 3 is the best point to start free-roam activities, once the full toolkit is unlocked.",
+    "text": "ChatGPT's first summary calls Chapter 3 the time to start free-roam activities. Relayed threads back Chapter 3 for its tools and fences, while a large r/GTAVI thread argues late Chapter 4 offers more.",
     "detail": "Recorded because it shapes activity planning. Supporting signals only: several activities (Kenton's finale, Hit 'N Run races, the Jack of Hearts poster) open in Chapter 3.",
     "kind": "recommendation",
     "status": "lead",
@@ -6997,7 +7023,7 @@
       }
     ],
     "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7939,7 +7965,7 @@
   },
   {
     "id": "world-activities.mile-zero-air-station-where",
-    "text": "Mile Zero Air Station is in the Mariana County keys, at their far south-western end.",
+    "text": "Mile Zero Air Station is in Mariana County; one map guide, AllThingsHow, places it at the far south-western end of the keys.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -7977,14 +8003,14 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": null
+        "note": "Puts it in a table row for the far south-western end of the keys."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed",
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "lists it in Mariana with the southern keys"
+        "note": "Lists it first under Mariana County, the southern region; no place within it."
       },
       {
         "url": "https://insider-gaming.com/gta-6-map-location-poi/",
@@ -7998,11 +8024,11 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "gives the county only"
+        "note": "Mariana County runs from Capri and Watson Bay to the air station."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -8180,7 +8206,7 @@
   {
     "id": "world-activities.waning-sands-where",
     "text": "Waning Sands is in Leonard County.",
-    "detail": "AllThingsHow lists it on the north-east coast.",
+    "detail": "PowerPyx lists Leonard County as the north-east region, and dlcompare places it in north-eastern Leonida.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -8233,7 +8259,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -9303,8 +9329,8 @@
   },
   {
     "id": "world-activities.five-safehouses",
-    "text": "There are five safehouses, one for each chapter, and the story hands each one to you; none can be bought, and the story moves you on from one to the next.",
-    "detail": "A safehouse is where you save, sleep and change clothes. Garages are separate: none of the safehouses has garage slots (GameLeap).",
+    "text": "There are five safehouses, each given by the story at a set point: one from the start, the rest tied to later chapters (VGC, GameLeap). None can be bought, and the story moves you from one to the next.",
+    "detail": "You sleep and change outfits there, and GameLeap adds saving. Garages are a separate system: GameLeap says a safehouse gives you no garage spots.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -9339,7 +9365,7 @@
         "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
         "stance": "supports",
         "access": "read",
-        "note": "Five safehouses; no houses to buy."
+        "note": "Lists five safehouses with the story point each unlocks; houses cannot be bought."
       },
       {
         "url": "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
@@ -9351,7 +9377,7 @@
         "url": "https://www.gameleap.com/articles/gta-6-safehouses-properties",
         "stance": "supports",
         "access": "read",
-        "note": "Five safehouses by chapter; nothing to buy."
+        "note": "Table of five safehouses, one from the start and four tied to chapters; none for sale."
       }
     ],
     "first_seen": "2026-11-24",
@@ -9362,7 +9388,7 @@
   },
   {
     "id": "world-activities.safehouse-offers",
-    "text": "What a safehouse gives you: a save point, a bed to sleep in, a wardrobe to change clothes and a shower to wash off blood; cars are kept in garages, not at the safehouse.",
+    "text": "What a safehouse gives you: somewhere to save, sleep, bathe and change outfits; cars are stored in garages, which are separate from safehouses.",
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
@@ -9380,9 +9406,7 @@
       "what can you do at a safehouse",
       "where to save",
       "where to change clothes",
-      "wash off blood",
       "where to sleep",
-      "how to clean blood off",
       "can i park at my safehouse",
       "what does my house do",
       "bed to skip time",
@@ -9417,7 +9441,7 @@
   {
     "id": "world-activities.y-hotel-room-701",
     "text": "From Ocean Beach, the first mission of Chapter 4, your safehouse is Room 701 on the seventh floor of the Y Hotel in Ocean Beach, free of charge.",
-    "detail": "Walkthrough snippets add a bed, wardrobe, kitchen and a balcony over the beach, and a concierge, Santino; those pages were not read in full. The hotel gym (Y Hotel Fitness Club) is a separate $1,200 membership.",
+    "detail": "VGC's and The Droid Guy's walkthroughs of the mission add a bedroom with a wardrobe, a kitchen counter, a balcony and a concierge, Santino.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -9437,7 +9461,6 @@
       "free hotel room",
       "do we pay for the hotel",
       "safe house ocean beach",
-      "y hotel gym membership",
       "hotel apartment wardrobe",
       "seventh floor hotel",
       "balcony room hotel"
@@ -9478,15 +9501,15 @@
       {
         "url": "https://www.videogameschronicle.com/guide/gta-6-ocean-beach-walkthrough/",
         "stance": "supports",
-        "access": "snippet",
+        "access": "read",
         "basis": "observed",
-        "note": "Room 701, seventh floor."
+        "note": "Opening mission of Chapter 4; Room 701 on the seventh floor; concierge Santino."
       },
       {
         "url": "https://thedroidguy.com/gta-6-ocean-beach-mission-1294402",
         "stance": "supports",
-        "access": "snippet",
-        "note": "Room 701."
+        "access": "read",
+        "note": "Room 701, seventh floor; a wardrobe, a balcony and the concierge."
       }
     ],
     "first_seen": "2026-11-22",
@@ -9498,9 +9521,9 @@
   {
     "id": "world-activities.pegassi-towers-chapter-5",
     "text": "The last safehouse, from Chapter 5, is the Pegassi Towers residence in Tequesta Retreat, Vice City.",
-    "detail": "VGC says it comes with hypercars and a helicopter. Its three-car garage, Pegassi Residences, is a story reward from Operation Savage Glory (PowerPyx, KeenGamer).",
+    "detail": "VGC says it comes with hypercars and a helicopter. FandomWire places it late in the story without a chapter; the Chapter 5 placement is VGC's and GameLeap's.",
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 1,
     "chapter_from": 5,
     "chapter_to": null,
@@ -9558,7 +9581,7 @@
   {
     "id": "world-activities.progress-contacts-ten",
     "text": "The Progress menu's Contacts list has ten entries, each hidden until you meet the person; all but one come from main story missions.",
-    "detail": "The phone's contact list is a different, longer list: The Click counts 33 names, KeenGamer 39. Calling people does not fill the Progress list; meeting them in the story does.",
+    "detail": "The phone's contact list is a different, longer list: PowerPyx and The Click each give 33 names there, and The Click says businesses in it, such as a taxi firm and a gun shop, are not among the ten. A Progress entry stays hidden until you first meet that person.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -9585,9 +9608,7 @@
       "characters list menu",
       "why are contacts locked",
       "how many people in my phone",
-      "contacts greyed out",
-      "calling people doesnt unlock contacts",
-      "33 or 39 phone numbers"
+      "contacts greyed out"
     ],
     "entities": [
       "app:contacts",
@@ -9615,7 +9636,7 @@
   },
   {
     "id": "world-activities.contact-brian-heder",
-    "text": "Brian Heder becomes a contact in Gone Fishing in Chapter 1: he gives main story jobs and runs the first fence, his lockup.",
+    "text": "Brian Heder, Jason's boss, is added in Gone Fishing in Chapter 1; he gives some of the main missions and buys stolen goods from you during that chapter.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -9636,7 +9657,6 @@
       "first fence",
       "where to sell stolen goods early",
       "brian heder",
-      "lockup fence",
       "who gives main missions",
       "brian added after gone fishing",
       "where do i sell my loot at the start",
@@ -9675,7 +9695,7 @@
   },
   {
     "id": "world-activities.contact-donnie-carter",
-    "text": "Donnie Carter, a pilot, is added in Gone Fishing in Chapter 1; he offers Find the Lost Drugs and fences goods at his trailer, and leaves for good after Swamped.",
+    "text": "Donnie Carter, a pilot, is added in Gone Fishing in Chapter 1; he offers Find the Lost Drugs and buys stolen goods during that chapter, and leaves for good after Swamped.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -9694,7 +9714,6 @@
     "asks": [
       "pilot contact",
       "where did my fence go",
-      "fence at the trailer",
       "donnie carter",
       "when does donnie unlock",
       "can i still sell to donnie",
@@ -9860,7 +9879,7 @@
   },
   {
     "id": "world-activities.contact-dunk-porter",
-    "text": "Dunk Porter is added in Girls' Trip in Chapter 2; he becomes a fence and in Chapter 3 texts robbery tips.",
+    "text": "Dunk Porter is added in Girls' Trip in Chapter 2; he becomes a fence, and in Chapter 3 he sends robbery tips that show up on the map.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -9877,16 +9896,13 @@
       "contacts"
     ],
     "asks": [
-      "robbery tips by text",
       "new fence chapter 2",
       "who is dunk porter",
       "dunk porter fence",
       "where to sell stolen goods chapter 2",
       "girls trip unlocks",
-      "contact who texts robbery jobs",
       "how to get robbery leads",
-      "pawn shop robbery tips contact",
-      "dunk porter chapter 3 texts"
+      "pawn shop robbery tips contact"
     ],
     "entities": [
       "character:dunk",
@@ -10044,7 +10060,7 @@
   {
     "id": "world-activities.contact-randy-kozlov",
     "text": "You meet Randy Kozlov as Lucia in Car Service in Chapter 3; after Clonin' Keys, Makin' Gs he sends a wish list of expensive cars to steal for him.",
-    "detail": "Finishing the wish list is needed for one trophy and ends with a garage (Domestic Timbers).",
+    "detail": "PowerPyx says his questline is needed for the Supply & Demand trophy.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -10064,11 +10080,9 @@
       "car wish list",
       "who is randy",
       "randy kozlov",
-      "domestic timbers garage",
       "car thief contact",
       "when do you meet randy",
       "randy trophy",
-      "wish list garage reward",
       "car stealing missions unlock"
     ],
     "entities": [
@@ -10166,7 +10180,7 @@
   },
   {
     "id": "world-activities.contact-yasmani-cabrera",
-    "text": "Yasmani Cabrera is added in Boobie Time in Chapter 3; he fences jewelry and marked bills and offers jewelry store, ATM, Payday Loans and security van jobs.",
+    "text": "Yasmani Cabrera is added in Boobie Time in Chapter 3; he is a fence in Vice City and offers jewelry store, ATM, Payday Loans and security van jobs.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -10183,8 +10197,6 @@
       "contacts"
     ],
     "asks": [
-      "sell jewelry",
-      "fence marked bills",
       "atm robbery jobs",
       "who is yasmani cabrera",
       "security van robbery job",
@@ -11238,7 +11250,7 @@
   {
     "id": "world-activities.tattoo-prices",
     "text": "Standard tattoos cost about $53 to $2,250 for Jason and $55 to $1,600 for Lucia and are sold at several studios; each studio's signature designs are its own and run up to about $14,500.",
-    "detail": "Most designs come as outline, shaded or coloured, each at its own price. Some expensive designs need a BuckMe account.\nSignature ranges by studio: Black Spot $150 to $14,500; Hyper Ink $890 to $13,990; Dominion Ink $1,365 to $13,500; Inkomplete $780 to $9,700; Cross My Heart $180 to $8,720; Twa Ponya $635 to $8,600; The Inked Mermaid $390 to $8,120 (Jason); Layin' Ink $450 to $7,560; Blood Sugar $370 to $4,220; Freedom $195 to $2,860.",
+    "detail": "Depending on the design, it comes as outline, shaded or coloured; KeenGamer's prices are for the outline unless it marks another version. By KeenGamer, the costliest designs can only be paid for from a BuckMe account.\nSignature ranges by studio: Black Spot $150 to $14,500; Hyper Ink $890 to $13,990; Dominion Ink $1,365 to $13,500; Inkomplete $780 to $9,700; Cross My Heart $180 to $8,720; Twa Ponya $635 to $8,600; The Inked Mermaid $390 to $8,120 (Jason); Layin' Ink $450 to $7,560; Electric Fang (Ultimate Edition) $45 to $5,130; Blood Sugar $370 to $4,220; Freedom $195 to $2,860.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -11436,7 +11448,7 @@
   },
   {
     "id": "world-activities.salon-signature-styles",
-    "text": "Every salon has the standard hairstyles; signature and creative styles differ from salon to salon, so a look you saw may only be sold in one place.",
+    "text": "Standard hairstyles are on sale at every salon, but the signature and creative ranges change from one salon to the next, so a look you saw in one may be missing at another.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -11453,7 +11465,6 @@
     ],
     "asks": [
       "can't find a hairstyle",
-      "hairstyle only at one salon",
       "special haircuts",
       "barber shop haircut missing",
       "different hairstyles at each barber",
@@ -12946,7 +12957,7 @@
   },
   {
     "id": "world-activities.clothing-same-brand-same-stock",
-    "text": "Every branch of a clothing brand sells the same clothes, so the nearest Slinger or Nola has what the others have; the map icon shows each store's kind and brand.",
+    "text": "Branches of the same clothing brand usually stock the same clothes, so the nearest Slinger or Nola normally has what the others do; hovering a store's map icon shows what it sells and its brand.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -12984,7 +12995,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Same-brand stock is usually the same; hovering an icon shows type and brand."
       }
     ],
     "first_seen": "2026-11-18",
@@ -13161,7 +13172,7 @@
   },
   {
     "id": "world-activities.souvenir-swimwear-stores",
-    "text": "Souvenir and swimwear shops (24) cluster in Key Lento, along the Downtown waterfront and in Vice Beach; De'luge Swimwear in Ocean Beach is the place for swimwear and swimsuits.",
+    "text": "Souvenir and swimwear shops (24) are mostly in Key Lento, Downtown and Vice Beach; for swimwear and swimsuits, KeenGamer points to De'luge Swimwear in Ocean Beach.",
     "detail": "Key Lento: Leroy's, The Wonder Whale, Billie's Key Lento Gift Shop, Key Lento Kahuna\nCapri: Lost Mines Souvenirs\nBalsero: Souvenir Shop, Dollar Domain\nLittle Cuba: Little Cuba Souvenir Store\nDowntown: Telegraphe, Sea Swell Gifts, Starboard Souvenirs, Vice Style, Sunshine Sally's, Dock Ring Souvenirs, Coquina Box, Knick Knack Paddle Shack, Island Gifts, Washed Ashore Souvenirs\nOcean Beach: Coastal Souvenirs, De'luge Swimwear\nVice Beach: Larry's Lagoon, Waves, Gifts A GoGo, Beach Please",
     "kind": "fact",
     "status": "confirmed",
@@ -13233,7 +13244,7 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "The 24 by town; recommends De'luge for Lucia's swimwear."
       }
     ],
     "first_seen": "2026-11-18",
@@ -13244,7 +13255,7 @@
   },
   {
     "id": "world-activities.thrift-stores",
-    "text": "Thrift stores, the cheapest clothes: Nifty Threads Island Wear in Key Lento, Hamlet Thrift, Aline's Thrift Store in La Perle, Dr Froogal in Stockyard and Bargain World in Port Gellhorn.",
+    "text": "The five thrift stores, which KeenGamer describes as a low-cost option: Nifty Threads Island Wear in Key Lento, Hamlet Thrift, Aline's Thrift Store in La Perle, Dr Froogal in Stockyard and Bargain World in Port Gellhorn.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -13261,7 +13272,6 @@
       "clothing"
     ],
     "asks": [
-      "cheapest clothes",
       "thrift shop",
       "second hand clothes",
       "budget clothing store",
@@ -13294,7 +13304,7 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Towns for all five thrift stores, described as inexpensive."
       }
     ],
     "first_seen": "2026-11-18",
@@ -13306,7 +13316,7 @@
   {
     "id": "world-activities.casual-one-off-stores",
     "text": "One-off street clothing stores: Suburban in Downtown, Urban Legendz in Crosstown, Drip Drops in La Perle and, with the Ultimate Edition, Stock 305 in Stockyard.",
-    "detail": "Drip Drops is also the front for the Illegal Sneaker Trade.",
+    "detail": "Neither clothing guide mentions it, but the robbery notes put the start of the Illegal Sneaker Trade at Drip Drops.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -13366,7 +13376,7 @@
   {
     "id": "world-activities.ultimate-edition-shops",
     "text": "Three shops open only with the Ultimate Edition, from Chapter 1: Stock 305 (clothing) and Electric Fang Tattoo, both in Stockyard, and Sara's Unisex Salon in Hamlet.",
-    "detail": "The two Ultimate Edition mod shops are Rideout Customs and One-Eyed Willie's Auto Shop.\nThe Wonder Whale in Key Lento is open to everyone; only its Goodtime Gear line needs the Ultimate Edition.",
+    "detail": "The Wonder Whale in Key Lento is open to everyone; only its Goodtime Gear line needs the Ultimate Edition (KeenGamer).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -13390,8 +13400,7 @@
       "tattoo shop locked",
       "can't find tattoo parlor",
       "is ultimate edition worth it for shops",
-      "barber in hamlet",
-      "car mod shops ultimate edition"
+      "barber in hamlet"
     ],
     "entities": [
       "location:stock-305",
@@ -13875,7 +13884,7 @@
   },
   {
     "id": "world-activities.boone-and-ambrosia-races",
-    "text": "Boone Speedway, in south-west Hamlet, runs two elimination races, and Ambrosia Raceway, in north Ambrosia, two demolition races. Both are entered at the track; no mission comes first.",
+    "text": "Boone Speedway, in south-west Hamlet, runs two elimination races, and Ambrosia Raceway, in north Ambrosia, two demolition races. Both are entered at the track, and no guide lists a mission that must come first.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -13997,7 +14006,7 @@
   },
   {
     "id": "world-activities.races-hidden-until-placed",
-    "text": "Some races stay hidden until you place in an earlier one at the same venue. After a win, check Progress > Activities > Racing for the venues you have not won at yet.",
+    "text": "The next race in a series can stay hidden until you finish or place in an earlier one; after a win, check Progress > Activities > Racing and move on to an event you have not won.",
     "detail": null,
     "kind": "tip",
     "status": "anecdotal",
@@ -14035,7 +14044,7 @@
         "url": "https://finalboss.io/gta-6-all-race-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Next race in a series may stay hidden until an earlier one is completed or placed in; check Progress > Activities > Racing after a win."
       }
     ],
     "first_seen": "2026-11-20",
@@ -14137,13 +14146,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Gold target of 3,000 points and the pink-ring tip; no place given and no bronze or silver marks."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Where the run starts, and bronze 1,000, silver 2,000, gold 3,000. Tier 4."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14718,13 +14727,13 @@
         "url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Gold target of 3,000 points and the pink-ring tip; no place given and no bronze or silver marks."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Where the run starts, and bronze 1,000, silver 2,000, gold 3,000. Tier 4."
       }
     ],
     "first_seen": "2026-11-18",
@@ -15590,8 +15599,8 @@
   },
   {
     "id": "world-activities.range-rewards",
-    "text": "Range golds also unlock a weapon wrap for each course once all its difficulties are gold ($625 at Griffin, $650 at Rodgers Ranch), exclusive tattoos, and Gold Plating once all 42 are gold.",
-    "detail": null,
+    "text": "Range rewards: finishing every difficulty of a course unlocks its weapon wrap to buy ($625 each at Griffin, $650 at Rodgers Ranch); every gold at either range unlocks exclusive tattoos, and all 42 golds unlock Gold Plating.",
+    "detail": "KeenGamer asks only that each difficulty of a course be completed for its wrap, not won at gold. Wraps are bought at the range's gun store; the tattoos are sold at tattoo parlours.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -15628,7 +15637,7 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-shooting-range-locations-and-gold-medals/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Wrap per course once every difficulty is done; tattoos for every gold at a range; Gold Plating for all 42."
       }
     ],
     "first_seen": "2026-12-02",
@@ -16674,7 +16683,7 @@
   },
   {
     "id": "world-activities.jet-ski-dog",
-    "text": "Stranded in the water, a dog on a jet ski can pick you up: in Gambit Bay, swim away from your boat and wait a few minutes; ride with him to a beach and follow him until he drops a wallet ($1,218).",
+    "text": "Adrift at sea, you may be picked up by a dog on a jet ski: take a boat into Gambit Bay, swim off and wait, usually a few minutes. He carries you to a beach, and trailing him there ends with a dropped wallet of $1,218.",
     "detail": "Dexerto names Gambit Bay and the $1,218 wallet; The Loadout describes the rescue without a place. The dog is modelled on a real jet-skiing dog from Fort Lauderdale.",
     "kind": "hidden-feature",
     "status": "confirmed",
@@ -16711,7 +16720,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/jet-ski-dog/",
         "stance": "supports",
         "access": "read",
-        "note": "Gambit Bay; swim from your boat and wait; the dog drives you to a beach and drops a wallet ($1,218)."
+        "note": "Gambit Bay; leave your boat and swim, usually a few minutes' wait; a beach, then a wallet with $1,218."
       },
       {
         "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
@@ -16832,7 +16841,7 @@
   {
     "id": "world-activities.outpost-giant-crab",
     "text": "At the abandoned research outpost in Gullet Marsh, restore power, read the floor for the computer password and the journal; a giant crab then pins you. Break free; it cannot be killed.",
-    "detail": "Reach it by boat; the fracking tower is the landmark, just north of the Leonida Keys.\nCodes in Dexerto's guide: computer CLEAVES, safe 0072, boathouse 0212.\nRewards: cash in the main building's safe and the Crabshack VF5 in the boathouse; a jet ski waits near the boathouse.",
+    "detail": "Reach it by boat; the fracking tower is the landmark, just north of the Leonida Keys.\nCodes in Dexerto's guide: computer CLEAVES, safe 0072, boathouse 0212.\nRewards: the Crabshack VF5 in the boathouse, and a jet ski near it. For the safe, the guide's steps say cash while its rewards table says a jet ski.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 0,
@@ -16882,8 +16891,8 @@
   },
   {
     "id": "world-activities.haunted-car",
-    "text": "On lonely roads at night a ghostly woman may walk up to your car and vanish; get out and call out, and the car is haunted: she can appear in the back seat or boot, and the car may burn.",
-    "detail": "It does not always fire: come back another night or reload.\nFog is the sign it is working.\nNo cash or items; players say shooting her before the car explodes adds Criminal Profile points.",
+    "text": "At night on certain roads (Dexerto maps six spots), a ghostly woman may walk up to your car and vanish; get out and call out, and the car is haunted: she can appear in the back seat or boot, and the car may burn.",
+    "detail": "It does not always fire: come back another time or reload.\nFog is the sign it is working.\nDexerto names no cash or item reward; players say shooting her before the car explodes adds Criminal Profile points.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 0,
@@ -16921,7 +16930,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/haunted-car/",
         "stance": "supports",
         "access": "read",
-        "note": "Night roads; the ghost who haunts your car afterwards; no reward."
+        "note": "Night roads, six spots on its map; the ghost who haunts your car afterwards; no reward named."
       }
     ],
     "first_seen": "2026-12-02",
@@ -16981,7 +16990,7 @@
   },
   {
     "id": "world-activities.immortal-man",
-    "text": "From the tower over south Key Lento, scope the house decks near Donnie's caravan for a man in a light blue shirt: he looks back, gestures and comes after you, and reportedly cannot be killed.",
+    "text": "From the tower over south Key Lento, scope the house decks near Donnie's caravan for a man in a light blue shirt: he looks back, gestures and comes after you, and players say he survives shots that would kill anyone else.",
     "detail": "Dexerto calls it a likely deliberate easter egg that Rockstar has not confirmed, and says others have seen him elsewhere.",
     "kind": "hidden-feature",
     "status": "reported",
@@ -17019,7 +17028,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/immortal-man-easter-egg/",
         "stance": "supports",
         "access": "read",
-        "note": "A man on a house deck in south Key Lento who reacts when scoped; reportedly cannot be killed; unconfirmed by Rockstar."
+        "note": "A man on a house deck in south Key Lento who reacts when scoped; players say he survives killing shots; unconfirmed by Rockstar."
       }
     ],
     "first_seen": "2026-11-22",
@@ -17087,7 +17096,7 @@
   {
     "id": "world-activities.ufo-house",
     "text": "On a house in west Ambrosia with a home-made shuttle on the roof, climb the rear ladder after 2 AM and sit in the roof chair: the lights die and a UFO flies over.",
-    "detail": "Dexerto says this counts as first alien contact for the trophy if you have not had one yet. Inside the house is a French bulldog in an alien onesie.",
+    "detail": "Dexerto lists The Truth Is Out There, for first alien contact, as the reward. Inside the house is a French bulldog in an alien onesie.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 1,
@@ -17190,7 +17199,7 @@
   },
   {
     "id": "world-activities.mario-box-caps",
-    "text": "Hit a floating box from below, like a Mario block, and caps marked J and L drop for Jason and Lucia.",
+    "text": "Jump up into a floating box from underneath, the way Mario hits a block, and two caps fall out: one marked J for Jason, one marked L for Lucia.",
     "detail": null,
     "kind": "hidden-feature",
     "status": "confirmed",
@@ -17242,7 +17251,7 @@
   },
   {
     "id": "world-activities.mario-box-where",
-    "text": "The Mario box floats above the ruins of the Lawton Co. Paper Mill in Moreau, north of Mount Kalaga National Park: follow the smoke, climb the ruins and jump under it.",
+    "text": "The Mario box is over a bong on a purple tarp at the Lawton Co. Paper Mill ruins in Moreau, north of Mount Kalaga National Park: hit the bong, look up for the smoke and the box, climb the ruins and jump under it.",
     "detail": "A lock box by the purple tarp nearby holds $400. Getting the jump right under the box is fiddly.",
     "kind": "hidden-feature",
     "status": "reported",
@@ -17490,7 +17499,7 @@
   },
   {
     "id": "world-activities.christine-car",
-    "text": "The Albany Driveshaft Devanity, a red-eyed 1958-style car after Stephen King's Christine, sits in the small garage opposite a farmhouse in North Leonard County.",
+    "text": "The Albany Driveshaft Devanity, a 1958-style car with red headlights after Stephen King's Christine, sits in the small garage opposite a farmhouse in North Leonard County.",
     "detail": null,
     "kind": "hidden-feature",
     "status": "reported",
@@ -17777,7 +17786,7 @@
   },
   {
     "id": "world-activities.hell-party-extra-rewards",
-    "text": "Besides health and the shotgun, the hellish party north of Port Gellhorn also gives a tattoo design and a Circles of Hell top; Dexerto's window is midnight to 4 AM, alone, from Chapter 2.",
+    "text": "Besides health and the shotgun, the hellish party in northern Port Gellhorn also gives a tattoo design and a Circles of Hell top; Dexerto's window is midnight to 4 AM, alone, from Chapter 2.",
     "detail": "The main note on this quest gives 10 PM to 4 AM; Dexerto gives midnight to 4 AM. Going after midnight suits both.\nIf the garage is shut, drive away and come back.",
     "kind": "fact",
     "status": "reported",
@@ -17875,7 +17884,7 @@
   {
     "id": "world-activities.film-and-tv-nods",
     "text": "Film and TV references found so far include Scarface, Dexter, Fast and Furious, IT's killer clown, Silent Hill, Christine, Pet Sematary and the Ninja Turtles.",
-    "detail": "Scarface: the Sunlite Motel chainsaw scene, Ocean Beach.\nDexter: his flat on Washington Island and a kill room in Key Lento.\nFast and Furious: Paul Walker's car in a Vespucci Island garage.\nIT: the clown in a Haymarket building lift.\nSilent Hill: the fog at the Marbelle Hotel.\nChristine and Pet Sematary: a car in North Leonard County and a pet cemetery in Grayson.\nNinja Turtles: turtles and a rat north of Millport.",
+    "detail": "Scarface: the Sunlite Motel chainsaw scene, Ocean Beach.\nDexter: his flat on Washington Island and a kill room in Key Lento.\nFast and Furious: Paul Walker's car in a Vespucci Island garage.\nIT: the clown in a Haymarket building lift.\nSilent Hill: the fog at the Marbelle Hotel.\nChristine and Pet Sematary: a car in North Leonard County and a pet cemetery in Grayson.\nNinja Turtles: turtles and a rat north of Millport.\nThe Loadout calls its Pet Sematary nod a mission and puts the turtles by Lake Tallaloko in Lummox County, at dusk.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -17926,9 +17935,57 @@
         "stance": "supports",
         "access": "read",
         "note": "Dexter, Pennywise, Pet Sematary and the Ninja Turtles among its 23."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/scarface/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The Sunlite Motel on Shore Drive, Ocean Beach: a midday chainsaw scene."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/dexter-easter-eggs/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Dexter's apartment on Washington Island and a kill room in a Key Lento beach-house garage."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/paul-walkers-mitsubishi-eclipse/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The Eclipse stand-in, locked in a villa garage on Vespucci Island."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/pennywise-killer-clown-easter-egg/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The clown in a lift in the Haymarket building, Ocean Beach."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/marbelle-hotel--silent-hill-easter-egg/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Fog over the city from the Marbelle Hotel roof."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/christine-stephen-king/",
+        "stance": "supports",
+        "access": "read",
+        "note": "The Christine car in a garage by a farmhouse, North Leonard County."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/pet-sematery-easter-egg/",
+        "stance": "supports",
+        "access": "read",
+        "note": "A hidden pet cemetery in the woods of southern Grayson."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/teenage-mutant-ninja-turtles/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Four turtles and a rat at a water treatment works north of Millport, at night."
       }
     ],
-    "first_seen": "2026-11-26",
+    "first_seen": "2026-11-20",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -17936,7 +17993,7 @@
   },
   {
     "id": "world-activities.easter-egg-places-47",
-    "text": "Dexerto's easter-egg map pins 47 finds, more than the 35 its index lists, so expect more than any one list shows.",
+    "text": "Dexerto's easter-egg map says 47 finds are pinned so far, more than the 35 its index lists; the Almanac reads that as a sign that no single list is complete.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -17971,9 +18028,16 @@
         "stance": "supports",
         "access": "read",
         "note": "The index lists 35; its map page (easter-egg-locations) says 47 are pinned."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-egg-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Map page: 47 finds pinned to date."
       }
     ],
-    "first_seen": "2026-12-02",
+    "first_seen": "2026-11-24",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -18577,12 +18641,12 @@
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Adds the workout window and body composition."
+        "note": "Adds the workout window and body composition; tracks sleep and tiredness, which slow recovery. Tier 4."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-27",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -18590,7 +18654,7 @@
   },
   {
     "id": "world-activities.app-contacts-calls",
-    "text": "Contacts lists everyone you have met and services such as Paradise Taxi; calls are often not picked up and go to voicemail.",
+    "text": "Contacts holds the numbers of the people you have met and of services such as Paradise Taxi; ring someone with no particular reason and the call often goes to voicemail.",
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
@@ -18626,16 +18690,16 @@
         "url": "https://beebom.com/all-gta-6-phone-apps/",
         "stance": "supports",
         "access": "read",
-        "note": "Every app with what it does and when it arrives; updated 2026-11-22, no first date shown."
+        "note": "Numbers of characters met; a call may be answered or go to voicemail. No services named."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Characters and services; voicemail."
+        "note": "Characters and services such as Paradise Taxi; calls made without a specific reason often reach voicemail. Tier 4."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-27",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -18684,12 +18748,12 @@
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Zoom and delete."
+        "note": "Own and received photos, mission images included; zoom and delete. Tier 4."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-27",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -18737,12 +18801,12 @@
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Names Weazel News, Vice City Horn and The Leonida Journal."
+        "note": "Names Weazel News, Vice City Horn and The Leonida Journal; crimes by your characters can be reported. Tier 4."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-27",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -18792,12 +18856,12 @@
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Unread dot; coordinates add map marks."
+        "note": "A red dot marks unread messages; coordinates in a message add map marks. Tier 4."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-27",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -18861,7 +18925,7 @@
   },
   {
     "id": "world-activities.app-weather",
-    "text": "The Weather app shows current conditions and the forecast across Leonida.",
+    "text": "The Weather app shows current conditions and a forecast; one guide adds hourly figures, a two-day outlook and the sunset time.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -18896,16 +18960,16 @@
         "url": "https://beebom.com/all-gta-6-phone-apps/",
         "stance": "supports",
         "access": "read",
-        "note": "Every app with what it does and when it arrives; updated 2026-11-22, no first date shown."
+        "note": "Conditions and forecasts for planning activities; names no area."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Hourly, two days ahead, and sunset time."
+        "note": "Current conditions, hourly figures, two-day forecast and sunset time. Tier 4."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-27",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -19255,7 +19319,6 @@
       "radio"
     ],
     "asks": [
-      "80s ballads station",
       "emotion 98.3",
       "doug stanhope radio",
       "love songs station",
@@ -19263,7 +19326,6 @@
       "doug van dyke",
       "slow songs station",
       "emotion like original vice city",
-      "power ballads radio",
       "80s love songs"
     ],
     "entities": [
@@ -19975,7 +20037,7 @@
   },
   {
     "id": "world-activities.radio-vice-city-fm",
-    "text": "Vice City FM plays 1980s pop; it is hosted by \"Weird Al\" Yankovic and Brigitte Nielsen.",
+    "text": "Vice City FM is the 1980s station; its DJs, DJ Al and Madame Brigitte, are voiced by \"Weird Al\" Yankovic and Brigitte Nielsen.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -19991,16 +20053,12 @@
       "radio"
     ],
     "asks": [
-      "80s pop station",
       "vice city fm",
       "weird al radio",
       "brigitte nielsen",
       "eighties chart hits station",
       "who hosts vice city fm",
-      "retro pop station",
-      "flash fm like old vice city",
-      "synth pop station",
-      "best radio for 80s pop"
+      "flash fm like old vice city"
     ],
     "entities": [
       "media:vice-city-fm"
@@ -20010,13 +20068,13 @@
         "url": "https://www.videogameschronicle.com/guide/gta-6-radio-djs-and-podcast-hosts-every-famous-voice-on-gta-6s-radio/",
         "stance": "supports",
         "access": "read",
-        "note": "Every station's DJs and the real people who voice them, the two talk stations' presenters and five On Demand podcasts."
+        "note": "DJs and real-world voices for the 20 music stations, the two talk stations and five podcasts."
       },
       {
         "url": "https://www.gfinityesports.com/guides/gta-6-radio-stations-songs",
         "stance": "supports",
         "access": "read",
-        "note": "22 stations with format and hosts; the station list was read in full, the song lists after it were not used."
+        "note": "22 stations with a short format line and hosts for most; station list only used."
       }
     ],
     "first_seen": "2026-11-21",
@@ -20649,7 +20707,7 @@
   {
     "id": "world-activities.target-deck-09-turtle-shells-iguana-genes",
     "text": "Bret's Target Deck 9, Turtle Shells and Iguana Genes: Gulf Coast Box Turtle and Blue Axanthic Iguana with the W-22; Leonida Black Bobcat with the Mediator. Pays about $5,100, the Shrewsbury SMS-01 rifle and a shirt.",
-    "detail": "The shirt is a Killtelligence Provisions shirt.\nThe turtle and iguana stay near water. Blue iguanas turn up among green ones; the plain Box Turtle is a different animal and does not count.\nThe black bobcat is the rarest: about one bobcat per wooded patch at a time, so check each patch for a black one's scent trail.",
+    "detail": "The shirt is a Killtelligence Provisions shirt.\nThe turtle and iguana are usually near water. Green iguanas are common there, and PowerPyx says a blue one can be close to a green one; the plain Box Turtle is a different animal and does not count.\nThe black bobcat is the rarest. PowerPyx's impression is that only one bobcat spawns per wooded patch at a time, so move between patches and use the scent trail to tell whether it is the black one.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21013,8 +21071,8 @@
   },
   {
     "id": "world-activities.unique-panther-where",
-    "text": "Unique Panther: once Bret's clue has arrived, hunt it on Belpoint Island, west of Capri. Pays $8,600 to $15,000; photograph it for Bret.",
-    "detail": "Weapon: the game's hunting card names the SM-69 (Dexerto). PowerPyx also uses the SM-69.\nIt is also Target Deck 13: follow the road down the island's middle and shoot from range, as it attacks up close.",
+    "text": "Unique Panther: once Bret's clue has arrived, hunt it on Belpoint Island in Mariana County. Pays $8,600 to $15,000; photograph it for Bret.",
+    "detail": "Weapon: Dexerto recommends the SM-69, and The Click says the in-game hunting cards suggest it for the larger unique animals. PowerPyx uses it too.\nThe Click lists it as Target Deck 13. PowerPyx's route runs along the main road through the middle of the island, watching for scent trails; stay at range, since it is dangerous up close.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21069,7 +21127,7 @@
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
         "stance": "supports",
         "access": "read",
-        "note": "Place of the Unique record and its Snapmatic hunt."
+        "note": "Unique Panther on Belpoint Island, Target Deck 13; hunting cards suggest the SM-69."
       }
     ],
     "first_seen": "2026-11-30",
@@ -21081,7 +21139,7 @@
   {
     "id": "world-activities.unique-black-bear-where",
     "text": "Unique Black Bear: once Bret's clue has arrived, hunt it just south of Hamlet. Pays $6,800 to $12,000; photograph it for Bret.",
-    "detail": "Weapon: the game's hunting card names the SM-69 (Dexerto). PowerPyx suggests a scoped Mediator or another heavy rifle, from range.\nSearch the rocky treeline just south of the town for scent trails and keep your distance, as it charges.",
+    "detail": "Weapon: Dexerto recommends the SM-69, and The Click says the in-game hunting cards suggest it for the larger unique animals. PowerPyx suggests a scoped Mediator or another heavy rifle, from range.\nPowerPyx's route: check the rocky tree line south of the town for scent trails, and keep back, because the bear charges if you get close.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21134,7 +21192,7 @@
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
         "stance": "supports",
         "access": "read",
-        "note": "Place of the Unique record and its Snapmatic hunt."
+        "note": "Unique Black Bear record south of Hamlet; hunting cards suggest the SM-69."
       }
     ],
     "first_seen": "2026-11-30",
@@ -21146,7 +21204,7 @@
   {
     "id": "world-activities.unique-crocodile-where",
     "text": "Unique Crocodile: once Bret's clue has arrived, hunt it on the island between Wetman Bay and Cottonmouth Lake. Pays $16,250 to $28,250; photograph it for Bret.",
-    "detail": "Weapon: the game's hunting card names the SM-69 (Dexerto). PowerPyx suggests the Mediator or a sniper rifle.\nPowerPyx lists this hunt as the Snapmatic Alligator; The Click matches it to the Unique Crocodile record. It is the best-paid of the nine.\nIt lies out in the open on the mangrove shoreline.",
+    "detail": "Weapon: Dexerto recommends the SM-69, and The Click says the in-game hunting cards suggest it for the larger unique animals. PowerPyx suggests the Mediator or a sniper rifle.\nPowerPyx lists this hunt as the Snapmatic Alligator; The Click puts the Unique Crocodile record in the same place, so the Almanac reads them as one animal. By PowerPyx's figures it pays the most of the nine.\nPowerPyx finds it lying in the open along the mangrove shore; it is too heavy to carry, so photograph it where it falls.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21202,7 +21260,7 @@
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
         "stance": "supports",
         "access": "read",
-        "note": "Place of the Unique record and its Snapmatic hunt."
+        "note": "Unique Crocodile on the island between Wetman Bay and Cottonmouth Lake; not tied to a Snapmatic hunt by name."
       },
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1ks8p/large_animal_pickup_cooldown_period_for_bret/",
@@ -21424,7 +21482,7 @@
   {
     "id": "world-activities.unique-swamp-alligator-where",
     "text": "Unique Swamp Alligator: once Bret's clue has arrived, hunt it deep in Buckskin Swamp, Kelly County. Pays $7,900 to $13,750; photograph it for Bret.",
-    "detail": "Weapon: the game's hunting card names the SM-69 (Dexerto). PowerPyx suggests the Mediator.\nWalk the shallow mudbanks around the sunken shack in the middle of the swamp and aim just behind the eyes.",
+    "detail": "Weapon: Dexerto recommends the SM-69, and The Click says the in-game hunting cards suggest it for the larger unique animals. PowerPyx suggests the Mediator.\nPowerPyx's route: work along the shallow mud around the sunken shack at the centre of the swamp, watch for it lunging out of the water, and aim for the spot just behind its eyes.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -21477,7 +21535,7 @@
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
         "stance": "supports",
         "access": "read",
-        "note": "Place of the Unique record and its Snapmatic hunt."
+        "note": "Unique Swamp Alligator in central Buckskin Swamp; hunting cards suggest the SM-69."
       }
     ],
     "first_seen": "2026-11-30",
@@ -21614,7 +21672,7 @@
   {
     "id": "world-activities.hunting-sell-to-bret",
     "text": "To sell hunted animals, bring the carcasses to Bret's shop in Mount Kalaga National Park as Jason: he buys only Good or Pristine ones, and Pristine pays more. Big kills you cannot pick up, like boar or bear, he collects from a photo.",
-    "detail": "Dexerto names the shop Killtelligence Provisions and says animals on his current Target Deck fetch more.\nSmaller carcasses ride in a vehicle's trunk stash. Carry one into the shop and every carcass in the vehicle is handed over with it (PowerPyx).\nAlligators, crocodiles and panthers are also too heavy to carry: photograph those too.",
+    "detail": "Dexerto names the shop Killtelligence Provisions and says animals on his current Target Deck fetch more.\nSmaller carcasses ride in a vehicle's trunk stash. Carry one into the shop and every carcass in the vehicle is handed over with it (PowerPyx).\nPowerPyx's hunts page also has the crocodile and the black panther photographed rather than carried; its legendary-animals page does the same for the legendary alligators, one of which is too heavy to take off its island.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 1,
@@ -21667,6 +21725,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Carcasses go to Bret after Veteran Hunted."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Legendary bear, panther and alligators claimed by photo; one alligator too heavy to move off its island."
       }
     ],
     "first_seen": "2026-11-20",
@@ -21677,7 +21741,7 @@
   },
   {
     "id": "world-activities.hunting-scent-trails-focus",
-    "text": "To find and track an animal, follow its scent trail, then use Focus (L3+R3): big game shows red, and the red spots mark where one shot keeps the carcass pristine.",
+    "text": "To find and track an animal, follow its scent trail, then use Focus (L3+R3): large animals such as boar, bear and panther light up red, and red spots on the body mark where to shoot for a pristine carcass.",
     "detail": null,
     "kind": "tip",
     "status": "confirmed",
@@ -21715,7 +21779,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
         "stance": "supports",
         "access": "read",
-        "note": "Scent trails, Focus, red highlight on large animals and red target spots."
+        "note": "Scent trails and Focus; boars, bears and panthers glow red; red spots are the shot targets."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/whitetail-deer/",
@@ -21732,8 +21796,8 @@
   },
   {
     "id": "world-activities.hunting-rare-coats-separate",
-    "text": "Rare coats are separate animals in the hunting log: albino, black, silver, piebald, mosaic, blue and red forms turn up singly among groups of the common animal.",
-    "detail": "Study the common animal first: the albino raccoon, for one, looks much like an ordinary raccoon.",
+    "text": "Rare coats (albino, black, silver, piebald, mosaic and other colour forms) are their own entries in the hunting log. PowerPyx finds the piebald, mosaic, spotted, silver and soot-spotted ones among groups of the common animal.",
+    "detail": "Study the common animal first: the albino raccoon, for one, looks much like an ordinary raccoon, and PowerPyx says it comes out only at night.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -21769,7 +21833,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
         "stance": "supports",
         "access": "read",
-        "note": "Look among groups of the common animal; black coats count separately."
+        "note": "Piebald, mosaic, spotted, silver and soot-spotted forms among groups of the common animal; black coats count apart."
       },
       {
         "url": "https://www.theclick.gg/gta-6-legendary-hunter-challenge/",
@@ -21787,7 +21851,7 @@
   {
     "id": "world-activities.hunting-weapon-sm69-big-game",
     "text": "Use the SM-69 hunting rifle on big game: alligators and caimans, the crocodile, the black bear, panthers, wild boar and whitetail deer, piebald buck included.",
-    "detail": "All twelve: Albino American Alligator, Albino Spectacled Caiman, American Alligator, American Black Bear, American Crocodile, Leonida Black Panther, Leonida Panther, Piebald Whitetail Buck, Spectacled Caiman, Spotted Wild Boar, Whitetail Deer and Wild Boar.\nThe recommended weapon is the one that gives a pristine carcass; the game's hunting card for each animal names it.",
+    "detail": "All twelve: Albino American Alligator, Albino Spectacled Caiman, American Alligator, American Black Bear, American Crocodile, Leonida Black Panther, Leonida Panther, Piebald Whitetail Buck, Spectacled Caiman, Spotted Wild Boar, Whitetail Deer and Wild Boar.\nThe recommended weapon is the one that gives a pristine carcass. Dexerto's page for each animal names it, and PowerPyx's hunts page gives it for each target-deck animal.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -22248,8 +22312,8 @@
   },
   {
     "id": "world-activities.hunting-swamp-only-animals",
-    "text": "Animals you can hunt only in the swamp and wetlands: alligators and caimans, turtles of the water, otters, ducks, the nutria, muskrat, Nile monitor and red iguana keep to wet ground, as do whitetail deer.",
-    "detail": "Tagged Wetland only (15): Albino American Alligator, Albino Spectacled Caiman, American Alligator, Mosaic Mottled Duck, Mottled Duck, Nile Monitor, North American River Otter, Nutria, Round-Tailed Muskrat, Snapping Turtle, Softshell Turtle, Spectacled Caiman, Super Red Iguana, White River Otter and Whitetail Deer.\nMost other animals are tagged Wetland as well as another habitat.",
+    "text": "Dexerto tags these hunting animals with wetland as their only habitat: alligators and caimans, snapping and softshell turtles, otters, mottled ducks, the nutria, muskrat, Nile monitor, Super Red Iguana and whitetail deer.",
+    "detail": "Tagged Wetland only (16): Albino American Alligator, Albino Spectacled Caiman, American Alligator, Mosaic Mottled Duck, Mottled Duck, Nile Monitor, North American River Otter, Nutria, Round-Tailed Muskrat, Snapping Turtle, Softshell Turtle, Spectacled Caiman, Super Red Iguana, Unique Swamp Alligator, White River Otter and Whitetail Deer.\nMost other animals are tagged Wetland as well as another habitat. A tag records where the guide places an animal; it does not say the animal is found nowhere else.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -22283,7 +22347,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/",
         "stance": "supports",
         "access": "read",
-        "note": "Habitat tags per animal; the later entries load on the page's pager and match each animal's page."
+        "note": "Habitat tags for all 61 animals; the later entries appear as the list scrolls."
       }
     ],
     "first_seen": "2026-11-20",
@@ -22388,8 +22452,8 @@
   },
   {
     "id": "world-activities.hunting-61-by-class",
-    "text": "The 61 hunting animals are 35 mammals, 20 reptiles, 5 birds and 1 amphibian (the cane toad); 8 of them are Unique animals.",
-    "detail": "Birds: Canada Goose, Leonida Wild Turkey, Leonida Wild White Tom, Mosaic Mottled Duck and Mottled Duck.\nRare coats count as animals of their own.",
+    "text": "Both guides count 61 hunting animals, 8 of them Unique. Sorted by species, by the Almanac's own count, that is 35 mammals, 20 reptiles, 5 birds and 1 amphibian (the cane toad).",
+    "detail": "Neither guide labels the classes; the split is ours, from PowerPyx's list of names.\nBirds: Canada Goose, Leonida Wild Turkey, Leonida Wild White Tom, Mosaic Mottled Duck and Mottled Duck.\nColour variants, such as the albino alligator and the golden fox, are entries of their own in both lists.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -22425,7 +22489,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/",
         "stance": "supports",
         "access": "read",
-        "note": "61 entries, each with its class."
+        "note": "61 entries with habitat tags (updated 5 Dec); no class labels."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
@@ -22443,7 +22507,7 @@
   {
     "id": "world-activities.fish-hotspots-key-lento-keys",
     "text": "Where to catch fish around Key Lento and the Keys, on Dexerto's map: bluegill, greater amberjack, lake chubsucker, spotted moray eel and striped bass by Key Lento; American eel, bluestriped grunt and permit by Southwind.",
-    "detail": "Southwind is in Mariana County, by Mile Zero Air Station.\nA second striped bass hotspot is at the Shoeless Keys.\nA hotspot is where a species bites best, not the only place it lives.",
+    "detail": "A second striped bass hotspot is at the Shoeless Keys.\nThe map gives one spot per species (two for striped bass); it does not say whether a species can be caught elsewhere.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -22494,7 +22558,7 @@
   {
     "id": "world-activities.fish-hotspots-mariana-county",
     "text": "Where to catch fish in Mariana County, per Dexerto's map: barracuda, porgy and Spanish mackerel at Watson Bay; red and yellowtail snapper at Capri; herring in Grassrivers; tarpon and redbreast sunfish offshore; the candy fish.",
-    "detail": "Full names: great barracuda, littlehead porgy, Atlantic Spanish mackerel, northern red snapper, Atlantic thread herring and Atlantic tarpon. The map places the candy fish only as Mariana County.\nDexerto's map gives no place for the Atlantic spadefish, common snook, green moray eel, red lionfish or stoplight parrotfish.",
+    "detail": "The map's names: Great Barracuda, Littlehead Porgy, Spanish Mackerel, Red Northern Snapper, Yellowtail Snapper, Atlantic Herring, Atlantic Tarpon and Redbreast Sunfish. It places the candy fish only as Mariana County, and the tarpon and sunfish off the Mariana County coast.\nThe county grouping is the Almanac's; the map names a town or stretch of water.\nDexerto's map gives no place for the Atlantic spadefish, common snook, green moray eel, red lionfish or stoplight parrotfish.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -22543,7 +22607,7 @@
   },
   {
     "id": "world-activities.fish-hotspots-kelly-county",
-    "text": "Where to catch fish in Kelly County, on Dexerto's map: cobia, mahi-mahi, redfin pickerel, salt fish and yellowfin tuna; black drum near Port Gellhorn; rock sea bass at Ambrosia.",
+    "text": "Where to catch fish in Kelly County, on Dexerto's map: cobia, mahi-mahi, redfin pickerel, salt fish and yellowfin tuna; black drum near Port Gellhorn; sea rock bass in Ambrosia.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -22593,7 +22657,7 @@
   {
     "id": "world-activities.fish-hotspots-north-and-vice-city",
     "text": "Where to catch fish further north and in Vice City, on Dexerto's map: black and tiger grouper in Lummox County, hogfish and largemouth bass near Millport, channel catfish in Belville, and a gar at Waxman Island, pinned as Florida Gar.",
-    "detail": "The same Dexerto page's fish list, its fish pages, U7BUY and NoobFeed all call the species Leonida gar, which looks like the game's name; only the map pin says Florida Gar.",
+    "detail": "Dexerto's own fish list calls the species Leonida Gar, which looks like the game's name; only the map pin says Florida Gar.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -23463,7 +23527,7 @@
   },
   {
     "id": "world-activities.catalan-key-where",
-    "text": "Catalan Key is an island of Vice City, in Vice-Dale County, given over to sport and tourism, with the Vice City Oceanarium.",
+    "text": "Catalan Key is part of Vice City, in Vice-Dale County; the GTA wiki describes it as an island given over to sport and tourism, home to a tennis complex and the Vice City Oceanarium.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -24195,7 +24259,7 @@
   {
     "id": "world-activities.real-florida-places",
     "text": "Leonida's places stand for real Florida: Vice City for Miami, the Leonida Keys for the Florida Keys, the Grassrivers for the Everglades, Ambrosia for Clewiston and Lake Leonida for Lake Okeechobee.",
-    "detail": "In Vice City: Ocean Beach is South Beach, Little Cuba is Little Havana, Stockyard is Wynwood, Waning Sands is Aventura.\nPort Gellhorn mixes Panama City and the Forgotten Coast.\nMount Kalaga is often likened to Providence Canyon in Georgia; Rockstar has not said so.",
+    "detail": "In Vice City: Ocean Beach is South Beach, Little Cuba is Little Havana, Stockyard is Wynwood, Waning Sands is Aventura.\nPort Gellhorn is not modelled on one town; most comparisons point to Panama City and the Forgotten Coast.\nMount Kalaga is often likened to Providence Canyon in Georgia; Rockstar has not said so.",
     "kind": "easter-egg",
     "status": "anecdotal",
     "spoiler": 0,
@@ -24244,7 +24308,7 @@
         "url": "https://techwiser.com/gta-6-real-life-locations/",
         "stance": "supports",
         "access": "read",
-        "note": "Places and districts against the real ones; Mount Kalaga likened to Providence Canyon in Georgia, unconfirmed."
+        "note": "Places and districts against the real ones; Port Gellhorn and Mount Kalaga hedged as comparisons, unconfirmed by Rockstar."
       }
     ],
     "first_seen": "2026-11-20",
@@ -24464,7 +24528,7 @@
   {
     "id": "world-activities.no-darts-or-bowling",
     "text": "There is no darts or bowling to play: bar dartboards and the lanes at Kingpin Bowling are scenery, and Rockstar said it lacked the resources for them. Pool is the game you can play in bars.",
-    "detail": "Kingpin Bowling in Port Gellhorn is a robbery site, not a place to bowl; the Ten Pin trophy is a bike-kick feat, not bowling.\nPool counts for 100%: beat 5 of the 7 bar challengers (see the pool note).",
+    "detail": "Kingpin Bowling in Port Gellhorn is there, but its lanes cannot be used (Dexerto, GAMES.GG). Timesaver says the Let's Go Bowling and Ten Pin trophies are not a bowling game.\nPool counts for 100%: beat 5 of the 7 bar challengers (see the pool note).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -24537,7 +24601,7 @@
   {
     "id": "world-activities.no-theme-park-two-wheels",
     "text": "There is no theme park and no rollercoaster. Two Ferris wheels stand: the Dock Ring on a Downtown pier and an old wheel at the Gellhorn Fun Fair in Port Gellhorn. Both are WAiNK landmarks; no guide read confirms you can ride one.",
-    "detail": "The Dock Ring is at the end of a pier by the Sahara Arena; the fun fair is on Shore Drive, just north of the Oyster Point Gas Stop. No mission is tied to either wheel.\nWhether either wheel can be ridden: relay question filed (collectibles-trophies-2, question 2).",
+    "detail": "The Dock Ring is at the end of a pier by the Sahara Arena; the fun fair is on Shore Drive, just north of the Oyster Point Gas Stop, and has other rides around its wheel. No guide read links a mission to either wheel.\nWhether either wheel can be ridden: relay question filed (collectibles-trophies-2, question 2).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -24577,7 +24641,7 @@
         "url": "https://www.ggrecon.com/articles/gta-6-no-theme-park-disney-world/",
         "stance": "supports",
         "access": "read",
-        "note": "No theme park with rides; no rollercoasters."
+        "note": "Rockstar's Rob Nelson on why no Disney-style theme park was built; rollercoasters counted among things left out."
       },
       {
         "url": "https://www.gta-xtreme.com/en/gta-6-ferris-wheel-location",
@@ -24656,7 +24720,7 @@
   },
   {
     "id": "world-activities.no-vehicle-side-jobs",
-    "text": "There are no taxi, ambulance, fire-truck or vigilante side jobs, and no regular job. Paid side work comes from contacts instead, such as crop dusting for Kyle, hunting for Bret, dives for Kenton and flights for Pete.",
+    "text": "There are no taxi, ambulance or fire-truck side jobs, and no regular job. Paid side work comes from contacts instead, such as crop dusting for Kyle, hunting for Bret, dives for Kenton and flights for Pete.",
     "detail": "Paradise Taxi and RydeMe are rides you take, not work (gta6bugs).\nKyle's crop dusting paid $400, then $1,000 (gta6bugs).",
     "kind": "fact",
     "status": "anecdotal",
@@ -24675,7 +24739,6 @@
     "asks": [
       "taxi fares for cash",
       "paramedic missions",
-      "vigilante work",
       "can i get a job",
       "firefighter side job",
       "odd jobs for money",
@@ -24685,7 +24748,6 @@
       "crop dusting pay",
       "hunting jobs for bret",
       "pilot missions for pete",
-      "no cop missions",
       "is there uber driving",
       "honest work in gta 6"
     ],
@@ -24988,8 +25050,8 @@
   },
   {
     "id": "world-activities.choose-where-you-wake",
-    "text": "The story hands you one safehouse at a time and moves you on; you cannot buy one or choose to go back to an earlier one. No guide read says you can pick which safehouse you wake up in, during or after the story.",
-    "detail": "Read on 7 Dec: Gfinity's and Insider Gaming's safehouse guides, VGC's property explainer, Red Bull's after-the-story list. Insider Gaming only guesses at how later moves work. Asked of the relay.",
+    "text": "The story hands you one safehouse at a time and moves you on, and none can be bought; Insider Gaming says the first one is closed to you once you leave it. No guide read says you can pick which safehouse you wake up in.",
+    "detail": "No guide read covers choosing a safehouse during or after the story.\nRead on 7 Dec: Gfinity's and Insider Gaming's safehouse guides, VGC's property explainer, Red Bull's after-the-story list. Insider Gaming only guesses at how later moves work. Asked of the relay.",
     "action": null,
     "kind": "open-question",
     "status": "confirmed",
@@ -25163,8 +25225,8 @@
   },
   {
     "id": "world-activities.outfits-earned-not-bought",
-    "text": "Some clothes are won, not bought: beat The Gentrifier at Backyard Wrestling in Hamlet as Jason for a luchador mask; Raul's bank-job disguises are not sold in shops. Two edition packs wait for the story: one for Chapter 3, one for Chapter 4.",
-    "detail": "KeenGamer's clothing guide: the Vintage Vice City Pack's rewards need Chapter 3, the Ultimate Edition's Vice City Style outfits Chapter 4.",
+    "text": "Some clothes are won, not bought: beat The Gentrifier at Backyard Wrestling in Hamlet as Jason for a luchador mask; Raul's bank-job disguises are not sold in shops. Some edition clothing also waits for later chapters.",
+    "detail": "KeenGamer's clothing guide: the rest of the Vintage Vice City Pack's rewards come in Chapter 3, once you collect the pack's car at a Vice Beach hotel; the Ultimate Edition's Vice City Style outfits unlock in Chapter 4.",
     "action": null,
     "kind": "fact",
     "status": "reported",
@@ -25223,7 +25285,7 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Vintage Vice City Pack from Chapter 3; Vice City Style from Chapter 4."
+        "note": "Rest of the Vintage Vice City Pack's rewards in Chapter 3; Vice City Style outfits in Chapter 4."
       }
     ],
     "first_seen": "2026-11-24",
@@ -25234,8 +25296,8 @@
   },
   {
     "id": "world-activities.mission-clothing-rewards",
-    "text": "Clothes from missions and side jobs: Ring the Bell! lets you buy a Rusty Anchor T-shirt and cap at the bar, Bret's fourth target deck gives a camo hunting set, and Don Gone has optional aviators on a bedroom shelf.",
-    "detail": "Ring the Bell! (Chapter 1, Jason, optional and missable) unlocks the items for sale rather than giving them (GAMES.GG). Bret's ninth deck adds a Killtelligence Provisions shirt (PowerPyx). No page says the Don Gone aviators reach the wardrobe (Beebom). VGC's walkthrough of a later story mission has you pick a mask set but does not say you keep it. IGGM's list started this note. Lucia's Day Release sunglasses have their own note; Beebom adds a Crowex watch from another later story mission.",
+    "text": "Clothes from missions and side jobs: Ring the Bell! lets you buy a Rusty Anchor T-shirt and cap at the bar, Bret's fourth target deck gives a camo hunting set, and Don Gone has optional aviators on a shelf.",
+    "detail": "Ring the Bell! (Chapter 1, Jason, optional and missable) unlocks the items for sale rather than giving them (GAMES.GG). Bret's ninth deck adds a Killtelligence Provisions shirt (PowerPyx). Beebom puts the Don Gone aviators on the shelves by the bedroom door, IGGM on a bathroom shelf; neither says they reach the wardrobe. VGC's walkthrough of a later story mission has you pick a mask set but does not say you keep it. IGGM's list started this note. Lucia's Day Release sunglasses have their own note; Beebom adds a Crowex watch from another later story mission.",
     "action": null,
     "kind": "fact",
     "status": "reported",
@@ -25401,7 +25463,7 @@
   },
   {
     "id": "world-activities.hats-and-sunglasses",
-    "text": "Clothing stores sell hats and sunglasses, and some gun shops do too: army caps at Phil's Ammu-Nation, caps at Iron & Oak, fishing sunglasses at Chuck's Tackle & Shot, sunglasses at Dr Froogal and round shades at Bargain World.",
+    "text": "Clothing stores sell hats and sunglasses, and so do some other shops: army caps at Phil's Ammu-Nation, caps at Iron & Oak, fishing sunglasses at Chuck's Tackle & Shot, sunglasses at Dr Froogal, round shades at Bargain World.",
     "detail": null,
     "action": null,
     "kind": "fact",
@@ -25449,7 +25511,7 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Clothing stores sell hats and sunglasses; some Ammu-Nations and mod shops sell clothes."
+        "note": "Clothing stores carry hats and sunglasses; a few Ammu-Nations and Mod Shops also stock clothing."
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-tactical-and-military-outfit-locations/",
@@ -25545,8 +25607,8 @@
   },
   {
     "id": "world-activities.peyote-animals-open",
-    "text": "Animals turn up in easter eggs such as the jet-ski dog and four turtles. No guide read names a peyote plant or any way to play as an animal, as GTA V had.",
-    "detail": "Read 7 Dec 2026: Dexerto's easter-egg index and The Loadout's 23 secrets. A relay question is filed.\nA Reddit relay on 7 Dec 2026 found no thread either.",
+    "text": "No guide read names a peyote plant or any way to play as an animal, as GTA V had. Animals do turn up among the easter eggs read, such as four turtles and a jet-ski dog that brings you back to land.",
+    "detail": "Read 7 Dec 2026: Dexerto's easter-egg index (35 entries, updated 2 December) and The Loadout's 23 secrets. Hunting and WAiNK have their own notes.\nA relay question was filed; the Reddit relay of 7 Dec 2026 found no thread either.",
     "kind": "open-question",
     "status": "confirmed",
     "spoiler": 0,
@@ -25601,8 +25663,8 @@
   },
   {
     "id": "world-activities.murder-mystery-open",
-    "text": "No guide read lists a counterpart to GTA V's letter-scrap murder mystery among GTA VI's easter eggs; the nearest there are the feuding lighthouse-keeper ghosts and a crime-conspiracy podcast.",
-    "detail": "Read 7 Dec 2026: The Loadout's 23 secrets and Dexerto's easter-egg index. Asked on 7 Dec for a hidden case to solve, a Reddit relay pointed to one side case that players report. It has its own notes, graded for its chapter.",
+    "text": "No guide read lists a counterpart to GTA V's letter-scrap murder mystery among GTA VI's easter eggs; the nearest there are two lighthouse keepers' ghosts, one seen killing the other, and a conspiracy podcast about crime.",
+    "detail": "Read 7 Dec 2026: The Loadout's 23 secrets and Dexerto's easter-egg index (35 entries, updated 2 December). Asked on 7 Dec for a hidden case to solve, a Reddit relay pointed to one side case that players report. It has its own notes, graded for its chapter.",
     "kind": "open-question",
     "status": "confirmed",
     "spoiler": 0,
@@ -25647,7 +25709,7 @@
         "url": "https://chatgpt.com/c/6b15d977-620c-83ec-a872-b609ca38def1",
         "stance": "mentions",
         "access": "read",
-        "note": "ChatGPT relay searched Reddit on 7 Dec and found no thread."
+        "note": "ChatGPT relay of 7 Dec: nothing in easter-egg threads; a narrower search found one side case players report."
       }
     ],
     "first_seen": "2026-11-26",
@@ -25905,8 +25967,8 @@
   },
   {
     "id": "world-activities.shop-fixes-in-updates",
-    "text": "The 30 November update fixed missing store clerks, robbed stores shutting too long or not at all, Pay 'n' Sprays not working, guns that could not be bought, wrong store prices and owned clothes vanishing. The launch update fixed a gym bar.",
-    "detail": "Also in 930.087.001: temporary clothing lasting too long, Ultimate Edition items missing from stores, store menu tiles, getting stuck in stores, garages and lifts, and BuckMe interest being blocked. Neither update changed hair, tattoos, mod shops or prices.",
+    "text": "The 30 November update fixed missing clerks, robbed stores shut too long or never, Pay 'n' Sprays sometimes unavailable, some guns unbuyable, wrong prices shown and owned clothes vanishing; the launch update fixed the gym deadlift bar.",
+    "detail": "Also in the 30 November update (930.087.001; Push Square labels it 01.003.000): temporary clothing lasting too long, Ultimate Edition items missing from stores, store menu tiles, getting stuck in stores, garages and lifts, and BuckMe interest being blocked. Neither update's notes mention hair, tattoos or mod shops.",
     "action": null,
     "kind": "fact",
     "status": "confirmed",
@@ -26173,7 +26235,6 @@
       "phone numbers on ads",
       "can you dial numbers",
       "555 numbers",
-      "hair loss qr code",
       "funny signs",
       "wanted poster key lento",
       "secret phone numbers",
@@ -26303,7 +26364,7 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Bret is Jason's contact; 15 decks."
+        "note": "Bret texts Jason a marked mission; 15 decks."
       },
       {
         "url": "https://www.theclick.gg/?p=120925",
@@ -26317,7 +26378,7 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Bret is Jason's contact; 15 decks."
+        "note": "Wait for Bret's Chapter 2 text as Jason; no deck count."
       }
     ],
     "first_seen": "2026-11-20",
@@ -26904,7 +26965,7 @@
         "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-side-activities/",
         "stance": "supports",
         "access": "read",
-        "note": "Its round-up, updated after launch, covers all of these plus boats, kayaks, birdwatching and WAiNK landmarks."
+        "note": "Round-up updated 25 Nov: water sports, hoops, diving, gym, games, TV, races, drone racing, base jumps, birdwatching, landmarks, clubs, ranges, pool, mini golf, fishing, hunting."
       },
       {
         "url": "https://www.gameleap.com/articles/gta-6-side-activities-businesses",
@@ -26928,9 +26989,9 @@
   {
     "id": "world-activities.no-tennis",
     "text": "Tennis cannot be played. Rockstar North said it planned to bring tennis back from GTA 5 but cut it for falling short of its standard; mini golf did make it in.",
-    "detail": "Both reports come from an interview two Rockstar North staff, Rob Nelson and Scott Mitchell, gave the German outlet PC Games; Dexerto reported it on 25 November, and GGRecon followed Dexerto. No page read says whether tennis courts appear in the world. The note on what is gone since GTA V lists tennis with the rest.",
+    "detail": "Both reports come from one interview two Rockstar North staff, Rob Nelson and Scott Mitchell, gave the German outlet PC Games; Dexerto reported it on 25 November and GGRecon followed Dexerto, so the two pages count as one source. PC Games' own page refused the fetch on 7 Dec. No page read says whether tennis courts appear in the world. The note on what is gone since GTA V lists tennis with the rest.",
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -26962,7 +27023,7 @@
         "url": "https://www.ggrecon.com/articles/gta-6-cut-features-tennis-cinema/",
         "stance": "supports",
         "access": "read",
-        "note": "Tennis courts are in the world; tennis itself was cut."
+        "note": "Tennis cut for missing the studio's standard, following Dexerto's report of the same interview; nothing on courts."
       }
     ],
     "first_seen": "2026-11-25",
@@ -26974,9 +27035,9 @@
   {
     "id": "world-activities.cut-activities",
     "text": "Rockstar North says cinema and theatre visits were cut as not interactive enough, and crafting, home decorating and crawling were dropped too. Darts and bowling did not make it either.",
-    "detail": "Jason's first house does get a short guided fix-up early in the story (drywall, a paint colour, the roof, stairs and a railing; Insider Gaming), which is not a decorating system. On darts, Rob Nelson of Rockstar North told VGC the team simply did not get round to it (Notebookcheck); nothing is said of bowling. Casinos, and the full list of what is gone since GTA V, have their own notes.",
+    "detail": "Jason's first house does get a short guided fix-up early in the story (drywall, a paint colour, the roof, stairs and a railing; Insider Gaming), which is not a decorating system. On darts, Rob Nelson of Rockstar North told VGC the team simply did not get round to it (Notebookcheck); nothing is said of bowling. Casinos, and the full list of what is gone since GTA V, have their own notes. Dexerto and GGRecon both report one PC Games interview with Rob Nelson and Scott Mitchell of Rockstar North, GGRecon following Dexerto, so they count as one source; PC Games' own page refused the fetch on 7 Dec.",
     "kind": "fact",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -27013,7 +27074,7 @@
         "url": "https://www.notebookcheck.net/GTA-6-is-missing-two-popular-minigames-Rockstar-explains-why.1457662.0.html",
         "stance": "supports",
         "access": "read",
-        "note": "Darts and bowling left out; no poker or blackjack."
+        "note": "Darts and bowling left out; poker comes up only as a fan wish."
       },
       {
         "url": "https://insider-gaming.com/top-10-things-safehouse-gta-6/",
@@ -27081,7 +27142,7 @@
   {
     "id": "world-activities.watching-tv",
     "text": "You can watch TV at a safehouse: switch on the set and channel-surf. Three networks run full shows and adverts, among them Weazel and Visit Leonida, and the news covers your own crimes.",
-    "detail": "The other network is a Spanish-language one broadcasting from Vice City. The same TV runs the three home console games (see the video games note).\nA Reddit relay on 7 Dec 2026 found nothing on the Xbox buttons for the TV or any trophy for watching.",
+    "detail": "The third network, Megamundo, is a Spanish-language one broadcasting from Vice City (Gfinity). Playing video games at home has its own note.\nA Reddit relay on 7 Dec 2026 found nothing on the Xbox buttons for the TV or any trophy for watching.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -27175,7 +27236,7 @@
         "url": "https://www.gfinityesports.com/article/gta-6-strip-clubs-locations-prices-and-everything-you-can-do-inside",
         "stance": "supports",
         "access": "read",
-        "note": "Inside the clubs you can dance on the floor."
+        "note": "Dancing at NINE1NINE and Jack of Hearts; none listed at Delights."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/all-nightclub-locations-in-gta-6/",
@@ -27232,6 +27293,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Same prices; the pair can share a private dance."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2v0q7/private_dance_option_does_not_show_up_at_all/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 31: a first-hand commenter was offered a $40 dance after greeting a dancer, club not named."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s) (record 31)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -27305,6 +27379,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Street races open in Chapter 3 after a story mission; the Mud Club through its crew's strand in Chapter 2; Gellhorn by driving there."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Bret joins Jason's contacts in Chapter 2; Jason only."
       }
     ],
     "first_seen": "2026-11-18",
@@ -27421,7 +27501,7 @@
         "url": "https://timesaver.gg/blog/gta-6-side-activities",
         "stance": "supports",
         "access": "read",
-        "note": "Races and drone trials pay cash; the other activities do not."
+        "note": "Street races and drone trials pay cash; silent on what the rest pay."
       }
     ],
     "first_seen": "2026-11-22",
@@ -27522,9 +27602,9 @@
   {
     "id": "world-activities.race-rubber-banding",
     "text": "Races feel rigged because rivals speed up when you lead and ease off when you trail. Sit second or third, keep the car clean, and pass late with nitrous; the 30 November update's notes do not mention race AI.",
-    "detail": "Reset a flipped car with the touch pad (PS5) or View (Xbox) rather than restarting; one guide reports a pause-menu restart does not charge the buy-in again while Retry does. 100% asks for 30 different race wins; Timesaver counts 40 races, other guides 39 or 41. Relay question filed.",
+    "detail": "Reset a flipped car with the touch pad (PS5) or View (Xbox) rather than restarting; one guide reports a pause-menu restart does not charge the buy-in again while Retry does. Only 30 of the 40 races count for 100%. Relay question filed.\nRelayed players (record 31) describe the catch-up in threads from both before and after 30 November, though a later date does not prove the update was installed; one found passing late worked better. No thread names an update that changed race AI, and none confirms the free pause-menu restart.",
     "kind": "tip",
-    "status": "lead",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -27552,9 +27632,36 @@
         "stance": "supports",
         "access": "read",
         "note": "The catch-up behaviour, the hang-back method, and that 930.087.001's notes leave race AI alone."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yd5e8s/races_are_definitely_broken/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 31: first-hand (5 Dec, +24), rivals catch up and crash at the same spots; sitting behind and passing late worked better."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s) (record 31)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y66997/racing_car_physics/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 31: first-hand comment (26 Nov, +3), strong catch-up and rough contact, before the update."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6_News/comments/1ydd5s5/what_is_up_with_highway_street_races_my_car/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 31: first-hand comment (6 Dec, +1), rival markers unusually fast on the minimap; another commenter found races normal."
       }
     ],
-    "first_seen": "2026-12-01",
+    "first_seen": "2026-11-26",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -27590,13 +27697,26 @@
         "url": "https://finalboss.io/gta-6-golf-mini-golf-locations",
         "stance": "supports",
         "access": "read",
-        "note": "Check the counter after scoring where two baskets share a court; one made shot is enough per location."
+        "note": "Watch the counter where a court has two hoops; one basket per location."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
         "stance": "mentions",
         "access": "read",
         "note": "Score once at a hoop to tick it; Progress > Activities > Sports > Basketball shows which are done."
+      },
+      {
+        "url": "https://www.reddit.com/r/videogames/comments/1y6fc44/i_present_to_you_one_of_the_hardest_things_in_gta/",
+        "stance": "contradicts",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Relay 31: first-hand with video (27 Nov, +1,297): both baskets on one court counted as two separate hoops."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d94a-33b4-83ec-a214-4d31d43da10b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s) (record 31)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -27807,7 +27927,6 @@
       "limited edition shoes",
       "where to buy sneakers",
       "yard sale clothes",
-      "souvenir shirts",
       "unlockable shoes",
       "brand clothing shops"
     ],
@@ -27825,7 +27944,7 @@
         "stance": "supports",
         "access": "read",
         "basis": "assertion",
-        "note": "Souvenir shirts in the 24 Souvenir & Swimwear stores."
+        "note": "24 Souvenir & Swimwear stores; no souvenir shirts named."
       },
       {
         "url": "https://fandomwire.com/gta-6-yard-sale-locations-what-you-can-find/",
@@ -27895,6 +28014,509 @@
       }
     ],
     "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.club-nights-djs-open",
+    "text": "No guide read describes a dance minigame, DJs or club nights. The two club guides read cover buying drinks (one adds tipping the bartender), pool, private dances (one gives prices) and VIP lounges.",
+    "detail": "Read 7 Dec 2026: GAMES.GG's nightclub guide and GTA6MAP.NET's clubs guide. Neither names a dance button. Where you can dance has its own note, and no guide read says how dancing is started. Private dance prices are in the strip-club prices note.",
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [],
+    "asks": [
+      "is there a dj at the club",
+      "club nights or events",
+      "dance minigame at the nightclub",
+      "can i request a song from the dj",
+      "what can you do at a bar",
+      "things to do in nightclubs",
+      "order a drink at the club",
+      "tip the bartender",
+      "vip lounge access",
+      "nightlife in leonida"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/all-nightclub-locations-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "No dance button, minigame, DJs or scheduled events described; drinks and tipping the bartender, pool at Delights, VIP lounges at NINE1NINE, private dances paid at the venue price."
+      },
+      {
+        "url": "https://www.gta6map.net/wiki/gta-6/guides/gta-6-clubs",
+        "stance": "supports",
+        "access": "read",
+        "note": "No dance control, DJs or club nights described; drinks, regulars and pool at The Rusty Anchor; private dances at Delights; VIP lounges at NINE1NINE."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.club-dancing"
+      },
+      {
+        "type": "refines",
+        "claim": "world-activities.strip-club-prices"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.cruise-ship-boardable",
+    "text": "One report says the Reef Clipper II cruise ship at Port Vice City can be boarded by gangway, helicopter or a covert swim, with several decks and indoor areas open. It cannot be sailed; restricted areas bring guards and police.",
+    "detail": "Areas the feature names: pools, bars, dining areas, a promenade, a running track, state rooms with balcony furniture and hallways; you can call a lift, and a helicopter parked on the helipad can be taken. It also says it is not clear how the ship features in missions. This rests on one newspaper feature; no gaming guide read describes boarding it.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "casual"
+    ],
+    "tags": [
+      "explore",
+      "place"
+    ],
+    "asks": [
+      "get on the cruise ship",
+      "cruise liner at the port",
+      "reef clipper ii",
+      "explore the cruise ship decks",
+      "can i steal the cruise ship",
+      "cruise boat",
+      "board the cruise ship"
+    ],
+    "entities": [
+      "region:vice-city"
+    ],
+    "sources": [
+      {
+        "url": "https://www.canberratimes.com.au/story/9397438/inside-the-massive-new-cruise-ship-hidden-in-grand-theft-auto-vi/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Canberra Times travel feature, 24 Nov; in-game pictures credited to TmarTn2. Names the ship, the three ways aboard, the open areas and the limits."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.space-centre-none",
+    "text": "No guide read places a space centre or rocket launch in Leonida. One guide's space finds are three buried C0-B8 rocket parts (western Moreau, the Featherstone Islands) and a lander on a western Ambrosia roof, all WAiNK scans.",
+    "detail": "What scanning all the space debris unlocks is in the Powdered Sugar cheat note. The guides read do not say whether the C0-B8 parts belong to a story or a later find; that is open.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "explore",
+      "open-question"
+    ],
+    "asks": [
+      "kennedy space center in gta 6",
+      "nasa launch site",
+      "where is the rocket on the map",
+      "space shuttle launch",
+      "c0-b8 rocket",
+      "rocket parts on the map"
+    ],
+    "entities": [
+      "region:moreau",
+      "region:ambrosia"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-all-waink-locations-landmarks-curiosities-sculptures-tags",
+        "stance": "supports",
+        "access": "read",
+        "note": "Gfinity, 3 Dec: C0-B8 Engine (western Moreau, near the MacAlister Gold Mine), C0-B8 Debris and C0-B8 Fairing (Featherstone Islands), the Spaceship House lander (western Ambrosia); no launch site among its landmarks."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Dexerto's easter-egg index, read for a launch site or space centre: none listed."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.aqua-stadium-walk-in",
+    "text": "The abandoned stadium on Gloriana Key, where Aqua Stadium stands, can be walked into: one guide climbs from a platform above the seats to the roof, where a Backyard Wrestling card lies by garden gnomes.",
+    "detail": "That the abandoned stadium is Aqua Stadium is our reading: the card guide says only 'the abandoned stadium' on Gloriana Key, and Aqua Stadium is the stadium the guides place there. The guides read do not say whether Sahara Arena or the other stadiums can be entered.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "completionist"
+    ],
+    "tags": [
+      "explore",
+      "place"
+    ],
+    "asks": [
+      "inside aqua stadium",
+      "go in the football stadium",
+      "sahara arena inside",
+      "explore the abandoned stadium"
+    ],
+    "entities": [
+      "region:gloriana-key"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "PowerPyx, card 2 (Judas Sterling): into the abandoned stadium on Gloriana Key, up the ladder from the platform above the seats, out of the hatch, card to the left by the gnomes. The page does not name the stadium."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-all-waink-locations-landmarks-curiosities-sculptures-tags",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Gfinity: Aqua Stadium is a WAiNK landmark on the southern part of Gloriana Key."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.underground-places",
+    "text": "Two underground places the guides describe: a straight escape tunnel from a shed north of Leonida State Prison, and a large chamber below a Gloriana Key sewage plant in Dr Merle's mission. No guide read shows walkable sewers.",
+    "detail": "Other places below ground are held in their own notes: the cave system entered at Selkie Hole, the Balsero bunker, and the President Russo bunker trail. The Decor District 'tunnel' is a painted wall (its own note).",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "explore",
+      "place"
+    ],
+    "asks": [
+      "sewer system to explore",
+      "underground tunnels in leonida",
+      "secret tunnel",
+      "caves you can go in",
+      "is there a subway to walk",
+      "storm drains",
+      "under the city"
+    ],
+    "entities": [
+      "mission:the-final-flush",
+      "region:gloriana-key"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-to-find-the-secret-prison-tunnel-safe-code-rewards",
+        "stance": "supports",
+        "access": "read",
+        "note": "Gfinity, 2 Dec: the shed north of the prison; a completely straight tunnel to a dead inmate, a unique pistol and a card with a code."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-the-final-flush-guide/",
+        "stance": "supports",
+        "access": "read",
+        "note": "VGC, 4 Dec: Dr Merle's van to the sewage treatment plant on Gloriana Key; downstairs to a large underground chamber."
+      }
+    ],
+    "first_seen": "2026-12-02",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.prison-not-open",
+    "text": "No guide read describes going inside Leonida State Prison. One guide finds a shed to its north with an inmates' escape tunnel; at the end lie a dead inmate and a unique pistol.",
+    "detail": "The guide could open the shed's small door only after splitting Jason and Lucia up. Photos in the shed lead to a garage just west of Ambrosia; the code from the tunnel, 120113, opens it on a Classique Emancipator Stallion. Whether the prison itself can be entered: open; no page read shows it.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "explore",
+      "place",
+      "open-question"
+    ],
+    "asks": [
+      "get into leonida state prison",
+      "sneak into the state prison",
+      "prison you can visit",
+      "jail in gta 6"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-to-find-the-secret-prison-tunnel-safe-code-rewards",
+        "stance": "supports",
+        "access": "read",
+        "note": "Gfinity, 2 Dec: the shed north of the prison, north-east of Capri by the Emerald River; nothing about entering the prison itself."
+      }
+    ],
+    "first_seen": "2026-12-02",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.tallest-climb-radio-tower",
+    "text": "One long climb the guides describe: the red-and-white radio tower in Bluegrass, north of Hamlet, takes about five to eight minutes up its ladders, with an egg nest at the top. No guide read names the tallest skyscraper or the highest point.",
+    "detail": "Game Rant: holding sprint climbs faster, and a parachute lets you jump down. Skyscraper tops are in the Skyscrapers exploration challenge note.",
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "explore",
+      "place"
+    ],
+    "asks": [
+      "highest point you can stand on",
+      "tallest tower to climb",
+      "how long is the radio tower climb",
+      "highest building to base jump from"
+    ],
+    "entities": [
+      "activity:bluegrass-tower-egg-nest",
+      "region:bluegrass"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/easter-egg-nest-easter-egg/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Dexerto: Bluegrass, southern Vice-Dale County, just north of Hamlet; jump the fence, find the ladder; five to eight minutes to the top platform."
+      },
+      {
+        "url": "https://gamerant.com/where-find-gta-6-literal-easter-egg/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Game Rant: about five minutes with sprint, seven or eight without; bring a parachute to come down faster."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.airport-terminal-open",
+    "text": "PC Gamer calls Vice City International a big campus to explore with few map activities: the jets parked on both runways can be taken, and ATMs at the central terminal broken into. The guides read do not describe the terminal's inside.",
+    "detail": "What taking a jet brings is in its own note.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "casual"
+    ],
+    "tags": [
+      "explore",
+      "place"
+    ],
+    "asks": [
+      "walk around the airport",
+      "airport terminal inside",
+      "atms at the airport",
+      "things to do at vcia"
+    ],
+    "entities": [
+      "location:vice-city-international-airport"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-airport-location/",
+        "stance": "supports",
+        "access": "read",
+        "note": "PC Gamer, 18 Nov: jets on both runways; not many map icons; lots to explore; ATMs at the central terminal."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.quiet-beaches",
+    "text": "For quiet beaches, one guide points to the secluded shores of the islands north of Leonida (Hyde and Frampton among them) and to Vinewood Beach; it calls the Keys' beaches smaller. No guide read names a hidden cove in the Keys.",
+    "detail": "The same guide calls Vice Beach the busiest, with Ocean Beach close behind. None of the easter-egg lists read names a hidden beach.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "casual"
+    ],
+    "tags": [
+      "explore",
+      "place"
+    ],
+    "asks": [
+      "quiet beach with no people",
+      "secluded beach",
+      "best beach in the keys",
+      "private beach spot",
+      "beach without crowds",
+      "keys beach spots"
+    ],
+    "entities": [
+      "region:hyde-island",
+      "region:leonida-keys"
+    ],
+    "sources": [
+      {
+        "url": "https://techwiser.com/gta-6-beach-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "TechWiser, 23 Nov: Vinewood Beach less crowded and more private; the northern islands' secluded beaches; the Keys' smaller beaches and fishing spots."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.abandoned-party-house",
+    "text": "The abandoned party house near Jason's in Key Lento holds drugs, a card, a magazine and a watch, and a date on its car photos opens the garage keypad on a unique Coquette, says one guide.",
+    "detail": "The date is 092319; the car is a Spiderweb Invetero Coquette. The guide's other example, the Gun Nut's house, holds a unique sniper rifle with its owner at home, though it says what you find there seems to vary. Other abandoned places are held in their own notes: the research outpost in Gullet Marsh, Outlaw's Cabin near Moreau, the paper-mill ruins. No guide read shows an abandoned mall to enter.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "completionist"
+    ],
+    "tags": [
+      "explore",
+      "place"
+    ],
+    "asks": [
+      "abandoned house key lento",
+      "garage code party house",
+      "spiderweb coquette",
+      "abandoned buildings with loot",
+      "derelict buildings",
+      "abandoned mall"
+    ],
+    "entities": [
+      "region:key-lento"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-buildings-enter/",
+        "stance": "supports",
+        "access": "read",
+        "note": "GamesRadar+, 4 Dec: the party house by Jason's in Key Lento; what is inside; the 092319 date and the Spiderweb Invetero Coquette."
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.gliding-man-what-is-known",
+    "text": "The Gliding Man was unsolved on 2 December. Known: logbooks in Lummox watchtowers run from 8 to 16 June, ending with a fire at Moreau Tower at 3 AM, and the tower's radio makes noises at night from 10 PM.",
+    "detail": "Four towers: Stone Hills, west of Mount Kalaga's peak (a note at the top gives the shed code 6985); north of Kalaga Reservoir; the east side of Mount Kalaga; and the burnt Moreau tower near the MacAlister Gold Mine. The guide's writer got no keypad prompt at sheds by day, so go at night. The noises grow towards 3 AM. In a barn south-east of Mount Kalaga are a bike and a phone with footage of a man taken by aliens. Not shown by anyone: who the Gliding Man is, any reward, or a firm link to the UFO sightings, which the guide calls only a theory.",
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "mystery",
+      "open-question"
+    ],
+    "asks": [
+      "who is the gliding man",
+      "gliding man clues",
+      "moreau tower radio",
+      "watchtower logbooks",
+      "unsolved mystery in gta 6"
+    ],
+    "entities": [
+      "region:moreau",
+      "region:lummox-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-gliding-man-easter-egg-explained-all-clues-and-locations-so-far",
+        "stance": "supports",
+        "access": "read",
+        "note": "Gfinity, 1 Dec, updated 2 Dec: the four watchtowers, the logbook dates, the night radio; who or what the Gliding Man is, unknown."
+      }
+    ],
+    "first_seen": "2026-12-01",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,

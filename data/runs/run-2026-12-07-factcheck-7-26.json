@@ -1,0 +1,708 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-26",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 26 of fact-check 7",
+  "domains": [
+   "vehicles-travel"
+  ],
+  "note": "Source audit, wider pass, shard 26: 55 vehicles-travel notes (repairs, trackers, personal vehicles, ownership, garages, travel), every cited page read where it would open, one request per page; GTABase not requested; PlayNews refused (403); relayed threads checked against relay records 20 and 22."
+ },
+ "checks": [
+  {
+   "claim": "vehicles-travel.gas-station-pays-from-buckme",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Gfinity's repair guide (25 Nov): hold X/A at the station for the services list; it is paid through BuckMe and cash is not taken. Held as written."
+  },
+  {
+   "claim": "vehicles-travel.repair-cost-range",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Hedge restored. Gfinity (read): cosmetic fixes 'usually' a few hundred dollars; heavy engine damage, a barely running car, a few thousand at most. No exact prices."
+  },
+  {
+   "claim": "vehicles-travel.scooter-bros-delivery-repairs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Gfinity (read): the Scooter Bros app delivers registered cars, fetches from the impound and can fully repair vehicles; it does not say a delivered car arrives repaired and gives no price. Text attributed and hedged; the cheaper-than-a-respray detail was ours and is now marked unknown. Two asks promising a cheap fix removed."
+  },
+  {
+   "claim": "vehicles-travel.ultimate-only-mod-shops",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. PowerPyx's mod-shop list (read, 18 Nov) marks both shops Ultimate Edition exclusive; Gfinity (read) says both are Ultimate-only; Shacknews (read, 24 Jun, before release) lists both as open only with the Ultimate Edition, and the text followed its line. Reworded; facts held."
+  },
+  {
+   "claim": "vehicles-travel.underglow-and-livery-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Gfinity's mod-shop guide (read, 26 Nov): underglow is earned by competing in races, not by winning them; liveries from scanning unique vehicles such as the Ecto-1. Text corrected."
+  },
+  {
+   "claim": "vehicles-travel.hog-stars-garage-bikes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "gta-xtreme (read, 3 Dec): parked among the club's motorcycles; one of three key valuables with the Shortstraw and a small safe. GamingProMax (read): several motorcycles in the main workshop. GAMES.GG (read): bay beside the motorcycles. Tech4Gamers (read): the club rides choppers, the LCC Avarus first. No page calls the garage's bikes choppers. Text narrowed. GAMES.GG's page carries an 'agent' block addressed to AI tools; not acted on."
+  },
+  {
+   "claim": "vehicles-travel.robbery-car-value-devils-rope-gauntlet",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "gta-xtreme (read): about $21,890 to sell, reported, and $8,500 to register. GTA Boom (read, 3 Dec): $19,665 and $8,500, the contradicting side. The exact $21,890 rests on GTABase's vehicle page; GTABase was not requested (it refuses automated reads). Nothing read contradicts it beyond the recorded dispute. Held."
+  },
+  {
+   "claim": "vehicles-travel.advanced-tracker-reports-when-slow",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read): transmits only when moving slowly; driving fast prevents it; freeways help. VICE (read): the meter fills as you slow, a warning beep, police get your position when it fills, a freeway helps. Beebom (read): about five seconds of slow driving. SlashGear (read) agrees. GTABase was not requested (it refuses automated reads). Held."
+  },
+  {
+   "claim": "vehicles-travel.both-protagonists-have-personal-vehicles",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "SlashGear (read): both Jason and Lucia can have their own personal vehicles. The map's Personal section rests on GTABase; GTABase was not requested (it refuses automated reads); nothing read contradicts it. Held."
+  },
+  {
+   "claim": "vehicles-travel.clear-unowned-trunk",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase's car-stealing guide; GTABase was not requested (it refuses automated reads). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.engine-condition-states",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Both cited pages are GTABase; GTABase was not requested (it refuses automated reads). KeenGamer's car-damage guide (read 7 Dec, 21 Nov) gives the same four states on the D-pad Down engine icon, and is now linked. The hood check stays on GTABase alone. Held."
+  },
+  {
+   "claim": "vehicles-travel.personal-trunk-stores-gear",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. SlashGear (read): personal vehicles store weapons, clothes and valuables such as loot bags; the text followed its sentence. The outfit change rests on GTABase; GTABase was not requested (it refuses automated reads). Reworded; facts held."
+  },
+  {
+   "claim": "vehicles-travel.personal-vehicle-recoverable",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "SlashGear (read): call Joey at Coastal Auto Care to recover a personal vehicle you lose, damage or destroy. 'Never lost for good' and impound rest on GTABase's two pages; GTABase was not requested (it refuses automated reads); nothing read contradicts them. Held."
+  },
+  {
+   "claim": "vehicles-travel.sell-or-register-tracked-at-pns",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VICE (read, 26 Nov): at a Pay 'n' Spray, register to clear the tracker and keep the car, or sell it for cash. The Services menu rests on GTABase; GTABase was not requested (it refuses automated reads). Held."
+  },
+  {
+   "claim": "vehicles-travel.slim-jim-silent-entry",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "VGC's Moses walkthrough (read, 19 Nov): Moses gives Lucia the Slim Jim; it opens cars silently, but not keyless ones (mostly high-end supercars and hypercars). The keyless exception was missing. GTABase's 'can set off an alarm' is per its link note; GTABase was not requested (it refuses automated reads). No cited page links the Slim Jim to trackers, so the detail now says so, and one ask is removed."
+  },
+  {
+   "claim": "vehicles-travel.standard-tracker-blocks-mods",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read, 18 Nov): a standard tracker stops you modifying the car until it is registered. Advanced trackers and mod shops rest on GTABase's two pages; GTABase was not requested (it refuses automated reads); nothing read contradicts them. Held."
+  },
+  {
+   "claim": "vehicles-travel.standout-parts-lost-if-removed",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase (two pages); GTABase was not requested (it refuses automated reads). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.theft-inputs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "The inputs rest on GTABase; GTABase was not requested (it refuses automated reads). SlashGear (read): smashing a window can set off the alarm; hotwiring takes a couple of seconds. Nothing read contradicts the text. Held."
+  },
+  {
+   "claim": "vehicles-travel.trunk-loadout-personal",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase (two pages); GTABase was not requested (it refuses automated reads). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.unregistered-cars-are-lost",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "SlashGear (read): you lose an unowned vehicle you abandon or destroy, and valuables in its trunk with it. GTABase's two pages not requested. Held."
+  },
+  {
+   "claim": "vehicles-travel.electric-vehicles-charge",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase's fuel guide; GTABase was not requested (it refuses automated reads). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.fuel-hud-levels",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase's fuel guide; GTABase was not requested (it refuses automated reads). Nothing read contradicts it (SlashGear has Joey recovering personal vehicles). Held unread."
+  },
+  {
+   "claim": "vehicles-travel.push-empty-vehicle",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read, 23 Nov): walk into the car to push it upright, using stamina; hold Square/X to Shove harder; the old stick-flick no longer works. Pushing an empty car rests on GTABase's fuel guide; GTABase was not requested (it refuses automated reads). Held."
+  },
+  {
+   "claim": "vehicles-travel.garages-unlock-daily-driver",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VICE's garage guide (read, 24 Nov): Chapter 2's Daily Driver gives the free Port Gellhorn Station Garage and unlocks the real estate app. GTABase not requested. Held."
+  },
+  {
+   "claim": "vehicles-travel.max-vehicles-19",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "The 19 rests only on GTABase; GTABase was not requested (it refuses automated reads). VICE (read) gives 18, as the contradicting link records. Held as disputed."
+  },
+  {
+   "claim": "vehicles-travel.no-aircraft-ownership",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase (two pages); GTABase was not requested (it refuses automated reads). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.no-boat-ownership",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase (two pages); GTABase was not requested (it refuses automated reads). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.no-buying-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase; GTABase was not requested (it refuses automated reads). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.squalo-ultimate-ch4",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Wrong. PowerPyx's Ultimate Edition rewards (read, 18 Nov): the Shitzu Typhoon Squalo is docked at Washington Beach only during Chapter 4; the text said from Chapter 4 on and called it a fixed spawn. Corrected; chapter_to set to 4. GTABase not requested."
+  },
+  {
+   "claim": "vehicles-travel.repair-venues",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Cited pages differ on gas stations. Gfinity (read) lists a full repair among the services at the pump; GTABase's link note says minor. KeenGamer's damage guide (read, now linked) says a station restores part of the condition and will not fully fix a critical engine. Pay 'n' Sprays and mod shops repair fully on all. The text now gives both sides. GTABase not requested."
+  },
+  {
+   "claim": "vehicles-travel.specialist-shop-pro-builds",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Gfinity (read): the blue star marks the shop that specialises in the type you are driving, and visiting it unlocks Pro Builds (full kits, wheel kits). 'Only' and 'specialist parts' are on no page read; GTABase not requested. Text corrected; the GTABase detail stays."
+  },
+  {
+   "claim": "vehicles-travel.standouts-are-variants",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Dexerto's fastest-Standout list (read, 22 Nov; long page read in parts): lists the Black Widow Emerus among Standouts ranked by the log's Speed stat; it defines nothing. GTABase (not requested) gives unique parts by its link note. 'Rare', 'liveries' and 'better stats' were on no page; 'variants' is our reading of the names and is labelled. Three asks removed."
+  },
+  {
+   "claim": "vehicles-travel.daily-sale-limit",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase's selling guide; GTABase was not requested (it refuses automated reads). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.moses-accepts-standard-ch3",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase's selling guide; GTABase was not requested (it refuses automated reads). Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.selling-unlocks-ch2",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VICE (read): eligible advanced-tracker cars can be sold to Randy during his Wish List. Moses in Chapter 2 and Pay 'n' Sprays from Chapter 3 rest on GTABase; GTABase was not requested (it refuses automated reads). Shacknews's tracker page (read for another note) also ties Pay 'n' Spray registration to Chapter 3. Held."
+  },
+  {
+   "claim": "vehicles-travel.thrax-standout-no-flusher-route",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Rests only on GTABase's vehicle page, and the text attributes it; GTABase was not requested (it refuses automated reads). Held unread."
+  },
+  {
+   "claim": "vehicles-travel.robbery-car-value-royal-ruby-emerus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Rests only on GTABase's vehicle page; GTABase was not requested (it refuses automated reads). Held unread, as disputed."
+  },
+  {
+   "claim": "vehicles-travel.savings-rydeme-discount",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "GTA Boom's BuckMe guide (read in full, 19 Nov; was a snippet): $10,000 saved (BuckeDry) gives 20% off RydeMe journeys. KeenGamer's BuckMe guide (read, 30 Nov; now linked as contradicting): tiers come only from the story, and Silver, in Chapter 2, carries the RydeMe discount. Text attributes both. Status kept at lead (for the overseer)."
+  },
+  {
+   "claim": "vehicles-travel.eight-purchasable-garages-prices",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer (read, 2 Dec) and FandomWire (read, 24 Nov): full and Gold prices for all eight, $200,000 and $160,000, 20% off. VICE (read): the Gold figures, though it calls the $160,000 total full price. PowerPyx and GAMES.GG (read): Gold figures, not called discounted. Beebom (read): a $50,000 Atlantic Court and totals of $170,000 and $160,000. GTABase not requested. Held."
+  },
+  {
+   "claim": "vehicles-travel.little-boxes-trophy-all-garages",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VICE, KeenGamer and PowerPyx (read): buying all eight purchasable garages unlocks Little Boxes. Held."
+  },
+  {
+   "claim": "vehicles-travel.mcclane-garage-contents",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Wrong. PowerPyx (read): a car is parked there for Brian in Unwanted Attention; back in Chapter 2, Brian's 1922 pistol is inside. KeenGamer (read): Jason's '70 Ganado and the pistol; one passage says come back after the main story, another after Chapter 5. 'Brian's 1922' read as a car, and opening 'during Unwanted Attention' was on no page. Relay record 20 (M7) checked for the thread. Two asks removed."
+  },
+  {
+   "claim": "vehicles-travel.mcclane-garage-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "KeenGamer (read): east Hamlet, near McClane Ventilation Specialists by Big Shots; a narrow alley between warehouse buildings, shutter at its end. 'Behind' was on no page and the route followed its sentence. PowerPyx (read): open the door in the open world. LibertyCity (read): Hamlet. Its page carries a notice addressed to AI agents; not acted on. One ask removed."
+  },
+  {
+   "claim": "vehicles-travel.savings-garage-discount",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "GTA Boom (read in full, 19 Nov; was a snippet): BuckMe Gold at $100,000 saved, 20% off garage purchases. KeenGamer's garage guide and FandomWire (read) agree; KeenGamer's BuckMe guide (read) ties Gold to the story in Chapter 3, the recorded contradiction. Held; the GTA Boom link is now marked read."
+  },
+  {
+   "claim": "vehicles-travel.scuttlebutt-garage-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer (read): Key Lento, behind the kayak business on Sunbelt; Cal's fishing challenges, the last a cobia over 21 lb 1 oz; the Blazin' Phoenix from Joey at Coastal Auto Care. LibertyCity (read): Key Lento. Relay records 20 (M10) and 22 (HF9) checked for the threads. Held."
+  },
+  {
+   "claim": "vehicles-travel.southside-storage-1010-cheetah",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VICE, KeenGamer and PowerPyx (read): all five 1010 Murals open Southside Storage, with a unique 1010 Cheetah inside. Held."
+  },
+  {
+   "claim": "vehicles-travel.story-garages-free",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "VICE, PowerPyx and KeenGamer (read) give the four garages, slots and missions as written; text held. The advice in the detail not to buy early was ours and is now labelled."
+  },
+  {
+   "claim": "vehicles-travel.car-wont-go-engine-icon",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "KeenGamer's damage guide (read): D-pad Down shows the engine icon; yellow moderate, red critical, grey destroyed; tyres and axles can be damaged on a green icon; fire comes from driving on without repair; gas stations fix part. GAMES.GG's bugs list (read): story tools, and the phone's scanning app shows whether you can take a car yet, not what it needs; it does not name WAiNK. Detail corrected. GAMES.GG's page carries an 'agent' block; not acted on."
+  },
+  {
+   "claim": "vehicles-travel.cross-map-travel-times",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PC Gamer (read in the built-in browser; WebFetch gave no article text): the Mammoth Dodo seaplane from the southern tip to the northern tip in about 4 min 18 s. KamiLabs (read, 21 Nov): Kotaku's runs of 18 Nov, a mid-range sedan flat out 10 min 53 s, a prop plane 5 min 51 s, on foot 3 h 21 min; no Vice City to Port Gellhorn time. Held."
+  },
+  {
+   "claim": "vehicles-travel.skip-time-passes",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Too close. Player.One (read, 25 Nov): skipping a taxi or RydeMe ride saves real playing time while the game clock keeps moving; the text followed its sentence. Reworded, and narrowed to taxi and RydeMe trips."
+  },
+  {
+   "claim": "vehicles-travel.jet-ski-trailer-launch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "lead",
+   "note": "PlayNews refused (403), as before; it stays a lead on its search summary. Held unread."
+  },
+  {
+   "claim": "vehicles-travel.diablo-roofing-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "PowerPyx (read): the reward for scanning all Ahol street art, one slot, no area. LibertyCity (read): Salton. FinalBoss and NiaDB (read): 112 pieces, no reward. Relay record 20 (M9): one first-hand player got the garage and a customised Blista. The text credited Salton to PowerPyx; the detail now carries the relayed report. NiaDB's page asks AI tools to credit it; noted only."
+  },
+  {
+   "claim": "vehicles-travel.max-vehicles-26",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "PowerPyx (read): a maximum of 26, 24 from garages and 2 personal vehicles; McClane's slots not given. 'Kept outside' is on no cited page and is cut. Relay record 20 (M6) checked: one player's estimate of 27. Detail held."
+  },
+  {
+   "claim": "vehicles-travel.mod-shop-counter",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx's mod-shop list (read): Map > Vehicles > Mod Shops, a counter of shops discovered; orange car icons marked once you unfog the map. Held."
+  },
+  {
+   "claim": "vehicles-travel.class-aircraft",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx's aircraft list (read, 25 Nov): 16, the menu path and the order hold; scan with WAiNK or drive once. Its vehicles hub (read): most helicopters on Vice City rooftops marked H, planes at airstrips and the airport. 'Helipads' for all helicopters is corrected in the detail. Dexerto's index (read in part) has 11 aircraft pages."
+  },
+  {
+   "claim": "vehicles-travel.class-military-vehicles",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 25 Nov): 8, the menu path, six named and two unknown, scan or drive. Dexerto's index (read in part): 8 military pages, including the Ridgway and Valkyrie. PowerPyx's hub (read): Mile Zero Air Station, or a high wanted level. Held."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://beebom.com/gta-6-garage-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-vehicle-trackers/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/gta-6-safehouses-and-garages-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-ahol-street-art-murals",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-final-chapter-mc-garage-location-and-loot/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-all-garage-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-bugs-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamingpromax.com/gta-6-shortstraw-shotgun-devils-rope-gauntlet/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.tech4gamers.com/gta-6/factions/final-chapter-mc/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/flip-cars-gta-6-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kami-labs.fr/en/grand-theft-auto-6/taille-carte-gta-6-a-pied-en-voiture/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://libertycity.net/map/gta6/garages/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/collectibles/street-art",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/fastest-standout-vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-how-to-repair-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-mod-shops-guide-all-locations-upgrades-and-specialties",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gta-xtreme.com/en/gta-6-devils-rope-gauntlet-location",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-car-stealing-guide-how-to-steal-sell-keep-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-fuel-system-explained-how-vehicle-refuelling-works",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/can-you-buy-cars-in-gta-6-how-to-acquire-vehicles",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-mod-shops-repairs-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-sell-cars-and-other-vehicles-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-store-weapons-in-your-vehicle-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/andrew-nodes-thrax",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/devils-rope-gauntlet",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/vehicles/royal-ruby-emerus",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-buckme-guide-how-the-family-savings-milestones-work-2990",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-hog-stars-garage-robbery-1f9d",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-vi-car-damage-explained-and-how-to-fix-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-how-long-to-fly-across-map/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.player.one/gta-6-fast-travel-guide-how-skip-paradise-taxi-rydeme-rides-100-plus-cheaper-bus-train-option-164632",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.playnews.gg/en/guides/jet-ski-at-jason-s-house-in-gta-6-how-to-launch-it-and-use-it",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-aircraft/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-military-vehicles/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-mod-shops-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7bgzh/unknown_garages/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9u0yg/ahol_street_art/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ydw08c/cobia_not_biting/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/grandtheftauto/comments/1y7euna/is_there_a_way_to_get_more_car_storage/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/149779/what-are-the-grand-theft-auto-6-exclusive-single-player-shops",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151427/disable-vehicle-trackers-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.slashgear.com/2323394/how-to-register-car-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-advanced-tracker-removal/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-moses-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

@@ -1376,3 +1376,103 @@ all of them get the pass.
   read single pages to check a citation, do not crawl and do not train.
   GameWith is cited once; no further automated reads of it until the owner
   rules.
+
+## D-050 · 2026-12-07 · Every web-sourced note is re-read against its pages
+
+**The finding that forced it.** A random 60 of the older notes, each read
+against every page it cites: half held as written, 28% said more than their
+pages in the text, 13% in the detail only, 5% were wrong. So 47% say more
+than their sources (95% interval 35 to 59%). The fault is not confined to
+the notes written fastest.
+
+Options: (a) correct notes as readers or judges trip on them; (b) audit
+only the notes readers land on most; (c) audit all 3,244 web-sourced notes
+not yet read this way, in 60 shards of about 55, most-visited first.
+Chosen: (c). The Almanac's one promise is that a note says what its sources
+support and no more; a product that keeps it for a third of its notes does
+not keep it. Cost: about 320,000 tokens and 25 minutes a shard, roughly 20
+million tokens in all, the largest spend of the project. The owner can cap
+it; until then it runs in waves of at most eight editors.
+
+Results so far, of 55 notes each (held as written / wrong): shard 17
+27 / 0; 21 25 / 1; 13 41 / 1; 09 33 / 1; 29 23 / 1; 05 37 / 4; 01 13 / 6
+(22 more followed one guide's sentence too closely); 25 33 / 0.
+
+**Rules the pass settled.**
+
+- An editor's correction is written against the text as it stood when read.
+  If another patch changed the same field since, the field is held back and
+  reconciled by hand, never overwritten. (Twenty fields on thirteen notes
+  collided in the first three shards; one reconcile patch merged them.)
+- When an editor removes an ask because the corrected text no longer
+  answers it, the ask stays removed. The apply step used to merge asks back
+  in; it restored about twenty-four. Fixed in the step; the restored asks
+  are removed by a listed map.
+- A status change and the check that records it land in one build.
+- Two pages reprinting the publisher's own patch notes are one source, but
+  the text they reprint is the publisher's: the status stands, and the
+  publisher's page is linked when it can be read.
+- Sites that refuse automated reads (GTABase, AlcastHQ, Dot Esports) are
+  recorded as blocked and not retried. A clause resting only on such a page
+  stays if nothing read contradicts it, and the check says it was not read.
+  This leaves a known unread layer; it is listed for a by-hand pass.
+- Pages that carry text addressed to automated tools are not acted on and
+  are listed (GAMES.GG, LibertyCity, NiaDB, Game Informer, Shacknews).
+  GameWith asks tools not to collect it and is not read. Whether GAMES.GG
+  is treated the same is the owner's ruling; until then one page is read
+  once, as a reader would.
+- Before a researcher says "final", every new or reworded note is re-read
+  clause by clause against its pages, by a second agent where possible.
+- Researchers and editors do not run the question bank on scratch copies.
+
+**Spellings and names.** Every page spells the launcher "Hauners"; the
+entry and two keys said "Haunser". Renamed with redirects.
+
+**The published site.** Today's leak hunt, run against the published code,
+finds held names in corrections links (73 findings), source addresses (64),
+note links (13), checklist ticks (9), page text (26) and one mission name
+shown before play (2). All are fixed in the working tree. Publishing the
+spoiler fixes ahead of the rest is the owner's ruling (D-045 holds the
+push until the targets hold twice); asked, not yet answered.
+
+**One-word held names in keys and addresses.** Approved as measured work:
+keys renamed with redirects; a source whose address spells a held name has
+its address hidden until the name is in reach.
+
+**A second blind pre-batch** (240 questions, written before reading data)
+is frozen and waits for a committed tree. With it the search engineer has
+four development sets.
+
+## D-051 · 2026-12-07 · The re-ranker is decided by a set nobody has run
+
+The search engineer's trained re-ranker over the first twenty results (A)
+gained on every held-out set, main phrasing: batch 1 +1.3 points, batch 2
++3.9, the first pre-batch +4.7; variants and "answer first" rose on all
+three; nothing shown ahead. With word vectors trained on our own asks as
+one more feature (B): +0.8, +3.0, +4.3, better on variants. The vectors
+used alone are worse everywhere. Synthetic questions made from asks hurt at
+every weight and stay out. An honest-empty output added false empties and
+stays out.
+
+The bar in D-049 was three points on every set. A misses it on batch 1,
+where only 19 misses sit inside the first twenty at all.
+
+Options: (a) ship A, since no set fell; (b) hold the bar and ship nothing;
+(c) let a clean test decide. The engineer chose configurations by their
+held-out folds, which flatters the winners, so (a) trusts a flattered
+number and (b) throws away a real gain on an argument about one set.
+Chosen: (c). The second blind pre-batch has never been run. Both models are
+retrained without features that describe how a note was authored (the
+largest weight in A was the number of asks a note has, which would drift as
+asks are added), frozen with their hashes recorded before the pre-batch is
+run or labelled, and scored on it once, strict. A model ships if it gains
+three points on the main phrasing, variants do not fall, nothing is shown
+ahead and nothing more is wrongly withheld. If both pass, the higher main
+wins; within a point, the one without vectors wins. If neither passes,
+nothing ships.
+
+Even the best fold figure is 80%, not 95%. The engineer also measures the
+ceiling: where the right note sits for every miss (ranks 4–20, 21–50,
+51–200, beyond, nowhere), with and without the vectors proposing
+candidates. That table decides whether the next lever is ranking over a
+wider list or the notes and asks themselves.

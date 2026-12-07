@@ -1,0 +1,769 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-19",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 19 of fact-check 7",
+  "domains": [
+   "settings-controls",
+   "story-structure"
+  ],
+  "note": "Source audit, wider pass, shard 19: 55 notes (console and accessibility settings, photo mode, mission menus, story deaths and choices, chapter missables in Chapters 1 to 4), every cited page re-read once; relayed threads against relay records 24 and 27. GTABase and AlcastHQ not requested."
+ },
+ "checks": [
+  {
+   "claim": "settings-controls.assists-do-not-block-trophies",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Kotaku (read): accessibility options do not disable trophies or achievements or stop saving, unlike cheats. Push Square tips (read): the two toggles do not alter the story or disable Trophies. GGRecon (read) repeats Push Square's testing, so it is not a second source."
+  },
+  {
+   "claim": "settings-controls.reduced-vehicle-damage-effect",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Kotaku (read): less damage in collisions and shootouts. Push Square (read): less damage in crashes or combat. VGC easy mode (read): still possible to disable after several high-speed crashes."
+  },
+  {
+   "claim": "settings-controls.ps5-pro-extras",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Rockstar Newswire pre-load post (read in a browser tab of my own; the fetch tool got only the title): PSSR and ray-traced shadows only on PS5 Pro, 30fps target for current consoles. Wccftech (read) reports the same announcement and says PSSR had leaked by datamining. The two are one announcement; the tier 1 page carries the note."
+  },
+  {
+   "claim": "settings-controls.thirty-fps-all-consoles",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised (text and detail). Rockstar's post (read in a browser tab) gives a 30fps target for current consoles and names no modes. Wccftech (read) says Rockstar confirmed 30fps on all consoles including PS5 Pro and no Performance mode: now attributed to Wccftech. The VGC Digital Foundry page (read) has no CPU reasoning or view on 60fps, so that detail line is cut."
+  },
+  {
+   "claim": "settings-controls.photo-studio-access",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. TechRadar (read): pause, then Square on PS5 or X on Xbox. Beebom photo mode (read): pause menu, available from when you take control of Lucia in the prologue."
+  },
+  {
+   "claim": "settings-controls.photo-studio-tools",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. TechRadar (read): aspect ratio, depth of field, exposure, grain, 17 filters, vignette; poses and expressions not adjustable, citing IGN. Beebom (read): up to five light sources; no time or weather change; some options unavailable in cutscenes."
+  },
+  {
+   "claim": "settings-controls.series-s-720p",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. VGC (read), reporting Oliver Mackenzie of Digital Foundry: 720p internal on Series S, combat holding in the mid-20s, about 20fps at worst in the heaviest encounters."
+  },
+  {
+   "claim": "settings-controls.series-x-1440p",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. VGC (read): a fairly fixed 1440p on Series X, 30fps held through typical play with dips in busy scenes."
+  },
+  {
+   "claim": "story-structure.story-list-role-line",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Revised. AllThingsHow (read): four headings (Optional, Jason Only, Lucia Only, Requires Partner); role lines J Jason only, L Lucia only, J+L Requires partner; headings can change and some role lines disagree with the invite prompt. The text had three headings. GAMES.GG (read): icon colours only, no letters. GAMES.GG carries an instruction block for AI agents; not acted on."
+  },
+  {
+   "claim": "story-structure.fates-by-choice-early",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised (detail). Beebom deaths page (read): Arnold, Halifax choice-dependent; Nicole survives only with all ten stacks and no alarm. Mythras (read): same three; PowerPyx calls Nicole's death fixed; Kyle dies if you side with the police, not an agent. Relay record 27 MG12 (J8, J14) holds."
+  },
+  {
+   "claim": "story-structure.fates-by-choice-late",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised. Beebom (read): Felipe, Omar and Mendez fates are choices; the leads' endings depend on relationship, the Criminal and Professional profiles and closing choices, not on the last mission's choices alone. Mythras (not cited here) agrees on Felipe and Omar."
+  },
+  {
+   "claim": "story-structure.fates-fixed-ch1",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom (read): Donnie, Swamped, killed before Jason and Brian arrive. Mythras (read): found dead at a pig pen, Swamped (1)."
+  },
+  {
+   "claim": "story-structure.fates-fixed-ch2",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised (detail). Beebom (read): Dr. Bill, Slam Dunk, airstrip ambush. Mythras (read): shot at the meeting, Slam Dunk (2). Mythras has Kyle die only if you side with the police, and Kirk's death in all endings as PowerPyx's account."
+  },
+  {
+   "claim": "story-structure.fates-fixed-ch3",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised. Beebom (read): Viper, Monty, Yago scripted. Mythras (read): Charles in Here, Kitty Kitty (3); Billy's last job Hometown Heroes with no chapter, Ricky and one other dying, names disputed between guides; Monty's lowering cost credited to Game8 and Game Rant (perfect heist) and PowerPyx (Professional bonus). Chapter 3 for Billy's job comes from the Almanac's mission entry."
+  },
+  {
+   "claim": "story-structure.fates-fixed-ch4",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom (read): Gustavo in Child's Play (executor varies), Nate, Karim and Kordell in VCIA Takedown, Raul in Sunset. Mythras (read): the same, Kordell inside 'Kordell's crew'."
+  },
+  {
+   "claim": "story-structure.fates-fixed-ch5",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom (read): Vinny and Liz in Operation Savage Glory; Giorgio Gallo and Dardan in The End of the Road, last in the Almanac's mission order. Mythras leaves Chapter 5 out on purpose (read)."
+  },
+  {
+   "claim": "story-structure.story-choices-list",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised. Beebom (read) and Mythras (read) list kill-or-spare choices: Arnold, Halifax, Felipe, Omar, Mendez (Beebom), Kyle (Mythras). Neither page has Pure or Cut in Dealer's Choice or Mattia's request in VC Baby; those now point to their own notes. 'Split up' and 'only mark the Criminal Profile' were on no page."
+  },
+  {
+   "claim": "story-structure.mission-area-limits",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised. Nerds Chalk (read): Don Gone's leave-the-area objective after the car is lit; the guide ends at a RydeMe pickup and does not say the mission ends once clear. GAMES.GG mission design (read): missions may ask you to escape an area without saying how. Beebom (read): Quit Mission returns you to free roam."
+  },
+  {
+   "claim": "story-structure.mission-fail-cost",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom (read): fail screen offers Retry Checkpoint, Skip Checkpoint, Restart Mission; no cost named. GAMES.GG (read): Retry Checkpoint after Mission Failed; no cost. Relay record 27 MG2 (J1, J2) matches the detail."
+  },
+  {
+   "claim": "story-structure.mission-pause-options",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom (read): mission panel on the right of the pause menu; Retry Checkpoint restores the section's objectives and dialogue; Restart Mission goes back to the first section; Quit Mission returns to free roam."
+  },
+  {
+   "claim": "story-structure.mission-target-missing-steps",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised (detail). The Droid Guy (read): retry checkpoint, replay slowly following markers, restart the mission, update and reload; then an Xbox power cycle or PS5 cache clear, then Rockstar Support with mission, platform and point. No separate full-relaunch step. Beebom (read) and Shacknews (read: 30 Nov notes fix mission blips removed and story missions not available) hold."
+  },
+  {
+   "claim": "story-structure.quit-game-mid-mission",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom (read): closing the game mid-mission puts you back in the open world with the mission ready to start from the beginning."
+  },
+  {
+   "claim": "story-structure.skip-checkpoint-after-fail",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom (read): Skip Checkpoint only on the fail screen; may need to fail again; whole missions cannot be skipped. Relay record 24 SV9 (S24, S25) holds; the ChatGPT chat link is that record."
+  },
+  {
+   "claim": "story-structure.ch1-donnie-fence-after-swamped",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom Chapter 1 (read): Donnie's trailer stops being a fence after Swamped and pays better than Brian's early on."
+  },
+  {
+   "claim": "story-structure.ch1-meditation-trophy-lockout",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. Beebom Chapter 1 (read): skipping it can 'potentially' lock you out of the trophy; the disputed status carries the hedge. No balcony spot on the page; the detail's settle-by is ours."
+  },
+  {
+   "claim": "story-structure.ch1-unseen-pickup-jacket",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised. Beebom Chapter 1 (read): reaching Andy unseen unlocks her jacket for Lucia; listed among items to get before Chapter 2, without saying so of the jacket outright. VGC (read): call Andy and stealth to her car for a unique jacket; nothing on getting it later. The missable clause is now Beebom's."
+  },
+  {
+   "claim": "story-structure.ch2-checking-out-shotgun",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. VGC (read): pick up the shotgun on the bed before leaving. Beebom Chapter 2 (read): the Gutterball Moreland 850 on the bed in the mission."
+  },
+  {
+   "claim": "story-structure.ch2-delights-pool-game",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom Chapter 2 (read): pool at Delights after Afternoon Delight unlocks a small side mission, unavailable after the move to Vice City."
+  },
+  {
+   "claim": "story-structure.ch2-kyle-questline-risk",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held. Beebom (read): a death or crash 'can potentially' cause problems and may stop the trophy; stealing the plane back can 'sometimes' bring the next text. Push Square (read): the questline continues whether or not you crash the plane; says nothing of a death."
+  },
+  {
+   "claim": "story-structure.ch2-motel-collectibles",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom Chapter 2 (read): three cards and two magazines lost on leaving the motel, some with copies elsewhere; 30 of 34 reading items needed; they do not block 100%."
+  },
+  {
+   "claim": "story-structure.ch2-return-port-gellhorn",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom Chapter 2 (read): you can return to Port Gellhorn and Kelly County later, not to the motel room."
+  },
+  {
+   "claim": "story-structure.ch2-transition-motel",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. VGC Checking Out (read): permanently removes the motel as home. Beebom (read): bed, wardrobe, save point and interior lost. VGC houses (read): you leave it in Checking Out. GameLeap (read): the Chapter 2 safehouse."
+  },
+  {
+   "claim": "story-structure.ch2-wyman-dominator",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised (detail). Beebom Chapter 2 (read): Wyman's car-park request cannot be triggered after leaving the motel. The Ultimate Edition clause rested on no cited page; PowerPyx's full walkthrough (read) lists Find Cars for Wyman as an Ultimate Edition exclusive and is added as a mention."
+  },
+  {
+   "claim": "story-structure.ch3-dubious-provenance-followups",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Beebom Chapter 3 (read): the optional call and Parts 2 and 3 before Chapter 3 ends. VGC (read): follow-up objectives disappear when Chapter 3 ends. PowerPyx (read): the call-back goes away at the end of Chapter 3."
+  },
+  {
+   "claim": "story-structure.ch3-gil-kalinga",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Beebom Chapter 3 (read): the pistol and $1,500 are inside the practice safe; leaving before opening it misses the weapon (the cash is in the same safe). PowerPyx and VGC (read): reward for completing the practice. Dexerto (read: reward for opening the practice safe) and Screen Rant (read) mention it. AlcastHQ not requested (403 for every editor)."
+  },
+  {
+   "claim": "story-structure.ch3-little-cuba-last-yago-job-start",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised. PowerPyx Brother to Brother (read): Jason only; back door of El Rincon Notorio, Little Cuba; Yago's message comes a while after the race and can take a few in-game days. The text put the delay after the message. KeenGamer and Beebom (read): winning the race opens it. FinalBoss (read): follow the later message; Jason throughout."
+  },
+  {
+   "claim": "story-structure.ch3-no-explicit-ponr",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised. Beebom Chapter 3 (read): no exact point of no return, the heist acts like the finale and locks 'many' missables; the text said the chapter's missables and followed Beebom's sentence. KeenGamer Chapter 3 (read, now linked) calls the heist the point of no return. PowerPyx (read): no warning, no missables listed. GTABase not requested."
+  },
+  {
+   "claim": "story-structure.ch3-salton-freeway-race-prize",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx race (read): varying amount by placement, $3,800 for first. GAMES.GG race (read): $3,800 first, less for lower places, amounts not listed. KeenGamer and Beebom (read): $3,800 for a win. GTABase not requested."
+  },
+  {
+   "claim": "story-structure.ch3-salton-race-expiry-blocks-next-part",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Held (disputed). KeenGamer Chapter 3 (read): if the timer runs out the race and Brother to Brother go. Beebom (read): missing it can stop the strand being finished. KeenGamer side missions (read): all four Yago missions needed for Strangers & Freaks."
+  },
+  {
+   "claim": "story-structure.ch3-y-hotel-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom Chapter 3 (read): access lost once you move in at the Y Hotel in Chapter 4; the page's checklist and section differ on the deadline, as the link note says."
+  },
+  {
+   "claim": "story-structure.ch4-old-apartment-closed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised (link note). Beebom (read): access lost after the chapter; laptop garage, car and two magazines. KeenGamer (read): stops being the safehouse when Ocean Beach starts, not when the chapter ends; Hang Out; laptop code and magazines lost; Growler and garage kept once unlocked. Screen Rant (read): magazines before losing access; garage cannot be opened after Chapter 3. Text held."
+  },
+  {
+   "claim": "story-structure.ch4-company-cars-dealer",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised (detail). PowerPyx Rob (read): six cars, one each, Key Cloner lets you steal any supercar there. PowerPyx walkthrough (read): one car each; gives no count. VGC (read) and Beebom (read): five."
+  },
+  {
+   "claim": "story-structure.ch4-francisco-lmg",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised (link note). Beebom Chapter 4 (read): Francisco's LMG 6, missed if you board the van without it. PowerPyx (read): on the ground in the Defend Andrea step; no tarmac named. Screen Rant (read): picked up from the ground in the heist. AlcastHQ not requested. Text held."
+  },
+  {
+   "claim": "story-structure.ch4-free-call-shayna-expires",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Beebom (read): after Lawyer Up, timed, expires permanently. VGC Chapter 4 list (read): listed as missable in the pre-Sunset checklist. PowerPyx full walkthrough (read): Chapter 4, Lucia only, time-sensitive, missable. VGC Free Call (read): cannot be triggered again once expired. GTABase not requested."
+  },
+  {
+   "claim": "story-structure.ch4-free-cars-status-auto",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Beebom (read): start of Chapter 4, Status Auto Imports, one car each from five, both to the garage. VGC (read): Company Cars, five cars, both kept. PowerPyx (read): Company Cars, Chapter 4, one each."
+  },
+  {
+   "claim": "story-structure.ch4-m03-choice",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. VGC (read) lists the five exactly as the text, Kamacho spelling included; one per character; both kept. Beebom (read): five, both to the garage. PowerPyx (read): you own both, can upgrade or sell."
+  },
+  {
+   "claim": "story-structure.ch4-m07-gift",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. PowerPyx (read): a few in-game days after Photo/Shoot; alley behind the Pay'n'Spray in La Perle; KD's SFB 1000 race bike; keep or sell. Beebom (read): Nagasaki SFB 1000 behind the body shop in La Perle."
+  },
+  {
+   "claim": "story-structure.ch4-m24-lmg",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised. PowerPyx (read): on the ground as Jason in the Defend Andrea step while Andrea loads bags; no tarmac. Beebom (read): by the crashed truck while Andrea loads bags; lost if you board the van. One ask removed."
+  },
+  {
+   "claim": "story-structure.ch4-pilot-pete-deadline",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom Chapter 4 (read): deadline before Chapter 4 ends; during Passing the Torch, the KZ-59 and a safe (code given) in the hangar's back room."
+  },
+  {
+   "claim": "story-structure.ch4-randy-last-cars-deadline",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Revised. Beebom Chapter 4 (read): the Mamba GTC and Thrax join Randy's list in Chapter 4 with a deadline of the chapter's end; the page does not tie them to the front-desk note, which it gives as where free roam stops."
+  },
+  {
+   "claim": "story-structure.ch4-s1-choice",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised. VGC (read): talk down or shoot; gang talked down leaves about $1,200 in drugs, fighting gives about $5,000; about $1,500 of cash and jewellery to search while the two argue, not 'first'. Beebom (read): about $1,200, or $5,000 to $6,500 fighting."
+  },
+  {
+   "claim": "story-structure.ch4-s1-start",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Revised. VGC (read): after Lawyer Up, a message when Lucia drives through or near Hamlet; go to the prison as soon as it appears; cannot be retriggered. Beebom (read): the same trigger. Neither puts the prison in Hamlet. One ask removed."
+  },
+  {
+   "claim": "story-structure.ch4-side-mission-choice",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Beebom Chapter 4 (read): kill Felipe for $20,000 or spare him for his Impaler; do it before Power Play. Game Rant (read): Bad Driver before Power Play."
+  },
+  {
+   "claim": "story-structure.ch4-transition-checking",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Held. Beebom Chapter 4 (read) gives both timings (front-desk note, entering Chapter 5), advises moving money into Family Savings and carrying cash."
+  },
+  {
+   "claim": "story-structure.ch4-y-hotel-note-trigger",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Held. Beebom (read): the front-desk note starts Sunset and ends free roam; stock up and save first. PowerPyx Sunset (read): a message at the front desk, not Santino's desk; no open world until most Chapter 5 missions are done. Game Rant (read): locked into the story until Chapter 5."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://allthings.how/?p=379285",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/all-gta-6-character-deaths/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-cancel-or-restart-mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-1-missable-items-activities/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-2-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-3-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-photo-mode/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b1598a1-308c-83ec-91c2-2ab80be671a3",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-yago-questline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamertagmythras.com/blog/gta-6/gta-6-who-can-you-save",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-find-missions/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-race-against-yago-mission-freeway-run-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/news/gta-6-adopts-open-ended-mission-design-to-reduce-failures/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://nerdschalk.com/leave-area-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-chapter-3-missable-items-quests-weapons/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://thedroidguy.com/gta-6-mission-stuck-wont-progress-1293008",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://wccftech.com/rockstar-grand-theft-auto-vi-30-fps-ps5-pro-no-performance-mode/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/gils-kalinga-50/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-safehouses-properties",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ggrecon.com/articles/gta-6-easy-mode-accessibility-options/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/race-against-yago",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/missions/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-brother-to-brother-back-up-yago-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-rob-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-check-out-mckittrick-farm-kyle-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y1ui6r/died_during_final_kyle_mission_in_gta_6_and_now/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yd0hem/so_did_you_get_the_perfect_run/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ybriqj/i_finally_got_the_perfect_heist_on_my_second/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ydnvqv/rockstar_cooked_with_the_accessibility_settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ye20xy/trying_to_go_for_0_kill_stat_is_impossible/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/YouTubeGamerGuides/comments/1y2d3ex/hidden_charges_mission_walkthrough_gta_6_grand/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.techradar.com/gaming/gta-6-players-hail-the-games-photo-mode-as-a-cinematography-simulator-pro-lighting-tools-help-capture-its-graphically-beautiful-world",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-4-mission-list-every-mission-in-order-point-of-no-return/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-checking-out-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-dubious-provenance-walkthrough-should-you-trust-halifax/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-home-sweet-home-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-safe-word-mission-walkthrough-how-to-steal-the-practice-safe/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-this-is-a-free-call-from-walkthrough-how-to-pick-up-shayna/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/news/gta-6-xbox-series-s-performance-analysis-admires-the-effort-but-says-significant-frame-drops-are-a-problem/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

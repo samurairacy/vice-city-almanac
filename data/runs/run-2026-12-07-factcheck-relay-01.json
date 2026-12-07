@@ -1,0 +1,1068 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-relay-01",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "arsenal",
+   "community"
+  ],
+  "note": "Editor's relay pass, shard 01 of 5: notes whose only evidence is relayed Reddit threads (keys in docs/qa/scratch/factcheck7/other-populations.json, 'relay'), each checked against its relay record under docs/research/chatgpt/, without web reads. Retrievals list the relayed thread URLs these notes cite, as reached through the records."
+ },
+ "checks": [
+  {
+   "claim": "arsenal.seated-weapon-change",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "The note's only source is the 5 Dec ChatGPT tip report (seed-leads.md, line 54), which names no thread; the same tip appears once in 02-hidden-features #32, from the r/PS5 tips post, as a single report with untested limits. Text now attributes the tip instead of stating it as fact; status stays lead."
+  },
+  {
+   "claim": "arsenal.targeting-lock-on",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "lead",
+   "note": "Searched all 32 relay records for lock-on, targeting, aim assist and aim settings: none carries this tip (24-systems-saves SV6 and SV11 cover aim feel and presets, not targeting mode); only the 5 Dec ChatGPT report lists Lock-On in a settings list, with no claim about ease. Text now attributes the pick and drops the unsupported 'easiest gunfights'; status stays lead."
+  },
+  {
+   "claim": "arsenal.unique-variant-count-122",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "disputed",
+   "note": "No relay record mentions a GTABase count of 122 (grep of all 32 records for 122 and the map's unique-weapon layer found nothing); docs/qa/coverage-map.md says the 122 pins were read in Chrome. Text unchanged; the link note's 'relayed' wording and the source's access value look wrong and are for the overseer to settle; status stays disputed."
+  },
+  {
+   "claim": "community.fast-walk-default-speed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #1 (S05, r/GTAVI, 22 Nov, about 161: several commenters praised the responsiveness and asked why it is not the default) and 01-thread-index #21 (1y0erdy, 19 Nov, 1,403: players split over stick-click versus button sprinting). Text loses 'far more' and gains attribution; detail drops 'widely' and 'broadly agreed' and describes the second thread as the record does."
+  },
+  {
+   "claim": "community.double-tap-exit-engine-running",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #2 (S02 comment about 1,301, repeatedly corroborated), 01-thread-index #6 and 28-coverage CV1 (r/PS5 tips post gives the same double-tap). Text and detail hold; one link note corrected because the relay cites the 'Tips on car turning off' thread only for opening a door for the partner (#25)."
+  },
+  {
+   "claim": "community.map-dark-blue-enterable",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #3 (S01: first seen in the Keys, another commenter confirmed the colouring elsewhere) and 28-coverage CV8 (r/PS5 tips post makes the same claim, testing not described). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.vehicle-menu-dpad-left-stick-up",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #4 (S01 and S11: commenters found windows, hazards and engine toggles on their own in the radio menu) and 01-thread-index #22 (S06, a driving-controls compilation). Detail drops 'widely confirmed across compilations', since the relay warns the compilations copy one another; text holds."
+  },
+  {
+   "claim": "community.double-tap-dpad-left-radio",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #5 (S01 and S05; commenters thanked posters for the shortcut). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.cinematic-auto-drive",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #6 (S02: commenters confirmed cars and boats in peaceful free roam), the cheat sheet (waypoint, cinematic mode, hold Circle) and 01-thread-index #6 (replies say conditions must suit). Detail drops '(no active chase)', which no record gives; text holds."
+  },
+  {
+   "claim": "community.auto-drive-stops-when-waypoint-removed",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #39 (S01, single report, not independently established). Text keeps its hedge and the detail says single report; nothing changed."
+  },
+  {
+   "claim": "community.siren-tone-controls",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #12 (S01, comment-confirmed; commenters added a double-press variant). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.duo-gym-trains-both",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #13 (r/PS5 tips post; commenters praised the time saving and said meditation must be done separately). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.unarmed-first-person-inspect",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #14 (S01 and S04: unarmed L2 plus R3, trigger zoom, an inspection mode only). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.first-person-camera-workaround",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 01-thread-index #15 (r/GTA, 19 Nov, 12,866: camera-settings workaround; animation faults near water; official mode speculative). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.dpad-left-swap-shoulder",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #15 (S01 and S05; Left is the consistently given input). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.triangle-while-aiming-swaps-weapon",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #16 (S01 and S12; said to be in the Help menu). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.dpad-left-switch-carry-hand",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #18 (S03 and S04; needs the other hand free). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.lean-on-railings",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #19 (S02 and S03; reports differ on click or hold of L3). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.middle-finger-focus-r1",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #21 (S04 and S11; a vehicle variant also reported). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.hold-dpad-up-interact-from-car",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #22 (S01 and S11; like on-foot interaction). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.r3-road-rage",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #23 (S01 and S11: tap R3 for road-rage lines; holding it to look behind is hedged as a report). Text now attributes both parts and keeps the hedge on the hold."
+  },
+  {
+   "claim": "community.push-beached-jet-ski",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #24 (S01: hold L1, in the compilation and its expanded guide, little independent confirmation). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.vehicle-door-bash-kick",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #26 (S03 and S11: tap Square for a door swing or bike kick). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.ps5-trigger-speed-limiter",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #27 (r/PS5 tips post, 25 Nov, single report, little comment confirmation). The detail carries the attribution and limits; nothing changed."
+  },
+  {
+   "claim": "community.snapmatic-set-destination",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #29 (r/PS5 tips post; works on certain posts only). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.waink-magazine-cosmetics",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #30 (magazine scans for cosmetics; billboard QR claims weaker) and 21-shops CO7 (S21, 29 Nov, +874, first-hand: 13 Jason and 15 Lucia salon styles, unchecked by others). Text, detail and link notes match; nothing changed."
+  },
+  {
+   "claim": "community.partner-follows-in-second-car",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #31 (r/PS5 post, no detailed outside testing), 01-thread-index #8 and 03-money #24 (r/GTA6, 30 Nov, about 27: several contributors drive one car while the partner follows; the relay calls it intended). Detail now says several commenters in a small thread, and marks 'intended mechanic' as the relay's view."
+  },
+  {
+   "claim": "community.equip-weapons-in-car",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #32 (r/PS5 tips post, single-report section: weapon choice from inside the car is hedged, limits unverified). Text now attributes it to that post and says it is a single report."
+  },
+  {
+   "claim": "community.enter-back-seat",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #33 (r/PS5 tips post; another guide that looked into it could not independently verify it). Detail changes 'could not reproduce' to 'could not verify', which is what the record says."
+  },
+  {
+   "claim": "community.tag-npcs-r1-inspect",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #35 (S05, r/GTAVI, 22 Nov: one commenter reported and clarified it; others interested, none replicated). The detail carries the single-voice attribution; nothing changed."
+  },
+  {
+   "claim": "community.circle-rejects-calls",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #37 (S01, expanded control guide; story-call limits unknown). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.dpad-down-cinematic-minimap",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #38 (S01, single report: minimap toggle in cinematic mode; outside it the radar expansion is hedged; no replication). Text now attributes the claim and says nobody else has checked it."
+  },
+  {
+   "claim": "community.trailer-boat-ramp",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #40 (S01, expanded guide; which vehicles work is unknown). The text's 'suitable truck' keeps that limit; nothing changed."
+  },
+  {
+   "claim": "community.bonnet-slide",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #41 (S01; height and angle limits unverified). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.r3-sight-first-person-aim",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #42 (S01; which sights work is unverified). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.golf-anywhere",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #44 (r/PS5 tips post; a separate investigation could not verify it; low confidence). Detail changes 'reproduce' to 'verify', as the record has it; text keeps its hedge."
+  },
+  {
+   "claim": "community.help-menu-documents-hidden-mechanics",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #45 to #47 (S12, r/GTAVI, 3 Dec, about 1,763: the Help menu covers relationships, criminal profiles and progression), 01-thread-index #2 (r/PS5 commenters point to help menus) and #24 (commenters point to contextual prompts). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.relationship-both-initiate-affection",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #45 (S12: both leads should start affection; attributed to the Help menu, which also warns against abandoning the partner). The detail carries the attribution; nothing changed."
+  },
+  {
+   "claim": "community.criminal-profile-shapes-focus-gain",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #46 (S12: the poster credits the Help menu; values not measured). The detail carries the attribution; nothing changed."
+  },
+  {
+   "claim": "community.combat-roll-claim",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read 02-hidden-features #48 (S01, 20 Nov, about 3,994: several commenters said the input does not roll; the author kept it) and the section 5 note that it is repeated in other guides. Detail drops 'most-shared', which the record does not say (the r/PS5 tips post had far more votes), and gives the commenters' rejection; status stays disputed."
+  },
+  {
+   "claim": "community.combat-roll-does-not-exist",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read 02-hidden-features #48 (several commenters say the L2, stick and Cross input does not roll; the relay found no patch removing a roll). Text now says only what the commenters say about that input, not that no roll exists by any input; status stays disputed."
+  },
+  {
+   "claim": "community.lean-on-cars-disputed",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read 02-hidden-features #49 (S03's author admitted adding it untested; S04's author questions whether it works) and 01-thread-index section 6. Text is the claim side of a dispute and the link notes carry the doubts; nothing changed."
+  },
+  {
+   "claim": "community.lean-on-cars-does-not-work",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Read 02-hidden-features #49 (S03's author admitted it was untested; S04's author asks whether it still works; verdict disputed, no patch evidence) and 01-thread-index section 6 (compilations repeat unverified leaning). Nobody relayed a failed test, so the text now says nothing shows it working instead of 'does not work'; status stays disputed."
+  },
+  {
+   "claim": "community.push-overturned-car",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features #50 (S01: unverified rather than false; not to be confused with jet skis). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.hidden-controls-discoverability-complaint",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 01-thread-index #23 and #24 (two threads of about 22 and 25 Nov, scores unknown; commenters on #24 say many controls show in contextual prompts), #2 (r/PS5 commenters point to help menus) and 02-hidden-features #47 (3 Dec Help-menu PSA). Text drops 'many players' and 'most', detail drops the unsupported claim that the counter-view gained ground after 3 Dec."
+  },
+  {
+   "claim": "community.compilations-copy-each-other",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 02-hidden-features' note that S06 and S07 look like duplicates and its section 8 (compilations frequently copy one another), and 01-thread-index section 6. Text now credits the judgement to the relay and says 'often', not 'most'."
+  },
+  {
+   "claim": "community.vice-city-2002-portal",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #1 (r/GTA6_playbook, 24 Nov, about 7,658: radio tower, 12 substations, power station; letters spell the cheat; not every step confirmed) and #2 (both threads credit the same discoverer). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.tommy-vercetti-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #2 (r/GTA6, 23 Nov, about 1,474: the egg reportedly gives a Tommy Vercetti shirt and motorcycle). The text keeps the hedge; nothing changed."
+  },
+  {
+   "claim": "community.teleporting-demon-npcs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #4 (r/GTA6unmoderated, 20 Nov, about 7,945; a comment of about 870 mentions another video) and #5 (a comment of about 420 says a text message links to a demon website). Text drops 'Rare', which no record gives, and attributes the website to a comment."
+  },
+  {
+   "claim": "community.scarface-motel-rear-entrance",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #6 (activations between midday and 1 pm in a separate discussion) and #7 (r/GTA6, 1 Dec, about 10: two commenters confirmed the rear route after front attempts failed). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.ufo-dream-light-puzzle",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #8 and #46 (r/GTA6, 20 Nov, about 37: commenters said the footage was a dream after a UFO encounter and sleeping at a safehouse). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.four-horses-monument-puzzle",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #32 (Four Horses monument, partially solved), #33 (Poppers computer cipher in Watson Bay; letters to digits; Eros, Deimos, Phobos, Harmonia) and #9 (two players described lightning igniting a spherical monument). Detail drops 'nearby', which the record does not say, and credits the lightning to two players."
+  },
+  {
+   "claim": "community.evergreen-room-7304",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #34 (r/GTA6, 19 Nov and later updates, about 185: 7304 opens the Evergreen room; 7302 failed; wider mystery unresolved). The facts hold, but the text repeated the record's sentence almost word for word, so it is reworded."
+  },
+  {
+   "claim": "community.four-horses-morse-myth",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read 10-easter-eggs #41 (the poster's Morse reading, later amended after commenters pointed to WAiNK scanning). This is the claim side of a dispute whose answer sits in its sibling note; nothing changed."
+  },
+  {
+   "claim": "community.four-horses-morse-wainks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read 10-easter-eggs #41 (commenters identified WAiNK scan notifications and the poster amended the post). The text and link note match; nothing changed."
+  },
+  {
+   "claim": "community.gliding-man-kalaga-mystery",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #27 to #29 (Mount Kalaga hunt through 5 Dec, mixed results), #10 (r/creepygaming: one other player confirmed the van) and #43 (one participant suggested ash over Moreau Tower). Text drops 'the main unsolved hunt'; detail changes 'several players' to one and attributes the ash idea."
+  },
+  {
+   "claim": "community.dexter-apartment",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #11 and #12 (r/Dexter, 19 Nov, about 4,223: boat, vehicle, forensic kit, number plate) and #47 (underwater bags suggested; one player found skulls, no bags; unconfirmed). Detail now says one diver found none, not that the bags were not found."
+  },
+  {
+   "claim": "community.weird-al-radio-host",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #13 (r/weirdal, 19 Nov, about 1,559, audio clip; Vice City FM). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.comedian-cameos",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 10-easter-eggs #14 (r/dropout, about 1,579: Jiavani reportedly on Honey FM; comments do not confirm the recording), #15 (several recognised Moynihan as Cal Hampton) and #16 (Lily Sullivan, unconfirmed). Text attributes each name to its thread and keeps the hedge on Jiavani."
+  },
+  {
+   "claim": "community.best-sandbox-chapter-debate",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #1 (r/GTAVI, 30 Nov, about 6,750: late Chapter 4; safehouse complaint), #2 (Chapter 3 case, top comment about 143), #5 (save per chapter) and #37 (story missions after late Chapter 4). Text, detail and link notes match; nothing changed."
+  },
+  {
+   "claim": "community.meet-yasmani-before-grinding",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #8 and #9 (r/GTA6_playbook, 30 Nov, about 918: meet Yasmani first; a prominent reply adds the Key Cloner; all three tools in Chapter 3, missions less certain) and #3. Text no longer follows the thread title word for word, and the detail drops 'reportedly'."
+  },
+  {
+   "claim": "community.key-cloner-prereqs-unclear",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #10 (r/GTA6, 20 Nov, about 43: one unlocked Randy before Moses' last mission; others after a restart or optional missions). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.check-phone-reminders-when-stuck",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #12 (Reminders tip about 12 votes; a later player found it helpful on 4 Dec) and #13 (one poster says an update cleared a stall after Boobie Time; commenters had suggested Raul's objectives). Detail drops 'only after an update' and adds the commenters' suggestion."
+  },
+  {
+   "claim": "community.buckme-cap-raised-by-raul",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #21 (several hit $100,000; one confirmed $500,000; mission uncertain) and #22 (one player's $1 million), and 31-police-money RO35 (N8 and N9 first-hand). Text, detail and link notes match; nothing changed."
+  },
+  {
+   "claim": "community.snapmatic-1010-free-garage",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #16 (r/GTAVI, 3 Dec, about 119; a single warning of about 48; missability unresolved). The facts hold, but the text repeated the record's claim almost word for word, so it is reworded with the single voice named."
+  },
+  {
+   "claim": "community.pink-growler-clues-in-ch3",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #14 (top comment about 401; clues matter even with the password) and #15, 07-missables (1ycy7a5: one player got the car in Chapter 5; others disputed calling it a Chapter 3 missable) and 20-properties M14 (a 4 Dec comment). Detail now gives the later-collection reports and the dispute the record carries."
+  },
+  {
+   "claim": "community.bank-potential-loot-is-vault",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #30 (r/GTA6unmoderated, 28 Nov, about 276: about $20,000 from a bank advertising $100,000 to $150,000 means the main vault was missed) and #32 (later vault unlock). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.vault-open-during-cash-delivery",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #31 (r/GTA6, 5 Dec, about 8: commenters explained the vault depends on the cash-delivery event and can close when it ends). Text now attributes it to those commenters and keeps 'can close'."
+  },
+  {
+   "claim": "community.vcia-takedown-unlocks-vaults",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #26 (comments about 227 and 64: VCIA Takedown and Yasmani's follow-up unlock vault jobs; stopping point about 91 to 92%; spoilers) and 07-missables (1y61vwp). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.ch3-heist-preps-not-guaranteed",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #28 and #29 (preps help; one commenter's fixed 38 seconds), 27-missions MG5 (J8, J9 retries) and 30-missions MM3 and MM20 (six hours, two hours, over 20 restarts; checkpoint restart gave the full timer). Text, detail and link notes match; nothing changed."
+  },
+  {
+   "claim": "community.prefinale-checklist",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #35 (r/GTAVI, 3 to 4 Dec: several experienced players advise maxing savings and relationship with a Professional profile; thresholds unverified). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.postgame-not-everything-returns",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 11-mid-late-game #39 (commenters cite Chapter 1's Shirley missions, home tasks and some loot spots) and #38. The text matches; nothing changed."
+  },
+  {
+   "claim": "community.explore-solo-more-random-events",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #1 (r/GTA6, 2 Dec, about 2,907: the author found many more encounters solo; several commenters had trouble triggering events with the partner; alien, cult, jet-ski dog among events named). Text keeps its hedge and the detail matches; nothing changed."
+  },
+  {
+   "claim": "community.random-events-no-map-icon",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #2 (comment about 171 asking for indicators; ambient dialogue) and #3 (one player met the same stranded driver three times). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.fishing-focus-hotspots",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #4 (r/GTA6_playbook: several players advise Focus to see glowing spots; multiple independent confirmations). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.fishing-slow-retrieve-small-lure",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #5 (several commenters suspected reeling too fast; one advised a slow, smooth turn with the stick at its rim; no speed measured) and #6 (small lure enough; one player failed an hour on the medium lure, then caught one on the second try with the small). Text now attributes the slow-reel advice and keeps it as the commenters' suspicion."
+  },
+  {
+   "claim": "community.fishing-stop-reeling-on-vibration",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #13 (r/GTA6, 19 Nov, about 115; a reply of about 79 gives the pull-against advice; strong endorsement). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.cal-challenges-unlock-lures",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #7 (top reply about 9: Cal's catches bring texts naming new lures and shops), #16 (large lure timing disputed) and #18 (fisherman encounter not universal), and 22-activities HF8. Text, detail and link notes match; nothing changed."
+  },
+  {
+   "claim": "community.metal-detector-green-light",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #14 and #15 (follow the green light and sounds; scan and get close for the prompt), #25 (one comment on the red light) and #9 (meteorites in wrecks). Text and detail match; nothing changed."
+  },
+  {
+   "claim": "community.rydeme-skip-100",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #10 (two threads: RydeMe as fast travel, $100 to skip) and #12 (partner rides along; occasional boarding trouble). The text matches; nothing changed."
+  },
+  {
+   "claim": "community.master-of-none-nine-activities",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #30 and #31 (r/Trophies, 21 Nov, about 32: the poster's list of nine; six done showed 55%). Text keeps the hedge and the detail matches; nothing changed."
+  },
+  {
+   "claim": "community.mannequin-outfits",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #33 (Jason's floral shirt as a mannequin outfit at Bargain World; reply about 86; poster confirmed) and #34 (Lucia's cover crop top and trousers at the Hamlet thrift store; reply about 74). Text no longer says Lucia's outfit is a mannequin set, which the record does not say."
+  },
+  {
+   "claim": "community.premium-clothing-vanishes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Read 12-world-activities #37 (three threads; reports after the 30 Nov update; one player lost another $60,000 of replacements; triggers disputed) and 21-shops (S11, 1 Dec, Xbox Series S, first-hand). Text, detail and link notes match; nothing changed."
+  },
+  {
+   "claim": "community.ch1-transition-wallet-a",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "disputed",
+   "note": "Read 03-money section 2 #1 (r/GTA6, 20 Nov, about 6,597: numerous players lost their money), #44 (r/GTA6unmoderated: the author says wallet cash survives; disputed) and 21-shops RB3. Text is the claim side of a dispute and the detail gives both; nothing changed."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y2czgd/any_other_hidden_controls_or_mechanics/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y0erdy/me_everytime_i_try_to_run_so_far/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y14z4l/does_anyone_know_of_more_hidden_immersive_features/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y1899f/made_a_short_list_of_most_hidden_features/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/PS5/comments/1y52h1t/gta6_gameplay_tips_i_wish_i_knew_from_the_start/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y03px0/tips_on_car_turning_off/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1r0d2/gta_6_controls_and_hidden_features_driving_and/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y2cqeg/what_are_your_favorite_hidden_detailsmechanics_so/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y1fexe/i_just_compiledorganized_all_of_the_hidden/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y0lbqf/unlock_firstperson_mode_in_gta6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1ybwpw8/use_the_help_menu/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y1qtsu/17_hidden_interactions_controls_you_might_have/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y8m3a4/the_magazines_lying_around_unlock_free_hairstyles/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y929o2/best_money_making_activities/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y4z922/anyone_else_confused_how_we_were_ever_supposed_to/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y2jtrf/does_anyone_else_feel_the_game_doesnt_teach_you/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y1qzis/gta_6_controls_and_hidden_features_driving_and/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y45jyl/insane_gta_6_easter_egg_a_hidden_portal_takes_you/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y3jc7g/gta_vice_city_easter_egg_in_gta_vi/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0p8sz/creepy_encounter_in_free_roam/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ya41w6/anyone_else_struggling_to_trigger_this_easter_egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1ybiccg/gta_6_scarface_easter_egg/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y0vcfz/the_truth_is_out_there_ive_encountered_this/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y02wt7/i_may_have_found_gta_6s_version_of_mount_chiliad/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y35g30/gliding_man_mt_kalaga_mystery_everything_i_found/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/creepygaming/comments/1y1vu0p/who_is_the_gliding_man_gta6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Dexter/comments/1y0ayr5/all_dexters_easter_eggs_in_gta_vi/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/weirdal/comments/1xzxqqg/yes_thats_weird_al_hosting_a_radio_station_in_gta/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/comedybangbang/comments/1y02l68/lily_sullivan_in_gta_6/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/dropout/comments/1y0euh3/jiavani_can_be_heard_on_the_gta6_radio_station/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y9jnkk/to_everyone_sitting_in_chapter_3/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y9h3bg/whats_the_best_chapter_to_free_roam_before/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y61vwp/those_of_you_who_have_finished_the_game_wheres/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1ycjc4n/gta_6_post_completion_thoughts_spoiler_free/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y913e6/pro_tip_before_grinding_in_chapter_3_continue_the/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2o1m1/is_chapter_3_the_best_to_start_doing_the_open/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y16afs/chapter_3_help_thread/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y70kn9/so_im_kinda_stuck_in_chapter_3_it_just_says/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y5p4lq/anyone_else_spending_a_ton_of_time_in_ch_3/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y45n4b/removed/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7fxh5/how_do_i_fix_this/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1ybvxw4/anything_i_can_miss_moving_on_from_chapter_3/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y9jize/anything_i_need_to_do_before_finishing_chapter_3/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1ycy7a5/mid_chapter_3_what_shouldnt_i_miss/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7alu8/why_isnt_vanessas_garage_coming_up/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7unh1/bro_why_do_these_banks_say_the_potential_loot/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y5z3ly/chapter_24_spoilers_banks_are_just_not_worth_it/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ydbg5z/need_some_clarification_on_robbing_vaults/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y6rpit/chapter_3_spoiler_guide_on_achieving_the_perfect/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y8z3js/well_i_tried_chapter_3_bank_robbery_mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y734jb/cartel_heist_perfect_run/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yd0hem/so_did_you_get_the_perfect_run/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y79e56/cartel_heist_vault_minigame_no_ding_or_perfect/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1yc8ilo/for_those_who_have_finished_what_is_your_ultimate/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y4pef3/can_we_go_back_and_complete_side_missions/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yb2zya/i_dont_have_fun_anymore_after_finishing_the_game/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ybb629/playing_with_luciajason_a_lot_actually_makes_you/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y0gzst/is_there_an_option_somewhere_to_make_events_show/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1y75m1q/why_cant_i_catch_a_parrot_fish_i_got_the_small/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y0jtm0/if_you_are_struggling_with_fishing_change_this/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ycd65l/anybody_else_having_issues_with_fishing_lures_i/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6_playbook/comments/1yc9y2l/gta6_cals_second_fishing_mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1m7fj/how_do_you_unlock_the_medium_freshwater_and_large/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0kx62/how_the_fuck_do_you_actually_do_the_treasure/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y28i02/all_33_underwater_discovery_locations_and_under/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1y87rem/travel_question/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1ycqas3/taxi_vs_rydeme/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y9kbmr/rydeme/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/Trophies/comments/1y1p9u9/gta6_master_of_none_trophy/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yd4k7z/does_anyone_know_what_clothing_item_and_where_to/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yc06lx/found_lucias_outfit_from_the_cover_and_the_2022/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1yb5jge/deleted_clothes/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9o7nl/kyle_mission_deleted_the_entire_premium_store/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y8cfde/title_ultimate_edition_clothing_disappeared_from/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y9q2qb/owned_clothing_removed_and_forced_to_repurchase/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y0sv2n/something_you_should_know_about_the_end_of/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y88k6z/great_thing_to_know_before_chapter_2/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}
