@@ -21,7 +21,7 @@ assets/fonts/           the four open-licence type families, self-hosted, with l
 js/kb.js                GENERATED database export. Never edit by hand
 js/kb-schema.js         GENERATED table definitions. Never edit by hand
 js/kb-index.js          GENERATED search index, built by the page's own search code. Never edit by hand
-js/kb-rank.js           GENERATED search re-ranker (D-051), fetched when search starts. Never edit by hand
+js/kb-rank.js           GENERATED search re-ranker (D-051; 8-bit vectors, D-057), fetched when search starts. Never edit by hand
 js/store.js             export → objects and indexes; routes; registries
 js/profile.js           the reader's position; the visibility rule; freshness; ticks
 js/ui.js                every shared component, as functions returning HTML

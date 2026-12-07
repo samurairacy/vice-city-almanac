@@ -1881,3 +1881,62 @@ grade fault, or right as it is.
 ranking: 35 ranked fourth or lower, 25 the reader's words do not reach,
 4 veiled, 1 on unsearched lines; 21 topics no note holds go to the
 researchers.
+
+## D-058 · 2026-12-07 · After the third blind set: the adopt rule amended going forward; what the regrading left open
+
+**The 8-bit re-ranker is applied.** The build writes it from the frozen
+float vectors by a fixed rule (a scale per row, whole numbers from -127
+to 127); no new frozen file. The page reads both forms, so a cached old
+script meeting the new file falls back to words alone and nothing
+breaks. The file readers fetch on a first search falls from 695 KB to
+426 KB gzipped. Results equal the float file's on the first ten results
+of every phrasing checked (seed, packages, the third blind set).
+
+**The adopt rule (D-051), amended before the next blind set exists.** The
+lower coverage floor gained 1.7 points blind and cut wrongly withheld
+answers from 4 to 1; the rule asks three points and gives no credit for
+the second. Options: (a) leave the rule; (b) read the bar on pooled
+development evidence, as the search engineer asked; (c) add a second
+route that needs two blind sets. Chosen: (c). (b) would score a
+candidate on questions it has already been tuned against. The second
+route: a candidate that gains at least one point but under three on
+main is adopted if, on two consecutive blind sets, it gains on main each
+time, variants are not down, shown ahead is not up, and it at least
+halves the wrongly withheld answers. The third blind set counts as the
+floor's first; the fourth would be its second. Candidates for the fourth
+set are fixed and hashed: shipped; floor 0.3 with the guard; retrained
+on five sets with the floor.
+
+**What D-054 cost search.** On the third set's questions (development
+material now) the same ranker went from 172 to 169 of 237 between the
+commit before the lowering and the one after: notes that fell to lead
+sit behind the default status floor. Accepted: a note that no readable
+page supports should not be the first answer.
+
+**The search engineer's estimate without a pretrained model** is now
+75 to 78% main and 65 to 68% variants. The targets stay 95% and 85%;
+the model is the owner's ruling.
+
+**The regrading (grades-17).** 73 notes looked at: 39 reworded, 5 given
+an action that is safe at the strictest setting, 19 regraded. Nine keys
+that stated an outcome are renamed with redirects. Left open, with the
+ruling on each:
+
+- The full note page still repeats later chapters through source-link
+  remarks, earlier check notes, chips and the "Ch N" on entry cards.
+  Options: (a) an editorial pass over every link remark and history
+  line; (b) one rule in the visibility code: at the strictest setting a
+  chapter number later than the reader's own is not printed anywhere,
+  and reads "a later chapter". Chosen: (b), with (a) for what is an
+  event or a name and not a number. With the spoiler engineer, to be
+  measured before it is adopted. It also covers open notes outside the
+  judges' sample that give later chapters in their own words.
+- The Tommy Vercetti and 2002 easter-egg notes stay grade 1: the
+  world-secrets ruling holds (knowing one exists is the surprise),
+  though the judges counted them withheld wrongly.
+- Dunk's tips: one note says Chapter 3, two say after a Chapter 2
+  mission. To be re-read against the sources in the next re-check run.
+- The trophy dispute's key spells a held trophy; it is renamed once the
+  rename tool handles dispute keys.
+- Two notes regraded to Chapter 4 (missable unique variants; robberies
+  compared) are to be split so early readers keep the early part.

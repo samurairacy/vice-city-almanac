@@ -1549,7 +1549,9 @@
   // when the reader shows they will search. Until it arrives, and on a
   // connection that asks to save data, search ranks by its words alone.
   // Results the model does not see (past the twentieth) keep their places.
-  var RANK_FILE = 'js/kb-rank.js', RANK_FORMAT = 1, RANK_DEPTH = 20;
+  // Format 2 (D-057) carries the vectors in 8 bits with a scale per row;
+  // format 1 (the float form) is still read, for a cached older file.
+  var RANK_FILE = 'js/kb-rank.js', RANK_FORMATS = { 1: true, 2: true }, RANK_DEPTH = 20;
   var RANK = null, RANKING = { state: 'none', why: 'not requested' }, rankWaiters = [];
   function requestRank() {
     if (RANK || RANKING.state !== 'none') return;
@@ -1576,8 +1578,10 @@
     var R = window.VCA_KB_RANK;
     window.VCA_KB_RANK = undefined;
     var why = null;
-    if (!R || R.format !== RANK_FORMAT || !R.model || !Array.isArray(R.vocab) || !Array.isArray(R.idf) || !Array.isArray(R.W)) why = 'not a re-ranker file this page reads';
-    else if (R.W.length !== R.vocab.length * R.k || R.idf.length !== R.vocab.length) why = 'its vectors do not agree with their size';
+    var W = null;
+    if (!R || !RANK_FORMATS[R.format] || !R.model || !Array.isArray(R.vocab) || !Array.isArray(R.idf)) why = 'not a re-ranker file this page reads';
+    else if (!(W = rankVectors(R))) why = 'its vectors do not agree with their size';
+    else if (R.idf.length !== R.vocab.length) why = 'its vectors do not agree with their size';
     else if (R.model.names.length !== R.model.w.length) why = 'its model does not agree with its features';
     else if (R.model.cross) why = 'its model uses feature crosses, which this page does not make';
     if (why) {
@@ -1586,8 +1590,6 @@
       rankWaiters = [];
       return false;
     }
-    var W = new Float32Array(R.W.length);        // the floats the test used
-    for (var i = 0; i < R.W.length; i++) W[i] = R.W[i] / R.scale;
     var ix = new Map();
     R.vocab.forEach(function (w, j) { ix.set(w, j); });
     RANK = { model: R.model, k: R.k, ix: ix, idf: R.idf, W: W, docs: new Map(), askSets: new Map(), q: null, qv: null };
@@ -1597,6 +1599,43 @@
     rankWaiters = [];
     list.forEach(function (fn) { try { fn(); } catch (err) { if (window.console) window.console.error(err); } });
     return true;
+  }
+  // The vectors as 32-bit floats, the ones the blind test used; null if the
+  // file's numbers do not agree with its size.
+  function rankVectors(R) {
+    var n = R.vocab.length * R.k, W, i;
+    if (R.format === 1) {
+      if (!Array.isArray(R.W) || R.W.length !== n) return null;
+      W = new Float32Array(n);
+      for (i = 0; i < n; i++) W[i] = R.W[i] / R.scale;
+      return W;
+    }
+    var q = rankBase64(R.q64), s = rankBase64(R.scale64);
+    if (!q || !s || q.length !== n || s.length !== R.vocab.length * 4) return null;
+    var sv = new DataView(s.buffer), k = R.k;
+    W = new Float32Array(n);
+    for (var r = 0; r < R.vocab.length; r++) {
+      var sc = sv.getFloat32(r * 4, true);
+      for (var j = 0; j < k; j++) { var b = q[r * k + j]; W[r * k + j] = (b > 127 ? b - 256 : b) * sc; }
+    }
+    return W;
+  }
+  // Base64 to bytes, without relying on atob (tools/ask.js runs this too).
+  function rankBase64(str) {
+    if (typeof str !== 'string' || str.length % 4) return null;
+    var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', map = {}, i;
+    for (i = 0; i < 64; i++) map[A.charAt(i)] = i;
+    var pad = str.charAt(str.length - 1) === '=' ? (str.charAt(str.length - 2) === '=' ? 2 : 1) : 0;
+    var out = new Uint8Array(str.length / 4 * 3 - pad), o = 0;
+    for (i = 0; i < str.length; i += 4) {
+      var a = map[str.charAt(i)], b = map[str.charAt(i + 1)], c = map[str.charAt(i + 2)], d = map[str.charAt(i + 3)];
+      if (a === undefined || b === undefined) return null;
+      var v = (a << 18) | (b << 12) | ((c || 0) << 6) | (d || 0);
+      out[o++] = (v >> 16) & 255;
+      if (o < out.length) out[o++] = (v >> 8) & 255;
+      if (o < out.length) out[o++] = v & 255;
+    }
+    return out;
   }
   function rankInfo() { return { state: RANKING.state, why: RANKING.why, ready: !!RANK }; }
   // Call fn once the re-ranker is in use (now, if it is); never, if it is

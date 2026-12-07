@@ -52,6 +52,18 @@ The page fetches the file only when the reader opens search (a reader who never 
 downloads nothing extra and builds nothing), and builds instead when the browser asks to save data or reports a 2g/3g connection.
 `--check` fails unless they are byte-identical to what the build produces.
 
+`js/kb-rank.js` is generated too: the search re-ranker adopted under D-051 ("B′"), in
+the 8-bit form chosen under D-057. `build.py` calls `tools/build_rank.js` (node), which
+reads the two frozen files in `tools/rank/` (the model, `b-prime.json`, and the float word
+vectors, `vectors-k48.json`), refuses either unless its sha1 is the one on record, and
+writes the vectors in 8 bits: for each stem's row, a scale (the largest value ÷ 127, as a
+32-bit float) and whole numbers from −127 to 127, both in base64. Nothing is learned at
+build time and nothing is downloaded. The page fetches the file beside the search index,
+only when search starts and never on save-data or 2g/3g connections; until it arrives, or
+if it never does, search ranks by its words. `build.py --check` fails a stale one. A new
+model or new vectors enter only through a blind set: change the files in `tools/rank/`
+and the hashes in `tools/build_rank.js` together, under a decision.
+
 ## What the build does
 
 1. Executes `db/schema.sql` in an in-memory SQLite database with
