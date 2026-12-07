@@ -1066,8 +1066,15 @@
     var body = '';
     // Reached by a typed or saved address: a source whose title and link are
     // held prints neither here either, only a veil with the reason.
-    var linkHeld = !vis().isPeeked(scope) && vis().source(src).linkHeld;
-    if (open && linkHeld) {
+    // A reader who peeks has chosen to see what is held: the full card, title
+    // and links, without redaction (as a peeked note shows its text).
+    var peeked = vis().isPeeked(scope);
+    var linkHeld = !peeked && vis().source(src).linkHeld;
+    if (peeked) {
+      body += vis().reveal(function () { return u.sourceCard(src, { peeked: true }); }) +
+        '<div class="peeked" role="note"><p class="peeked-text">' + u.icon('eye') + '<span>Shown in full because you peeked.</span></p>' +
+        '<button type="button" class="veil-btn" data-act="peek" data-scope="' + esc(scope) + '">' + u.icon('veil') + '<span>Hide again</span></button></div>';
+    } else if (open && linkHeld) {
       body += u.veil({ total: 1, spoiler: 1, horizon: 0, floor: 0, items: [src] }, scope) +
         para('The title and address of this source are held back: they name something ahead of you. Its tier, kind and how it was read are below.', 'muted');
     } else if (open) {

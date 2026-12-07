@@ -1553,11 +1553,12 @@
     return '<span class="metric">' + esc(parts.join(', ') + ((access || src.access) === 'relay' ? ', as relayed' : '')) + '</span>';
   }
 
-  // sourceCard(source) — a source on the Sources page or its own record.
-  function sourceCard(source) {
+  // sourceCard(source, {peeked}) — a source on the Sources page or its own
+  // record. `peeked`: the reader chose to see it (render it inside vis.reveal).
+  function sourceCard(source, opts) {
     var src = sourceOf(source);
     if (!src) return '';
-    var vsc = visSource(src);
+    var vsc = opts && opts.peeked ? { open: true, reason: null } : visSource(src);
     var open = vsc.open;
     var linkHeld = open && !!vsc.linkHeld;
     var url = vsc.address || linkHeld ? null : safeUrl(src.url);

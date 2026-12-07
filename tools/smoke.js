@@ -500,6 +500,9 @@ const TITLE_FIXTURES = [
   { source: 'beebom-gta-6-chapter-3-missables-items', pos: { chapter: 1, ceiling: 0 }, link: false },
   { source: 'alcasthq-gta-6-register-cars', pos: { chapter: 1, ceiling: 0 }, link: true },
 ];
+const PEEK_FIXTURES = [
+  { source: 'beebom-gta-6-chapter-3-missables-items', pos: { chapter: 1, ceiling: 0 } },
+];
 function shownTitles(html) {
   const out = [], re = /class="(?:srow-title|scard-title)"[^>]*>([\s\S]*?)<\/(?:a|span|h3)>/g;
   let m;
@@ -563,7 +566,24 @@ function sourceTitles() {
     profile.reset(); profile.placeAt({ stage: 'finished' });
     if (shownTitles(VCA.ui.sourceRow(src))[0] !== src.title || sourceLinks(src, VCA.ui.sourceRow(src)).length < 2) fail(tag + ': a finished reader does not see the title and links either, so the fixture cannot bite');
   });
-  notes.push('source titles: ' + checked + ' printed title(s) checked at 4 positions, ' + held + ' held, ' + linksHeld + ' with their links; ' + TITLE_FIXTURES.length + ' fixture(s) by key');
+  // A reader who peeks on a held source's record has chosen to see it: the
+  // full title and both links, and a way to hide it again.
+  PEEK_FIXTURES.forEach((f) => {
+    const src = store.source(f.source), tag = 'source peek [' + f.source + ' @ chapter ' + f.pos.chapter + ', ceiling ' + f.pos.ceiling + ']';
+    if (!src || !recRoute) { fail(tag + ': no such source or no record route'); return; }
+    profile.reset(); profile.placeAt({ chapter: f.pos.chapter }); profile.set({ ceiling: f.pos.ceiling });
+    const scope = 'source:' + src.key;
+    const before = recRoute.handler({ key: src.key }, {}).html;
+    if (huntDecode(before).indexOf(src.title) >= 0 || sourceLinks(src, before).length) { fail(tag + ': title or link shown before the peek, so the fixture cannot bite'); return; }
+    vis.peek(scope);
+    try {
+      const after = recRoute.handler({ key: src.key }, {}).html;
+      if (huntDecode(after).indexOf(src.title) < 0) fail(tag + ': the peek does not show the full title');
+      if (src.url && sourceLinks(src, after).indexOf(src.url) < 0) fail(tag + ': the peek does not link the original');
+      if (after.indexOf('data-act="peek"') < 0) fail(tag + ': no way to hide it again');
+    } finally { vis.unpeek(scope); }
+  });
+  notes.push('source titles: ' + checked + ' printed title(s) checked at 4 positions, ' + held + ' held, ' + linksHeld + ' with their links; ' + TITLE_FIXTURES.length + ' fixture(s) by key; ' + PEEK_FIXTURES.length + ' peek fixture(s)');
 }
 
 /* ---------- the leak hunt (kept in step with tools/ask.js) ----------
