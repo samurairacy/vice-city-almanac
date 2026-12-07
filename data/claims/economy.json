@@ -209,7 +209,8 @@
     "entities": [
       "app:buckme",
       "location:jasons-house",
-      "term:atm"
+      "term:atm",
+      "region:key-lento"
     ],
     "sources": [
       {
@@ -2252,7 +2253,8 @@
       "can i withdraw savings interest",
       "savings milestones rewards",
       "how much interest at each goal",
-      "interest for 2 million savings"
+      "interest for 2 million savings",
+      "should i save my money from the start"
     ],
     "entities": [
       "system:family-savings"
@@ -2606,7 +2608,9 @@
       "why is the story paused",
       "save up before end of chapter 2",
       "grind money to continue story",
-      "do i need to save money for missions"
+      "do i need to save money for missions",
+      "should i save money for later in the story",
+      "upcoming story costs money"
     ],
     "entities": [
       "system:family-savings"
@@ -5526,7 +5530,8 @@
       "export cars list"
     ],
     "entities": [
-      "activity:randy-wish-list"
+      "activity:randy-wish-list",
+      "app:reminders"
     ],
     "sources": [
       {
@@ -5924,7 +5929,8 @@
       "all small banks list",
       "every bank you can rob",
       "where are all the banks",
-      "complete bank job list"
+      "complete bank job list",
+      "rob a bank in free roam"
     ],
     "entities": [
       "activity:small-bank-jobs",
@@ -7804,7 +7810,9 @@
       "money glitch november",
       "dupe cash bags",
       "is the money exploit fixed",
-      "unlimited money trick"
+      "unlimited money trick",
+      "is the cash glitch gone",
+      "dupe glitch alive after patch"
     ],
     "entities": [
       "term:stash-bag-duplication-glitch",
@@ -9340,7 +9348,9 @@
       "passive income story mode",
       "stocks removed",
       "where to put money to grow",
-      "any way to invest"
+      "any way to invest",
+      "money while afk",
+      "earn while i'm not playing"
     ],
     "entities": [
       "system:family-savings",
@@ -10050,7 +10060,9 @@
       "bonus for not being seen",
       "does the alarm lower the payout",
       "clean getaway bonus",
-      "quiet robbery pays more"
+      "quiet robbery pays more",
+      "is robbery loot a fixed amount",
+      "careful robbery more money"
     ],
     "entities": [],
     "sources": [
@@ -12092,6 +12104,70 @@
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.no-stat-raises-earnings",
+    "text": "No guide read says any stat raises earnings. Strength, Cardio and Focus set health, stamina and slowed time; pay depends on the target, the fence and, for cars, their condition.",
+    "detail": "No page read ties the Criminal Profile to pay either. The stats page's Earnings card splits income into task rewards, fencing, robbery take, collectibles sold and savings interest (AllThingsHow).",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "stats",
+      "money"
+    ],
+    "asks": [
+      "does strength make robberies pay more",
+      "stat that boosts income",
+      "do skills raise payouts",
+      "level up to earn more cash",
+      "does focus affect fence prices",
+      "perk for better job pay",
+      "does criminal profile change payouts",
+      "upgrade to get more money from heists",
+      "earnings multiplier stat"
+    ],
+    "entities": [
+      "stat:strength",
+      "stat:cardio",
+      "stat:focus",
+      "system:criminal-profile"
+    ],
+    "sources": [
+      {
+        "url": "https://screenrant.com/gta-6-permanent-stat-strength-cardio-focus-increase/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Gives what each stat does: health, stamina, slowed time; says nothing of money."
+      },
+      {
+        "url": "https://allthings.how/gta-6-stats-page-what-it-tracks/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The stats page counts income by source; no stat changes pay."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-system-explained/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Names vehicle damage as what lowers a buyer's price; no stat, skill or profile effect."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }

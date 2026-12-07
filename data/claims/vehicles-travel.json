@@ -31,7 +31,8 @@
       "dealership like gta online",
       "can i buy cars",
       "where do i buy a car",
-      "car purchase won't go through"
+      "car purchase won't go through",
+      "can i resell a car i paid for"
     ],
     "entities": [
       "system:vehicle-registration"
@@ -969,7 +970,8 @@
       "register helicopter"
     ],
     "entities": [
-      "system:vehicle-registration"
+      "system:vehicle-registration",
+      "vehicle:hauners-p-996-lazer"
     ],
     "sources": [
       {
@@ -3110,7 +3112,8 @@
       "ai partner drives car"
     ],
     "entities": [
-      "system:vehicle-selling"
+      "system:vehicle-selling",
+      "character:randy"
     ],
     "sources": [
       {
@@ -3405,7 +3408,8 @@
       "bring car to my location fee"
     ],
     "entities": [
-      "app:scooter-bros"
+      "app:scooter-bros",
+      "system:vehicle-impound"
     ],
     "sources": [
       {
@@ -3467,7 +3471,8 @@
     "entities": [
       "app:scooter-bros",
       "item:scooter-bros-premium",
-      "term:gta-plus"
+      "term:gta-plus",
+      "system:vehicle-impound"
     ],
     "sources": [
       {
@@ -4364,8 +4369,7 @@
       "refuel stolen car"
     ],
     "entities": [
-      "system:fuel",
-      "app:waink"
+      "system:fuel"
     ],
     "sources": [
       {
@@ -6645,7 +6649,8 @@
       "faster gps auto drive"
     ],
     "entities": [
-      "system:auto-drive"
+      "system:auto-drive",
+      "setting:auto-drive"
     ],
     "sources": [
       {
@@ -6704,7 +6709,8 @@
       "does auto drive break the speed limit"
     ],
     "entities": [
-      "system:auto-drive"
+      "system:auto-drive",
+      "setting:auto-drive"
     ],
     "sources": [
       {
@@ -6871,7 +6877,8 @@
       "auto drive wanted level"
     ],
     "entities": [
-      "system:auto-drive"
+      "system:auto-drive",
+      "setting:auto-drive"
     ],
     "sources": [
       {
@@ -7044,7 +7051,9 @@
       "why do i get stars at the airport",
       "how to get a jet without wanted level",
       "fighter jets shooting me down",
-      "is stealing from the airport worth it"
+      "is stealing from the airport worth it",
+      "jack a plane",
+      "can i steal a jet"
     ],
     "entities": [
       "location:vice-city-international-airport",
@@ -7145,7 +7154,9 @@
     ],
     "entities": [
       "vehicle:bottcher-duster",
-      "region:mariana-county"
+      "region:mariana-county",
+      "region:key-lento",
+      "location:jasons-house"
     ],
     "sources": [
       {
@@ -7693,7 +7704,9 @@
       "rare car collection progress",
       "gta+ standout elegy",
       "do i need to drive standout cars",
-      "ultimate edition standout vehicles"
+      "ultimate edition standout vehicles",
+      "where is my car collection list",
+      "vehicle collection menu"
     ],
     "entities": [
       "system:standout-vehicles",
@@ -7796,7 +7809,7 @@
   {
     "id": "vehicles-travel.handling-between-iv-and-v",
     "text": "Rockstar describes the driving as rebuilt from scratch, sitting between GTA IV's weight and GTA V's accessibility, with higher top speeds than GTA V.",
-    "detail": null,
+    "detail": "A review roundup (Traxion, 18 Nov) relays Digital Foundry putting the handling between GTA IV's weight and GTA V's responsiveness.",
     "kind": "meta",
     "status": "reported",
     "spoiler": 0,
@@ -7831,10 +7844,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Rob Nelson's TGG demo comments."
+      },
+      {
+        "url": "https://traxion.gg/grand-theft-auto-6-reviews-praise-series-best-car-handling/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Relays Digital Foundry placing the handling between GTA IV's weight and GTA V's responsiveness; a roundup, second-hand."
       }
     ],
     "first_seen": "2026-09-07",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -11529,7 +11549,8 @@
     ],
     "entities": [
       "vehicle:hauners-rhino-tank",
-      "location:mile-zero-air-station"
+      "location:mile-zero-air-station",
+      "system:wanted-level"
     ],
     "sources": [
       {
@@ -11900,7 +11921,9 @@
       "get a fighter plane",
       "army vehicles after story",
       "rhino requirements",
-      "spawn a jet after credits"
+      "spawn a jet after credits",
+      "rare vehicles after beating the game",
+      "vehicles you only get after the ending"
     ],
     "entities": [
       "vehicle:hauners-rhino-tank",
@@ -14674,7 +14697,9 @@
       "vehicle:bravado-gauntlet-hellfire",
       "region:capri",
       "region:hamlet",
-      "character:randy"
+      "character:randy",
+      "location:boone-speedway",
+      "location:hair-by-clair"
     ],
     "sources": [
       {
@@ -14938,7 +14963,8 @@
       "region:bayside",
       "region:downtown",
       "region:rialto-islands",
-      "region:starfish-island"
+      "region:starfish-island",
+      "location:nine1nine"
     ],
     "sources": [
       {
@@ -16291,7 +16317,8 @@
       "mission:thrillbillies",
       "system:vehicle-impound",
       "mission:ch3-ambrosia-impound-theft",
-      "character:mud-club-biker-leader"
+      "character:mud-club-biker-leader",
+      "system:wanted-level"
     ],
     "sources": [
       {
@@ -16754,7 +16781,8 @@
     "entities": [
       "vehicle:andrew-nodes-thrax",
       "gear:key-cloner",
-      "region:starfish-island"
+      "region:starfish-island",
+      "system:standout-vehicles"
     ],
     "sources": [
       {
@@ -20633,8 +20661,7 @@
       "battery level ev"
     ],
     "entities": [
-      "system:fuel",
-      "character:joey"
+      "system:fuel"
     ],
     "sources": [
       {
@@ -20972,7 +20999,8 @@
       "location:mile-zero-air-station",
       "faction:kingfishers",
       "region:leonida-keys",
-      "vehicle:hauners-p-996-lazer"
+      "vehicle:hauners-p-996-lazer",
+      "character:brian-heder"
     ],
     "sources": [
       {
@@ -21123,7 +21151,9 @@
       "standout log",
       "rare vehicles",
       "every standout vehicle location",
-      "all standout locations"
+      "all standout locations",
+      "where are the rare cars",
+      "rare rides locations"
     ],
     "entities": [
       "system:standout-vehicles",
@@ -21208,7 +21238,8 @@
       "location:leonida-carrier-warehouse",
       "gear:stash-bag",
       "region:balsero",
-      "vehicle:vapid-truth-and-justice-caracara"
+      "vehicle:vapid-truth-and-justice-caracara",
+      "region:vice-city"
     ],
     "sources": [
       {
@@ -23668,7 +23699,9 @@
       "what vehicles can i register",
       "can i store a helicopter in my garage",
       "keep a boat",
-      "which vehicles can i own"
+      "which vehicles can i own",
+      "can i own a helicopter",
+      "keep a chopper"
     ],
     "entities": [
       "system:vehicle-registration"
@@ -24869,7 +24902,9 @@
       "does car duping get patched",
       "make two of the same car"
     ],
-    "entities": [],
+    "entities": [
+      "app:scooter-bros"
+    ],
     "sources": [
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-car-duplication-glitch/",
@@ -25151,7 +25186,10 @@
       "repair charge on delivery",
       "wrecked car delivery fee"
     ],
-    "entities": [],
+    "entities": [
+      "app:scooter-bros",
+      "character:joey"
+    ],
     "sources": [
       {
         "url": "https://wantedlevelguide.com/guides/gta-6-how-to-keep-stolen-cars/",
@@ -25214,7 +25252,9 @@
       "does each character have a separate garage",
       "use jason's car as lucia"
     ],
-    "entities": [],
+    "entities": [
+      "app:scooter-bros"
+    ],
     "sources": [
       {
         "url": "https://culturedvultures.com/gta-6-how-to-swap-car-owners/",
@@ -25269,7 +25309,9 @@
       "car taken during a job",
       "how to store a mission vehicle",
       "will the mission car stay",
-      "garage a car after a job"
+      "garage a car after a job",
+      "is a mission car mine afterwards",
+      "keep the car once the mission ends"
     ],
     "entities": [],
     "sources": [
@@ -25296,6 +25338,501 @@
       }
     ],
     "first_seen": "2026-12-07",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.wet-roads-handling",
+    "text": "Does rain change the driving? One launch review (MMORPG.com) found wet roads more slippery, which makes fast getaways harder. No guide read measures it or names a tyre, car or upgrade that copes better in the wet.",
+    "detail": "A weather guide (GTA Boss, updated 7 Dec) says it is not known whether rain changes grip. A roundup of six big launch reviews (Traxion) found none of them mentioning rain or traction. GameBrief relays one YouTube creator's tyre test in which Sand tyres slid more on mud and wet ground; the writer did not test it. Weather is local, so a storm in one district need not reach the next (MMORPG.com).",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "driving",
+      "weather",
+      "handling",
+      "tyres"
+    ],
+    "asks": [
+      "does rain affect driving in gta 6",
+      "are roads slippery when wet",
+      "driving in the rain gta 6",
+      "best tyres for rain",
+      "do cars lose grip when it rains",
+      "which car handles best in the rain",
+      "does the weather change handling",
+      "is it harder to drive in a storm",
+      "do bikes slide in the rain"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.mmorpg.com/reviews/grand-theft-auto-vi-review-worth-the-wait-2000139326",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Roads get more slippery in the wet; quick getaways get harder. No figures, nothing on tyres."
+      },
+      {
+        "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weather",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Says it is not known whether rain or wet roads change grip."
+      },
+      {
+        "url": "https://traxion.gg/grand-theft-auto-6-reviews-praise-series-best-car-handling/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "None of the six reviews it summarises mentions rain, wet roads or traction."
+      },
+      {
+        "url": "https://www.gamebrief.net/gta-6/gta-6-tyre-types-explained",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Relayed tyre test: Sand tyres slide more on mud and wet ground. Not rain-specific."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.early-good-looking-cars",
+    "text": "Want a good-looking car early? From Chapter 2, when stolen cars can be registered, guides point to the '97 Penumbra FF in a villa garage on Vespucci Island and the Firebug Dominator at La Cascara Motel, Port Gellhorn.",
+    "detail": "Red Bull puts the Penumbra's registration at $6,750 and the Dominator's at $2,950, and says the first registration is free; ALLGTA World, which gathers other guides, gives a little over $6,300 for the Penumbra. Only cars without a tracker can be registered at this point, and each kept car needs a garage slot. The Penumbra is behind a gate, with a garage alarm to switch off before you hotwire it; the Dominator is at a guarded hideout (Red Bull). Moses also points you to a free Sultan on a corner near his shop. In Chapter 1, guides say, no other car can be registered or stored. Ultimate Edition owners can have Jason's car resprayed and fitted with the Retro Build kit at Coastal Auto Care on Key Lento in Chapter 1 (SlashGear).",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "recommendation",
+    "status": "reported",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "cars",
+      "registration",
+      "early-game",
+      "collector"
+    ],
+    "asks": [
+      "best looking car early in gta 6",
+      "good car to get in chapter 2",
+      "best early car to keep",
+      "nice car early game no spoilers",
+      "best starter car gta 6",
+      "where to find a cool car early",
+      "first car worth registering",
+      "early sports car location"
+    ],
+    "entities": [
+      "vehicle:maibatsu-penumbra-ff",
+      "vehicle:vapid-firebug-dominator",
+      "character:moses",
+      "location:coastal-auto-care"
+    ],
+    "sources": [
+      {
+        "url": "https://www.redbull.com/int-en/gta-6-best-early-game-cars-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Penumbra FF (villa garage, Vespucci Island, $6,750) and Firebug Dominator (La Cascara Motel, $2,950); first registration free; tracker-free cars only; Sultan near Moses's shop."
+      },
+      {
+        "url": "https://allgtaworld.com/guides/gta-6-best-early-cars",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Penumbra in a Vespucci Island garage, a little over $6,300; Firebug Dominator at La Cascara Motel; no registering in Chapter 1."
+      },
+      {
+        "url": "https://www.slashgear.com/2322507/gta-6-best-early-car-upgrade-chapter-1/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Ultimate Edition respray and Retro Build at Coastal Auto Care in Chapter 1."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.flight-school-not-documented",
+    "text": "No guide read documents a flight, boat or driving school, licence or lessons. Plane controls are first shown by on-screen prompts inside an early Chapter 1 story mission, and aircraft can be stolen from Chapter 1 on.",
+    "detail": "GamerTagMythras, which gathers launch-week guides, says none of them describes a pilot school or licence, and it mentions no boat or driving lessons. GAMES.GG advises following the mission's on-screen prompts where they differ from its own control table. KeenGamer says a P-996 Lazer can be stolen from Mile Zero Air Station as early as Chapter 1, after the opening mission, at the price of a five-star military response. No page ties a reward or unlock to learning to fly.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "aircraft",
+      "boats",
+      "tutorial",
+      "first-timer"
+    ],
+    "asks": [
+      "is there a flight school in gta 6",
+      "how do i learn to fly a plane",
+      "pilot school gta 6",
+      "is there a boat school",
+      "is there a driving school",
+      "flying tutorial gta 6",
+      "do i need a pilot licence",
+      "where does the game teach flying",
+      "flight school rewards"
+    ],
+    "entities": [
+      "vehicle:hauners-p-996-lazer"
+    ],
+    "sources": [
+      {
+        "url": "https://gamertagmythras.com/blog/gta-6/gta-6-planes-helicopters-boats",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "None of the launch-week guides its author read describes a pilot school or licence."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-fly-a-plane-controls-and-steps/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Refers to an in-mission flight tutorial with on-screen prompts; no school or licence."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-get-a-fighter-jet-plane-and-helicopter/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "A Lazer can be stolen from Chapter 1, after the opening mission; no school or lessons."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.boat-aircraft-customising-not-documented",
+    "text": "No guide read documents painting or modifying a boat, plane or helicopter. The 14 mod shops are described for cars and motorcycles, and no page names a marina workshop or hangar that customises.",
+    "detail": "KeenGamer's mod-shop guide frames every shop by a car or motorcycle class; Vice Vinyl's wraps are for road vehicles. GamerTagMythras says no outlet it read lists a boat or aircraft for sale, a hangar to buy, or any paint or livery menu for them. FinalBoss names marinas only as places to find boats; the one boat menu option it gives is Anchor. The Ultimate Edition Shitzu Squalo comes already customised.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "boats",
+      "aircraft",
+      "customisation",
+      "collector"
+    ],
+    "asks": [
+      "can you customize boats in gta 6",
+      "can i paint a plane",
+      "helicopter customization gta 6",
+      "boat mod shop",
+      "aircraft livery gta 6",
+      "is there a hangar to buy",
+      "can you upgrade a boat",
+      "change the colour of a helicopter",
+      "marina workshop gta 6"
+    ],
+    "entities": [
+      "vehicle:shitzu-squalo",
+      "location:vice-vinyl"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-14-mod-shop-locations-and-vehicle-customization/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "All 14 shops described by a car or motorcycle class; nothing on boats or aircraft."
+      },
+      {
+        "url": "https://gamertagmythras.com/blog/gta-6/gta-6-planes-helicopters-boats",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No shop, hangar, marina or livery customising for boats, planes or helicopters in any outlet it read."
+      },
+      {
+        "url": "https://finalboss.io/gta-6-boats-marinas-jet-skis",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Marinas named as places to find boats, with no services; Anchor the only boat menu option."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.vice-city-2002-vehicle-names",
+    "text": "No page read lists the vehicles that return from Vice City (2002). HotCars says the Maibatsu Sanchez first appeared there and is back; a pre-release fan page says the Cheetah is seen in GTA VI screenshots.",
+    "detail": "HotCars also names the PCJ-600, Freeway and Faggio as Vice City bikes, but does not say they return. Game Rant's pre-release list of about 120 vehicles returning to the series ties almost none to an earlier game and none to Vice City, so it cannot settle which come from the 2002 game. The Almanac has not built a list from memory.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious",
+      "completionist"
+    ],
+    "tags": [
+      "vehicles",
+      "vice-city",
+      "returning",
+      "collector"
+    ],
+    "asks": [
+      "vice city cars in gta 6",
+      "which vehicles return from vice city",
+      "original vice city vehicles",
+      "returning cars from the 2002 game",
+      "is the infernus in gta 6",
+      "is the cheetah back",
+      "is the pcj 600 in gta 6",
+      "classic vice city bikes",
+      "old vice city car names"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.hotcars.com/gta-6s-returning-motorcycles-and-whats-changed-since-gta-5/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The Maibatsu Sanchez first appeared in Vice City (2002) and returns."
+      },
+      {
+        "url": "https://gtaintel.com/news/vice-city-iconic-vehicles-cheetah-stinger",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Pre-release: the Cheetah has an appearance in GTA VI marketing screenshots."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-new-returning-vehicles-boats-planes-helicopters-cars/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Pre-release list of returning vehicles; none tied to Vice City in its text."
+      }
+    ],
+    "first_seen": "2026-02-13",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.car-chase-advice",
+    "text": "Chasing a car? Aim at it and trigger Focus: tyres and engine block light up, and a tyre shot can make it swerve. Where a scene allows, one character drives and the other shoots. No guide read covers ramming or losing gang pursuers.",
+    "detail": "Nerds Chalk gives Combat Focus as both sticks pressed together while aiming. The Click says Drive-By Assist is on by default and separate from Targeting, and that controlled, non-lethal shots matter for the Criminal Profile. Spottis's general advice: look past the car you follow to junctions and traffic, leave room to brake, prefer control over top speed on crowded roads, and use the handbrake carefully. autoevolution's review finds the handling more demanding than GTA V's and ramming discouraged. GTA BOOM's chase advice is for police only: break line of sight, and avoid long straights once roadblocks appear.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "driving",
+      "chases",
+      "focus",
+      "stuck"
+    ],
+    "asks": [
+      "how to stop a fleeing car",
+      "tips for car chases",
+      "how to catch a car that runs away",
+      "how to lose gang members chasing me",
+      "shoot the tyres during a chase",
+      "car chase too hard",
+      "how to win a car chase",
+      "stop a car without killing the driver",
+      "pit maneuver gta 6"
+    ],
+    "entities": [
+      "stat:focus",
+      "control:focus"
+    ],
+    "sources": [
+      {
+        "url": "https://nerdschalk.com/gta-6-combat-focus-vehicle-targeting",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Combat Focus while aiming at a vehicle highlights tyres and engine block in yellow."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-how-to-shoot-while-driving/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Split driving and shooting where the scene allows; a tyre shot can make a pursuer swerve; Drive-By Assist on by default."
+      },
+      {
+        "url": "https://www.spottis.com/games/gta-6-tips/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Look past the car you follow; control over top speed; careful handbrake."
+      },
+      {
+        "url": "https://www.autoevolution.com/news/gta-6-review-the-beautiful-depraved-life-278708.html",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Handling more demanding than GTA V; ramming discouraged."
+      },
+      {
+        "url": "https://gtaboom.com/how-to-lose-the-cops-in-gta-6-every-way-to-shake-the-police-4ff9",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Chase advice for police only."
+      }
+    ],
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.bought-garage-problems",
+    "text": "No page read reports a bought garage whose door won't open. GameRiv lists other garage faults: the Real Estate app showing 0 properties (buy at the garage in person instead), a missing map icon, and garages vanishing.",
+    "detail": "GameRiv (29 Nov): garages go on sale after a Chapter 2 story mission; if the free garage Moses promises never arrives, read his outstanding messages or replay from an earlier save. For a vanished garage or a missing Ultimate Edition garage it knows no fix. General steps: make a separate manual save, then fully close and relaunch; reinstalling reportedly did not help, and saves should not be deleted. As of 29 Nov Rockstar had not addressed it; a Rockstar Support ticket is the last resort. A story mission's garage door that stays shut is a different case, with its own note. PlayStation's support page has no known-issues list.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "bug",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "garages",
+      "bug",
+      "stuck"
+    ],
+    "asks": [
+      "my garage won't open",
+      "garage door not opening gta 6",
+      "real estate app shows 0 properties",
+      "can't buy a garage",
+      "bought garage disappeared",
+      "garage icon missing from map",
+      "free garage from moses never came",
+      "garage bug fix",
+      "can't get into my garage"
+    ],
+    "entities": [
+      "app:vice-city-real-estate",
+      "character:moses"
+    ],
+    "sources": [
+      {
+        "url": "https://gameriv.com/gta-6-garage-bug-0-properties-available/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "0 properties in the app (buy in person), missing icon, vanished garages, Moses's garage missing; unaddressed as of 29 Nov."
+      },
+      {
+        "url": "https://meowdb.com/gta6/glitches",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Its garage-door entry is a story mission's door, not a bought garage."
+      },
+      {
+        "url": "https://www.gamingdeputy.com/france/gta-6-portes-bloquees-bugs-solutions/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Three stuck-door cases, none a bought garage."
+      },
+      {
+        "url": "https://www.playstation.com/en-us/support/games/gta-vi-game/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "No known-issues list; nothing on garages."
+      }
+    ],
+    "first_seen": "2026-11-29",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,

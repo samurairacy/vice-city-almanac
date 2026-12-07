@@ -395,7 +395,7 @@
   {
     "id": "arsenal.ammo-types",
     "text": "Ammo comes in separate types: pistol, revolver, SMG, shotgun, assault rifle, tactical rifle, sniper, small-game rifle and machine gun.",
-    "detail": null,
+    "detail": "George In The Meta saw nine types listed at Chuck's Tackle & Shot.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -429,10 +429,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Dexerto's wiki menu files nine ammo types under Equipment."
+      },
+      {
+        "url": "https://gitm.gg/guides/gta-6-ammo-types/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The store listed nine ammo types, with a price for each it could read."
       }
     ],
-    "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -4106,7 +4113,8 @@
       "does this gun shop have storage"
     ],
     "entities": [
-      "term:weapon-locker"
+      "term:weapon-locker",
+      "location:gellhorn-outfitters"
     ],
     "sources": [
       {
@@ -5155,7 +5163,8 @@
       "weapon:deever-tech-dsg",
       "weapon:vom-feuer-vf5c",
       "weapon:fairview-kalinga-50",
-      "weapon:hillinger-heathen"
+      "weapon:hillinger-heathen",
+      "location:griffin-shooting-range"
     ],
     "sources": [
       {
@@ -5434,7 +5443,8 @@
       "silencer on the go"
     ],
     "entities": [
-      "system:loadout"
+      "system:loadout",
+      "location:ammu-nation-stores"
     ],
     "sources": [
       {
@@ -5965,7 +5975,7 @@
   {
     "id": "arsenal.ammo-pack",
     "text": "The Ammo Pack ($950) refills every standard ammo type at once and can be kept in your vehicle.",
-    "detail": null,
+    "detail": "GameSight (24 Nov) saw the $950 price itself.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -6008,10 +6018,17 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://grandtheftautowiki.com/articles/gta-6-ammu-nation-gun-shop-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Ammo Pack $950, refilling every standard type (observed)."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7534,7 +7551,9 @@
       "crouch button",
       "stealth tips",
       "avoid detection",
-      "break line of sight"
+      "break line of sight",
+      "keep getting caught sneaking",
+      "how do i stop getting spotted"
     ],
     "entities": [
       "control:crouch"
@@ -8276,53 +8295,6 @@
     ],
     "first_seen": "2026-11-15",
     "last_checked": "2026-12-06",
-    "version": null,
-    "dispute": null,
-    "impact": 2
-  },
-  {
-    "id": "arsenal.targeting-lock-on",
-    "text": "A ChatGPT settings summary (5 Dec) picks Lock-On as the targeting mode; no thread or test we hold says it makes gunfights easier.",
-    "detail": "No source we opened lists the targeting options or the default.",
-    "kind": "recommendation",
-    "status": "lead",
-    "spoiler": 0,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "casual"
-    ],
-    "tags": [
-      "settings",
-      "aiming"
-    ],
-    "asks": [
-      "best aim settings",
-      "easiest targeting mode",
-      "lock on aim",
-      "best aim assist setting",
-      "auto aim",
-      "aim too hard",
-      "free aim vs assisted",
-      "aiming settings combat",
-      "snap to target",
-      "targeting mode options",
-      "gunfights too hard"
-    ],
-    "entities": [
-      "setting:targeting"
-    ],
-    "sources": [
-      {
-        "url": "https://chatgpt.com/",
-        "stance": "supports",
-        "access": "relay",
-        "note": "ChatGPT tip summary of 5 Dec supplied to the project; it names no thread."
-      }
-    ],
-    "first_seen": "2026-12-05",
-    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -16813,7 +16785,9 @@
       "heavy vs light armour",
       "armour levels like gta 5",
       "is the fancy vest worth it",
-      "armor 250"
+      "armor 250",
+      "is there better armour hidden somewhere",
+      "outfit that makes you tougher"
     ],
     "entities": [
       "gear:body-armor"
@@ -24592,7 +24566,7 @@
   {
     "id": "arsenal.ammo-carry-limit",
     "text": "No guide read gives how much ammo you can carry or anything that raises it. Ammo is kept by type, and you carry two sidearms and two long guns; the rest stay in the trunk or the weapon locker.",
-    "detail": "Read on 7 Dec: Dexerto's ammo page (types only), AlcastHQ's weapons list.",
+    "detail": "Read on 7 Dec: Dexerto's ammo page (types only), AlcastHQ's weapons list. George In The Meta (21 Nov) says each type has a cap and the store shows Full at it, but gives no figure.",
     "action": null,
     "action_spoiler": null,
     "kind": "open-question",
@@ -24614,7 +24588,9 @@
       "ammo cap",
       "ammo limit",
       "how much ammo can i hold",
-      "increase ammo capacity"
+      "increase ammo capacity",
+      "cant buy any more ammo",
+      "ammo full cant buy"
     ],
     "entities": [],
     "sources": [
@@ -24637,6 +24613,13 @@
         "stance": "supports",
         "access": "refused",
         "note": "What the leads carry is fixed: no bigger bag, no upgrade, no slots earned by progress; the personal vehicle's trunk is the reserve."
+      },
+      {
+        "url": "https://gitm.gg/guides/gta-6-ammo-types/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Each ammo type has a cap; Buy Max shows Full at it. No figure given."
       }
     ],
     "first_seen": "2026-11-19",
@@ -25570,7 +25553,9 @@
       "weapons carry over after story",
       "final chapter weapons"
     ],
-    "entities": [],
+    "entities": [
+      "location:ammu-nation-stores"
+    ],
     "sources": [
       {
         "url": "https://beebom.com/gta-6-how-to-save-weapons/",
@@ -25628,7 +25613,9 @@
       "make my gun gold",
       "range wrap reward"
     ],
-    "entities": [],
+    "entities": [
+      "location:ammu-nation-stores"
+    ],
     "sources": [
       {
         "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/scorpio-nipper-38/",
@@ -25705,7 +25692,9 @@
       "does the ammo cheat disable trophies",
       "ammo duplication"
     ],
-    "entities": [],
+    "entities": [
+      "cheat:infinite-ammo"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-cheats/",
@@ -25834,7 +25823,10 @@
       "do attachments change stats",
       "add a scope to my gun"
     ],
-    "entities": [],
+    "entities": [
+      "system:loadout",
+      "location:ammu-nation-stores"
+    ],
     "sources": [
       {
         "url": "https://www.gfinityesports.com/article/gta-6-weapon-modding-guide",
@@ -25917,7 +25909,9 @@
       "best weapon for air targets",
       "launcher or rifle for helicopters"
     ],
-    "entities": [],
+    "entities": [
+      "system:wanted-level"
+    ],
     "sources": [
       {
         "url": "https://gametyrant.com/news/how-to-escape-from-police-helicopters-in-gta-6",
@@ -25942,6 +25936,238 @@
       }
     ],
     "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.targeting-compared-with-older-games",
+    "text": "Aiming is less automatic than in GTA V: Engadget says Targeting defaults to Partial and Lock-On is the setting closest to GTA V's, and The Tab says V's near-automatic lock is mostly gone. One reviewer prefers RDR2's auto-aim.",
+    "detail": "Engadget's Kris Holt, about 12 hours in, found the shooting underdeveloped and aiming hard; Lock-On aims at the closest enemy, and a separate option switches targets with the right stick. The Tab's Kieran Galpin says players now lean on their own aim and on Focus. Daily Downforce's Josh Mull found the guns very inaccurate without Focus and missed RDR2's lock-and-flick headshots. autoevolution's Bogdan Popa found aiming hard to master on default settings. The AU Review's Matthew Arcari, by contrast, found the gunplay punchier and more responsive than in earlier games, and free aim more satisfying. None gives aim-assist figures.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "sentiment",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "aiming",
+      "settings",
+      "reviews",
+      "veteran"
+    ],
+    "asks": [
+      "is aiming harder than gta 5",
+      "does gta 6 have gta 5 lock on",
+      "aim assist compared to red dead 2",
+      "why is aiming so hard in gta 6",
+      "make aiming feel like gta 5",
+      "is the lock on weaker than gta 5",
+      "auto aim like rdr2",
+      "what reviews say about the shooting",
+      "default targeting mode"
+    ],
+    "entities": [
+      "setting:targeting",
+      "setting:lock-on-target-switch",
+      "stat:focus"
+    ],
+    "sources": [
+      {
+        "url": "https://www.engadget.com/2323542/change-these-settings-if-you-want-gta-6-to-feel-like-old-gta/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Targeting defaults to Partial; Lock-On aims at the closest enemy, like GTA 5."
+      },
+      {
+        "url": "https://thetab.com/2026/11/27/awful-at-shooting-in-gta-vi-changing-the-settings-will-make-you-a-glorified-assassin",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "GTA V locked on almost at once; in GTA VI that is mostly gone."
+      },
+      {
+        "url": "https://www.autoevolution.com/news/gta-6-review-the-beautiful-depraved-life-278708.html",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Aiming hard to master on default settings."
+      },
+      {
+        "url": "https://dailydownforce.com/grand-theft-auto-6-review-insincere-city/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Guns inaccurate without Focus; RDR2's auto-aim flick preferred."
+      },
+      {
+        "url": "https://www.theaureview.com/games/grand-theft-auto-vi-review/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Gunplay punchier and more responsive than earlier entries; no lock-on comparison."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.ammo-box-prices",
+    "text": "Ammo seen at Chuck's Tackle & Shot: pistol 50 for $24, revolver 50 for $32, shotgun 10 for $15, assault rifle 30 for $22, tactical rifle 30 for $36, sniper 20 for $45, machine gun 100 for $260. No page compares stores.",
+    "detail": "George In The Meta read these off its own PS5 streams (updated 1 Dec); GameSight saw the same pistol and shotgun prices and gives the rest from another site. The Ammo Pack ($950) refills every standard type. Explosives cost the same at Chuck's, Tequesta Guns & Ammo and Prestige Firearms, all three below list price (AllThingsHow); whether firearm ammo is priced differently or discounted anywhere is not documented.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "ammo",
+      "prices",
+      "ammu-nation",
+      "optimiser"
+    ],
+    "asks": [
+      "how much does ammo cost",
+      "ammo prices gta 6",
+      "is ammo cheaper at some stores",
+      "do ammu-nation prices differ",
+      "price of pistol ammo",
+      "cheapest place to buy ammo",
+      "sniper ammo price",
+      "how much are shotgun shells",
+      "machine gun ammo cost"
+    ],
+    "entities": [
+      "location:chucks-tackle-and-shot",
+      "location:ammu-nation-stores"
+    ],
+    "sources": [
+      {
+        "url": "https://gitm.gg/guides/gta-6-ammo-types/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Per-box prices observed at Chuck's Tackle & Shot."
+      },
+      {
+        "url": "https://grandtheftautowiki.com/articles/gta-6-ammu-nation-gun-shop-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Pistol $24 for 50 and shotgun $15 for 10 observed; others credited to Dexerto's wiki."
+      },
+      {
+        "url": "https://allthings.how/gta-6-sticky-bombs-grenades-where-to-buy/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Explosives priced the same at three stores, below list; no firearm ammo prices."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.store-wont-sell-ammo",
+    "text": "Store won't sell you ammo? Guides give these reasons: that type is full (Buy Max shows Full), launcher and big-sniper ammo sell only at Expanded stores, Chuck's stays mostly locked early on, or the shop closed after trouble nearby.",
+    "detail": "A purchase of $1,000 or more, and every bundle, is paid from BuckMe rather than cash (GameSight, 6cheats). A fan bug tracker (GTA6BUGS) lists a bug where the clerk will not sell SMG ammo; suggested fixes, none confirmed, are firing some rounds, buying the SMG so it is owned, or trying an Expanded store. No page read says a wanted level stops you buying in GTA VI. Expanded stores, per 6cheats: Big Shots, Woodhatch, Phil's Ammu-Nation, Black Eagle, Iron & Oak and Prestige Firearms.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "ammo",
+      "ammu-nation",
+      "stuck"
+    ],
+    "asks": [
+      "ammu-nation won't sell me ammo",
+      "why can't i buy ammo",
+      "ammo says full",
+      "can't buy rocket ammo",
+      "where to buy launcher ammo",
+      "can't buy smg ammo",
+      "can i buy ammo with a wanted level",
+      "ammo shop closed",
+      "buy max not working"
+    ],
+    "entities": [
+      "location:ammu-nation-stores",
+      "location:chucks-tackle-and-shot",
+      "location:phils-ammu-nation",
+      "app:buckme"
+    ],
+    "sources": [
+      {
+        "url": "https://gitm.gg/guides/gta-6-ammo-types/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Buy Max shows Full at the cap."
+      },
+      {
+        "url": "https://grandtheftautowiki.com/articles/gta-6-ammu-nation-gun-shop-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Launcher and big-sniper ammo only at Expanded stores; $1,000+ needs BuckMe; a shop can close after a robbery or nearby disturbance (seen at Chuck's)."
+      },
+      {
+        "url": "https://www.6cheats.com/en/guides/gta-6-ammu-nation-how-to-buy-weapons-locked",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Expanded-only ammo; Chuck's mostly locked until the early long-gun purchase; BuckMe over $1,000."
+      },
+      {
+        "url": "https://allthings.how/gta-6-sticky-bombs-grenades-where-to-buy/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Items can show as sold out; Buy Max stops at the carry limit."
+      },
+      {
+        "url": "https://gta6bugs.com/bugs/gta-6-cant-buy-smg-ammo-ammu-nation",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "SMG ammo refusal bug; workarounds unconfirmed."
+      }
+    ],
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,

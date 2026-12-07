@@ -860,7 +860,9 @@
       "split screen",
       "when is online coming",
       "solo only",
-      "multiplayer release date"
+      "multiplayer release date",
+      "does story progress carry to online",
+      "unlocks shared with online"
     ],
     "entities": [
       "term:gta-online"
@@ -2400,7 +2402,9 @@
       "how long to download patch",
       "storage space needed for update",
       "patch file size",
-      "update too big"
+      "update too big",
+      "how big is the newest patch",
+      "latest update how many gigs"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -2894,7 +2898,8 @@
       "permanent wanted level",
       "cops chase forever",
       "should i update to fix police",
-      "can't escape cops no matter what"
+      "can't escape cops no matter what",
+      "wanted level lasts too long"
     ],
     "entities": [
       "patch:launch-update-01-002-002",
@@ -5877,7 +5882,9 @@
       "weapon handoff glitch",
       "partner weird in shops",
       "was the partner bug patched",
-      "partner drives into things"
+      "partner drives into things",
+      "npc partner stuck in a mission",
+      "teammate not following me"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -5925,7 +5932,9 @@
       "lost control of character",
       "floating in the air bug",
       "random teleport bug",
-      "glitches fixed in title update"
+      "glitches fixed in title update",
+      "clipping through walls fixed",
+      "falling through the map patched"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -6912,7 +6921,10 @@
       "update changed rewards",
       "did rockstar nerf",
       "interest not paying",
-      "stunt jump reward bug"
+      "stunt jump reward bug",
+      "is robbing still worth it after the update",
+      "did the patch change robbery money",
+      "did prices go up after the update"
     ],
     "entities": [
       "patch:title-update-930-087-001",
@@ -7676,7 +7688,9 @@
       "lost progress update",
       "continue old playthrough after patch",
       "phone calls missing from story",
-      "missing story calls"
+      "missing story calls",
+      "should i restart after the patch",
+      "old save still fine"
     ],
     "entities": [
       "system:save-game",
@@ -9081,10 +9095,14 @@
       "did an update add more checkpoints to missions",
       "did the update make missions easier",
       "mission difficulty patched",
-      "checkpoint changes in the update"
+      "checkpoint changes in the update",
+      "do old mission tricks still work after the patch",
+      "did the update change hard missions",
+      "strategies still work after update"
     ],
     "entities": [
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "system:mission-checkpoints"
     ],
     "sources": [
       {
@@ -9738,7 +9756,11 @@
       "carry over from older rockstar games",
       "bonus for old players"
     ],
-    "entities": [],
+    "entities": [
+      "term:gta-online",
+      "term:gta-plus",
+      "term:vintage-vice-city-pack"
+    ],
     "sources": [
       {
         "url": "https://www.pushsquare.com/news/2026/06/gta-6-ps5-pre-orders-come-with-a-bonus-but-you-must-be-very-careful",
@@ -9793,7 +9815,8 @@
     ],
     "entities": [
       "app:snapmatic",
-      "patch:title-update-930-087-001"
+      "patch:title-update-930-087-001",
+      "app:buckme"
     ],
     "sources": [
       {
@@ -9910,7 +9933,9 @@
       "subscription to play gta 6",
       "do i have to buy it to stream"
     ],
-    "entities": [],
+    "entities": [
+      "term:xbox-cloud-gaming"
+    ],
     "sources": [
       {
         "url": "https://engadget.com/2328792/can-you-play-gta-6-from-external-hard-drive",
@@ -10000,6 +10025,115 @@
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.no-city-frame-drop-fix",
+    "text": "No update so far fixes frame drops in the city: the 30 November notes' only frame-rate fix is for Xbox Series X|S after resuming the game, and the 23 November update lists none.",
+    "detail": "The 30 November update's other graphics fixes are for textures, shadows, level of detail and pop-in (NiaDB). The game targets 30 fps on every console, which its own notes cover.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "performance",
+      "updates"
+    ],
+    "asks": [
+      "did the patch fix lag in the city",
+      "frame drops downtown fixed",
+      "fps drops update",
+      "stuttering in vice city patch",
+      "performance patch",
+      "when will they fix the frame rate",
+      "is there a performance update",
+      "city lag fix"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001",
+      "patch:launch-update-01-002-002"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Both updates' notes; the only frame-rate item is the Xbox fix after resuming."
+      },
+      {
+        "url": "https://meowdb.com/gta6/patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Both updates' notes; frame rate only in the Xbox resume fix; other graphics fixes are textures, shadows, detail and pop-in."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.updates-are-small-downloads",
+    "text": "No page read says an update makes you download the whole game again. The two updates so far were small: about 0.6 GB on PS5 and 1.6 GB on Xbox (23 Nov), 1.18 GB and 2.34 GB (30 Nov).",
+    "detail": "Neither page mentions a redownload. Against an install of up to 212 GB, the sizes are those of patches; the size of each update and of the install have their own notes.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "updates",
+      "storage"
+    ],
+    "asks": [
+      "do i have to redownload the game",
+      "update redownload whole game",
+      "how big are patches",
+      "update size every time",
+      "does every patch need 200 gb",
+      "storage space for updates",
+      "full reinstall after update",
+      "patch download small or big"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001",
+      "patch:launch-update-01-002-002",
+      "term:title-update"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "PS5 603 MB and Xbox 1.6 GB on 23 Nov; PS5 1.178 GB and Xbox 2.34 GB on 30 Nov."
+      },
+      {
+        "url": "https://meowdb.com/gta6/patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About 600 MB and 1.6 GB on 23 Nov; about 1.18 GB and 2.3 GB on 30 Nov."
+      }
+    ],
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }

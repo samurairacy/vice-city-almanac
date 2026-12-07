@@ -1013,7 +1013,9 @@
       "post credits completion",
       "lucia clothes before release",
       "timed tasks expire",
-      "missable checklist items"
+      "missable checklist items",
+      "will things lock if i ignore the story",
+      "free roam without missing stuff"
     ],
     "entities": [
       "system:completion-checklist",
@@ -3609,7 +3611,8 @@
       "cheat codes not working",
       "cheats cancel each other",
       "where do i type cheats",
-      "dial cheats on phone like gta 5"
+      "dial cheats on phone like gta 5",
+      "entered a cheat and nothing happened"
     ],
     "entities": [
       "system:cheats",
@@ -3665,7 +3668,9 @@
       "achievements disabled",
       "cheats permanent",
       "can i use cheats safely",
-      "cheat session"
+      "cheat session",
+      "do cheats stop trophies",
+      "will cheats ruin my platinum"
     ],
     "entities": [
       "system:cheats"
@@ -17601,7 +17606,9 @@
       "collectible-set:cocaine-flamingos",
       "app:waink",
       "location:brooks-boatworks",
-      "system:progress-database"
+      "system:progress-database",
+      "collectible-set:meteorites",
+      "collectible-set:doubloons"
     ],
     "sources": [
       {
@@ -17884,7 +17891,8 @@
     ],
     "entities": [
       "cheat:raise-heat-level",
-      "system:cheats"
+      "system:cheats",
+      "system:wanted-level"
     ],
     "sources": [
       {
@@ -18124,7 +18132,8 @@
     ],
     "entities": [
       "cheat:parachute",
-      "system:cheats"
+      "system:cheats",
+      "activity:base-jumps"
     ],
     "sources": [
       {
@@ -18307,7 +18316,8 @@
     ],
     "entities": [
       "cheat:unlimited-nitrous",
-      "system:cheats"
+      "system:cheats",
+      "activity:stunt-jumps"
     ],
     "sources": [
       {
@@ -19702,7 +19712,8 @@
     ],
     "entities": [
       "cheat:hauners-p-996-lazer",
-      "system:cheats"
+      "system:cheats",
+      "vehicle:hauners-p-996-lazer"
     ],
     "sources": [
       {
@@ -20302,7 +20313,8 @@
     ],
     "entities": [
       "cheat:move-time-forward",
-      "system:cheats"
+      "system:cheats",
+      "collectible-set:luxury-watches"
     ],
     "sources": [
       {
@@ -20363,7 +20375,8 @@
     ],
     "entities": [
       "cheat:pause-time-of-day",
-      "system:cheats"
+      "system:cheats",
+      "collectible-set:luxury-watches"
     ],
     "sources": [
       {
@@ -20959,7 +20972,8 @@
     ],
     "entities": [
       "cheat:migraine",
-      "system:cheats"
+      "system:cheats",
+      "system:wanted-level"
     ],
     "sources": [
       {
@@ -28530,7 +28544,9 @@
       "magazines not on map",
       "how to see found collectibles",
       "why aren't found items marked",
-      "collectible markers setting"
+      "collectible markers setting",
+      "does the map mark collectibles i found",
+      "see picked up collectibles on the map"
     ],
     "entities": [
       "system:progress-database",
@@ -29170,7 +29186,8 @@
       "mission:maritime-dispute",
       "region:bobcat-key",
       "region:capri",
-      "region:watson-bay"
+      "region:watson-bay",
+      "character:kenton-rees"
     ],
     "sources": [
       {
@@ -29521,7 +29538,8 @@
       "activity:pool",
       "activity:mini-golf",
       "activity:video-games",
-      "activity:meditation"
+      "activity:meditation",
+      "collectible-set:basketball-hoops"
     ],
     "sources": [
       {
@@ -30459,8 +30477,8 @@
       "activity:treasure-diving",
       "mission:maritime-dispute",
       "region:bobcat-key",
-      "region:capri",
-      "region:watson-bay"
+      "collectible-set:underwater-discoveries",
+      "character:kenton-rees"
     ],
     "sources": [
       {
@@ -30514,9 +30532,8 @@
     "entities": [
       "character:kenton-rees",
       "activity:treasure-diving",
-      "collectible-set:doubloons",
-      "collectible-set:meteorites",
-      "collectible-set:kenton-sets"
+      "collectible-set:kenton-sets",
+      "collectible-set:underwater-discoveries"
     ],
     "sources": [
       {
@@ -30579,7 +30596,9 @@
       "collectible-set:discovered-styles",
       "collectible-set:basketball-hoops",
       "collectible-set:stunts",
-      "collectible-set:kenton-sets"
+      "collectible-set:kenton-sets",
+      "collectible-set:book-swaps",
+      "app:waink"
     ],
     "sources": [
       {
@@ -30602,6 +30621,73 @@
       }
     ],
     "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "completion.sets-open-later"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "completion.random-events-not-a-checklist-line",
+    "text": "Random encounters are not a line on the 100% checklist: PowerPyx's and NiaDB's lists of its lines have none, and gta.guide says so outright. Whether some feed other lines is not known.",
+    "detail": "gta.guide adds that a finished random event generally does not come back, while one you passed by may turn up again.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist"
+    ],
+    "tags": [
+      "completion",
+      "random-events"
+    ],
+    "asks": [
+      "do random encounters count for 100",
+      "random events needed for completion",
+      "missed a random event will i lose 100 percent",
+      "strangers on the street completion",
+      "world events completion list",
+      "do i need every random encounter",
+      "is there a random events counter",
+      "random event tracker"
+    ],
+    "entities": [
+      "system:completion-checklist",
+      "activity:random-events"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Lists every checklist line; none is for random events or encounters."
+      },
+      {
+        "url": "https://meowdb.com/gta6/checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Its list of lines has none for random events; it says more rows may follow."
+      },
+      {
+        "url": "https://gta.guide/gta-6/guides/how-random-events-work",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No separate line for random events; whether they count toward other tasks is not known."
+      }
+    ],
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,

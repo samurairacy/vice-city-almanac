@@ -2557,7 +2557,8 @@
       "does turning off the alarm matter",
       "is it better to hold up stores peacefully",
       "pointing a gun at the clerk penalty",
-      "why is my criminal rep getting worse"
+      "why is my criminal rep getting worse",
+      "does how i do a robbery change anything"
     ],
     "entities": [
       "system:criminal-profile",
@@ -6625,7 +6626,8 @@
       "scout a robbery",
       "difficulty of illegal operation",
       "see loot before raiding",
-      "yellow marker heist info"
+      "yellow marker heist info",
+      "how to find robbery hideouts on the map"
     ],
     "entities": [
       "activity:illegal-operation-raid"
@@ -21401,7 +21403,9 @@
       "closed due to robbery",
       "cooldown on stores",
       "store locked after robbing",
-      "how long stores stay closed"
+      "how long stores stay closed",
+      "robbery icon gone from the map",
+      "store robbery disappeared"
     ],
     "entities": [
       "activity:store-robbery",
@@ -23898,6 +23902,12 @@
     "first_seen": "2026-11-24",
     "last_checked": "2026-12-07",
     "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "law-crime.illegal-ops-count-forty-with-store"
+      }
+    ],
     "dispute": null,
     "impact": 1
   },
@@ -25771,7 +25781,9 @@
       "can i get missed watches again",
       "tyrone after story",
       "do stores reset",
-      "missed robbery collectibles gone forever"
+      "missed robbery collectibles gone forever",
+      "redo robberies after the end",
+      "repeat heists post game"
     ],
     "entities": [
       "activity:large-bank-vaults",
@@ -26184,7 +26196,9 @@
       "brandishing wanted level",
       "gun icon heat",
       "can i walk with rifle on back",
-      "pedestrians call cops gun"
+      "pedestrians call cops gun",
+      "why do people run away from me",
+      "npcs scared of me"
     ],
     "entities": [
       "system:heat",
@@ -27971,6 +27985,12 @@
     "first_seen": "2026-11-23",
     "last_checked": "2026-12-07",
     "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "law-crime.busted-wasted-losses"
+      }
+    ],
     "dispute": null,
     "impact": 1
   },
@@ -28282,6 +28302,12 @@
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "law-crime.mission-wanted-levels"
+      }
+    ],
     "dispute": null,
     "impact": 1
   },
@@ -28382,7 +28408,10 @@
       "south beach stores to rob"
     ],
     "entities": [
-      "activity:store-robbery"
+      "activity:store-robbery",
+      "region:vice-beach",
+      "region:ocean-beach",
+      "region:washington-beach"
     ],
     "sources": [
       {
@@ -28431,6 +28460,16 @@
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "law-crime.stick-up-count-91"
+      },
+      {
+        "type": "depends-on",
+        "claim": "law-crime.stick-up-count-109"
+      }
+    ],
     "dispute": null,
     "impact": 1
   },
@@ -28464,7 +28503,10 @@
       "where to rob near ambrosia"
     ],
     "entities": [
-      "activity:store-robbery"
+      "activity:store-robbery",
+      "region:kelly-county",
+      "region:grassrivers",
+      "location:gas-station"
     ],
     "sources": [
       {

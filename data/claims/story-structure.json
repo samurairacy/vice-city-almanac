@@ -181,8 +181,8 @@
   "detail": "GTABase counts short tutorial-style steps (for example Deposit Cash Into BuckMe, Save for the Future) as missions. Other lists leave these out, so totals differ by counting rule rather than by content.\nIt rests only on pages the Almanac has not read, because their sites refuse automated readers.",
   "kind": "fact",
   "status": "disputed",
-  "spoiler": 0,
-  "chapter_from": null,
+  "spoiler": 1,
+  "chapter_from": 1,
   "chapter_to": null,
   "platform": null,
   "audience": [
@@ -206,7 +206,9 @@
    "how many quests in the campaign"
   ],
   "entities": [
-   "mission:prologue"
+   "mission:prologue",
+   "mission:save-for-the-future",
+   "mission:deposit-cash-into-buckme"
   ],
   "sources": [
    {
@@ -254,7 +256,8 @@
    "mission count",
    "how many main missions",
    "side missions count",
-   "story mission list"
+   "story mission list",
+   "how close am i to the end of the story"
   ],
   "entities": [
    "mission:prologue"
@@ -428,7 +431,9 @@
    "how to tell optional missions on map",
    "map blip meaning",
    "side quests map symbol",
-   "map key colours"
+   "map key colours",
+   "new icons appeared on my map",
+   "lots of new markers on the map"
   ],
   "entities": [],
   "sources": [
@@ -1009,7 +1014,8 @@
    "save locked police"
   ],
   "entities": [
-   "system:save-game"
+   "system:save-game",
+   "system:wanted-level"
   ],
   "sources": [
    {
@@ -1277,7 +1283,9 @@
    "how to replay story",
    "replay option in pause menu",
    "rewatch a mission",
-   "keep old save to replay"
+   "keep old save to replay",
+   "can i undo a choice",
+   "change a decision i already made"
   ],
   "entities": [
    "system:save-game",
@@ -4354,7 +4362,8 @@
    "games console at the house"
   ],
   "entities": [
-   "chapter:chapter-2"
+   "chapter:chapter-2",
+   "activity:video-games"
   ],
   "sources": [
    {
@@ -6733,6 +6742,12 @@
   "first_seen": null,
   "last_checked": "2026-12-07",
   "version": null,
+  "related": [
+   {
+    "type": "depends-on",
+    "claim": "story-structure.ch4-missables-lost-after-sunset"
+   }
+  ],
   "dispute": null,
   "impact": 2
  },
@@ -12596,7 +12611,9 @@
    "dunk not calling",
    "mission with no map icon",
    "phone call to start mission",
-   "where is painkiller supplier"
+   "where is painkiller supplier",
+   "who keeps phoning lucia",
+   "same person calling lucia twice"
   ],
   "entities": [
    "mission:got-pills-painkiller-supplier",
@@ -22231,7 +22248,8 @@
    "character:raul-bautista",
    "mission:close-surveillance",
    "mission:delivery-method",
-   "location:vice-city-international-airport"
+   "location:vice-city-international-airport",
+   "mission:power-play"
   ],
   "sources": [
    {
@@ -22401,7 +22419,7 @@
   "text": "Headliners gives Brass Knuckles and the DWNFALL trophy. PowerPyx calls the big man upstairs the strongest melee opponent in the game: dodge his blows, and use a knife from the bar counter on him.",
   "kind": "fact",
   "status": "reported",
-  "spoiler": 1,
+  "spoiler": 2,
   "chapter_from": 4,
   "chapter_to": 4,
   "platform": null,
@@ -22795,7 +22813,8 @@
    "chapter 4 dock battle"
   ],
   "entities": [
-   "mission:sunset"
+   "mission:sunset",
+   "control:switch-character"
   ],
   "sources": [
    {
@@ -29495,7 +29514,9 @@
    "new player start with gta 6",
    "standalone or sequel",
    "need backstory before playing",
-   "first gta game where to start"
+   "first gta game where to start",
+   "do i have to play gta 5 first",
+   "play the older games before this one"
   ],
   "entities": [
    "region:leonida"
@@ -30155,7 +30176,8 @@
    "replay a story mission like gta 5",
    "restart checkpoint to see cutscene",
    "missed story scene",
-   "load old save to rewatch"
+   "load old save to rewatch",
+   "skip cutscenes and watch later"
   ],
   "entities": [
    "system:cutscenes",
@@ -30462,7 +30484,9 @@
    "save rolled back",
    "checkpoint lost after quitting",
    "prologue doesn't save",
-   "how to avoid losing progress"
+   "how to avoid losing progress",
+   "my save got messed up",
+   "save broken after a crash"
   ],
   "entities": [
    "system:save-game",
@@ -34516,7 +34540,8 @@
    "mission:ch4-mariana-field-delivery-run",
    "mission:ch4-kelly-county-water-pickup-run",
    "mission:ch4-leonard-county-final-run",
-   "character:pete-wozniak"
+   "character:pete-wozniak",
+   "system:wanted-level"
   ],
   "sources": [
    {
@@ -36496,7 +36521,8 @@
   "entities": [
    "mission:pipework",
    "character:brian-heder",
-   "character:jason-duval"
+   "character:jason-duval",
+   "item:macizo-cigars"
   ],
   "sources": [
    {
@@ -41760,7 +41786,9 @@
    "mission glitch won't continue",
    "report bug to rockstar",
    "restart mission fix",
-   "progress blocked story mission"
+   "progress blocked story mission",
+   "went to the marker and nothing there",
+   "mission spot empty"
   ],
   "entities": [
    "system:mission-checkpoints",
@@ -43230,7 +43258,9 @@
    "some missions only start at night",
    "soft locked no main mission",
    "how to trigger the next main mission",
-   "progression bug fixed in patch"
+   "progression bug fixed in patch",
+   "side character icon gone from map",
+   "quest giver vanished from the map"
   ],
   "entities": [
    "system:story-recap",
@@ -48552,6 +48582,12 @@
   "first_seen": "2026-11-18",
   "last_checked": "2026-12-07",
   "version": null,
+  "related": [
+   {
+    "type": "depends-on",
+    "claim": "story-structure.boobie-time-start"
+   }
+  ],
   "dispute": null,
   "impact": 1
  },
@@ -48652,7 +48688,9 @@
   ],
   "entities": [
    "mission:send-more-money-to-lorena",
-   "system:buckme-checking"
+   "system:buckme-checking",
+   "app:buckme",
+   "character:lorena"
   ],
   "sources": [
    {
@@ -48685,5 +48723,57 @@
   "version": null,
   "dispute": "dispute.lorena-transfers-required",
   "impact": 2
+ },
+ {
+  "id": "story-structure.heist-quiet-run-rests-on-prep",
+  "text": "The Cartel Heist has no approach menu: Game Rant says it can be done quietly only if the prep missions' key objectives were all met, and an alarm makes the rest of it loud.",
+  "detail": "Game Rant's objectives: protect all the cargo in Company Property, get everything out of the contact in The Missing Link, the practice in Safe Word, and all three cell towers in Hidden Charges, the one it says players most often miss. Inside the job the choices are play: keeping quiet or restarting at an alarm. Its quiet-run take, $10,000,000, is far above the $120,000 PowerPyx gives and what players report; the Almanac has not settled the difference.",
+  "action": null,
+  "kind": "mechanic",
+  "status": "reported",
+  "spoiler": 2,
+  "chapter_from": 3,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "completionist"
+  ],
+  "tags": [
+   "heist",
+   "stealth"
+  ],
+  "asks": [
+   "can i do the heist in stealth",
+   "loud or quiet heist",
+   "pick an approach for the job",
+   "why did the alarm go off in the heist",
+   "do prep missions matter for the heist",
+   "stealth route not available heist",
+   "how to get the best heist outcome",
+   "restart heist after alarm",
+   "choose how to do the heist"
+  ],
+  "entities": [
+   "mission:the-cartel-heist",
+   "mission:company-property",
+   "mission:the-missing-link",
+   "mission:safe-word",
+   "mission:hidden-charges"
+  ],
+  "sources": [
+   {
+    "url": "https://gamerant.com/gta-6-cartel-heist-stealth-guide-save-nicole/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "A quiet run needs perfect prep results; after an alarm, restart or carry on loud; no selection screen described."
+   }
+  ],
+  "first_seen": "2026-11-22",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
  }
 ]

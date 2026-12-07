@@ -86,7 +86,9 @@
       "cars too fragile setting",
       "accessible combat toggle",
       "beginner friendly settings",
-      "no difficulty menu"
+      "no difficulty menu",
+      "is there a hard mode",
+      "raise the difficulty"
     ],
     "entities": [
       "setting:accessible-combat",
@@ -1731,7 +1733,7 @@
   {
     "id": "settings-controls.targeting-lock-on-for-beginners",
     "text": "If gunfights are a struggle, set Targeting to Lock-On, which Beebom and GTA BOOM suggest for casual play. The Almanac's reading: unlike Accessible Combat, it eases aiming and leaves enemy health alone.",
-    "detail": null,
+    "detail": "Engadget (20 Nov) gives Partial as the default and likens Lock-On to GTA 5's targeting.",
     "kind": "recommendation",
     "status": "reported",
     "spoiler": 0,
@@ -1743,7 +1745,8 @@
       "casual"
     ],
     "tags": [
-      "aiming"
+      "aiming",
+      "settings"
     ],
     "asks": [
       "bad at shooting",
@@ -1756,7 +1759,12 @@
       "is accessible combat cheating",
       "new to shooters",
       "lock on or accessible combat",
-      "difficulty setting"
+      "difficulty setting",
+      "best aim settings",
+      "easiest targeting mode",
+      "lock on aim",
+      "best aim assist setting",
+      "auto aim"
     ],
     "entities": [
       "setting:targeting",
@@ -1780,6 +1788,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Lock-on makes it easier to shoot enemies."
+      },
+      {
+        "url": "https://www.engadget.com/2323542/change-these-settings-if-you-want-gta-6-to-feel-like-old-gta/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Engadget: Targeting defaults to Partial; Lock-On aims at the closest enemy, as GTA 5 did."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "ChatGPT tip summary of 5 Dec supplied to the project; it names no thread."
       }
     ],
     "first_seen": "2026-11-19",
@@ -3039,10 +3060,10 @@
   },
   {
     "id": "settings-controls.gore-toggles",
-    "text": "Display > Visual Effects has a Dismemberment toggle (default Off) and a Blood & Gore level (default High).",
-    "detail": "Corrects the first research summary's placement of Dismemberment under Gameplay. Tier 4 only.",
+    "text": "Display has a Dismemberment toggle and a Blood & Gore Intensity setting (three levels, default High); guides differ on whether Dismemberment starts on or off.",
+    "detail": "AllThingsHow gives Dismemberment on by default; playday gives it off. KeenGamer lists both settings without defaults. Corrects the first research summary's placement of Dismemberment under Gameplay.",
     "kind": "fact",
-    "status": "anecdotal",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -3082,6 +3103,20 @@
         "stance": "mentions",
         "access": "relay",
         "note": "The first research summary placed Dismemberment under Gameplay."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/best-gta-6-settings-to-change-first-motion-blur-aim-and-ps5-pro/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Blood & Gore Intensity (three levels) and a Dismemberment toggle under Display."
+      },
+      {
+        "url": "https://allthings.how/gta-6-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Dismemberment default On; Blood & Gore Intensity default High, 3 of 3, under Display."
       }
     ],
     "first_seen": "2026-11-18",
@@ -4238,7 +4273,9 @@
       "screenshot mode xbox",
       "take pictures from pause",
       "photo mode in the prologue",
-      "how to take nice pictures"
+      "how to take nice pictures",
+      "free camera for photos",
+      "free cam photo mode"
     ],
     "entities": [
       "system:photo-studio",
@@ -8357,7 +8394,9 @@
       "how to call my partner",
       "use the phone",
       "call contact xbox",
-      "how to summon partner"
+      "how to summon partner",
+      "phone buttons again",
+      "controls reminder for the phone"
     ],
     "entities": [
       "control:phone",
@@ -8804,6 +8843,142 @@
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.no-language-filter",
+    "text": "No guide read finds a profanity or language filter. The content settings documented are Dismemberment and Blood & Gore Intensity, under Display.",
+    "detail": "Neither KeenGamer nor AllThingsHow finds a nudity setting either. Output Lag's guide to the age rating and content settings did not load on 7 Dec and was not read.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "settings",
+      "content"
+    ],
+    "asks": [
+      "turn off swearing",
+      "profanity filter",
+      "censor bad language",
+      "settings for younger players",
+      "mute cursing",
+      "parental content options",
+      "hide nudity setting",
+      "child safe mode",
+      "language filter option"
+    ],
+    "entities": [
+      "setting:dismemberment",
+      "setting:blood-and-gore"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/best-gta-6-settings-to-change-first-motion-blur-aim-and-ps5-pro/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Blood & Gore Intensity and Dismemberment under Display; no language filter."
+      },
+      {
+        "url": "https://allthings.how/gta-6-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Dismemberment and Blood & Gore Intensity under Display; no language filter."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-accessibility-settings-guide/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Accessibility settings; no language filter."
+      },
+      {
+        "url": "https://meowdb.com/gta6/best-settings",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Settings by tab; no language filter."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.button-prompt-style-undocumented",
+    "text": "No guide read documents a setting for PlayStation, Xbox or keyboard button prompts, or a fix for wrong ones. UI Text Size only scales prompts, and the Classic scheme moves several actions to other buttons.",
+    "detail": "If prompts seem to show the wrong buttons, check which control scheme is set under Control Scheme, where a preview shows the layout (Output Lag). The game is on PS5 and Xbox Series X|S only.",
+    "action": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "settings",
+      "controls"
+    ],
+    "asks": [
+      "wrong buttons shown on screen",
+      "prompts show xbox buttons on ps5",
+      "change button icons",
+      "controller glyphs setting",
+      "button prompts don't match my controller",
+      "keyboard prompts showing",
+      "prompt says wrong button",
+      "switch button prompt style"
+    ],
+    "entities": [
+      "setting:control-scheme"
+    ],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-accessibility-settings-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "UI Text Size scales text, icons and button prompts; no prompt-style option."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Classic moves run, jump, melee and crouch; no button-by-button remapping; nothing on prompt style."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/best-gta-6-settings-to-change-first-motion-blur-aim-and-ps5-pro/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No prompt-style option among the settings it lists."
+      },
+      {
+        "url": "https://meowdb.com/gta6/best-settings",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No prompt-style option."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }
