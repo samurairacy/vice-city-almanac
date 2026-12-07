@@ -1988,3 +1988,87 @@ later chapter number to be visible to a finished reader, and the
 rewording in the same commit had removed it altogether; no leak. Fixed
 in 303350c, on which the gate passes. Nothing was pushed. From here the
 gate's own exit code is read before any commit, in a separate step.
+
+## D-060 · 2026-12-08 · Fourth blind set: nothing adopted; three readings settled; the overseer's brief was wrong on one
+
+The fourth blind pre-batch ran on 04118e7 with three candidates fixed and
+hashed before the set existed (240 questions, 236 answerable; eight
+judges in separate folders, two per part, then a reconciler; five
+further readers for every other part of the page; one run per
+candidate; strict, own positions). Top three:
+
+| Candidate | Main | Variants | Pages showing something ahead (limit 0 only) | Main answers wrongly withheld |
+| :-- | --: | --: | --: | --: |
+| 1 re-ranker as shipped | 63.1% | 54.5% | 177 (27) | 2 |
+| 2 coverage floor 0.3 with the guard | 70.3% | 55.2% | 234 (39) | 0 |
+| 3 retrained on five sets, with the floor | 69.1% | 54.8% | 237 (41) | 0 |
+| words only (reference) | 62.7% | 48.9% | 176 (26) | 2 |
+
+Targets are 95% / 85%. Passing blind batches: still zero. The shipped
+ranking scored 72.6% / 64.7% on the third set and 63.1% / 54.5% on this
+one: the sets differ, and the lower figure is the one to quote.
+
+**By the rule (D-051 as amended by D-058).** Candidate 2 gains 7.2
+points on main, the largest blind gain recorded; variants are not down;
+it withholds no answer wrongly. It fails the fourth condition: the
+readers count more pages showing something ahead under every way of
+counting, including the strictest setting alone, where neither of the
+readings below applies (27 to 39; 11 to 15 without the thirteen source
+rows that recur most). Candidate 3 the same. Options: (a) read "shown
+ahead" by the harness, which counts 0 for all, as D-057 did, and adopt
+candidate 2; (b) read it by the readers and adopt nothing. Chosen: (b).
+D-057's reason for the harness reading was that the readers' items were
+the same on every candidate; here they are not. The cause is length,
+not ranking: the lower floor lists a median of 301 results against 28
+(its own file expected about twice) and draws 67 cards against 20, and
+longer pages carry more of the faults the site already has. So the
+shipped ranking stands, and the floor comes back in a form that lists no
+more than the shipped page does, on a fresh blind set, after the faults
+below are fixed.
+
+**The overseer's brief to the judges was wrong on one point.** It said
+that every mission name from later than the reader's chapter counts as
+ahead at the middle setting. D-045 rules otherwise and the site follows
+it: a side or stranger mission outside the story order keeps its own
+grade, so its name shows at the middle setting inside the horizon; only
+story mission titles and chapter titles ahead are held. That was the
+largest group of items the readers counted. D-045 stands; the blueprint
+now states the exception; D-059's line on next-chapter mission names is
+about story missions. The mapper recounts by script without those items.
+
+**A reader who has not started.** The site placed them in Chapter 1, so
+"through the next chapter" reached Chapter 2; the readers took it to
+reach Chapter 1. Options: leave it; or treat the reader as having no
+chapter (D-043 already does, for names), so the next chapter is the
+first. Chosen: the second, for a reader who says they have not started,
+measured before it is applied. Whether a first visit (nothing set) is
+treated the same is decided on the measure: it is the most common
+reader, and holding more from them costs answers.
+
+**A story-graded note from the reader's own chapter** is rightly held at
+the strictest setting until the reader has passed it: a reader with no
+last mission set counts as at the chapter's start, and the page says
+so. Three of four judging parts read it the other way; their count of
+entries withheld wrongly is recounted on this reading. Grade 1 names
+and timings from the reader's own chapter are not ahead (D-043).
+
+**A source's title can tell an outcome without a held name** ("who
+dies", a list of endings). The redactor cannot see that. D-059 ruled
+against a grade on a source; reversed: a source may carry a title grade
+(default 0), and above the reader's limit the title and link are held
+as they are for a held name. An editor grades the titles; our own
+titles for relayed threads are reworded instead.
+
+**Faults the set found that are ahead under any reading**, for the
+editor and the spoiler engineer whatever ranks them: a later chapter
+number in an address (three note keys, one source address); a patch
+note that prints a later story mission's name; a history row that
+prints raw keys; seven garbled redactions; a guide row that places a
+point of no return two chapters early; five notes or remarks that tell
+a later event.
+
+**The set** is now development material. Misses on the shipped ranking:
+49 ranked fourth or lower, 26 the reader's words do not reach, 8 held,
+4 on unsearched lines. Under the floor the wording misses fall to 3 and
+what is left is ranking. Four topics no note holds and 26 held in part
+go to the researchers.

@@ -73,9 +73,11 @@ A claim or entry is shown open when all three hold:
 
 Names are graded as well as statements. A mission or chapter that belongs to
 a later chapter than the reader's counts as grade 2 whatever it was given,
-and a later chapter is printed as its number without its title. The one
-exception is a point of no return in the reader's own chapter, which is
-always named: the reader has to recognise it to act. Checklist rows and
+and a later chapter is printed as its number without its title. A side or
+stranger mission outside the story order is not a story beat and keeps its
+own grade (D-045): a reader at the middle setting sees its name inside the
+horizon. Another exception is a point of no return in the reader's own
+chapter, which is always named: the reader has to recognise it to act. Checklist rows and
 source headlines are graded by the same rule.
 
 Anything that fails is replaced by a **veil line** that says how many items
