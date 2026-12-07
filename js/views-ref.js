@@ -622,7 +622,7 @@
 
   var FACETS = {
     mission: [
-      { group: 'chapter', label: 'Chapter', get: function (e) { return e.chapter; }, name: function (v) { return 'Ch ' + v; } },
+      { group: 'chapter', label: 'Chapter', get: function (e) { return e.chapter; }, name: function (v) { return vis().chapterShown(v) ? 'Ch ' + v : 'Later'; } },
       { group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'mission_kind' }
     ],
     weapon: [{ group: 'class', label: 'Class', get: function (e) { return e.sub.weaponClass; }, table: 'weapon_class' }],
@@ -1553,7 +1553,7 @@
     var s = store(), u = ui(), sub = e.sub || {};
     var rows = [];
     var order = s.storyOrder(e);
-    if (e.chapter) rows.push({ k: 'Chapter', v: link(href('chapter', e.chapter), 'Chapter ' + esc(e.chapter)) });
+    if (e.chapter) rows.push({ k: 'Chapter', v: vis().chapterShown(e.chapter) ? link(href('chapter', e.chapter), 'Chapter ' + esc(e.chapter)) : esc('A later chapter') });
     rows.push({ k: 'Order', v: esc(order !== null ? 'Story mission ' + order + ' of ' + s.missions().length : (sub.kind ? label('mission_kind', sub.kind) : 'Mission') + ', outside the numbered story order') });
     rows.push(h.row('Given by', sub.giver ? [sub.giver] : []));
     rows.push(h.row('Played as', relKeys(e, 'out', 'played-as'), 'out:played-as'));
@@ -2283,7 +2283,7 @@
         return {
           n: String(i + 1),
           m: u.entityChip(m, { scope: scope }) + (m.key === e.key ? ' <span class="muted">(this one)</span>' : ''),
-          ch: m.chapter ? link(href('chapter', m.chapter), 'Chapter ' + esc(m.chapter)) : '<span class="muted">Any</span>',
+          ch: m.chapter ? (vis().chapterShown(m.chapter) ? link(href('chapter', m.chapter), 'Chapter ' + esc(m.chapter)) : esc('A later chapter')) : '<span class="muted">Any</span>',
           at: at.length ? at.map(function (k) { return u.entityChip(k, { scope: scope }); }).join(' ') : '<span class="muted">Not in the data yet</span>'
         };
       }).filter(Boolean);

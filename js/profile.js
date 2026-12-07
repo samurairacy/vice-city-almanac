@@ -1057,15 +1057,175 @@
     return u.poss ? si.poss : si.full;
   }
 
+  /* ---------- chapter numbers ahead of the reader (D-057, round seventeen) ---------- */
+
+  // At ceiling 0 a reader is told nothing about the story ahead, and a
+  // chapter number later than their own is itself a fact about it ("the
+  // vaults open in Chapter 4"). So on an open page such a number is not
+  // printed: "a later chapter", "later chapters", "Later" in a kicker.
+  // Chapter 1 is never ahead: every reader is at it or past it.
+  // At ceiling 1 the reader may read up to their horizon, so only a number
+  // past the horizon is held (adopted with the list-grammar fix).
+  // Above ceiling 1, and for a reader who has finished, nothing changes.
+  var CH_AT_CEILING_1 = true;
+  function chapterBound() {
+    if (revealDepth > 0 || state.stage === 'finished') return 99;
+    if (state.ceiling === 1 && CH_AT_CEILING_1) return Math.max(horizonLimit(), 1);
+    if (state.ceiling !== 0) return 99;
+    return Math.max(ownChapter(), 1);
+  }
+  function chapterShown(n) { return !n || +n <= chapterBound(); }
+
+  // The story has five chapters: "Chapter 4 and 7 in Chapter 5" is a count.
+  var CH_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+  var CH_ORD = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5 };
+  var CH_N = '(?:[1-5]|one|two|three|four|five)';
+  var CH_WORD = '(?:[Cc]hapters?|Ch\\.?)';
+  var CH_JOIN = '(?:\\s*(?:,\\s*(?:and\\s+|or\\s+)?|\\s(?:to|through|and|or|&)\\s|\\s*[–—-]\\s*)\\s*(?:' + CH_WORD + '\\s*)?' + CH_N + '\\b)';
+  var CH_RE = new RegExp('(\\b(?:[Mm]id|[Ee]arly|[Ll]ate)(?:-|\\s+(?:in\\s+)?))?' +
+    '(\\b(?:[Tt]he|[Aa]n?|[Tt]his|[Tt]hat|[Ee]ach|[Ee]very)\\s+)?' +
+    '(?:(' + CH_WORD + ')\\s*(' + CH_N + ')\\b((?:' + CH_JOIN + ')*)' +
+    '|\\b(first|second|third|fourth|fifth)\\s+([Cc]hapters?)\\b)' +
+    '([\'’]s)?', 'g');
+  // Words that follow a chapter used as a modifier: "the Chapter 3 heist".
+  var CH_NOUN = /^\s+(?:side\s+|story\s+|main\s+|optional\s+|final\s+|last\s+|first\s+|big\s+|early\s+|late\s+)?(?:missions?|heists?|jobs?|rewards?|cars?|vehicles?|guns?|weapons?|garages?|homes?|houses?|safehouses?|contacts?|strands?|gangs?|fences?|unlocks?|content|sets?|collectibles?|points?|finale|ending|cutoff|cut-off|boss|lawyer|fee|events?|activit(?:y|ies)|robber(?:y|ies)|tasks?|quests?|trophy|trophies|tier|balance|money|cash|pay|payouts?|stash|tips|deadline|timer|vault|vaults|business(?:es)?|properties|property|shops?|stores?|clubs?|races?|parts?|section|areas?|map|region|chase|club)\b/i;
+  var CH_PREP = /\b(?:in|by|until|till|from|before|after|at|during|through|of|to|into|since|on|past|beyond|around|near|for|with|about|across|throughout|than|as|reach|reaching|reached|start|starts|starting|started|end|ends|finish|finishing|finished|enter|entering|complete|completing|completed|unlocks?|opens?|until)\s+$/i;
+
+  // Words after a chapter number that show it is a noun, not a modifier.
+  var CH_FUNC = /^(?:on|onward|onwards|and|or|to|of|in|is|was|were|are|be|been|you|it|its|for|with|at|by|from|as|that|which|when|while|if|so|but|then|itself|ends?|ended|starts?|started|begins?|began|opens?|opened|closes?|closed|unlocks?|unlocked|brings?|comes?|came|has|had|have|will|can|could|may|might|does|did|do|the|a|an|before|after|until|only|too|also|alone|itself|there|here|unless|because|where|nor|once|though|although|even|yet|now|again|instead|onward)$/i;
+
+  // A number joined to a chapter number is another chapter only in a real
+  // list or range: "Chapters 3 and 4", "Chapter 3 or 4", "Chapters 2 to 4",
+  // "Chapter 3, 4 and 5". "Chapter 1, and five more open later" is a chapter
+  // and a count. The joined parts are read in order and the first that fails
+  // ends the expression; what follows it, its comma included, stays as written.
+  //  - after a comma and "and"/"or", only a digit that ends the list
+  //    ("Chapter 3, 4, and 5." is a list; "Chapter 1, and 2 players" is not);
+  //  - otherwise a part that names the chapter again ("or Chapter 4") is one,
+  //    and so is a digit: the notes write chapters in digits and counts in
+  //    words, and when unsure the number is held ("Chapter 1 and 3 pages");
+  //  - a number word is one only after "Chapters" and not before a further
+  //    word ("Chapters two and three" is a list; "Chapters 1 and 2, and five
+  //    more" ends at the 2); after the singular "Chapter"/"Ch", never.
+  // When a part fails, the chapter number before it is still read (and held
+  // if it is ahead); the part itself is left alone.
+  var CH_WORD_RE = new RegExp(CH_WORD);
+  function chapterFollow(s) {
+    if (/^(?:\s*$|\s*[^\w\s])/.test(s)) return 'end';
+    var w = (s.match(/^\s+([A-Za-z][\w'’-]*)/) || [])[1];
+    if (!w) return 'other';
+    if (CH_FUNC.test(w)) return 'func';
+    return CH_NOUN.test(s) ? 'noun' : 'other';
+  }
+  function chapterJoinOk(p, plural, follow) {
+    var digit = /[1-5]$/.test(p), f = chapterFollow(follow);
+    // ", and …" / ", or …" opens a new clause; it continues the list only
+    // when the list ends there ("Chapter 3, 4, and 5."). A chapter named
+    // after it ("…until Chapter 2, and Chapter 1's story…") is read on its own.
+    if (/^\s*,\s*(?:and|or)\s/.test(p)) return digit && !CH_WORD_RE.test(p) && (f === 'end' || (plural && f !== 'other'));
+    if (CH_WORD_RE.test(p) || digit) return true;
+    return plural && f !== 'other';
+  }
+
+  function laterChapters(text) {
+    var bound = chapterBound();
+    if (bound >= 99 || typeof text !== 'string' || !/hapter|Ch\.?\s*\d/.test(text)) return text;
+    var res = '', from = 0, g;
+    CH_RE.lastIndex = 0;
+    while ((g = CH_RE.exec(text))) {
+      var at = g.index, rep = chapterRewrite(g, text, bound);
+      res += text.slice(from, at) + rep.out;
+      from = at + rep.len;
+      CH_RE.lastIndex = from > at ? from : at + 1;
+    }
+    return from ? res + text.slice(from) : text;
+  }
+
+  function chapterRewrite(g, whole, bound) {
+    var m = g[0], pre = g[1], det = g[2], word = g[3], n0 = g[4], rest = g[5], ord = g[6], ordWord = g[7], poss = g[8], at = g.index;
+    var keep = function (s) { return { out: s, len: s.length }; };
+    var res = (function () {
+      var before = whole.slice(0, at);
+      // A key or address ("/chapter/3", "#Chapter3") is not prose.
+      if (!pre && !det && /[\/:#._]$/.test(before)) return keep(m);
+      var nums = [];
+      if (ord) nums.push(CH_ORD[ord.toLowerCase()]);
+      else {
+        var num = function (s) { s = s.toLowerCase(); return CH_NUM[s] || +s; };
+        nums.push(num(n0));
+        var plural0 = /s$/i.test(word);
+        var restAt = at + m.length - (poss || '').length - (rest || '').length;
+        var joinRe = new RegExp(CH_JOIN, 'g'), p, used = 0;
+        while (rest && (p = joinRe.exec(rest))) {
+          var partEnd = p.index + p[0].length;
+          if (!chapterJoinOk(p[0], plural0, whole.slice(restAt + partEnd))) break;
+          var v = num(p[0].match(new RegExp(CH_N + '\\b$'))[0]);
+          var last = nums[nums.length - 1];
+          if (/to|through|[–—-]/.test(p[0]) && v > last) for (var k = last + 1; k < v; k++) nums.push(k);
+          nums.push(v);
+          used = partEnd;
+        }
+        if (rest && used < rest.length) {
+          // The expression ends before the part that failed: no possessive.
+          m = m.slice(0, restAt - at + used);
+          rest = rest.slice(0, used);
+          poss = undefined;
+        }
+      }
+      if (nums.every(function (v) { return v <= bound; })) return m;
+      var known = nums.filter(function (v) { return v <= bound; });
+      var after = whole.slice(at + m.length);
+      var startS = !pre && !det && /(?:^|[.!?:]\s+|\n\s*)$/.test(before);
+      // Used as a modifier ("the Chapter 3 heist", "Optional Chapter 2 work",
+      // "Chapter 2 mission X" opening a sentence) or as a noun ("in Chapter 4",
+      // "Chapter 3 brings…").
+      var nextWord = (after.match(/^\s+([A-Za-z][\w'’-]*)/) || [])[1] || '';
+      var modifies = !!nextWord && !CH_FUNC.test(nextWord);
+      var attributive = !poss && modifies && (pre ? !/in\s+$/i.test(pre) && CH_NOUN.test(after) :
+        !!det || (!CH_PREP.test(before) && (!startS || CH_NOUN.test(after))));
+      // A source named before its chapter ("Beebom Chapter 4 (2 Dec): …").
+      var named = !pre && !det && !attributive && !poss && !startS && !CH_PREP.test(before) && /\b[A-Z][\w'’$]*\s+$/.test(before);
+      var out;
+      if (known.length) {
+        var k0 = known[0], k1 = known[known.length - 1];
+        var head = (k0 === k1 ? 'Chapter ' + k0 : 'Chapters ' + k0 + (k1 === k0 + 1 ? ', ' : ' to ') + k1) + ' and later';
+        out = (pre || '') + (det || '') + head + (poss ? ' chapters\'' : '');
+        if (!det && startS) out = capFirst(out);
+        return out;
+      }
+      var plural = nums.length > 1 || /s$/i.test(word || ordWord || '');
+      if (attributive) {
+        var d = det ? (/^an?\s/i.test(det) ? det.replace(/^(a)n?/i, '$1') : det) : '';
+        out = (pre ? pre.replace(/\s+in\s+$/i, ' ') : '') + d + 'later-chapter';
+      } else if (poss) {
+        out = plural ? 'later chapters\'' : 'a later chapter\'s';
+      } else {
+        out = plural ? 'later chapters' : 'a later chapter';
+        if (named) out = 'in ' + out;
+        // "later in Chapter 3" → "later in the story", not "later in a later chapter"
+        if (!pre && !det && /\blater,?\s+in\s+$/i.test(before)) out = 'the story';
+        // "mid-Chapter 3" → "partway through a later chapter"
+        if (pre) out = (/^mid/i.test(pre) ? 'partway through ' : /^early/i.test(pre) ? 'early in ' : 'late in ') + out;
+      }
+      if (/^[A-Z]/.test(pre || det || '') || (!pre && !det && startS)) out = capFirst(out);
+      return out;
+    })();
+    return typeof res === 'string' ? { out: res, len: m.length } : res;
+  }
+
   function unitKey(u) { return u.fixed ? 'label:' + u.label : u.entity.key; }
 
   function redactInfo(text) {
     var info = { text: text, changed: false, standIns: 0, held: 0, sentences: 0, onlyStandIns: false, spans: [] };
     if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 2) return info;
+    var units = [];
     ensure();
-    if (!redactor.re && !redactor.nameRe) return info;
-    var units = findUnits(text);
-    if (!units.length) return info;
+    if (redactor.re || redactor.nameRe) units = findUnits(text);
+    if (!units.length) {
+      info.text = laterChapters(text);
+      info.changed = info.text !== text;
+      return info;
+    }
     // A boundary inside a held name ("Spin On This! (Tyrone)") is not one.
     var bounds = [];
     sentenceBounds(text).forEach(function (b) {
@@ -1134,6 +1294,17 @@
     info.spans.slice().reverse().forEach(function (sp) { rest = rest.slice(0, sp.start) + ' ' + rest.slice(sp.end); });
     rest = rest.split(HELD_LINE).join(' ');
     info.onlyStandIns = !/[A-Za-z]{3,}/.test(rest.replace(/\b(the|and|or|of|in|at|to|by|from|after|before|with|for|on|its|this|that|then|gone|done)\b/gi, ' '));
+    // Chapter numbers ahead of the reader, in the text and in its stand-ins.
+    if (chapterBound() < 99) {
+      var rebuilt = '', pos = 0;
+      info.spans.forEach(function (sp) {
+        rebuilt += laterChapters(out.slice(pos, sp.start));
+        var phrase = laterChapters(out.slice(sp.start, sp.end));
+        pos = sp.end;
+        sp.start = rebuilt.length; rebuilt += phrase; sp.end = rebuilt.length;
+      });
+      out = rebuilt + laterChapters(out.slice(pos));
+    }
     info.changed = out !== text;
     info.text = out;
     return info;
@@ -1142,11 +1313,11 @@
   function redact(text) {
     if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 2) return text;
     ensure();
-    if (!redactor.re && !redactor.nameRe) return text;
+    if (!redactor.re && !redactor.nameRe) return laterChapters(text);
     redactor.re && (redactor.re.lastIndex = 0);
     var hit = (redactor.re && redactor.re.test(text));
     if (!hit && redactor.nameRe) { redactor.nameRe.lastIndex = 0; hit = redactor.nameRe.test(text); }
-    if (!hit) return text;
+    if (!hit) return laterChapters(text);
     return redactInfo(text).text;
   }
 
@@ -1474,6 +1645,9 @@
     split: split,
     name: visName,
     redact: redact,
+    chapterBound: chapterBound,
+    chapterShown: chapterShown,
+    laterChapters: laterChapters,
     // A page title from data: redacted first, then clipped at a word, so a
     // clip can never split a held name into a piece the redactor misses.
     title: function (text, max) {

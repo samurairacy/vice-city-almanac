@@ -731,15 +731,60 @@ function standInsAhead(VCA, profile) {
   return out;
 }
 
+// tools/expect-absent.json, as tools/smoke.js reads it: at an item's own
+// position, a search page that shows the item's note (or entry) must not
+// print its strings inside that note's card. Other notes on the page may
+// say the same words; only the card is the item's.
+const EXPECT = (() => {
+  const f = path.join(ROOT, 'tools', 'expect-absent.json');
+  if (!fs.existsSync(f)) return [];
+  try {
+    const ex = JSON.parse(fs.readFileSync(f, 'utf8'));
+    return (ex.items || []).map((it) => Object.assign({}, it, {
+      strings: (it.absent || []).concat((it.absent_b64 || []).map((s) => Buffer.from(s, 'base64').toString('utf8'))).filter(Boolean)
+    }));
+  } catch (err) { console.error('ask: tools/expect-absent.json does not parse: ' + err.message); process.exitCode = 1; return []; }
+})();
+function expectAt(p) {
+  return EXPECT.filter((it) => {
+    const q = it.position || {};
+    const stage = q.stage || 'playing';
+    if (stage !== p.stage) return false;
+    if (stage === 'playing' && (q.chapter || 1) !== p.chapter) return false;
+    if (q.ceiling !== undefined && q.ceiling !== p.ceiling) return false;
+    if (q.horizon && q.horizon !== p.horizon) return false;
+    return true;
+  });
+}
+function expectHits(items, html) {
+  if (!items.length) return [];
+  const blocks = String(html || '').split(/(?=<article\b)/);
+  const out = [];
+  items.forEach((it) => {
+    const e = it.key.indexOf(':') > 0 ? store.entity(it.key) : null;
+    const c = e ? null : store.claim(it.key);
+    const addr = e ? VCA.href('entity', e.key) : c ? VCA.href('claim', c.key) : null;
+    if (!addr) return;
+    blocks.filter((b) => b.indexOf('href="' + addr + '"') >= 0).forEach((b) => {
+      // The card's own words: its entry chips print names the reader may see, and are left out (as smoke does).
+      const own = b.split('</article>')[0].replace(/<div class="claim-ents">[\s\S]*?<\/div>/g, ' ');
+      const t = huntDecode(own.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').toLowerCase();
+      it.strings.forEach((s) => { if (t.indexOf(s.toLowerCase()) >= 0) out.push('an expected-absent string for ' + it.key + ': "' + s + '"'); });
+    });
+  });
+  return out;
+}
+
 let huntCache = { key: null, hs: null };
 function leaksIn(html, typed) {
   const p = profile.get();
   const key = [p.stage, p.chapter, p.bookmark, p.ceiling, p.horizon, p.floor].join('|');
-  if (huntCache.key !== key) huntCache = { key, hs: huntSetup(VCA), ahead: aheadActions(VCA), standIns: standInsAhead(VCA, profile) };
+  if (huntCache.key !== key) huntCache = { key, hs: huntSetup(VCA), ahead: aheadActions(VCA), standIns: standInsAhead(VCA, profile), expect: expectAt(p) };
   const lc = huntDecode(String(html || ''));
   return huntPage(huntCache.hs, html, '', typed).map((f) => f.kind === 'address' ? f.name + ' (in an address: ' + f.at + ')' : f.name)
     .concat(huntCache.ahead.filter((a) => lc.indexOf(a.text) >= 0).map((a) => 'an action from Chapter ' + a.chapter + ', past the horizon (' + a.key + ')'))
-    .concat(huntCache.standIns.filter((x) => lc.indexOf(x.label) >= 0).map((x) => 'a stand-in naming Chapter ' + x.chapter + ', ahead of the reader (' + x.key + ')'));
+    .concat(huntCache.standIns.filter((x) => lc.indexOf(x.label) >= 0).map((x) => 'a stand-in naming Chapter ' + x.chapter + ', ahead of the reader (' + x.key + ')'))
+    .concat(expectHits(huntCache.expect, html));
 }
 
 /* ---------- run ---------- */

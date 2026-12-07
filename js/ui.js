@@ -47,6 +47,10 @@
   function sourceOf(x) { return typeof x === 'string' ? call(S(), 'source', x) || null : x || null; }
 
   function profile() { return call(P(), 'get') || {}; }
+  // A chapter number the reader may be shown (D-057): at ceiling 0 none later
+  // than their own. Kickers and tags print "Later" in its place.
+  function chapterShown(n) { var r = call(V(), 'chapterShown', n); return r === undefined ? true : r; }
+  function chapterBound() { var r = call(V(), 'chapterBound'); return r === undefined ? 99 : r; }
   function profileSet() { return !!call(P(), 'isSet'); }
 
   function visClaim(c, opts) {
@@ -357,13 +361,19 @@
   function chapterTag(from, to) {
     var f = from === null || from === undefined ? null : +from;
     var t = to === null || to === undefined ? null : +to;
-    var text;
+    var text, bound = chapterBound();
     if (f === null && t === null) text = 'All chapters';
+    else if (f !== null && f > bound) text = f === t ? 'A later chapter' : 'Later chapters';
+    else if (t !== null && t > bound) text = f === null ? 'Up to a later chapter' : 'Ch ' + f + ' and later';
     else if (f !== null && t !== null && f === t) text = 'Ch ' + f + ' only';
     else if (f !== null && t === null) text = 'Ch ' + f + ' on';
     else if (f === null) text = 'Up to ch ' + t;
     else text = 'Ch ' + f + '–' + t;
     var lo = f === null ? 1 : f, hi = t === null ? 5 : t;
+    // A window that starts or ends in a later chapter would give its number
+    // through the cells: those past the reader's bound are drawn empty.
+    if (f !== null && f > bound) hi = 0;
+    else if (t !== null && t > bound) hi = bound;
     var you = profileSet() ? (call(P(), 'chapterNow') || profile().chapter || null) : null;
     var cells = '';
     for (var i = 1; i <= 5; i++) {
@@ -1249,7 +1259,7 @@
         '<span class="ecard-sum">Held back: ' + esc(reasonShort(v)) + '.</span></span></span>';
     }
     var sub = kindLabel(e) || null;
-    var kick = typeLabel(e.type) + (sub ? ' · ' + sub : '') + (e.chapter ? ' · Ch ' + e.chapter : '');
+    var kick = typeLabel(e.type) + (sub ? ' · ' + sub : '') + (e.chapter ? ' · ' + (chapterShown(e.chapter) ? 'Ch ' + e.chapter : 'Later') : '');
     var summary = e.summary || '';
     return '<a class="ecard' + (e.isStub ? ' is-stub' : '') + '" href="' + esc(href('entity', e.key)) + '" data-type="' + esc(e.type) + '">' +
       '<span class="ecard-ico">' + typeIcon(e.type) + '</span>' +
@@ -1287,7 +1297,7 @@
     if (!e) return pageHead('Not in the Almanac', { kicker: 'Entry' });
     var v = visEntity(e, { scope: sid('entity', e.key) });
     var sub = kindLabel(e) || null;
-    var kick = v.open ? [typeLabel(e.type), sub, e.chapter ? 'Chapter ' + e.chapter : null].filter(Boolean).join(' · ') : typeLabel(e.type);
+    var kick = v.open ? [typeLabel(e.type), sub, e.chapter ? (chapterShown(e.chapter) ? 'Chapter ' + e.chapter : 'Later') : null].filter(Boolean).join(' · ') : typeLabel(e.type);
     var out = '<header class="ehead" data-type="' + esc(e.type) + '">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="' + esc(pageHref('browse')) + '">Browse</a></li>' +
       '<li><a href="' + esc(href('type', e.type)) + '">' + esc(typeLabel(e.type)) + '</a></li></ol></nav>' +
@@ -1691,7 +1701,7 @@
     var noteText = item.note && unlikelyMissable(item) ? item.note.replace(/^probably not missable\b[:;,.]?\s*/i, '') : item.note;
     if (noteText && noteText !== item.note) noteText = noteText.charAt(0).toUpperCase() + noteText.slice(1);
     if (v.open && noteText) meta.push(esc(noteText));
-    if (item.chapter) meta.push('Ch ' + esc(item.chapter));
+    if (item.chapter) meta.push(chapterShown(item.chapter) ? 'Ch ' + esc(item.chapter) : 'Later');
     if (item.platform) meta.push(esc(item.platform === 'ps5' ? 'PS5 only' : 'Xbox only'));
     var tags = '';
     var calm = unlikelyMissable(item);

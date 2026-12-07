@@ -241,7 +241,7 @@ function addAheadFixture() {
   const run = t.research_run.rows[0];
   const row = t.claim.rows[0].slice();
   const set = (k, v) => { if (k in C) row[C[k]] = v; };
-  AHEAD = { key: 'story-structure.smoke-fixture-ahead', action: 'Smoke ahead fixture action: from Chapter 5, never offered short of its horizon.', shownWithin: 0 };
+  AHEAD = { key: 'story-structure.smoke-fixture-ahead', action: 'Smoke ahead fixture action: from the last chapter, never offered short of its horizon.', shownWithin: 0 };
   set('claim_id', id); set('key', AHEAD.key); set('domain', 'story-structure'); set('text', 'Smoke ahead fixture note, graded 2, from Chapter 5.'); set('detail', null);
   set('status', 'confirmed'); set('spoiler', 2); set('chapter_from', 5); set('chapter_to', null); set('dispute_id', null);
   set('origin_run_id', run[0]); set('action', AHEAD.action); set('action_spoiler', 0);
@@ -371,6 +371,104 @@ const STATES = [
   { name: 'chapter 5, ceiling 3, leads shown', setup: () => { profile.reset(); profile.placeAt({ chapter: 5 }); profile.set({ ceiling: 3, horizon: 'all', floor: 'lead' }); } },
   { name: 'finished', setup: () => { profile.reset(); profile.placeAt({ stage: 'finished' }); } }
 ];
+
+/* ---------- strings a page must not print (tools/expect-absent.json) ----------
+ *
+ * An editor who rewords a note to stop it telling a reader something ahead
+ * writes down, for the position judged, the strings that must no longer
+ * show. Each item is checked on the note's card as search shows it (the
+ * note's own fields, without its chips) and, where "on" says so, on its full
+ * page. An item that "bites" by the rule must still be printed to a finished
+ * reader; one that does not would pass whatever the engine did. A key that
+ * is gone, and is not redirected, fails.
+ */
+const EXPECT_FILE = path.join(ROOT, 'tools', 'expect-absent.json');
+function expectItems() {
+  if (!fs.existsSync(EXPECT_FILE)) return [];
+  let ex;
+  try { ex = JSON.parse(fs.readFileSync(EXPECT_FILE, 'utf8')); } catch (err) { fail('expect-absent: tools/expect-absent.json does not parse: ' + err.message); return []; }
+  if (!ex || ex.format !== 1 || !Array.isArray(ex.items)) { fail('expect-absent: not a format 1 file with items'); return []; }
+  return ex.items;
+}
+function expectStrings(it) {
+  const plain = Array.isArray(it.absent) ? it.absent : [];
+  const coded = Array.isArray(it.absent_b64) ? it.absent_b64.map((s) => Buffer.from(s, 'base64').toString('utf8')) : [];
+  return plain.concat(coded).filter((s) => typeof s === 'string' && s.length);
+}
+function expectPlace(pos) {
+  profile.reset();
+  if (pos.stage === 'finished') profile.placeAt({ stage: 'finished' });
+  else if (pos.stage === 'before') profile.placeAt({ stage: 'before' });
+  else profile.placeAt({ chapter: pos.chapter || 1 });
+  const patch = {};
+  ['ceiling', 'horizon', 'floor'].forEach((k) => { if (pos[k] !== undefined && pos[k] !== null) patch[k] = pos[k]; });
+  if (Object.keys(patch).length) profile.set(patch);
+}
+function expectText(html) { return huntDecode(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').toLowerCase(); }
+function expectPages(key, on) {
+  const route = (p) => routes.find((r) => r.pattern === p);
+  const out = {};
+  if (key.indexOf(':') > 0) {
+    const e = store.entity(key); if (!e) return null;
+    if (on.indexOf('card') >= 0) out.card = VCA.ui.entityCard(e);
+    if (on.indexOf('page') >= 0) out.page = route('/e/:type/:slug').handler({ type: e.type, slug: e.key.slice(e.key.indexOf(':') + 1) }, {}).html;
+  } else {
+    const c = store.claim(key); if (!c) return null;
+    if (on.indexOf('card') >= 0) out.card = VCA.ui.claimCard(c, { showEntities: false });
+    if (on.indexOf('page') >= 0) out.page = route('/c/:key').handler({ key: c.key }, {}).html;
+  }
+  return out;
+}
+function expectAbsent() {
+  const items = expectItems();
+  let checked = 0, strings = 0;
+  items.forEach((it, i) => {
+    const pos = it.position || {};
+    const tag = 'expect-absent [' + (it.key || 'item ' + i) + ' @ ' + [pos.stage || 'playing', pos.chapter ? 'chapter ' + pos.chapter : null, 'ceiling ' + pos.ceiling].filter(Boolean).join(', ') + ']';
+    const absent = expectStrings(it), on = Array.isArray(it.on) && it.on.length ? it.on : ['card'];
+    if (!it.key || !absent.length) { fail(tag + ': no key or no strings'); return; }
+    expectPlace(pos);
+    let pages;
+    try { pages = expectPages(it.key, on); } catch (err) { fail(tag + ': a page threw: ' + err.message); return; }
+    if (!pages) { fail(tag + ': no such note or entry, and no redirect'); return; }
+    Object.keys(pages).forEach((where) => {
+      const t = expectText(pages[where]);
+      absent.forEach((s) => { if (t.indexOf(s.toLowerCase()) >= 0) fail(tag + ': "' + s + '" is printed on its ' + where); });
+    });
+    if (it.bites === 'rule') {
+      expectPlace({ stage: 'finished' });
+      const fin = expectPages(it.key, on), all = Object.keys(fin).map((w) => expectText(fin[w])).join(' ');
+      absent.forEach((s) => { if (all.indexOf(s.toLowerCase()) < 0) fail(tag + ': "' + s + '" is not printed to a finished reader either, so the test cannot bite'); });
+    }
+    checked++; strings += absent.length;
+  });
+  if (items.length) notes.push('expect-absent: ' + checked + ' of ' + items.length + ' item(s), ' + strings + ' string(s) checked');
+}
+
+/* ---------- chapter lists and ranges (round seventeen, false-match fix) ----------
+ *
+ * A number joined to a chapter number is another chapter only in a real list
+ * or range. "from Chapter 1, and five more open later" is a chapter and a
+ * count: a Chapter 1 reader at ceiling 0 must see it as written, comma and
+ * all. True lists and ranges past the reader are held whole.
+ */
+const CHAPTER_GRAMMAR = [
+  ['Two fences buy from Chapter 1, and five more open later in the story.', 'Two fences buy from Chapter 1, and five more open later in the story.'],
+  ['Chapters 2 to 4 add three more fences.', 'Later chapters add three more fences.'],
+  ['It opens in Chapter 3 or 4, and two more after.', 'It opens in later chapters, and two more after.'],
+  ['Sold in Chapter 3, 4, and 5.', 'Sold in later chapters.'],
+  ['Not playable until Chapter 2, and Chapter 1\'s story has both.', 'Not playable until a later chapter, and Chapter 1\'s story has both.'],
+];
+function chapterGrammar() {
+  const vis = VCA.vis;
+  profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0 });
+  if (vis.chapterBound() !== 1) { fail('chapter grammar: a Chapter 1 reader at ceiling 0 is not bounded at Chapter 1, so the fixtures cannot bite'); return; }
+  CHAPTER_GRAMMAR.forEach(([text, want]) => {
+    const got = vis.redact(text);
+    if (got !== want) fail('chapter grammar: "' + text + '" printed as "' + got + '", expected "' + want + '"');
+  });
+  notes.push('chapter grammar: ' + CHAPTER_GRAMMAR.length + ' list and range sentence(s) checked at Chapter 1, ceiling 0');
+}
 
 /* ---------- the leak hunt (kept in step with tools/ask.js) ----------
  *
@@ -619,6 +717,9 @@ for (const st of STATES) {
 }
 
 watching = false;
+
+expectAbsent();
+chapterGrammar();
 
 if (!KEPT || !KEPT.tested) fail('kept fixture: the fixture title was never held, so the kept-name rule was not tested');
 if (!STREET.tested) fail('street fixture: no held one-word mission at any position, so the street rule was not tested');
