@@ -1,0 +1,36 @@
+{
+ "run": {
+  "key": "run-2026-12-07-small-r12",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "vehicles-travel",
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "world-activities.six-headline-regions",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Re-read; an ask added in a reader's everyday word."
+  },
+  {
+   "claim": "vehicles-travel.engine-upgrade-worth-it",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "The relay record of 7 Dec re-read; the detail now says what it found."
+  },
+  {
+   "claim": "vehicles-travel.rare-spawns-no-odds",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "The relay record of 7 Dec re-read; the detail now says what it found."
+  }
+ ]
+}
