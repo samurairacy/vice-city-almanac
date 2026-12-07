@@ -1726,3 +1726,19 @@ the one kept, with a redirect; the dispute between them is closed as not
 a contradiction, as is the one on a dealership's district. The weapons
 and vehicles researcher's patches and one collectibles patch stay on
 hold until their pages are re-read with the fetch tool.
+
+**The browser pane is not a way round a refusal (same day).** A researcher,
+not knowing Insider Gaming had begun refusing the fetch tool, opened one
+of its pages in the browser pane and reworded a note from it. The read is
+not used: the clause and link are out of the two notes it touched, and
+the run's ledger says so. Every research session has been told: a site
+that refuses the fetch tool is not opened by any other route. The
+contract says it too.
+
+**Search, the engineer's answer (to be confirmed by the third blind
+set).** The coverage floor, not the ranker, is now the main limit; and
+on the engineer's evidence 95% and 85% are not reachable without a
+pretrained language model: about 75 to 80% main is expected without one.
+The third blind set will be run on four candidates fixed before it is
+opened: words only, the adopted re-ranker as shipped, its one-byte form,
+and the re-ranker with a lower coverage floor.

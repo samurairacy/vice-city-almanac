@@ -108,7 +108,9 @@ a `lead`.
    and for nothing else it says.
 7. **A site that refuses is not read.** Pages are fetched with the fetch tool,
    one request per page, as what it is. No script poses as a browser, and a
-   refusal is not worked around by another tool, route or session. The page is
+   refusal is not worked around by another tool, route or session, the
+   browser pane included (the pane is for a page the fetch tool reaches but
+   returns without its article text). The page is
    recorded as blocked; a clause resting only on it stays if nothing read
    contradicts it, the check says so, and the note is not raised on it. A site
    that asks automated tools not to collect its content is recorded as "not
