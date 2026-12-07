@@ -1426,7 +1426,8 @@
     if (lo === null && hi === null) {
       // No figure of its own: the row may point at the note that gives one
       // nearby, and say what that figure is (valuable_note_kind).
-      if (!v.valueClaim) return '<span class="muted">Not recorded</span>';
+      // No figure: none recorded, or cut because its only page could not be read (D-054).
+      if (!v.valueClaim) return '<span class="muted">No figure from a page we have read</span>';
       var words = v.valueNoteKind ? label('valuable_note_kind', v.valueNoteKind) : 'A note on this place gives a figure for the whole site or another item';
       var cell = figureNote(v.valueClaim, scope, figHeld, words, 'A note gives a figure nearby; it is');
       return cell ? '<span class="hub-cell">Not in the table yet. ' + cell + '</span>' : '<span class="muted">Not recorded</span>';

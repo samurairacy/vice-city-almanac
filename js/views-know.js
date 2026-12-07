@@ -1076,7 +1076,12 @@
       '<b>Tier ' + esc(src.tier) + ', ' + esc(tierRow ? tierRow.label.toLowerCase() : '') + '.</b> ' + esc(tierWhat(src.tier)) + '. ' + esc(TIER_USE[src.tier] || ''),
       '<b>Publisher.</b> ' + esc(src.publisher || 'Not recorded') + (src.community && src.community.name ? ' · ' + esc(src.community.name) : '') + ' · ' + esc(label('source_kind', src.kind))
     ];
-    if (acc) {
+    if (acc && src.access === 'refused') {
+      // D-054: one plain sentence; the table's label and note would repeat it.
+      facts.push('<b>How it was read.</b> Not read: this site refuses automated readers. A tool reached the page anyway' +
+        (src.retrieved ? ' (recorded ' + esc(u.date(src.retrieved, 'long')) + ')' : '') +
+        ', so the Almanac does not count it: it is listed on its notes for the record and supports no status.');
+    } else if (acc) {
       facts.push('<b>How it was read.</b> ' + esc(acc.label) + (acc.note ? ': ' + esc(acc.note.charAt(0).toLowerCase() + acc.note.slice(1)) : '') +
         (src.retrieved ? ', on ' + esc(u.date(src.retrieved, 'long')) : '') + '.' +
         (src.access === 'relay' ? ' A relayed source can lift a note to anecdotal at most.' : src.access === 'snippet' ? ' A snippet alone cannot lift a note above lead.' : ''));
@@ -1228,7 +1233,7 @@
     });
     html += section(u.sectionHead('The status ladder', { level: 2, count: statusRows.length }) +
       u.table([{ key: 'status', label: 'Status', html: true }, { key: 'rule', label: 'Needs', html: true }, { key: 'look', label: 'How it looks', html: true }], statusRows) +
-      ps(['Only sources read in full count above a lead. A search-engine snippet is a reason to look, not evidence. Disputed, patched and debunked notes are always shown, whatever your evidence floor: hiding a correction would be worse than showing a weak note.']));
+      ps(['Only sources read in full count above a lead. A search-engine snippet is a reason to look, not evidence. A page from a site that refuses automated readers is marked <b>not read</b> and counts toward nothing. Disputed, patched and debunked notes are always shown, whatever your evidence floor: hiding a correction would be worse than showing a weak note.']));
 
     html += section(u.sectionHead('The relay rule', { level: 2 }) + ps([
       'Much of what players find first is posted on Reddit, and the Almanac’s own research tools cannot open Reddit. So Reddit threads reach the Almanac by relay: another AI model, one that can query Reddit, reports what a thread says together with the thread’s address.',

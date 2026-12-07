@@ -12,7 +12,9 @@ be recorded, how sure we are allowed to sound, and the exact files to write.
 3. **Say how you saw it** (`access`): `read` means you opened the page and
    read the passage; `snippet` means you only saw a search-engine summary;
    `relay` means another tool or model reported it to you (for example ChatGPT
-   describing a Reddit thread you could not open).
+   describing a Reddit thread you could not open); `refused` means the site
+   refuses automated readers and the page was reached by a tool anyway
+   (D-054): the link is kept for the record and never counts as evidence.
 4. **Paraphrase. Never copy.** Claim text is our own wording. Do not paste
    sentences from guides, and never reproduce a Reddit comment. A short quoted
    phrase is allowed only inside a source `note`, under 15 words.
@@ -44,7 +46,7 @@ be recorded, how sure we are allowed to sound, and the exact files to write.
 | `confirmed` | a tier 1 source, or two independent tier 2 sources, or tier 2 plus first-hand tier 3 |
 | `reported` | one tier 2 source, or two independent tier 3 sources |
 | `anecdotal` | a single tier 3 source, or tier 4 sources only |
-| `lead` | tier 5 only, or `snippet`/`relay` access only. Worth checking, not worth believing |
+| `lead` | tier 5 only, or `snippet`/`relay`/`refused` access only. Worth checking, not worth believing |
 | `disputed` | credible sources contradict each other. Needs a `dispute` key |
 | `patched` | was true, a named update changed it. Say which in `detail` |
 | `debunked` | checked and false. Keep it, people will arrive believing it |

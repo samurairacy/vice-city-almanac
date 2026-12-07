@@ -145,6 +145,8 @@ INSERT INTO evidence_basis (code, label, sort_order, note) VALUES
   ('assertion', 'Assertion',           6, 'Stated without support');
 
 -- How a passage was seen. Only 'read' counts toward evidence above lead.
+-- 'refused' (D-054): the site refuses automated readers and a tool reached
+-- the page anyway; the link is kept for the record and never counts.
 CREATE TABLE access_mode (
   code              TEXT PRIMARY KEY CHECK (code NOT GLOB '*[^a-z0-9-]*' AND code <> ''),
   label             TEXT NOT NULL,
@@ -156,7 +158,8 @@ CREATE TABLE access_mode (
 INSERT INTO access_mode (code, label, sort_order, counts_as_evidence, note) VALUES
   ('read',    'Read in full',          1, 1, 'Opened the page and read the passage'),
   ('snippet', 'Search snippet only',   2, 0, 'Saw only a search-engine summary'),
-  ('relay',   'Relayed by a tool',     3, 0, 'Another tool or model reported it');
+  ('relay',   'Relayed by a tool',     3, 0, 'Another tool or model reported it'),
+  ('refused', 'Not read: the site refuses automated readers', 4, 0, 'A tool reached the page against the site''s refusal (D-054); kept for the record, never counted');
 
 CREATE TABLE stance (
   code       TEXT PRIMARY KEY CHECK (code NOT GLOB '*[^a-z0-9-]*' AND code <> ''),
@@ -244,7 +247,7 @@ INSERT INTO claim_status (code, label, sort_order, evidence_rank, is_lifecycle, 
   ('confirmed', 'Confirmed', 1, 4,    0, 'Tier 1, or two independent tier 2, or tier 2 plus first-hand tier 3'),
   ('reported',  'Reported',  2, 3,    0, 'One tier 2, or two independent tier 3'),
   ('anecdotal', 'Anecdotal', 3, 2,    0, 'A single tier 3, or tier 4 only'),
-  ('lead',      'Lead',      4, 1,    0, 'Tier 5 only, or snippet/relay access only'),
+  ('lead',      'Lead',      4, 1,    0, 'Tier 5 only, or snippet/relay/refused access only'),
   ('disputed',  'Disputed',  5, NULL, 1, 'Credible sources contradict each other'),
   ('patched',   'Patched',   6, NULL, 1, 'Was true; a named update changed it'),
   ('debunked',  'Debunked',  7, NULL, 1, 'Checked and false; kept because people arrive believing it');

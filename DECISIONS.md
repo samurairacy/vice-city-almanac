@@ -1799,3 +1799,24 @@ note is re-read its links keep `read` and its check history says how the
 first read was made. The researcher's held patches go in only after a
 fetch-tool re-read of each; two of them (asks only; relay records only)
 cite no page and are released.
+
+**D-054 applied (same day, local commit; push is the owner's call).**
+Order: two re-sourcing patches (108 notes given pages the fetch tool may
+read), then the lowering regenerated against that tree. Result across
+4,109 notes: confirmed 1,574 to 1,132; reported 1,513 to 1,849;
+anecdotal 599 to 665; lead 106 to 157; disputed 277 to 266. 555 notes
+lowered (654 without the re-sourcing), 440 of them confirmed to
+reported; 46 left with no counting source (141 without), each saying so
+in one sentence. 227 source rows and 1,373 links carry the new access
+code `refused`: kept, linked, shown as "not read", never counted. No
+robbery valuables row is withdrawn; two cash figures at one venue with
+no readable page are cut and the rows say so. Five disputes close on
+the side every readable page supports. Gate on the result: seed bank
+95.5% main, 88.1% variants (96% and 89% before the lowering; lowered
+notes rank a little lower and leads sit behind the default floor).
+
+More sites refuse the fetch tool and are not requested: Game8,
+Digital Citizen, GameSpot, tracker.gg, metaforge.app, egamersworld,
+Sportskeeda. Dexerto serves the fetch tool navigation without article
+text; the browser pane would need the owner to allow the site, so ten
+weapons notes that needed it are left out.

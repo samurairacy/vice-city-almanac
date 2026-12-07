@@ -69,7 +69,9 @@
   }
 
   var STATUS_ORDER = { confirmed: 1, reported: 2, disputed: 3, anecdotal: 4, patched: 5, debunked: 6, lead: 7 };
-  var ACCESS_RANK = { read: 3, snippet: 2, relay: 1 };
+  // refused (D-054) outranks read: a page reached against the site's refusal
+  // shows as not read, whatever an earlier retrieval recorded.
+  var ACCESS_RANK = { refused: 4, read: 3, snippet: 2, relay: 1 };
 
   /* ---------- claims: first pass (identity only) ---------- */
 
@@ -2859,12 +2861,14 @@
 
   function evidence(c) {
     var voices = { 1: new Set(), 2: new Set(), 3: new Set(), 4: new Set(), 5: new Set() };
-    var read = 0, relayed = 0, against = 0;
+    var read = 0, relayed = 0, against = 0, refused = 0;
     c.sources.forEach(function (l) {
       var s = srcByKey.get(l.source);
       if (!s) return;
       if (l.stance === 'contradicts') { against++; return; }
       if (l.stance !== 'supports') return;
+      // D-054: a page from a site that refuses automated readers is listed, not counted.
+      if (l.access === 'refused') { refused++; return; }
       // Two articles from one publisher are one voice; two Reddit threads are two.
       var voice = s.tier === 3 && s.community ? s.key : (s.publisherKey || s.key);
       (voices[s.tier] || voices[5]).add(voice);
@@ -2872,7 +2876,7 @@
     });
     return {
       t1: voices[1].size, t2: voices[2].size, t3: voices[3].size, t4: voices[4].size, t5: voices[5].size,
-      read: read, relayed: relayed, against: against
+      read: read, relayed: relayed, against: against, refused: refused
     };
   }
 
@@ -2895,6 +2899,7 @@
         if (e.t4) return 'Only sites that repeat other guides say this.';
         return 'Thin evidence: treat as a player report.';
       case 'lead':
+        if (e.refused && !e.read && !e.relayed) return 'An unverified lead. Its supporting pages come from sites that refuse automated readers, so the Almanac has not read them.';
         return 'An unverified lead. No source that supports it has been read yet.';
       case 'disputed':
         return 'Credible sources disagree: ' + c.supportCount + ' for, ' + e.against + ' against.';

@@ -128,7 +128,7 @@
     claim_status: { confirmed: 'Confirmed', reported: 'Reported', anecdotal: 'Anecdotal', lead: 'Lead', disputed: 'Disputed', patched: 'Patched', debunked: 'Debunked' },
     spoiler_grade: { 0: 'None', 1: 'Light', 2: 'Moderate', 3: 'Heavy' },
     source_tier: { 1: 'Rockstar', 2: 'Established outlet', 3: 'First-hand community', 4: 'Derivative or unknown', 5: 'Machine synthesis' },
-    access_mode: { read: 'Read in full', snippet: 'Search snippet only', relay: 'Relayed by a tool' },
+    access_mode: { read: 'Read in full', snippet: 'Search snippet only', relay: 'Relayed by a tool', refused: 'Not read: the site refuses automated readers' },
     impact_level: { 1: 'Nice to know', 2: 'Useful', 3: 'Changes how you play' },
     platform: { ps5: 'PlayStation 5', xbox: 'Xbox Series X|S' },
     audience: { beginner: 'New-player essential', casual: 'Casual', optimiser: 'Optimiser', completionist: 'Completionist', curious: 'Curious reader' }
@@ -294,6 +294,7 @@
   function accessFlag(access) {
     if (access === 'relay') return '<span class="acc" data-acc="relay" title="' + esc(label('access_mode', 'relay')) + ': seen through a relay, not read first-hand">relayed</span>';
     if (access === 'snippet') return '<span class="acc" data-acc="snippet" title="' + esc(label('access_mode', 'snippet')) + '">snippet</span>';
+    if (access === 'refused') return '<span class="acc" data-acc="refused" title="Not read: this site refuses automated readers. Listed, not counted.">not read</span>';
     return '';
   }
 
@@ -754,7 +755,7 @@
     // Relayed when no supporting source was read first-hand.
     return sup.every(function (s) {
       var a = s.access || (sourceOf(s.source) || {}).access;
-      return a === 'relay' || a === 'snippet';
+      return a === 'relay' || a === 'snippet' || a === 'refused';
     }) && sup.some(function (s) { return (s.access || (sourceOf(s.source) || {}).access) === 'relay'; });
   }
 
@@ -1087,6 +1088,8 @@
     if (why) out += note('method', '<b>' + esc(label('claim_status', s)) + '</b> means: ' + esc(why) + '. ' +
       '<a href="' + esc(pageHref('about/method')) + '">How statuses work</a>');
     if (isRelayed(c)) out += note('info', 'The community evidence for this note reached us through a relay (a tool summarising a thread we could not open). It is capped at <b>anecdotal</b> until someone reads a source first-hand.');
+    var refusedN = (c.sources || []).filter(function (l) { return l.access === 'refused'; }).length;
+    if (refusedN) out += note('info', esc(refusedN === 1 ? 'One source below is' : refusedN + ' sources below are') + ' marked <b>not read</b>: the site refuses automated readers, so the Almanac has not read the page. ' + (refusedN === 1 ? 'It is listed for the record and does not count' : 'They are listed for the record and do not count') + ' toward the status.');
 
     out += '<section class="ev">' + sectionHead('Evidence', { kicker: 'Sources', count: (c.sources || []).length, level: 2 }) +
       '<div class="cluster ev-meta">' +
@@ -1505,6 +1508,7 @@
     if (access === 'relay') return '<span class="acc-full" data-acc="relay">' + icon('relay') + 'Relayed, not read first-hand</span>';
     if (access === 'snippet') return '<span class="acc-full" data-acc="snippet">Search snippet only</span>';
     if (access === 'read') return '<span class="acc-full" data-acc="read">' + icon('check') + 'Read in full</span>';
+    if (access === 'refused') return '<span class="acc-full" data-acc="refused">Not read: this site refuses automated readers</span>';
     return '';
   }
 

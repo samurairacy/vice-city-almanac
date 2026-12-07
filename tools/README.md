@@ -65,7 +65,8 @@ downloads nothing extra and builds nothing), and builds instead when the browser
    order. The domain is the file stem. A file that does not parse (an agent
    may be mid-write) is skipped and listed under *Unreadable files*.
 5. **Merges sources**: one source per URL, normalised by trimming and
-   removing a trailing slash. The row read with `access: read` is preferred,
+   removing a trailing slash. The row read with `access: read` is preferred
+   (then `snippet`, `relay`, `refused`; a `refused` row never counts, D-054),
    and its fields win, with nulls filled from the other rows. Publisher
    names are canonicalised through `publisher_alias` and
    `publisher_alias_prefix` (`Reddit r/GTA6` becomes publisher `Reddit`,
