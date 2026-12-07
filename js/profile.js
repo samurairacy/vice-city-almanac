@@ -733,7 +733,7 @@
   var DETERMINER = /(^|[^A-Za-z0-9$])(the|a|an|this|that|its|his|her|their|your|our|my)(\s+(?:\$[\d,.]+[kKmM]?|\d[\d,.]*|[A-Za-z]+-[A-Za-z]+)\s+|\s+)$/i;
   var ADJUNCT_TYPES = { character: 1, faction: 1, location: 1, region: 1 };
   var ADJUNCT = /^\s+(?:garage|garages|strand|job|jobs|missions?|side missions?|race|races|house|safehouse|apartment|crew|boat|boatyard|yard|car|trailer|lockup|fence|store|shop|warehouse|bar|club|hideouts?|calls?|requests?|outfit|questline|easter egg|errands?|favou?rs?|safes?|safe codes?|codes?|members?|boss|base|turf|territory|compound|ranch|farm|marina|docks?|headquarters|operations?|stash(?: house)?|deals?|jobs? board)\b/i;
-  var redactor = { stamp: -1, re: null, forms: null, names: [], held: [], protect: null, slugRe: null, openSlugs: [], siCache: null, nameRe: null };
+  var redactor = { stamp: -1, re: null, forms: null, names: [], held: [], protect: null, streets: [], streetRe: null, slugRe: null, openSlugs: [], siCache: null, nameRe: null };
   var revealDepth = 0;
 
   function namesOf(e) {
@@ -760,6 +760,7 @@
     return words.length >= 2 || (words.length === 1 && words[0].length >= 3 && !!ONE_WORD_TYPES[type] && !ONE_WORD_ALLOW[words[0]]);
   }
 
+  var STREET_WORDS = ['Dr', 'Drive', 'St', 'Street', 'Rd', 'Road', 'Ave', 'Avenue', 'Blvd', 'Boulevard', 'Ln', 'Lane', 'Ct', 'Court', 'Hwy', 'Highway', 'Pkwy', 'Parkway'];
   function buildRedactor() {
     var openNames = Object.create(null), openEnt = Object.create(null), veiled = Object.create(null), held = [];
     store.entities().forEach(function (e) {
@@ -817,6 +818,19 @@
     redactor.re = list.length ? new RegExp('(^|[^A-Za-z0-9])(' + list.map(reEsc).join('|') + ')(?![A-Za-z0-9])', 'gi') : null;
     redactor.nameRe = labels.length ? new RegExp('(^|[^A-Za-z0-9])(' + labels.map(reEsc).join('|') + ')(?![A-Za-z0-9])', 'g') : null;
     redactor.protect = protect.length ? new RegExp(protect.map(reEsc).join('|'), 'gi') : null;
+    // A held one-word mission title used as a street name ("Sunset Dr",
+    // round sixteen) is the street, not the mission: it is kept like an open
+    // name that holds a held one. Only a name held as a mission (a name a
+    // person shares stands in as the person, and stays held). The street
+    // word must end there, and "Dr." before a capital may be a title, so
+    // that stays held (when unsure, redact).
+    var streets = [];
+    held.forEach(function (h) {
+      if (h.entity.type !== 'mission' || /\s/.test(h.name)) return;
+      STREET_WORDS.forEach(function (w) { streets.push(h.name + ' ' + w); });
+    });
+    redactor.streets = streets;
+    redactor.streetRe = streets.length ? new RegExp('(^|[^A-Za-z0-9])(' + streets.map(reEsc).join('|') + ')(?![A-Za-z0-9])(?!\\.\\s+[A-Z])', 'gi') : null;
     redactor.slugRe = slugs.length ? new RegExp('(^|[^a-z0-9])(' + slugs.join('|') + ')(?![a-z0-9])', 'i') : null;
     // An open entry whose name holds a held one keeps its own address too:
     // "#/e/location/lori-scott-hair-and-beauty" is the address of an open
@@ -870,6 +884,10 @@
     if (redactor.protect) {
       redactor.protect.lastIndex = 0;
       while ((m = redactor.protect.exec(text))) guard.push([m.index, m.index + m[0].length]);
+    }
+    if (redactor.streetRe) {
+      redactor.streetRe.lastIndex = 0;
+      while ((m = redactor.streetRe.exec(text))) { guard.push([m.index + m[1].length, m.index + m[0].length]); redactor.streetRe.lastIndex = m.index + m[0].length; }
     }
     var inGuard = function (s, e) { return guard.some(function (g) { return s < g[1] && e > g[0]; }); };
     if (redactor.re) {
@@ -1101,7 +1119,7 @@
   function protectedNames() {
     if (state.stage === 'finished') return [];
     ensure();
-    return redactor.protect ? redactor.protect.source.split('|').map(function (s) { return s.replace(/\\(.)/g, '$1'); }) : [];
+    return (redactor.protect ? redactor.protect.source.split('|').map(function (s) { return s.replace(/\\(.)/g, '$1'); }) : []).concat(redactor.streets);
   }
 
   // Does this address or key spell a held name ("cartel-heist")?

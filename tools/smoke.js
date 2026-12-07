@@ -158,6 +158,23 @@ function addClipFixture() {
  * every page below); at Chapter 4 (horizon 5) it must be offered, so the
  * path is known to have been drawn. */
 var AHEAD; // set by addAheadFixture(), while the scripts load
+// A one-word mission title used as a street name ("Sunset Dr") prints as the
+// street; the same word as the mission, or before "Dr." and a capital, stays
+// held (round sixteen).
+const STREET = { tested: 0 };
+function streetCheck(VCA, name) {
+  const vis = VCA.vis;
+  // A name a person or another entry also carries (as a name or an alias) stands in as that entry, and stays held.
+  const shared = new Set([].concat(...VCA.store.entities().filter((x) => x.type !== 'mission').map((x) => [x.name].concat(x.aliases || []))));
+  VCA.store.missions().filter((e) => !vis.entity(e).open && /^[A-Z][a-z]{3,}$/.test(e.name) && !shared.has(e.name)).forEach((e) => {
+    const n = e.name, street = 'Wrecks are on ' + n + ' Dr, by the pier.';
+    if (vis.redact('Finish the mission ' + n + ' first.') === 'Finish the mission ' + n + ' first.') return; // not redacted here at all
+    STREET.tested++;
+    if (vis.redact(street) !== street) fail('street fixture [' + name + ']: a street named like a held mission lost its name: ' + JSON.stringify(vis.redact(street)));
+    const title = 'Meet ' + n + ' Dr. Lopez at noon.';
+    if (vis.redact(title) === title) fail('street fixture [' + name + ']: a held mission before "Dr." and a name was printed: ' + n);
+  });
+}
 function addAheadFixture() {
   const t = win.VCA_KB && win.VCA_KB.tables;
   if (!t || !t.claim || !t.claim_check || !t.research_run || !t.research_run.rows.length) { fail('ahead fixture: the export lacks the tables it needs'); return; }
@@ -470,6 +487,7 @@ for (const st of STATES) {
   try { st.setup(); } catch (err) { fail('could not set up state "' + st.name + '": ' + err.message); continue; }
   const hunt = st.name !== 'finished' ? huntSetup(VCA) : null;
   const ahead = hunt ? aheadActions(VCA) : [];
+  if (hunt) streetCheck(VCA, st.name);
   currentState = st.name;
   watching = !!hunt;
   for (const route of routes) {
@@ -542,6 +560,8 @@ for (const st of STATES) {
 
 watching = false;
 
+if (!STREET.tested) fail('street fixture: no held one-word mission at any position, so the street rule was not tested');
+else notes.push('street fixture: ' + STREET.tested + ' held one-word mission(s) checked; a street keeps its name, the mission stays held');
 if (AHEAD) {
   if (!store.claim(AHEAD.key)) fail('ahead fixture: the store did not take the fixture note');
   else if (!AHEAD.shownWithin) fail('ahead fixture: its action was never offered within the horizon, so the path was not tested');
