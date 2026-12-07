@@ -1942,8 +1942,8 @@
  },
  {
   "id": "progression.focus-not-trained-at-gym",
-  "text": "Gym equipment never raises Focus; only concentration activities, matching takedowns and a few interactions do.",
-  "detail": null,
+  "text": "Gym equipment does not raise Focus (Beebom, GAMES.GG). The guides list concentration activities, takedowns that match your Criminal Profile and a few interactions.",
+  "detail": "GAMES.GG's fitness guide also counts helping in random events, the safehouse sink or shower and feeding the pet snake; AllThingsHow says showers give only a temporary boost.",
   "kind": "mechanic",
   "status": "reported",
   "spoiler": 0,
@@ -1983,10 +1983,38 @@
     "stance": "supports",
     "access": "read",
     "note": "Focus is not trained at the gym."
+   },
+   {
+    "url": "https://beebom.com/how-to-increase-stats-in-gta-6/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Focus is not raised by gym exercise but by concentration activities and profile-matched takedowns."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-increase-focus-and-focus-levels/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The gym does not train Focus; it has no workout window."
+   },
+   {
+    "url": "https://allthings.how/gta-6-how-to-level-up-focus/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Lists what raises Focus, including thoughtful interactions; silent on the gym."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-fitness-guide/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Lists Focus training and small boosts (random-event help, the sink or shower, feeding the snake); silent on the gym."
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -3680,10 +3708,10 @@
  },
  {
   "id": "progression.focus-exploration-no-drain",
-  "text": "Only Combat Focus drains the meter; scanning your surroundings with Focus outside combat costs nothing.",
+  "text": "Combat Focus drains the meter; scanning your surroundings with Focus outside combat costs nothing (AllThingsHow, relaying the in-game help; GAMES.GG).",
   "detail": null,
   "kind": "mechanic",
-  "status": "confirmed",
+  "status": "anecdotal",
   "spoiler": 0,
   "chapter_from": null,
   "chapter_to": null,
@@ -3723,10 +3751,31 @@
     "stance": "supports",
     "access": "read",
     "note": "Out-of-combat Focus stops the bar draining."
+   },
+   {
+    "url": "https://allthings.how/gta-6-how-to-level-up-focus/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Relays the in-game help: Focus out of combat, such as searching your surroundings, does not drain; Combat Focus does."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-increase-focus-and-focus-levels/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Focus drains only in a fight; outside combat it costs nothing."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-fitness-guide/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Focus used outside combat does not drain its bar."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3

@@ -1,10 +1,10 @@
 [
   {
     "id": "vehicles-travel.no-buying-cars",
-    "text": "Story mode has no car dealership or website: you own a car or bike by stealing it and registering it.",
-    "detail": null,
+    "text": "The Click found no car dealership or online catalogue in story mode: you own a car or bike by stealing it and registering it.",
+    "detail": "NiaDB adds that cars also come from the story, and that rentals cannot be registered.",
     "kind": "mechanic",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -42,10 +42,31 @@
         "stance": "supports",
         "access": "read",
         "note": "Says cars cannot be bought as in GTA V and there is no purchase website."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-how-to-buy-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Found no dealership or online catalogue; you find or steal a car and pay to register it."
+      },
+      {
+        "url": "https://meowdb.com/gta6/owning-cars",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Cars come from stealing, renting or the story; rentals cannot be registered (page marked work in progress)."
+      },
+      {
+        "url": "https://allthings.how/gta-6-how-to-register-a-car/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A stolen car is made your own by registering it with Moses."
       }
     ],
-    "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -488,10 +509,24 @@
         "stance": "supports",
         "access": "read",
         "note": "In Chapter 3 he also takes vehicles with a Standard Tracker."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "At first standard and advanced trackers are refused; from Chapter 3 standard-tracker cars can be sold too."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-vi-how-to-register-personal-cars-and-vehicles/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About registering: in Chapter 3 standard-tracker cars are registered elsewhere."
       }
     ],
-    "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -902,10 +937,10 @@
   },
   {
     "id": "vehicles-travel.no-aircraft-ownership",
-    "text": "Planes and helicopters cannot be registered, bought, stored or sold; there are no hangars.",
-    "detail": "Both statements come from GTABase, so this is one publisher.",
+    "text": "A stolen P-996 Lazer cannot be registered or kept in a garage or hangar, KeenGamer says. No page read describes buying, selling or registering any other plane or helicopter.",
+    "detail": "GTABase's two pages said this of every plane and helicopter; they are linked but not re-read (the site refuses automated readers).",
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -948,20 +983,27 @@
         "stance": "supports",
         "access": "read",
         "note": "Aircraft cannot be sold."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-get-a-fighter-jet-plane-and-helicopter/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Only the Lazer: it cannot be registered or kept in a garage or hangar."
       }
     ],
-    "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-23",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "vehicles-travel.no-boat-ownership",
-    "text": "Boats cannot be registered, bought or sold; there are no boatyards, so any boat is a temporary ride.",
-    "detail": null,
+    "text": "Boats cannot be registered like cars, and GAMES.GG says you do not buy one; The Click says a boat taken elsewhere is tied to neither character and may vanish.",
+    "detail": "GTABase's page, not re-read (the site refuses automated readers), said boats cannot be sold either and that there are no boatyards. GAMES.GG names a dock behind Jason's house as one place to get a boat.",
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -1006,10 +1048,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Boats can only be borrowed temporarily."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-get-a-boat-and-drive/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "You do not buy a boat, and boats cannot be registered like cars."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-how-to-refuel-a-boat/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Boats cannot be registered; one taken elsewhere is tied to neither character and may vanish."
       }
     ],
-    "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1471,7 +1527,7 @@
   {
     "id": "vehicles-travel.max-vehicles-19",
     "text": "Garages hold one to three vehicles each, for a maximum of 19 parking spots.",
-    "detail": null,
+    "detail": "GAMES.GG and Red Bull, read 7 Dec, both give a maximum of 18; GAMES.GG counts 16 garage slots plus the two leads' personal cars. GTABase's 19 is linked but not re-read (the site refuses automated readers).",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 1,
@@ -1512,6 +1568,20 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Gives 18 including personal vehicles."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-how-to-own-more-vehicles-and-increase-slots/",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Story garages hold one to three; at most 18: 16 garage slots plus the two personal cars."
+      },
+      {
+        "url": "https://www.redbull.com/us-en/gta-6-garages",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Most garages start with one slot, Pegassi Residences three; at most 18 cars at once."
       }
     ],
     "first_seen": "2026-11-24",
@@ -2168,7 +2238,7 @@
   {
     "id": "vehicles-travel.advanced-tracker-unlock-chapter-4",
     "text": "The Mamba GT job, and so advanced-tracker registration, only becomes available after the Chapter 4 mission Photo/Shoot and some Wish List deliveries.",
-    "detail": "Settle by noting the chapter number shown when Randy's Mamba GT call arrives.",
+    "detail": "Settle by noting the chapter number shown when the call arrives. Rare Thief's came after nine wish-list deliveries; Game Rant says all of them; TechWiser gives no number.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 1,
@@ -2225,10 +2295,31 @@
         "stance": "contradicts",
         "access": "read",
         "note": "Places it after Randy's Chapter 3 questline of 18 deliveries."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-mamba-gt-location-key-stealth/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The job opens only in Chapter 4, after all of the wish list; no mission named."
+      },
+      {
+        "url": "https://rarethief.com/gta-vi-how-to-remove-advanced-trackers-steal-the-declasse-mamba-gt/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The call came in Chapter 4 after the photo-shoot mission and the ninth wish-list car, in one playthrough."
+      },
+      {
+        "url": "https://techwiser.com/gta-6-advanced-tracker-removal/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Chapter 4, a few days after the photo-shoot mission; no delivery count."
       }
     ],
     "first_seen": "2026-11-23",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.advanced-tracker-unlock-chapter",
     "impact": 2
@@ -2698,10 +2789,10 @@
   },
   {
     "id": "vehicles-travel.daily-sale-limit",
-    "text": "There is a daily cap on vehicle sales; once you hit it, wait for the next in-game day.",
-    "detail": "A search summary of another guide put the Pay 'n' Spray cap at three vehicles a day; unverified.",
+    "text": "Pay 'n' Spray reportedly takes only three stolen cars per in-game day, Leonida Streets says; it documents no daily cap for the other buyer, only a short wait after each sale.",
+    "detail": "No page read says outright to wait for the next day.",
     "kind": "mechanic",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": 2,
     "chapter_to": null,
@@ -2737,10 +2828,17 @@
         "stance": "supports",
         "access": "read",
         "note": "If you hit the limit on vehicles sold, wait until the next day."
+      },
+      {
+        "url": "https://leonidastreets.com/gta-6-sell-stolen-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pay 'n' Spray reportedly takes three stolen cars per in-game day; no documented daily cap elsewhere, only a short wait after each sale."
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2846,10 +2944,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Fences also buy stolen cars; links to a fence guide."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Of seven fences, two buy stolen cars."
+      },
+      {
+        "url": "https://leonidastreets.com/gta-6-sell-stolen-cars/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Names the buyers of stolen cars; does not call them fences."
       }
     ],
-    "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -3087,7 +3199,7 @@
     "text": "Calling Joey in Chapter 1 costs nothing.",
     "detail": "Dot Esports could not be read on 7 Dec. An earlier pass recorded a wiki's report of a $557 charge after running out of fuel; that wiki is not linked here and has not been checked.",
     "kind": "mechanic",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": 1,
@@ -3122,9 +3234,23 @@
         "stance": "supports",
         "access": "read",
         "note": "Joey repairs and delivers your car for free in Chapter 1, after Just a Scratch."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-repair-your-car-for-free-in-gta-6-call-joey/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Repair or delivery by Joey is free in Chapter 1; three calls in under 20 minutes, no cap."
+      },
+      {
+        "url": "https://www.gametruth.com/guides/gta-6-how-to-get-your-car-back/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "In Chapter 1 Joey repairs and brings Jason's car back free, wrecked included."
       }
     ],
-    "first_seen": "2026-11-30",
+    "first_seen": "2026-11-22",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -4070,7 +4196,7 @@
     "text": "Electric vehicles use a separate charge level and recharge at charging stations, not gas pumps.",
     "detail": null,
     "kind": "mechanic",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -4103,20 +4229,41 @@
         "stance": "supports",
         "access": "read",
         "note": "EVs recharge at electric charging stations."
+      },
+      {
+        "url": "https://www.thetechbasket.com/gta-6-how-to-refuel/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Electric cars show charge, cannot use gas pumps, and charge at EV chargers."
+      },
+      {
+        "url": "https://gta6supercars.com/gta-6-fuel-how-to-refuel/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Electric cars have their own charge and recharge at charging stations."
+      },
+      {
+        "url": "https://gamersextra.com/news/gta-6-fuel-guide-how-to-refuel-cars-find-gas-stations-and-charge-evs/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Electric cars use an EV charger, not a gas pump."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "vehicles-travel.check-fuel-hold-left",
-    "text": "Hold D-pad Left while driving to show the vehicle's stats, including fuel, on the HUD.",
+    "text": "Hold D-pad Left while driving to show the vehicle's stats. GTA6Supercars says fuel is among them; AllThingsHow lists the stats without fuel, and other guides put the fuel icon on D-pad Down.",
     "detail": null,
     "kind": "tip",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -4156,17 +4303,45 @@
         "stance": "supports",
         "access": "read",
         "note": "Hold LEFT while driving to see vehicle info."
+      },
+      {
+        "url": "https://allthings.how/gta-6-how-to-check-car-stats/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold D-pad Left in a vehicle for a three-page stats card; fuel is not among the stats it lists."
+      },
+      {
+        "url": "https://gta6supercars.com/gta-6-fuel-how-to-refuel/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold D-pad Left while driving for the stats, fuel included."
+      },
+      {
+        "url": "https://neonhustles.com/guides/gta-6-fuel-refuel/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold Left for stats including fuel or charge; calls its details player reports; before release."
+      },
+      {
+        "url": "https://gamersextra.com/news/gta-6-fuel-guide-how-to-refuel-cars-find-gas-stations-and-charge-evs/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "D-pad Down shows a pump icon that changes colour."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
   },
   {
     "id": "vehicles-travel.stolen-cars-partial-tank",
-    "text": "Stolen vehicles do not always come with a full tank; scan or check stats before a long run.",
+    "text": "A stolen vehicle may not have a full tank: KeenGamer says stolen cars come part-filled, Timesaver that their fuel level is random.",
     "detail": null,
     "kind": "tip",
     "status": "reported",
@@ -4198,10 +4373,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Stolen vehicles don't always have a full tank."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-refuel-your-car-in-gta-6-gas-stations-and-fuel-gauge/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stolen cars come with partial tanks."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-fuel",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stolen cars have random fuel levels."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -4257,7 +4446,7 @@
   {
     "id": "vehicles-travel.push-empty-vehicle",
     "text": "A car that is out of fuel or flipped can be pushed: walk into it, and hold Square/X to shove harder at the cost of stamina.",
-    "detail": "The old stick-flick to right a car no longer works.",
+    "detail": "Kotaku: a flip fails if the vehicle is too heavy, your stamina runs out or the slope is steep. Beebom: press L3/LS if the push does not start.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -4303,10 +4492,31 @@
         "stance": "supports",
         "access": "read",
         "note": "Flip a car by walking into its side; hold Square/X to Shove, uses stamina."
+      },
+      {
+        "url": "https://kotaku.com/two-cool-hidden-features-gta-6-doesnt-explain-flipping-and-sitting-2000757835",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "An empty car can be pushed; to flip one, walk into its side and hold Square/X; fails if too heavy, out of stamina or on a steep slope."
+      },
+      {
+        "url": "https://beebom.com/gta-6-flip-car/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Walk into a flipped car's side, then hold the prompt to push it upright; heavy ones take a charged push that uses stamina."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-fuel",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Walk into an empty car's front or back to push; hold Square/X to shove harder."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4852,8 +5062,8 @@
   },
   {
     "id": "vehicles-travel.trunk-loadout-personal",
-    "text": "At a personal vehicle's trunk, press Triangle/Y to open it and L1/LB to manage your loadout; Square/X stows longarms.",
-    "detail": "Both sources are GTABase.",
+    "text": "At a personal vehicle's trunk, press Triangle/Y to open it and hold L1/LB to manage your loadout; Square/X stows longarms.",
+    "detail": "KeenGamer gives every control; GTABase's two pages are linked but not re-read (the site refuses automated readers).",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -4896,10 +5106,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Personal trunk: store items, manage loadout, change outfit."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-trunk-storage-guide-move-weapons-bags-and-gear-between-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Open the trunk with Triangle/Y, hold L1/LB for the loadout, Square/X to stow a longarm."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5024,10 +5241,10 @@
   },
   {
     "id": "vehicles-travel.clear-unowned-trunk",
-    "text": "Hold Square/X at the trunk of an unowned vehicle to take what is inside.",
+    "text": "Hold Square/X at the trunk of an unowned vehicle to clear it out, for instance to make room for your own things.",
     "detail": null,
     "kind": "hidden-feature",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -5062,10 +5279,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Hold SQUARE/X on an unowned vehicle's trunk to clear it out."
+      },
+      {
+        "url": "https://gta6.tn/guides/your-car-in-gta-6-personal-vs-unowned-repairs-and-the-impound",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold Square/X to empty an unowned car's trunk, then put your own things in."
+      },
+      {
+        "url": "https://gta6guide.help/e/gameplay-systems--clear-out-trunk",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold Square/X at a car you do not own; labelled Clear Out Trunk; relays GTABase."
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5264,10 +5495,10 @@
   },
   {
     "id": "vehicles-travel.standout-parts-lost-if-removed",
-    "text": "Standout vehicles come with unique parts that are lost for good if you remove them at a mod shop.",
-    "detail": "Both statements are GTABase.",
+    "text": "Standout vehicles come with unique parts (Game Rant); NiaDB says they cannot be put back once you modify them away at a mod shop.",
+    "detail": "Game Rant advises care when modding a standout vehicle. NiaDB's page is marked work in progress.",
     "kind": "warning",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -5308,10 +5539,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Same statement."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-standout-vehicles-sell-register/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Standout vehicles have unique parts; take care when modding not to remove them. It does not say they are gone for good."
+      },
+      {
+        "url": "https://meowdb.com/gta6/owning-cars",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Unique parts cannot be put back once modified away (page marked work in progress)."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6527,10 +6772,31 @@
         "stance": "mentions",
         "access": "relay",
         "note": "Lead from the first research summary (a ChatGPT report)."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Settings > Gameplay > Auto Drive set to Unrestricted lets it drive off normal roads."
+      },
+      {
+        "url": "https://gta.guide/gta-6/guides/how-to-auto-drive",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Roads only by default; Unrestricted lets it go off road."
+      },
+      {
+        "url": "https://vgnw.net/guides/gta-6/how-to-auto-drive/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Default Restricted, on roads only; Settings > Gameplay > Auto Drive > Unrestricted."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -6578,7 +6844,7 @@
   },
   {
     "id": "vehicles-travel.auto-drive-not-in-chases",
-    "text": "Auto Drive is a poor choice during police chases or where there are no proper roads.",
+    "text": "Auto Drive is meant for relaxed travel, not police chases, KeenGamer says. Off road, with Unrestricted on, it can crash into trees (gta.guide).",
     "detail": null,
     "kind": "recommendation",
     "status": "reported",
@@ -6613,10 +6879,31 @@
         "stance": "supports",
         "access": "read",
         "note": "Not recommended during police chases or off-road exploration."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Auto Drive is made for relaxed travel, not police chases or fast escapes."
+      },
+      {
+        "url": "https://gta.guide/gta-6/guides/how-to-auto-drive",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Off road, set to Unrestricted, it can crash into trees."
+      },
+      {
+        "url": "https://vgnw.net/guides/gta-6/how-to-auto-drive/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Unrestricted lets it act in less safe places and may crash; it keeps to traffic rules."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7207,8 +7494,8 @@
   },
   {
     "id": "vehicles-travel.push-beached-boat",
-    "text": "To refloat a beached boat, get out and walk into it to push; holding Square/X shoves at full strength, and pushing can damage the boat's rotor.",
-    "detail": "Insider Gaming says to push from the end that should go into the water, ideally downhill, and that it may take a few attempts. The first research summary (a ChatGPT report) said to hold L1 to push a beached jet ski; Insider Gaming does not mention jet skis.",
+    "text": "A beached boat or jet ski can be shoved back into the water on foot, Kotaku says; GamerBlurb: walk into the hull from the land side and hold Square/X for a stronger shove that uses stamina.",
+    "detail": "GamerBlurb: change the angle if it will not move. Insider Gaming's page, which mentioned the rotor and pushing downhill, is linked but not re-read (the site refuses automated readers). The earlier relay's L1 for jet skis is on no page read; both pages push jet skis the same way.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -7247,9 +7534,23 @@
         "stance": "mentions",
         "access": "relay",
         "note": "Lead from the first research summary (a ChatGPT report)."
+      },
+      {
+        "url": "https://kotaku.com/two-cool-hidden-features-gta-6-doesnt-explain-flipping-and-sitting-2000757835",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A boat or jet ski can be shoved off the sand into the water."
+      },
+      {
+        "url": "https://gamerblurb.com/articles/gta-6-how-to-push-boat-back-into-water",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Walk into the hull from the land side; hold Square/X for a stronger shove that uses stamina; works for jet skis."
       }
     ],
-    "first_seen": "2026-11-23",
+    "first_seen": "2026-11-19",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -11508,7 +11809,7 @@
   {
     "id": "vehicles-travel.fighter-jet-not-registrable",
     "text": "The P-996 Lazer cannot be registered.",
-    "detail": "From GTABase's vehicle page, read by the vehicles run on 7 Dec and not re-read in the source audit. That a stolen jet therefore cannot be kept as your own is the Almanac's reading; no page read says what becomes of one you leave parked.",
+    "detail": "KeenGamer: a stolen Lazer cannot be registered or kept in a garage or hangar, and may not be there once you leave it or reload; another can be taken from the air station it came from. GTABase's vehicle page is linked but not re-read (the site refuses automated readers).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -11550,9 +11851,16 @@
         "access": "read",
         "basis": null,
         "note": "Recorded by the vehicles run (7 Dec) as unable to be registered; not re-read in the source audit."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-get-a-fighter-jet-plane-and-helicopter/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A stolen P-996 Lazer cannot be registered or kept in a garage or hangar, and may be gone once you leave it or reload."
       }
     ],
-    "first_seen": "2026-11-24",
+    "first_seen": "2026-11-23",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -16480,8 +16788,8 @@
   },
   {
     "id": "vehicles-travel.thrax-standout-no-flusher-route",
-    "text": "GTABase reaches Andrew Node's Thrax through the No Flusher tags: scan all ten in Vice Beach, open the keypad garage on Mariposa Avenue, and its wall map marks his mansion.",
-    "detail": "GTABase: answer yes to the first text after a scan or the trail may stall; the garage code is on a note by the keypad. It comes with engine and performance parts already upgraded.",
+    "text": "KeenGamer reaches Andrew Node's Thrax through the No Flusher tags: scan ten of the fifteen in Vice Beach, open the keypad garage on Mariposa Avenue, and its wall map marks his mansion.",
+    "detail": "KeenGamer: reply to the text that follows a scan; the garage code is on a note beside the keypad and is gone once you put it down. The car comes with performance parts already upgraded and no active tracker.",
     "action": null,
     "action_spoiler": null,
     "kind": "tip",
@@ -16524,9 +16832,16 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-truffade-thrax-location-and-andrew-node-quest/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Scan ten of fifteen tags in Vice Beach, open the keypad garage on Mariposa Avenue, and the wall map marks the mansion; upgraded parts, no tracker."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-11-25",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -17226,12 +17541,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-smuggler-caracara",
-    "text": "The Vapid Smuggler Caracara from Brooks Boatworks sells for $5,855 once stolen, or costs $5,550 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Vapid Smuggler Caracara from Brooks Boatworks sells for $5,855 once stolen, or costs $5,550 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $5,855 and $5,550. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -17269,6 +17584,20 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $5,855; registration $5,550."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Vapid Smuggler Caracara at Brooks Boatworks and $5,855 / $5,550; sale value and registration cost."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Vapid Smuggler Caracara at Brooks Boatworks; no prices."
       }
     ],
     "first_seen": "2026-12-07",
@@ -17280,12 +17609,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-truth-justice-caracara",
-    "text": "The Vapid Truth & Justice Caracara from June Warehouse sells for $6,490 once stolen, or costs $5,550 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Vapid Truth & Justice Caracara from June Warehouse sells for $6,490 once stolen, or costs $5,550 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. NiaDB has $5,550 to register and one sale reading of $5,900. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $6,490 and $5,550. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -17323,6 +17652,27 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $6,490; registration $5,550."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Vapid Truth & Justice Caracara at June Warehouse and $6,490 / $5,550; sale value and registration cost."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Vapid Truth & Justice Caracara at June Warehouse; no prices."
+      },
+      {
+        "url": "https://meowdb.com/gta6/vehicles/vapid-truth-and-justice-caracara",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Registration $5,550; one sale reading of $5,900, lower than the note's."
       }
     ],
     "first_seen": "2026-12-07",
@@ -17334,12 +17684,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-teniente-manana",
-    "text": "The Albany Teniente Manana from Nova Auto Junkyard sells for $3,795 once stolen, or costs $1,450 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Albany Teniente Manana from Nova Auto Junkyard sells for $3,795 once stolen, or costs $1,450 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. NiaDB has the same two figures, each from one reading. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $3,795 and $1,450. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -17377,9 +17727,30 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $3,795; registration $1,450."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Albany Teniente Manana at Nova Auto Junkyard and $3,795 / $1,450; sale value and registration cost."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Albany Teniente Manana at Nova Auto Junkyard; no prices."
+      },
+      {
+        "url": "https://meowdb.com/gta6/vehicles/albany-teniente-manana",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Sale $3,795 and registration $1,450, each from one reading."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-12-01",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -17441,12 +17812,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-searing-zombie-bobber",
-    "text": "The Western Searing Zombie Bobber from Farm Fix Meth Lab sells for $9,625 once stolen, or costs $3,750 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Western Searing Zombie Bobber from Farm Fix Meth Lab sells for $9,625 once stolen, or costs $3,750 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. GTA BOOM puts it at the foot of the stairs, across from the office. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $9,625 and $3,750. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -17483,6 +17854,27 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $9,625; registration $3,750."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Western Searing Zombie Bobber at Farm Fix Meth Lab and $9,625 / $3,750; sale value and registration cost."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Western Searing Zombie Bobber at Farm Fix Meth Lab; no prices."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-farm-fix-meth-lab-robbery-8e1f",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Western Searing Zombie Bobber at Farm Fix Meth Lab; no prices."
       }
     ],
     "first_seen": "2026-12-07",
@@ -17730,12 +18122,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-pink-gin-tulip",
-    "text": "The Declasse Gin Tulip from JanJak's Garage sells for $6,325 once stolen, or costs $2,450 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Declasse Gin Tulip from JanJak's Garage sells for $6,325 once stolen, or costs $2,450 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. Game Rant calls it the Pink Gin Tulip. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $6,325 and $2,450. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -17773,6 +18165,27 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $6,325; registration $2,450."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Declasse Gin Tulip at JanJak's Garage and $6,325 / $2,450; sale value and registration cost."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Declasse Gin Tulip at JanJak's Garage; no prices."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-janjaks-garage-robbery-guide-f2fb",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Declasse Gin Tulip at JanJak's Garage; no prices."
       }
     ],
     "first_seen": "2026-12-07",
@@ -17784,12 +18197,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-tropical-manchez",
-    "text": "The Maibatsu Tropical Manchez from Illegal Goods Store sells for $2,090 once stolen, or costs $800 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Maibatsu Tropical Manchez from Illegal Goods Store sells for $2,090 once stolen, or costs $800 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. GTA6 Heists sold one for $1,705 on its own run and has $800 to register; it notes the map labels the spot Krystal Inc Electronics. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $2,090 and $800. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -17827,6 +18240,27 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $2,090; registration $800."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Maibatsu Tropical Manchez at Illegal Goods Store and $2,090 / $800; sale value and registration cost."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Maibatsu Tropical Manchez at Illegal Goods Store; no prices."
+      },
+      {
+        "url": "https://www.gta6heists.com/robberies/illegal-goods-store",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Sold for $1,705 on its own run, lower than the note's; registration $800."
       }
     ],
     "first_seen": "2026-12-07",
@@ -17838,12 +18272,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-cherry-bomb-chino",
-    "text": "The Dundreary Cherry Bomb Chino from Saber Shipping Yard sells for $13,695 once stolen, or costs $5,300 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Dundreary Cherry Bomb Chino from Saber Shipping Yard sells for $13,695 once stolen, or costs $5,300 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. GTA BOOM puts a red Cherry Bomb Chino by the yard's main gate; Game Rant lists no car there. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $13,695 and $5,300. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -17881,6 +18315,20 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $13,695; registration $5,300."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Dundreary Cherry Bomb Chino at Saber Shipping Yard and $13,695 / $5,300; sale value and registration cost."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Dundreary Cherry Bomb Chino at Saber Shipping Yard; no prices."
       }
     ],
     "first_seen": "2026-12-07",
@@ -17892,12 +18340,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-nightlight-schafter",
-    "text": "The Benefactor Nightlight Schafter from Casa Guardia sells for $9,350 once stolen, or costs $3,650 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Benefactor Nightlight Schafter from Casa Guardia sells for $9,350 once stolen, or costs $3,650 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. NiaDB has $9,350 on one scan and $8,500 on another, and $3,650 to register. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $9,350 and $3,650. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -17935,9 +18383,37 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $9,350; registration $3,650."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Benefactor Nightlight Schafter at Casa Guardia and $9,350 / $3,650; sale value and registration cost."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Benefactor Nightlight Schafter at Casa Guardia; no prices."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Benefactor Nightlight Schafter at Casa Guardia; no prices."
+      },
+      {
+        "url": "https://meowdb.com/gta6/vehicles/benefactor-nightlight-schafter",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Sale $9,350 on one scan ($8,500 on another); registration $3,650."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-12-01",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -18000,12 +18476,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-bloodbath-phoenix",
-    "text": "The Imponte Bloodbath Phoenix from Slator Towing sells for $9,185 once stolen, or costs $3,550 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Imponte Bloodbath Phoenix from Slator Towing sells for $9,185 once stolen, or costs $3,550 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. NiaDB has $3,550 to register and one sale reading of $8,350. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $9,185 and $3,550. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -18043,6 +18519,27 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $9,185; registration $3,550."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Imponte Bloodbath Phoenix at Slator Towing and $9,185 / $3,550; sale value and registration cost."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Imponte Bloodbath Phoenix at Slator Towing; no prices."
+      },
+      {
+        "url": "https://meowdb.com/gta6/vehicles/imponte-bloodbath-phoenix",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Registration $3,550; one sale reading of $8,350, lower than the note's."
       }
     ],
     "first_seen": "2026-12-07",
@@ -18054,12 +18551,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-gunrunner-kamacho",
-    "text": "The Canis Gunrunner Kamacho from Leonida Carrier Warehouse sells for $16,140 once stolen, or costs $6,700 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Canis Gunrunner Kamacho from Leonida Carrier Warehouse sells for $16,140 once stolen, or costs $6,700 to register (Leonida Players' list).",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost. GAMES.GG puts it in the warehouse's back garage. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $16,140 and $6,700. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -18097,6 +18594,27 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $16,140; registration $6,700."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Canis Gunrunner Kamacho at Leonida Carrier Warehouse and $16,140 / $6,700; sale value and registration cost."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Canis Gunrunner Kamacho at Leonida Carrier Warehouse; no prices."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-gunrunner-kamacho-location-how-to-get/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Canis Gunrunner Kamacho at Leonida Carrier Warehouse; no prices."
       }
     ],
     "first_seen": "2026-12-07",
@@ -18108,12 +18626,12 @@
   },
   {
     "id": "vehicles-travel.robbery-car-value-purple-drank-emerus",
-    "text": "The Progen Purple Drank Emerus from Chatfield Storage & Logistics sells for $33,000 once stolen, or costs $29,900 to register.",
-    "detail": "GTABase's vehicle page; read this run. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
+    "text": "The Progen Purple Drank Emerus from Chatfield Storage & Logistics sells for about $33,000 once stolen (NiaDB's headline; its other scans read lower), or costs $29,900 to register.",
+    "detail": "Leonida Players, a fan site that draws on other databases and videos, gives the sale value and registration cost as about $29,300 to $32,600 and $29,900. NiaDB's headline is $33,000, its other scans $27,620 to $32,205; Leonida Players gives about $29,300 to $32,600. Both have $29,900 to register. Game Rant's illegal-operations list names the car at the site. GTABase's vehicle page, not re-read (the site refuses automated readers), gave $33,000 and $29,900. Other guides sometimes quote sale values about 10% lower (dispute.stolen-car-sale-values).",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -18150,9 +18668,30 @@
         "access": "read",
         "basis": null,
         "note": "Sell value (stolen) $33,000; registration $29,900."
+      },
+      {
+        "url": "https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Progen Purple Drank Emerus at Chatfield Storage & Logistics; about $29,300 to $32,600 to sell, $29,900 to register."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Progen Purple Drank Emerus at Chatfield Storage & Logistics; no prices."
+      },
+      {
+        "url": "https://meowdb.com/gta6/vehicles/progen-purple-drank-emerus",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Sale $33,000 as its headline (other scans lower); registration $29,900."
       }
     ],
-    "first_seen": "2026-12-07",
+    "first_seen": "2026-12-01",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
@@ -18411,8 +18950,8 @@
   },
   {
     "id": "vehicles-travel.garage-count-21",
-    "text": "There are 21 garages in all: 8 bought, 4 given by the story and 9 others won, hidden or tied to an edition; guides that give fewer leave some of these out.",
-    "detail": "LibertyCity's map names 21 and does not group them. The grouping is the Almanac's, from PowerPyx and KeenGamer, which each list 20: 8 bought from Daily Driver on, 4 given by the story, and the rest won, hidden or tied to an edition. PowerPyx leaves out Scuttlebutt Drive and KeenGamer leaves out Diablo Roofing.\nThe nine: Southside Storage, Diablo Roofing, McClane, Scuttlebutt Drive, the GTA+ garage on Caledonia Boulevard, Shore Court (a pre-order or edition pack), Paradise (Ultimate Edition) and two more tied to later play (linked below).",
+    "text": "Guides differ on how many garages there are: PowerPyx and KeenGamer list 20 each, Red Bull 22. PowerPyx and KeenGamer together name 21, as each leaves out one the other lists.",
+    "detail": "PowerPyx leaves out Scuttlebutt Drive and KeenGamer leaves out Diablo Roofing; that the two lists make 21 together is our count. KeenGamer calls the GTA+ garage on Caledonia Boulevard the Crosstown garage, so Red Bull, which lists both, may count one twice. LibertyCity's map named 21; it is not read, at the site's request.\nThe nine: Southside Storage, Diablo Roofing, McClane, Scuttlebutt Drive, the GTA+ garage on Caledonia Boulevard, Shore Court (a pre-order or edition pack), Paradise (Ultimate Edition) and two more tied to later play (linked below).",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -18485,6 +19024,13 @@
         "stance": "mentions",
         "access": "read",
         "note": "Lists 20 and names Caledonia Boulevard as the GTA+ garage; Diablo Roofing is missing."
+      },
+      {
+        "url": "https://www.redbull.com/int-en/gta-6-garages",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "22 garages found so far, listing Crosstown and Caledonia Boulevard as two."
       }
     ],
     "first_seen": "2026-12-07",
@@ -20052,8 +20598,8 @@
   },
   {
     "id": "vehicles-travel.fuel-hud-levels",
-    "text": "Fuel shows on the HUD only when it runs low, with its own icon for gas and electric; to see how much fuel you have, hold D-pad Left while driving.",
-    "detail": "There is no fuel gauge on screen all the time. Running out of gas stops the vehicle: push it, take another, or call Joey to deliver a personal vehicle.",
+    "text": "There is no fuel gauge in normal driving: KeenGamer says warnings come at half a tank and near empty, and D-pad Down brings up a pump icon that turns green, yellow or red.",
+    "detail": "Timesaver ties a small gauge to a UI setting, citing another guide, and says electric cars show a charge level instead. Running dry stops the vehicle: push it, take another, or call one of your own cars to you (KeenGamer, Timesaver).",
     "action": null,
     "action_spoiler": null,
     "kind": "mechanic",
@@ -20097,6 +20643,20 @@
         "access": "read",
         "basis": null,
         "note": "Icons for high, low and empty, gas and electric; low-fuel warning."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/how-to-refuel-your-car-in-gta-6-gas-stations-and-fuel-gauge/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No gauge in normal driving; warnings at half and near empty; D-pad Down shows a pump icon in green, yellow or red; running dry stops the car."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-fuel",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Warnings at half and near empty; D-pad Down for the vehicle HUD; electric cars show charge; push an empty car; ties the small gauge to a UI setting."
       }
     ],
     "first_seen": "2026-11-19",
@@ -22310,8 +22870,8 @@
   },
   {
     "id": "vehicles-travel.armoured-truck-keeping",
-    "text": "Armoured trucks run only in Vice City, where you stop one by shooting its tyres or blocking the road. No source read says whether you can drive one away and register it or keep it in a garage.",
-    "detail": "Read on 7 Dec: Insider Gaming on armoured trucks; GAMES.GG on keeping stolen cars (no mention). A relay question asks players.",
+    "text": "Armoured trucks run only in Vice City, Game Rant says, and are opened with sticky bombs on the back doors. No page read says whether you can drive one away and register it or keep it in a garage.",
+    "detail": "The Leonida, a fan site, relays other guides on stopping one by blocking it or shooting its tyres. Read on 7 Dec: Game Rant; GAMES.GG on keeping stolen cars (no mention). Insider Gaming's page is linked but not re-read (the site refuses automated readers). A relay question asks players.",
     "action": null,
     "action_spoiler": null,
     "kind": "open-question",
@@ -22368,6 +22928,20 @@
         "access": "read",
         "basis": null,
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-armored-truck-locations-routes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Trucks run only in Vice City; sticky bombs on the back doors; nothing on keeping one."
+      },
+      {
+        "url": "https://theleonida.com/guides/gta-6-armored-trucks",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Relays other guides on blocking a truck or shooting its tyres; nothing on keeping one."
       }
     ],
     "first_seen": "2026-11-23",

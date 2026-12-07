@@ -182,7 +182,7 @@
   },
   {
     "id": "economy.atm-next-to-jasons-house",
-    "text": "In Chapter 1 there is an ATM right next to Jason's house.",
+    "text": "In Chapter 1 there is an ATM close to Jason's house in Key Lento.",
     "detail": null,
     "kind": "tip",
     "status": "reported",
@@ -217,10 +217,31 @@
         "stance": "supports",
         "access": "read",
         "note": "Mentions the ATM beside Jason's house."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-deposit-cash-into-buckme-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Chapter 1 walkthrough: there is an ATM right near Jason's house."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-complete-deposit-cash-into-buckme-mission/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "An ATM close to Jason's house."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-deposit-cash/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "An ATM close to Jason's Key Lento house."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -1608,10 +1629,10 @@
   },
   {
     "id": "economy.cash-as-overflow-buffer",
-    "text": "At the checking limit you can still hold up to $20,000 in pocket cash, at the risk of losing it.",
-    "detail": null,
+    "text": "Once checking is full, deposits stop and payments wait pending; each protagonist can still carry up to $20,000 in cash, all of it lost if Wasted or Busted.",
+    "detail": "GAMES.GG says another ATM does not get round the limit; free space by spending or moving money into Family Savings. The Click gives a starting checking cap of $15,000.",
     "kind": "tip",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
@@ -1644,10 +1665,31 @@
         "stance": "supports",
         "access": "read",
         "note": "Lists pocket cash as an alternative while at the limit."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-complete-deposit-cash-into-buckme-mission/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A full checking account takes no more deposits; each protagonist carries up to $20,000; all carried cash is lost if Wasted or Busted."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-deposit-cash/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Each protagonist carries up to $20,000 cash; Wasted can cost all of it."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-deposit-cash-into-buckme-walkthrough/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Death loses pocket cash."
       }
     ],
-    "first_seen": "2026-11-26",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -2424,8 +2466,8 @@
   },
   {
     "id": "economy.savings-500k-threshold",
-    "text": "One ending needs at least $500,000 in Family Savings together with choices made late in the story; GTABase calls it a good ending, Insider Gaming an okay one, PowerPyx one of the better ones.",
-    "detail": "Insider Gaming says the money alone does not decide it. PowerPyx gives that ending's savings as $500,000 to $1,000,000. GTABase, the only page that supports the note outright, could not be read again on 7 December.",
+    "text": "One ending needs about $500,000 in Family Savings together with choices made late in the story; money alone does not decide it.",
+    "detail": "Screen Rant gives $500,000 as a stated minimum; GAMES.GG calls it a reported working amount and says the true minimum is unknown. The two differ on one late choice. PowerPyx gives that ending's savings as $500,000 to $1,000,000. GTABase called it a good ending and Insider Gaming an okay one; neither was re-read (the sites refuse automated readers).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 3,
@@ -2472,9 +2514,23 @@
         "stance": "mentions",
         "access": "read",
         "note": "An okay ending needs at least $500,000."
+      },
+      {
+        "url": "https://screenrant.com/gta-6-complete-ending-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A stated minimum of $500,000 in Family Savings for one ending, with late-story choices."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-breakup-endings-choices-relationship-requirements/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "About $500,000, a reported working amount; the true minimum is unknown."
       }
     ],
-    "first_seen": "2026-11-26",
+    "first_seen": "2026-11-24",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -2524,10 +2580,10 @@
   },
   {
     "id": "economy.story-gates-on-money",
-    "text": "The story sometimes pauses until you have saved a set amount, for example $15,000 near the end of Chapter 2.",
-    "detail": null,
+    "text": "The story can wait on money: near the end of Chapter 2 the next mission opens only once you hold $15,000 (PowerPyx, KeenGamer, GAMES.GG).",
+    "detail": "PowerPyx says the money can come from anywhere; GAMES.GG says it must be in BuckMe. GTABase's page, not re-read (the site refuses automated readers), said progress pauses until cash goals are met, more than once.",
     "kind": "mechanic",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 1,
     "chapter_from": 2,
     "chapter_to": null,
@@ -2580,10 +2636,38 @@
         "access": "read",
         "basis": "assertion",
         "note": "Before launch a Rockstar North head told Famitsu (in translation) that mission pay alone would not fund the story; no gate or amount named."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Late in Chapter 2 the next mission needs at least $15,000, earned by any means."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The story asks for $15,000 near the end of Chapter 2."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The chapter's last mission waits for the $15,000 goal."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-prepare-for-vice-city-how-to-earn-15000/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "At least $15,000, kept in BuckMe, opens the chapter's final mission."
       }
     ],
-    "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3766,8 +3850,8 @@
   },
   {
     "id": "economy.ch1-transition-fitness",
-    "text": "Jason starts Chapter 2 injured, with his fitness reduced.",
-    "detail": null,
+    "text": "Jason starts Chapter 2 laid up and recovering at a motel (KeenGamer).",
+    "detail": "GTABase's page, not re-read (the site refuses automated readers), said his fitness drops; no page read says so.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 3,
@@ -3810,10 +3894,24 @@
         "stance": "mentions",
         "access": "read",
         "note": "One creator says progress resets, another says it drops for a while."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-chapter-2-lost-money-what-carries-over-and-how-to-get-it-back/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Jason is stuck in bed at a motel as Chapter 2 opens."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Jason recovers at a motel early in Chapter 2."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -4311,7 +4409,7 @@
   {
     "id": "economy.trunk-bags-need-clean-escape",
     "text": "Loot in your trunk can still be lost if you fail to shake the police after a robbery.",
-    "detail": null,
+    "detail": "KeenGamer advises clearing the wanted level before stopping.",
     "kind": "warning",
     "status": "reported",
     "spoiler": 0,
@@ -4351,10 +4449,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Same warning."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-trunk-storage-guide-move-weapons-bags-and-gear-between-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Bags in a trunk are at risk until you escape the police after a robbery."
+      },
+      {
+        "url": "https://allthings.how/gta-6-impounded-car-how-to-get-it-back/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Trunk bags may be lost or locked in a nearby police vehicle when a car is impounded."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4362,7 +4474,7 @@
   {
     "id": "economy.impound-recovery-cost",
     "text": "Recovering an impounded car through Scooter Bros usually costs about $550 to $700.",
-    "detail": null,
+    "detail": "AllThingsHow breaks the fee into $100 plus a charge for distance.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -4404,6 +4516,20 @@
         "access": "read",
         "basis": null,
         "note": "Retrieve fee usually about $550 to $700."
+      },
+      {
+        "url": "https://allthings.how/gta-6-impounded-car-how-to-get-it-back/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "$100 plus distance: $550, $578 and $593 in its examples."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-impound-lot-how-to-get-your-car-out/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A fee or Premium credits; no figure."
       }
     ],
     "first_seen": "2026-11-23",
@@ -4831,7 +4957,7 @@
     "text": "Criminals caught mid-crime around Leonida can be robbed of their loot for about $1,000 to $15,000 an encounter.",
     "detail": null,
     "kind": "tip",
-    "status": "reported",
+    "status": "lead",
     "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
@@ -4866,7 +4992,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5373,8 +5499,8 @@
   },
   {
     "id": "economy.randy-wish-list-22-cars",
-    "text": "Randy's Wish List, viewable in the Reminders app, has 22 cars.",
-    "detail": "The 22 and the Reminders app rest on GTABase, which refused our reads on 7 Dec. Push Square opens the list from Touch Pad > Robberies; PowerPyx says Randy can be texted for tips from the phone's Reminders section.",
+    "text": "Randy's Wish List has 22 cars by KeenGamer's count, with six added later; the list sits under Map > Robberies, and Randy can be called from the phone's Reminders.",
+    "detail": "Video Games Chronicle's list also comes to 22. PowerPyx (18 Nov) said 18 and Push Square counts 20; the counts look taken before and after the late additions. GTABase's page, not re-read (the site refuses automated readers), gave 22 and the Reminders app.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 1,
@@ -5422,6 +5548,20 @@
         "access": "read",
         "basis": "assertion",
         "note": "Counts 20, one car (the Mamba GT) added by a later mission; list under Touch Pad > Robberies."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-randys-wish-list-car-locations-and-rewards/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "22 cars: 16 at first, six added by later requests and missions; list under Map > Robberies."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-randys-wish-list-car-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Its list comes to 22 cars (no total stated); Randy is called from the phone's Reminders section."
       }
     ],
     "first_seen": "2026-11-18",
@@ -6304,8 +6444,8 @@
   },
   {
     "id": "economy.bret-hunting",
-    "text": "From Chapter 2 (after Coffee Break), Bret Vogel pays about $500 to a few thousand dollars per hunted animal, if it is in Good or Pristine condition.",
-    "detail": "Unique and Snapmatic animals pay far more: roughly $6,000 to $28,000 each, given on each one's note. Relayed players report $18,000 for a unique animal and $10,750 for a Pristine Bengal tiger.",
+    "text": "From Chapter 2 (after Coffee Break), Bret Vogel buys hunted animals: ordinary ones about $135 to $505 (The Click), rare colour variants up to about $3,650 (KeenGamer). He will not buy a ruined carcass.",
+    "detail": "Unique and Snapmatic animals pay far more, $6,400 to $28,250 (PowerPyx, KeenGamer). The $500 Bret pays for the first hunt is a mission reward (The Click, GTA BOOM). KeenGamer advises Good or Pristine carcasses; damaged ones pay less. Relayed players report $18,000 for a unique animal and $10,750 for a Pristine Bengal tiger.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -6354,6 +6494,34 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-hunting-guide-all-61-hunting-animals-and-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Opens in Chapter 2 after Coffee Break; Good or Pristine advised; rare variants to $3,650; unique animals to $28,250."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-how-to-sell-animals/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Bret will not buy ruined carcasses; ordinary animals $135 to $505."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-veteran-hunted-walkthrough-b4fe",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The $500 is paid for the opening hunt."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Unique animals $6,400 to $28,250."
       }
     ],
     "first_seen": "2026-11-20",
@@ -6364,8 +6532,8 @@
   },
   {
     "id": "economy.pilot-pete-deliveries",
-    "text": "Pilot Pete's Chapter 4 plane delivery jobs (Jason only) pay about $10,000 to $20,000 each.",
-    "detail": null,
+    "text": "Pilot Pete's Chapter 4 plane delivery jobs (Jason only) pay $20,000 each, but only if every package arrives before the deadline.",
+    "detail": "GAMES.GG and PowerPyx list three runs of seven packages; a late run pays nothing (GAMES.GG). GTABase's page, not re-read (the site refuses automated readers), gave $10,000 to $20,000.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -6405,10 +6573,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Gives range."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-petes-deliveries-missions-time-limits-rewards/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Chapter 4, Jason only; $20,000 each, only if all seven packages arrive in time."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Chapter 4, Jason only; $20,000 per delivery run."
       }
     ],
-    "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7123,10 +7305,10 @@
   },
   {
     "id": "economy.first-registration-free",
-    "text": "Your first vehicle registration with Moses is free; later ones cost money, so pick the first car carefully.",
-    "detail": null,
+    "text": "Your first vehicle registration with Moses is free; later ones cost each car's listed fee (AllThingsHow, NiaDB).",
+    "detail": "The Click says the first story registration can be free after a required respray. NiaDB's page is marked work in progress.",
     "kind": "tip",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 1,
     "chapter_from": 2,
     "chapter_to": null,
@@ -7166,18 +7348,39 @@
         "stance": "supports",
         "access": "relay",
         "note": "Lead from the first research summary."
+      },
+      {
+        "url": "https://allthings.how/gta-6-how-to-register-a-car/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The first registration is free, once; later ones cost the car's listed fee."
+      },
+      {
+        "url": "https://meowdb.com/gta6/owning-cars",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "First registration free, later ones per car (page marked work in progress)."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-how-to-buy-cars/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The first story registration can be free after a required respray."
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "economy.registered-cars-protect-gear",
-    "text": "Gear stored in a registered car is safe, while unregistered cars and their contents can vanish when abandoned or after a reload.",
-    "detail": null,
+    "text": "Stash bags in a registered car stay safe unless it is destroyed or impounded; stolen guns left in an unregistered car are lost when it is abandoned or destroyed, or after a reload (KeenGamer).",
+    "detail": "Beebom and AllThingsHow say a stolen car is never impounded; it is simply gone. GAMES.GG says an impounded car's trunk goes with it to the lot.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -7211,10 +7414,31 @@
         "stance": "supports",
         "access": "read",
         "note": "States both halves."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-trunk-storage-guide-move-weapons-bags-and-gear-between-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Personal vehicles keep stash bags safe unless destroyed or impounded; stolen guns are lost with an abandoned or destroyed car, or on reload."
+      },
+      {
+        "url": "https://beebom.com/gta-6-get-car-back-from-impound/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stolen cars are not impounded; they disappear."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-impound-lot-how-to-get-your-car-out/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Trunk contents stay with an impounded car."
       }
     ],
-    "first_seen": "2026-11-24",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7877,8 +8101,8 @@
   },
   {
     "id": "economy.players-skipping-glitch",
-    "text": "Many players say they skip the early red-barn warehouse loot-respawn money loop so the early-game money grind keeps its bite.",
-    "detail": "TweakTown (22 Nov) puts the loop at about $8,000 to $11,000 per run and reports replies split between taking the easy money and avoiding it.",
+    "text": "Many players say they skip an early money glitch that removes the cooldown on selling loot, so the money grind keeps its bite (Kotaku).",
+    "detail": "Kotaku reports replies split between taking the easy money and avoiding it. TweakTown's report, not re-read (the site refuses automated readers), placed the loop at a red-barn warehouse and put it at about $8,000 to $11,000 per run.",
     "kind": "sentiment",
     "status": "reported",
     "spoiler": 0,
@@ -7914,10 +8138,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Many players avoid the red-barn loot-respawn loop to keep the early money grind; social replies split."
+      },
+      {
+        "url": "https://kotaku.com/gta-6-infinite-money-glitch-how-to-rockstar-games-ps5-2000758907",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Many players refuse a loot-cooldown money glitch to keep the experience; replies split."
       }
     ],
-    "first_seen": "2026-11-22",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1

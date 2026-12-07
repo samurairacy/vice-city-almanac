@@ -498,7 +498,7 @@
   },
   {
     "id": "arsenal.compare-ground-weapon",
-    "text": "Hold L1/LB next to a weapon on the ground to compare its stats with the one you hold.",
+    "text": "L1/LB by a gun on the ground lets you compare it with yours. Gfinity says so; Beebom says the press picks the gun up and the weapon wheel then compares it with your loadout before you keep it.",
     "detail": null,
     "kind": "hidden-feature",
     "status": "reported",
@@ -535,10 +535,24 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-weapon-modding-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "L1/LB on a weapon lying on the ground compares it with the one you have equipped."
+      },
+      {
+        "url": "https://beebom.com/gta-6-how-to-switch-guns/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A press of L1/LB by a dropped gun picks it up; the wheel then lets you compare it with your loadout before keeping it."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -962,7 +976,7 @@
   },
   {
     "id": "arsenal.uniques-edition-bonus-variants",
-    "text": "Ultimate Edition and pre-order bonus weapon variants are chosen at the weapon locker like any other variant.",
+    "text": "Ultimate Edition bonus weapon variants are chosen at a weapon locker like any other variant; GAMES.GG says the same of pre-order variants.",
     "detail": null,
     "kind": "mechanic",
     "status": "reported",
@@ -1006,6 +1020,34 @@
         "stance": "mentions",
         "access": "relay",
         "note": "Edition revolvers can show as standard weapons after a restart and drop out of the variant count."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The Ultimate Edition's Duval ES9 and Caminos K17 come from a weapon locker, chosen in the base gun's Variants menu."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Ultimate Edition and pre-order variants are reached at a weapon locker like the others."
+      },
+      {
+        "url": "https://allthings.how/gta-6-owned-unowned-weapons-how-to-keep-store/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "An in-game notice sends you to any Ammu-Nation locker for a new Ultimate Edition variant."
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-guide-all-sidearms",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Ultimate Edition sidearms at the weapon locker once the story allows."
       }
     ],
     "first_seen": "2026-11-18",
@@ -3478,10 +3520,10 @@
   },
   {
     "id": "arsenal.loadout-accessory-toggle",
-    "text": "In the item side of the loadout, X/A puts an accessory on or takes it off and Up/Down changes how some clothes are worn.",
+    "text": "On the Items side of the loadout, Cross/A takes off the highlighted item and the D-pad changes how some clothes are worn, AllThingsHow shows.",
     "detail": null,
     "kind": "hidden-feature",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -3517,6 +3559,13 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://allthings.how/gta-6-how-to-open-the-loadout-wheel-for-weapons-equipment-and-clothing/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "On the Items tab Cross is labelled Take Off for a highlighted slot, and the D-pad Wear Style with a count."
       }
     ],
     "first_seen": "2026-11-20",
@@ -3527,10 +3576,10 @@
   },
   {
     "id": "arsenal.swap-needs-locker-or-trunk",
-    "text": "To change which guns you carry you need a weapon locker or your personal vehicle's trunk.",
+    "text": "To change which of your own guns you carry, use a weapon locker or your personal vehicle's trunk. Picking up a gun from the ground also changes what you carry.",
     "detail": null,
     "kind": "mechanic",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -3579,9 +3628,37 @@
         "stance": "mentions",
         "access": "read",
         "note": "Bought and found guns can be taken from a gun-store locker or your vehicle's trunk; nothing on changing what you carry."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-trunk-storage-guide-move-weapons-bags-and-gear-between-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Owned guns are equipped at a personal vehicle's trunk or an Ammu-Nation locker."
+      },
+      {
+        "url": "https://beebom.com/gta-6-how-to-switch-guns/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stored guns come from the vehicle trunk or Ammu-Nation lockers; picking up a ground gun with full slots means dropping one."
+      },
+      {
+        "url": "https://allthings.how/gta-6-owned-unowned-weapons-how-to-keep-store/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Change the loadout at a weapon locker or the personal vehicle's trunk; an unowned car's cannot."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Carried guns change at an owned car's trunk or a weapon locker."
       }
     ],
-    "first_seen": "2026-11-20",
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -3627,6 +3704,20 @@
         "stance": "supports",
         "access": "read",
         "note": "Table comparing personal and unowned vehicles; hold Square/X to clear an unowned trunk."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-trunk-storage-guide-move-weapons-bags-and-gear-between-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A stolen car's trunk holds items but cannot swap the loadout; its items go if you are wasted or busted."
+      },
+      {
+        "url": "https://allthings.how/gta-6-owned-unowned-weapons-how-to-keep-store/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "An unowned car's trunk only carries items; the personal vehicle's swaps loadout and outfits."
       }
     ],
     "first_seen": "2026-11-20",
@@ -3699,7 +3790,7 @@
     "text": "Guns taken from enemies or found lying around are unowned: you cannot modify or recover them and they vanish if you are wasted or busted.",
     "detail": null,
     "kind": "mechanic",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -3745,6 +3836,27 @@
         "access": "read",
         "basis": "assertion",
         "note": "Unowned pickups are lost if dropped, or when wasted or busted."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-trunk-storage-guide-move-weapons-bags-and-gear-between-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stolen guns in a trunk are lost if you are wasted or busted, and on loading, quitting or leaving the car."
+      },
+      {
+        "url": "https://allthings.how/gta-6-owned-unowned-weapons-how-to-keep-store/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Unowned guns cannot be owned, modified or recovered and go if you are wasted or busted."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Unowned guns cannot be modified or made owned."
       }
     ],
     "first_seen": "2026-11-18",
@@ -3758,7 +3870,7 @@
     "text": "Guns you buy are owned: if you lose one, get it back from a weapon locker or your personal vehicle's trunk.",
     "detail": null,
     "kind": "mechanic",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -3801,10 +3913,31 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-trunk-storage-guide-move-weapons-bags-and-gear-between-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Owned guns form one collection reached from any personal vehicle's trunk or Ammu-Nation locker, including after death or arrest."
+      },
+      {
+        "url": "https://allthings.how/gta-6-owned-unowned-weapons-how-to-keep-store/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Bought guns are owned and can be recovered from the trunk or a weapon locker."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A lost owned gun comes back from an owned car's trunk or a weapon locker."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3812,9 +3945,9 @@
   {
     "id": "arsenal.owned-shared-protagonists",
     "text": "A gun bought by either protagonist is owned by both, but each sets up attachments and equips it separately.",
-    "detail": null,
+    "detail": "AllThingsHow and GAMES.GG both say a purchase arms both protagonists and that each sets up and equips the gun on their own.",
     "kind": "mechanic",
-    "status": "confirmed",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -3855,10 +3988,24 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://allthings.how/gta-6-owned-unowned-weapons-how-to-keep-store/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A bought weapon goes to both; each modifies and equips it separately."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Both protagonists get the weapon; each keeps their own modifications and equipped choice."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3906,10 +4053,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Calls a locker in any Ammu-Nation the easiest option."
+      },
+      {
+        "url": "https://allthings.how/gta-6-owned-unowned-weapons-how-to-keep-store/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Most Ammu-Nations have a locker; no count."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-guide/",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Says every Ammu-Nation in Leonida has a locker; no count."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.weapon-locker-availability",
     "impact": 2
@@ -5171,7 +5332,7 @@
     "text": "Gun stores sell grips, magazines, optics, muzzle devices and tactical attachments for owned guns.",
     "detail": null,
     "kind": "fact",
-    "status": "confirmed",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -5219,20 +5380,34 @@
         "stance": "supports",
         "access": "read",
         "note": "Lists 12 categories including barrels, stocks and triggers."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Ammu-Nation sells grips, magazines, optics, muzzle and tactical attachments; only owned guns can be modified."
+      },
+      {
+        "url": "https://howtovideogame.com/gta-6-customize-weapons/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Optics, muzzle parts, grips and magazines; a rifle's tab also lists barrels, foregrips, handguards and lights."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "arsenal.field-attachments",
-    "text": "Suppressors and flashlights can be taken off anywhere, and by GTABase's account fitted too, from the loadout; every other part needs a gun store.",
+    "text": "Suppressors and tactical flashlights can be fitted or taken off from the loadout, anywhere; every other part needs a gun store, Gfinity says. GAMES.GG agrees on taking them off.",
     "detail": null,
     "kind": "mechanic",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -5273,6 +5448,27 @@
         "stance": "supports",
         "access": "read",
         "note": "Suppressors and flashlights can be taken off in the world; other parts only at Ammu-Nation. Fitting is not covered."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-weapon-modding-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Suppressors and tactical flashlights can be fitted or taken off from the loadout; parts that change performance only at an Ammu-Nation."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Suppressors and flashlights can come off away from a store; the rest needs Ammu-Nation."
+      },
+      {
+        "url": "https://leonidahub.org/en/news/how-to-add-a-suppressor-in-gta-6-ammu-nation-weapon-attachments-what-you-can-remove-anywhere-and-why-it-won-t-let-you",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "After a first fit at the counter both can be swapped anywhere; says its authors have not tested it."
       }
     ],
     "first_seen": "2026-11-18",
@@ -6935,10 +7131,10 @@
   },
   {
     "id": "arsenal.quick-swap",
-    "text": "Triangle/Y quick-swaps weapons; swapping to another gun is often faster than reloading mid-fight.",
+    "text": "Triangle/Y while aiming quick-swaps weapons. Beebom suggests switching to your other gun rather than spending time on a reload mid-fight.",
     "detail": null,
     "kind": "tip",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -6970,18 +7166,46 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.thegamer.com/grand-theft-auto-6-gta6-controls-combat-driving-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Triangle/Y while aiming quick-swaps weapons."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Triangle/Y while aiming swaps weapons without the wheel."
+      },
+      {
+        "url": "https://beebom.com/gta-6-how-to-switch-guns/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Triangle/Y swaps primary and secondary; swapping to a handgun saves time spent reloading."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-switch-guns-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Triangle/Y while aiming swaps the two equipped weapons."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "arsenal.burst-fire",
-    "text": "Fire in short bursts: sustained fire loses accuracy, and hip fire trades accuracy for movement.",
-    "detail": null,
+    "text": "Holding the trigger costs accuracy: Gfinity says sustained fire makes long shots harder.",
+    "detail": "gta6.house, which says it was written by AI from other guides, advises short bursts. GTA Boss says you can hip-fire while sprinting; no page read says what hip fire costs in accuracy.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -7012,6 +7236,27 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-full-combat-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Sustained fire reduces accuracy and makes long shots harder; no burst or hip-fire advice."
+      },
+      {
+        "url": "https://gta6.house/guides/gta-6-combat-stealth-controls-tips",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Advises short bursts; says it was written by AI from other guides, GTABase among them; undated."
+      },
+      {
+        "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-combat",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hip fire works while sprinting and suits close range; no accuracy cost stated."
       }
     ],
     "first_seen": "2026-11-21",
@@ -7075,10 +7320,10 @@
   },
   {
     "id": "arsenal.explosives-quick-throw",
-    "text": "While aiming a gun, hold R1/RB to throw your last-used explosive; press D-pad Right to detonate.",
-    "detail": null,
+    "text": "While aiming a gun, hold R1/RB to throw your last equipped explosive; press D-pad Right to detonate.",
+    "detail": "KeenGamer and Beebom give the quick throw; Beebom and The Click give D-pad Right to detonate (The Click: remote explosives, while aiming).",
     "kind": "hidden-feature",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -7118,9 +7363,30 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold R1/RB while aiming throws the last selected explosive."
+      },
+      {
+        "url": "https://beebom.com/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold R1/RB while aiming throws the last equipped explosive; D-pad Right detonates."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-how-to-throw-grenades/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold R1/RB while aiming throws the last equipped explosive; D-pad Right detonates remote ones while aiming."
       }
     ],
-    "first_seen": "2026-11-21",
+    "first_seen": "2026-11-19",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
@@ -7131,7 +7397,7 @@
     "text": "In melee, hold X/A to block, or press it just before a hit lands to counter, then attack with Square/X.",
     "detail": "Melee drains stamina; with it empty your attacks are weaker. Hold L2/LT to lock on, hold R2/RT to grapple.",
     "kind": "mechanic",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -7166,10 +7432,24 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.vicecityhustle.com/guides/gta-6-combat-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Block on Cross/A, counter by pressing just before a hit; attack Square/X; lock on L2/LT; grapple R2/RT; melee drains stamina."
+      },
+      {
+        "url": "https://gta6.house/guides/gta-6-combat-stealth-controls-tips",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The same controls and stamina; AI-written from other guides, GTABase among them."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7229,10 +7509,10 @@
   },
   {
     "id": "arsenal.stealth-crouch",
-    "text": "Crouch with Circle/B and move slowly to stay quieter and harder to spot; break line of sight if an enemy starts noticing you.",
+    "text": "Crouch with Circle/B to approach unheard. GTA Boss adds that a marker shows where an enemy can see you: break line of sight before it turns yellow.",
     "detail": null,
     "kind": "mechanic",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -7265,20 +7545,34 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.vicecityhustle.com/guides/gta-6-combat-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Crouch on Circle/B to approach unheard."
+      },
+      {
+        "url": "https://gta6.house/guides/gta-6-combat-stealth-controls-tips",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Crouch Circle/B; break line of sight once noticed; AI-written from other guides."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "arsenal.distractions",
-    "text": "Throw a bottle or can (R2/RT, per GTABase) to draw enemies away, or whistle one over: GTABase says hold L2/LT while looking at the enemy, GTA Boss says press Triangle/Y.",
-    "detail": "Neither page read says whether the whistle is a hold of L2/LT followed by Triangle/Y, or a different layout; GTABase's stealth guide was not reread. GTA Boss names no throw button and adds that a thrown can works like a bottle.",
+    "text": "Throw a bottle or can to draw enemies away (R2/RT, Vice City Hustle), or whistle one over: Vice City Hustle says hold L2/LT while looking at the enemy, GTA Boss says press Triangle/Y.",
+    "detail": "Neither page read says whether the whistle is a hold of L2/LT followed by Triangle/Y, or a different layout. GTA Boss names no throw button and adds that a thrown can works like a bottle. GTABase's stealth guide is linked but not re-read (the site refuses automated readers).",
     "kind": "hidden-feature",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -7315,6 +7609,13 @@
         "stance": "mentions",
         "access": "read",
         "note": "Whistle is Triangle/Y; throw a bottle or can to draw an enemy over, no button; nothing on aiming first."
+      },
+      {
+        "url": "https://www.vicecityhustle.com/guides/gta-6-combat-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold L2/LT while looking at an enemy to whistle them over; throw objects with R2/RT."
       }
     ],
     "first_seen": "2026-11-21",
@@ -7561,9 +7862,9 @@
   {
     "id": "arsenal.focus-drain-combat-only",
     "text": "The purple Focus bar drains only while you use Focus in combat, not while scouting, and refills over time.",
-    "detail": "Coffee, tea and other drinks, sleeping, showering and freshening up in restrooms speed up the refill.",
+    "detail": "Vice City Intel: coffee, tea and other drinks speed the refill, sleeping at a safehouse restores it, and showering helps. The Droid Guy calls a shower or sink a short-lived buff rather than a refill.",
     "kind": "mechanic",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -7597,10 +7898,24 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://vicecityintelhub.com/gta-6/guides/focus/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Searching with Focus does not drain it; combat Focus does. Refills over time; drinks speed it; sleep restores it; showering helps."
+      },
+      {
+        "url": "https://thedroidguy.com/gta-6-focus-ability-how-to-use-1295281",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The bar drains only in combat; says a shower or sink gives a short buff, not a refill; relays GTABase and others."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7759,8 +8074,8 @@
   },
   {
     "id": "arsenal.cop-killing-escalates",
-    "text": "Killing police makes the police response more aggressive.",
-    "detail": null,
+    "text": "Killing makes the police treat you as a bigger threat, Gfinity says; no page read says what killing officers in particular does.",
+    "detail": "gta6.house, which says it was written by AI from other guides, says killing police makes the response more aggressive.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -7793,10 +8108,24 @@
         "stance": "supports",
         "access": "read",
         "note": ""
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-full-combat-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A killing spree makes the police mark you as a bigger threat; kills and takedowns shape your profile."
+      },
+      {
+        "url": "https://gta6.house/guides/gta-6-combat-stealth-controls-tips",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Says killing police makes the response more aggressive; AI-written from other guides, GTABase among them."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -12362,11 +12691,11 @@
   {
     "id": "arsenal.free-sm-69-radio-tower",
     "text": "A free sniper rifle, the Shrewsbury SM-69, lies on the balcony of the radio tower near Nifty Threads Islandwear in Key Lento, open from the start of free roam.",
-    "detail": "GTABase, which we could not read on 7 Dec, puts a parachute on the roof and a Delights dancer card in the control room. GAMES.GG also has a parachute at the very top. It warns that a death empties your carried weapons, this rifle included, and suggests leaving it in your stash at home before anything risky.",
+    "detail": "GTABase, which we could not read on 7 Dec, puts a parachute on the roof and a Delights dancer card in the control room. GAMES.GG also has a parachute at the very top. It warns that a death empties your carried weapons, this rifle included, and suggests leaving it in your stash at home before anything risky. How To Video Game calls it a found gun that does not stay with you. Dork gives its usual store price as $1,850.",
     "action": null,
     "action_spoiler": null,
     "kind": "tip",
-    "status": "confirmed",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -12420,6 +12749,20 @@
         "access": "read",
         "basis": "assertion",
         "note": "Tower above Nifty Threads, Key Lento, reachable once you can explore; a death loses the carried rifle."
+      },
+      {
+        "url": "https://readdork.com/features/how-sniper-rifle-early-gta-6-without",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The SM-69 on the Key Lento radio tower: climb to the control room, then out to the balcony; early, no chapter given."
+      },
+      {
+        "url": "https://howtovideogame.com/gta-6-sniper-rifle-location/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The SM-69 on the Key Lento radio tower near Jason's house; a found gun that does not stay with you."
       }
     ],
     "first_seen": "2026-11-20",
@@ -12431,12 +12774,12 @@
   },
   {
     "id": "arsenal.es9-starting-pistol",
-    "text": "You start the game with a Girardi ES9 pistol.",
+    "text": "Jason starts the game with a Girardi ES9 pistol, NoobFeed says.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -12472,10 +12815,17 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-guide-all-sidearms",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Calls the Girardi ES9 Jason's starting pistol; ties the Klose K17 to Lucia without saying she starts with it."
       }
     ],
-    "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -13490,10 +13840,24 @@
         "access": "read",
         "basis": null,
         "note": null
+      },
+      {
+        "url": "https://gamerant.com/gta-6-armored-truck-locations-routes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Sticky bombs on the back doors are the way into an armoured truck; trucks run only in Vice City."
+      },
+      {
+        "url": "https://howtovideogame.com/gta-6-rob-armored-truck/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The objective asks for a bomb on the rear doors: throw it, back off, detonate."
       }
     ],
-    "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -13501,8 +13865,8 @@
   },
   {
     "id": "arsenal.weapons-all-count-for-100",
-    "text": "GTABase's weapon pages each carry a 'Required for 100%' flag, set to yes on all 66 standard guns, melee weapons and throwables; the 100% checklist itself asks for any 50 of the 66.",
-    "detail": "Each GTABase weapon page has a 'Required for 100%' field, and it reads yes on all 66. See also the claim on the quickest way to tick weapons off.",
+    "text": "The 100% checklist asks for any 50 of the 66 standard weapons, melee weapons and throwables included, KeenGamer says; unique variants are not needed.",
+    "detail": "KeenGamer counts 53 guns, 9 melee weapons and 4 explosives. Push Square's checklist, marked unfinished, asks for 50 and gives no pool. GTABase's weapon pages carry a 'Required for 100%' field; they are linked but not re-read (the site refuses automated readers). See also the claim on the quickest way to tick weapons off.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -13570,10 +13934,24 @@
         "stance": "mentions",
         "access": "read",
         "note": "The checklist's Discovery group asks for 50 of the 66 standard weapons."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "66 standard weapons (53 guns, 9 melee, 4 explosives); 100% needs 50 of them; uniques are not needed."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-100percent-completion-checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The checklist asks for 50 standard-issue weapons; no pool given; marked work in progress."
       }
     ],
-    "first_seen": "2026-12-06",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -23080,10 +23458,10 @@
   },
   {
     "id": "arsenal.unique-variant-damage-matches-base",
-    "text": "A unique variant does the same damage as its base gun; what differs is the skin and the attachments it comes with.",
-    "detail": null,
+    "text": "In GAMES.GG's examples a unique variant keeps its base gun's damage, but not always its other ratings: one it lists differs from its base in accuracy, handling and range.",
+    "detail": "No page read states as a rule that damage always matches. KeenGamer says unique variants come with fixed parts and take no further attachments.",
     "kind": "mechanic",
-    "status": "reported",
+    "status": "anecdotal",
     "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
@@ -23124,10 +23502,24 @@
         "stance": "mentions",
         "access": "read",
         "note": "Uniques always have a unique skin and usually come with attachments."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-stats-explained/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Its examples keep the base gun's damage, but one variant differs from its base in accuracy, handling and range; uniques cannot be modified further."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Unique variants have fixed modifications and take no further attachments; no damage comparison."
       }
     ],
-    "first_seen": "2026-12-01",
-    "last_checked": "2026-12-06",
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
