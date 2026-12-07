@@ -1,0 +1,810 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-33",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5",
+  "domains": [
+   "arsenal"
+  ],
+  "note": "Fact-check 7, shard 33 of the wider pass: 55 arsenal notes (unique-weapon places and prices, store unlocks, grenade prices) from docs/qa/scratch/factcheck7/in-33.json, each read clause by clause against every cited page, one request per page (PC Gamer's unique-weapons page also opened once in the built-in browser, as WebFetch got no article text). AlcastHQ and GTABase not requested; esports.gg refused (403). Reddit sources checked against relay record 16."
+ },
+ "checks": [
+  {
+   "claim": "arsenal.adb-fra-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto (19 Nov 2026: Big Shots, locked until other guns are bought from the shop, no count) and KeenGamer's weapons list (27 Nov: after unlocking additional inventory). The count of 2 is AlcastHQ's and is attributed. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.assassin-nipper-location",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Beebom (24 Nov: Derelict Spy Vessel, hatch, boat/taxi/plane, free, from Chapter 1), PC Gamer (24 Nov, read in the browser because WebFetch got no article text: south tip of the eastern Permit Keys island, Focus finds the cache), KeenGamer early uniques (20 Nov), Dexerto (22 Nov), Detonated, Output Lag (Chapter 1) and gta6playertools: all place the hatch on the wreck east of Mile Zero. esports.gg returned 403 (blocked). The detail's 'you do not need the standard Nipper first' is on no page: cut."
+  },
+  {
+   "claim": "arsenal.backdoor-hobo-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto, Screen Rant, Detonated ($2,502, Zenon's, La Perle), Output Lag and NiaDB ($2,780), gta6playertools (La Perle). Text held. The detail credited $2,780 to Space4Games, which this note does not cite and which was not checked for this gun: dropped. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them."
+  },
+  {
+   "claim": "arsenal.basher-gorse-425-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto (sold only at Pawn & Gun, Port Gellhorn, no price), Detonated (price not listed), Output Lag ('check the store'), gta6playertools. NiaDB files it under weapons found in the world with no place: its link becomes mentions. The $1,790 is AlcastHQ's alone, as the detail says. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.black-eagle-import-kalinga-50-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (22 Nov), Detonated, Output Lag, gta6playertools (office door keypad) and Space4Games: office safe in the Black Eagle warehouse beside the Balsero store, code on the office computer. Every clause holds; the sentence followed Dexerto's, reworded."
+  },
+  {
+   "claim": "arsenal.black-eagle-import-m306-tmr-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (case, gap behind boxes only Lucia fits through), Detonated and Output Lag (Lucia only; staff call the police), gta6playertools (caged storeroom) and Space4Games (behind crates). Every clause holds; the text repeated Dexerto's sentence, reworded."
+  },
+  {
+   "claim": "arsenal.brainwasher-1922-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Detonated (20 Nov: brainwashing puzzle in President Russo's bunker, Tola Bay; spells it 1992) and Space4Games (21 Nov: Project Rumba programme, IAA facility, Big Pine). Output Lag, named in the detail but not cited, was read (government bunker, computer puzzle, bunker not settled) and is now linked as mentions. Relay record 16 (W19) has a second brainwashing bunker without the pistol, as the link note says. The TV and second presidential bunker are AlcastHQ's, attributed in the text. Detail: 'computer' moved to Output Lag."
+  },
+  {
+   "claim": "arsenal.bruiser-super400-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto, Detonated, Output Lag, gta6playertools and NiaDB: sold only at Vice City Gun & Pawn, $5,930; Rockridge on Detonated, Output Lag and gta6playertools. Held as written."
+  },
+  {
+   "claim": "arsenal.buntosaurus-bat-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Screen Rant (23 Nov: inside a batting cage at Dino Golf, Frogswater) and gta6playertools (against the red mesh in one of the cages). The text followed gta6playertools' sentence: reworded. Detonated, Output Lag and Space4Games, named in the detail for the Brontasaurus spelling, were read and are now linked; first_seen moves to 20 Nov. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them."
+  },
+  {
+   "claim": "arsenal.cargo-hl-38-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (yellow Scoop container, climb the stacks, guarded), Screen Rant (north end of the port, cut the lock), Detonated (security), Output Lag, gta6playertools and Space4Games. Every clause holds; the sentence was Dexerto's Mercenary LMG 6 line, reworded."
+  },
+  {
+   "claim": "arsenal.ch3-crosstown-reward-bat",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Screen Rant (Crosstown, Vice City; Chapter 3 mission), Detonated, Output Lag and Space4Games (Chapter 3). Held as written."
+  },
+  {
+   "claim": "arsenal.ch3-practice-safe-revolver",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (22 Nov: practice safe at the end of the main mission) and Screen Rant (23 Nov: the safe also holds cash). Neither gives the chapter; Chapter 3 comes from the Almanac's mission notes, and the detail now says so. The sentence followed Dexerto's; reworded. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them."
+  },
+  {
+   "claim": "arsenal.ch4-airfield-hangar-kz-59",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (table behind the red door, back room of the Sundown hangar, Pilot Pete side quest), Screen Rant (Jason only, from Chapter 4), Detonated, Output Lag (safe beside it a separate find; no mission replay, so it should stay missed) and The Click (22 Nov: take it before boarding). Every clause holds; the text repeated Dexerto's sentence, reworded."
+  },
+  {
+   "claim": "arsenal.checklist-50-of-66",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read PowerPyx's weapons page (26 Nov: any 50 of the 66 standard weapons, variants excluded), PowerPyx's gun-store page (18 Nov: variants not needed for 100%) and Output Lag (only standard weapons count; no trophy asks for uniques). AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.darknite-drifter-store",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read GTA Boss (23 Nov: Gellhorn Outfitters, shop exclusives sell at one shop), Output Lag (Port Gellhorn, $2,420) and NiaDB (sold only there, $2,420). GTA Boss's empty link note is written. Held as written."
+  },
+  {
+   "claim": "arsenal.dazzler-dw-9-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto (sold only at Iron & Oak, $3,680), Output Lag (Stockyard, $3,680) and NiaDB. Held as written."
+  },
+  {
+   "claim": "arsenal.deadringer-1922-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (22 Nov), Detonated, Output Lag and Space4Games: floor of the mobile home on the Moreau River's south bank, East Lummox County, a second 1922 on the couch. The text repeated Dexerto's sentence: reworded. Dexerto and Detonated spell the name 1992, Output Lag and Space4Games 1922: noted in the detail."
+  },
+  {
+   "claim": "arsenal.deever-tech-glr40-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read KeenGamer's weapons list ($15,500 at an Expanded Ammu-Nation, or a garage at the Sunrise Motel in Tequesta) and Dexerto (21 Nov: $15,500, stats 9.2/6/5/4, magazine 6, rank 25 of 136; it gives the Sunrise Motel garage, not a store). Dexerto's link note now says so. GTABase not requested (blocked); its score stands as attributed. Held as written."
+  },
+  {
+   "claim": "arsenal.dirty-drifter-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto, Detonated, Output Lag and Space4Games: trunk of a blue car in a mudslide on Bonanza's coastal road. The text repeated Dexerto's sentence word for word: reworded."
+  },
+  {
+   "claim": "arsenal.double-cross-vatra-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto, Detonated, Output Lag, gta6playertools and Space4Games: seabed west of Bobcat Key, floating bodies above. The text followed Space4Games' wording: reworded."
+  },
+  {
+   "claim": "arsenal.drug-mule-location",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Dexerto (22 Nov), KeenGamer early uniques (20 Nov), Detonated, Output Lag and gta6playertools: under a sunken speedboat off the north coast of the Riquezas Keys, floating packages above. The text followed Dexerto's sentence: reworded."
+  },
+  {
+   "claim": "arsenal.duke-mustang-357-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto (19 Nov: Big Shots, $1,800, locked until other guns are bought; no count). The count of 2 is AlcastHQ's, attributed. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.ejs-k17-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Space4Games (21 Nov: beside EJ's body by the railroad tracks, Manifest Canyon). Detonated ('not found') and Output Lag (no confirmed pickup spot), named in the detail, were read and are now linked as mentions. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.fincredible-laird-350-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto, Detonated, Output Lag and NiaDB (sold only at Guns Aplenty!, $2,000) and gta6playertools (Watson Bay). Held as written."
+  },
+  {
+   "claim": "arsenal.firebreak-sm-69-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto and NiaDB (sold only at Rusty Willis Jr. Hunting Supplies, $3,890), Detonated and gta6playertools (Lummox County, $3,890). 'North-west of Kalaga Reservoir' is on no page read; nothing read contradicts it. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.grenade-prices",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read KeenGamer's weapons list (27 Nov: frag $140, sticky bomb $185; flash grenade and Molotov N/A). GTABase not requested (blocked). AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.hawk-little-38-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto (19 Nov: Big Shots, $1,075, locked until other guns are bought; no count). The count of 4 is AlcastHQ's, attributed. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.hillinger-boomer-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto (19 Nov: compact grenade launcher, Big Shots $12,000, 9.2/5/6/4, one 40mm round, single shot, rank 25 of 136) and KeenGamer's weapons list ($12,000 at an Expanded Ammu-Nation; Big Shots is one). GTABase not requested (blocked). Held as written."
+  },
+  {
+   "claim": "arsenal.hillinger-m306-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto (19 Nov: Big Shots, $2,375, locked until other guns are bought) and KeenGamer (after unlocking additional inventory). The count of 4 is AlcastHQ's, attributed. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.hunters-laird-hospital-drive",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Output Lag (drive the wounded hunter to hospital in his truck; from Chapter 1; 'random encounter') and Detonated (gunshot on a Grassrivers road near Hamlet). Relay record 16 (W16): one player who missed it found the hunters again in Chapter 2, as the link note says. 'Missable' is AlcastHQ's, attributed. Held as written."
+  },
+  {
+   "claim": "arsenal.iron-oak-wcr1-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto and NiaDB (sold only at Iron & Oak, $1,260), Detonated, Output Lag and gta6playertools (Stockyard). Held as written."
+  },
+  {
+   "claim": "arsenal.jack-sheepe-hl-38-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto and NiaDB (sold only at Biff's Gun Supply, $2,260), Screen Rant and gta6playertools (Ambrosia), Output Lag; Detonated, named in the detail as the one guide that says Ultimate Edition, was read and is now linked. Held as written."
+  },
+  {
+   "claim": "arsenal.kolt-556-location",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (22 Nov), KeenGamer's Kolt guide (27 Nov: kitchen-counter gun case, gang scenario only, hideouts open in Chapter 2), PC Gamer (24 Nov, read in the browser: gun case on a kitchen table), Detonated, Output Lag and gta6playertools. The text repeated Dexerto's sentence: reworded with the counter. The detail rested on search summaries; rewritten from the pages read. ChatGPT row (generic URL, no record) not checked; it only mentions."
+  },
+  {
+   "claim": "arsenal.kozlov-kz-59-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto (19 Nov: Big Shots, $1,250, locked until other guns are bought) and KeenGamer (after unlocking additional inventory). The count of 2 is AlcastHQ's, attributed. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.little-cuba-hind-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto, NiaDB, Detonated, Output Lag and gta6playertools: sold only at Martez Empenos, Little Cuba, $3,570. Held as written."
+  },
+  {
+   "claim": "arsenal.little-friend-w-10-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (second-floor crime-scene room, Sunlite Motel, Shore Drive, Ocean Beach), Detonated, Output Lag and Space4Games. The text repeated Dexerto's sentence: reworded."
+  },
+  {
+   "claim": "arsenal.mahi-nipper-38-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Output Lag (needs a bank account, $1,160) and NiaDB (sold only there, $1,160). Space4Games, named in the detail (bank account; paid $1,044), was read and is now linked. Key Lento is on no page read; nothing read contradicts it. AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.marabunta-hobo-location",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read KeenGamer early uniques (industrial storage building south of Hamlet, weapon case), Screen Rant (behind the Hamlet pawn shop), Detonated, Output Lag and Space4Games (Hamlet Storage, open gun case, Chapter 1). The text followed KeenGamer's sentence: reworded, with KeenGamer's directions in the detail."
+  },
+  {
+   "claim": "arsenal.mercenary-lmg-6-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (21 Nov: north of the yard, approach from the water to avoid security), Detonated, Output Lag and Space4Games. The text repeated Dexerto's sentence: reworded."
+  },
+  {
+   "claim": "arsenal.money-bag-1922-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto, Detonated, Output Lag and Space4Games: on the couch of the Moreau River mobile home with the Deadringer. The text followed Dexerto's and Space4Games' sentence: reworded. Dexerto and Detonated spell it 1992: noted."
+  },
+  {
+   "claim": "arsenal.moneymaker-w-10-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto and Detonated ($1,557), NiaDB ($1,730), Output Lag ($1,557 to $1,730), gta6playertools (Tequesta). Text held; detail typo fixed and Detonated added."
+  },
+  {
+   "claim": "arsenal.neon-sunset-type-9-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto and NiaDB (sold only at Vice City Firearms, $2,310), Detonated (Salton), Output Lag, gta6playertools ('in Vice City'). Held as written."
+  },
+  {
+   "claim": "arsenal.nitepower-az1200-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto and NiaDB (sold only at Black Eagle, $4,830), Detonated, Output Lag and gta6playertools (Balsero). Held as written."
+  },
+  {
+   "claim": "arsenal.patriarch-drx-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (22 Nov), Detonated, Output Lag and Space4Games: sunken car in the south-west of Kalaga Reservoir, luggage on the shore. The text repeated Dexerto's two sentences: reworded."
+  },
+  {
+   "claim": "arsenal.pocketblast-dsg-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read KeenGamer's range guide (2 Dec: Griffin, Balsero, $2,840 once all 18 Griffin golds are won), NiaDB (sold only there, $2,840) and Output Lag (Balsero). Held as written."
+  },
+  {
+   "claim": "arsenal.project-rumba-three-uniques",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Detonated (Russo's and the Brainwasher in President Russo's bunkers, the Cold War 556 in a Big Pine bunker; Project Rumba not named) and Space4Games (the Brainwasher from finishing Project Rumba at the Big Pine IAA facility; the Cold War 556 in the IAA bunker; Russo's in the presidential bunker). The grouping of all three under Project Rumba rests on AlcastHQ (blocked); nothing read contradicts it. Link notes written. Held as written."
+  },
+  {
+   "claim": "arsenal.rogue-alpha-drx-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto (sold only at Quickscope, $4,410), Detonated, Output Lag and gta6playertools (Downtown Vice City). NiaDB files it under weapons found in the world with no place: its link becomes mentions. Held as written."
+  },
+  {
+   "claim": "arsenal.russos-1922-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Read Detonated (Sharktooth Island north of Waning Sands, door and safe codes; spells it 1992), Output Lag, Space4Games and NiaDB (office safe, President Russo's hidden bunker). The text followed Output Lag's sentence: reworded. 'Project Rumba' is on no page read (Detonated says side quest); it rests on AlcastHQ (blocked) and nothing read contradicts it."
+  },
+  {
+   "claim": "arsenal.sand-storm-es9-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Read Dexerto and NiaDB (sold only at Big Shots, $1,470), Detonated (Hamlet), Output Lag and gta6playertools (Hamlet's east side). Held as written."
+  },
+  {
+   "claim": "arsenal.scrapper-vf5c-location",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Insider Gaming (24 Nov: top floor past the caged doors; about $7,200 with the Dominator; Zombix and Adrenaline, the Kolts put up a fight), KeenGamer's Kolt guide (hideouts open in Chapter 2; case past the safe room), GTABoom (22 Nov: Chapter 2, open case in the TV room), Dexerto, Screen Rant, PC Gamer (read in the browser) and FandomWire (28 Nov). Text held. The detail's 'outside' for the Dominator is not on Insider Gaming: cut. GTABoom's link note written."
+  },
+  {
+   "claim": "arsenal.shack-attack-w-14-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Read Output Lag ('check the store'), Space4Games (Big Pine) and NiaDB (sold only there, $2,940). AlcastHQ not requested (blocked); its clauses stand where nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "arsenal.silver-1922-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto and NiaDB (sold only at Big Shots, $2,210; Dexerto spells it 1992), Detonated (Hamlet; 1992), Output Lag. Space4Games, named in the detail ($1,989, bank account), was read and is now linked. Text held; spelling noted in the detail."
+  },
+  {
+   "claim": "arsenal.spangled-vatra-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto and NiaDB (sold only at Jackson Firearms, $2,520), Detonated, Output Lag and gta6playertools (Balsero). 'In Vice City' followed AlcastHQ's Salton against three guides' Balsero: the text no longer names a district, and the ask 'store exclusive gun vice city' is removed. Space4Games, not cited here and not checked for this gun, dropped from the detail."
+  },
+  {
+   "claim": "arsenal.sticky-bomb-armored-truck",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests on AlcastHQ alone, which was not requested (blocked). No other page read covers it. Unverifiable; status left as it was."
+  },
+  {
+   "claim": "arsenal.stoner-k17-mcd-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Read Dexerto (22 Nov), Detonated, Output Lag, gta6playertools and Space4Games: nightstand of room 115, Big Day Motel, US-35 north of Ambrosia. The text repeated Dexerto's sentence word for word: reworded."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://beebom.com/gta-6-secret-silenced-pistol-location/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b156962-51e8-83ec-88fc-6b258ba404f3",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://detonated.com/gta-6-weapon-variant-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://esports.gg/guides/grand-theft-auto-6/assassin-nipper-where/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://fandomwire.com/best-gold-weapons-in-gta-6-ranked/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta6playertools.com/locations/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-la-cascara-motel-key-valuables/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/adb-fra/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/drug-mule-kz-59/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/kolt-associates-556/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/kozlov-kz-59/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/little-cuba-hind/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/petes-kz-59/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/launchers/deever-tech-glr40/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/launchers/hillinger-boomer/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/machine-guns/mercenary-lmg-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/assassin-nipper-38/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/black-eagle-import-kalinga/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/deadringer-1992/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/gils-kalinga-50/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/money-bag-1992/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/rogue-alpha-drx/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/sand-storm-es9/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/stoner-k17-mcd/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/the-patriarch-drx/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/the-silver-1992/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/cargo-hl-38/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/duke-mustang-357/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/hawk-little-38/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/iron-oak-wcr-1/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/jack-sheepe-hl-38/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/backdoor-hobo/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/basher-gorse-425/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/bruiser-super400/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/dirty-drifter/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/nitepower-az1200/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/fincredible-laird-350/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/firebreak-sm-69/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/dazzler-dw-9/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/double-cross-vatra/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/little-friend-w-10/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/moneymaker-w-10/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/neon-sunset-type-9/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/scrapper-vf5c/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/spangled-vatra/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/tactical-rifles/black-eagle-import-m306-tmr/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/tactical-rifles/hillinger-m306/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/boomer",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/grenade",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/grenade-launcher",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/sticky-bomb",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-kolt-associates-illegal-businesses-guide-e882",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-shooting-range-locations-and-gold-medals/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-weapons/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=379995",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y4osc3/help_spawning_helping_shot_hunters_quest/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVIMystery/comments/1y82jmn/another_serial_killer_or_reused_asset/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=129738",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

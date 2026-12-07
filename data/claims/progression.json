@@ -75,7 +75,7 @@
  },
  {
   "id": "progression.four-levels-per-stat",
-  "text": "Each stat has four levels, and the normal maximum is Level 4.",
+  "text": "Each stat is trained up through four levels.",
   "detail": "No source read publishes the health, stamina or Focus value each level adds.",
   "kind": "fact",
   "status": "confirmed",
@@ -193,7 +193,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -449,8 +449,8 @@
  },
  {
   "id": "progression.finish-the-workout",
-  "text": "A workout only counts once its progress bar reaches the white line; quitting part-way or stopping at a few reps loses that session.",
-  "detail": "Dexerto adds that sets bank progress during the window, but the gains are lost if the window closes on an unfinished workout.",
+  "text": "A workout counts only when its bar is filled to the white line (Beebom), and guides warn that quitting part-way loses that session's gains.",
+  "detail": "Dexerto adds that each finished set adds progress, but you can lose the session's gains if the workout window closes before the workout is done.",
   "kind": "warning",
   "status": "confirmed",
   "spoiler": 0,
@@ -506,10 +506,16 @@
     "stance": "supports",
     "access": "read",
     "note": "Stopping halfway means it does not count."
+   },
+   {
+    "url": "https://www.dexerto.com/wikis/gta-6/workout-guide/",
+    "stance": "supports",
+    "access": "read",
+    "note": "A finished set adds progress; an unfinished workout when the window closes can lose that session's gains."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -1366,8 +1372,8 @@
  },
  {
   "id": "progression.sleep-deprivation",
-  "text": "Characters who skip sleep tire faster, so regular sleep is part of keeping them effective.",
-  "detail": "Gfinity's sentence on sleep is garbled; that the characters tire faster without it is the Almanac's reading of that sentence. Rob Nelson (pre-release, to TGG, via GamesRadar+) said a health app shows whether the character is well rested and that this has some effect on how certain attributes regenerate. The size of the penalty is undocumented.",
+  "text": "Before release, Rockstar's Rob Nelson said a health app shows whether a character is well rested, and that rest has some effect on how certain attributes regenerate.",
+  "detail": "Gfinity's fitness guide has a garbled sentence that may mean the characters tire faster without sleep; no page read says so plainly. The size of any effect is undocumented.",
   "kind": "mechanic",
   "status": "reported",
   "spoiler": 0,
@@ -1399,9 +1405,9 @@
   "sources": [
    {
     "url": "https://www.gfinityesports.com/article/gta-6-fitness-wellbeing-explained",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
-    "note": "Skipping sleep means the character tires faster."
+    "note": "Its sentence on sleep is garbled; it may mean the character tires faster without rest, but does not say so plainly."
    },
    {
     "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-is-a-bit-too-real-for-me-rockstar-will-punish-you-if-jason-and-lucia-dont-get-a-good-nights-sleep-we-track-lots-of-things/",
@@ -1808,8 +1814,8 @@
  },
  {
   "id": "progression.ch1-home-gym-window",
-  "text": "Jason loses his Key Lento house, and with it the free deck gym, at the end of Chapter 1.",
-  "detail": "Bank Chapter 1 workouts while the free equipment is there; after that you need a gym membership or an outdoor gym.",
+  "text": "Jason loses his Key Lento house near the end of Chapter 1; NeonLightsMedia says the free deck gym goes with it.",
+  "detail": "Bank Chapter 1 workouts while the free equipment is there. NeonLightsMedia says levels already earned stay with him.",
   "action": "In Chapter 1, use the free home gym on Jason's back deck every time a workout window opens.",
   "action_spoiler": 0,
   "kind": "warning",
@@ -1857,7 +1863,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -3023,8 +3029,8 @@
  },
  {
   "id": "progression.zombix-half-health",
-  "text": "Zombix (L1+Square, LB+X) heals quickly but only up to half health.",
-  "detail": null,
+  "text": "Zombix (L1+Square, LB+X) is the fastest heal, but PowerPyx says a dose is good for only half health and points to adrenaline for more.",
+  "detail": "PowerPyx does not say whether half is how much one dose restores or a ceiling on healing; Insider Gaming names no cap. Insider Gaming says grocery stores sell it.",
   "kind": "mechanic",
   "status": "reported",
   "spoiler": 0,
@@ -3039,7 +3045,6 @@
   "asks": [
    "zombix",
    "quick heal item",
-   "why does healing stop at half",
    "zombix button",
    "heal fast",
    "health only half",
@@ -3058,17 +3063,17 @@
     "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
     "stance": "supports",
     "access": "read",
-    "note": "Only half health."
+    "note": "Inputs; it gives only half health; adrenaline for a bigger boost."
    },
    {
     "url": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/",
-    "stance": "mentions",
+    "stance": "supports",
     "access": "read",
-    "note": "Fastest heal, sold in grocery stores; no cap mentioned."
+    "note": "The quickest way to restore health; sold in grocery stores; no cap given."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -3200,7 +3205,7 @@
  },
  {
   "id": "progression.shower-cleans-blood",
-  "text": "Washing at a shower or sink removes blood stains, which makes the character harder to identify after a job.",
+  "text": "A wash at a shower or sink clears blood stains off the character, and Gfinity says being clean makes you harder to detect.",
   "detail": null,
   "kind": "hidden-feature",
   "status": "reported",
@@ -3240,7 +3245,7 @@
    }
   ],
   "first_seen": "2026-11-21",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -3349,7 +3354,7 @@
  },
  {
   "id": "progression.focus-lethal-nonlethal-zones",
-  "text": "In Combat Focus, red marks lethal body areas and yellow non-lethal ones; arm and leg shots incapacitate instead of killing.",
+  "text": "In Combat Focus, red marks lethal body areas and yellow non-lethal ones; shots to the arms or kneecaps incapacitate rather than kill.",
   "detail": null,
   "kind": "mechanic",
   "status": "confirmed",
@@ -3391,7 +3396,7 @@
     "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
     "stance": "supports",
     "access": "read",
-    "note": "Shoot kneecaps and arms; L3+R3 shows non-vitals in yellow."
+    "note": "Target non-vitals such as kneecaps and arms; L3 + R3 shows them in yellow. Does not mention Focus or red areas."
    },
    {
     "url": "https://gta.wiki/w/Focus",
@@ -3401,7 +3406,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -3507,7 +3512,7 @@
  },
  {
   "id": "progression.focus-looting",
-  "text": "During robberies, Focus highlights the most valuable items to grab.",
+  "text": "During robberies, Focus picks out the valuables in the area.",
   "detail": null,
   "kind": "mechanic",
   "status": "confirmed",
@@ -3524,14 +3529,12 @@
    "robbery"
   ],
   "asks": [
-   "most valuable loot robbery",
    "what to grab during robbery",
    "highlight valuables",
    "best items to steal",
    "what to steal first in a heist",
    "loot priority robbery",
    "how to see expensive items",
-   "which loot is worth most",
    "detective mode robberies",
    "scan room for valuables",
    "focus mode robbery",
@@ -3555,7 +3558,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -5312,7 +5315,7 @@
  },
  {
   "id": "progression.ch4-steroids-offer",
-  "text": "In the Chapter 4 mission Making Gainz, Nate offers Lucia steroids; decline is the default, and accepting lifts her Strength to 5/5 and bulks her up.",
+  "text": "In the Chapter 4 mission Making Gainz, Lucia is offered steroids (by Nate, per PowerPyx); declining is the default, accepting changes her physique, and Beebom says it raises her Strength to 5/5.",
   "detail": null,
   "action": "Make a manual save before Making Gainz in case you want to redo a choice made in it.",
   "action_spoiler": 1,
@@ -5379,7 +5382,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -6202,7 +6205,7 @@
  },
  {
   "id": "progression.cp-self-defence-neutral",
-  "text": "Self-defence, threats and kills required by mission objectives do not count against your profile.",
+  "text": "Killing in self-defence or to meet a mission objective does not automatically worsen your profile, Dexerto says; Insider Gaming agrees on self-defence, and GTABase adds threats.",
   "detail": null,
   "kind": "mechanic",
   "status": "confirmed",
@@ -6251,7 +6254,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -6325,7 +6328,7 @@
  {
   "id": "progression.cp-surrender-lost-at-psycho",
   "text": "At Psycho, and permanently at Irredeemable, police no longer let you surrender.",
-  "detail": "Three tier 2 guides agree on Psycho; the wiki is the outlier. Settle by trying to surrender at one star while Violent.",
+  "detail": "Four tier 2 guides linked here (GTABase, VGC, Dexerto, PC Gamer) and Red Bull put it at Psycho, and Red Bull says surrender is still possible at Violent; gta.wiki is the outlier, saying Violent already removes it, even at one star. Settle by trying to surrender at one star while Violent.",
   "kind": "mechanic",
   "status": "confirmed",
   "spoiler": 0,
@@ -6385,10 +6388,16 @@
     "stance": "supports",
     "access": "read",
     "note": "Psycho bonus note: you can no longer surrender to cops."
+   },
+   {
+    "url": "https://www.redbull.com/gb-en/gta-6-criminal-profile-levels-explained",
+    "stance": "supports",
+    "access": "read",
+    "note": "Surrender possible at Violent; not possible at Psycho or Irredeemable."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -6791,7 +6800,7 @@
  },
  {
   "id": "progression.cp-aggressive-name-superseded",
-  "text": "Pre-release previews called the second tier 'Aggressive'; the released game names it Hardened.",
+  "text": "A pre-release preview reported by Dexerto listed the tiers as Professional, Aggressive, Violent and Psycho; guides to the released game have Hardened in the second place.",
   "detail": null,
   "kind": "fact",
   "status": "confirmed",
@@ -6826,9 +6835,9 @@
   "sources": [
    {
     "url": "https://www.dexerto.com/gta/gtas-6s-honor-system-will-give-up-on-you-if-youre-too-evil-3404973/",
-    "stance": "mentions",
+    "stance": "supports",
     "access": "read",
-    "note": "Preview labels: Professional, Aggressive, Violent, Psycho."
+    "note": "TGG's preview labels: Professional, Aggressive, Violent, Psycho; an unnamed fifth state."
    },
    {
     "url": "https://www.gtabase.com/articles/gta-6/gta-6-criminal-profile-explained-professional-to-psycho",
@@ -6844,7 +6853,7 @@
    }
   ],
   "first_seen": "2026-09-02",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -7629,7 +7638,7 @@
  },
  {
   "id": "progression.rel-necklace",
-  "text": "Buying the $475 necklace at The Siren's Chest in Chapter 1 strengthens the relationship with Lucia; it is missable.",
+  "text": "Buying the $475 necklace at The Siren's Chest in Chapter 1 can strengthen the relationship with Lucia; it is missable.",
   "detail": null,
   "kind": "tip",
   "status": "reported",
@@ -7671,7 +7680,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -8584,7 +8593,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-07",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -8731,7 +8740,7 @@
     "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-character-switching",
     "stance": "supports",
     "access": "read",
-    "note": "Cash on hand is per character; says both share one BuckMe balance; no figures (tier 4)."
+    "note": "Supports cash on hand being per character; against the note, says both draw on one BuckMe balance (tier 4)."
    },
    {
     "url": "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/",
@@ -8745,7 +8754,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Separate BuckMe checking accounts; Family Savings is the shared pot."
+    "note": "Each lead carries up to $20,000 in pocket cash and has a separate BuckMe checking account; Family Savings is the one shared pot."
    }
   ],
   "first_seen": "2026-11-23",

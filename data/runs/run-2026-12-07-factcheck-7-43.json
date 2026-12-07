@@ -1,0 +1,752 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-43",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 43 of fact-check 7",
+  "domains": [
+   "progression",
+   "settings-controls",
+   "story-structure"
+  ],
+  "note": "Source audit, wider pass, shard 43: 55 notes (progression, settings-controls, story-structure) from docs/qa/scratch/factcheck7/in-43.json, each read clause by clause against every cited page, one request per page (Dexerto pages read past their first 100,000 characters by fetch offset; the two Rockstar Support pages and the Rockstar Newswire post read in a browser tab of our own, then closed). GTABase not requested (blocked); research-summary links (chatgpt.com) have no relay record and were not checked."
+ },
+ "checks": [
+  {
+   "claim": "progression.cp-notifications-on",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx tips (read, 18 Nov): turn on all notifications in UI settings to see how actions affect the criminal profile. Held as written. The research-summary link (chatgpt.com) has no relay record and was not checked."
+  },
+  {
+   "claim": "progression.protein-after-workout",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto workout guide (read past its first 100,000 characters): a shake or bar can shorten the wait for the next Workout Window. PowerPyx stats and tips (18 Nov) and KeenGamer (19 Nov): protein after a workout speeds recovery. Held as written."
+  },
+  {
+   "claim": "progression.focus-lethal-nonlethal-zones",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Push Square tips (20 Nov) names kneecaps and arms as non-vitals and does not mention Focus or red areas; gta.wiki: red lethal, yellow non-lethal, non-lethal incapacitates, no limbs named. 'Arm and leg' narrowed to arms or kneecaps. GTABase not requested (blocked); its colour clause stays, as nothing read contradicts it."
+  },
+  {
+   "claim": "progression.hit-marker-colours",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Push Square tips (20 Nov): yellow X debilitated without a kill, red X a kill. Held as written."
+  },
+  {
+   "claim": "progression.combat-focus-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Shacknews (18 Nov): Focus for shooting unlocks in the Chapter 1 main mission Down to Earth, when a gunfight breaks out at one of the stops. Held as written."
+  },
+  {
+   "claim": "progression.rel-scripted-drop",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VGC (19 Nov): one scripted story point lowers the relationship one level and is easy to recover from. Held as written."
+  },
+  {
+   "claim": "progression.rel-view",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC (19 Nov): touchpad menu or hold Right; Dexerto (read past its first 100,000 characters): Jason & Lucia menu or hold Right. GTABase not requested (blocked); held as written."
+  },
+  {
+   "claim": "settings-controls.auto-drive-restricted-default",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text and detail. Rockstar Support (updated 23 Nov, read in a tab of our own): Unrestricted allows Auto Drive in more situations, no default stated; Kotaku (20 Nov): Unrestricted works in pursuits, and it relays the in-game menu's crash warning; Beebom (20 Nov): default Restricted. 'Anywhere' cut. GTABase not requested (blocked); the greyed-out clause and its chase advice stay, as nothing read contradicts them."
+  },
+  {
+   "claim": "settings-controls.deadzone-default-4",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail. Beebom (20 Nov, PS5 DualSense section): 4 and 4; GTA BOOM (22 Nov): around 4; playday (18 Nov, Xbox): 0 to 10, default 5 (contradicts, as recorded). 'Settled by a screenshot' read as done; no cited page shows one, so the detail now says what would settle it."
+  },
+  {
+   "claim": "settings-controls.deadzone-zero-caution",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text (the method ran backwards). Beebom (20 Nov): set 2, thumbs off, raise by 1 until drift stops, avoid 0; Red Bull (24 Nov): lower in steps until drift appears, then back one; GTA BOOM (22 Nov): 0 on the right stick only without drift. Reworded to the common method. GTABase not requested (blocked); its 'keep defaults if drift' stays."
+  },
+  {
+   "claim": "settings-controls.responsiveness-curve-debate",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail. Red Bull (24 Nov) and Dexerto (read past its first 100,000 characters) say Standard; GTA BOOM (22 Nov) Linear for consistency, Precision for headshots; Beebom (20 Nov) table Linear or Precision. Text held. The detail's 'pick of the two sources most focused on responsiveness' was our reading; cut. GTABase not requested (blocked); its Linear pick stays."
+  },
+  {
+   "claim": "settings-controls.speed-limiter-trigger",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in detail. Push Square secret controls (25 Nov): hold R2 to the first resistance point, which is the speed limit, with Adaptive Triggers Resistance on; Beebom (20 Nov): soft R2 stop, default On, off for races. Dexerto, read for another note, lists it Off with no mention of races and is not cited here; the detail no longer credits it."
+  },
+  {
+   "claim": "settings-controls.drink-hand-dpad-left",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom secret controls (25 Nov): D-pad Left switches the hand holding a drink. Held as written."
+  },
+  {
+   "claim": "settings-controls.partner-two-cars",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Push Square secret controls (25 Nov): hold Right + Cross for the partner to drive, then hold Right + Square in your car for them to follow; for getaway cars in robberies. GTABase not requested (blocked); the research-summary link has no relay record and was not checked. Held as written."
+  },
+  {
+   "claim": "settings-controls.xbox-cloud-series-s",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Newswire (10 Nov; WebFetch got no text, read in a tab of our own) and Rockstar Support platforms page (updated 18 Nov, same tab) carry the same sentence: Cloud Gaming on Series X|S and Xbox One with Series S graphics settings. Wccftech (10 Nov) the same. Held as written."
+  },
+  {
+   "claim": "settings-controls.accessibility-first-launch",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support accessibility page (updated 23 Nov, read in a tab of our own): every option can be set at first launch and changed any time in Settings. Held as written."
+  },
+  {
+   "claim": "settings-controls.flashbang-dark-and-tinnitus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support accessibility page (updated 23 Nov): flashbangs bright to dark; Tinnitus reduction cuts the ringing from flashbangs; visual effect intensity covers low health, hits, enemies and pursuit, and fast-action motion blur. Held as written."
+  },
+  {
+   "claim": "settings-controls.narration-english-only",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support accessibility page (updated 23 Nov): the closing note limits screen narration and audio description to English; narration volume, speed and voice and description volume adjustable. Held as written."
+  },
+  {
+   "claim": "settings-controls.flick-cigarette",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom secret controls (25 Nov): hold L2/LT then press R2/RT while smoking. GTABase not requested (blocked); held as written."
+  },
+  {
+   "claim": "settings-controls.flip-off",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square secret controls (25 Nov): on foot hold L2 and press R1, driving R1; Beebom (25 Nov): L2 + R1 targeting someone, unarmed. GTABase not requested (blocked); held as written."
+  },
+  {
+   "claim": "settings-controls.flip-overturned-car",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom secret controls (25 Nov): press L3/LS, then hold Square/X. 'Beside it' rests on GTABase (not requested, blocked) and nothing read contradicts it. Held as written."
+  },
+  {
+   "claim": "settings-controls.indicators-dpad",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square secret controls (25 Nov): tap Left or Right while driving; Shacknews (18 Nov): Indicate Left/Right on D-pad. GTABase not requested (blocked); held as written."
+  },
+  {
+   "claim": "settings-controls.interact-people-hold-l2",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (18 Nov): Aim / Interact Hold L2; Waink App Hold D-pad Up; vehicle Interact Hold D-pad Up. GTABase not requested (blocked); the contradicting research-summary link has no relay record and was not checked. Held as written."
+  },
+  {
+   "claim": "settings-controls.push-jet-ski-r1",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom secret controls (25 Nov): hold R1/RB behind a beached jet ski. GTABase not requested (blocked); held as written."
+  },
+  {
+   "claim": "settings-controls.rest-lean",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Push Square secret controls (25 Nov): hold Circle close to a surface to rest or lean; Beebom (25 Nov): hold Circle to sit or lean on walls, R3 to lean on a railing. Circle for railings is on no page read; corrected to Beebom's R3. GTABase not requested (blocked); its 'rest / sit' stays."
+  },
+  {
+   "claim": "settings-controls.wheelie-stoppie",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom secret controls (25 Nov): pull the left stick back while accelerating for a wheelie, push forward for a stoppie. GTABase not requested (blocked); held as written."
+  },
+  {
+   "claim": "settings-controls.yell-at-drivers",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom secret controls (25 Nov): R3 near another vehicle to shout at nearby drivers. 'Pedestrians' rests on GTABase (not requested, blocked) and nothing read contradicts it. Held as written."
+  },
+  {
+   "claim": "settings-controls.motion-blur-default-10",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests on GTABase alone (not requested, blocked); the text stays. playday (18 Nov, Xbox, read) gives 3 to 10 with 3 as default, as the contradicting link already records. No status move; for the overseer."
+  },
+  {
+   "claim": "settings-controls.vignette-not-adjustable",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests on GTABase alone (not requested, blocked). Nothing read contradicts it; the text stays."
+  },
+  {
+   "claim": "settings-controls.door-attack-kick",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square secret controls (25 Nov): Square while driving swings the door; Square on a bike kicks nearby enemies off their bikes; PowerPyx tips (18 Nov): Square/X door or bike kick. GTABase not requested (blocked); held as written."
+  },
+  {
+   "claim": "settings-controls.duck-hide-police",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square secret controls (25 Nov): when police know who you are but not necessarily your car, hold Circle to hide; PowerPyx tips (18 Nov): hold Circle to duck behind the wheel past cops. GTABase not requested (blocked); held as written."
+  },
+  {
+   "claim": "settings-controls.non-vital-targeting",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text and detail. Push Square tips (20 Nov): L3 + R3 while aiming shows non-vitals (kneecaps, arms) in yellow; it does not 'switch' targeting and does not mention Focus. 'Same input as Focus' is on no cited page; cut. Note: the note's entity is control:focus, which the page does not support (entities not edited)."
+  },
+  {
+   "claim": "settings-controls.mute-licensed-music-not-shield",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Red Bull (24 Nov): recommended for streaming or recording, but not a full copyright shield. Held as written."
+  },
+  {
+   "claim": "settings-controls.simplified-mini-games-scope",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Kotaku (20 Nov): exercising, hotwiring, shooting hoops; less timing and easing off the triggers. Red Bull (24 Nov): basketball, hot-wiring, gym. Rockstar Support (updated 23 Nov): multi-input minigames such as exercising and hotwiring. Held as written."
+  },
+  {
+   "claim": "settings-controls.tv-game-mode",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Red Bull (24 Nov): Game Mode on, motion smoothing off; 120Hz and VRR will not raise the 30fps rate. Held as written."
+  },
+  {
+   "claim": "settings-controls.photo-studio-sentiment",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. TechRadar (19 Nov) quotes one named filmmaker praising the lighting tools and calling the game a cinematographer simulator, cites unnamed posts on X, and says some early players spend long in photo mode; the photographer is the writer. 'Players and photographers have praised' narrowed."
+  },
+  {
+   "claim": "story-structure.brian-heder-later",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Beebom deaths guide (4 Dec): Brian is named once, in another character's row filed at Swamped; nothing on Brian himself, and nothing placing him at Swamped. FinalBoss ending guide (20 Nov, updated 1 Dec): Brian not named. The open question stands."
+  },
+  {
+   "claim": "story-structure.ch1-house-books-magazines",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom Chapter 1 (20 Nov): read the books and magazines and finish Shirley's favours before Tourist Trap. Held as written; link note written."
+  },
+  {
+   "claim": "story-structure.ch1-random-encounters-key-lento",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom Chapter 1 (20 Nov): explore Key Lento before Tourist Trap; no free roam from then until the chapter ends. Held as written; link note written."
+  },
+  {
+   "claim": "story-structure.behind-on-payments-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx Overnight Charges (18 Nov): the necklace comes back when you pay for the room, no mission named. Beebom Chapter 2 (23 Nov, read today): paying Linda's outstanding amount recovers it; Behind on Payments is the optional way to settle the bill and is not tied to the necklace. The tie is now stated as the guides give it."
+  },
+  {
+   "claim": "story-structure.ch3-boobies-bricks",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Beebom Chapter 3 (24 Nov) and PowerPyx (18 Nov): red bag, $3,500 and a Professional bonus; VGC (26 Nov): $3,500 lost if missed. No page calls it a criminal-profile bonus."
+  },
+  {
+   "claim": "story-structure.ch3-bret-rifle-recoverable",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom Chapter 3 (24 Nov): if Bret Vogel was not visited earlier, do his mission as Jason during Chapter 3. Held as written; link note written."
+  },
+  {
+   "claim": "story-structure.ch4-lawyer-fee-gates-story",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom Chapter 4 (2 Dec): $75,000 through BuckMe, the story waits on it; PowerPyx Pay Abe's Fee (19 Nov): mandatory to advance, paid through BuckMe; PowerPyx walkthrough (18 Nov) lists the step in Chapter 4. Held as written; link note written."
+  },
+  {
+   "claim": "story-structure.ch4-m03-tip",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx Company Cars (19 Nov): the Pfister Comet S2 has the highest base stats; damage does not matter. VGC (2 Dec): no penalty for losing or crashing. Beebom Chapter 4: the Comet S2 the fastest of five. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-m04-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx Heavy Lifting and Party Hard (19 Nov): both open after Lawyer Up, Party Hard a security job; VGC Lawyer Up (2 Dec): several Chapter 4 missions open; VGC Free Call (1 Dec): after Lawyer Up, as Lucia, time-limited; Beebom Chapter 4 the same. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-m05-fee",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx Pay Abe's Fee (19 Nov): text from the law group after Party Hard, $75,000 through BuckMe, next Photo/Shoot; Beebom Chapter 4 (2 Dec): the story waits on it. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-ocean-beach-cafe-van-job",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (18 Nov) and GAMES.GG (23 Nov): Yasmani after VCIA Takedown, window seats at Cafe Orquidea in Ocean Beach, tail at a distance so the driver is not spooked, rob the vault, either protagonist. Held as written. The Beebom link note named the Y Hotel note and a later mission as the cutoff; Beebom says only 'before the chapter ends' for these jobs; corrected."
+  },
+  {
+   "claim": "story-structure.ch4-sundown-hangar-first-job",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx (18 Nov) and GAMES.GG (23 Nov): Pete calls early in Chapter 4 after Pool Day; Sundown, Leonard County; take the KZ-59 and open the safe (3718); three drops; land south of Port Gellhorn; $12,000. 'Clear out his hangar' is on no page; reworded. KeenGamer (23 Nov) has you visit Pete after Pool Day, no call; AllThingsHow (updated 30 Nov) files it in Chapter 3; link notes corrected."
+  },
+  {
+   "claim": "story-structure.ch1-people-around-jason",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Wrong. Beebom voice cast (25 Nov) and characters page (20 Nov): Brian lets Jason live rent-free in one of his properties; the note said Jason rents it. Donnie, Cal and Kenton match the cast page."
+  },
+  {
+   "claim": "story-structure.ch1-clock-out-optional",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx walkthrough (18 Nov): Optional Clock Out straight after Day Release. GTABase not requested (blocked); the research-summary link has no relay record and was not checked. Held as written."
+  },
+  {
+   "claim": "story-structure.ch1-errands-optional",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx walkthrough (18 Nov): the five errands listed as optional between Feng Shui and Coming Home. GTABase not requested (blocked); the research-summary link was not checked. Held as written."
+  },
+  {
+   "claim": "story-structure.ch1-find-the-lost-drugs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom Chapter 1 (20 Nov): after Down to Earth, four packages in Mariana County, sold at a fence; PowerPyx walkthrough (18 Nov) lists it as optional after Down to Earth. GTABase not requested (blocked); held as written; link notes written."
+  },
+  {
+   "claim": "story-structure.ch1-macizo-cigars-pipework",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Beebom Chapter 1 (20 Nov): box into her yard, three cigars, not obtainable once Chapter 1 ends. PowerPyx Pipework (18 Nov): box into the street, reward a Macizo Cigar with no count, not called missable. The count and the cutoff are now credited to Beebom."
+  },
+  {
+   "claim": "story-structure.ch1-necklace-siren-chest",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Wrong. Beebom Chapter 1 (20 Nov): the necklace opens after Feng Shui, $475, missable; PowerPyx walkthrough (18 Nov, now linked) lists Buy Lucia a Necklace after Feng Shui. 'During Feng Shui' corrected. first_seen moves to 18 Nov. GTABase not requested (blocked); the research-summary link was not checked."
+  },
+  {
+   "claim": "story-structure.ch3-ambrosia-impound-job-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Impaler (18 Nov): a few days after Mall Rats Billy calls and Wyman texts; reply; Ambrosia impound, Kelly County; Lucia or Jason. GAMES.GG (24 Nov) and FinalBoss (20 Nov, updated 1 Dec) the same, without the county. Held as written."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://allthings.how/?p=377087",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/all-gta-6-character-deaths/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-best-controller-settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-1-missable-items-activities/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-2-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-3-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-characters",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-secret-controls/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-voice-actors-cast/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-billy-questline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-ending-post-game",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-thats-where-the-money-is-mission-bank-vault-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-impaler-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-last-mile-missions-pilot-pete-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Focus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://wccftech.com/rockstar-grand-theft-auto-vi-30-fps-ps5-pro-no-performance-mode/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/lucia-and-jason-relationship-how-to-improve-their-bond/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/workout-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-focus-ability-explained-how-it-works-what-it-does",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-jason-and-lucia-s-relationship-system-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/5-essential-settings-to-improve-your-gta-6-experience",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-auto-drive-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/missions/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-stamina-guide-how-to-work-out-and-increase-cardio/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-bricked-up-return-to-the-apartment-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-last-mile-passing-the-torch-recover-petes-plane-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151394/focus-mode-unlock-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.techradar.com/gaming/gta-6-players-hail-the-games-photo-mode-as-a-cinematography-simulator-pro-lighting-tools-help-capture-its-graphically-beautiful-world",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-bricked-up-walkthrough-how-to-get-the-bonus-reward-in-bricked-up/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-jason-lucia-relationship-levels-explained-how-to-improve-jason-and-lucias-relationship/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-lawyer-up-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-this-is-a-free-call-from-walkthrough-how-to-pick-up-shayna/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

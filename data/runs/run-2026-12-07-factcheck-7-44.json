@@ -1,0 +1,961 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-44",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 44 of fact-check 7",
+  "domains": [
+   "story-structure"
+  ],
+  "note": "Source audit, wider pass, shard 44: 55 story-structure notes (Billy, Kyle, Pete, Andy, the poster strand, Randy, Dodos Rising, Dunk, Papa Audacity, Capri, points of no return, saves, Kenton) from docs/qa/scratch/factcheck7/in-44.json, each read clause by clause against every cited page, one request per page (Dexerto's No Paws Clause and mission list read past their first 100,000 characters by fetch offset). GTABase not requested (blocked); the one relayed thread checked against relay record 26 (H5)."
+ },
+ "checks": [
+  {
+   "claim": "story-structure.ch3-mud-club-last-job-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx (read, 18 Nov): Billy texts a few in-game days after The Impaler (the impound job, per FinalBoss); Mud Club, Kelly County; both protagonists, an absent partner called in during the cutscene; $10,000. games.gg (read) and FinalBoss (read) agree. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-ocean-beach-mall-job-pay",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Too close: 'scare the code out of the staff' was games.gg's own phrase; reworded. PowerPyx (read): smash cases, safe by explosive or Billy threatening staff, code 4207 'for me', come heavily armed (a suggestion), follow Billy on the escape; $12,000. Detail now says PowerPyx's code was its own and the guide does not say if it varies."
+  },
+  {
+   "claim": "story-structure.ch3-ocean-beach-mall-job-start",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx (read): 'halfway through Chapter 3' was the author's own game; games.gg (read): Billy calls, usually around Credit Check; FinalBoss (read): text, end the meetup first. Behind the Malibu, solo, either protagonist on all. Each timing now credited."
+  },
+  {
+   "claim": "story-structure.ch2-farm-chemicals-job",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): about one in-game day, Leonard County, pay or steal the van, park it in the barn, $1,000. Push Square (read, 25 Nov): a few days, Belville in Leonard County, $1,000. FinalBoss (read): about a day, barn. Held as written; the detail already gives both timings."
+  },
+  {
+   "claim": "story-structure.ch2-farm-first-job",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx, Push Square, FinalBoss (all read): spray/dust the marked fields from the crop duster, land on the strip, speak to Kyle; $400. Held as written."
+  },
+  {
+   "claim": "story-structure.ch2-farm-last-mission-timing",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text: 'often into Chapter 3' generalised PowerPyx's one playthrough (several in-game weeks, mid-Chapter 3; can trigger in Chapter 2). FinalBoss (read): opens in Chapter 3, takes much longer. Push Square (read, 30 Nov): a few in-game days, Chapter 2. Each now credited; two link notes rewritten."
+  },
+  {
+   "claim": "story-structure.ch2-farm-strand-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): flyer outside Starlet Motel reception, Kelly County, Chapter 2, Lucia or Jason. Push Square and FinalBoss (read) agree on the flyer. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-seaplane-run-return-plane",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Game Rant (read, 27 Nov): Pete takes $3,000 if the plane is not returned to the Wild Hog hangar; the gear does not always deploy, so check the wheels. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-wild-hog-seaplane-run",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text: PowerPyx (read) says roughly half a day; 'about' restored. Seven drops, $20,000, Wild Hog Airfield (PowerPyx); west of Port Gellhorn (Game Rant, read). The detail cited FinalBoss and games.gg, not linked: both read today (two in-game hours; games.gg about half a day) and linked."
+  },
+  {
+   "claim": "story-structure.sanctuary-enclosure-trap",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text and detail. Insider Gaming (read, 2 Dec): no way out of the enclosure but reload or die; the forklift over the wall is how the author got in. games.gg (read): a rescue, not a raid; the mission does not need you inside; the forklift gives no way back. 'Raid' and 'the usual way in' replaced."
+  },
+  {
+   "claim": "story-structure.crosstown-night-standoff-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom (read, 1 Dec): 9 PM to 4 AM, Chapter 3, Miramar Drive, Crosstown, fox costume, helicopter searchlight, help him before police kill him, may not be there first visit, three stars, Starfish Island hideout, car returned undamaged. Dexerto (read by fetch offset, 4 Dec): from Chapter 3, 9pm to 4am, before they start shooting. Held as written."
+  },
+  {
+   "claim": "story-structure.ch2-video-games-blocked",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests only on GTABase's 100% checklist, not requested (blocked). Nothing read contradicts it; text stays. No dated source, so first_seen stays empty."
+  },
+  {
+   "claim": "story-structure.ch4-vaults-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTABase not requested (blocked). PowerPyx bank jobs (read, 18 Nov) and KeenGamer fence guide (read, 19 Nov) both say the optional Chapter 4 mission That's Where the Money Is opens the large vaults; both linked, first_seen set to 18 Nov. Held as written."
+  },
+  {
+   "claim": "story-structure.credit-check-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): Chapter 3; Dye Pack Jammer; bank jobs and payday loans marked as robbery targets. VGC (read, 24 Nov): banks and payday loan places open, jammer permanently unlocked. GTABase not requested (blocked); nothing read contradicts its part. Held as written."
+  },
+  {
+   "claim": "story-structure.island-dreams-opens-kenton",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTABase not requested (blocked). PowerPyx contacts (read, 20 Nov): Kenton met in Island Dreams, Chapter 1; KeenGamer side missions (read, 23 Nov): strand starts after Island Dreams at his Key Lento shop. Both linked, first_seen set to 20 Nov. Held as written."
+  },
+  {
+   "claim": "story-structure.no-save-during-prologue",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests only on GTABase's saving page, not requested (blocked). Nothing read contradicts it; text stays."
+  },
+  {
+   "claim": "story-structure.no-save-when-wanted",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests only on GTABase's saving page, not requested (blocked). Nothing read contradicts it; text stays."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-strand-counts",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx ?p=378880 (read, 23 Nov): the entire questline counts toward the trophy. PowerPyx part two (read): it counts, though listed as its own entry. GTABase not requested (blocked); nothing read contradicts its part. Held as written."
+  },
+  {
+   "claim": "story-structure.ch1-recalibration-last-before-ponr",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto mission list (read by fetch offset), PowerPyx full walkthrough (read) and VGC hub (read, 4 Dec): Recalibration comes right before Tourist Trap; VGC's callout warns of a point of no return there. PowerPyx gives no such warning. GTABase not requested (blocked). Held as written; the cue to save is VGC's warning."
+  },
+  {
+   "claim": "story-structure.ch5-ponr-deal",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx Unfinished Business (read, 24 Nov): 'Chapter 5 point of no return'; the fee is paid in BuckMe; no deal signing described. PowerPyx Protective Custody (read, 22 Nov): starting it at Abe's office commits you to the final two missions; the prompt can be postponed. 'Last' and 'sign Abe's deal' replaced with what PowerPyx says. GTABase (two pages) not requested (blocked)."
+  },
+  {
+   "claim": "story-structure.gtabase-flags-missable-optionals",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail only: 'other guides say Chapter 4 missables close at Sunset' cited no linked page; now marked as the Almanac's cross-reference. Text rests only on GTABase's mission index, not requested (blocked); nothing read contradicts it, so it stays. No dated source, so first_seen stays empty."
+  },
+  {
+   "claim": "story-structure.ch3-belville-fake-homeowner",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): third delivery, a junkie poses as owner; hand it over and chase him, or refuse; the owner opens the garage either way; same ending. Game Rant (read, 24 Nov): declining is easier, same end. KeenGamer Andy (read, 4 Dec) and FinalBoss (read) agree. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-belville-fee-mission",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Push Square (read): Andy calls roughly one in-game day after the first mission; Payment Request in BuckMe. PowerPyx (read): pay $5,000 in BuckMe, Lucia only. Game Rant fee page (read, cited on a sister note): 'Payment Requests' button. KeenGamer (read). Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-belville-first-deliveries",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): Chapter 3, Lucia, Andy's Belville house, three deliveries, Pure Manifestick and Cellerica Cap, no cash, collectible magazine beside the package in Andy's garage. Push Square (read) and KeenGamer (read) agree. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-belville-friend-strand-fee",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer (read): $5,000 refund after the final mission. FinalBoss (read): Andy returns the fee after the chain. Game Rant (read, 24 Nov): money back after the questline. The Click (read): Andy returns the $5,000. PowerPyx (read): paid in BuckMe. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-belville-warehouse-last-job",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx (read): start listed at Cecilia's mansion, then the warehouse in Belville; Lucia; $10,000; bronze Road to Rehabilitation; fight. KeenGamer (read): Cecilia sends Lucia to the Paper Boys warehouse in Belville; combat; bring ammo and armour. 'Starts at' replaced with 'takes Lucia to'; link note corrected."
+  },
+  {
+   "claim": "story-structure.ch3-north-vice-city-van-job",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): Andy/Cecilia; van and two junkies in the north of Vice City; to the Belville warehouse; $1,800 by BuckMe. KeenGamer (read): Cecilia contacts Lucia; two people; $1,800 through BuckMe. Screen Rant (read, 25 Nov): Cecilia; two addicts under an overpass in north Vice City; Belville warehouse; $1,800 via BuckMe whatever the reply. Held as written."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-first-part-no-pay",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx ?p=378880 (read): no reward. KeenGamer (read, 21 Nov): after all three bodies the hotline asks you back to the warehouse. GTABase not requested (blocked); nothing read contradicts its part. Held as written."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-mine",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx part two (read): a mine at Kalaga Reservoir in Lummox County. Hold To Reset (read): Lummox County, just north-northwest of Dawson Dam. KeenGamer (read): near Dawson Dam and Mount Kalaga. Held as written."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-posters-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer and Beebom (read): poster in the Starlet Motel reception office adds the Kelly County Tip Line; Chapter 2. PowerPyx (read): another poster outside the 24/7 south of Delights. GTABase not requested (blocked); nothing read contradicts its part. Held as written."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-second-part-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx part two (read): no cash, Jason/Lucia relationship increase. KeenGamer (read): no major rewards. Hold To Reset (read): no cash. Held as written."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-three-sites",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx (read): junkyard directly east of the Pay'n'Spray, pink car; trailer by the water tower; half-submerged car in a C-shaped pond. KeenGamer (read): east of the Pay 'n' Spray; blue trailer by the north water tower; small lake near Wild Hog Point. 'Behind' and 'at' replaced. GTABase not requested (blocked); detail stays."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-wait-for-jason",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Hold To Reset (read, updated 5 Dec): you need Jason back at full health, about halfway through Chapter 2. KeenGamer (read): make sure both are playable. GTABase not requested (blocked); nothing read contradicts its part. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-dalton-island-club-car-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read, 25 Nov): after every other car including the Mamba; Randy gets in touch around a day later; call from the Dalton Island Club; marked garage; $31,510; Chapter 4. KeenGamer (read, 30 Nov): not the showroom. games.gg (read): about $18,000, unlock in Chapter 3. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-leaf-links-mansion-car-start",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in detail only: the VGC line cited a page the note does not link and this pass did not read; cut. PowerPyx (read): around 5 cars plus Chapter 4; go to Leaf Links and call Randy; $12,110 plus condition bonus. KeenGamer (read): keep delivering, play on to Photo/Shoot. Reddit thread checked against relay record 26 (H5): agrees."
+  },
+  {
+   "claim": "story-structure.activist-strand-order",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text: 'Watson Bay' is on no cited page; 'airport-protest raid' sharpened them. KeenGamer (read): four missions, the first two (Oceanarium on Catalan Key, a site south of the airport) in either order, $5,000. PowerPyx (read): the last is in Emerald Springs, $5,000. The Click (read): last mission at Emerald Springs, $5,000; gives no order (link note corrected)."
+  },
+  {
+   "claim": "story-structure.ch2-gellhorn-stash-tips",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "was": "reported",
+   "note": "Overreach in text; status lowered. The Click (read, 24 Nov) and GTA BOOM (read, 21 Nov), both tier 4: Lost Vista and Scattered Pines trailer parks, then a 24/7 north-east of Emerald Springs after both; neither says Port Gellhorn. KeenGamer (read) gives only that the tips follow Slam Dunk, so the stashes rest on tier 4 pages: reported to anecdotal. Red Bull and 'some guides file it under Chapter 3' cited no linked page; cut. Asks naming Port Gellhorn removed."
+  },
+  {
+   "claim": "story-structure.ch2-mud-club-crew-strand",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx Billy page (read, 21 Nov): leader of the Thrillbilly biker crew; five missions. PowerPyx Strangers & Freaks hub (read, cited on a sister note) and Game Rant (read, 28 Nov): Billy does not count. KeenGamer (read): Billy has a separate trophy. FinalBoss (read, sister note): missions in Chapters 2 and 3. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-belville-friend-strand-parts",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx hub (read): Andy doesn't count; five missions, all Lucia only; bronze trophy on the last. KeenGamer side missions (read): Andy has a separate trophy. FinalBoss (read): Lucia only. KeenGamer's Andy page (read, cited on sister notes) calls them 'Strangers & Freaks missions' as a category, without saying they count. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-belville-friend-strand-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer side missions (read): Chapter 3, as Lucia after Mami Knows Best and Car Service, wait for Andy's call, Belville house. FinalBoss (read): same, message. PowerPyx hub (read): Chapter 3, Lucia only. Held as written."
+  },
+  {
+   "claim": "story-structure.best-paying-jobs",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Player.One (read, 25 Nov, tier 4): vaults up to $205,000 after That's Where the Money Is; Randy's cars $30,000 or more in perfect condition; jewelry stores 'reported' $10,000 to $25,000; no ranking. Vault figures agree on games.gg, KeenGamer (two pages), PowerPyx, FandomWire, NoobFeed and gta.wiki (all read). The Randy and jewelry figures now credited to Player.One; the set-sums line marked as our reading. GTABase (two pages) not requested (blocked)."
+  },
+  {
+   "claim": "story-structure.ch3-audacity-stunt-events",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx (read, 24 Nov): five jumps on a provided dirt bike, then a Downtown rooftop parachute jump and airport bike jumps; reward none; Dalton Island by ferry, boat or helicopter. KeenGamer (read): seven events; does not address ordinary jumps. The Click (read): ordinary stunt jumps do not count. Bikes now tied to the jumps, the jumps point credited to The Click."
+  },
+  {
+   "claim": "story-structure.ch3-dacitycoin-sell-at-ramp",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer (read, 27 Nov): 5,000 DCTY, $4.47 early ($22,350), about $5.05 at the ramp ($25,250), sell before mounting the bike, separate manual save. PowerPyx (read): about $25,000, about $3,000 difference. The Click (read): roughly $3,000 more at the ramp top. VGC (read): $22,350, cash out at once. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-dacitycoin-worthless-after-jump",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. KeenGamer (read): $0 after the final stunt; do not expect the value to recover after the questline. The Click (read): does not say worthless; link stance set to mentions and note corrected. VGC (read, 25 Nov): completely worthless by the time the mission ends; linked. Text now credits each."
+  },
+  {
+   "claim": "story-structure.ch3-la-perle-bike-tests",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): lower floor of the La Perle garage; same character; over x50 in just over a minute; central jumps add x10 at the start; avoid pink box stacks; full speed into the water; reward none. The Click (read) and KeenGamer (read) agree. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-ocean-beach-stunt-show-start",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in detail only: the VGC line cited a page the note does not link and this pass did not read; cut. PowerPyx (read): poster in the Bayside Apartment lobby, Chapter 3, stuntman in white at the south end of Ocean Beach, no reward. The Click (read): you can also come across the show. KeenGamer (read) agrees."
+  },
+  {
+   "claim": "story-structure.ch3-stunt-strand-same-protagonist",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx Trial by Tire (read): use whichever character did the first mission. The Click (read): choose before speaking to Papa; if no invitation, switch back and wait a few in-game days. KeenGamer (read) agrees. Held as written."
+  },
+  {
+   "claim": "story-structure.ch3-sundown-airfield-flight",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx (read): after all AudaCity Stunts; Sundown Airfield, Waning Sands; Leaf Links, harbour, Tequesta Retreat, courthouse, cruise ship, Ocean Beach; parachute to the yacht, automatic landing; either protagonist; no reward. The Click (read): Papa contacts you; landing is a cutscene. Held as written."
+  },
+  {
+   "claim": "story-structure.capri-arrest-trigger",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer (read, 5 Dec): talk back to an officer at the Beacon Circle pavilion or commit a small offence and surrender; do not resist; cheap clothes or swimwear make you stand out. VGC (read, 26 Nov): provoke, surrender. Hold To Reset (read): played as Jason; silent on Lucia. Held as written."
+  },
+  {
+   "claim": "story-structure.prologue-tomas",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx (read, 21 Nov): Tommy (Tomas), Lucia's baby boy; first seen in the Prologue, left at the coffee shop while she robbed the Payday Loans next door. TechWiser (read): one year old; a nearby coffee shop. Held as written."
+  },
+  {
+   "claim": "story-structure.grayson-reading-no-reward",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx ?p=380594 (read, 25 Nov): reward none; you can steal $30 from her tip jar. GTABase not requested (blocked); nothing read contradicts its part. Held as written."
+  },
+  {
+   "claim": "story-structure.grayson-reading-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx ?p=380594 (read): visit Scarlet on the main road in Grayson and agree to a reading; a few in-game days later she texts; either protagonist, solo. GTABase not requested (blocked); 'stand', 'no map icon' and the other spots rest on it and stay, as nothing read contradicts them. Held as written."
+  },
+  {
+   "claim": "story-structure.ch1-kenton-check-in",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx ?p=380983 (read, 26 Nov): a cutscene at Key Lento after the first 3 dive sites Kenton marks; he then marks the next 3; Jason; Chapter 1. Held as written."
+  },
+  {
+   "claim": "story-structure.ch4-law-office-who",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx Abe page (read, 21 Nov): works at Lucretia Law Group, Office 201; claims involvement in all important deals in Vice City; recommended by Valentina, whose call comes in Chapter 4 (Pool Day). Held as written."
+  },
+  {
+   "claim": "story-structure.ch1-key-lento-dive-strand-start",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx contacts (read, 20 Nov): met in Island Dreams, Chapter 1; seven sets; after a set he marks more wrecks. KeenGamer side missions (read): Island Dreams Boat Charters in Key Lento; diving continues into later chapters. Held as written."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://beebom.com/gta-6-furry-mission-location-furry-dw-9-reward/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-serial-killer-missing-persons-quest/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://fandomwire.com/richest-banks-to-rob-in-gta-6-ranked/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-andy-cellerica",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-billy-questline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-kyle-questline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://finalboss.io/gta-6-pilot-pete-the-last-mile",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-all-strangers-freaks-missions-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-backseat-pilot-best-route-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-cellerica-box-package-junkie-porch-pirate-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gamerant.com/gta-6-pay-cellerica-initiation-fee-5000-grand-theft-auto-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-hometown-heroes-mission-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-mall-rats-mission-walkthrough-and-payout/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-laundering-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-last-mile-missions-pilot-pete-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-escape-chimp-enclosure-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/steal-the-truffade-thrax-grand-theft-auto-6-randys-final-job-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Bank_Jobs",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://holdtoreset.com/gta-6-gellhorns-missing-tourists-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://holdtoreset.com/how-to-find-the-secret-capri-cops-mission-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/how-to-escape-chimp-enclosure-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://screenrant.com/gta-6-cash-vape-pen-read-the-label/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://techwiser.com/gta-6-tomas-tommy/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/mission-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/npc-encounters/cults-and-weirdos/no-paws-clause/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-open-bank-vaults-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-save-your-game-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/missions/unfinished-business",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/gellhorns-missing-tourists",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/strangers/scarlet-sun",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/missions/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-dunk-robbery-guide-ce47",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-andys-cellerica-missions-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-missing-persons-locations-and-serial-killer-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-randys-wish-list-car-locations-and-rewards/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-police-guide-agencies-capri-cops-and-robbery-escapes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.player.one/gta-6-money-guide-chapter-25000-jewelry-stores-30000-cars-205000-bank-vaults-164633",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=376158",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=376187",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=378880",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=380594",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=380983",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-abraham-gonzalez-abe-gonzalez-character/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-catching-a-whale-help-papa-audacity-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-check-out-mckittrick-farm-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-dale-mamba-steal-the-declasse-mamba-gt-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-dodo-rise-meet-with-the-dodos-contact-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-hometown-heroes-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-mall-rats-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-mansion-thrax-steal-the-truffade-thrax-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-missing-person-return-to-the-trophy-room-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-pay-the-cellerica-fee-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-puff-puff-pass-meet-at-the-warehouse-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-read-the-label-retrieve-the-cellerica-van-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-audacity-attend-the-launch-party-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-last-mile-backseat-pilot-deliver-packages-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-the-unknown-stuntman-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-trial-by-tire-meet-the-audacity-engineer-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-check-on-kyle-kyle-buddy-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-check-out-mckittrick-farm-kyle-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-climbing-the-cellerichain-andy-visit-andys-new-house-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-collect-chemicals-for-kyle-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pushsquare.com/guides/gta-6-pay-the-cellerica-fee-andy-walkthrough",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y2cnd9/how_to_unlock_the_advanced_tracker_immobilizer/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=120360",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=121544",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134442",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134458",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134459",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134463",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/?p=134464",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.theclick.gg/gta-6-audacity-stunt-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-credit-check-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-secret-mission-in-capri-how-to-find-and-complete-the-hidden-mission/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-sell-audacity-coin-profit/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/news/grand-theft-auto-6-complete-walkthrough-hub/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

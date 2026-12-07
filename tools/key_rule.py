@@ -23,7 +23,10 @@ The rule. For each claim or dispute key, take the part after the domain
 ("economy.rainy-day-fund" -> "rainy-day-fund"). It is flagged when, as whole
 hyphen-words, it contains the slug of a name or alias (article and
 apostrophes dropped, two words or more, never "chapter-N") of an entity of a
-type the page redactor holds, and any of these is true:
+type the page redactor holds, and any of these is true (since round thirteen
+a one-word name counts too when the entity is a character or a faction and
+the word is not in ONE_WORD_ALLOW, the names that are also places or common
+words; js/profile.js holds source addresses by the same list):
   (a) the entity's grade is above the note's floor grade: the note's own
       grade, or min(spoiler, action_spoiler) when it has an action, which is
       shown at the action's grade;
@@ -40,12 +43,28 @@ flagged: the reader sees the longer name. Nor is a name shared with an entry
 that is not a mission or chapter and is graded no higher than the note
 ("Ocean Beach", a region and a mission): the page prints it as that entry's.
 A dispute's floor grade and chapter are the lowest of its notes'.
+
+One-word names (round thirteen) are judged the same way, with one narrowing:
+in (c), a grade 1 name with a chapter no later than the earliest chapter at
+which the note can pass is not "never passes": a reader past that point is
+in that chapter or later, where D-043 shows the name at limit 0. (They keep
+the action's floor: the Changes page lists a held note whose action is shown
+with a link to it, so its key is printed.)
 """
 
 import re
 
 REDACTED_TYPES = {"mission", "chapter", "character", "faction", "location", "region", "trophy",
                   "collectible", "weapon", "vehicle", "activity", "media", "item", "gear"}
+# Round thirteen: one-word names of these types count. A key that spells a
+# person's or a gang's single name ("moses", "bret") says who is in a note the
+# reader may see before meeting them.
+ONE_WORD_TYPES = {"character", "faction"}
+# One-word character or faction names that are also places or common words in
+# keys: never flagged on their own. Keep this list short and say why.
+ONE_WORD_ALLOW = {
+    "gates",  # character:prologue-prison-counselor; "gates" is a verb in keys ("fee-gates-story")
+}
 _CHAPTER_PREFIX = re.compile(r"^Chapter\s+\d+\s*[:.\-–—]\s*", re.I)
 
 
@@ -71,7 +90,9 @@ def spoilery_keys(model):
             cands.append(_CHAPTER_PREFIX.sub("", e["name"]))
         for n in cands:
             s = _slug(n)
-            if "-" not in s or re.fullmatch(r"chapter-\d+", s):
+            if not s or re.fullmatch(r"chapter-\d+", s):
+                continue
+            if "-" not in s and (e["type"] not in ONE_WORD_TYPES or len(s) < 3 or s in ONE_WORD_ALLOW):
                 continue
             names.append((k, e, s, n))
 
@@ -101,7 +122,21 @@ def spoilery_keys(model):
             return None
         return max(chs)
 
-    def check(kind, key, tail, g, ch, claim_links, passes_base, pch=None):
+    def pass_chapter(c, key):
+        # The earliest chapter at which the note can pass, or None.
+        chs = []
+        if c.get("spoils_until_chapter"):
+            chs.append(c["spoils_until_chapter"])
+        m = c.get("spoils_until_mission")
+        if m and (model.entities.get(m) or {}).get("chapter"):
+            chs.append(model.entities[m]["chapter"])
+        for x in links.get(key, []):
+            if story_ordered(x) and (model.entities.get(x) or {}).get("chapter"):
+                chs.append(model.entities[x]["chapter"])
+        return min(chs) if chs else None
+
+    def check(kind, key, tail, g, ch, claim_links, passes_base, pch=None, own=None, pass_ch=None):
+        # `own` is (grade, chapter) of the note itself, for one-word names.
         # D-043: a grade 1 note placed in a chapter shows at limit 0 there,
         # beside grade 1 things of that chapter or earlier; a grade 1 thing
         # with no chapter, or a later one, is still held at that limit.
@@ -122,14 +157,20 @@ def spoilery_keys(model):
                        for k2, e2, s2, _ in names)
 
         hits = []
+        g_all, ch_all, lim_all = g, ch, lim
         for ek, e, s, n in names:
             if not _spells(tail, s):
                 continue
+            one = "-" not in s
+            g, ch = own if (one and own) else (g_all, ch_all)
+            lim = (0 if (g == 1 and pch) else g) if one else lim_all
             eg = e.get("spoiler") or 0
             later = e["type"] == "mission" and (e.get("chapter") or 0) > ch
             passes = passes_base or (any(story_ordered(x) for x in claim_links) and ek not in claim_links)
             never_passes = e["type"] not in ("mission", "chapter") and eg >= 1
-            by_grade = (eg > g or later or (passes and never_passes)) and not kept(s, ek, tail, lambda x: (x.get("spoiler") or 0) <= g)
+            if one and never_passes and eg == 1 and e.get("chapter") and pass_ch and e["chapter"] <= pass_ch:
+                never_passes = False
+            by_grade = (eg > g or later or (passes and never_passes)) and not kept(s, ek, tail, lambda x, g=g: (x.get("spoiler") or 0) <= g)
             # D-043: shown at limit 0 in its chapter while this name is held.
             # A linked entry other than a trophy raises the note to its own
             # grade when the key spells its name (js/profile.js printsWithout),
@@ -152,7 +193,7 @@ def spoilery_keys(model):
         g, ch = floor_of(c)
         passes_base = c.get("spoils_until_mission") is not None or c.get("spoils_until_chapter") is not None
         hits = check("claim", key, key.split(".", 1)[1] if "." in key else key, g, ch, links.get(key, []), passes_base,
-                     placed(c, key))
+                     placed(c, key), None, pass_chapter(c, key))
         if hits:
             out.append(("claim", key, hits))
     for key in sorted(model.disputes):

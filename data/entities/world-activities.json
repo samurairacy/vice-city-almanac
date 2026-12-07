@@ -12,7 +12,9 @@
     },
     "sources": [
       "https://gameinformer.com/2025/05/06/rockstar-shows-off-six-major-areas-of-vice-city-in-grand-theft-auto-vi",
-      "https://www.powerpyx.com/gta-6-full-world-map-revealed/"
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+      "https://www.dexerto.com/gta/rockstar-says-gta-6-wont-include-disney-world-or-universal-studios-3413694/",
+      "https://www.rockstargames.com/VI"
     ]
   },
   {
@@ -27,7 +29,9 @@
       "parent": "region:leonida"
     },
     "sources": [
-      "https://www.powerpyx.com/gta-6-full-world-map-revealed/"
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+      "https://www.gameleap.com/articles/gta-6-map-regions-leonida",
+      "https://gta.wiki/w/Leonida_Keys"
     ]
   },
   {
@@ -156,14 +160,15 @@
     },
     "sources": [
       "https://gameinformer.com/2025/05/06/rockstar-shows-off-six-major-areas-of-vice-city-in-grand-theft-auto-vi",
-      "https://www.powerpyx.com/gta-6-full-world-map-revealed/"
+      "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+      "https://techwiser.com/gta-6-real-life-locations/"
     ]
   },
   {
     "id": "region:port-gellhorn",
     "type": "region",
     "name": "Port Gellhorn",
-    "summary": "Faded former vacation town on the Gulf side, known for cheap motels and shuttered attractions.",
+    "summary": "Run-down former vacation spot in Kelly County, Leonida's north-west, where many stores now stand abandoned.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -988,14 +993,16 @@
     "sources": [
       "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/",
       "https://www.powerpyx.com/gta-6-all-video-game-locations/",
-      "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/"
+      "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+      "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/",
+      "https://www.videogameschronicle.com/guide/gta-6-feng-shui-mission-walkthrough/"
     ]
   },
   {
     "id": "activity:fishing",
     "type": "activity",
     "name": "Fishing",
-    "summary": "Rod-and-lure fishing from docks, shores and boats; 35 species to log.",
+    "summary": "Rod-and-lure fishing from docks and boats; 35 species to log.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1118,7 +1125,7 @@
     "id": "activity:mini-golf",
     "type": "activity",
     "name": "Mini golf",
-    "summary": "Three adventure mini golf courses around Leonida.",
+    "summary": "Three mini golf courses around Leonida, one each in Vice-Dale, Leonard and Kelly counties.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [
@@ -1140,7 +1147,7 @@
     "id": "activity:pool",
     "type": "activity",
     "name": "Pool",
-    "summary": "Bar pool on 17 tables, seven of which have an opponent to challenge.",
+    "summary": "Pool on 17 tables across the map; seven, mostly in bars, have an opponent to challenge.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [
@@ -1205,7 +1212,7 @@
     "id": "activity:unique-races",
     "type": "activity",
     "name": "Unique races",
-    "summary": "Forty land races at six venues, with entry and rental fees and prize money.",
+    "summary": "Forty races in six groups, from Vice City street races to raceways and a mud club; each charges an entry fee and a vehicle rental, and a win pays more than both.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1340,7 +1347,7 @@
     "id": "activity:meditation",
     "type": "activity",
     "name": "Meditation",
-    "summary": "Meditating at marked scenic spots, solo or with both protagonists.",
+    "summary": "Meditating at spots marked on the map across Leonida; a spot done as both Jason and Lucia counts twice.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -1430,7 +1437,7 @@
     "id": "activity:random-events",
     "type": "activity",
     "name": "Random events",
-    "summary": "Unmarked world encounters, many time-of-day or story gated, some with cash or weapon rewards.",
+    "summary": "World encounters stumbled on while travelling, many gated by time of day or story progress, some with cash or weapon rewards.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [
@@ -2238,7 +2245,7 @@
     "id": "location:starlet-motel",
     "type": "location",
     "name": "Starlet Motel",
-    "summary": "Motel safehouse used in Chapter 2, with a bed, wardrobe and save point; it is gone for good once Checking Out is done.",
+    "summary": "Motel safehouse used in Chapter 2, with a bed, wardrobe and save point; starting Checking Out takes it from you for good.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [],
@@ -2550,7 +2557,7 @@
     "id": "location:kingpin-bowling",
     "type": "location",
     "name": "Kingpin Bowling",
-    "summary": "Bowling alley in south Port Gellhorn run as a Kolt & Associates front; the target of Hit Kingpin Bowling, with three key valuables.",
+    "summary": "Bowling alley in south Port Gellhorn taken over by a gang; a robbery target with three key valuables.",
     "spoiler": 0,
     "chapter": 2,
     "aliases": [
@@ -2577,7 +2584,7 @@
           "where": "Weapon case on the pool table, north-east corner, through the door right of the ladder",
           "opens_by": "none",
           "is_key": true,
-          "claim": "law-crime.kingpin-bowling-gutterball"
+          "claim": "law-crime.kingpin-bowling-weapon-case"
         },
         {
           "ordinal": 3,
@@ -2668,7 +2675,8 @@
     "sources": [
       "https://www.keengamer.com/articles/guides/gta-6-all-kolt-associates-robbery-locations-safe-codes-and-loot/",
       "https://www.dexerto.com/wikis/gta-6/brooks-boatworks-key-assets/",
-      "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/"
+      "https://insider-gaming.com/gta-6-brooks-boatworks-location-and-safe-code/",
+      "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/"
     ]
   },
   {
@@ -3321,7 +3329,7 @@
     "id": "location:hog-stars-garage",
     "type": "location",
     "name": "Hog Stars Garage",
-    "summary": "Final Chapter MC motorcycle garage in Ambrosia.",
+    "summary": "Biker gang's garage in Ambrosia, one of the gang's robbery sites.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -4349,7 +4357,7 @@
     "id": "region:hamlet",
     "type": "region",
     "name": "Hamlet",
-    "summary": "Vice-Dale County town with a police impound, a thrift store, a prison, Boone Speedway and a junkyard robbery site, with marsh and swamp to its south.",
+    "summary": "Vice-Dale County town with a police impound, a thrift store, a prison, Boone Speedway and a junkyard robbery site, with marsh to its south-west.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -4359,7 +4367,12 @@
     "sources": [
       "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
       "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/swamp-bait-akulus/",
-      "https://beebom.com/gta-6-unlimited-money-glitch/"
+      "https://beebom.com/gta-6-unlimited-money-glitch/",
+      "https://beebom.com/gta-6-get-car-back-from-impound/",
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
+      "https://www.gtabase.com/missions/gta-6/",
+      "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
     ]
   },
   {
@@ -4736,7 +4749,8 @@
     "sources": [
       "https://www.gtabase.com/gta-6/articles/gta-6-weapons-loadout-guide",
       "https://insider-gaming.com/gta-6-full-weapons-guide-types-and-how-to-buy/",
-      "https://beebom.com/gta-6-secret-silenced-pistol-location/"
+      "https://beebom.com/gta-6-secret-silenced-pistol-location/",
+      "https://powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations"
     ]
   },
   {

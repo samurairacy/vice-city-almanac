@@ -2444,6 +2444,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Smashing a window is fast but can set off an alarm."
+      },
+      {
+        "url": "https://www.slashgear.com/2323394/how-to-register-car-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Breaking a car's window can trigger its alarm."
       }
     ],
     "first_seen": "2026-11-19",
@@ -4388,8 +4394,8 @@
   },
   {
     "id": "vehicles-travel.repair-venues",
-    "text": "Pay 'n' Sprays and mod shops repair a car fully. Gas stations repair too: GTABase and KeenGamer say only partly, while Gfinity lists a full repair among the pump's services.",
-    "detail": "KeenGamer: a gas station restores some of a car's condition but will not fully mend a critically damaged engine.\nGfinity adds that Moses will repair any vehicle you bring him.",
+    "text": "Pay 'n' Sprays and mod shops repair a car fully. Gas stations repair too: KeenGamer says only partly, while Gfinity lists a full repair among the pump's services.",
+    "detail": "GTABase's two pages, which could not be read on 7 Dec, were recorded as saying gas stations make only minor repairs. KeenGamer: a gas station restores some of a car's condition but will not fully mend a critically damaged engine.\nGfinity adds that Moses will repair any vehicle you bring him.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -6050,9 +6056,9 @@
   {
     "id": "vehicles-travel.savings-rydeme-discount",
     "text": "GTA Boom's savings table gives 20% off RydeMe journeys once $10,000 sits in Family Savings; KeenGamer instead ties that discount to BuckMe Silver, which it says comes with Chapter 2 of the story.",
-    "detail": "The same split runs through the garage discount (dispute.checking-limit-trigger): KeenGamer says only the main story raises the BuckMe tier, and savings do not.",
+    "detail": "The same split runs through the garage discount and the checking limit (dispute.checking-limit-trigger): KeenGamer says only the main story raises the BuckMe tier, and savings do not.",
     "kind": "mechanic",
-    "status": "lead",
+    "status": "disputed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -6105,7 +6111,7 @@
     "first_seen": "2026-11-19",
     "last_checked": "2026-12-07",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.checking-limit-trigger",
     "impact": 1
   },
   {
@@ -6796,10 +6802,10 @@
   },
   {
     "id": "vehicles-travel.earliest-plane-duster",
-    "text": "No page read names the earliest plane. A search summary pointed to a Bottcher Duster at the Boundary Road airstrip in Mariana County, in Chapter 1, but FinalBoss's page does not say so.",
-    "detail": "FinalBoss (read 7 Dec) names no Duster and no Boundary Road airstrip. For its fog-clearing task it starts you on a prop plane at the Key Lento airstrip near Jason's house, from after the opening mission.",
+    "text": "No page read names the earliest plane. FinalBoss starts its fog-clearing task in a prop plane at the Key Lento airstrip near Jason's house, and says a crop duster or any fuelled prop plane will do.",
+    "detail": "FinalBoss (read 7 Dec) calls no plane the earliest and names no Bottcher Duster and no Boundary Road airstrip. It has you start once a mission it names is done; the Almanac's mission list has that as Jason's first, early in Chapter 1. A Bottcher Duster at a Boundary Road airstrip in Mariana County, given by a search summary, is on no page read.",
     "kind": "tip",
-    "status": "lead",
+    "status": "anecdotal",
     "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
@@ -6832,9 +6838,9 @@
     "sources": [
       {
         "url": "https://finalboss.io/gta-6-helicopter-plane-locations",
-        "stance": "mentions",
+        "stance": "supports",
         "access": "read",
-        "note": "Read 7 Dec: no Duster, no Boundary Road; a prop plane at the Key Lento airstrip near Jason's house for the fog task."
+        "note": "No plane called the earliest; fog task from the Key Lento airstrip near Jason's house in a crop duster or other prop plane; no Bottcher Duster or Boundary Road."
       }
     ],
     "first_seen": null,
@@ -11270,8 +11276,8 @@
   },
   {
     "id": "vehicles-travel.tank-trophy-on-entry",
-    "text": "Challenging Tank is for stealing a tank: GamesRadar says it unlocks shortly after you drive one away, while PowerPyx's trophy guide and GTABase have you shoot enemies from inside until it pops.",
-    "detail": null,
+    "text": "Challenging Tank is for stealing a tank: GamesRadar says it unlocks shortly after you drive one away, while PowerPyx's trophy guide has you shoot enemies from inside until it pops.",
+    "detail": "GTABase's trophy list, which could not be read on 7 Dec, was recorded as giving the same advice as PowerPyx.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -14874,7 +14880,7 @@
     "status": "confirmed",
     "spoiler": 1,
     "spoils_until": null,
-    "chapter_from": 3,
+    "chapter_from": 4,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -14947,7 +14953,7 @@
     "status": "confirmed",
     "spoiler": 1,
     "spoils_until": null,
-    "chapter_from": 3,
+    "chapter_from": 4,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -15013,7 +15019,7 @@
     "status": "confirmed",
     "spoiler": 1,
     "spoils_until": null,
-    "chapter_from": 3,
+    "chapter_from": 4,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -15077,7 +15083,7 @@
     "status": "confirmed",
     "spoiler": 1,
     "spoils_until": null,
-    "chapter_from": 3,
+    "chapter_from": 4,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -15143,7 +15149,7 @@
     "status": "confirmed",
     "spoiler": 1,
     "spoils_until": null,
-    "chapter_from": 3,
+    "chapter_from": 4,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -15182,7 +15188,7 @@
         "stance": "supports",
         "access": "read",
         "basis": null,
-        "note": "Reward: Raul's Tempesta and the Domestic Timbers garage (one space), Balsero."
+        "note": "Filed under Chapter 4. Reward: Raul's Tempesta and the Domestic Timbers garage (one space), Balsero."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
@@ -15664,7 +15670,7 @@
   },
   {
     "id": "vehicles-travel.mechanic-request-declasse-vamos",
-    "text": "Port Gellhorn mechanic's request: the '74 Declasse Vamos is in a shed north-east of Grayson, code 2727.",
+    "text": "Port Gellhorn mechanic's request: PowerPyx puts the '74 Declasse Vamos in a coded shed (2727) by a house north-east of Grayson; Dexerto pins it near Grayson.",
     "detail": null,
     "action": null,
     "action_spoiler": null,
@@ -16241,7 +16247,7 @@
   {
     "id": "vehicles-travel.fastest-standouts-where",
     "text": "Location of the ten fastest Standouts: Andrew Node's Thrax and Dante's Vitello on Starfish Island, Black Widow Emerus in a Port Vice City container, Seaspray Emerus in Capri, Status RSX at Gellhorn Raceway.",
-    "detail": "Speed in brackets (Dexerto). Andrew Node's Thrax (9.2): his mansion on Savile Circle, south Starfish Island. Black Widow Emerus (8.9): a SCOOP container at Port Vice City, cutter tool from Chapter 3. Seaspray Emerus (8.9): a garage in Capri. Status RSX (8.7): on a recovery truck at Gellhorn International Raceway. Dante's Vitello (8.6): Dante Fresh's mansion, Starfish Island. Dolce Vita RSX (8.6): a villa on the Rialto Islands. Royal Ruby Emerus (8.6): a drug lord's home on the Rialto Islands. Class Act Comet (8.5): first house on the left over the Starfish Island bridge. Purple Drank Emerus (8.5): stashed by car thieves on Waxman Island. Splattered Vitello (8.4): outside a paint-covered house in Capri.",
+    "detail": "Speed in brackets (Dexerto); the places are AlcastHQ's, and for the first five also GTABase's vehicle pages. Andrew Node's Thrax (9.2): his mansion on Savile Circle, south Starfish Island. Black Widow Emerus (8.9): a SCOOP container at Port Vice City, cutter tool from Chapter 3. Seaspray Emerus (8.9): a garage in Capri. Status RSX (8.7): on a recovery truck at Gellhorn International Raceway. Dante's Vitello (8.6): Dante Fresh's mansion, Starfish Island. Dolce Vita RSX (8.6): a villa on the Rialto Islands. Royal Ruby Emerus (8.6): a drug lord's home on the Rialto Islands. Class Act Comet (8.5): first house on the left over the Starfish Island bridge. Purple Drank Emerus (8.5): stashed by car thieves on Waxman Island. Splattered Vitello (8.4): outside a paint-covered house in Capri.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -18354,7 +18360,7 @@
   {
     "id": "vehicles-travel.garage-count-21",
     "text": "There are 21 garages in all: 8 bought, 4 given by the story and 9 others won, hidden or tied to an edition; guides that give fewer leave some of these out.",
-    "detail": "The nine: Southside Storage, Domestic Timbers, Diablo Roofing, Del Rio Boulevard, McClane, Scuttlebutt Drive, the GTA+ garage on Caledonia Boulevard, Shore Court (pre-order) and Paradise (Ultimate Edition). Beebom lists 14 and games.gg 12. The GTABase map is said to show 21 as well; that page was not read this run.",
+    "detail": "The nine: Southside Storage, Diablo Roofing, McClane, Scuttlebutt Drive, the GTA+ garage on Caledonia Boulevard, Shore Court (pre-order), Paradise (Ultimate Edition) and two more tied to later play (linked below). The GTABase map is said to show 21 as well; that page was not read this run.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -18378,7 +18384,10 @@
       "preorder garage",
       "gta+ garage",
       "story given garages",
-      "why guides say 14 garages"
+      "list of all garages",
+      "every garage location",
+      "complete garage list",
+      "why guides list fewer garages"
     ],
     "entities": [
       "app:vice-city-real-estate",
@@ -18386,7 +18395,25 @@
       "location:southside-storage",
       "term:gta-plus",
       "term:ultimate-edition",
-      "location:domestic-timbers"
+      "location:domestic-timbers",
+      "location:7th-avenue-garage",
+      "location:atlantic-court-garage",
+      "location:bonita-court-garage",
+      "location:crosstown-garage",
+      "location:del-rio-boulevard-garage",
+      "location:mcclane-garage",
+      "location:mitchell-auto-center",
+      "location:ne-15th-street-garage",
+      "location:paradise-garage",
+      "location:pegassi-residences-garage",
+      "location:persistence-road-garage",
+      "location:port-gellhorn-station-garage",
+      "location:scuttlebutt-drive-garage",
+      "location:shore-court-garage",
+      "location:store-n-bolt",
+      "location:thompson-court-garage",
+      "location:vela-rota-driver-garage",
+      "location:wyatt-motors"
     ],
     "sources": [
       {
@@ -18411,6 +18438,64 @@
     "first_seen": "2026-12-07",
     "last_checked": "2026-12-07",
     "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.bought-garage-places"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.eight-purchasable-garages-prices"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.story-garages-free"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.bonus-garages-editions"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.southside-storage-1010-cheetah"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.domestic-timbers-reward"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.diablo-roofing-reward"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.mcclane-garage-where"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.scuttlebutt-garage-reward"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.del-rio-garage-code"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.gta-plus-garage-caledonia"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.shore-court-preorder"
+      },
+      {
+        "type": "depends-on",
+        "claim": "vehicles-travel.paradise-garage-unlock"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.vela-rota-garage-where"
+      }
+    ],
     "dispute": null,
     "impact": 1
   },
@@ -18688,7 +18773,7 @@
   {
     "id": "vehicles-travel.mcclane-garage-contents",
     "text": "McClane Garage, where a car is left for Brian in Unwanted Attention, holds his 1922 pistol and, by KeenGamer's account, Jason's '70 Ganado. If it is shut, PowerPyx says return in Chapter 2; KeenGamer, after Chapter 5.",
-    "detail": "PowerPyx names only the pistol, found inside on a return in Chapter 2. KeenGamer puts the pistol in the back office; one passage says to come back once the main story is done, another says after Chapter 5 if the shutter is locked.\nOne relayed player could not open it in Chapter 5; the thread's poster says it opens on finishing the game. One search summary ties a post-story visit to a choice at the end of the story; that is left out here.\nThe Almanac also has Brian's 1922 in Brian's garage in Hamlet after the story; whether that is this garage is not settled.",
+    "detail": "PowerPyx names only the pistol, found inside on a return in Chapter 2. KeenGamer places the garage in eastern Hamlet and the pistol in its back office; one passage says to come back once the main story is done, another says after Chapter 5 if the shutter is locked.\nOne relayed player could not open it in Chapter 5; the thread's poster says it opens on finishing the game.\nThe Almanac also has Brian's 1922 in Brian's garage in Hamlet after the story; whether that is this garage is not settled.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 2,
@@ -18731,7 +18816,7 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
         "stance": "supports",
         "access": "read",
-        "note": "Jason's '70 Ganado and Brian's 1922 pistol; locked: return after Chapter 5, or after the main story."
+        "note": "Eastern Hamlet; Jason's '70 Ganado and Brian's 1922 pistol (back office); return after the story, or after Chapter 5 if the shutter is locked."
       },
       {
         "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7bgzh/unknown_garages/",
@@ -22609,7 +22694,7 @@
   {
     "id": "vehicles-travel.secret-cars-where",
     "text": "Hidden one-off cars: the Paul Walker Penumbra FF (Vespucci Island villa garage), the Firebug Dominator (La Cascara Motel), the Drifter Elegy (behind Gellhorn Raceway), the Black Moth Kamacho (Watson Bay) and two guarded Emerus.",
-    "detail": "The Royal Ruby Emerus is in the Vespucci Mansion garage and the Purple Drank Emerus at Chatfield Storage on Waxman Island; both are guarded hideouts, so expect a fight.\nAlso listed: a DriveShaft Gauntlet in a shed behind a house in Grayson; the Love Fist Youga in an airport hangar; a Parkland at the Halloween house in Capri; Andrew Node's Thrax in a Starfish Island mansion garage; a Golfer in Leaf Links; a Vamos in a shed in Bonanza.\nThe page does not say which can be kept without a tracker.\nA Reddit relay on 7 Dec found players registering the Firebug Dominator and losing the Black Moth Kamacho after a reload (community notes); none says which of these cars carry a tracker or bring the police. It found nothing on the Drifter Elegy or the Royal Ruby Emerus.",
+    "detail": "The Royal Ruby Emerus is in the Vespucci Mansion garage and the Purple Drank Emerus at Chatfield Storage on Waxman Island; both are guarded hideouts, so expect a fight.\nAlso listed: a DriveShaft Gauntlet in a shed behind a house in Grayson; the Love Fist Youga in an airport hangar; a Parkland at the Halloween house in Capri; Andrew Node's Thrax in a Starfish Island mansion garage; a Golfer in Leaf Links; Martha's Vamos, a rusted '74 Vamos once owned by the outlaws Martha and Lyle, in an abandoned shed in Bonanza.\nThe page does not say which can be kept without a tracker.\nA Reddit relay on 7 Dec found players registering the Firebug Dominator and losing the Black Moth Kamacho after a reload (community notes); none says which of these cars carry a tracker or bring the police. It found nothing on the Drifter Elegy or the Royal Ruby Emerus.\nThat Vamos is not the one Moses asks for: PowerPyx puts his, a souped-up Vamos, in a coded shed by a house north-east of Grayson. No page read says whether they are one car.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -22657,6 +22742,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay searched Reddit on 7 Dec and found no thread."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Moses's Vamos request: a souped-up Vamos in a shed east of a house north-east of Grayson, code 2727."
       }
     ],
     "first_seen": "2026-11-26",
@@ -22798,7 +22889,7 @@
     "impact": 1
   },
   {
-    "id": "vehicles-travel.moses-requests-one-at-a-time",
+    "id": "vehicles-travel.car-requests-one-at-a-time",
     "text": "To get Moses' next car request, deliver the current car untracked: requests come one at a time by text, with a photo and a search area, from Daily Driver on. Open ones show under Robberies > Moses Drop-Offs.",
     "detail": "Guides count six requests, or seven with the Daily Driver car; after the last Moses texts about a gift, a Sultan in his smaller garage. The wait after selling a car to Moses is separate from the request list (see the car-selling note).",
     "action": "Deliver the car he has asked for, untracked, to get the next request.",

@@ -424,7 +424,7 @@
     var keySlug = '-' + String(c.key || '').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-';
     for (var k = 0; k < names.length; k++) {
       var w = wordsOf(names[k]);
-      if (w.length >= 2 && keySlug.indexOf('-' + w.join('-') + '-') >= 0) return false;
+      if (slugCounts(w, e.type) && keySlug.indexOf('-' + w.join('-') + '-') >= 0) return false;
     }
     var parts = [c.text, c.detail, c.action];
     for (var i = 0; i < parts.length; i++) {
@@ -742,18 +742,29 @@
   // "Mia" were never redacted, so a gang heading printed a held name).
   function nameLongEnough(n) { return n.length >= 4 || (n.length >= 2 && /^[A-Z]/.test(n)); }
 
+  // Names in addresses (keys, URLs, slugs) are matched as whole hyphen-words.
+  // Two words or more always count. Since round thirteen one word counts too
+  // when it is the name of a person or a gang ("moses", "bret"), except the
+  // words below, which are also places or common words in addresses.
+  // tools/key_rule.py keeps the same two lists for the build's key rule.
+  var ONE_WORD_TYPES = { character: true, faction: true };
+  var ONE_WORD_ALLOW = { gates: true };
+  function slugCounts(words, type) {
+    return words.length >= 2 || (words.length === 1 && words[0].length >= 3 && !!ONE_WORD_TYPES[type] && !ONE_WORD_ALLOW[words[0]]);
+  }
+
   function buildRedactor() {
-    var openNames = Object.create(null), veiled = Object.create(null), held = [];
+    var openNames = Object.create(null), openEnt = Object.create(null), veiled = Object.create(null), held = [];
     store.entities().forEach(function (e) {
       if (e.isStub) return;
       var isOpen = visEntity(e).open;
       // Concept names ("Cheats", "Switching") are ordinary words; only the
       // names of people, places, story beats and things are redacted in prose.
-      if (!REDACT_TYPES[e.type]) { if (isOpen) namesOf(e).forEach(function (n) { if (n && nameLongEnough(n)) openNames[n.toLowerCase()] = n; }); return; }
+      if (!REDACT_TYPES[e.type]) { if (isOpen) namesOf(e).forEach(function (n) { if (n && nameLongEnough(n)) { openNames[n.toLowerCase()] = n; openEnt[n.toLowerCase()] = e; } }); return; }
       namesOf(e).forEach(function (n, i) {
         n = (n || '').trim();
         if (!nameLongEnough(n)) return;
-        if (isOpen) { openNames[n.toLowerCase()] = n; return; }
+        if (isOpen) { openNames[n.toLowerCase()] = n; openEnt[n.toLowerCase()] = e; return; }
         // A name both a person and a mission carry ("Tyrone", "Moses") stands
         // in as the person: prose means the person far more often, and "a
         // character you have not met" tells less than "a Chapter 3 mission".
@@ -787,7 +798,7 @@
     var slugs = [];
     held.forEach(function (h) {
       var w = wordsOf(bareOf(h.name));
-      if (w.length >= 2) slugs.push(w.map(reEsc).join('(?:[-_+ ]|%20)'));
+      if (slugCounts(w, h.entity.type)) slugs.push(w.map(reEsc).join('(?:[-_+ ]|%20)'));
     });
     var labels = Object.keys(nameStandIns);
     redactor.stamp = stamp;
@@ -800,7 +811,13 @@
     redactor.nameRe = labels.length ? new RegExp('(^|[^A-Za-z0-9])(' + labels.map(reEsc).join('|') + ')(?![A-Za-z0-9])', 'g') : null;
     redactor.protect = protect.length ? new RegExp(protect.map(reEsc).join('|'), 'gi') : null;
     redactor.slugRe = slugs.length ? new RegExp('(^|[^a-z0-9])(' + slugs.join('|') + ')(?![a-z0-9])', 'i') : null;
-    redactor.openSlugs = protect.map(function (lc) { return wordsOf(lc).join('-'); });
+    // An open entry whose name holds a held one keeps its own address too:
+    // "#/e/location/lori-scott-hair-and-beauty" is the address of an open
+    // place, though its slug and its name differ ("&" and "and").
+    redactor.openSlugs = protect.map(function (lc) { return wordsOf(lc).join('-'); }).concat(protect.map(function (lc) {
+      var oe = openEnt[lc];
+      return oe ? String(oe.slug || oe.key.slice(oe.key.indexOf(':') + 1)).toLowerCase() : null;
+    }).filter(Boolean));
   }
 
   function ensure() { if (redactor.stamp !== stamp) buildRedactor(); }
@@ -1085,11 +1102,17 @@
     if (state.stage === 'finished' || !s) return false;
     ensure();
     if (!redactor.slugRe) return false;
-    var lc = String(s).toLowerCase(), m = redactor.slugRe.exec(lc);
-    if (!m) return false;
-    // Not when the name only appears inside the name of something open.
-    var found = m[2].replace(/(?:[-_+ ]|%20)/g, '-');
-    return !redactor.openSlugs.some(function (o) { return o.indexOf(found) >= 0 && lc.replace(/(?:[-_+ ]|%20)/g, '-').indexOf(o) >= 0; });
+    var lc = String(s).toLowerCase(), flat = lc.replace(/(?:[-_+ ]|%20)/g, '-');
+    // Every match counts, not only the first: an address can hold an open
+    // name ("kenton-sets") before a held one ("search-the-dive-sites").
+    var re = new RegExp(redactor.slugRe.source, 'gi'), m;
+    while ((m = re.exec(lc))) {
+      // Not when the name only appears inside the name of something open.
+      var found = m[2].replace(/(?:[-_+ ]|%20)/g, '-');
+      if (!redactor.openSlugs.some(function (o) { return o.indexOf(found) >= 0 && flat.indexOf(o) >= 0; })) return true;
+      re.lastIndex = m.index + m[1].length + 1; // overlapping names are tried too
+    }
+    return false;
   }
 
   // A source's headline can give the story away ("How to get the best
@@ -1387,6 +1410,8 @@
     heldNames: heldNames,
     protectedNames: protectedNames,
     spellsHeld: spellsHeld,
+    slugCounts: slugCounts,
+    protectedSlugs: function () { ensure(); return redactor.openSlugs.slice(); },
     standInPattern: STAND_IN_PATTERN,
     heldLine: HELD_LINE,
     veiledNames: veiledNames,

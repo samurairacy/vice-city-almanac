@@ -1476,3 +1476,100 @@ ceiling: where the right note sits for every miss (ranks 4–20, 21–50,
 51–200, beyond, nowhere), with and without the vectors proposing
 candidates. That table decides whether the next lever is ranking over a
 wider list or the notes and asks themselves.
+
+## D-052 · 2026-12-07 · A held note is never a link, and a clipped title is redacted after the cut
+
+Two full gates failed on pages the smoke test happened to sample. Both
+were real leaks that earlier gates had passed, because the smoke test
+meets a different sample of note pages each run.
+
+**A held note linked from the Changes page.** The visibility rule's
+`split()` puts in `shown` any note that is open or whose action is safe to
+show. The Changes table and the districts table treated everything in
+`shown` as open and linked it by key; a key can spell what the note holds
+back. Fixed in both views: a note that is not open shows only its action,
+is not a link, and the check's own remark stays out with it.
+
+**A clipped title that spelled a held name.** `vis.title` redacted and then
+clipped. Clipping "Peacock Estates" (open) at a word boundary left
+"Peacock", which alone is a held name. The cut now drops words until what
+is left reads the same to the redactor. One view used a local `clip` in
+place of `vis.title`; it now uses the rule's own.
+
+Options for the sampling: (a) keep sampling and accept that a leak may wait
+several gates to be met; (b) render every note page at every position in
+every gate (about 48,000 renders against today's 9,900); (c) keep
+the gate's sample, and have the spoiler engineer run the full sweep once
+per commit, outside the gate, with fixtures added for each leak found.
+Chosen: (c). Each of the two leaks gets a fixture in the smoke test (an
+action-only note with a status change; an open two-word name sharing its
+first word with a held one-word name at the clip boundary), so neither can
+return unsampled. The engineer also reads every other caller of
+`split().shown` and every local clip.
+
+**The published site** carries the same two faults (it was built before
+either fix). They join the leak table in D-050 for the owner's ruling on
+pushing the spoiler fixes ahead of the rest.
+
+**The audit is itself audited.** From the first thirty shards of the
+wider pass (D-050) an editor drew 60 audited notes at random, half changed
+and half held, and four judges re-read them blind against their pages.
+Text that still says more than its pages, or is wrong: 5 of 60 (8%; 95%
+interval 4 to 18%); none wrong; four corrections had themselves gone
+wrong. The line set beforehand was one in ten, so the remaining shards
+keep one reader.
+
+The larger finding was not wording: 15 of 60 (25%) were graded above the
+status rule, typically "confirmed" with one part resting on a single
+page. Shards had applied the rule three ways. Options: (a) every clause
+needs the status's evidence, which lowers a quarter of the notes for a
+side detail; (b) the status follows the note as a whole and ignores
+single-page clauses; (c) the status follows the note's main claim, the
+thing a reader came for; a side clause on a single page stays when the
+text credits that page by name; when the main claim itself rests on one
+page, the status drops. Chosen: (c). It keeps the promise (nothing is
+stated on thinner evidence than the reader is told) without lowering a
+note for a detail that is plainly credited. The editor is writing a
+read-only tool to list every note the rule may touch, so the rest are
+swept in one pass and not by sample.
+
+Also settled by the shards: a guide's silence about a shop is not "does
+not stock"; a count from a page that marks itself unfinished is not a
+complete count; every publisher credited in a detail must be a page
+cited on that note.
+
+**The unread layer.** 175 notes keep 286 clauses that rest only on pages
+that refuse automated reads (GTABase 237 clauses on 56 pages; AlcastHQ 48
+on 3 pages; Dot Esports 1). The rule from D-050 stands: those sites are not
+requested, the clause stays if nothing read contradicts it, and the check
+says so. Options: (a) cut every such clause; (b) lower every such note;
+(c) leave them, marked, with a by-hand read list for the owner. Chosen:
+(c), pending the owner; the list is in the working notes. A note whose
+status depends on an unread page is not raised.
+
+**Rockstar Support** times out for the fetch tool and the owner's browser
+refuses the site to the assistant. It is not worked around. About 45 notes
+on patch contents cite press copies of the patch notes; the press copy
+counts as one source with the publisher's text (D-050). Held for the owner.
+
+**Search: what the ceiling table said.** A perfect re-rank of the first
+twenty lexical results would reach 92.5 / 83.7 / 89.4% main on the three
+development sets; of the first fifty lexical and fifty by word vectors
+together, 96.7 / 93.6 / 95.7%. So ranking over a wider candidate list can
+reach the target on paper, and ranking over twenty cannot. A third model
+(C, the re-ranker over the wider list) was frozen at 11:56 with its hashes
+on the overseer's record before the second pre-batch was run or labelled,
+so it is scored there with A′ and B′ under D-051's rule, with one
+addition: within one point of main, the cheaper page wins (A′, then B′,
+then C). C costs about 410 KB more, fetched with the index on demand,
+with its vectors built in the browser from our own asks; nothing is
+downloaded from a third party and search stays lexical until they are
+ready. Of 31 misses outside the wider list, about 20 are one note
+asked in other words (asks), 9 want a round-up note that gathers several
+(being written), 2 are withheld correctly.
+
+**Development labels re-read.** The audit changed notes the judges had
+labelled. A judge re-read 1,311 question-note pairs: 1,257 still answer,
+38 partly, 16 no longer; no question lost its only answer. Twelve facts
+the audit removed for want of a page went back to researchers to find a
+page for, or leave out.

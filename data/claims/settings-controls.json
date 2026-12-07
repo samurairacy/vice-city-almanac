@@ -184,7 +184,7 @@
   },
   {
     "id": "settings-controls.reduced-vehicle-damage-effect",
-    "text": "Reduced Vehicle Damage makes cars take less damage from crashes and gunfire, though several hard high-speed crashes can still disable one.",
+    "text": "Reduced Vehicle Damage makes cars take less damage from crashes and gunfire; VGC adds that several hard high-speed crashes can still disable one.",
     "detail": null,
     "kind": "mechanic",
     "status": "confirmed",
@@ -220,13 +220,13 @@
         "url": "https://kotaku.com/gta-6-has-an-impressive-number-of-accessibility-options-to-make-the-game-less-frustrating-2000758984",
         "stance": "supports",
         "access": "read",
-        "note": "Less damage in collisions and shootouts."
+        "note": "Less damage in collisions and shootouts; a few hard hits will not disable the car."
       },
       {
         "url": "https://www.videogameschronicle.com/guide/gta-6-easy-mode-does-gta-6-have-difficulty-options/",
         "stance": "supports",
         "access": "read",
-        "note": "Still possible to wreck after several high-speed crashes."
+        "note": "Crashes much less likely to disable a car; still possible after several high-speed crashes."
       },
       {
         "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
@@ -236,7 +236,7 @@
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1209,10 +1209,10 @@
   },
   {
     "id": "settings-controls.aim-response-curves-four",
-    "text": "Aim Response Curve has four options: Standard (default), Linear, Precision and Aggressive.",
-    "detail": "Precision is slow on small pushes and fast at full tilt; Aggressive is fast even on tiny pushes; Linear is 1:1 (GTA BOOM). Beebom's controller guide lists only three, without Aggressive.",
+    "text": "GTA BOOM, Playday and Nerdschalk give Aim Response Curve four options: Standard (the default), Linear, Precision and Aggressive.",
+    "detail": "Precision is slow on small pushes and fast at full tilt; Aggressive is fast even on tiny pushes; Linear is 1:1 (GTA BOOM). Beebom's controller guide lists three, without Aggressive; see the other side of dispute.aim-response-curve-options.",
     "kind": "fact",
-    "status": "reported",
+    "status": "disputed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -1265,7 +1265,7 @@
       },
       {
         "url": "https://beebom.com/gta-6-best-controller-settings/",
-        "stance": "mentions",
+        "stance": "contradicts",
         "access": "read",
         "note": "Lists three options, Standard, Linear and Precision; Standard is the default."
       }
@@ -1273,13 +1273,13 @@
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.aim-response-curve-options",
     "impact": 2
   },
   {
     "id": "settings-controls.deadzone-default-4",
     "text": "Both stick deadzones default to 4.",
-    "detail": "Settled by a screenshot of an untouched Controller screen. Could differ by platform: playday's list is from Xbox, Beebom's from PS5 (DualSense section).",
+    "detail": "Beebom's PS5 list (DualSense section) gives 4 for each stick, and GTA BOOM puts the default at about 4; playday's Xbox list gives 5 on a 0 to 10 scale, so the default may differ by platform. A screenshot of an untouched Controller screen on each console would settle it.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -1330,7 +1330,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -1558,7 +1558,7 @@
   {
     "id": "settings-controls.aircraft-inversion-default-on",
     "text": "Aircraft Movement inversion ships switched On, independently of camera inversion, so planes may pitch the opposite way to what you expect.",
-    "detail": "Dexerto's table leaves it On, with no reason given. It is a preference: switch it Off if you want stick-up to mean nose-up.",
+    "detail": "Beebom says to turn it Off if planes nose-dive on you; Dexerto's settings table keeps it On and gives no reason. Neither page says which stick direction each setting gives, so try both and keep the one that feels natural.",
     "kind": "warning",
     "status": "reported",
     "spoiler": 0,
@@ -1591,13 +1591,13 @@
         "url": "https://beebom.com/gta-6-best-controller-settings/",
         "stance": "supports",
         "access": "read",
-        "note": "Default On, can cause nose-dives; recommends Off."
+        "note": "Defaults On, separate from camera inversion; suggests Off if planes nose-dive."
       },
       {
         "url": "https://www.dexerto.com/wikis/gta-6/best-controller-settings/",
         "stance": "mentions",
         "access": "read",
-        "note": "Recommends leaving it On."
+        "note": "Its best-settings table keeps Aircraft Movement On, no reason given."
       }
     ],
     "first_seen": "2026-11-20",
@@ -1851,7 +1851,7 @@
   {
     "id": "settings-controls.responsiveness-curve-debate",
     "text": "Sources split on the best curve: GTABase favours Linear, Red Bull and Dexerto keep Standard, GTA BOOM suggests Precision for fine aim, Beebom offers Linear or Precision.",
-    "detail": "Not a factual dispute: it is a taste question. Linear is the pick of the two sources most focused on responsiveness.",
+    "detail": "Not a factual dispute: it is a taste question. GTA BOOM pairs Linear with consistency and Precision with headshots; Beebom's table offers either, while its text leans to Precision for gunfights; Red Bull calls Standard right for most players.",
     "kind": "sentiment",
     "status": "reported",
     "spoiler": 0,
@@ -1913,14 +1913,14 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
   },
   {
     "id": "settings-controls.deadzone-zero-caution",
-    "text": "Do not drop deadzones straight to 0: lower them one step at a time and stop at the value where the camera no longer drifts with your thumbs off the sticks.",
+    "text": "Do not set deadzones straight to 0: with your thumbs off the sticks, move the value one step at a time and keep the lowest setting at which the camera does not drift.",
     "detail": null,
     "kind": "tip",
     "status": "confirmed",
@@ -1979,7 +1979,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2197,7 +2197,7 @@
   {
     "id": "settings-controls.speed-limiter-trigger",
     "text": "On PS5 with the Adaptive Speed Limiter on, R2 has a resistance point; holding the trigger there keeps you at the road's speed limit.",
-    "detail": "Push Square says it needs Adaptive Triggers Resistance on as well. Beebom and Dexerto turn it off for races. No Xbox equivalent is described.",
+    "detail": "Push Square says it needs Adaptive Triggers Resistance on as well. Beebom suggests turning it off for races and leaving it on for cruising. No Xbox equivalent is described.",
     "kind": "hidden-feature",
     "status": "confirmed",
     "spoiler": 0,
@@ -2242,7 +2242,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2875,7 +2875,7 @@
   },
   {
     "id": "settings-controls.motion-blur-lower",
-    "text": "Lower Motion Blur Strength to zero or close to it for a sharper image when turning, accepting that blur also hides some 30fps judder.",
+    "text": "Lower Motion Blur Strength to zero or close to it for a sharper image when turning; GTABase notes the trade-off that blur also hides some 30fps judder.",
     "detail": null,
     "kind": "recommendation",
     "status": "confirmed",
@@ -3849,8 +3849,8 @@
   },
   {
     "id": "settings-controls.auto-drive-restricted-default",
-    "text": "Auto Drive defaults to Restricted: the prompt is greyed out unless you are on a public road in a safe situation. Unrestricted allows it anywhere, including chases.",
-    "detail": "Kotaku warns the driving AI can still crash. GTABase advises against using it in police chases.",
+    "text": "Auto Drive defaults to Restricted: the prompt is greyed out unless you are on a public road in a safe situation. Unrestricted lets it work in more situations, chases included.",
+    "detail": "Kotaku passes on the in-game menu's warning that the driving AI can still crash. GTABase advises against using it in police chases.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -3904,7 +3904,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -4358,7 +4358,7 @@
   },
   {
     "id": "settings-controls.photo-studio-sentiment",
-    "text": "Players and photographers have praised Photo Studio's lighting tools, calling the game a cinematographer simulator.",
+    "text": "TechRadar reports early praise for the photo mode's lighting tools, led by a filmmaker's post that called the game a simulator for cinematographers.",
     "detail": null,
     "kind": "sentiment",
     "status": "reported",
@@ -4393,11 +4393,11 @@
         "url": "https://www.techradar.com/gaming/gta-6-players-hail-the-games-photo-mode-as-a-cinematography-simulator-pro-lighting-tools-help-capture-its-graphically-beautiful-world",
         "stance": "supports",
         "access": "read",
-        "note": "Reports filmmaker and X reactions."
+        "note": "One named filmmaker praises the lighting tools; unnamed posts on X; the writer is a photographer himself."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5026,7 +5026,7 @@
   },
   {
     "id": "settings-controls.rest-lean",
-    "text": "Hold Circle (B) near a wall, railing or seat to rest, lean or sit.",
+    "text": "Hold Circle (B) by a seat or a jetty's end to rest or sit (GTABase, Beebom); Beebom and Push Square say it also leans you against a wall. GTABase and Beebom list leaning on a railing as a separate R3 (RS) control.",
     "detail": null,
     "kind": "hidden-feature",
     "status": "confirmed",
@@ -5067,7 +5067,7 @@
         "url": "https://beebom.com/gta-6-secret-controls/",
         "stance": "supports",
         "access": "read",
-        "note": "Sit or lean."
+        "note": "Hold Circle (B) to sit or lean against walls; press R3 (RS) to lean on a railing."
       },
       {
         "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
@@ -5077,7 +5077,7 @@
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -5688,8 +5688,8 @@
   },
   {
     "id": "settings-controls.non-vital-targeting",
-    "text": "While aiming, press L3 + R3 to switch to targeting yellow non-vital areas such as arms and knees for non-lethal takedowns.",
-    "detail": "Same input as Focus; Push Square does not say whether this is Focus itself. A yellow X on the reticle means debilitated, red X means killed.",
+    "text": "While aiming, press L3 + R3 to show the non-vital areas in yellow, such as arms and kneecaps, and shoot those for a non-lethal takedown.",
+    "detail": "Push Square does not mention Focus, so it does not say whether this is Focus itself. A yellow X on the reticle means debilitated, red X means killed.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 0,
@@ -5723,11 +5723,11 @@
         "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
         "stance": "supports",
         "access": "read",
-        "note": "Press L3 and R3 to aim at yellow non-vital areas."
+        "note": "L3 + R3 while aiming shows non-vital areas in yellow (kneecaps, arms); does not mention Focus."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7216,8 +7216,8 @@
   },
   {
     "id": "settings-controls.dialogue-over-music",
-    "text": "The sound settings have separate volume bars for Master, SFX, UI, Dialogue, Music and Media; if voices are lost under the music, raise Dialogue and lower Music.",
-    "detail": "Red Bull suggests keeping Dialogue high; turning Music down as well is the Almanac's suggestion. No source lists a dialogue boost or dynamic-range option.\nThe Setup section holds Mono Audio, Tinnitus Reduction, Controller Speaker, GPS Voice, Mute Licensed Music and Vehicle Radio.",
+    "text": "The sound settings have separate volume bars for Master, SFX, UI, Dialogue, Music and Media; if voices are lost under the music, Red Bull advises raising Dialogue and lowering Music.",
+    "detail": "Red Bull's advice: keep Dialogue high and, if speech is drowned out, bring Music and SFX down to about 7 or 8. No source lists a dialogue boost or dynamic-range option.\nThe Setup section holds Mono Audio, Tinnitus Reduction, Controller Speaker, GPS Voice, Mute Licensed Music and Vehicle Radio.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -7267,7 +7267,7 @@
         "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
         "stance": "supports",
         "access": "read",
-        "note": "Suggests a high Dialogue volume, and Tinnitus Reduction for headsets."
+        "note": "Keep Dialogue high; lower Music and SFX to about 7-8 if talk is drowned out; Tinnitus Reduction for headsets."
       }
     ],
     "first_seen": "2026-11-20",
@@ -8585,5 +8585,57 @@
     ],
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "settings-controls.aim-response-curves-three",
+    "text": "Beebom's controller guide lists three Aim Response Curve options, Standard (the default), Linear and Precision, with no Aggressive.",
+    "detail": "GTA BOOM, Playday and Nerdschalk list a fourth, Aggressive; see the other side of dispute.aim-response-curve-options.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "controller",
+      "aiming"
+    ],
+    "asks": [
+      "is there an aggressive aim curve",
+      "aim response curve only three options",
+      "aggressive curve missing",
+      "aim curve choices list"
+    ],
+    "entities": [
+      "setting:aim-response-curve"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Lists three options, Standard, Linear and Precision; Standard is the default."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Explains four curves, Aggressive among them."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Lists Standard, Linear, Precision and Aggressive."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": "dispute.aim-response-curve-options",
+    "impact": 2
   }
 ]

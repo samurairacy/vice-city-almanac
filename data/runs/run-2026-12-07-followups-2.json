@@ -1,0 +1,173 @@
+{
+ "run": {
+  "key": "run-2026-12-07-followups-2",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "law-crime",
+   "settings-controls",
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Second follow-ups to the factcheck-7 source audit: disputes where pages of standing disagree, statuses reviewed by the rule applied to each half of a note, a link note, a duplicate ask, two chapter windows and Moses's surname. One page read (PowerPyx's contacts guide); GTABase, AlcastHQ, Dot Esports and GameWith not requested."
+ },
+ "checks": [
+  {
+   "claim": "story-structure.ch3-point-of-no-return-beebom",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "note": "Follow-ups 2: Beebom (tier 2) finds no exact point of no return in Chapter 3 and treats The Cartel Heist as a finale that closes many missables; KeenGamer (tier 2) calls the heist the point of no return. Two pages of standing disagree, so the note becomes Beebom's side of dispute.ch3-point-of-no-return and KeenGamer's side is a new note. Both pages were read on 7 Dec in fact-check 7 (shard 19); no page requested here. The key states a side and is to be renamed (rename-map-followups-2.json).",
+   "was": "reported"
+  },
+  {
+   "claim": "story-structure.ch3-point-of-no-return-keengamer",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "Follow-ups 2: KeenGamer's side of dispute.ch3-point-of-no-return, split from the Chapter 3 note. Both pages were read on 7 Dec in fact-check 7 (shard 19)."
+  },
+  {
+   "claim": "law-crime.saber-yard-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Follow-ups 2: the text already says guides differ on the ES18's spot; that disagreement is now dispute.saber-yard-es18-spot, with a note for each side, and the detail points to it. Status stays reported."
+  },
+  {
+   "claim": "law-crime.saber-yard-es18-in-case",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "Follow-ups 2: one side of dispute.saber-yard-es18-spot, split from law-crime.saber-yard-valuables. Insider Gaming, Output Lag and Screen Rant were read on 7 Dec in fact-check 7 (shard 11); AlcastHQ refused that day and keeps its earlier link note."
+  },
+  {
+   "claim": "law-crime.saber-yard-es18-in-safe",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "Follow-ups 2: one side of dispute.saber-yard-es18-spot, split from law-crime.saber-yard-valuables. Screen Rant and Insider Gaming were read on 7 Dec in fact-check 7 (shard 11); AlcastHQ refused that day and keeps its earlier link note."
+  },
+  {
+   "claim": "vehicles-travel.savings-rydeme-discount",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Follow-ups 2: GTA Boom (tier 4, read in full 7 Dec) ties the 20% RydeMe discount to $10,000 in Family Savings; KeenGamer (tier 2, read 7 Dec) ties it to BuckMe Silver, which only the story grants. That is the split dispute.checking-limit-trigger already asks about (story or savings), so the note joins it as disputed. Text unchanged; it already credits both.",
+   "was": "lead"
+  },
+  {
+   "claim": "settings-controls.aim-response-curves-four",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "disputed",
+   "note": "Follow-ups 2: four options rest on three tier-4 pages (GTA BOOM, Playday, Nerdschalk; read 7 Dec in shard 17); Beebom's controller guide (tier 2, read 7 Dec) lists three, without Aggressive. A page of standing disagrees, so the note becomes one side of dispute.aim-response-curve-options and Beebom's list is the other. The four-option text is now credited to its pages.",
+   "was": "reported"
+  },
+  {
+   "claim": "settings-controls.aim-response-curves-three",
+   "checked_on": "2026-12-07",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "Follow-ups 2: Beebom's side of dispute.aim-response-curve-options. Beebom, GTA BOOM and Playday were read on 7 Dec in fact-check 7 (shard 17) and in follow-ups 1."
+  },
+  {
+   "claim": "vehicles-travel.registration-fee-range",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Follow-ups 2: asked whether SlashGear and GTABase conflict. SlashGear (read 7 Dec) gives no range, only that fees start at a few thousand dollars and climb for expensive models; GTABase's $1,400 floor sits below that, and the detail says so. A loose starting point against a range is not a disagreement of standing, so no dispute. Status stays reported: the scaling has two tier-2 supports, the figures one (GTABase, not requested)."
+  },
+  {
+   "claim": "settings-controls.thirty-fps-all-consoles",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Follow-ups 2: Rockstar's pre-load post (tier 1, read in a browser tab in shard 19) gives a 30fps target on current consoles and names no modes. That PS5 Pro is included and that there is no Performance mode come from Wccftech (tier 2) alone, and the text credits Wccftech for them by name. The main claim is Rockstar's; status kept under the main-claim rule."
+  },
+  {
+   "claim": "law-crime.crimes-need-witness-alarm-or-camera",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "note": "Follow-ups 2: Engadget and Newsweek both relay one IGN interview with Rob Nelson, so they count as one tier-2 source; with GTABase's wanted-level guide (tier 2, read before 7 Dec, not requested since) the witness-or-alarm half has two. The camera clause rests on Newsweek alone (VICE's camera line is a pre-release mention). By the rule applied to each half, reported.",
+   "was": "confirmed"
+  },
+  {
+   "claim": "story-structure.daily-driver-unlocks",
+   "checked_on": "2026-12-07",
+   "outcome": "weakened",
+   "status": "reported",
+   "note": "Follow-ups 2: PowerPyx's Daily Driver page (read 7 Dec, shard 22) gives the Port Gellhorn garage by text and the Real Estate app; VGC gives only the questline going on. KeenGamer's garage guide (read 7 Dec; linked on economy.garage-prices for the same unlock) now supports the app. The garage from Moses still rests on PowerPyx alone, so the note is reported.",
+   "was": "confirmed"
+  },
+  {
+   "claim": "vehicles-travel.engine-condition-states",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Follow-ups 2: asked whether it could rise. The four states have two tier-2 publishers (GTABase's mod-shops guide, KeenGamer's car-damage guide); the hood check with L1/LB rests on GTABase's two pages, one publisher, not requested on 7 Dec. It stays reported."
+  },
+  {
+   "claim": "story-structure.ch4-launch-party-guests",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Follow-ups 2: asked whether it could rise. Screen Rant and Beebom's cast lists support the real names and Tyreek Hill as Maleek; that they appear in Headliners, that Maleek is a VIP there and that LeVaughn storms the stage rest on PowerPyx's character pages, one publisher. It stays reported."
+  },
+  {
+   "claim": "law-crime.chatfield-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "strengthened",
+   "status": "confirmed",
+   "note": "Follow-ups 2: Insider Gaming (read 7 Dec, shard 10) and KeenGamer's robberies guide (read 7 Dec, shard 10) both give the safe and the ES9 in the upstairs office and the Emerus in a container in the yard: two tier-2 supports for each clause. The blue container by the crane is Insider Gaming's alone and moves to the detail. Raised to confirmed.",
+   "was": "reported"
+  },
+  {
+   "claim": "story-structure.lake-leonida-hurricanes",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Follow-ups 2: the GTABase link note gave $5,000 without saying the read pages give $10,000; it now says so and points to dispute.lake-leonida-bunker-pay, which holds the pay question. The note's text names no reward. Status stays confirmed (PowerPyx and GTABase, tier 2)."
+  },
+  {
+   "claim": "settings-controls.map-hide-done-open",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Follow-ups 2: the ask 'too many icons on map' appeared twice; one copy removed. Text and status unchanged."
+  },
+  {
+   "claim": "vehicles-travel.wish-list-coquette-d10",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Follow-ups 2: PowerPyx's Coquette page (read 7 Dec, shard 27) files the job in Chapter 4, and the detail already says so; Beebom's Chapter 4 page (on story-structure.ch4-randy-last-cars-deadline) has Randy's later cars join in Chapter 4. No page read puts it in Chapter 3. chapter_from moves from 3 to 4. Spoiler grade untouched."
+  },
+  {
+   "claim": "vehicles-travel.wish-list-reward-tempesta",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Follow-ups 2: PowerPyx's Collect the Tempesta page (read 7 Dec, shard 25) files the mission in Chapter 4; the reward follows Delivery Day, the last Wish List job. No page read puts it in Chapter 3. chapter_from moves from 3 to 4, and the link note says where PowerPyx files it. Spoiler grade untouched."
+  },
+  {
+   "claim": "world-activities.contact-moses-watkins",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Follow-ups 2: shard 27 found Moses's surname on no page it read. Read PowerPyx's contacts guide (20 Nov): his entry is headed Moses Watkins, met automatically in the Chapter 2 mission Moses; the phone list at its foot prints only Moses. The surname has a page behind it, so the alias Moses Watkins on character:moses stays; the link note now records it."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

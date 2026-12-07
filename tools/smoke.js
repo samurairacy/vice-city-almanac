@@ -90,6 +90,46 @@ for (const rel of scriptOrder()) {
   } catch (err) {
     fail('script failed to load: ' + rel + ' — ' + (err && err.stack ? err.stack.split('\n').slice(0, 3).join(' | ') : err));
   }
+  if (/(^|\/)kb\.js$/.test(rel)) addFixture();
+}
+
+/* ---------- the held-with-an-action fixture (round thirteen) ----------
+ * One note added to the export before the store reads it, whatever the data
+ * holds: graded 2, so it is held from every reader short of the end, with a
+ * grade 0 action, so its action is shown (vis.split passes it in `shown`).
+ * Its key spells a grade 2 name of two words, and a run re-checks it with a
+ * status change, so the Changes page lists it. While it is held, no page may
+ * print its key, its text or the run's remark on it; its action may show.
+ * A view that takes `split.shown` and prints a note itself, rather than
+ * through ui.claimList, is caught here. */
+var FIX; // set by addFixture(), which runs while the scripts load, before this line
+function addFixture() {
+  const kb = win.VCA_KB;
+  const t = kb && kb.tables;
+  if (!t || !t.claim || !t.entity || !t.claim_check || !t.research_run || !t.research_run.rows.length) { fail('fixture: the export lacks the tables it needs'); return; }
+  const col = (tb) => Object.fromEntries(tb.cols.map((c, i) => [c, i]));
+  const E = col(t.entity), C = col(t.claim);
+  const words = (n) => n.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const who = t.entity.rows.find((r) => r[E.spoiler] === 2 && r[E.entity_type] === 'character' && !r[E.is_stub] && words(r[E.name]).length >= 2);
+  if (!who) { notes.push('fixture: no grade 2 character with a two-word name; not added'); return; }
+  const id = Math.max.apply(null, t.claim.rows.map((r) => r[C.claim_id])) + 1;
+  const run = t.research_run.rows[0];
+  const row = t.claim.rows[0].slice();
+  const set = (k, v) => { if (k in C) row[C[k]] = v; };
+  FIX = {
+    key: 'story-structure.smoke-fixture-' + words(who[E.name]).join('-'),
+    text: 'Smoke fixture note: this sentence must not print while the note is held.',
+    action: 'Smoke fixture action: nothing to do here.',
+    remark: 'Smoke fixture remark on the re-check.',
+    seenAction: 0, seenHeld: 0
+  };
+  set('claim_id', id); set('key', FIX.key); set('domain', 'story-structure'); set('text', FIX.text); set('detail', null);
+  set('status', 'confirmed'); set('spoiler', 2); set('chapter_from', null); set('chapter_to', null); set('dispute_id', null);
+  set('origin_run_id', run[0]); set('action', FIX.action); set('action_spoiler', 0);
+  set('spoils_until_chapter', null); set('spoils_until_mission_id', null);
+  t.claim.rows.push(row);
+  t.claim_check.rows.push([id, run[0], '2000-01-01', 'initial', 'reported', null, null]);
+  t.claim_check.rows.push([id, run[0], '2000-01-02', 'revised', 'confirmed', null, FIX.remark]);
 }
 
 const VCA = win.VCA;
@@ -218,12 +258,14 @@ function huntSetup(VCA) {
     return {
       h, multi: h.name.split(/\s+/).length >= 2, exact: [h.name, bare],
       re: new RegExp('(^|[^A-Za-z0-9])(' + alts.join('|') + ')(?![A-Za-z0-9])', 'gi'),
-      slug: w.length >= 2 ? new RegExp('(^|[^a-z0-9])' + w.map(reEsc).join('(?:[-_+ ]|%20)') + '(?![a-z0-9])') : null,
+      // One word counts for people and gangs (round thirteen), by the engine's list.
+      slug: (vis.slugCounts ? vis.slugCounts(w, e && e.type) : w.length >= 2) ? new RegExp('(^|[^a-z0-9])' + w.map(reEsc).join('(?:[-_+ ]|%20)') + '(?![a-z0-9])') : null,
       slugText: w.join('-'), own
     };
   });
   const protRe = prot.length ? new RegExp(prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|'), 'gi') : null;
-  const protSlugs = prot.map((p) => words(p).join('-'));
+  // The engine's list also holds the slugs of open entries whose names hold a held one.
+  const protSlugs = vis.protectedSlugs ? vis.protectedSlugs() : prot.map((p) => words(p).join('-'));
   return { hunters, protRe, protSlugs };
 }
 
@@ -348,6 +390,19 @@ for (const st of STATES) {
         }
         if (/<script/i.test(out.html)) fail('emits a script tag: ' + where);
         if (/\son[a-z]+\s*=/i.test(out.html.replace(/>[^<]*</g, '><'))) fail('emits an inline event handler: ' + where);
+        if (FIX && hunt) {
+          const fc = store.claim(FIX.key);
+          const v = fc ? vis.claim(fc) : { open: true };
+          if (!v.open) {
+            FIX.seenHeld++;
+            const own = Object.values(params).some((p) => p === FIX.key);
+            const lc = huntDecode(out.html);
+            if (!own && lc.indexOf(FIX.key) >= 0) fail('fixture [' + st.name + ']: a held note\'s key is printed at ' + where);
+            if (lc.indexOf(FIX.text) >= 0) fail('fixture [' + st.name + ']: a held note\'s text is printed at ' + where);
+            if (lc.indexOf(FIX.remark) >= 0) fail('fixture [' + st.name + ']: a run\'s remark on a held note is printed at ' + where);
+            if (v.action && lc.indexOf(FIX.action) >= 0 && /^\/changes/.test(route.pattern)) FIX.seenAction++;
+          }
+        }
         if (hunt) {
           huntPage(hunt, out.html, out.title, query.q, Object.values(params)).forEach((f) => {
             const id = f.kind + '|' + st.name + '|' + f.name + ' (' + f.key + ')';
@@ -362,6 +417,12 @@ for (const st of STATES) {
 }
 
 watching = false;
+
+if (FIX) {
+  if (!store.claim(FIX.key)) fail('fixture: the store did not take the fixture note');
+  else if (!FIX.seenAction) fail('fixture: the Changes page never showed the held note\'s action, so the held-with-an-action path was not tested');
+  notes.push('fixture: ' + FIX.key + ' held on ' + FIX.seenHeld + ' renders; its action shown on the Changes page ' + FIX.seenAction + ' time(s)');
+}
 
 /* ---------- every dispute's corrections page (round eleven) ----------
  * The route table renders one dispute. A held dispute's report page must not
@@ -405,6 +466,42 @@ watching = false;
     const shut = ch1.filter((e) => !vis.entity(e).open);
     if (ch1.length && shut.length === ch1.length) fail('limit 1 [' + name + ']: none of Chapter 1\'s ' + ch1.length + ' grade-1 names is open; the horizon should show them');
     notes.push('no-chapter reader [' + name + ']: limit 0 holds ' + graded.length + ' graded names from Chapter 1 on; limit 1 opens ' + (ch1.length - shut.length) + ' of ' + ch1.length + ' grade-1 Chapter 1 names' + (shut.length ? ' (held: ' + shut.slice(0, 4).map((e) => e.key).join(', ') + ')' : ''));
+  });
+})();
+
+/* ---------- one-word names in addresses (round thirteen) ----------
+ * A person's or a gang's one-word name ("Yago", "Randy") counts in a key or a
+ * URL. A source whose address spells one held from the reader shows its
+ * publisher and tier with no link at all; a finished reader loses none; a
+ * word on the allow-list ("gates") never counts. */
+(function oneWordAddresses() {
+  if (!vis.slugCounts) { fail('one-word names: vis.slugCounts is missing'); return; }
+  const words = (n) => n.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  if (vis.slugCounts(['gates'], 'character')) fail('one-word names: an allow-listed word ("gates") counts as a name');
+  if (vis.slugCounts(['moses'], 'mission')) fail('one-word names: a one-word mission name counts; only people and gangs should');
+  const READERS = [['no position set', () => { profile.reset(); }], ['not started, ceiling 0', () => { profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 }); }], ['finished', () => { profile.reset(); profile.placeAt({ stage: 'finished' }); }]];
+  READERS.forEach(([name, setup]) => {
+    setup();
+    const one = vis.heldNames().filter((h) => { const e = store.entity(h.key); const w = words(h.name.replace(/^(the|a|an)\s+/i, '')); return e && w.length === 1 && vis.slugCounts(w, e.type); });
+    if (name === 'finished') {
+      const lost = store.sources().filter((src) => vis.source(src).address);
+      if (lost.length) fail('one-word names [finished]: ' + lost.length + ' source(s) lose their link: ' + lost.slice(0, 3).map((x) => x.key).join(', '));
+      return;
+    }
+    if (!one.length) { notes.push('one-word names [' + name + ']: no one-word person or gang name is held'); return; }
+    const w0 = words(one[0].name)[0];
+    if (!vis.spellsHeld('x-' + w0 + '-y')) fail('one-word names [' + name + ']: "' + w0 + '" is held but an address spelling it is not');
+    let rows = 0;
+    store.sources().forEach((src) => {
+      const hay = '-' + (src.key + '-' + (src.url || '')).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-';
+      if (!one.some((h) => hay.indexOf('-' + words(h.name)[0] + '-') >= 0)) return;
+      if (!vis.spellsHeld(src.key) && !vis.spellsHeld(src.url)) return; // inside an open name
+      rows++;
+      const html = VCA.ui.sourceRow(src);
+      if (/<a\s/i.test(html)) fail('one-word names [' + name + ']: source ' + src.key + ' spells a held name and its row still links');
+      if (!/Address held back/.test(html)) fail('one-word names [' + name + ']: source ' + src.key + ' row does not say its address is held back');
+    });
+    notes.push('one-word names [' + name + ']: ' + one.length + ' held, ' + rows + ' source row(s) shown without a link');
   });
 })();
 

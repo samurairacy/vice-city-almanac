@@ -106,6 +106,13 @@
         "stance": "supports",
         "access": "read",
         "note": "Relays YouTuber Neutral_State's count and 20-building spot check."
+      },
+      {
+        "url": "https://www.thegamer.com/gta-6-fan-counts-how-many-buildings-have-interiors/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Same totals, 1,563 of 5,588 (27.9%), highlighted by a Reddit user; no figures by building type."
       }
     ],
     "first_seen": "2026-11-26",
@@ -472,7 +479,7 @@
   {
     "id": "world-activities.fog-does-not-lock-areas",
     "text": "Map fog only marks places you have not visited; it does not stop you travelling there.",
-    "detail": "Some individual places do have their own story gates (for example the Jack of Hearts upstairs, or Delights Cabaret in Chapter 2), but no whole region is locked by fog.",
+    "detail": "GAMES.GG says the map has no set order of regions to unlock, and that where entry is restricted, the condition belongs to a particular place rather than to the fog over it.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -524,7 +531,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -586,8 +593,8 @@
   },
   {
     "id": "world-activities.unfog-by-crop-duster",
-    "text": "The fastest way to clear the fog is a crop-duster biplane from an airstrip: jets draw fighter jets and burn fuel, crop dusters do neither.",
-    "detail": "Press D-pad Down in the plane to show the fuel gauge; when it turns yellow, land and take another plane, because running dry means a crash. Clear one region at a time and save manually often. PowerPyx estimates two to three hours of flying for the whole map.",
+    "text": "Planes clear fog fastest, and PowerPyx's pick is the double-decker crop duster from an airstrip: jets bring fighter jets after you and run dry sooner, while a crop duster draws no fighters and has fuel to spare.",
+    "detail": "Press D-pad Down in the plane to show the fuel gauge above the minimap (if the UI settings show it); once it turns yellow, land at an airstrip and take a fresh plane, because an empty tank means a crash. Planes respawn at the airstrips. PowerPyx clears one region per plane and advises saving by hand often, as the game autosaves rarely.\nPush Square points to an early airstrip with a plane east of Cottonmouth Lake, south of Hamlet, and warns that fuel drains quickly. GAMES.GG says stealing a military jet brings five stars and hostile jets.",
     "kind": "strategy",
     "status": "reported",
     "spoiler": 0,
@@ -642,7 +649,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -703,7 +710,7 @@
   },
   {
     "id": "world-activities.map-legend-mission-bubbles",
-    "text": "Main missions show as pink bubbles with black letters, optional missions as black bubbles with pink letters, and purple icons mark smaller side tasks.",
+    "text": "On the map a pink bubble with a black letter is a main mission and the reverse, a black bubble with a pink letter, an optional one; purple markers stand for minor side activities.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
@@ -757,7 +764,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -905,8 +912,8 @@
   },
   {
     "id": "world-activities.map-index-filters",
-    "text": "The map index sorts every icon into category filters (story, activities, vehicles, food and drink, exploration) and shows a discovered counter for each.",
-    "detail": "Examples: Activities (dumbbell icon) > Fitness > Gyms or > Clubs; Vehicles > Train Stations or Transport; Exploration (magnifying glass) > Stunt Jumps, Basketball Hoops, Underwater Discoveries or Meditate Around Leonida. Many services are only marked once the fog over them is cleared.",
+    "text": "The map index lets you filter its icons by category and then sub-category; the guides name Activities, Vehicles, Food & Drink and Exploration among the categories.",
+    "detail": "PowerPyx: on the map, press Down and Right to pick a category and then a sub-category. Paths its guides give: Activities (dumbbell icon) > Racing; Food & Drink (cutlery icon) > Bars, which lists every bar with a found counter in the bottom left; Exploration (magnifying glass) > Stunt Spots > Stunt Jumps, or > Meditate Around Leonida.\nPush Square: press Right for the story missions on offer, the required ones first; mod shops sit under Vehicles > Mod Shops.\nNo page read says every category keeps a counter.",
     "kind": "mechanic",
     "status": "confirmed",
     "spoiler": 0,
@@ -926,12 +933,9 @@
       "discovered counter",
       "map legend",
       "map key",
-      "how to find gyms on the map",
       "hide icons on map",
       "find services on map",
-      "map categories",
-      "why is a shop not on the map",
-      "find train stations on map"
+      "map categories"
     ],
     "entities": [
       "term:map-index"
@@ -966,10 +970,24 @@
         "stance": "supports",
         "access": "relay",
         "note": "Lead from the first research summary: map index lists activities."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Filter path Map > Exploration > Stunt Spots > Stunt Jumps."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Filter path Map > Exploration > Meditate Around Leonida."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1262,7 +1280,7 @@
         "url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
         "stance": "supports",
         "access": "read",
-        "note": "Gives in-game map counts for every service type."
+        "note": "Lists a map-icon count for each service type."
       },
       {
         "url": "https://www.powerpyx.com/gta-6-all-bar-locations/",
@@ -1272,7 +1290,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -1332,7 +1350,7 @@
   },
   {
     "id": "world-activities.jack-of-hearts-upstairs-chapter-3",
-    "text": "The upstairs recording booth at the Jack of Hearts only opens during a Chapter 3 mission.",
+    "text": "The recording booth upstairs at the Jack of Hearts stays shut to you until Chapter 3: VGC says you must reach that chapter, and GTABase ties it to a mission there.",
     "detail": null,
     "kind": "fact",
     "status": "confirmed",
@@ -1379,7 +1397,7 @@
       }
     ],
     "first_seen": "2026-11-26",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -1622,10 +1640,10 @@
   },
   {
     "id": "world-activities.phone-open-d-pad-up",
-    "text": "Tap D-pad Up to open the phone; hold D-pad Up to jump straight into the WAiNK scanner.",
+    "text": "A quick press of Up on the D-pad brings out the phone; holding Up instead opens the WAiNK scanner directly, which PowerPyx calls faster than going through the phone.",
     "detail": null,
     "kind": "hidden-feature",
-    "status": "confirmed",
+    "status": "reported",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -1680,7 +1698,7 @@
       }
     ],
     "first_seen": "2026-10-09",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 3
@@ -2372,7 +2390,7 @@
         "url": "https://www.powerpyx.com/gta-6-tips-tricks/",
         "stance": "supports",
         "access": "read",
-        "note": "Base fee $100, longer trips cost more."
+        "note": "A $100 fast-travel fee, more for longer trips; RydeMe from Chapter 2."
       }
     ],
     "first_seen": "2026-10-09",
@@ -2383,7 +2401,7 @@
   },
   {
     "id": "world-activities.rydeme-undiscovered-regions",
-    "text": "RydeMe can take you anywhere, including regions still under fog, which makes it a cheap way to open up the map early.",
+    "text": "From Chapter 2, RydeMe can also drive you to regions you have not discovered yet, though the fare grows with the distance.",
     "detail": null,
     "kind": "tip",
     "status": "reported",
@@ -2401,11 +2419,8 @@
       "fog"
     ],
     "asks": [
-      "reveal map cheaply",
       "take a ride to unexplored areas",
       "fast travel to fogged areas",
-      "cheap way to uncover map",
-      "remove map fog",
       "explore whole map early",
       "taxi to undiscovered places",
       "how to unlock map regions"
@@ -2423,7 +2438,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2582,8 +2597,8 @@
   },
   {
     "id": "world-activities.scooter-bros-delivery",
-    "text": "Scooter Bros delivers one of your stored, registered vehicles to you for a fee based on distance and the car's condition.",
-    "detail": "GTA BOOM reports a $12,500 Premium tier giving three free deliveries per in-game day; not confirmed elsewhere.",
+    "text": "Scooter Bros brings one of your registered personal vehicles to you, for a fee that depends on the delivery distance and the vehicle's condition.",
+    "detail": "GAMES.GG adds that whatever is in its trunk comes with it. GTA BOOM, a page dated before the game's release, gives a standard delivery from $100 plus distance and a one-time $12,500 Premium upgrade with three free service credits per in-game day; no other page read gives prices.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 1,
@@ -2633,7 +2648,7 @@
       }
     ],
     "first_seen": "2026-10-09",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -2813,8 +2828,8 @@
   },
   {
     "id": "world-activities.radio-22-stations",
-    "text": "The radio has 22 stations: 20 music stations, Flash FM and V-Rock among them, plus two talk stations, The Wipe and WKTT.",
-    "detail": null,
+    "text": "The radio has 22 stations: 20 music stations from Flash FM to V-Rock plus two talk stations, The Wipe and WKTT.",
+    "detail": "The 20 music stations, as each station's own note names them: AfroBank FM, Back Country Radio, CircoLoco Records Radio, Cocoteo FM, Dirty South Classics, Emotion 98.3, Flash FM, Gloriana Blues Radio, Honey FM, Kaleidoscope FM, Leonida Jazz Radio, Radio La Ola, Radio On-U, Stockyard FM, Symphony FM, The Chamber 106.6, V-Rock, VCRR, Vice City FM and Worldwide FM.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -2839,14 +2854,34 @@
       "number of radio channels like vice city",
       "songs on the radio",
       "is flash fm back",
-      "in game radio lineup"
+      "in game radio lineup",
+      "all radio stations",
+      "every radio station in gta 6",
+      "complete radio list"
     ],
     "entities": [
       "media:flash-fm",
       "media:v-rock",
       "media:vice-city-fm",
       "media:the-wipe",
-      "media:wktt"
+      "media:wktt",
+      "media:afrobank-fm",
+      "media:back-country-radio",
+      "media:circoloco-records-radio",
+      "media:cocoteo-fm",
+      "media:dirty-south-classics",
+      "media:emotion-98-3",
+      "media:gloriana-blues-radio",
+      "media:honey-fm",
+      "media:kaleidoscope-fm",
+      "media:leonida-jazz-radio",
+      "media:radio-la-ola",
+      "media:radio-on-u",
+      "media:stockyard-fm",
+      "media:symphony-fm",
+      "media:the-chamber-106-6",
+      "media:vcrr",
+      "media:worldwide-fm"
     ],
     "sources": [
       {
@@ -2865,6 +2900,96 @@
     "first_seen": "2026-11-19",
     "last_checked": "2026-12-07",
     "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-afrobank-fm"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-back-country-radio"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-circoloco-records-radio"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-cocoteo-fm"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-dirty-south-classics"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-emotion-98-3"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-flash-fm"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-gloriana-blues-radio"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-honey-fm"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-kaleidoscope-fm"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-leonida-jazz-radio"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-la-ola"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-on-u"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-stockyard-fm"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-symphony-fm"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-the-chamber-106-6"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-v-rock"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-vcrr"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-vice-city-fm"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-worldwide-fm"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.radio-talk-hosts"
+      },
+      {
+        "type": "depends-on",
+        "claim": "community.weird-al-radio-host"
+      }
+    ],
     "dispute": null,
     "impact": 1
   },
@@ -2982,7 +3107,7 @@
   {
     "id": "world-activities.the-vault-radio-unlock",
     "text": "Scanning one poster with WAiNK just inside The Vault nightclub, a block west of NINE1NINE, unlocks The Vault radio station.",
-    "detail": "It is a house and electronic station hosted by DJ Pretzel. Sources differ on exactly where the poster hangs (stair landing, back wall, by the ticket counter) and whether it is red or pink.",
+    "detail": "VGC calls it club and dance music. DJ Pretzel as host is on neither page read on 7 Dec; GTABase, the third source, was not requested. PowerPyx puts the red poster just inside the entrance; VGC sends you up the first flight of stairs, where it is one of two posters. Other placings recorded earlier (back wall, ticket counter) and a pink colour are on neither page read.",
     "kind": "hidden-feature",
     "status": "confirmed",
     "spoiler": 0,
@@ -3032,11 +3157,11 @@
         "url": "https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "Red poster just inside the club's entrance; then heard under Radio > The Vault."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -3096,7 +3221,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "The four posters, one in an upstairs booth at the Jack of Hearts; plays under On Demand; both playlists count for 100%."
       }
     ],
     "first_seen": "2026-11-18",
@@ -3375,7 +3500,7 @@
         "url": "https://www.dexerto.com/wikis/gta-6/fishing-locations/",
         "stance": "mentions",
         "access": "read",
-        "note": "Map filter lists fish species; no total stated."
+        "note": "Pins 36 hotspots on a map; gives no species total."
       },
       {
         "url": "https://www.u7buy.com/blog/gta-6-fishing-guide/",
@@ -3627,6 +3752,12 @@
         "stance": "supports",
         "access": "read",
         "note": "Selling opens in Chapter 2 after Veteran Hunted; Jason only."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Entry headed Bret Vogel; met in an optional Chapter 2 mission, as Jason only."
       }
     ],
     "first_seen": "2026-11-20",
@@ -4230,6 +4361,12 @@
         "stance": "mentions",
         "access": "relay",
         "note": "The first research summary mentions feeding Dolores, Jason's snake."
+      },
+      {
+        "url": "https://kotaku.com/pet-dog-gta-6-throw-poop-2000729352",
+        "stance": "mentions",
+        "access": "read",
+        "note": "Pre-release: reads a trailer scene as hinting that the pair keep or live with a dog."
       }
     ],
     "first_seen": "2026-12-05",
@@ -4729,9 +4866,12 @@
     "id": "world-activities.pool-key-lento-absent",
     "text": "If the Rusty Anchor's pool player is not there, come back later or reload. Delights Cabaret closes for a while once Chapter 2 ends, so a player not beaten there by then waits until it reopens.",
     "detail": null,
+    "action": "If the Rusty Anchor's pool player is missing, come back later or reload. Beat the Delights Cabaret player before Chapter 2 ends.",
+    "action_spoiler": 1,
     "kind": "tip",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 2,
+    "spoils_until": 3,
     "chapter_from": 1,
     "chapter_to": null,
     "platform": null,
@@ -5508,7 +5648,7 @@
   {
     "id": "world-activities.stunt-jump-challenge-optional",
     "text": "Simply performing a stunt jump completes it; the small challenge shown when you hover its icon is optional.",
-    "detail": "A jump counts once you land it: its map icon turns from purple to white. If it stays purple, FinalBoss suggests another try with a cleaner approach or a different vehicle. dtgre says the 30 November update addressed jumps that failed to register, though players still report tracking problems and Rockstar has not said whether earlier jumps get credit. Press R3 on Stunt Jumps under Progress > Activities > Stunts to see the counts by region and find the missing ones.",
+    "detail": "A jump counts once you land it: its map icon turns from purple to white. If it stays purple, FinalBoss suggests another try with a cleaner approach or a different vehicle. dtgre says the 30 November update was meant to fix jumps that failed to register; some players still see tracking faults, mostly on the optional challenges, and Rockstar has not said whether earlier jumps get credit. Press R3 on Stunt Jumps under Progress > Activities > Stunts to see the counts by region and find the missing ones.",
     "kind": "tip",
     "status": "reported",
     "spoiler": 0,
@@ -5556,7 +5696,7 @@
         "url": "https://www.dtgre.com/2026/12/gta-6-stunt-jumps-not-counting-missing-reward-fix.html",
         "stance": "mentions",
         "access": "read",
-        "note": "Fan site: retry only unfinished jumps, find them by regional counts; the 30 Nov update addressed registration, problems still reported."
+        "note": "Fan site: the 30 Nov update aimed to fix unregistered jumps; leftover tracking faults are mostly on the optional challenges; regional counts find missing jumps."
       }
     ],
     "first_seen": "2026-11-20",
@@ -5861,7 +6001,7 @@
         "url": "https://www.keengamer.com/articles/guides/gta-6-all-shooting-range-locations-and-gold-medals/",
         "stance": "mentions",
         "access": "read",
-        "note": "Says each gold raises maximum Focus for good."
+        "note": "Every gold at one range earns a lasting rise in maximum Focus; nothing on repeats."
       },
       {
         "url": "https://insider-gaming.com/gold-medals-gta-6-shooting-challenges/",
@@ -6529,7 +6669,7 @@
   {
     "id": "world-activities.ufo-trophy-capri-ghost",
     "text": "The Truth Is Out There trophy is earned at a Capri 'ghost encounter' random event by beating up the car.",
-    "detail": "Conflicts with PowerPyx's UFO description; GTABase's own side mission list matches PowerPyx, so this entry may be a mislabel.",
+    "detail": "PowerPyx's trophy guide ties the trophy instead to a late-night UFO encounter in Kelly County (the other note in this dispute). The Almanac's reading: GTABase's random-event entry may carry the wrong trophy.",
     "kind": "easter-egg",
     "status": "disputed",
     "spoiler": 1,
@@ -6567,10 +6707,16 @@
         "stance": "supports",
         "access": "read",
         "note": "Entry 208 links this trophy to the Capri ghost encounter."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Gives the trophy for a UFO encounter after 2 AM in Kelly County; no ghost car."
       }
     ],
     "first_seen": "2026-12-05",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "version": null,
     "dispute": "dispute.truth-is-out-there-trigger",
     "impact": 1
@@ -9347,18 +9493,22 @@
       "can i buy a safehouse",
       "how many safehouses are there",
       "can i go back to an old safehouse",
-      "safehouse after beating the game",
-      "old home locked after the ending",
       "number of houses",
       "where do i live in each chapter",
       "move to new home",
       "safehouse garage slots",
       "can i choose where to live",
       "real estate safehouse",
-      "do i lose my old house"
+      "list of all safehouses",
+      "every safehouse location",
+      "all places you can live"
     ],
     "entities": [
-      "location:jasons-house"
+      "location:jasons-house",
+      "location:starlet-motel",
+      "location:bayside-apartment",
+      "location:y-hotel-suite",
+      "location:pegassi-towers-residence"
     ],
     "sources": [
       {
@@ -9383,6 +9533,28 @@
     "first_seen": "2026-11-24",
     "last_checked": "2026-12-07",
     "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "economy.ch1-transition-safehouse"
+      },
+      {
+        "type": "depends-on",
+        "claim": "story-structure.checking-out-unlocks"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.bayside-apartment-where"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.y-hotel-room-701"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.pegassi-towers-chapter-5"
+      }
+    ],
     "dispute": null,
     "impact": 2
   },
@@ -9733,7 +9905,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-contacts/",
         "stance": "supports",
         "access": "read",
-        "note": "Progress entry, mission and offer."
+        "note": "Met automatically in Chapter 1; an optional drug-recovery job; buys stolen goods during Chapter 1 and leaves the game after it. No trailer in the entry."
       },
       {
         "url": "https://www.theclick.gg/?p=120925",
@@ -9856,7 +10028,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-contacts/",
         "stance": "supports",
         "access": "read",
-        "note": "Progress entry, mission and offer."
+        "note": "Entry headed Bret Vogel: an optional Chapter 2 mission, Jason only; his 15 hunting decks count for the 100% checklist."
       },
       {
         "url": "https://www.theclick.gg/?p=120925",
@@ -9975,7 +10147,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-contacts/",
         "stance": "supports",
         "access": "read",
-        "note": "Progress entry, mission and offer."
+        "note": "Entry headed Moses Watkins: met automatically in the Chapter 2 mission Moses; buys stolen cars at his Port Gellhorn shop and gives the Steal Vehicles for Moses questline."
       },
       {
         "url": "https://www.theclick.gg/?p=120925",
@@ -10097,7 +10269,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-contacts/",
         "stance": "supports",
         "access": "read",
-        "note": "Progress entry, mission and offer."
+        "note": "Met automatically in Chapter 3 as Lucia; the Wish List follows; named for the Supply & Demand trophy. No garage in the entry."
       },
       {
         "url": "https://www.theclick.gg/?p=120925",
@@ -10217,7 +10389,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-contacts/",
         "stance": "supports",
         "access": "read",
-        "note": "Progress entry, mission and offer."
+        "note": "Met automatically in Chapter 3 through Boobie; a Vice City fence for stolen goods; robbery jobs at jewelry stores, ATMs, Payday Loans and security vans. Names no goods he pays more for."
       },
       {
         "url": "https://www.theclick.gg/?p=120925",
@@ -10241,7 +10413,7 @@
   {
     "id": "world-activities.wardrobe-outfit-slots-10",
     "text": "A safehouse wardrobe saves up to 10 custom outfits, according to Red Bull and GamerTweak.",
-    "detail": "Neither page says whether the ten are per character; another guide says each lead has a wardrobe of their own. Snippets of GTABase and Game8 (not read) also give 10, one adding a slot for the outfit you are wearing. A vehicle trunk holds five more.",
+    "detail": "Neither page says whether the ten slots are per character, though Red Bull says Jason and Lucia each have a wardrobe of their own. Snippets of GTABase and Game8 (not read) also give 10, one adding a slot for the outfit you are wearing. Both pages say up to five outfits can also be carried in your personal vehicle's trunk.",
     "kind": "fact",
     "status": "disputed",
     "spoiler": 0,
@@ -13172,7 +13344,7 @@
   },
   {
     "id": "world-activities.souvenir-swimwear-stores",
-    "text": "Souvenir and swimwear shops (24) are mostly in Key Lento, Downtown and Vice Beach; for swimwear and swimsuits, KeenGamer points to De'luge Swimwear in Ocean Beach.",
+    "text": "There are 24 souvenir and swimwear shops; KeenGamer's table puts most of them in Downtown, Key Lento and Vice Beach and sends you to De'luge Swimwear in Ocean Beach for swimsuits.",
     "detail": "Key Lento: Leroy's, The Wonder Whale, Billie's Key Lento Gift Shop, Key Lento Kahuna\nCapri: Lost Mines Souvenirs\nBalsero: Souvenir Shop, Dollar Domain\nLittle Cuba: Little Cuba Souvenir Store\nDowntown: Telegraphe, Sea Swell Gifts, Starboard Souvenirs, Vice Style, Sunshine Sally's, Dock Ring Souvenirs, Coquina Box, Knick Knack Paddle Shack, Island Gifts, Washed Ashore Souvenirs\nOcean Beach: Coastal Souvenirs, De'luge Swimwear\nVice Beach: Larry's Lagoon, Waves, Gifts A GoGo, Beach Please",
     "kind": "fact",
     "status": "confirmed",
@@ -20236,7 +20408,7 @@
   {
     "id": "world-activities.day-length-144-minutes",
     "text": "A full in-game day lasts 2 hours 24 minutes of real time: the clock gains a minute about every 6 real seconds, so an in-game hour takes 6 minutes.",
-    "detail": "About three times as long as a day in GTA V. The time shows in the top left of the phone.",
+    "detail": "PowerPyx calls the days much longer than in earlier GTA games but gives no ratio. The clock is in the top left corner of the phone screen.",
     "action": null,
     "action_spoiler": null,
     "kind": "mechanic",
@@ -22994,7 +23166,7 @@
   {
     "id": "world-activities.candy-cane-lure-where",
     "text": "The candy fish bites only on the candy cane lure, free in a tackle box on the workbench of the detached white garage at the Anti Sugar Residence, south-west of Ambrosia; go in by the side door near the bins.",
-    "detail": "U7BUY fishes the candy fish in Lake Leonida, north-east of Ambrosia; Dexerto's map pins its hotspot in Mariana County.",
+    "detail": "U7BUY sends you by boat to Lake Leonida, north-east of Ambrosia, to fish for it; a relayed comment names the same lake without saying it was tried.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -23055,7 +23227,7 @@
   },
   {
     "id": "world-activities.fishing-rod-at-jasons-dock",
-    "text": "You do not have to buy a rod: a free fishing rod lies on the dock behind Jason's house in Key Lento. Pick it up and it sits in the Equipment tab of the weapon wheel; no licence is needed.",
+    "text": "No rod needs buying: one is free for the taking on the dock behind Jason's Key Lento house, after which you equip it from the weapon wheel's Equipment section. Fishing needs no licence.",
     "detail": null,
     "kind": "tip",
     "status": "anecdotal",
@@ -23212,7 +23384,7 @@
   {
     "id": "world-activities.cal-fishing-dares-later",
     "text": "After the parrotfish, Cal dares Jason to land an Atlantic spadefish over 6 lb in the Leonida Straits south of Key Lento (medium saltwater lure), then a channel catfish, best at Buckskin Swamp.",
-    "detail": "Only the first dare gives the trophy. Another report puts a cobia over 21 lb 1 oz as Cal's last dare, which wins a garage.\nRelayed players agree on the 6 lb spadefish and on the cobia coming last; one puts the catfish at about 2.1 lb.",
+    "detail": "U7BUY credits the Baited My Tackle trophy to the first dare, the parrotfish, and its table puts the spadefish area south of Mariana County instead. KeenGamer's garage guide says the final dare asks for a cobia over 21 lb 1 oz and wins a garage in Key Lento.\nRelayed players report the 6 lb spadefish; one puts the catfish at about 2.1 lb, and one names the cobia as the last fish.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -23284,6 +23456,13 @@
         "stance": "mentions",
         "access": "relay",
         "note": "A player names the cobia as the last of Cal's fish."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Cal's final challenge is a cobia over 21 lb 1 oz; the reward includes the Key Lento garage."
       }
     ],
     "first_seen": "2026-11-22",
@@ -24133,6 +24312,20 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that found no thread on this."
+      },
+      {
+        "url": "https://www.thegamer.com/gta-6-how-to-enter-building-interiors/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No list by area or town."
+      },
+      {
+        "url": "https://www.thegamer.com/gta-6-fan-counts-how-many-buildings-have-interiors/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The fan count; no breakdown by area."
       }
     ],
     "first_seen": "2026-11-26",
@@ -25779,7 +25972,7 @@
   },
   {
     "id": "world-activities.shops-while-wanted",
-    "text": "Shops stay usable while police know your look: a new haircut or tattoo can even clear part of your Heat. No guide read says a store, barber, tattoo studio or gun store turns you away or calls police because you are wanted.",
+    "text": "Gfinity says a new look from a salon or tattoo parlour can clear half your Heat, which implies those shops serve you while police know your look. No guide read says a store, barber, tattoo studio or gun store turns a wanted player away.",
     "detail": "Read on 7 Dec: Gfinity's customization, store and wanted guides, Red Bull, VGC's and GAMES.GG's clothes guides, GAMES.GG's store robbery and Pay 'n' Spray guides, PowerPyx's Pay 'n' Spray list, KeenGamer's masks guide, KeenGamer's and Insider Gaming's weapons guides. Search summaries (MMOGah, MetaForge; both refused us) say a Pay 'n' Spray cannot be entered while police see you or inside the search area; not read. Asked of the relay.",
     "action": null,
     "kind": "open-question",
@@ -26310,7 +26503,7 @@
     "impact": 1
   },
   {
-    "id": "world-activities.bret-next-hunt",
+    "id": "world-activities.next-target-deck-text",
     "text": "Bret's hunts are Jason's alone: after Veteran Hunted, Bret texts Jason with new Target Decks and marks them on the map. If none comes for a while, one guide says saving as Jason alone and reloading usually helps.",
     "detail": "GIGA also says heavy rain can stop animals appearing; sleep to change the weather. The 15 decks count toward 100%. No guide read says the decks come strictly one at a time, or where the next one is listed.",
     "action": "Deliver the current deck as Jason, then wait for the text; if it never comes, save with Jason on his own and reload.",
@@ -28517,6 +28710,665 @@
       }
     ],
     "first_seen": "2026-12-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.easter-eggs-roundup",
+    "text": "Easter eggs: Dexerto's index lists 35 and The Loadout 23 secrets. The Almanac has entries on 20 easter eggs and 6 world encounters, linked here with the notes on each.",
+    "detail": "Dexerto also lists world encounters by kind on a separate page; see the notes on its animal and supernatural lists.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "completionist"
+    ],
+    "tags": [
+      "easter-egg"
+    ],
+    "asks": [
+      "list of easter eggs",
+      "all easter eggs",
+      "every secret on the map",
+      "how many easter eggs are there",
+      "complete easter egg list",
+      "hidden secrets checklist",
+      "weird things to find in leonida",
+      "creepy encounters list",
+      "all mysteries in gta 6",
+      "full list of secrets",
+      "references to other games and films"
+    ],
+    "entities": [
+      "activity:ambrosia-rooftop-ufo-house",
+      "activity:belville-conspiracy-garage",
+      "activity:bluegrass-pineapple-bus-stop",
+      "activity:bluegrass-tower-egg-nest",
+      "activity:bobcat-key-sea-skeleton",
+      "activity:crosstown-marbelle-hotel-fog",
+      "activity:decor-district-doll-warehouse",
+      "activity:decor-district-painted-tunnel",
+      "activity:gambit-bay-jet-ski-dog",
+      "activity:gloriana-key-kraken-wreck",
+      "activity:gullet-marsh-outpost-crab",
+      "activity:millport-turtles-and-rat",
+      "activity:ocean-beach-elevator-clown",
+      "activity:paper-mill-floating-box",
+      "activity:skunk-ape",
+      "activity:st-lucia-lighthouse-ghost-ship",
+      "activity:tallaloko-container-mushroom",
+      "activity:tommy-vercetti-easter-egg",
+      "activity:ufo-alien-questline",
+      "activity:washington-island-dexter-flat",
+      "activity:belville-cane-field-voice",
+      "activity:cottonmouth-swamp-witch",
+      "activity:key-lento-deck-watcher",
+      "activity:key-lento-isle-merman",
+      "activity:night-road-haunted-car",
+      "activity:wyman-motel-encounter"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Index of 35 easter eggs as of 2 Dec."
+      },
+      {
+        "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "23 secrets."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "related": [
+      {
+        "type": "depends-on",
+        "claim": "completion.easter-egg-index-35"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.final-mission-easter-eggs-open"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.encounters-animal"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.encounters-supernatural"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.ufo-house"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.conspiracy-board-garage"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.pineapple-bus-stop"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.egg-nest-tower"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.sea-monster-skeleton"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.marbelle-hotel-fog"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.robot-doll-warehouse"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.painted-tunnel"
+      },
+      {
+        "type": "depends-on",
+        "claim": "completion.easter-egg-lucky-dog"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.drivable-submarine-open"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.elevator-clown"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.mario-box-caps"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.skunk-ape-kirk"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.lighthouse-keeper-ghosts"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.mushroom-maze"
+      },
+      {
+        "type": "depends-on",
+        "claim": "community.tommy-vercetti-reward"
+      },
+      {
+        "type": "depends-on",
+        "claim": "completion.ufo-door-code-varies"
+      },
+      {
+        "type": "depends-on",
+        "claim": "community.dexter-apartment"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.cane-field-voice"
+      },
+      {
+        "type": "depends-on",
+        "claim": "community.swamp-witch-second-meeting"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.immortal-man"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.merman"
+      },
+      {
+        "type": "depends-on",
+        "claim": "community.haunted-car-stages"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.outpost-giant-crab"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.jet-ski-dog"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.kraken-wreck-where"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.turtles-and-rat"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.mario-box-where"
+      },
+      {
+        "type": "depends-on",
+        "claim": "completion.easter-egg-bigfoot"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.ghost-ship-steps"
+      },
+      {
+        "type": "depends-on",
+        "claim": "completion.easter-egg-tommy-vercetti"
+      },
+      {
+        "type": "depends-on",
+        "claim": "completion.ufo-trigger"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.dexter-flat-and-kit"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.swamp-witch-encounter"
+      },
+      {
+        "type": "depends-on",
+        "claim": "world-activities.haunted-car"
+      }
+    ],
+    "impact": 2
+  },
+  {
+    "id": "world-activities.keys-island-reach-open",
+    "text": "No guide read on 7 Dec names an island in the Keys that cannot be reached, or one that is only scenery. The GTA 6 Wiki says the Keys are reached by the Keys Causeway; one guide suggests a boat for reaching the middle Permit Keys island.",
+    "detail": "The GTA 6 Wiki's Leonida Keys page (last edited 19 November) lists nine keys but gives no way in, and no restriction, for any one of them, and warns that it may be incomplete. Timesaver's region guide, written before release, names no single key.",
+    "action": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "keys",
+      "islands",
+      "open-question"
+    ],
+    "asks": [
+      "island you can't reach",
+      "can i land on that island",
+      "is that island out of bounds",
+      "island off key lento",
+      "how to get to the small islands",
+      "boat to the islands in the keys",
+      "islands with nothing on them",
+      "fake island in the distance",
+      "can you swim to the keys islands",
+      "which keys can you visit"
+    ],
+    "entities": [
+      "region:leonida-keys",
+      "region:permit-keys"
+    ],
+    "sources": [
+      {
+        "url": "https://gta.wiki/w/Leonida_Keys",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The Keys reached by the Keys Causeway; nine keys listed, no way in or restriction given for any."
+      },
+      {
+        "url": "https://www.magicgameworld.com/gta-6-permit-keys-waink-guide-find-the-fingerpost-and-beach-party-site/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A boat is suggested for reaching the middle Permit Keys island."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-leonida-keys-confirmed-region-guide",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Written before release; names no single key."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.permit-keys-beach-party",
+    "text": "Push Square places a beach party in the Permit Keys: people partying by wooden huts on the central island's beach. It is a WAiNK curiosity; you scan the hut with the orange Fizzazz sign.",
+    "detail": "Magic Game World puts it around the eastern beach of the middle Permit Keys island, between Southwind and Key Lento, it suggests a boat, and calls what you scan a wooden platform. Neither page says whether the party is there at every hour.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "beach",
+      "party",
+      "waink"
+    ],
+    "asks": [
+      "beach party location",
+      "party on the beach",
+      "where do people party on the beach",
+      "permit keys party",
+      "fizzazz hut",
+      "beach party waink scan",
+      "huts on the beach keys",
+      "party island",
+      "beach party site",
+      "is there a beach party"
+    ],
+    "entities": [
+      "region:permit-keys",
+      "collectible-set:waink-curiosities",
+      "activity:waink-scanning"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-waink-curiosities-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Beach Party Site, central Permit Keys island: partygoers, wooden huts, the Fizzazz hut to scan."
+      },
+      {
+        "url": "https://www.magicgameworld.com/gta-6-permit-keys-waink-guide-find-the-fingerpost-and-beach-party-site/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Beach Party Site on the middle Permit Keys island's eastern beach; a boat suggested."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.calique-rooftop-pool-party",
+    "text": "Game Rant says there is a rooftop pool party at the Calique building in Ocean Beach, where most guests are unclothed: take the lift to the rooftop pool level. It has no map icon until you find it yourself.",
+    "detail": "Game Rant gives no time of day or chapter for it, and mentions a poolside bar.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "party",
+      "secret"
+    ],
+    "asks": [
+      "rooftop pool party",
+      "nude pool party",
+      "naked party location",
+      "calique building party",
+      "pool party on a roof",
+      "hotel party ocean beach",
+      "where is the nudist party",
+      "secret party in vice city"
+    ],
+    "entities": [
+      "region:ocean-beach"
+    ],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta-6-nudist-rooftop-pool-party-location/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The Calique building, Ocean Beach; lift to the rooftop pool; no map icon until found."
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.spring-break-open",
+    "text": "No guide read on 7 Dec mentions a spring break event. The parties these guides do describe are a beach party in the Permit Keys and a rooftop pool party at the Calique building in Ocean Beach.",
+    "detail": "Neither the beach-party pages nor Game Rant's gives a time of day or a date for the parties.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "party",
+      "beach",
+      "open-question"
+    ],
+    "asks": [
+      "spring break",
+      "spring break event",
+      "is spring break in gta 6",
+      "college party beach",
+      "spring breakers",
+      "beach event in march",
+      "big party on the beach",
+      "where are the parties in vice city",
+      "party season"
+    ],
+    "entities": [
+      "region:permit-keys",
+      "region:ocean-beach"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-waink-curiosities-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The Beach Party Site in the Permit Keys; no spring break."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-nudist-rooftop-pool-party-location/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The rooftop pool party at the Calique building; no spring break."
+      },
+      {
+        "url": "https://www.magicgameworld.com/gta-6-permit-keys-waink-guide-find-the-fingerpost-and-beach-party-site/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The Beach Party Site; no spring break."
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.interiors-vice-city",
+    "text": "By a fan count Insider Gaming reports, the most open areas are Tequesta (about 80% of built-up area enterable), Downtown (62%) and Ocean Beach (61%). No guide read lists the buildings.",
+    "detail": "The count is believed to cover 5,588 buildings, 1,563 of them enterable; Insider Gaming credits it to a YouTuber; TheGamer reports the same totals, as highlighted by a Reddit user. Insider Gaming names the VCIA terminal the largest building you can enter and the Waning Sands mall second. TheGamer says homes in Vice City's richer areas have garages holding special vehicles.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious",
+      "completionist"
+    ],
+    "tags": [
+      "interiors",
+      "map"
+    ],
+    "asks": [
+      "vice city interiors",
+      "buildings to enter in tequesta",
+      "downtown buildings you can go in",
+      "ocean beach interiors",
+      "most open part of the city",
+      "go in houses in vice city",
+      "biggest building you can enter",
+      "airport inside",
+      "rich houses with garages",
+      "list of vice city interiors"
+    ],
+    "entities": [
+      "region:vice-city",
+      "region:tequesta",
+      "region:downtown",
+      "region:ocean-beach",
+      "term:enterable-building",
+      "location:vice-city-international-airport"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/buildings-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Share of built-up area enterable: Tequesta 80%, Downtown 62%, Ocean Beach 61%."
+      },
+      {
+        "url": "https://www.thegamer.com/gta-6-how-to-enter-building-interiors/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Richer areas of Vice City have homes whose garages hold special vehicles."
+      },
+      {
+        "url": "https://www.thegamer.com/gta-6-fan-counts-how-many-buildings-have-interiors/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Same totals, highlighted by a Reddit user; no breakdown by area."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.interiors-ambrosia",
+    "text": "By the fan count Insider Gaming reports, Ambrosia (17%), Breakwater Quarry (18%) and Mile Zero (26%) are among the most closed areas. No guide read lists the buildings.",
+    "detail": "The same count finds none of the 60 buildings at the Tortoise Head power plant open.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "interiors",
+      "map"
+    ],
+    "asks": [
+      "ambrosia interiors",
+      "can i go inside buildings in ambrosia",
+      "why is everything locked in ambrosia",
+      "least enterable area",
+      "breakwater quarry buildings",
+      "mile zero interiors",
+      "power plant can't go in",
+      "closed buildings by area"
+    ],
+    "entities": [
+      "region:ambrosia",
+      "term:enterable-building"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/buildings-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Most closed: Ambrosia 17%, Breakwater Quarry 18%, Mile Zero 26%; Tortoise Head power plant 0 of 60."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.interiors-keys-countryside-open",
+    "text": "No guide read on 7 Dec lists which buildings can be entered in the Leonida Keys, Grassrivers, Mount Kalaga or Kelly County. Darker blue on the map marks a building with an interior.",
+    "detail": "TheGamer warns that a dark building may open only to a garage, rooftop or toilet, and that not every door opens; it quotes a Reddit user saying Focus highlights the doors that do; a blue building with no way in may be kept for a later mission. TheGamer's report of the fan count mentions one trailer park where only two trailers have interiors, without saying where. Insider Gaming's count gives shares for some named areas, Mile Zero among them at 26%, but none of these four regions by name.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "interiors",
+      "map",
+      "open-question"
+    ],
+    "asks": [
+      "key lento interiors",
+      "buildings to go into in the keys",
+      "grassrivers interiors",
+      "kelly county buildings",
+      "enter houses in the countryside",
+      "mount kalaga cabins inside",
+      "swamp town interiors",
+      "trailer park interiors",
+      "small town buildings open",
+      "which country buildings open"
+    ],
+    "entities": [
+      "region:leonida-keys",
+      "region:grassrivers",
+      "region:mount-kalaga-national-park",
+      "region:kelly-county",
+      "term:enterable-building"
+    ],
+    "sources": [
+      {
+        "url": "https://www.thegamer.com/gta-6-how-to-enter-building-interiors/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Darker blue on the map means an interior; no list by area."
+      },
+      {
+        "url": "https://insider-gaming.com/buildings-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A blue tinge means enterable; its area figures name none of these four regions."
+      },
+      {
+        "url": "https://www.thegamer.com/gta-6-fan-counts-how-many-buildings-have-interiors/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "One trailer park where only two trailers have interiors; no breakdown by area."
+      }
+    ],
+    "first_seen": "2026-11-22",
     "last_checked": "2026-12-07",
     "version": null,
     "dispute": null,

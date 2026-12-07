@@ -1468,7 +1468,7 @@
       '<div class="srow-main">' + tierStamp(src.tier) + '<div class="srow-txt">' +
       (url ? '<a class="srow-title" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + icon('ext') + '<span class="sr-only"> (opens the original in a new tab)</span></a>'
            : '<span class="srow-title">' + esc(title) + '</span>') +
-      (open ? '' : '<span class="srow-held">' + icon('veil') + (vs.address ? 'Source held back: its address names a story spoiler' : 'Headline held back: story spoiler') + '</span>') +
+      (open ? '' : '<span class="srow-held">' + icon('veil') + (vs.address ? 'Address held back: it spells a name your spoiler settings hide, so there is no link' : 'Headline held back: story spoiler') + '</span>') +
       (metaHtml ? '<span class="srow-meta">' + metaHtml + '</span>' : '') + '</div></div>' +
       '<div class="srow-tags">' +
       (opts.stance ? '<span class="stance" data-stance="' + esc(opts.stance) + '">' + icon(STANCE_ICON[opts.stance] || 'dot') + esc(label('stance', opts.stance)) + '</span>' : '') +

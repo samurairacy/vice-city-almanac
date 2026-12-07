@@ -867,7 +867,7 @@
   },
   {
     "id": "community.lean-on-railings",
-    "text": "Near a railing or ledge, L3 (LS) makes the character lean or rest on it.",
+    "text": "A relayed player list says L3 (LS) by a railing or ledge makes the character lean on it; GTABase's controls table and Beebom's list give R3 (RS) for leaning on a railing.",
     "detail": "Reports differ on whether it is a click or a hold of L3.",
     "kind": "hidden-feature",
     "status": "anecdotal",
@@ -914,6 +914,18 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Controls table: Lean on a Wall or Railing is click R3 / Right Stick."
+      },
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Secret-controls list: press R3 / RS near a railing to lean on it."
       }
     ],
     "first_seen": "2026-11-20",
@@ -1483,7 +1495,12 @@
       "loadout menu in vehicle",
       "manage guns from inside the car",
       "pick weapons without getting out",
-      "walking to the trunk is annoying"
+      "walking to the trunk is annoying",
+      "change weapons while driving",
+      "switch gun in car",
+      "drive by gun select",
+      "change weapon as passenger",
+      "can't switch gun while driving"
     ],
     "entities": [
       "system:loadout"
@@ -1499,6 +1516,12 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "stance": "supports",
+        "access": "relay",
+        "note": "ChatGPT tip summary of 5 Dec supplied to the project; it names no thread."
       }
     ],
     "first_seen": "2026-11-25",
@@ -15847,7 +15870,7 @@
     "impact": 2
   },
   {
-    "id": "community.dwnplys-k17-missed-for-good",
+    "id": "community.ch4-unique-weapon-missed-for-good",
     "text": "DWNPLY's K17 can be missed for good: a collector on r/GTA says it is inside the VYB building during a story mission, the building cannot be entered afterwards and the gun is lost on that save; a second collector missed it too.",
     "detail": "Two voices in one thread. Agrees with the guides that it is in the VYB building; neither says where inside.",
     "action": "Make a manual save before Chapter 4's VYB mission and search the building for the pistol before you leave it.",
@@ -19512,7 +19535,7 @@
     "impact": 1
   },
   {
-    "id": "community.ch4-randy-call-coquette-warehouse",
+    "id": "community.ch4-missing-call-coquette-warehouse",
     "text": "One player had no call from Randy after Photo/Shoot, through restarts and an update, until they replayed the Coquette D10 warehouse job as Lucia.",
     "detail": "Another player at 81% of Chapter 4 had neither late car; a commenter found the Mamba and then got the Thrax job.",
     "action": "If Randy stays silent after Photo/Shoot, check whether the Coquette D10 warehouse job is still open and finish it as Lucia.",
@@ -21581,7 +21604,7 @@
     "impact": 1
   },
   {
-    "id": "community.kyle-last-mission-gone-after-death",
+    "id": "community.last-job-gone-after-death",
     "text": "Two players on r/GTA say Kyle's final mission disappeared when they died in it: they respawned with the mission gone and the game offered neither a checkpoint nor a restart.",
     "detail": "Kyle's strand is one of the eight Strangers & Freaks needs. Neither player says whether the mission came back later; the thread raises losing its pay.",
     "action": "Make a manual save before Kyle's final mission.",
@@ -22385,7 +22408,7 @@
     "impact": 1
   },
   {
-    "id": "community.moses-last-request-missing",
+    "id": "community.last-car-request-missing",
     "text": "Players report Moses's requests stopping before his last one, the motorcycle, so they could not collect his reward. One got going by finishing Afternoon Delight, which did not help another; one heard from Moses after several in-game days.",
     "detail": "The missing request was the Western Nightblade for one of them. No thread says whether the list of requests changes over time or whether a missed request comes back. By 7 Dec the first thread (+14) had more: one player delivered five cars with no further request; another's reward call never came after the last car; one still had nothing on 6 Dec after the suggested mission. No thread shows a daily limit on requests.",
     "action": "If the last request will not come, play on in the story and let several in-game days pass.",

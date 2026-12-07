@@ -1,0 +1,890 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-42",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5, editor for shard 42 of fact-check 7",
+  "domains": [
+   "law-crime",
+   "meta-tech",
+   "progression"
+  ],
+  "note": "Source audit, wider pass, shard 42: 55 notes (police and robberies, release and business, fitness, relationship, criminal profile and Focus) from docs/qa/scratch/factcheck7/in-42.json, each read clause by clause against every cited page, one request per page (Dexerto wiki pages and Wikipedia read past their first 100,000 characters by fetch offset; Rockstar Support, Rockstar Newswire and PC Gamer read in a browser tab of our own, then closed). GTABase and AlcastHQ not requested (blocked); the one relayed thread checked against relay record 27."
+ },
+ "checks": [
+  {
+   "claim": "law-crime.yasmani-rancher-winch",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. PowerPyx (read, 27 Nov, Chapter 3): the Rancher behind the shop already has a winch and can be borrowed; the other options are stealing a tow truck or customising a truck's rear bumper with a winch. It does not mention buying a winch, so 'without buying one' was our reading; reworded. Link note written."
+  },
+  {
+   "claim": "law-crime.psycho-cannot-surrender",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Red Bull's profile-levels page (read, 3 Dec): surrender not possible at Psycho, nor at Irredeemable; still possible at Violent. Held as written."
+  },
+  {
+   "claim": "law-crime.cctv-local-vs-cloud",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text (hedge dropped). Red Bull heat levels (read, updated 30 Nov): physical recordings typically destroyed in a back room or office; cloud CCTV footage cannot be destroyed and always results in an alarm alerting police. Newsweek (read, no date shown): wipe a store's footage in a back room; nothing on cloud. 'Usually' and 'or office' restored. GTABase not requested (blocked); its two pages stay as earlier read, as nothing read contradicts them. Also seen: TU 930.087.001 notes fixed 'alarm and CCTV destruction not working correctly'."
+  },
+  {
+   "claim": "law-crime.four-star-response",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail only. Red Bull heat levels (read): at four stars SWAT teams chase in armoured trucks, helicopters with gunners fire on you, and fighter jets are scrambled if you are flying; text held. Shacknews (read, 27 Aug): the Netflix deep dive's four-star chase showed cop cars, SUVs and helicopters (mentions). KeenGamer (read, 19 Nov): no four-star specifics; search zone grows with level; break sight before changing car or clothes; less exposed routes at high levels. 'Much larger' at four stars was on no page; detail reworded."
+  },
+  {
+   "claim": "law-crime.parlor-apartments-valuables",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. GTA BOOM (read, 30 Nov, tier 4): central Rockridge; Gorse 425 in the gun case on the kitchen counter; break-open safe by the lounge couch, no code. VICE (read, 4 Dec): Parlor Apartments only in its list of no-code safes. Dexerto (read past its first 100,000 characters, 22 Nov): gun looted in the Parlor Apartments operation, Rockridge; now a supporting link. detonated.com (20 Nov) and Output Lag (updated 5 Dec): Parlor Apartments, Rockridge, no position. AlcastHQ not requested (blocked). The two positions rested on tier 4 alone and are now credited to GTA BOOM; first_seen 22 Nov."
+  },
+  {
+   "claim": "law-crime.avery-pawn-keep-staff-alive",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VGC Avery Pawn guide (read, 21 Nov): threaten a clerk until the safe-code option appears; if staff are killed or knocked out there is no way to get the code (which is randomised). Held as written."
+  },
+  {
+   "claim": "law-crime.avery-pawn-safe-position",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "VGC (read, 21 Nov): staff-only door behind the counter, through the back room to the office; safe beside the desk; CCTV footage and alarm controls in the same office. KeenGamer Port Gellhorn robberies (read, 24 Nov, mentions): back-room safe; remove the CCTV tapes. Held as written."
+  },
+  {
+   "claim": "law-crime.armoured-van-story-job",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text (slight). VGC walkthrough (read, 21 Nov): the thirty-fourth mission; Jason joins Billy's crew to ambush a Gruppe 6 armoured van; $3,000 in the bag, Jason's cut $2,000; detonating too close can kill crew members and fail the mission. 'The crew' narrowed to 'members of the crew'; 'story mission' made 'mission'."
+  },
+  {
+   "claim": "meta-tech.critics-complaints",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Wikipedia (read): Push Square named the 30 fps cap as a drawback; The Guardian found aiming somewhat tricky; GamesRadar+ regretted losing mission replay; Jeuxvideo.com cited formulaic gang hideouts; the slower opening chapter divided players (a player reaction, not a named review). No ranking, so 'the most common' was ours; reworded with attributions. GTABase not requested (blocked); its user-complaint list stays as earlier read."
+  },
+  {
+   "claim": "meta-tech.day-one-sales",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in detail only. GGRecon (read, 21 Nov): Rockstar and Take-Two put day-one retail sales at $3.79 billion (company estimate to the end of 19 Nov, announced 20 Nov), 'the biggest entertainment launch in history'; retail spending, not net revenue; Sensor Tower's day-one estimate about $2.36 billion. Gamer Guides (read): Take-Two entry dated 20 Nov. Wikipedia (read): same figure, beats GTA V's launch (it ties Sensor Tower's $2.36 billion to digital pre-orders). Text held; 'before the official figure' was on no page; detail reworded."
+  },
+  {
+   "claim": "meta-tech.metacritic-score",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Metacritic (read 7 Dec): 99 from 158 critic reviews on the PS5 page (its All Platforms box says 164); Xbox Series X 99 from 14. Wikipedia (read): 99, joint highest with Ocarina of Time. Held as written (dated 6 Dec). No source carries a publication date, so first_seen stays empty."
+  },
+  {
+   "claim": "meta-tech.opencritic-score",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in detail only. OpenCritic (read 7 Dec): 98, Mighty, 100%; first page shows IGN, GameSpot, Easy Allies 10/10 and Eurogamer 5/5. Wikipedia (read): 100% of 119. 'Several articles report 99' and 'the aggregate moves' were on no cited page; cut. Text held. No dated source, so first_seen stays empty."
+  },
+  {
+   "claim": "meta-tech.pre-release-units",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "GGRecon (read, 21 Nov): 32.5 million before release, Rockstar's figure, a new record across all platforms. Gamer Guides (read): Take-Two entry, record 32.5 million units before release. Wikipedia (read): 32.5 million; most pre-ordered game. Held as written."
+  },
+  {
+   "claim": "meta-tech.soundtrack-album",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Newswire album post (read in a browser tab of our own, 20 Nov): 34 original songs, out now. Newswire Deluxe post (read the same way, 23 Nov): 23 bonus tracks; no chart. Gamer Guides (read): both entries, no Billboard. Wikipedia (read): Billboard 200 number one, a first for a game soundtrack. The chart clause rested on tier 3 alone and is now credited to Wikipedia; first_seen set to 20 Nov."
+  },
+  {
+   "claim": "meta-tech.user-score-review-bombing",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Metacritic (read 7 Dec): user score 6.1, Mixed or Average, now from 124,377 ratings (the note's 6 Dec figure of about 122,000 stands as dated). Wikipedia (read): low of 3.7, about 5.7 by 24 Nov, put down to review bombing; Ocarina of Time remake fans zeroing GTA VI. GTABase not requested (blocked); its culture-war reason stays as earlier read, as nothing read contradicts it. Held as written."
+  },
+  {
+   "claim": "meta-tech.xbox-one-via-cloud",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support platforms FAQ (read in a browser tab of our own, updated 18 Nov): platforms are PS5 and Xbox Series X|S; Xbox Cloud Gaming on Series X|S and Xbox One consoles uses Series S settings. IBTimes UK (read, 20 Nov): cloud streaming on Xbox One. Wikipedia (read): announced 10 Nov. GTABase not requested (blocked); its ownership clause stays as earlier read. Held as written."
+  },
+  {
+   "claim": "meta-tech.map-icons-gone-checks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support TU 930.087.001 notes (read in a browser tab of our own, 30 Nov): fixed all mission blips being removed from the map. Red Bull settings (read, 24 Nov): minimap always visible instead of Dynamic so it does not vanish. NoobFeed (read, 23 Nov): many places appear only after exploration or story progress; nine Map Index categories. Held as written."
+  },
+  {
+   "claim": "meta-tech.series-s-crashes-no-separate-fix",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text (slight). Rockstar Support TU 930.087.001 notes (read in a browser tab of our own, 30 Nov; title PS5 / Xbox Series X|S): crash and black-screen fixes name no platform; the frame-rate fix after resuming names Xbox Series X and S; no Series S-only fix; Quick Resume not named. Shacknews (read, 30 Nov): the same. GAMINGbible (read, 3 Dec): no evidence in the official guidance it cites that Series S crashes more. Pure Xbox (read, 25 Nov; 7 Dec figures): Series S 27% several times, 8% once of 131; Series X 36% and 7% of 357; detail held. 'Cover every platform' made 'name no platform'."
+  },
+  {
+   "claim": "meta-tech.code-region-locks",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support platforms FAQ (read in a browser tab of our own): PlayStation codes only for accounts in the matching country group (the ten groups listed match the detail); Xbox codes not region-locked; buy from a retailer in your account's country. Held as written."
+  },
+  {
+   "claim": "meta-tech.japan-codes-expire",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support platforms FAQ (read): Japanese product codes expire 170 days after issuance, the launch date (19 Nov 2026), due to regional regulations. Held as written; 8 May 2027 is marked as our arithmetic."
+  },
+  {
+   "claim": "meta-tech.physical-copy-is-a-code",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support platforms FAQ (read): physical version is a download code in the box, no disc, from 12 Nov. Gematsu (read, 24 Jun) and Shacknews (read, 24 Jun): the same. GTABase not requested (blocked); its mention stays. Held as written."
+  },
+  {
+   "claim": "meta-tech.pre-load-date-10-nov",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support platforms FAQ (read): PS5 digital pre-load at local midnight 10 Nov 2026; Xbox globally 12 a.m. GMT 10 Nov. Newswire 3 Nov post (read in a browser tab of our own): the same, code-in-box from 12 Nov. Newswire 10 Nov post (read the same way): pre-load open for digital pre-orders; code-in-box can pre-load once received. PCWorld (read, 5 Nov; a PC-WELT localisation): the same times. Held as written."
+  },
+  {
+   "claim": "meta-tech.support-edition-faqs",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Rockstar Support platforms FAQ (read in a browser tab of our own, updated 18 Nov): editions, codes, region locks, pre-load, cloud and Remote Play. Pre-Order Information page (read the same way, updated 26 Jun): only a pointer to the official site, Newswire and newsletter. Held as written; first_seen set to 26 Jun."
+  },
+  {
+   "claim": "meta-tech.gta-online-v-continues",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in detail only. TechRadar (read): at the 17 Sep shareholder meeting, per ResetEra, Take-Two said it will keep supporting GTA Online after GTA 6 and beyond; it cites Schreier that Take-Two has not discussed a new GTA Online. Text held; the detail's last sentence restored to TechRadar's strength. The page showed 17 Sep as its date; the source record says 18 Sep (not edited)."
+  },
+  {
+   "claim": "meta-tech.gamer-guides-timeline",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Gamer Guides timeline (read; footer 'last updated 1 Dec'): dated entries, each with a Source line; Newswire entries labelled Rockstar Newswire. Held as written. No publication date, so first_seen stays empty."
+  },
+  {
+   "claim": "meta-tech.release-delay-history",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Gamer Guides timeline (read): Trailer 1 (5 Dec 2023) gave a 2025 window; 2 May 2025 entry moves it to 26 May 2026; 6 Nov 2025 entry sets 19 Nov 2026; all sourced to Newswire. Held as written. No publication date, so first_seen stays empty."
+  },
+  {
+   "claim": "meta-tech.gtabase-resources",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests only on the GTABase hub page, not requested (blocked). The text stays: nothing read contradicts it."
+  },
+  {
+   "claim": "meta-tech.digital-foundry-reference",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Dexerto (read, 18 Nov): relays Linneman's Digital Foundry review comparing base PS5 and PS5 Pro; no four-console comparison; does not call DF the reference. GTA BOOM (read, 19 Nov): relays a DF comparison ranking PS5 Pro, PS5, Series X and Series S; Linneman not named. 'The reference' was our judgement; reworded."
+  },
+  {
+   "claim": "meta-tech.remote-play-to-pc-or-phone",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Rockstar Support platforms FAQ (read in a browser tab of our own): Remote Play fully supported on PlayStation and Xbox; no device named. IBTimes UK (read, 20 Nov): Rockstar confirmed Remote Play on both, through compatible devices; neither it nor cloud is a native PC edition. GTABase not requested (blocked); its Xbox PC-and-phone steps stay as earlier read. PlayStation to PC or phone was on no page; reworded, ask removed, first_seen 18 Nov."
+  },
+  {
+   "claim": "meta-tech.leonida-takedown",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text (a count off by one). Decrypt (read, 25 Nov): notice published by GitHub 24 Nov; 3,007 repositories removed across the project's fork network; Leonida recompiled the Xbox version and asked users for their own Xbox Series files. Notebookcheck (read, 1 Dec): the 24 Nov action against Leonida. Reworded."
+  },
+  {
+   "claim": "meta-tech.takedown-second-wave",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text and detail. Notebookcheck (read, 1 Dec, updated 2 Dec): 11 notices in total; the latest round about 7,800 repositories; Leonida targeted 24 Nov, no other dates; names Victory, ScarlettPort, AnyXboxX and others; appeals possible; no 14,000 figure. Text credited to Notebookcheck; the detail's date and total ranges cut."
+  },
+  {
+   "claim": "meta-tech.justice-original-score",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Newswire album post (read in a browser tab of our own, 20 Nov): 34 original songs; the Original Score composed by Justice is coming 11 Dec. Held as written."
+  },
+  {
+   "claim": "meta-tech.leaked-xbox-build",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Decrypt (read, 25 Nov): stolen Xbox Series build files distributed 20 Nov; executable released 23 Nov. TheGamer (read, 4 Dec): Take-Two's statement dates the distribution to on or about 20 Nov and names Xbox and PS5 builds. Held as written; TheGamer's link note now records the PS5 build."
+  },
+  {
+   "claim": "progression.final-flush-flush-yourself",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom stat boosts (read, updated 29 Nov): stamina; flush yourself in the chamber before leaving the sewage plant, or no permanent boost. Held as written."
+  },
+  {
+   "claim": "progression.mushroom-trip",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read): ??? package on the workbench in the middle container at the work site on Lake Tallaloko's east shore; eight-stage hallucination obstacle course; stamina for the eater only; Chapter 1. VGC (read, 1 Dec): a later stamina opportunity, no chapter. Dexerto (read past its first 100,000 characters): mushroom maze, stamina. Held as written."
+  },
+  {
+   "claim": "progression.ch1-home-gym-window",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text and detail. Beebom Ch1 missables (read, 20 Nov): Jason loses his Key Lento safehouse near the end of Chapter 1; no gym. NeonLightsMedia (read, tier 4, dated 27 Nov without a year): the deck goes with the house at the end of Chapter 1; levels stay. The gym clause rested on tier 4 alone and is credited; 'gym membership or an outdoor gym' was on no cited page and is cut."
+  },
+  {
+   "claim": "progression.rel-necklace",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text (hedge dropped). Beebom Ch1 missables (read, 20 Nov): $475 at The Siren's Chest, south-west Key Lento, after Feng Shui; a missable necklace that can strengthen the relationship. 'Can' restored."
+  },
+  {
+   "claim": "progression.ch4-steroids-offer",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. PowerPyx Making Gainz pages (both read, 20 Nov): Nate offers during the montage; Chapter 4; Decline is the default; affects her physicality for the rest of the game. Beebom Ch4 (read, 2 Dec): 'one of the bodybuilders' offers; Strength 5 of 5, more melee damage; her body changes. NeonLightsMedia (read): Nate, decline default, physique changes. Strength 5/5 credited to Beebom; 'bulks her up' made 'changes her physique'. Stays confirmed on PowerPyx and Beebom for the offer and the change."
+  },
+  {
+   "claim": "progression.finish-the-workout",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text and detail. Beebom (read, 20 Nov): fill the bar to the white line. PowerPyx (read, 18 Nov): finish to lock in gains or lose them. KeenGamer (read, 19 Nov): do not stop halfway; the session must be complete to count. Dexerto workout guide (read past its first 100,000 characters; not linked before, now added): a set adds progress; you can lose the session's gains if the window closes unfinished. GTABase not requested (blocked); its hands-on white-line test stays as earlier read."
+  },
+  {
+   "claim": "progression.home-routine-level-one",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom (read, 20 Nov): two squat and two bench sets should complete the Strength part, varying with fitness level; boxing to at least 90 score; no kettlebell count. GTABase not requested (blocked); its tested routine (the kettlebell set and the boxing round) stays as earlier read, as nothing read contradicts it. Held as written."
+  },
+  {
+   "claim": "progression.matching-takedowns-train-focus",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming fitness (read, 18 Nov): non-lethal incapacitations count at Professional or Hardened, headshots at Violent or Psycho. Beebom (read): the profile decides which counts, about 1% per shot. PowerPyx (read): headshots at the psychopath profile. GTABase not requested (blocked); Held as written."
+  },
+  {
+   "claim": "progression.partner-workout-raises-relationship",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC relationship (read, 19 Nov): sports together such as working out. Dexerto relationship (read past its first 100,000 characters): work out together. gta.wiki Weightlifting (read, edited 30 Nov): training together at gyms improves the relationship. Held as written. The tier 5 ChatGPT lead link was not re-read (no relay record names it)."
+  },
+  {
+   "claim": "progression.rel-hot-together-intimacy",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read, 24 Nov): at 4/4 they kiss, hold hands, trade compliments and feel like a proper couple; sex possible. gta.wiki Relationship Status (read, edited 6 Dec): at Hot Together one invites the other home for intimate time after activities. Held as written."
+  },
+  {
+   "claim": "progression.rel-top-level-slips",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Insider Gaming (read, 24 Nov): the author's own experience that max level can pop back to level 3 without much wrong done; mechanism ambiguous. Reddit thread checked against relay record 27 (J16, CR1): hard to keep 4/4 while playing either lead alone. Held as written."
+  },
+  {
+   "claim": "progression.shower-cleans-blood",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text (sharper word). Gfinity (read, 21 Nov, updated 23 Nov): blood stains from a failed job; cleaning up removes them and makes you harder to detect; showers in safehouses, sinks in safehouses and public restrooms. 'Identify' made 'detect'."
+  },
+  {
+   "claim": "progression.cp-aggressive-name-superseded",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read, 2 Sep): one preview (TGG's) named Professional, Aggressive, Violent, Psycho, and a fifth unnamed state. VGC (read, 25 Nov): Professional, Hardened, Violent, Psycho, Irredeemable. GTABase not requested (blocked); 'Previews' made one preview; the rename made what the lists show."
+  },
+  {
+   "claim": "progression.cp-partner-influence",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests only on GTABase's criminal-profile guide, not requested (blocked). The text stays: nothing read contradicts it. VGC (read) does not discuss it."
+  },
+  {
+   "claim": "progression.cp-self-defence-neutral",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text (hedge dropped). Dexerto criminal-profile wiki (read past its first 100,000 characters): self-defence and mandatory objectives won't automatically lower the profile; no threats. Insider Gaming (read, 18 Nov): self-defence not marked more violent. GTABase not requested (blocked); its threats clause stays, credited. VGC (read, not linked here) says mission kills affect the profile too (killing downed foes moves you to Violent); listed for the overseer."
+  },
+  {
+   "claim": "progression.cp-surrender-lost-at-psycho",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in detail only (a count). VGC (read, 25 Nov): Psycho loses surrender. Dexerto (read): Psycho and Irredeemable prevent it. PC Gamer (read in a browser tab of our own, 18 Nov): Psycho, unable to surrender. Red Bull profile levels (read, 3 Dec; now linked): possible at Violent, not at Psycho or Irredeemable. gta.wiki (read, edited 6 Dec; contradicts): Violent, even at one star. GTABase not requested (blocked); Text held; the guide count corrected."
+  },
+  {
+   "claim": "progression.cp-view",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming (read): the Jason and Lucia menu from the main menu; hold D-pad Right for a quick view. gta.wiki (read): devil icon on the HUD. GTABase not requested (blocked); its touchpad/View clause stays as earlier read. Dexerto's wiki (read for another note) reaches the tab from the map with L1/LB; not a contradiction. Held as written."
+  },
+  {
+   "claim": "progression.focus-exploration",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Shacknews (read, 18 Nov): out of combat Focus spots fish, tracks animals, shows targets through walls. GTABase not requested (blocked); its items and sound-direction clause stays as earlier read, as nothing read contradicts it. Held as written."
+  },
+  {
+   "claim": "progression.focus-exploration-no-drain",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Insider Gaming fitness (read): used out of combat the bar won't drain. GTABase not requested (blocked); its Combat Focus / Search Focus naming stays as earlier read. Held as written."
+  },
+  {
+   "claim": "progression.focus-looting",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. gta.wiki Focus (read, edited 29 Nov): locates useful items such as valuables during a robbery; no ranking. GTABase not requested (blocked); its link note says 'highlights valuables'. 'The most valuable' cut; two asks that promised a ranking removed."
+  },
+  {
+   "claim": "progression.gym-required-for-100",
+   "checked_on": "2026-12-07",
+   "outcome": "unverifiable",
+   "status": "reported",
+   "note": "Rests only on GTABase's gym page, not requested (blocked). The text stays: nothing read contradicts it."
+  },
+  {
+   "claim": "progression.switch-hold-not-tap",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer switching guide (read, 18 Nov): hold D-pad Right for the Partner Menu; a single press detonates placed explosives; switching opens in Chapter 2. Held as written."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-1-missable-items-activities/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-chapter-4-missables-items/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/how-to-increase-stats-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://decrypt.co/383935/take-two-hits-gta-6-pc-port-leonida-takedown-3007-github-repos",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://detonated.com/gta-6-weapon-variant-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Criminal_Profile",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Focus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Relationship_Status",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Weightlifting",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/all-criminal-profiles-explained-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/jason-lucia-relationship-max-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://newsweek.com/gta-6s-new-police-system-ends-the-easy-getaway-with-flock-like-cameras-12743394",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://opencritic.com/game/15398/-/reviews",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/3iH5w2nKVFySqs7hrONlLS/grand-theft-auto-vi-pre-order-information",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://techradar.com/gaming/gta-6-online-might-not-be-coming-anytime-soon-as-take-two-confirms-gta-online-support-will-continue-after-gta-6-launches-and-beyond",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/gta-6s-ps5-pro-upgrade-is-bigger-than-you-might-expect-3429387",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/gtas-6s-honor-system-will-give-up-on-you-if-youre-too-evil-3404973/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/criminal-profile-system/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/lucia-and-jason-relationship-how-to-improve-their-bond/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/permanent-stat-upgrades/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/san4san-gorse-425/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/workout-guide/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamerguides.com/grand-theft-auto-vi/timeline",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gamingbible.com/news/platform/xbox/gta-6-xbox-crash-shutdown-fixes-234678-20261203",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gematsu.com/2026/06/grand-theft-auto-vi-pricing-ultimate-edition-and-pre-order-bonuses-announced",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gfinityesports.com/article/gta-6-fitness-wellbeing-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ggrecon.com/articles/gta-6-3-79-billion-day-one-official/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-criminal-profile-explained-professional-to-psycho",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-focus-ability-explained-how-it-works-what-it-does",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-review-bombed-on-metacritic",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-increase-jason-and-lucia-stats-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-play-gta-6-on-pc-or-phone-with-xbox-remote-play",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-work-out-in-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/side-missions/gta-6/gym-working-out",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboom.com/digital-foundry-finds-that-gta-6-indeed-runs-best-on-ps5-pro-b72f",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/gta-vi-pc-release-early-2027-report-1833680",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-lose-the-cops-and-clear-your-wanted-level/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-stamina-guide-how-to-work-out-and-increase-cardio/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/how-to-switch-between-jason-and-lucia-in-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.metacritic.com/game/grand-theft-auto-vi/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.noobfeed.com/articles/gta-6-icons-and-markers",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.notebookcheck.net/7-800-GitHub-repos-for-GTA-6-PC-ports-vanish-after-largest-Take-Two-DMCA-takedown-yet.1464613.0.html",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-criminal-profile-honor-system-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcworld.com/article/3276995/gta-6-pre-load-starts-next-week-heres-what-to-do-before-then.html",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-making-gainz/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.purexbox.com/news/2026/11/gta-6-appears-to-be-causing-issues-on-a-small-number-of-xbox-and-ps5-consoles",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/gb-en/gta-6-criminal-profile-levels-explained",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/gb-en/gta-6-wanted-heat-levels",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/us-en/gta-6-best-settings-ps5-xbox",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1y6vgri/whats_the_best_ways_to_consistently_preserve_a_44/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/178ok8411a55o5/grand-theft-auto-vi-the-album-deluxe-edition",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/k4a8955a93o747/grand-theft-auto-vi-the-album-now-available",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/149778/grand-theft-auto-6-price-standard-ultimate-gta-6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/150518/grand-theft-auto-6-wanted-level-system",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.shacknews.com/article/151394/focus-mode-unlock-gta6",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.thegamer.com/gta-6-pc-port-confirmed/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-robbery-opportunity-safe-codes/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-criminal-profiles-explained/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-jason-lucia-relationship-levels-explained-how-to-improve-jason-and-lucias-relationship/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-permanent-stat-boosts-all-missions-and-activities-to-increase-health-stamina-and-focus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.videogameschronicle.com/guide/gta-6-twist-wrist-smash-grab-walkthrough/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

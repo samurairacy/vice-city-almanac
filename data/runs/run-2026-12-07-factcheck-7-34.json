@@ -1,0 +1,888 @@
+{
+ "run": {
+  "key": "run-2026-12-07-factcheck-7-34",
+  "kind": "recheck",
+  "started_on": "2026-12-07",
+  "ended_on": "2026-12-07",
+  "model": "Opus 5.5",
+  "domains": [
+   "arsenal"
+  ],
+  "note": "Fact-check 7, shard 34 of the wider pass: 55 arsenal notes from docs/qa/scratch/factcheck7/in-34.json, each read clause by clause against every cited page, one request per page (Dexerto wiki pages read past their first 100,000 characters by fetch offset; PC Gamer's unique-weapons guide read in a browser tab of our own because the fetch tool returned only navigation). GTABase and AlcastHQ not requested; esports.gg refused (403) and was not retried; the Reddit thread checked against relay record 16, the ChatGPT source against docs/research/seed-leads.md."
+ },
+ "checks": [
+  {
+   "claim": "arsenal.turnt-nipper-location",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer early-game uniques (read, 20 Nov): Bobcat Bight on Capri Island, a crashed paramotor in the trees, shoot the lines and search it. Dexerto (read, 22 Nov), detonated, Output Lag, gta6playertools and space4games (read): a paratrike or ultralight seat in a tree at the north tip of Bobcat Bight; gta6playertools and Output Lag also have it shot down. AlcastHQ not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.twins-laird-350-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. Dexerto (read, 22 Nov) gives the place in nearly the note's words; reworded. Detonated, Output Lag and space4games (read) agree: under a hunting platform east of Kalaga Reservoir. Detail stats match Dexerto (6.5/9.1/3.7/8, 5 rounds). AlcastHQ not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.vice-city-heathen-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "meowdb (read): Prestige Firearms, $5,150, sold only there. Detonated and gta6playertools (read): Prestige Firearms, Ocean Beach, $5,150. Output Lag (read): Prestige Firearms, $5,150. AlcastHQ not requested (blocked). Held."
+  },
+  {
+   "claim": "arsenal.watcher-pro-moreland-850-where",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read, 22 Nov): $1,470, sold only at Tactical Outlet Guns; stats as in the detail. meowdb (read): only there. Detonated (read): Tactical Outlet Guns, Belville. Output Lag (read): Tactical Outlet Guns, $1,470. AlcastHQ not requested (blocked). Held."
+  },
+  {
+   "claim": "arsenal.woodhatch-longshot-where",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Too close. gta6playertools (read) has the note's sentence nearly word for word; reworded. Dexerto (read, 22 Nov): $2,990, sold only at Woodhatch; meowdb (read): only at Woodhatch; detonated and Output Lag (read): Woodhatch, Capri. Detail matches Dexerto. AlcastHQ not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.wortham-wcr1-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read, 20 Nov): locked at first, unlocks after buying other guns from the shop. KeenGamer weapons list (read, 27 Nov): locked until more store stock is unlocked by buying other weapons, no count. The count of 4 rests on AlcastHQ (not requested, blocked) and is attributed in the text; nothing read contradicts it. Held."
+  },
+  {
+   "claim": "arsenal.assassin-nipper-curiosity",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read, 24 Nov): a WAiNK scan of the Derelict Spy Vessel counts as a Curiosity; an old note to Agent Trogon is in the same compartment as the pistol. Held."
+  },
+  {
+   "claim": "arsenal.assassin-nipper-weak",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom (read, 24 Nov): damage 2.8, accuracy 3.5, handling 8.7, range 2.7; a stealth sidearm whose low damage is a weakness. esports.gg returned 403 (blocked), not retried; it was a snippet. Held."
+  },
+  {
+   "claim": "arsenal.price-nipper",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom (read): $550 at Ammu-Nation. Dexerto (read, 19 Nov): $550 at Big Shots and Chuck's; 8 rounds, .380, semi-auto; 2.8/3/9/3; 131st of 136; the eight attachment slots as listed. GTABase not requested (blocked): its agreement and score stay as earlier read. Held."
+  },
+  {
+   "claim": "arsenal.scrapper-vf5c-suppressed",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Wrong in the detail. PC Gamer (read in a browser tab after the fetch tool returned only navigation; Lauren Morton, 25 Nov): a silenced longarm SMG with an extended magazine. The detail said no opened page confirmed it; corrected. The ChatGPT source checked against docs/research/seed-leads.md (arsenal: suppressed SMG). Text held."
+  },
+  {
+   "claim": "arsenal.duke-556-needs-bank-account",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read, 19 Nov): requires a bank account. GAMES.GG gun stores (read, updated 28 Nov): the Duke 556 shows 'Requires a bank account' until one is opened. Held."
+  },
+  {
+   "claim": "arsenal.richardson-is-standard",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GAMES.GG (read) and PowerPyx (read, 18 Nov): Richardson Hunting Supplies is a Standard store; the two Hunting stores are Guns Aplenty! and Rusty Willis Jr. Hunting Supplies. Held."
+  },
+  {
+   "claim": "arsenal.shrewsbury-drifter-needs-bank-account",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read, 19 Nov): requires a bank account. GAMES.GG (read): named among the four bank-locked guns. Held."
+  },
+  {
+   "claim": "arsenal.shrewsbury-hobo-needs-bank-account",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read, 19 Nov): requires a bank account. GAMES.GG (read): named among the four bank-locked guns. Held."
+  },
+  {
+   "claim": "arsenal.wortham-w-14-needs-bank-account",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read, 19 Nov): requires a bank account. GAMES.GG (read): named among the four bank-locked guns. Held."
+  },
+  {
+   "claim": "arsenal.uniques-edition-bonus-variants",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Insider Gaming weapons guide (read, 18 Nov): Ultimate Edition and pre-order variants fall in the unique category, and variants are switched at a weapon locker. The Reddit thread (mentions) checked against relay record 16 (W7): edition revolvers showed as standard after a restart and dropped out of the count. Held."
+  },
+  {
+   "claim": "arsenal.ultimate-edition-garage-locker",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto news (read, 25 Jun 2026, pre-release): the $100 Ultimate Edition's bonus garage comes with a weapons locker, from the edition's bonus description. Held."
+  },
+  {
+   "claim": "arsenal.adb-fra-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $2,900, Big Shots the only seller named; locked until other guns are bought; 20 rounds, 7.62x51mm, full auto; 5.8/5/5.3/6.9; 41st of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.cockroach-preinstalled",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Insider Gaming (read, 21 Nov): the rifle comes with an optic, suppressor and extended magazine. Dexerto (read, 22 Nov): 40-round magazine. Held."
+  },
+  {
+   "claim": "arsenal.kozlov-kz-59-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $1,250, Big Shots the only seller named; locked until other guns are bought; 30 rounds, 7.62x39mm, full auto; 5.4/5.2/5.2/6.5; 56th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.vom-feuer-vf-g1-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $3,700, Big Shots the only seller named; 5.56x45mm, full auto; 5/6.2/5.8/6.5; 36th of 136; the magazine size was not in the part read. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.adb-m350-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $10,000, Big Shots the only seller named, no tier; 100 rounds, 5.56x45mm, full auto; 6.5/3/3.2/6.2; 118th of 136. 'At the Expanded gun stores' was on no page read; PowerPyx's store list (read for richardson-is-standard) puts Big Shots among six Expanded stores and is linked; first_seen to 18 Nov. GTABase not requested (blocked)."
+  },
+  {
+   "claim": "arsenal.machine-guns-poor-value",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Dexerto LMG 6 (read, 22 Nov): $15,250, Expanded stores only, 118th of 136. Dexerto M350 (read): $10,000, 118th of 136. Neither says there are only two machine guns; KeenGamer's weapons list (read, 27 Nov) lists two standard ones and two unpriced unique LMG 6 variants, and is linked. 'Poor value' was our judgement stated as fact; now labelled."
+  },
+  {
+   "claim": "arsenal.duke-1922-needs-bank-account",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read, 19 Nov): requires a bank account. Held. (GAMES.GG, not cited here, does not name the Duke 1922 among its bank-locked guns.)"
+  },
+  {
+   "claim": "arsenal.duke-1922-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read, 19 Nov): $1,050 at Big Shots and Chuck's Tackle & Shot; heavy pistol; 8 rounds, .45, semi-auto; 5.5/4.8/8/4.6; 45th of 136. GTABase not requested (blocked). Held."
+  },
+  {
+   "claim": "arsenal.fairview-kalinga-50-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $3,100, Big Shots the only seller named; 7 rounds, .50 Magnum, semi-auto; 7/4/7.8/5; 28th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.nipper-handling-vs-power",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text (minor). Dexerto Nipper (read): $550, handling 9, 1 of 136 for handling, 131 of 136 overall. Dexerto's WCR1 and Donnie's H&L .38 pages (read for other notes) also give handling 9 and 1 of 136, so the first place is shared; reworded."
+  },
+  {
+   "claim": "arsenal.couch-potato-worth-it",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Detail only. Dexerto Couch Potato (read, 22 Nov): 5.7/4.5/8.4/5.1, 33rd of 136 (A), 5th of 13 revolvers (B), found, no price. Dexerto Duke Mustang (read): $1,800, Big Shots only, locked until other guns are bought, 5.7/4.5/8/5.5. Text held. 'Cannot be modified' was on neither page: PC Gamer (read in a browser tab) says uniques cannot be customised; linked, and the modded-Mustang consequence marked as ours."
+  },
+  {
+   "claim": "arsenal.hawk-little-38-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $1,075, Big Shots the only seller named; locked until other guns are bought; 6 rounds, .38 Special, semi-auto; 2.5/5/8.6/4.5; 64th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.scorpio-akulus-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $3,000, Big Shots the only seller named; 6 rounds, .44 Magnum, semi-auto; 7/4.2/7.6/6; 23rd of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.wortham-wcr1-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $600, Big Shots the only seller named; locked until other guns are bought; 5 rounds, .38 Special, semi-auto; 2.2/3.8/9/4.5; 102nd of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.girardi-az1200-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $2,300, Big Shots the only seller named; locked until other guns are bought; 5 rounds, 12-gauge, semi-auto; 7.4/4.5/5.8/2.5; 79th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.girardi-verro-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $2,700, Big Shots the only seller named; locked until other guns are bought; 5 rounds, 12-gauge, semi-auto; 7.4/3.9/6.5/2; 91st of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.comshot-12-poor-value",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read): $3,825, 125th of 136, 26th of 28 shotguns; it does not compare prices. 'Dearest standard shotgun' is on KeenGamer's weapons list (read, 27 Nov), which prices eleven standard shotguns with the Comshot top; linked. Text held."
+  },
+  {
+   "claim": "arsenal.goodwin-comshot-12-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $3,825, Big Shots the only seller named; 7 rounds, 12-gauge, semi-auto; 7.7/4.2/4/2.5; 125th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.mason-keen-longshot-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $1,425, Big Shots the only seller named; locked until other guns are bought; 2 rounds, 12-gauge, break action; 8/4.1/5/2.5; 97th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.mason-keen-longshot-unlock",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Dexerto (read, 19 Nov): locked at first, unlocks after buying other guns from the shop. Held."
+  },
+  {
+   "claim": "arsenal.mason-keen-shortstraw-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $1,625, Big Shots the only seller named; locked until other guns are bought; 2 rounds, 12-gauge, break action; 8/3.6/6.4/2; 84th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.shrewsbury-drifter-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read, 19 Nov): $1,150 at Big Shots and Chuck's Tackle & Shot; double barrel shotgun; 2 rounds, 12-gauge, break action; 8/4.1/5/2.5; 97th of 136. GTABase not requested (blocked). Held."
+  },
+  {
+   "claim": "arsenal.shrewsbury-hobo-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read, 19 Nov): $1,325 at Big Shots and Chuck's Tackle & Shot; double barrel sawed-off; 2 rounds, 12-gauge, break action; 8/3.6/6.4/2; 84th of 136. GTABase not requested (blocked). Held."
+  },
+  {
+   "claim": "arsenal.fairview-ff-50-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $3,975, Big Shots the only seller named; 5 rounds, .50 BFG, semi-auto; 8.5/7.8/2.5/8.5; 7th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.shrewsbury-sm-69-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $1,850, Big Shots the only seller named; locked until other guns are bought; 5 rounds, 7.62x51mm, bolt action; 6.8/8.4/3.1/8.4; 14th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.vom-feuer-vf5-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $2,325, Big Shots the only seller named; 30 rounds, 9mm, full auto; 4.2/5/6.7/4.5; 75th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.hillinger-m306-tmr-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $2,550, Big Shots the only seller named; unlocked by gold in all ranges; 20 rounds, 7.62x51mm, semi-auto; 6.2/7.8/5.5/7.5; 13th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.hillinger-m306-price",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Overreach in text. Dexerto (read): $2,375, Big Shots the only seller named; locked until other guns are bought; 20 rounds, 7.62x51mm, semi-auto; 6.2/7.5/4.8/7.5; 17th of 136. It does not mention Chuck's, so 'Chuck's does not stock it' and 'at gun stores' were our reading; reworded. Detail matches Dexerto; GTABase not requested (blocked), its agreement and score stay as earlier read."
+  },
+  {
+   "claim": "arsenal.tactical-rifles-strong",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text. Dexerto (all four read): M306 TMR 13th, M306 17th, W-14 18th, Mediator ($900) 19th of 136; they are 2nd to 5th of 6 on Dexerto's tactical-rifle list, so 'every tactical rifle' named four of six. The other two are not named on the pages read."
+  },
+  {
+   "claim": "arsenal.wortham-w-14-price",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Dexerto (read, 19 Nov): $1,400 at Big Shots and Chuck's Tackle & Shot; combat rifle; 5.56x45mm, semi-auto; 5.8/7.5/5.2/7.2; 18th of 136 (the magazine was not in the part read). GTABase not requested (blocked). Held."
+  },
+  {
+   "claim": "arsenal.adrenaline-buff",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GTA Boss combat guide (read, 15 Nov, updated 23 Nov): adrenaline temporarily reduces damage taken and slows stamina and Focus drain. GTABase's Focus article not requested (blocked). Held."
+  },
+  {
+   "claim": "arsenal.burst-fire",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Blocked. Rests on GTABase's stealth guide alone, not requested. Nothing read contradicts it (GTA Boss treats hip fire as a close-range tactic). Held unread."
+  },
+  {
+   "claim": "arsenal.distractions",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Blocked. Rests on GTABase's stealth guide, not requested. GTA Boss's combat guide (read for adrenaline-buff; published 15 Nov, updated 23 Nov) confirms the bottle and the whistle but gives Triangle/Y for the whistle; linked as mentions and the difference put in the detail. Text held."
+  },
+  {
+   "claim": "arsenal.explosives-quick-throw",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Blocked. Rests on GTABase's stealth guide alone, not requested. Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "arsenal.loadout-accessory-toggle",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Blocked. Rests on GTABase's loadout guide alone, not requested. Nothing read contradicts it. Held unread."
+  },
+  {
+   "claim": "arsenal.personal-vs-unowned-trunk",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Blocked. Rests on GTABase's loadout guide alone, not requested. Nothing read contradicts it: Insider Gaming and PowerPyx (read) say owned weapons can be taken from an owned car's trunk or a vehicle's trunk. Held unread."
+  },
+  {
+   "claim": "arsenal.progress-weapons-menu",
+   "checked_on": "2026-12-07",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx All Weapons (read, 26 Nov): unlocked weapons under Progress > Weapons. PC Gamer (read in a browser tab): Menu > Progress > Weapons > Variants for unique variants. GTABase not requested (blocked). Held."
+  },
+  {
+   "claim": "arsenal.donnies-revolver-handling",
+   "checked_on": "2026-12-07",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Overreach in text (minor). Dexerto (read, 22 Nov): handling 9, 1 of 136 for handling; damage 2.5, 128 of 136 for damage. The Nipper .38 and WCR1 pages also rank 1 of 136 at 9, so the first is shared; reworded. GTABase not requested (blocked)."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://alcasthq.com/gta-6-weapons-list/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/turnt-nipper-38/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://detonated.com/gta-6-weapon-variant-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta6playertools.com/locations/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/twins-laird-350/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://meowdb.com/gta6/unique-weapons",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/watcher-pro-moreland-850/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/woodhatch-longshot/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/wortham-wcr1/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-secret-silenced-pistol-location/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://esports.gg/guides/grand-theft-auto-6/assassin-nipper-where/",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/scorpio-nipper-38/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/nipper-38",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://chatgpt.com/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-weapons/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/duke-556/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/all-ammu-nation-gun-store-locations-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/shrewsbury-drifter/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/shrewsbury-hobo/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/tactical-rifles/wortham-w-14/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://insider-gaming.com/gta-6-full-weapons-guide-types-and-how-to-buy/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/grandtheftauto/comments/1y6hiv1/gta_6_weapon_variation_bug_with_ultimate_edition/",
+   "retrieved_on": "2026-12-07",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/gta/gta-6-will-use-new-loadout-system-instead-of-carrying-unlimited-weapons-3379414/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/adb-fra/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/fra",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://insider-gaming.com/best-secret-loot-location-early-game-gta-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/cockroach-xtreme-556/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/kozlov-kz-59/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/assault-rifle",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/vom-feuer-vf-g1/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/vf-g1",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/machine-guns/adb-m350/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/combat-mg",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/machine-guns/goodwin-lmg-6/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/duke-1922/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/heavy-pistol",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/fairview-kalinga-50/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/kalinga-50",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/couch-potato-mustang-357/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/duke-mustang-357/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/hawk-little-38/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/38",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/scorpio-akulus/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/akulus",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/wcr1",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/girardi-az1200/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/az1200",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/girardi-verro/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/verro",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/goodwin-comshot-12/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/comshot-12",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/mason-keen-longshot/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/longshot",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/mason-keen-shortstraw/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/shortstraw",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/double-barrel-shotgun",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/hobo",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/fairview-ff-50/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/ff-50",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/shrewsbury-sm-69/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/sm-69",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/vom-feuer-vf5/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/smg",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/tactical-rifles/hillinger-m306-tmr/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/m306-tmr",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/tactical-rifles/hillinger-m306/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/weapons/gta-6/springfield-armory-m1a-sniper",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/tactical-rifles/hawk-little-mediator/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/w-14",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-combat",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/articles/gta-6/gta-6-focus-ability-explained-how-it-works-what-it-does",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-combat-stealth-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-weapons-loadout-guide",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  },
+  {
+   "url": "https://www.powerpyx.com/?p=379995",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/donnies-hl-38/",
+   "retrieved_on": "2026-12-07",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.gtabase.com/gta-6/weapons/donnies-h-l-38",
+   "retrieved_on": "2026-12-07",
+   "access": "snippet",
+   "outcome": "blocked"
+  }
+ ]
+}
