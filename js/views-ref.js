@@ -2125,7 +2125,7 @@
     var u = ui(), scope = sid('e', e.key) + ':districts';
     return openly(scope, function () {
       var notes = rels.map(function (r) { return store().claim(r.claim); });
-      var split = vis().split(notes, { scope: scope });
+      var split = vis().split(notes, { scope: scope, noActions: true });
       var open = {};
       split.shown.forEach(function (c) { if (vis().claim(c, { scope: scope }).open) open[c.key] = true; }); // a row links the note by its key
       var placed = 0, total = e.sub && e.sub.totalCount;
@@ -2158,7 +2158,7 @@
     if (!notes.length) return '';
     var scope = sid('e', e.key) + ':branches';
     return openly(scope, function () {
-      var split = vis().split(notes, { scope: scope });
+      var split = vis().split(notes, { scope: scope, noActions: true });
       var total = 0;
       var rows = split.shown.filter(function (c) { return vis().claim(c, { scope: scope }).open; }).map(function (c) {
         var m = BRANCH_NOTE.exec(c.text);
@@ -2200,7 +2200,7 @@
     if (notes.length < 6) return '';
     var scope = sid('e', e.key) + ':challenges';
     return openly(scope, function () {
-      var split = vis().split(notes, { scope: scope });
+      var split = vis().split(notes, { scope: scope, noActions: true });
       var cats = {}, names = [];
       split.shown.filter(function (c) { return vis().claim(c, { scope: scope }).open; }).forEach(function (c) {
         var m = CHALLENGE_NOTE.exec(vis().redact(c.text));

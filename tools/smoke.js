@@ -90,7 +90,7 @@ for (const rel of scriptOrder()) {
   } catch (err) {
     fail('script failed to load: ' + rel + ' — ' + (err && err.stack ? err.stack.split('\n').slice(0, 3).join(' | ') : err));
   }
-  if (/(^|\/)kb\.js$/.test(rel)) { addFixture(); addClipFixture(); }
+  if (/(^|\/)kb\.js$/.test(rel)) { addFixture(); addClipFixture(); addAheadFixture(); }
 }
 
 /* ---------- the held-with-an-action fixture (round thirteen) ----------
@@ -149,6 +149,31 @@ function addClipFixture() {
   link[L.claim_id] = id; link[L.entity_id] = ctl[E.entity_id]; if ('ordinal' in L) link[L.ordinal] = -1;
   t.claim_entity.rows.push(link);
   CLIP = { key: 'settings-controls.smoke-clip-fixture', text, head: head.slice(0, 40), drawnHeld: 0, drawnOpen: 0 };
+}
+
+/* ---------- the action-past-the-horizon fixture (round fourteen) ----------
+ * A grade 2 note from Chapter 5 with a grade 0 action, re-checked by a run
+ * with a status change so the Changes page lists it. At a position whose
+ * horizon is short of Chapter 5 its action must print nowhere (the check on
+ * every page below); at Chapter 4 (horizon 5) it must be offered, so the
+ * path is known to have been drawn. */
+var AHEAD; // set by addAheadFixture(), while the scripts load
+function addAheadFixture() {
+  const t = win.VCA_KB && win.VCA_KB.tables;
+  if (!t || !t.claim || !t.claim_check || !t.research_run || !t.research_run.rows.length) { fail('ahead fixture: the export lacks the tables it needs'); return; }
+  const C = Object.fromEntries(t.claim.cols.map((c, i) => [c, i]));
+  const id = Math.max.apply(null, t.claim.rows.map((r) => r[C.claim_id])) + 1;
+  const run = t.research_run.rows[0];
+  const row = t.claim.rows[0].slice();
+  const set = (k, v) => { if (k in C) row[C[k]] = v; };
+  AHEAD = { key: 'story-structure.smoke-fixture-ahead', action: 'Smoke ahead fixture action: from Chapter 5, never offered short of its horizon.', shownWithin: 0 };
+  set('claim_id', id); set('key', AHEAD.key); set('domain', 'story-structure'); set('text', 'Smoke ahead fixture note, graded 2, from Chapter 5.'); set('detail', null);
+  set('status', 'confirmed'); set('spoiler', 2); set('chapter_from', 5); set('chapter_to', null); set('dispute_id', null);
+  set('origin_run_id', run[0]); set('action', AHEAD.action); set('action_spoiler', 0);
+  set('spoils_until_chapter', null); set('spoils_until_mission_id', null);
+  t.claim.rows.push(row);
+  t.claim_check.rows.push([id, run[0], '2000-01-01', 'initial', 'reported', null, null]);
+  t.claim_check.rows.push([id, run[0], '2000-01-02', 'revised', 'confirmed', null, 'Smoke ahead fixture remark.']);
 }
 
 var FIX; // set by addFixture(), which runs while the scripts load, before this line
@@ -318,6 +343,34 @@ function huntSetup(VCA) {
   return { hunters, protRe, protSlugs };
 }
 
+/* ---------- actions from past the horizon (round fourteen) ----------
+ * A held note may offer its action, but never from a chapter past the one
+ * the reader looks ahead to. The redacted action of every graded note from
+ * past the horizon must appear on no page at that position. */
+function aheadActions(VCA) {
+  const vis = VCA.vis, store = VCA.store;
+  if (!vis.horizonLimit || !vis.claimGrade) return [];
+  const hz = vis.horizonLimit();
+  // An action text an open note also carries (seven dive sites share one)
+  // is printed for that note; it says nothing about the held one. Only a note
+  // open, or offering its action from within the horizon, counts here: an
+  // action offered from past it is what this check tests.
+  const past = (c) => !!c.chapterFrom && c.chapterFrom > hz && vis.claimGrade(c) > 0;
+  const shown = new Set(store.claims().filter((c) => { if (!c.action) return false; const v = vis.claim(c); return v.open || (v.action && !past(c)); }).map((c) => c.action));
+  return store.claims().filter((c) => c.action && !shown.has(c.action) && past(c))
+    .map((c) => {
+      // The action as this reader's page would print it. An action the
+      // redactor cut down to a held-back line (a line many notes print) is
+      // looked for by its longest stretch of its own words.
+      let t = vis.redact(c.action);
+      if (t.indexOf('(One sentence held back') >= 0) {
+        t = t.split(/\(One sentence held back[^)]*\)/).map((x) => x.trim()).sort((x, y) => y.length - x.length)[0] || '';
+      }
+      return { key: c.key, chapter: c.chapterFrom, text: t };
+    })
+    .filter((a) => a.text.length >= 24);
+}
+
 function huntDecode(html) {
   return html.replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 }
@@ -416,6 +469,7 @@ let currentState = '';
 for (const st of STATES) {
   try { st.setup(); } catch (err) { fail('could not set up state "' + st.name + '": ' + err.message); continue; }
   const hunt = st.name !== 'finished' ? huntSetup(VCA) : null;
+  const ahead = hunt ? aheadActions(VCA) : [];
   currentState = st.name;
   watching = !!hunt;
   for (const route of routes) {
@@ -439,6 +493,11 @@ for (const st of STATES) {
         }
         if (/<script/i.test(out.html)) fail('emits a script tag: ' + where);
         if (/\son[a-z]+\s*=/i.test(out.html.replace(/>[^<]*</g, '><'))) fail('emits an inline event handler: ' + where);
+        if (ahead.length) {
+          const lc = huntDecode(out.html);
+          ahead.forEach((a) => { if (lc.indexOf(a.text) >= 0) fail('an action from Chapter ' + a.chapter + ', past the horizon, is shown [' + st.name + ']: ' + a.key + ' at ' + where); });
+        }
+        if (AHEAD && hunt && vis.horizonLimit && vis.horizonLimit() >= 5 && /^\/changes/.test(route.pattern) && huntDecode(out.html).indexOf(AHEAD.action) >= 0) AHEAD.shownWithin++;
         if (CLIP && hunt && /^\/(browse|ref|controls)/.test(route.pattern)) {
           const lc = huntDecode(out.html);
           if (lc.indexOf(CLIP.head) >= 0 && lc.indexOf(CLIP.text) < 0) {
@@ -483,6 +542,11 @@ for (const st of STATES) {
 
 watching = false;
 
+if (AHEAD) {
+  if (!store.claim(AHEAD.key)) fail('ahead fixture: the store did not take the fixture note');
+  else if (!AHEAD.shownWithin) fail('ahead fixture: its action was never offered within the horizon, so the path was not tested');
+  notes.push('ahead fixture: action offered within the horizon ' + AHEAD.shownWithin + ' time(s); never past it');
+}
 if (CLIP) {
   if (!store.claim(CLIP.key)) fail('clip fixture: the store did not take the fixture note');
   else if (!CLIP.drawnHeld) fail('clip fixture: no page drew the clipped title while the name was held, so the clip boundary was not tested');

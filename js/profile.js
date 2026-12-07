@@ -459,7 +459,11 @@
     }
     if (!reason) return { open: true, reason: null, action: false };
     // Instruction before reason: the action may be safe when the claim is not.
+    // It still meets the horizon and the floor (round fifteen): a note from
+    // past the chapter the reader looks ahead to offers nothing, not even its
+    // action, because the spoiler test above runs before the horizon test.
     var action = reason === 'spoiler' && !!c.action && limitGrade(c.actionSpoiler || 0, noteChapter(c)) <= state.ceiling &&
+      !(!opts.ignoreHorizon && claimGrade(c) > 0 && c.chapterFrom && c.chapterFrom > horizonLimit()) &&
       (!FLOOR_RANK[c.status] || FLOOR_RANK[c.status] >= FLOOR_RANK[state.floor]) && actionReadable(c);
     return withWhy({ open: false, reason: reason, action: action }, reason,
       reason === 'spoiler' ? claimKind(c) : null, reason === 'spoiler' ? lg : claimGrade(c), c.chapterFrom || noteChapter(c));
@@ -574,13 +578,16 @@
 
   function isClaim(x) { return x && typeof x.text === 'string' && typeof x.status === 'string'; }
 
+  // `noActions`: for a view that prints only open notes (a table of counts),
+  // a note offering just its action is held and counted like any other.
   function split(items, opts) {
+    var noActions = !!(opts && opts.noActions);
     var shown = [], held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [],
       byKind: { story: 0, names: 0, unplaced: 0, ahead: 0, floor: 0 }, unset: positionUnset() };
     (items || []).forEach(function (x) {
       if (!x) return;
       var v = isClaim(x) ? visClaim(x, opts) : (x.checklist && x.key ? visItem(x, opts) : visEntity(x, opts));
-      if (v.open || v.action) { shown.push(x); return; }
+      if (v.open || (v.action && !noActions)) { shown.push(x); return; }
       held.total++;
       held[v.reason]++;
       if (v.kind) held.byKind[v.kind] = (held.byKind[v.kind] || 0) + 1;

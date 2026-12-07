@@ -1742,3 +1742,60 @@ pretrained language model: about 75 to 80% main is expected without one.
 The third blind set will be run on four candidates fixed before it is
 opened: words only, the adopted re-ranker as shipped, its one-byte form,
 and the re-ranker with a lower coverage floor.
+
+## D-056 · 2026-12-07 · Published on the owner's order; the outstanding issues run with agents at medium effort
+
+**Published.** The owner asked why the new material was not on the site
+and ordered it published. Commit 3713b97 was pushed after a passing gate
+on the same tree. This sets aside D-045's condition (two consecutive
+passing blind batches before any push) for that push, by the owner's
+ruling; the targets themselves stand and are not met (blind: 68.8% main,
+58.8% variants).
+
+Known at publication, and said to the owner before the push: one spoiler
+rule break (a held note's action shown past the reader's horizon); search
+short of target; D-054 unresolved.
+
+**"Run all", with Opus 5.5 agents at medium effort and detailed briefs.**
+The owner's order after a table of the four outstanding issues. Five
+sessions were reset to medium effort and briefed: the spoiler engineer
+(the horizon fix as one package), the search engineer (the re-ranker
+package, the candidate list for the third blind set, a download
+proposal), the editor (D-054 as an applicable package), and two
+researchers (readable pages for the notes D-054 would lower).
+
+**D-054 goes ahead as option (b).** The overseer reads "run all" as the
+owner's go-ahead on the recommended option: links to refusing sites stop
+counting as evidence under a new access code, each note takes the status
+its remaining links allow, nothing is deleted. Before the lowering is
+applied, researchers look for pages that may be read and cite those, so
+that notes fall only where nothing readable carries them. The 29 robbery
+valuables rows come first. If the owner meant otherwise, the lowering is
+one dated run and can be reversed from its ledger.
+
+**Not covered by "run all": any download.** A pretrained language model
+is a file download, which needs the owner's explicit yes to a named file,
+source and size. The search engineer writes that proposal and downloads
+nothing.
+
+**The weapons and vehicles researcher's list (same day).** Its scripts
+fetched 613 addresses on 77 hosts between 6 Dec 12:43 and 7 Dec 00:34
+UTC, all with a browser's User-Agent; 524 were served. On sites that
+refuse automated tools: GTABase 126 addresses (110 served), AlcastHQ 5,
+Insider Gaming 6, RockstarINTEL 4, PlayNews 1. The scripts are stopped.
+Notes at 3713b97 citing such a page from that session: 49 rest only on
+them, 135 on them plus other script-fetched pages, 154 also have a page
+reached properly or a relay record, 45 cite them only as a mention.
+Those are inside option (b)'s lowering.
+
+A further 338 notes cite no refusing site, but every page behind them
+was fetched by those scripts from sites that do not refuse the fetch
+tool. Options: (a) lower them too; (b) leave their status and re-read
+each page with the fetch tool in dated re-check runs, those readers land
+on most first. Chosen: (b). The fault there is how the page was asked
+for, not that the site said no; the pages may be read, so the repair is
+to read them properly, and the ledger will show when each was. Until a
+note is re-read its links keep `read` and its check history says how the
+first read was made. The researcher's held patches go in only after a
+fetch-tool re-read of each; two of them (asks only; relay records only)
+cite no page and are released.

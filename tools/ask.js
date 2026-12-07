@@ -660,12 +660,42 @@ vis.redact = function (text) {
   return out;
 };
 
+/* ---------- actions from past the horizon (round fourteen) ----------
+ * A held note may offer its action, but never from a chapter past the one
+ * the reader looks ahead to. The redacted action of every graded note from
+ * past the horizon must appear on no page at that position. */
+function aheadActions(VCA) {
+  const vis = VCA.vis, store = VCA.store;
+  if (!vis.horizonLimit || !vis.claimGrade) return [];
+  const hz = vis.horizonLimit();
+  // An action text an open note also carries (seven dive sites share one)
+  // is printed for that note; it says nothing about the held one. Only a note
+  // open, or offering its action from within the horizon, counts here: an
+  // action offered from past it is what this check tests.
+  const past = (c) => !!c.chapterFrom && c.chapterFrom > hz && vis.claimGrade(c) > 0;
+  const shown = new Set(store.claims().filter((c) => { if (!c.action) return false; const v = vis.claim(c); return v.open || (v.action && !past(c)); }).map((c) => c.action));
+  return store.claims().filter((c) => c.action && !shown.has(c.action) && past(c))
+    .map((c) => {
+      // The action as this reader's page would print it. An action the
+      // redactor cut down to a held-back line (a line many notes print) is
+      // looked for by its longest stretch of its own words.
+      let t = vis.redact(c.action);
+      if (t.indexOf('(One sentence held back') >= 0) {
+        t = t.split(/\(One sentence held back[^)]*\)/).map((x) => x.trim()).sort((x, y) => y.length - x.length)[0] || '';
+      }
+      return { key: c.key, chapter: c.chapterFrom, text: t };
+    })
+    .filter((a) => a.text.length >= 24);
+}
+
 let huntCache = { key: null, hs: null };
 function leaksIn(html, typed) {
   const p = profile.get();
   const key = [p.stage, p.chapter, p.bookmark, p.ceiling, p.horizon, p.floor].join('|');
-  if (huntCache.key !== key) huntCache = { key, hs: huntSetup(VCA) };
-  return huntPage(huntCache.hs, html, '', typed).map((f) => f.kind === 'address' ? f.name + ' (in an address: ' + f.at + ')' : f.name);
+  if (huntCache.key !== key) huntCache = { key, hs: huntSetup(VCA), ahead: aheadActions(VCA) };
+  const lc = huntDecode(String(html || ''));
+  return huntPage(huntCache.hs, html, '', typed).map((f) => f.kind === 'address' ? f.name + ' (in an address: ' + f.at + ')' : f.name)
+    .concat(huntCache.ahead.filter((a) => lc.indexOf(a.text) >= 0).map((a) => 'an action from Chapter ' + a.chapter + ', past the horizon (' + a.key + ')'));
 }
 
 /* ---------- run ---------- */
