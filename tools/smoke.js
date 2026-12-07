@@ -488,13 +488,17 @@ function chapterGrammar() {
  *
  * A source's title is the publisher's wording. If redaction would change it,
  * it is not printed half-redacted: the publisher and kind stand in, with the
- * reason, and the link stays. Checked for every open source on its evidence
- * row and its card at a few positions, and for two titles the editor found
- * (one naming a later chapter at ceiling 1, one at Chapter 1) by key.
+ * reason. The links stay, unless the address (the original's URL or the
+ * source record's key) spells what the title held: then neither the
+ * original nor the record is a link on its row, card or mark, and its record
+ * page, reached by a typed address, shows a veil. Checked for every open
+ * source at a few positions, and by key for four sources the editor found.
  */
 const TITLE_FIXTURES = [
-  { source: 'reddit-about-end-of-chapter-4-and-start-of', pos: { chapter: 3, ceiling: 1 } },
-  { source: 'beebom-gta-6-chapter-3-missables-items', pos: { chapter: 1, ceiling: 1 } },
+  { source: 'reddit-about-end-of-chapter-4-and-start-of', pos: { chapter: 3, ceiling: 1 }, link: false },
+  { source: 'beebom-gta-6-chapter-3-missables-items', pos: { chapter: 1, ceiling: 1 }, link: false },
+  { source: 'beebom-gta-6-chapter-3-missables-items', pos: { chapter: 1, ceiling: 0 }, link: false },
+  { source: 'alcasthq-gta-6-register-cars', pos: { chapter: 1, ceiling: 0 }, link: true },
 ];
 function shownTitles(html) {
   const out = [], re = /class="(?:srow-title|scard-title)"[^>]*>([\s\S]*?)<\/(?:a|span|h3)>/g;
@@ -503,24 +507,46 @@ function shownTitles(html) {
   while ((m = re.exec(html))) out.push(huntDecode(m[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim());
   return out;
 }
+function hrefsIn(html) {
+  const out = [], re = /\bhref="([^"]*)"/g;
+  let m;
+  while ((m = re.exec(html))) out.push(huntDecode(m[1]));
+  return out;
+}
+// The source's two addresses, if any of them is a link in `html`.
+function sourceLinks(src, html) {
+  const rec = VCA.href('source', src.key), hs = hrefsIn(html);
+  return hs.filter((h) => h === rec || (src.url && (h === src.url || h.indexOf(src.url.replace(/^https?:\/\//, '')) >= 0)));
+}
 function sourceTitles() {
-  const vis = VCA.vis;
-  const store = VCA.store;
-  let checked = 0, held = 0;
+  const vis = VCA.vis, store = VCA.store;
+  const recRoute = routes.find((r) => r.pattern === '/sources/:key?');
+  let checked = 0, held = 0, linksHeld = 0;
   [{ chapter: 1, ceiling: 0 }, { chapter: 1, ceiling: 1 }, { chapter: 3, ceiling: 0 }, { chapter: 3, ceiling: 1 }].forEach((pos) => {
     profile.reset(); profile.placeAt({ chapter: pos.chapter }); profile.set({ ceiling: pos.ceiling });
     store.sources().forEach((src) => {
       const vs = vis.source(src);
       if (!vs.open || !src.title) return;
+      const tag = 'source titles [' + src.key + ' @ chapter ' + pos.chapter + ', ceiling ' + pos.ceiling + ']';
       const half = vis.redact(src.title);
-      [VCA.ui.sourceRow(src), VCA.ui.sourceCard(src)].forEach((h) => {
+      const row = VCA.ui.sourceRow(src), card = VCA.ui.sourceCard(src), mark = VCA.ui.sourceMark(src);
+      [row, card].forEach((h) => {
         shownTitles(h).forEach((t) => {
           checked++;
-          if (half !== src.title && (t === half || t.indexOf(half) >= 0)) fail('source titles [' + src.key + ' @ chapter ' + pos.chapter + ', ceiling ' + pos.ceiling + ']: the title is printed half-redacted');
+          if (half !== src.title && (t === half || t.indexOf(half) >= 0)) fail(tag + ': the title is printed half-redacted');
         });
-        if (vs.redacted && h.indexOf('Title held') < 0) fail('source titles [' + src.key + ']: title held with no reason given');
+        if (vs.redacted && h.indexOf(vs.linkHeld ? 'Title and link held' : 'Title held') < 0) fail(tag + ': title held with no reason given');
       });
       if (vs.redacted) held++;
+      if (vs.linkHeld) {
+        linksHeld++;
+        if (!vs.redacted) fail(tag + ': a link is held but the title is not');
+        [['row', row], ['card', card], ['mark', mark]].forEach(([w, h]) => { if (sourceLinks(src, h).length) fail(tag + ': its address is a link on its ' + w + ', though it spells what the title held'); });
+        if (recRoute) {
+          const page = recRoute.handler({ key: src.key }, {}).html, text = huntDecode(page);
+          if (text.indexOf(src.title) >= 0 || text.indexOf(half) >= 0 || (src.url && text.indexOf(src.url) >= 0)) fail(tag + ': its record page prints its title or address');
+        }
+      } else if (vs.redacted && src.url && !sourceLinks(src, row).length) fail(tag + ': the title is held but the link is gone, though the address does not spell it');
     });
   });
   TITLE_FIXTURES.forEach((f) => {
@@ -531,11 +557,13 @@ function sourceTitles() {
     if (!vs.open || !vs.redacted) { fail(tag + ': the title is not held here, so the fixture cannot bite'); return; }
     const row = VCA.ui.sourceRow(src), t = shownTitles(row)[0] || '';
     if (t.toLowerCase().indexOf(String(src.publisher).toLowerCase()) !== 0 || huntDecode(row).indexOf(src.title) >= 0) fail(tag + ': printed "' + t + '", not the publisher and kind');
-    if (row.indexOf('href="' + src.url) < 0 && src.url) fail(tag + ': the link to the original is gone');
+    const links = sourceLinks(src, row + VCA.ui.sourceCard(src) + VCA.ui.sourceMark(src));
+    if (f.link && links.length < 2) fail(tag + ': the links should stay (the address does not spell what the title held)');
+    if (!f.link && links.length) fail(tag + ': its address is still a link: ' + links.join(', '));
     profile.reset(); profile.placeAt({ stage: 'finished' });
-    if (shownTitles(VCA.ui.sourceRow(src))[0] !== src.title) fail(tag + ': a finished reader does not see the title either, so the fixture cannot bite');
+    if (shownTitles(VCA.ui.sourceRow(src))[0] !== src.title || sourceLinks(src, VCA.ui.sourceRow(src)).length < 2) fail(tag + ': a finished reader does not see the title and links either, so the fixture cannot bite');
   });
-  notes.push('source titles: ' + checked + ' printed title(s) checked at 4 positions, ' + held + ' held; ' + TITLE_FIXTURES.length + ' fixture(s) by key');
+  notes.push('source titles: ' + checked + ' printed title(s) checked at 4 positions, ' + held + ' held, ' + linksHeld + ' with their links; ' + TITLE_FIXTURES.length + ' fixture(s) by key');
 }
 
 /* ---------- the leak hunt (kept in step with tools/ask.js) ----------

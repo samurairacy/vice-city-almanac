@@ -1064,7 +1064,13 @@
     var name = sourceName(src);
     var head = u.pageHead(name, { kicker: 'Source · tier ' + src.tier, crumbs: crumbs });
     var body = '';
-    if (open) {
+    // Reached by a typed or saved address: a source whose title and link are
+    // held prints neither here either, only a veil with the reason.
+    var linkHeld = !vis().isPeeked(scope) && vis().source(src).linkHeld;
+    if (open && linkHeld) {
+      body += u.veil({ total: 1, spoiler: 1, horizon: 0, floor: 0, items: [src] }, scope) +
+        para('The title and address of this source are held back: they name something ahead of you. Its tier, kind and how it was read are below.', 'muted');
+    } else if (open) {
       body += u.sourceCard(src);
     } else {
       body += u.veil({ total: 1, spoiler: 1, horizon: 0, floor: 0, items: [src] }, scope) +

@@ -1369,6 +1369,29 @@
     return false;
   }
 
+  // Does a source's address spell what its title held? `shown` is the title
+  // as redaction prints it. The URL and key are read as words: a later
+  // chapter's number ("chapter-4-missables") counts, and so does any word
+  // redaction took out of the title ("bank-robbery").
+  var ADDRESS_STOP = /^(?:the|and|for|with|from|how|what|gta|vi|guide|best|all|every|your|you|get|to|in|of|on|a|an)$/;
+  function addressShows(s, shown) {
+    var words = (String(s.url || '') + ' ' + String(s.key || '')).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    var bound = chapterBound();
+    for (var i = 0; i + 1 < words.length; i++) {
+      // "chapter-4", and "chapter_24" for "Chapter 2-4" with its dash dropped
+      if (/^chapters?$/.test(words[i]) && /^[1-5]{1,2}$/.test(words[i + 1]) &&
+        words[i + 1].split('').some(function (d) { return +d > bound; })) return true;
+      var glued = words[i].match(/^chapters?([1-5])$/);
+      if (glued && +glued[1] > bound) return true;
+    }
+    var kept = shown.toLowerCase().split(/[^a-z0-9]+/);
+    var gone = s.title.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) {
+      return w.length > 2 && !ADDRESS_STOP.test(w) && !/^chapters?$|^\d+$/.test(w) && kept.indexOf(w) < 0;
+    });
+    // "Bret's" in a title is "brets" in an address
+    return gone.some(function (w) { return words.indexOf(w) >= 0 || words.indexOf(w + 's') >= 0; });
+  }
+
   // A source's headline can give the story away ("How to get the best
   // ending"). It is shown when the source backs at least one claim the
   // reader may see; otherwise only the publisher is named. A source whose
@@ -1377,17 +1400,24 @@
   // publisher's wording: it passes through the same redaction as note text
   // (held names, later chapter numbers), and if that would change it, it is
   // not printed half-redacted. `redacted` says so; the views print the
-  // publisher and kind in its place, with the reason, and keep the link.
+  // publisher and kind in its place, with the reason. The links stay unless
+  // the address itself (the original's URL or the source record's key)
+  // spells what the title held: then `linkHeld`, and neither is a link.
   function visSource(s) {
     if (!s) return { open: false, reason: 'spoiler' };
     if (state.stage === 'finished') return { open: true, reason: null };
     if (spellsHeld(s.key) || spellsHeld(s.url)) return withWhy({ open: false, reason: 'spoiler', address: true }, 'spoiler', 'names', 1, null);
-    var redacted = !!s.title && redact(s.title) !== s.title;
+    var redacted = false, linkHeld = false;
+    if (s.title) {
+      var shown = redact(s.title);
+      redacted = shown !== s.title;
+      linkHeld = redacted && addressShows(s, shown);
+    }
     for (var i = 0; i < s.claims.length; i++) {
       var c = store.claim(s.claims[i].claim);
-      if (c && (claimGrade(c) <= state.ceiling || claimPassed(c))) return { open: true, reason: null, redacted: redacted };
+      if (c && (claimGrade(c) <= state.ceiling || claimPassed(c))) return { open: true, reason: null, redacted: redacted, linkHeld: linkHeld };
     }
-    if (!s.claims.length) return { open: true, reason: null, redacted: redacted };
+    if (!s.claims.length) return { open: true, reason: null, redacted: redacted, linkHeld: linkHeld };
     // Held with the claims it backs: say why the first of them is held.
     var first = store.claim(s.claims[0].claim);
     return withWhy({ open: false, reason: 'spoiler' }, 'spoiler', first ? claimKind(first) : 'story', first ? claimGrade(first) : 0, null);

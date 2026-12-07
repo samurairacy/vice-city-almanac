@@ -307,12 +307,14 @@
     var src = sourceOf(source);
     if (!src) return '';
     var access = opts && opts.access !== undefined ? opts.access : src.access;
-    // A source whose key or address spells a held name is not a link
-    // (vis.source(...).address): the publisher stands in, unlinked.
-    if (visSource(src).address) {
+    // A source whose key or address spells a held name, or what its held
+    // title says (vis.source(...).address / .linkHeld), is not a link: the
+    // publisher stands in, unlinked.
+    var vm = visSource(src);
+    if (vm.address || (vm.open && vm.linkHeld)) {
       return '<span class="src" data-veiled="true">' + tierStamp(src.tier) +
         '<span class="src-name">' + esc(publisherName(src)) + '</span>' + accessFlag(access) +
-        '<span class="sr-only"> (source held back: its address names a story spoiler)</span></span>';
+        '<span class="sr-only"> (' + (vm.address ? 'source held back: its address names a story spoiler' : 'link held: it names something ahead of you') + ')</span></span>';
     }
     return '<a class="src" href="' + esc(href('source', src.key)) + '">' + tierStamp(src.tier) +
       '<span class="src-name">' + esc(sourceName(src)) + '</span>' + accessFlag(access) + '</a>';
@@ -1490,10 +1492,12 @@
     var open = vs.open;
     // Held for its address: no link to the original and no record link,
     // since both would spell the held name.
-    var url = vs.address ? null : safeUrl(src.url);
+    var linkHeld = open && !!vs.linkHeld;
+    var url = vs.address || linkHeld ? null : safeUrl(src.url);
     var access = opts.access || src.access;
     // Closed: the publisher stands in for the headline, which can give the story away.
-    // Open but naming something ahead: publisher and kind stand in, the link stays.
+    // Open but naming something ahead: publisher and kind stand in; the links
+    // stay unless the address spells it too.
     var titleHeld = open && vs.redacted;
     var title = titleHeld ? heldTitle(src) : open ? (src.title || src.url || src.key) : publisherName(src);
     var meta = [open && !titleHeld ? sourceName(src) : null, titleHeld ? null : label('source_kind', src.kind), src.published ? timeTag(src.published) : null];
@@ -1506,8 +1510,8 @@
       (metaHtml ? '<span class="srow-meta">' + metaHtml + '</span>' : '') + '</div></div>' +
       '<div class="srow-tags">' +
       (opts.stance ? '<span class="stance" data-stance="' + esc(opts.stance) + '">' + icon(STANCE_ICON[opts.stance] || 'dot') + esc(label('stance', opts.stance)) + '</span>' : '') +
-      accessLabel(access) + (titleHeld ? titleHeldTag() : '') + metrics(src, access) +
-      (vs.address ? '' : '<a class="srow-rec" href="' + esc(href('source', src.key)) + '">Source record</a>') + '</div>' +
+      accessLabel(access) + (titleHeld ? titleHeldTag(linkHeld) : '') + metrics(src, access) +
+      (vs.address || linkHeld ? '' : '<a class="srow-rec" href="' + esc(href('source', src.key)) + '">Source record</a>') + '</div>' +
       (opts.note && open ? '<p class="srow-note">' + esc(opts.note) + '</p>' : '') + '</div>';
   }
 
@@ -1521,7 +1525,8 @@
     var pub = src.publisher || (src.community && src.community.name) || '';
     return pub && kind ? pub + ' · ' + kind : (pub || kind || 'Source');
   }
-  function titleHeldTag() { return '<span class="acc-full" data-acc="held">' + icon('veil') + 'Title held: it names something ahead of you</span>'; }
+  function titleHeldText(linkHeld) { return linkHeld ? 'Title and link held: they name something ahead of you' : 'Title held: it names something ahead of you'; }
+  function titleHeldTag(linkHeld) { return '<span class="acc-full" data-acc="held">' + icon('veil') + titleHeldText(linkHeld) + '</span>'; }
 
   // Per-row access in plain words; first-hand reading needs no flag.
   function accessLabel(access) {
@@ -1554,7 +1559,8 @@
     if (!src) return '';
     var vsc = visSource(src);
     var open = vsc.open;
-    var url = vsc.address ? null : safeUrl(src.url);
+    var linkHeld = open && !!vsc.linkHeld;
+    var url = vsc.address || linkHeld ? null : safeUrl(src.url);
     var titleHeld = open && vsc.redacted;
     var title = titleHeld ? heldTitle(src) : open ? (src.title || url || src.key) : publisherName(src);
     var reach = metrics(src, src.access);
@@ -1573,10 +1579,10 @@
     return '<article class="scard" data-t="' + esc(src.tier) + '"' + (open ? '' : ' data-veiled="true"') + '>' +
       '<p class="plate">' + esc(open ? sourceName(src) : publisherName(src)) + '</p>' +
       '<h3 class="scard-title">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + icon('ext') + '<span class="sr-only"> (opens the original in a new tab)</span></a>' : esc(title)) + '</h3>' +
-      (open ? (titleHeld ? '<p class="srow-held">' + icon('veil') + 'Title held: it names something ahead of you</p>' : '') : '<p class="srow-held">' + icon('veil') + (vsc.address ? 'Source held back: its address names a story spoiler' : 'Headline held back: story spoiler') + '</p>') +
+      (open ? (titleHeld ? '<p class="srow-held">' + icon('veil') + titleHeldText(linkHeld) + '</p>' : '') : '<p class="srow-held">' + icon('veil') + (vsc.address ? 'Source held back: its address names a story spoiler' : 'Headline held back: story spoiler') + '</p>') +
       '<dl class="facts facts--tight">' + rows.map(function (r) { return '<div class="fact"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' +
       (src.note && open ? '<p class="srow-note">' + esc(src.note) + '</p>' : '') +
-      '<p class="scard-foot">' + (vsc.address ? '<span class="muted">' + esc(n ? plural(n, 'note rests', 'notes rest') + ' on it' : 'No note rests on it yet') + '</span>'
+      '<p class="scard-foot">' + (vsc.address || linkHeld ? '<span class="muted">' + esc(n ? plural(n, 'note rests', 'notes rest') + ' on it' : 'No note rests on it yet') + '</span>'
         : '<a href="' + esc(href('source', src.key)) + '">' + (n ? esc(plural(n, 'note rests', 'notes rest')) + ' on it' : 'No note rests on it yet') + icon('chev') + '</a>') + '</p></article>';
   }
 
