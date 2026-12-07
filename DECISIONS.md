@@ -1820,3 +1820,64 @@ Digital Citizen, GameSpot, tracker.gg, metaforge.app, egamersworld,
 Sportskeeda. Dexerto serves the fetch tool navigation without article
 text; the browser pane would need the owner to allow the site, so ten
 weapons notes that needed it are left out.
+
+## D-057 · 2026-12-07 · Third blind set: the 8-bit re-ranker ships; what the judges saw ahead is fixed in the notes
+
+The third blind pre-batch ran on 8fe94e9 with four candidates fixed and
+hashed before the set was opened (240 questions, 237 answerable; eight
+judges, two per part, then a reconciler; one run per candidate; strict,
+own positions). Top three, main / variants:
+
+| Candidate | Main | Variants | Wrongly withheld |
+| :-- | --: | --: | --: |
+| 1 words only | 66.7% | 59.1% | 4 |
+| 2 re-ranker as shipped | 72.6% | 64.7% | 4 |
+| 3 re-ranker, 8-bit file | 72.6% | 64.7% | 4 |
+| 4 re-ranker, coverage floor 0.3 with a guard | 74.3% | 65.1% | 1 |
+
+Targets are 95% / 85%. Passing blind batches: still zero.
+
+**By D-051's rule.** 2 over 1 stands (+5.9 main). 3 against 2 is level,
+so the cheaper page wins: the 8-bit file ships (about 0.42 MB against
+0.69 MB). 4 gains 1.7 points on main, under the three the rule asks, so
+it is not adopted, though it withholds less; the rule was fixed before
+the set was opened and is not bent after it. The floor may be put
+forward again in the next candidate list.
+
+**Shown ahead.** The harness counted 0 on every candidate. The judges,
+reading the text, counted 65 pages on the shipped ranking (72 on words
+only): 82 distinct items of three kinds. Options: (a) read "shown ahead
+0" by the judges' count and adopt nothing; (b) read it as the rule was
+written, by the harness, and treat the judges' list as a fault in the
+notes and the redactor, to be fixed whatever ranks them. Chosen: (b).
+The items are nearly the same on every candidate and fewer on the
+re-ranker than on words alone, so withdrawing the re-ranker would show
+more ahead, not less.
+
+- Kind A (34): a story event, an exit or a name in a note graded open,
+  or dated earlier than what it reveals. Regraded or re-dated by an
+  editor; when unsure, higher.
+- Kind B (6): the redactor replaces a held one-word name inside other
+  names ("Sunset" inside a car's and a street's name), and the stand-in
+  itself gives a later chapter's structure. A code fault, for the
+  spoiler engineer, with fixtures.
+- Kind C (42): the chapter in which something unlocks, stated to a
+  reader who asked to see nothing ahead. The judges were not of one
+  mind. Ruling: it counts. A reader at the strictest setting is told
+  "later in the story", and the chapter sits in a graded note. When
+  unsure, grade higher.
+
+The harness's leak hunt looks for held names and held actions; it
+cannot read a sentence. Each kind A and C note fixed becomes a harness
+expectation (the page at that position must not contain the clause),
+so a fixed leak cannot return unseen.
+
+**Withheld wrongly.** Beyond the four answers, the judges counted 157
+held entries on 100 pages that the reader had already passed or that
+hold no story. For the spoiler engineer to read and sort: rule fault,
+grade fault, or right as it is.
+
+**The set** is now development material. Its misses on the shipped
+ranking: 35 ranked fourth or lower, 25 the reader's words do not reach,
+4 veiled, 1 on unsearched lines; 21 topics no note holds go to the
+researchers.
