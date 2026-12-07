@@ -725,8 +725,8 @@
   },
   {
     "id": "economy.checking-limit-raised-by-story",
-    "text": "Checking-limit upgrades come from main-story progress: the BuckMe setup, one mission each in Chapters 2 and 3, and the start of Chapter 4.",
-    "detail": "Settle by depositing past a savings goal before the Chapter 2 limit mission and checking whether the limit moves. Four tier 2 guides cited here tie the upgrades to the story (GTABase's later page, KeenGamer, Insider Gaming, Game Rant), though only GTABase and KeenGamer name each step; GTABase's earlier page ties each limit to a savings goal.",
+    "text": "Checking-limit upgrades come from main-story progress: the BuckMe setup first, then further steps as the story goes on.",
+    "detail": "Settle by depositing past a savings goal before the next story step that raises the limit and checking whether the limit moves. Four tier 2 guides cited here tie the upgrades to the story (GTABase's later page, KeenGamer, Insider Gaming, Game Rant), though only GTABase and KeenGamer name each step; GTABase's earlier page ties each limit to a savings goal.",
     "kind": "mechanic",
     "status": "disputed",
     "spoiler": 1,
@@ -822,7 +822,7 @@
   {
     "id": "economy.checking-limit-raised-by-savings-goals",
     "text": "Reaching a Family Savings goal raises your checking limit: the $10,000 goal comes with a $100,000 limit and the $100,000 goal with $500,000.",
-    "detail": "PowerPyx and Of Zen And Computing give the goal-and-limit table, and both say the $2,000,000 tier arrives at the start of Chapter 4 whatever you have saved; PowerPyx adds that each new goal opens only as the story moves on. GTABase's later page ties the limits to story missions instead.",
+    "detail": "PowerPyx and Of Zen And Computing give the goal-and-limit table, and both say the $2,000,000 tier arrives later in the story whatever you have saved; PowerPyx adds that each new goal opens only as the story moves on. GTABase's later page ties the limits to story missions instead.",
     "kind": "mechanic",
     "status": "disputed",
     "spoiler": 0,
@@ -1047,7 +1047,7 @@
   {
     "id": "economy.premium-at-chapter-4",
     "text": "The $2,000,000 checking tier (Black, shown in the app as Premium) comes with story progress early in Chapter 4, not from your savings; KeenGamer puts it at the start of the chapter.",
-    "detail": "PowerPyx lists the Black account and its $2,000,000 limit as a reward of the Chapter 4 mission Another Life, which is not the chapter's first. KeenGamer says checking limits rise only through the main story. Of Zen and Computing says Premium comes automatically whatever your savings, though its own table gives Premium a $500,000 goal.",
+    "detail": "PowerPyx lists the Black account and its $2,000,000 limit as a reward of the Chapter 4 mission Another Life, which is not the chapter's first. KeenGamer says checking limits rise only through the main story. Of Zen and Computing says Premium comes automatically whatever your savings, though its own table gives Premium a $500,000 goal. GTABase's later page and KeenGamer put the earlier steps at the BuckMe setup and one mission each in Chapters 2 and 3 (the note on story-driven limits).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -3691,11 +3691,11 @@
     "impact": 3
   },
   {
-    "id": "economy.dont-upgrade-chapter-1-car",
+    "id": "economy.chapter-1-car-upgrades",
     "text": "Do not spend on upgrades for Jason's Chapter 1 car, because it does not carry over.",
     "detail": null,
     "action": "In Chapter 1, don't spend money upgrading Jason's Ganado.",
-    "action_spoiler": 0,
+    "action_spoiler": 2,
     "kind": "warning",
     "status": "confirmed",
     "spoiler": 2,
@@ -6095,7 +6095,7 @@
   {
     "id": "economy.large-bank-vaults",
     "text": "Eight large bank vaults open near the end of Chapter 4, after That's Where The Money Is..., and pay up to about $205,000 a job, depending on the bank.",
-    "detail": null,
+    "detail": "A vault robbery also earns A Classic Blitz Play, and the 100% checklist needs all eight, so the trophy comes with them (the armoured-truck trophy note's sources).",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -6938,7 +6938,7 @@
   },
   {
     "id": "economy.better-fences-later",
-    "text": "Hold valuable loot until Chapter 3 if you can, because better-paying fences unlock as the story advances.",
+    "text": "Hold valuable loot for later if you can, because better-paying fences unlock as the story advances.",
     "detail": "KeenGamer gives this advice for narcotics; PowerPyx says better fences unlock as you advance. Stash bags you carry are lost on death or arrest (see the note on what being busted costs).",
     "action": "Sell any loot you are holding before you start Tourist Trap.",
     "action_spoiler": 1,
@@ -8004,11 +8004,11 @@
   {
     "id": "economy.red-barn-respawn-loop",
     "text": "A barn near Hamlet refills its cocaine and cash after a character switch or a manual save and reload, so its loot can be taken again: Beebom's runs gave about $11,300 first, then about $8,600.",
-    "detail": "Beebom says a new player must first be past a Chapter 2 mission for Moses; Kami-labs reports guides advising to wait until Chapter 1 or Chapter 2 is over. The 30 November patch notes do not mention the barn; status after 930.087.001 not verified.",
+    "detail": "Beebom says a new player must first be past a Chapter 2 mission for Moses; Kami-labs reports guides advising to wait until a chapter is over. The 30 November patch notes do not mention the barn; status after 930.087.001 not verified.",
     "kind": "exploit",
     "status": "reported",
-    "spoiler": 0,
-    "chapter_from": 1,
+    "spoiler": 1,
+    "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -8491,8 +8491,8 @@
   },
   {
     "id": "economy.fence-donnie-rates",
-    "text": "Donnie's trailer in Key Lento buys after Clean Up After Donnie: low for narcotics, very low for jewelry and marked bills, through a drop box; it closes for good after Swamped.",
-    "detail": "Red Bull says it closes shortly before Swamped. PowerPyx and games.gg put the trailer in south Key Lento, Beebom in the north across from Nifty Threads; the map icon settles it in game.",
+    "text": "Donnie's trailer in Key Lento buys after Clean Up After Donnie: low for narcotics, very low for jewelry and marked bills, through a drop box.",
+    "detail": "PowerPyx and games.gg put the trailer in south Key Lento, Beebom in the north across from Nifty Threads; the map icon settles it in game.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
@@ -9204,13 +9204,13 @@
     "impact": 1
   },
   {
-    "id": "economy.kenton-away-after-chapter-1",
+    "id": "economy.kenton-treasure-timing",
     "text": "After Chapter 1 Kenton is away until Chapter 2 or 3, KeenGamer says; the guide does not say what happens to treasure you find in the meantime.",
     "detail": null,
     "kind": "fact",
     "status": "reported",
     "spoiler": 1,
-    "chapter_from": 1,
+    "chapter_from": 2,
     "chapter_to": null,
     "platform": null,
     "audience": [
@@ -9250,8 +9250,8 @@
   },
   {
     "id": "economy.hold-narcotics-for-best-fence",
-    "text": "Narcotics from robberies are worth keeping for Tyrone, KeenGamer's best drug buyer from Chapter 3; the Chapter 1 fences, Brian and Donnie, pay very little and later vanish.",
-    "detail": "KeenGamer's advice; it lists Dunk, from Chapter 2, at low for narcotics. The trade-off: stash bags you carry are lost if you die or are arrested before selling (see the note on what being busted costs), and Chapter 1 money does not survive the chapter anyway. Yasmani's rates are in the note on where to sell loot. The 100% checklist needs $100,000 of narcotics fenced (KeenGamer).",
+    "text": "Narcotics from robberies are worth keeping for a better-paying drug buyer who comes later in the story, by KeenGamer's account; the first fences you meet pay very little.",
+    "detail": "KeenGamer's advice. The trade-off: stash bags you carry are lost if you die or are arrested before selling (see the note on what being busted costs). Each fence's rates are in the note on where to sell loot. The 100% checklist needs $100,000 of narcotics fenced (KeenGamer).",
     "kind": "tip",
     "status": "reported",
     "spoiler": 1,
@@ -9875,8 +9875,8 @@
   {
     "id": "economy.car-buyer-or-fences",
     "text": "Moses or the fences? Moses pays about $1,000 to $5,000 per untracked car, with a cooldown between sales; Chapter 2's fences pay little for loot. No guide read prices drugs, jewellery or marked bills per item, so none compares the two.",
-    "detail": "KeenGamer rates its fences' drug prices from very low (the first ones) to high (Tyrone); Tyrone pays most for drugs and Yasmani most for jewellery and marked bills, both from Chapter 3. VGC says sleeping ends Moses's cooldown; PowerPyx gives about two minutes. GTABase is cited for a daily cap on vehicle sales; its page refused us on 7 Dec.",
-    "action": "In Chapter 2, sell cars to Moses up to the daily cap and keep drugs and jewellery for the better fences of Chapter 3.",
+    "detail": "KeenGamer rates its fences' drug prices from very low (the first ones) to high, and two fences met later in the story pay most: one for drugs, one for jewellery and marked bills. VGC says sleeping ends Moses's cooldown; PowerPyx gives about two minutes. GTABase is cited for a daily cap on vehicle sales; its page refused us on 7 Dec. Chapter 2 also adds Demolition Derby, Jason's hunting for Bret (a boar about $2,500) and gang hideouts, by Red Bull's list; Game Rant says some Chapter 2 robbery jobs pay over $30,000.",
+    "action": "Once a buyer for stolen cars opens to you, sell cars there for steady cash, and keep drugs and jewellery for the better fences that come later in the story.",
     "kind": "open-question",
     "status": "confirmed",
     "spoiler": 1,
@@ -10431,8 +10431,8 @@
   },
   {
     "id": "economy.early-game-money",
-    "text": "Best early money: in Chapter 1, gang hideouts and the South Vice-Dale warehouse ($12,000 or more) beat store tills ($200 to $400); from Chapter 2, sell untracked cars to Moses, most for $1,000 to $5,000, a couple of minutes a car.",
-    "detail": "Game Rant's Chapter 1 figures: till $200 to $400, back room $100 to $300, indoor ATM $200 to $500; stores in Hamlet can give over $10,000 in a few minutes, by its author's reckoning. The warehouse: Game Rant counts 13 bags of drugs, a safe of over $1,500 and a card worth about $6,000 at a pawn shop; Red Bull puts the whole at about $13,000, the card included. Game Rant says its loot comes back on a reload, which it calls a glitch. KeenGamer's Apollo Aggregates warehouse (about $14,400, sold to Donnie) may be the same place. Red Bull's Chapter 1 list adds Three Sheets Liquor (a vent of about $1,300 to $1,500 and a safe of under $1,000 to over $6,000), the Kingfishers' shacks (near $2,000) and four drug recoveries (about $900 each). Moses' garage reopens in a couple of minutes (KeenGamer, PowerPyx). Chapter 2 adds Demolition Derby, Jason's hunting for Bret (a boar about $2,500) and gang hideouts (Red Bull, no figure); Game Rant says some Chapter 2 robbery jobs pay over $30,000. Read the Family Savings notes before grinding in Chapter 1.",
+    "text": "Best early money: in Chapter 1, gang hideouts and the South Vice-Dale warehouse ($12,000 or more) beat store tills ($200 to $400); selling stolen cars and better-paying jobs come later in the story.",
+    "detail": "Game Rant's Chapter 1 figures: till $200 to $400, back room $100 to $300, indoor ATM $200 to $500; stores in Hamlet can give over $10,000 in a few minutes, by its author's reckoning. The warehouse: Game Rant counts 13 bags of drugs, a safe of over $1,500 and a card worth about $6,000 at a pawn shop; Red Bull puts the whole at about $13,000, the card included. Game Rant says its loot comes back on a reload, which it calls a glitch. KeenGamer's Apollo Aggregates warehouse (about $14,400, sold to Donnie) may be the same place. Red Bull's Chapter 1 list adds Three Sheets Liquor (a vent of about $1,300 to $1,500 and a safe of under $1,000 to over $6,000), the Kingfishers' shacks (near $2,000) and four drug recoveries (about $900 each). Read the Family Savings notes before grinding in Chapter 1.",
     "action": null,
     "kind": "recommendation",
     "status": "reported",
@@ -11588,7 +11588,7 @@
   },
   {
     "id": "economy.story-or-side-jobs-money",
-    "text": "Story missions pay set sums and cannot be replayed for pay; the Chapter 3 and 4 heists pay $120,000 and $250,000. Side work repeats: vaults $65,000 to $205,000 a run, Pilot Pete $10,000 to $20,000. No guide read totals the story's pay.",
+    "text": "Story missions pay set sums and cannot be replayed for pay; the Chapter 3 heist pays $120,000. Side work repeats: vaults $65,000 to $205,000 a run, Pilot Pete $10,000 to $20,000. No guide read totals the story's pay.",
     "detail": "Before launch Rockstar's Rob Nelson told Famitsu that mission pay alone would not fund the story (Notebookcheck), and the story does pause until you hold set sums (see that note). Red Bull says early cash comes mostly from missions and barely covers a few upgrades; Insider Gaming says income grows and bigger robberies open as the story moves on. The Chapter 3 heist's pay is disputed. Derby wins pay about $3,800 to $6,300 (Red Bull); FandomWire has Yago's first race paying $3,000. Read on 7 Dec: Red Bull, eGamers, iGeeksBlog, Player.One, Insider Gaming, TheGamer, The Tab, GAMES.GG, FinalBoss, NiaDB (its money-per-hour page had no runs), PowerPyx, VGC. Asked of the relay.",
     "action": null,
     "kind": "open-question",
