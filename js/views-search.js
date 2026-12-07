@@ -96,14 +96,17 @@
   // all ask for the same query, so it is answered once.
   // The reader's chapter goes along only so "this chapter" can be read as
   // a number; search ranks the same for every reader otherwise.
-  var lastRun = { q: null, here: null, r: null };
+  // A search answered before the re-ranker arrived (D-051) is answered again
+  // after: the order changes, so the cached answer is not reused.
+  var lastRun = { q: null, here: null, ranked: null, r: null };
   function runQuery(q) {
     var p = VCA.profile, here = p && typeof p.chapterNow === 'function' ? p.chapterNow() : null;
-    if (lastRun.q === q && lastRun.here === here && lastRun.r) return lastRun.r;
     var s = store();
+    var ranked = typeof s.rankInfo === 'function' ? s.rankInfo().ready : null;
+    if (lastRun.q === q && lastRun.here === here && lastRun.ranked === ranked && lastRun.r) return lastRun.r;
     var r = typeof s.query === 'function' ? s.query(q, { chapter: here })
       : { q: q, terms: [], hits: s.search(q), total: 0, mode: 'all', missing: [], corrected: [], ignored: [] };
-    lastRun = { q: q, here: here, r: r };
+    lastRun = { q: q, here: here, ranked: ranked, r: r };
     return r;
   }
 
@@ -708,14 +711,27 @@
   // A search shown while the index was on its way: show its results when the
   // index is ready, if the reader is still on that search.
   function whenReady(q, query) {
-    if (!indexComing()) return;
     var s = store();
-    s.whenSearchReady(function () {
+    var refill = function () {
       var cur = currentAddress();
       if (cur.path !== '/search' || String(cur.query.q || '').trim() !== q) return;
       fillResults(q, withQ(cur.query, {}));
-    });
+    };
+    if (indexComing()) s.whenSearchReady(refill);
+    // The re-ranker on its way (D-051): the words' order is shown meanwhile,
+    // and the search on screen is drawn again in the model's order when it
+    // is here (once, whatever was typed meanwhile).
+    if (!rankRefill && typeof s.rankInfo === 'function' && !s.rankInfo().ready && typeof s.whenRankReady === 'function') {
+      rankRefill = true;
+      s.whenRankReady(function () {
+        rankRefill = false;
+        var cur = currentAddress(), cq = String(cur.query.q || '').trim();
+        if (cur.path !== '/search' || !cq || indexComing()) return;
+        fillResults(cq, withQ(cur.query, {}));
+      });
+    }
   }
+  var rankRefill = false;
 
   // Live results while typing: only the results region is replaced, so the
   // field keeps focus and caret. The address follows along without a render.

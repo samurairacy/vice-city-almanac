@@ -28,7 +28,8 @@
       "196 weapons",
       "complete weapons list",
       "how many guns not counting variants",
-      "base weapons vs special variants"
+      "base weapons vs special variants",
+      "how many weapons are there"
     ],
     "entities": [
       "term:unique-variant"
@@ -5364,7 +5365,10 @@
       "dye vs palette guns",
       "how to customize weapon look",
       "cheapest gun paint",
-      "weapon colours store"
+      "weapon colours store",
+      "does the weapon tint do anything",
+      "gun skins",
+      "camo for guns"
     ],
     "entities": [],
     "sources": [
@@ -7099,7 +7103,10 @@
       "molotov quick throw",
       "explosive controls",
       "how to blow up planted bombs",
-      "throwable hotkey"
+      "throwable hotkey",
+      "how do throwables work",
+      "how to throw a grenade",
+      "throw a molotov"
     ],
     "entities": [
       "control:quick-throw",
@@ -23321,7 +23328,9 @@
       "permanently missable guns",
       "is raul's rifle missable",
       "missed a named gun what now",
-      "rare guns locked out"
+      "rare guns locked out",
+      "which weapons can i miss",
+      "weapons gone after a mission"
     ],
     "entities": [
       "term:unique-variant",
@@ -24310,7 +24319,7 @@
   {
     "id": "arsenal.unique-guns-standard-ammo",
     "text": "Dexerto's ammo list has nine types, one per gun class, and none made for unique guns. Incendiary ammo is a cheat, usable once the story is done.",
-    "detail": "No guide read says which ammo a unique gun takes. Our reading: each is a set version of a base gun that cannot be modified (AlcastHQ, which refused us on 7 Dec), so it should take that class's ammo: a unique pistol, pistol ammo.",
+    "detail": "No guide read says which ammo a unique gun takes. Our reading: each is a set version of a base gun that cannot be modified (AlcastHQ, which refused us on 7 Dec), so it should take that class's ammo: a unique pistol, pistol ammo. A Reddit relay on 7 Dec found no player reporting a unique with its own ammo.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -24328,7 +24337,12 @@
     "asks": [
       "ammo for unique variants",
       "special bullets for unique guns",
-      "do rare guns need their own ammo"
+      "do rare guns need their own ammo",
+      "do unique guns use special ammo",
+      "armor piercing rounds",
+      "explosive ammo",
+      "tracer rounds",
+      "different ammo types for rare guns"
     ],
     "entities": [
       "term:unique-variant",
@@ -24352,6 +24366,13 @@
         "stance": "mentions",
         "access": "read",
         "note": "Incendiary Ammo is a cheat, unlocked after the story."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d977-620c-83ec-a872-b609ca38def1",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that searched Reddit for this."
       }
     ],
     "first_seen": "2026-11-19",
@@ -25317,6 +25338,218 @@
       }
     ],
     "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.no-minigun-listed",
+    "text": "NoobFeed's list of machine guns has no minigun: two standard guns, the ADB M350 and the Goodwin LMG 6, and two LMG 6 variants. No full weapons list was re-read to rule one out.",
+    "detail": "NoobFeed names no minigun or Gatling gun anywhere on its page; that is one guide's list of one class, not a full count. AlcastHQ's weapons list and Dexerto's weapon ranking are linked but were not re-read on 7 Dec (AlcastHQ is not requested; Dexerto gave the fetch tool navigation only). Read on 7 Dec: NoobFeed.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "completionist"
+    ],
+    "tags": [
+      "weapons",
+      "machine-guns",
+      "heavy"
+    ],
+    "asks": [
+      "is there a minigun",
+      "where is the minigun",
+      "gatling gun",
+      "rotary machine gun",
+      "biggest gun in the game",
+      "heavy weapon list",
+      "minigun location",
+      "can i get a chaingun"
+    ],
+    "entities": [
+      "weapon:adb-m350",
+      "weapon:goodwin-lmg-6"
+    ],
+    "sources": [
+      {
+        "url": "https://alcasthq.com/gta-6-weapons-list/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "A full weapons list; AlcastHQ is not requested: not re-read on 7 Dec, so it does not carry this note."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-weapons/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "A ranking of every weapon; gave the fetch tool navigation only: not re-read on 7 Dec, so it does not carry this note."
+      },
+      {
+        "url": "https://www.noobfeed.com/articles/gta-6-all-machine-guns",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Two standard machine guns and two LMG 6 variants; no minigun."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.attachments-worth-buying",
+    "text": "No guide read tests which attachments are worth the money. Gfinity explains fitting them: performance parts only at an Ammu-Nation, suppressors and tactical flashlights also from the loadout; an optic allows first-person aiming.",
+    "detail": "Gfinity lists the kinds of part (grips, magazines, optics, barrels, foregrips, handguards, stocks, triggers, suppressors, flashlights) and gives no prices, measurements or advice. L1/LB shows a gun's stats, or, on a gun lying on the ground, compares it with yours. Dexerto's spending guide and AlcastHQ's weapons list are linked but were not re-read on 7 Dec (Dexerto gave the fetch tool navigation only; AlcastHQ is not requested). Read with the fetch tool on 7 Dec: Gfinity. Two Reddit players relayed on 7 Dec prefer a suppressed pistol most of the time, one with an extended magazine; the relay found no one who measured what a part changes.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "weapons",
+      "attachments",
+      "mods"
+    ],
+    "asks": [
+      "which weapon mods are worth it",
+      "is a scope worth buying",
+      "does an extended mag help",
+      "best gun upgrades",
+      "should i buy a suppressor",
+      "weapon customisation worth the money",
+      "bigger magazine upgrade",
+      "do attachments change stats",
+      "add a scope to my gun"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-weapon-modding-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Where each kind of part is fitted; an optic allows first person; stats and comparing on L1/LB; no prices or advice."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/best-things-to-spend-money-on/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Spending advice on suppressors and magazines; gave the fetch tool navigation only: not re-read on 7 Dec, so it does not carry this note."
+      },
+      {
+        "url": "https://alcasthq.com/gta-6-weapons-list/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Says unique variants cannot be modified; AlcastHQ is not requested: not re-read on 7 Dec, so it does not carry this note."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3wyu5/longarms_are_kinda_annoying_to_consistently_use/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A comment: upgraded sidearm, extended magazine and suppressor."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ydfcgj/primary_silence_pistol_users/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Prefers a suppressed pistol day to day; nothing measured."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d977-620c-83ec-a872-b609ca38def1",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that searched Reddit for this."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.anti-helicopter-weapon-unranked",
+    "text": "No guide read names a best gun against helicopters. GameTyrant says a few hits, even from a pistol, make a police pilot pull out at three or four stars; the military pilots who join after that are not put off.",
+    "detail": "GameTyrant advises against bringing a police helicopter down, which only raises the wanted level, and says a helicopter also leaves for a few minutes to refuel. Dexerto's damage list is linked but gave the fetch tool navigation only on 7 Dec and was not re-read. Read with the fetch tool on 7 Dec: GameTyrant. A Reddit relay on 7 Dec found no player timing a takedown or saying whether launchers lock on.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "weapons",
+      "helicopters"
+    ],
+    "asks": [
+      "best gun against helicopters",
+      "shoot down a gunship",
+      "anti aircraft gun",
+      "rocket launcher vs chopper",
+      "what kills a helicopter fastest",
+      "can a pistol take down a heli",
+      "military helicopter wont back off",
+      "best weapon for air targets",
+      "launcher or rifle for helicopters"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://gametyrant.com/news/how-to-escape-from-police-helicopters-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "A few hits, even from a pistol, turn police pilots away at three or four stars; military pilots are not; downing one raises the wanted level."
+      },
+      {
+        "url": "https://www.dexerto.com/wikis/gta-6/highest-damage-weapons/",
+        "stance": "mentions",
+        "access": "snippet",
+        "basis": null,
+        "note": "Damage list with the launchers on top; gave the fetch tool navigation only: not re-read on 7 Dec, so it does not carry this note."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d977-620c-83ec-a872-b609ca38def1",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that searched Reddit for this."
+      }
+    ],
+    "first_seen": "2026-11-22",
     "last_checked": "2026-12-07",
     "version": null,
     "patched_by": null,

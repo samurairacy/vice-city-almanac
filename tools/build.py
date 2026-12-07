@@ -2268,17 +2268,24 @@ def table_counts(db):
 # current by --check), tools/build_index.js builds the search index with
 # js/store.js's own builder and writes js/kb-index.js (or, with check, only
 # compares it). Without node the file is left alone and the page builds its
-# index itself, as it always could. Returns 0 when the file is current.
+# index itself, as it always could. Then tools/build_rank.js writes (or
+# compares) js/kb-rank.js, the re-ranker of D-051, from the frozen files in
+# tools/rank/; without node it is left as committed. Returns the generated
+# files that are not current (with check) or could not be written.
 def build_search_index(check):
     import shutil
     import subprocess
     node = shutil.which("node")
     if not node:
-        print("WARN: node not found; js/kb-index.js not " + ("checked" if check else "written")
+        print("WARN: node not found; js/kb-index.js and js/kb-rank.js not " + ("checked" if check else "written")
               + " (the page builds the search index itself)")
-        return 0
-    cmd = [node, str(ROOT / "tools" / "build_index.js")] + (["--check"] if check else [])
-    return subprocess.run(cmd, cwd=ROOT).returncode
+        return []
+    bad = []
+    for script, out in (("build_index.js", "js/kb-index.js"), ("build_rank.js", "js/kb-rank.js")):
+        cmd = [node, str(ROOT / "tools" / script)] + (["--check"] if check else [])
+        if subprocess.run(cmd, cwd=ROOT).returncode:
+            bad.append(out)
+    return bad
 # ---- end of the search index hook -------------------------------------------
 
 
@@ -2351,8 +2358,8 @@ def main(argv=None):
     if args.check:
         stale = [p.relative_to(ROOT).as_posix() for p, text in ((KB_JS, kb), (SCHEMA_JS, schema_js))
                  if not p.exists() or p.read_bytes() != text.encode("utf-8")]
-        if not stale and build_search_index(check=True):
-            stale.append("js/kb-index.js")
+        if not stale:
+            stale += build_search_index(check=True)
         for s in stale:
             print(f"STALE {s}: differs from what the build produces; run python tools/build.py")
         if fatal or stale:
@@ -2368,8 +2375,9 @@ def main(argv=None):
         p.parent.mkdir(parents=True, exist_ok=True)
         if not p.exists() or p.read_bytes() != text.encode("utf-8"):
             p.write_bytes(text.encode("utf-8"))
-    if build_search_index(check=False):
-        print("FAIL: js/kb-index.js could not be built (tools/build_index.js)")
+    unbuilt = build_search_index(check=False)
+    if unbuilt:
+        print("FAIL: " + " and ".join(unbuilt) + " could not be built (tools/build_index.js, tools/build_rank.js)")
         return 1
     print(f"OK: wrote js/kb.js ({len(kb.encode('utf-8')) / 1e6:.2f} MB), js/kb-schema.js"
           + (f"; report {report_path.relative_to(ROOT).as_posix() if report_path.is_relative_to(ROOT) else report_path}" if report_path else ""))

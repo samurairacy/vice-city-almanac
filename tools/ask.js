@@ -35,6 +35,9 @@
  *   --verbose           list every phrasing that did not pass
  *   --store <file>      load this file in place of js/store.js (to measure
  *                       an earlier search engine against the same questions)
+ *   --lexical           leave out the re-ranker (js/kb-rank.js, D-051): the
+ *                       order the words give, as the page shows it before
+ *                       the file arrives or on a connection that saves data
  *   --judge-pack        also write docs/qa/results/judge-pack-<label>.json:
  *                       each question at its own position, the page a reader
  *                       sees for every phrasing (first eight visible results
@@ -195,6 +198,24 @@ if (!VCA || !VCA.store || !VCA.store.ready) {
   process.exit(1);
 }
 const { store, profile, vis } = VCA;
+// The re-ranker (D-051). The page fetches js/kb-rank.js with the search
+// index when the reader starts to search, and adopts it through the store
+// when it arrives; the harness loads it at once and adopts it the same way,
+// so it measures what a search after the file arrived shows. --lexical
+// leaves it out. A file that is missing or refused is said out loud.
+const LEXICAL = has('--lexical');
+let RANKED = 'lexical (--lexical)';
+if (!LEXICAL && typeof store.adoptRank === 'function') {
+  const rankFile = path.join(ROOT, 'js', 'kb-rank.js');
+  if (!fs.existsSync(rankFile)) RANKED = 'lexical: js/kb-rank.js is missing';
+  else {
+    try {
+      vm.runInContext(fs.readFileSync(rankFile, 'utf8'), ctx, { filename: 'js/kb-rank.js' });
+      RANKED = store.adoptRank() ? 're-ranked (js/kb-rank.js)' : 'lexical: ' + store.rankInfo().why;
+    } catch (err) { RANKED = 'lexical: js/kb-rank.js failed to load (' + err.message + ')'; }
+  }
+  if (/^lexical:/.test(RANKED)) console.error('ask: warning: search is ' + RANKED);
+} else if (!LEXICAL) RANKED = 'lexical: this store has no re-ranker';
 const searchRoute = (VCA._routes || []).find((r) => r.pattern === '/search');
 
 /* ---------- the vocabulary read from data takes effect ---------- */
@@ -1157,7 +1178,7 @@ function main() {
   const pct = (p) => sorted.length ? Math.round(sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] * 100) / 100 : 0;
   const summary = {
     label, date: new Date().toISOString().slice(0, 10), bank: bank.source, questions: questions.length,
-    positions: posArg, engine: typeof store.query === 'function' ? 'query' : 'search',
+    positions: posArg, engine: typeof store.query === 'function' ? 'query' : 'search', ranking: RANKED,
     main: tally(main), variants: tally(variants),
     byPosition: (() => { const m = {}; results.forEach((r) => { (m[r.position] = m[r.position] || []).push(r); }); const o = {}; Object.keys(m).forEach((k) => { o[k] = { main: tally(m[k].filter((r) => !r.variant)), variants: tally(m[k].filter((r) => r.variant)) }; }); return o; })(),
     byPersona: byKey('persona'), byTopic: byKey('topic'),
@@ -1207,7 +1228,7 @@ function main() {
     '  none ' + String(t.none).padStart(3) + (t.some ? '  some shown ' + String(t.some).padStart(4) : '') +
     (t.honest || t.noisy ? '  honest empty ' + String(t.honest).padStart(3) + '  noisy ' + String(t.noisy).padStart(3) : '') +
     (t.withExpect ? '  pass ' + String(t.pass).padStart(5) + '%' : '');
-  console.log('ask: ' + questions.length + ' questions from ' + bank.source + ', positions: ' + posArg + ', engine: ' + summary.engine);
+  console.log('ask: ' + questions.length + ' questions from ' + bank.source + ', positions: ' + posArg + ', engine: ' + summary.engine + ', ' + RANKED);
   // A second bank asked in the same gate run names itself on its lines
   // ("main phrasing (packages)"), so tools/check.py shows it as its own line.
   const bankName = arg('--name', null);
@@ -1267,6 +1288,7 @@ function main() {
     if (has('--no-write')) args.push('--no-write'); else args.push('--label', label + '-packages');
     if (!isNaN(floor)) args.push('--floor', String(PACKAGES_FLOOR.main), '--variant-floor', String(PACKAGES_FLOOR.variants));
     if (storeOverride) args.push('--store', storeOverride);
+    if (LEXICAL) args.push('--lexical');
     const child = require('child_process').spawnSync(process.execPath, args, { cwd: ROOT, stdio: 'inherit' });
     if (child.status !== 0) code = 1;
   }

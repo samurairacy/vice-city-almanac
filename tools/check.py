@@ -179,7 +179,7 @@ def url_allowed(url: str, where: str) -> bool:
 def check_house_rules() -> None:
     files = tracked_files()
     site = [p for p in files if rel(p) == "index.html" or rel(p).startswith(("css/", "js/"))]
-    generated = {"js/kb.js", "js/kb-schema.js"}
+    generated = {"js/kb.js", "js/kb-schema.js", "js/kb-rank.js"}
 
     # The site itself makes no third-party requests.
     for p in site:

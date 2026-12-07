@@ -21,6 +21,7 @@ assets/fonts/           the four open-licence type families, self-hosted, with l
 js/kb.js                GENERATED database export. Never edit by hand
 js/kb-schema.js         GENERATED table definitions. Never edit by hand
 js/kb-index.js          GENERATED search index, built by the page's own search code. Never edit by hand
+js/kb-rank.js           GENERATED search re-ranker (D-051), fetched when search starts. Never edit by hand
 js/store.js             export → objects and indexes; routes; registries
 js/profile.js           the reader's position; the visibility rule; freshness; ticks
 js/ui.js                every shared component, as functions returning HTML
@@ -35,6 +36,8 @@ tools/check.py          the gate. Must pass before any push
 tools/ask.js            the question harness: asks the seed bank the way the search
                         page does, at four reader positions; part of the gate
 tools/build_index.js    writes js/kb-index.js; called by build.py (needs node)
+tools/build_rank.js     writes js/kb-rank.js from tools/rank/; called by build.py (needs node)
+tools/rank/             the frozen re-ranker files (sha1s on record); change only through a blind set
 tools/apply_patch.py    applies an editor's patch file to data/ (checks first)
 tools/rename_keys.py    renames natural keys everywhere; --redirect once published
 tools/merge_entities.py merges a duplicate entity into the one kept, with a redirect

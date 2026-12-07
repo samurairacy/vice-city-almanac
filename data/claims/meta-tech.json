@@ -27,7 +27,11 @@
       "which platforms",
       "series s supported",
       "is it on switch",
-      "when was the release"
+      "when was the release",
+      "is it on ps4",
+      "ps4 version",
+      "can i upgrade from ps4",
+      "last gen consoles"
     ],
     "entities": [],
     "sources": [
@@ -616,7 +620,10 @@
       "ps5 memory needed",
       "how many gigs",
       "space after update",
-      "will it fit on my console"
+      "will it fit on my console",
+      "how big is the game",
+      "game size in gb",
+      "how big is gta 6"
     ],
     "entities": [],
     "sources": [
@@ -9805,6 +9812,194 @@
     "first_seen": "2026-11-22",
     "last_checked": "2026-12-07",
     "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.external-drive-store-not-play",
+    "text": "You can keep GTA VI on a USB drive but not play it from there: copy it back to the console first. To play from extra space you need an SSD fitted inside a PS5 or a compatible expansion card in an Xbox.",
+    "detail": "PS4 games run from USB on a PS5 (PlayStation and Engadget), and Xbox One and Xbox 360 games on a Series X/S (Engadget). The PS5 half is PlayStation's own support page; the Xbox half rests on Engadget alone. Digital Citizen's Xbox page is linked but refused the fetch tool on 7 Dec and was not re-read. Read on 7 Dec: PlayStation Support, Engadget.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "casual"
+    ],
+    "tags": [
+      "storage",
+      "install",
+      "ps5",
+      "xbox"
+    ],
+    "asks": [
+      "can i install on an external drive",
+      "play from usb hard drive",
+      "external ssd for gta 6",
+      "not enough space on my ps5",
+      "does it run off an external hdd",
+      "storage expansion card",
+      "move game to usb to free space",
+      "m.2 ssd for gta 6"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/en-us/support/hardware/ps5-extended-storage/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "PS5 games must be copied back to play."
+      },
+      {
+        "url": "https://engadget.com/2328792/can-you-play-gta-6-from-external-hard-drive",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Both consoles: store on an external drive, play from internal storage (an M.2 SSD in a PS5, an expansion card in an Xbox)."
+      },
+      {
+        "url": "https://www.digitalcitizen.life/expand-xbox-storage-gta-6/",
+        "stance": "mentions",
+        "access": "snippet",
+        "basis": null,
+        "note": "Xbox storage; refused the fetch tool (403) on 7 Dec: not re-read on 7 Dec, so it does not carry this note."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.not-in-game-pass-or-ps-plus",
+    "text": "GTA VI is not in the Xbox Game Pass or PlayStation Plus game libraries: you buy it, even to stream it through Xbox Cloud Gaming or PS Plus Premium. No guide read mentions a demo or trial.",
+    "detail": "Before release Gfinity judged a Game Pass launch unlikely, noting that GTA V had spent only a year in the service. Read on 7 Dec: Engadget (25 Nov), Gfinity. A Reddit relay on 7 Dec found no thread on a demo or trial either.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "editions",
+      "game-pass",
+      "ps-plus"
+    ],
+    "asks": [
+      "is there a game pass version",
+      "is gta 6 on game pass",
+      "ps plus extra gta 6",
+      "is there a demo or trial",
+      "free trial",
+      "try before buying",
+      "subscription to play gta 6",
+      "do i have to buy it to stream"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://engadget.com/2328792/can-you-play-gta-6-from-external-hard-drive",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Not in either library; streaming needs a bought copy."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-game-pass",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Pre-release view."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d977-620c-83ec-a872-b609ca38def1",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that searched Reddit for this."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.companion-app-none-known",
+    "text": "No guide read describes an official GTA VI companion app. A July 2025 Rockstar job listing for a mobile engineer made fans expect one; no page read reports one announced.",
+    "detail": "GAMINGbible notes that GTA V and Red Dead Redemption 2 had companion apps. Read on 7 Dec: Gameranx and GAMINGbible on the job listing. A Reddit relay on 7 Dec found no player mentioning an official app.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "curious"
+    ],
+    "tags": [
+      "apps",
+      "companion"
+    ],
+    "asks": [
+      "is there a companion app",
+      "gta 6 phone app",
+      "second screen map app",
+      "mobile app for gta 6",
+      "ios android companion",
+      "rockstar app for the map",
+      "use my phone as the in-game phone",
+      "interactive map app official"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://gameranx.com/updates/id/543621/article/grand-theft-auto-vi-fans-uncover-potential-companion-app/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The job listing; fan speculation."
+      },
+      {
+        "url": "https://www.gamingbible.com/news/gta-6-official-app-excited-full-game-540040-20250701",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The same listing."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b15d977-620c-83ec-a872-b609ca38def1",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that searched Reddit for this."
+      }
+    ],
+    "first_seen": "2025-07-01",
+    "last_checked": "2026-12-07",
+    "version": null,
+    "patched_by": null,
     "dispute": null,
     "impact": 1
   }
