@@ -1493,8 +1493,10 @@
     var url = vs.address ? null : safeUrl(src.url);
     var access = opts.access || src.access;
     // Closed: the publisher stands in for the headline, which can give the story away.
-    var title = open ? (src.title || src.url || src.key) : publisherName(src);
-    var meta = [open ? sourceName(src) : null, label('source_kind', src.kind), src.published ? timeTag(src.published) : null];
+    // Open but naming something ahead: publisher and kind stand in, the link stays.
+    var titleHeld = open && vs.redacted;
+    var title = titleHeld ? heldTitle(src) : open ? (src.title || src.url || src.key) : publisherName(src);
+    var meta = [open && !titleHeld ? sourceName(src) : null, titleHeld ? null : label('source_kind', src.kind), src.published ? timeTag(src.published) : null];
     var metaHtml = meta.map(function (m, i) { return m ? (i === 2 ? m : esc(m)) : null; }).filter(Boolean).join(' · ');
     return '<div class="srow"' + (opts.stance ? ' data-stance="' + esc(opts.stance) + '"' : '') + (open ? '' : ' data-veiled="true"') + '>' +
       '<div class="srow-main">' + tierStamp(src.tier) + '<div class="srow-txt">' +
@@ -1504,7 +1506,7 @@
       (metaHtml ? '<span class="srow-meta">' + metaHtml + '</span>' : '') + '</div></div>' +
       '<div class="srow-tags">' +
       (opts.stance ? '<span class="stance" data-stance="' + esc(opts.stance) + '">' + icon(STANCE_ICON[opts.stance] || 'dot') + esc(label('stance', opts.stance)) + '</span>' : '') +
-      accessLabel(access) + metrics(src, access) +
+      accessLabel(access) + (titleHeld ? titleHeldTag() : '') + metrics(src, access) +
       (vs.address ? '' : '<a class="srow-rec" href="' + esc(href('source', src.key)) + '">Source record</a>') + '</div>' +
       (opts.note && open ? '<p class="srow-note">' + esc(opts.note) + '</p>' : '') + '</div>';
   }
@@ -1512,6 +1514,14 @@
   function publisherName(src) {
     return src.publisher || (src.community && src.community.name) || label('source_kind', src.kind) || 'Source';
   }
+  // An open source whose headline names something ahead of the reader
+  // (vis.source(...).redacted): "Beebom · Guide", never a half-redacted headline.
+  function heldTitle(src) {
+    var kind = label('source_kind', src.kind);
+    var pub = src.publisher || (src.community && src.community.name) || '';
+    return pub && kind ? pub + ' · ' + kind : (pub || kind || 'Source');
+  }
+  function titleHeldTag() { return '<span class="acc-full" data-acc="held">' + icon('veil') + 'Title held: it names something ahead of you</span>'; }
 
   // Per-row access in plain words; first-hand reading needs no flag.
   function accessLabel(access) {
@@ -1545,7 +1555,8 @@
     var vsc = visSource(src);
     var open = vsc.open;
     var url = vsc.address ? null : safeUrl(src.url);
-    var title = open ? (src.title || url || src.key) : publisherName(src);
+    var titleHeld = open && vsc.redacted;
+    var title = titleHeld ? heldTitle(src) : open ? (src.title || url || src.key) : publisherName(src);
     var reach = metrics(src, src.access);
     var rows = [
       ['Tier', tierStamp(src.tier) + ' ' + esc(label('source_tier', src.tier))],
@@ -1562,7 +1573,7 @@
     return '<article class="scard" data-t="' + esc(src.tier) + '"' + (open ? '' : ' data-veiled="true"') + '>' +
       '<p class="plate">' + esc(open ? sourceName(src) : publisherName(src)) + '</p>' +
       '<h3 class="scard-title">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + icon('ext') + '<span class="sr-only"> (opens the original in a new tab)</span></a>' : esc(title)) + '</h3>' +
-      (open ? '' : '<p class="srow-held">' + icon('veil') + (vsc.address ? 'Source held back: its address names a story spoiler' : 'Headline held back: story spoiler') + '</p>') +
+      (open ? (titleHeld ? '<p class="srow-held">' + icon('veil') + 'Title held: it names something ahead of you</p>' : '') : '<p class="srow-held">' + icon('veil') + (vsc.address ? 'Source held back: its address names a story spoiler' : 'Headline held back: story spoiler') + '</p>') +
       '<dl class="facts facts--tight">' + rows.map(function (r) { return '<div class="fact"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' +
       (src.note && open ? '<p class="srow-note">' + esc(src.note) + '</p>' : '') +
       '<p class="scard-foot">' + (vsc.address ? '<span class="muted">' + esc(n ? plural(n, 'note rests', 'notes rest') + ' on it' : 'No note rests on it yet') + '</span>'

@@ -404,6 +404,20 @@ function expectPlace(pos) {
   ['ceiling', 'horizon', 'floor'].forEach((k) => { if (pos[k] !== undefined && pos[k] !== null) patch[k] = pos[k]; });
   if (Object.keys(patch).length) profile.set(patch);
 }
+// Whole-word matching for expected-absent strings: "rent" is not found in
+// "current". The start of the string must begin a word; its end must end one,
+// or be followed by a plural or possessive ending ("heist" finds "heists").
+function hasPhrase(t, s) {
+  s = String(s).toLowerCase();
+  const w = /[a-z0-9]/, n = s.length;
+  for (let i = t.indexOf(s); i >= 0; i = t.indexOf(s, i + 1)) {
+    if (w.test(s[0]) && i > 0 && w.test(t[i - 1])) continue;
+    if (!w.test(s[n - 1])) return true;
+    const rest = t.slice(i + n, i + n + 4);
+    if (!w.test(rest[0] || '') || /^(?:e?s|['’]s)(?![a-z0-9])/.test(rest)) return true;
+  }
+  return false;
+}
 function expectText(html) { return huntDecode(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').toLowerCase(); }
 function expectPages(key, on) {
   const route = (p) => routes.find((r) => r.pattern === p);
@@ -433,12 +447,12 @@ function expectAbsent() {
     if (!pages) { fail(tag + ': no such note or entry, and no redirect'); return; }
     Object.keys(pages).forEach((where) => {
       const t = expectText(pages[where]);
-      absent.forEach((s) => { if (t.indexOf(s.toLowerCase()) >= 0) fail(tag + ': "' + s + '" is printed on its ' + where); });
+      absent.forEach((s) => { if (hasPhrase(t, s)) fail(tag + ': "' + s + '" is printed on its ' + where); });
     });
     if (it.bites === 'rule') {
       expectPlace({ stage: 'finished' });
       const fin = expectPages(it.key, on), all = Object.keys(fin).map((w) => expectText(fin[w])).join(' ');
-      absent.forEach((s) => { if (all.indexOf(s.toLowerCase()) < 0) fail(tag + ': "' + s + '" is not printed to a finished reader either, so the test cannot bite'); });
+      absent.forEach((s) => { if (!hasPhrase(all, s)) fail(tag + ': "' + s + '" is not printed to a finished reader either, so the test cannot bite'); });
     }
     checked++; strings += absent.length;
   });
@@ -468,6 +482,60 @@ function chapterGrammar() {
     if (got !== want) fail('chapter grammar: "' + text + '" printed as "' + got + '", expected "' + want + '"');
   });
   notes.push('chapter grammar: ' + CHAPTER_GRAMMAR.length + ' list and range sentence(s) checked at Chapter 1, ceiling 0');
+}
+
+/* ---------- source titles (round seventeen, grades-19) ----------
+ *
+ * A source's title is the publisher's wording. If redaction would change it,
+ * it is not printed half-redacted: the publisher and kind stand in, with the
+ * reason, and the link stays. Checked for every open source on its evidence
+ * row and its card at a few positions, and for two titles the editor found
+ * (one naming a later chapter at ceiling 1, one at Chapter 1) by key.
+ */
+const TITLE_FIXTURES = [
+  { source: 'reddit-about-end-of-chapter-4-and-start-of', pos: { chapter: 3, ceiling: 1 } },
+  { source: 'beebom-gta-6-chapter-3-missables-items', pos: { chapter: 1, ceiling: 1 } },
+];
+function shownTitles(html) {
+  const out = [], re = /class="(?:srow-title|scard-title)"[^>]*>([\s\S]*?)<\/(?:a|span|h3)>/g;
+  let m;
+  html = html.replace(/<span class="sr-only">[\s\S]*?<\/span>/g, '');
+  while ((m = re.exec(html))) out.push(huntDecode(m[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim());
+  return out;
+}
+function sourceTitles() {
+  const vis = VCA.vis;
+  const store = VCA.store;
+  let checked = 0, held = 0;
+  [{ chapter: 1, ceiling: 0 }, { chapter: 1, ceiling: 1 }, { chapter: 3, ceiling: 0 }, { chapter: 3, ceiling: 1 }].forEach((pos) => {
+    profile.reset(); profile.placeAt({ chapter: pos.chapter }); profile.set({ ceiling: pos.ceiling });
+    store.sources().forEach((src) => {
+      const vs = vis.source(src);
+      if (!vs.open || !src.title) return;
+      const half = vis.redact(src.title);
+      [VCA.ui.sourceRow(src), VCA.ui.sourceCard(src)].forEach((h) => {
+        shownTitles(h).forEach((t) => {
+          checked++;
+          if (half !== src.title && (t === half || t.indexOf(half) >= 0)) fail('source titles [' + src.key + ' @ chapter ' + pos.chapter + ', ceiling ' + pos.ceiling + ']: the title is printed half-redacted');
+        });
+        if (vs.redacted && h.indexOf('Title held') < 0) fail('source titles [' + src.key + ']: title held with no reason given');
+      });
+      if (vs.redacted) held++;
+    });
+  });
+  TITLE_FIXTURES.forEach((f) => {
+    const src = store.source(f.source), tag = 'source titles [' + f.source + ' @ chapter ' + f.pos.chapter + ', ceiling ' + f.pos.ceiling + ']';
+    if (!src) { fail(tag + ': no such source'); return; }
+    profile.reset(); profile.placeAt({ chapter: f.pos.chapter }); profile.set({ ceiling: f.pos.ceiling });
+    const vs = vis.source(src);
+    if (!vs.open || !vs.redacted) { fail(tag + ': the title is not held here, so the fixture cannot bite'); return; }
+    const row = VCA.ui.sourceRow(src), t = shownTitles(row)[0] || '';
+    if (t.toLowerCase().indexOf(String(src.publisher).toLowerCase()) !== 0 || huntDecode(row).indexOf(src.title) >= 0) fail(tag + ': printed "' + t + '", not the publisher and kind');
+    if (row.indexOf('href="' + src.url) < 0 && src.url) fail(tag + ': the link to the original is gone');
+    profile.reset(); profile.placeAt({ stage: 'finished' });
+    if (shownTitles(VCA.ui.sourceRow(src))[0] !== src.title) fail(tag + ': a finished reader does not see the title either, so the fixture cannot bite');
+  });
+  notes.push('source titles: ' + checked + ' printed title(s) checked at 4 positions, ' + held + ' held; ' + TITLE_FIXTURES.length + ' fixture(s) by key');
 }
 
 /* ---------- the leak hunt (kept in step with tools/ask.js) ----------
@@ -720,6 +788,7 @@ watching = false;
 
 expectAbsent();
 chapterGrammar();
+sourceTitles();
 
 if (!KEPT || !KEPT.tested) fail('kept fixture: the fixture title was never held, so the kept-name rule was not tested');
 if (!STREET.tested) fail('street fixture: no held one-word mission at any position, so the street rule was not tested');

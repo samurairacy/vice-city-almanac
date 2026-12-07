@@ -1373,14 +1373,16 @@
   // ending"). It is shown when the source backs at least one claim the
   // reader may see; otherwise only the publisher is named. A source whose
   // address or key spells a held name is held whatever it backs: its link
-  // and its record address would print the name. A headline that names a
-  // held thing is shown with the name redacted (ui.esc does it); `redacted`
-  // says so.
+  // and its record address would print the name. A headline is the
+  // publisher's wording: it passes through the same redaction as note text
+  // (held names, later chapter numbers), and if that would change it, it is
+  // not printed half-redacted. `redacted` says so; the views print the
+  // publisher and kind in its place, with the reason, and keep the link.
   function visSource(s) {
     if (!s) return { open: false, reason: 'spoiler' };
     if (state.stage === 'finished') return { open: true, reason: null };
     if (spellsHeld(s.key) || spellsHeld(s.url)) return withWhy({ open: false, reason: 'spoiler', address: true }, 'spoiler', 'names', 1, null);
-    var redacted = !!(s.title && redactInfo(s.title).changed);
+    var redacted = !!s.title && redact(s.title) !== s.title;
     for (var i = 0; i < s.claims.length; i++) {
       var c = store.claim(s.claims[i].claim);
       if (c && (claimGrade(c) <= state.ceiling || claimPassed(c))) return { open: true, reason: null, redacted: redacted };

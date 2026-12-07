@@ -756,6 +756,20 @@ function expectAt(p) {
     return true;
   });
 }
+// Whole-word matching for expected-absent strings: "rent" is not found in
+// "current". The start of the string must begin a word; its end must end one,
+// or be followed by a plural or possessive ending ("heist" finds "heists").
+function hasPhrase(t, s) {
+  s = String(s).toLowerCase();
+  const w = /[a-z0-9]/, n = s.length;
+  for (let i = t.indexOf(s); i >= 0; i = t.indexOf(s, i + 1)) {
+    if (w.test(s[0]) && i > 0 && w.test(t[i - 1])) continue;
+    if (!w.test(s[n - 1])) return true;
+    const rest = t.slice(i + n, i + n + 4);
+    if (!w.test(rest[0] || '') || /^(?:e?s|['’]s)(?![a-z0-9])/.test(rest)) return true;
+  }
+  return false;
+}
 function expectHits(items, html) {
   if (!items.length) return [];
   const blocks = String(html || '').split(/(?=<article\b)/);
@@ -769,7 +783,7 @@ function expectHits(items, html) {
       // The card's own words: its entry chips print names the reader may see, and are left out (as smoke does).
       const own = b.split('</article>')[0].replace(/<div class="claim-ents">[\s\S]*?<\/div>/g, ' ');
       const t = huntDecode(own.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').toLowerCase();
-      it.strings.forEach((s) => { if (t.indexOf(s.toLowerCase()) >= 0) out.push('an expected-absent string for ' + it.key + ': "' + s + '"'); });
+      it.strings.forEach((s) => { if (hasPhrase(t, s)) out.push('an expected-absent string for ' + it.key + ': "' + s + '"'); });
     });
   });
   return out;

@@ -1005,7 +1005,7 @@ a.ecard:hover .ecard-name { text-decoration: underline; }
 .stance[data-stance="contradicts"] { text-decoration: underline; text-decoration-style: double; }
 .stance[data-stance="mentions"] { font-weight: 500; color: var(--ink-2); }
 .acc-full { display: inline-flex; align-items: center; gap: .3em; color: var(--ink-2); }
-.acc-full[data-acc="relay"], .acc-full[data-acc="snippet"] { font-style: italic; }
+.acc-full[data-acc="relay"], .acc-full[data-acc="snippet"], .acc-full[data-acc="held"] { font-style: italic; }
 .acc-full[data-acc="read"] { color: var(--ink-3); }
 /* D-054: a page reached against the site's refusal; listed, never counted */
 .acc[data-acc="refused"] { text-decoration: line-through; text-decoration-thickness: 1px; }
