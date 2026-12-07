@@ -709,14 +709,37 @@ function aheadActions(VCA) {
     .filter((a) => a.text.length >= 24);
 }
 
+// Stand-ins for things from a chapter ahead of the reader (round sixteen,
+// D-057). The engine may say "a later mission", never "the Chapter 4 point of
+// no return" or "a vehicle from Chapter 3" to a reader below that chapter:
+// the number and the role tell the story's shape. Chapters stand in as their
+// number by design. The reader's chapter is worked out here, not asked of the
+// engine. -> [{ key, chapter, label }] for every stand-in that says too much.
+function readerChapter(profile) {
+  const p = profile.get();
+  return p.stage === 'finished' ? 99 : (p.set && p.stage === 'playing' ? (p.chapter || 0) : 0);
+}
+function standInsAhead(VCA, profile) {
+  const vis = VCA.vis, mine = readerChapter(profile), out = [];
+  VCA.store.entities().forEach((e) => {
+    if (e.type === 'chapter' || !(e.chapter > mine) || vis.entity(e).open) return;
+    // Its own stand-in. A name that is also a chapter's title stands in as that
+    // chapter's number, which is the chapter rule, not this one.
+    const label = vis.name(e);
+    if (/Chapter [0-9]|point of no return/i.test(label) && label !== e.name) out.push({ key: e.key, chapter: e.chapter, label });
+  });
+  return out;
+}
+
 let huntCache = { key: null, hs: null };
 function leaksIn(html, typed) {
   const p = profile.get();
   const key = [p.stage, p.chapter, p.bookmark, p.ceiling, p.horizon, p.floor].join('|');
-  if (huntCache.key !== key) huntCache = { key, hs: huntSetup(VCA), ahead: aheadActions(VCA) };
+  if (huntCache.key !== key) huntCache = { key, hs: huntSetup(VCA), ahead: aheadActions(VCA), standIns: standInsAhead(VCA, profile) };
   const lc = huntDecode(String(html || ''));
   return huntPage(huntCache.hs, html, '', typed).map((f) => f.kind === 'address' ? f.name + ' (in an address: ' + f.at + ')' : f.name)
-    .concat(huntCache.ahead.filter((a) => lc.indexOf(a.text) >= 0).map((a) => 'an action from Chapter ' + a.chapter + ', past the horizon (' + a.key + ')'));
+    .concat(huntCache.ahead.filter((a) => lc.indexOf(a.text) >= 0).map((a) => 'an action from Chapter ' + a.chapter + ', past the horizon (' + a.key + ')'))
+    .concat(huntCache.standIns.filter((x) => lc.indexOf(x.label) >= 0).map((x) => 'a stand-in naming Chapter ' + x.chapter + ', ahead of the reader (' + x.key + ')'));
 }
 
 /* ---------- run ---------- */

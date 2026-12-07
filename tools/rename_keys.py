@@ -3,8 +3,8 @@
 
     python tools/rename_keys.py map.json [--redirect] [--prose] [--dry-run]
 
-map.json is {"old-key": "new-key", ...} for claim keys (`domain.slug`) and
-entity keys (`type:slug`). Every exact occurrence of an old key as a JSON
+map.json is {"old-key": "new-key", ...} for claim keys (`domain.slug`),
+entity keys (`type:slug`) and dispute keys (`dispute.slug`). Every exact occurrence of an old key as a JSON
 string is replaced, wherever it sits (ids, links, relations, guides,
 checklists, disputes, runs). With --redirect each pair is also added to
 data/redirects.json, which is required once a key has been published:
@@ -68,7 +68,7 @@ def main() -> int:
         rp = DATA / "redirects.json"
         red = json.loads(rp.read_text(encoding="utf-8"))
         for old, new in mapping.items():
-            bucket = red["entities"] if ":" in old else red["claims"]
+            bucket = red["entities"] if ":" in old else red.setdefault("disputes", []) if old.startswith("dispute.") else red["claims"]
             if not any(r.get("old") == old for r in bucket):
                 bucket.append({"old": old, "new": new, "retired_on": date.today().isoformat(), "reason": "renamed"})
         rp.write_text(json.dumps(red, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

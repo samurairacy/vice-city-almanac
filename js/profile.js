@@ -633,6 +633,12 @@
     var c = e.type === 'chapter' ? (e.sub.number || e.chapter) : e.chapter;
     var sameChapter = c && c === now && state.stage === 'playing';
     var si = { key: e.key, type: e.type, chapter: c || null, proper: false, definite: false };
+    // A thing from a chapter ahead of the reader stands in as "later" only
+    // (round sixteen, D-057): its chapter number, and what it is in the
+    // story ("the Chapter 4 point of no return"), would tell a reader below
+    // that chapter about the story's shape. At or behind the reader's
+    // chapter the thing is held for its grade alone, and its chapter is said.
+    var ahead = !!c && state.stage !== 'finished' && c > ownChapter();
     if (e.type === 'chapter') {
       si.proper = true;
       si.bare = si.full = 'Chapter ' + c;
@@ -643,8 +649,10 @@
       return si;
     }
     if (e.type === 'mission') {
-      var when = c ? (sameChapter ? 'later Chapter ' + c : 'Chapter ' + c) : 'later';
-      if (e.sub.isPointOfNoReturn && c) {
+      var when = c && !ahead ? (sameChapter ? 'later Chapter ' + c : 'Chapter ' + c) : 'later';
+      if (ahead) {
+        si.noun = 'mission'; si.nouns = 'missions';
+      } else if (e.sub.isPointOfNoReturn && c) {
         si.noun = 'point of no return'; si.nouns = 'points of no return';
         si.definite = onlyCutoffIn(c);
       } else if (/^(optional|side|stranger)$/.test(e.sub.kind || '')) {
@@ -663,10 +671,11 @@
       if (k[2]) { si.post = k[2]; si.possForm = k[3]; }
       // A chapter behind the reader is named too: the thing is held for its
       // grade, and "later" would be untrue.
+      else if (ahead) si.post = ' from later in the story';
       else if (c && !sameChapter) si.post = ' from Chapter ' + c;
       else if (sameChapter) si.post = ' from later in Chapter ' + c;
       else si.post = ' from later in the story';
-      if (!k[2]) si.possForm = c && !sameChapter ? 'a Chapter ' + c + ' ' + k[0] + '\'s' : 'a later ' + k[0] + '\'s';
+      if (!k[2]) si.possForm = c && !sameChapter && !ahead ? 'a Chapter ' + c + ' ' + k[0] + '\'s' : 'a later ' + k[0] + '\'s';
     }
     si.bare = (si.pre ? si.pre + ' ' : '') + si.noun + si.post;
     si.full = (si.definite ? 'the' : articleFor(si.bare)) + ' ' + si.bare;
@@ -761,6 +770,51 @@
   }
 
   var STREET_WORDS = ['Dr', 'Drive', 'St', 'Street', 'Rd', 'Road', 'Ave', 'Avenue', 'Blvd', 'Boulevard', 'Ln', 'Lane', 'Ct', 'Court', 'Hwy', 'Highway', 'Pkwy', 'Parkway'];
+  // A held one-word mission title inside a longer capitalised name ("Gallivanter
+  // Pink Sunset Baller", round sixteen, D-057) is part of that name. Such names
+  // are found once in the Almanac's own text and kept like the streets above:
+  // the word before and the word after start with a capital, and neither is a
+  // word that comes before or after a mission's title in prose ("after",
+  // "finish", "mission") or a word of a person's name, and the word before
+  // does not start a sentence. Anything else stays held (when unsure, redact).
+  var RUN_STOP = Object.create(null);
+  ('the a an and or but nor after before finish finishing finished complete completing completed replay replaying start starting started ' +
+   'during in on at of to from for with until since through by into mission missions job heist chapter chapters beat beating fail failed failing ' +
+   'skip play playing then when once while is was are be see read do does did if as so also only even not no yes my your his her their our its ' +
+   'this that these those i you he she we they it').split(' ').forEach(function (w) { RUN_STOP[w] = true; });
+  var runCache = null;
+  function runTexts() {
+    var out = [];
+    store.claims().forEach(function (c) { out.push(c.text || '', c.detail || '', c.action || ''); });
+    store.entities().forEach(function (e) { out.push(e.name || '', e.summary || ''); (e.aliases || []).forEach(function (a) { out.push(a); }); });
+    return out;
+  }
+  function runsOf(n) {
+    if (!runCache) {
+      runCache = { texts: runTexts(), by: Object.create(null), people: Object.create(null) };
+      store.entities().forEach(function (e) {
+        if (e.type !== 'character') return;
+        [e.name].concat(e.aliases || []).forEach(function (a) { wordsOf(a || '').forEach(function (w) { runCache.people[w] = true; }); });
+      });
+    }
+    if (runCache.by[n]) return runCache.by[n];
+    var W = "[A-Z][A-Za-z0-9'\u2019&-]*";
+    var re = new RegExp("(^|[^A-Za-z0-9'\u2019])(" + W + ") " + reEsc(n) + " (" + W + ")(?![A-Za-z0-9])", 'g');
+    var ok = function (w) { var lc = w.toLowerCase().replace(/['\u2019]s$/, ''); return !RUN_STOP[lc] && !runCache.people[lc]; };
+    var found = Object.create(null);
+    runCache.texts.forEach(function (t) {
+      if (t.indexOf(n) < 0) return;
+      re.lastIndex = 0;
+      var m;
+      while ((m = re.exec(t))) {
+        var at = m.index + m[1].length;
+        if (ok(m[2]) && ok(m[3]) && !/(^|[.!?:;]["\u201d')\]]?\s+|\n)$/.test(t.slice(0, at))) found[m[2] + ' ' + n + ' ' + m[3]] = true;
+        re.lastIndex = at + m[2].length + 1;
+      }
+    });
+    runCache.by[n] = Object.keys(found);
+    return runCache.by[n];
+  }
   function buildRedactor() {
     var openNames = Object.create(null), openEnt = Object.create(null), veiled = Object.create(null), held = [];
     store.entities().forEach(function (e) {
@@ -828,6 +882,10 @@
     held.forEach(function (h) {
       if (h.entity.type !== 'mission' || /\s/.test(h.name)) return;
       STREET_WORDS.forEach(function (w) { streets.push(h.name + ' ' + w); });
+    });
+    held.forEach(function (h) {
+      if (h.entity.type !== 'mission' || /\s/.test(h.name)) return;
+      runsOf(h.name).forEach(function (r) { streets.push(r); });
     });
     redactor.streets = streets;
     redactor.streetRe = streets.length ? new RegExp('(^|[^A-Za-z0-9])(' + streets.map(reEsc).join('|') + ')(?![A-Za-z0-9])(?!\\.\\s+[A-Z])', 'gi') : null;

@@ -473,6 +473,12 @@
     var c = claimById.get(r.claim_id);
     if (c) claimRedirect.set(r.old_key, c);
   });
+  // A renamed dispute keeps its old address (round sixteen).
+  var disputeRedirect = new Map();
+  rows('dispute_redirect').forEach(function (r) {
+    var d = disputeById.get(r.dispute_id);
+    if (d) disputeRedirect.set(r.old_key, d);
+  });
   rows('entity_redirect').forEach(function (r) {
     var e = entById.get(r.entity_id);
     if (e) entRedirect.set(r.old_key, e);
@@ -3004,7 +3010,7 @@
     source: function (key) { return srcByKey.get(key) || null; },
     sources: function () { return srcList; },
 
-    dispute: function (key) { return disputeByKey.get(key) || null; },
+    dispute: function (key) { return disputeByKey.get(key) || disputeRedirect.get(key) || null; },
     disputes: function () { return disputeList; },
 
     guide: function (key) { return guideByKey.get(key) || null; },

@@ -242,6 +242,7 @@ class Model:
         self.entity_types = {}               # code -> subtype table
         self.entity_redirects = {}           # old key -> {"new", "retired_on", "reason"}
         self.claim_redirects = {}
+        self.dispute_redirects = {}          # dispute keys (round sixteen): same shape
         self.patch_versions = {}             # patch key -> {"labels", "released_on", "aliases"}
         self.guides = {}                     # key -> dict (sections, blocks)
         self.checklists = {}                 # key -> dict (items)
@@ -1281,14 +1282,15 @@ def load_disputes(model):
 # v2 side files: redirects, relations, guides, checklists
 # ---------------------------------------------------------------------------
 def load_redirects(model):
-    """data/redirects.json: {"entities": [{old, new, retired_on, reason}], "claims": [...]}.
+    """data/redirects.json: {"entities": [{old, new, retired_on, reason}], "claims": [...], "disputes": [...]}.
     Loaded before anything resolves a reference, so retired keys keep working."""
     path = DATA / "redirects.json"
     if not path.exists():
         return
     doc = read_json(path, "data/redirects.json") or {}
     for kind, target, pattern in (("entities", model.entity_redirects, ENTITY_KEY_RE),
-                                  ("claims", model.claim_redirects, CLAIM_KEY_RE)):
+                                  ("claims", model.claim_redirects, CLAIM_KEY_RE),
+                                  ("disputes", model.dispute_redirects, DISPUTE_KEY_RE)):
         for i, r in enumerate(as_list(doc.get(kind))):
             where = f"redirects.json {kind}[{i}]"
             if not isinstance(r, dict) or not all(isinstance(r.get(f), str) for f in ("old", "new")):
@@ -1302,7 +1304,7 @@ def load_redirects(model):
                 continue
             target[r["old"]] = {"new": r["new"], "retired_on": r["retired_on"], "reason": text_or_none(r.get("reason"))}
     # follow chains (a -> b -> c) so every redirect points at a live key
-    for target in (model.entity_redirects, model.claim_redirects):
+    for target in (model.entity_redirects, model.claim_redirects, model.dispute_redirects):
         for old in sorted(target):
             seen, new = {old}, target[old]["new"]
             while new in target and new not in seen:
@@ -1318,6 +1320,9 @@ def check_redirect_targets(model):
     for old, r in sorted(model.claim_redirects.items()):
         if r["new"] not in model.claims:
             R.add("Fatal", f"redirect `{old}` points at claim `{r['new']}`, which does not exist")
+    for old, r in sorted(model.dispute_redirects.items()):
+        if r["new"] not in model.disputes:
+            R.add("Fatal", f"redirect `{old}` points at dispute `{r['new']}`, which does not exist")
 
 
 def load_relations(model):
@@ -1684,16 +1689,18 @@ def check_vanished_keys(prev, db):
         return 0
     now = {"claim": {r[0] for r in db.execute("SELECT key FROM claim")},
            "entity": {r[0] for r in db.execute("SELECT key FROM entity")},
+           "dispute": {r[0] for r in db.execute("SELECT key FROM dispute")},
            "guide": {r[0] for r in db.execute("SELECT key FROM guide")},
            "checklist": {r[0] for r in db.execute("SELECT key FROM checklist")},
            "source": {r[0] for r in db.execute("SELECT key FROM source")},
            "checklist item": {r[0] for r in db.execute("SELECT cl.key || '/' || ci.key FROM checklist_item AS ci "
                                                        "JOIN checklist AS cl ON cl.checklist_id = ci.checklist_id")}}
     redirected = {"entity": {r[0] for r in db.execute("SELECT old_key FROM entity_redirect")},
-                  "claim": {r[0] for r in db.execute("SELECT old_key FROM claim_redirect")}}
+                  "claim": {r[0] for r in db.execute("SELECT old_key FROM claim_redirect")},
+                  "dispute": {r[0] for r in db.execute("SELECT old_key FROM dispute_redirect")}}
     n = 0
-    for kind in ("claim", "entity", "guide", "checklist", "checklist item", "source"):
-        for k in sorted(prev[kind] - now[kind] - redirected.get(kind, set())):
+    for kind in ("claim", "entity", "dispute", "guide", "checklist", "checklist item", "source"):
+        for k in sorted(prev.get(kind, set()) - now[kind] - redirected.get(kind, set())):
             n += kind != "source"
             R.add("Public keys that vanished without a redirect", f"{kind} `{k}`"
                   + (" (sources have no redirects yet)" if kind == "source" else ""))
@@ -2037,6 +2044,10 @@ def write_db(model, db):
         if r["new"] in claim_id:
             W.ins("claim_redirect", {"old_key": old, "claim_id": claim_id[r["new"]], "retired_on": r["retired_on"],
                                      "reason": r["reason"]}, old)
+    for old, r in sorted(model.dispute_redirects.items()):
+        if r["new"] in dis_id:
+            W.ins("dispute_redirect", {"old_key": old, "dispute_id": dis_id[r["new"]], "retired_on": r["retired_on"],
+                                       "reason": r["reason"]}, old)
     # checklists, then guides (a guide block can embed a checklist)
     cl_id = assign("checklist", model.checklists)
     item_keys = sorted((ck, it["key"]) for ck, cl in model.checklists.items() for it in cl["items"])

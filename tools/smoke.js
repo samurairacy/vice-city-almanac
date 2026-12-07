@@ -90,7 +90,7 @@ for (const rel of scriptOrder()) {
   } catch (err) {
     fail('script failed to load: ' + rel + ' — ' + (err && err.stack ? err.stack.split('\n').slice(0, 3).join(' | ') : err));
   }
-  if (/(^|\/)kb\.js$/.test(rel)) { addFixture(); addClipFixture(); addAheadFixture(); }
+  if (/(^|\/)kb\.js$/.test(rel)) { addFixture(); addClipFixture(); addAheadFixture(); addKeptFixture(); }
 }
 
 /* ---------- the held-with-an-action fixture (round thirteen) ----------
@@ -157,6 +157,64 @@ function addClipFixture() {
  * horizon is short of Chapter 5 its action must print nowhere (the check on
  * every page below); at Chapter 4 (horizon 5) it must be offered, so the
  * path is known to have been drawn. */
+var KEPT; // set by addKeptFixture(), while the scripts load
+// A held one-word mission title inside a longer capitalised name (a car,
+// "Gallivanter Pink Sunset Baller") is part of that name and is printed;
+// the same word as the mission ("finish Sunset today") stays held (round
+// sixteen, D-057). The fixture note carries both, with a title of a late
+// mission that no other entry is called.
+function addKeptFixture() {
+  const t = win.VCA_KB && win.VCA_KB.tables;
+  if (!t || !t.claim || !t.entity) { fail('kept fixture: the export lacks the tables it needs'); return; }
+  const E = Object.fromEntries(t.entity.cols.map((c, i) => [c, i]));
+  const names = {};
+  t.entity.rows.forEach((r) => { names[r[E.name]] = (names[r[E.name]] || 0) + 1; });
+  const m = t.entity.rows.filter((r) => r[E.entity_type] === 'mission' && /^[A-Z][a-z]{3,}$/.test(r[E.name]) && r[E.spoiler] >= 1 && r[E.chapter_number] >= 2 && names[r[E.name]] === 1)
+    .sort((a, b) => b[E.chapter_number] - a[E.chapter_number])[0];
+  if (!m) { fail('kept fixture: no graded one-word mission title to test with'); return; }
+  const C = Object.fromEntries(t.claim.cols.map((c, i) => [c, i]));
+  const row = t.claim.rows[0].slice();
+  const set = (k, v) => { if (k in C) row[C[k]] = v; };
+  const n = m[E.name];
+  KEPT = { key: 'vehicles-travel.smoke-fixture-kept', n, kept: 'Pink ' + n + ' Baller', held: 'finish ' + n + ' today', tested: 0 };
+  KEPT.text = 'Smoke kept fixture: the Gallivanter ' + KEPT.kept + ' waits in the garage; ' + KEPT.held + ', then rest.';
+  set('claim_id', Math.max.apply(null, t.claim.rows.map((r) => r[C.claim_id])) + 1); set('key', KEPT.key); set('domain', 'vehicles-travel');
+  set('text', KEPT.text); set('detail', null); set('status', 'confirmed'); set('spoiler', 0); set('chapter_from', null); set('chapter_to', null);
+  set('dispute_id', null); set('action', null); set('action_spoiler', null); set('spoils_until_chapter', null); set('spoils_until_mission_id', null);
+  t.claim.rows.push(row);
+}
+function keptCheck(VCA, name) {
+  if (!KEPT) return;
+  const vis = VCA.vis, probe = 'Finish the job ' + KEPT.n + ' first.';
+  if (vis.redact(probe) === probe) return; // the title is open here
+  KEPT.tested++;
+  const r = vis.redact(KEPT.text);
+  if (r.indexOf(KEPT.kept) < 0) fail('kept fixture [' + name + ']: a name that holds a held mission title lost its middle: ' + JSON.stringify(r));
+  if (r.indexOf(KEPT.held) >= 0) fail('kept fixture [' + name + ']: the held mission title was printed as itself: ' + JSON.stringify(r));
+}
+
+// Stand-ins for things from a chapter ahead of the reader (round sixteen,
+// D-057). The engine may say "a later mission", never "the Chapter 4 point of
+// no return" or "a vehicle from Chapter 3" to a reader below that chapter:
+// the number and the role tell the story's shape. Chapters stand in as their
+// number by design. The reader's chapter is worked out here, not asked of the
+// engine. -> [{ key, chapter, label }] for every stand-in that says too much.
+function readerChapter(profile) {
+  const p = profile.get();
+  return p.stage === 'finished' ? 99 : (p.set && p.stage === 'playing' ? (p.chapter || 0) : 0);
+}
+function standInsAhead(VCA, profile) {
+  const vis = VCA.vis, mine = readerChapter(profile), out = [];
+  VCA.store.entities().forEach((e) => {
+    if (e.type === 'chapter' || !(e.chapter > mine) || vis.entity(e).open) return;
+    // Its own stand-in. A name that is also a chapter's title stands in as that
+    // chapter's number, which is the chapter rule, not this one.
+    const label = vis.name(e);
+    if (/Chapter [0-9]|point of no return/i.test(label) && label !== e.name) out.push({ key: e.key, chapter: e.chapter, label });
+  });
+  return out;
+}
+
 var AHEAD; // set by addAheadFixture(), while the scripts load
 // A one-word mission title used as a street name ("Sunset Dr") prints as the
 // street; the same word as the mission, or before "Dr." and a capital, stays
@@ -488,6 +546,8 @@ for (const st of STATES) {
   const hunt = st.name !== 'finished' ? huntSetup(VCA) : null;
   const ahead = hunt ? aheadActions(VCA) : [];
   if (hunt) streetCheck(VCA, st.name);
+  if (hunt) keptCheck(VCA, st.name);
+  if (hunt) standInsAhead(VCA, profile).forEach((x) => fail('stand-in from ahead [' + st.name + ']: ' + x.key + ' (Chapter ' + x.chapter + ') stands in as ' + JSON.stringify(x.label)));
   currentState = st.name;
   watching = !!hunt;
   for (const route of routes) {
@@ -560,6 +620,7 @@ for (const st of STATES) {
 
 watching = false;
 
+if (!KEPT || !KEPT.tested) fail('kept fixture: the fixture title was never held, so the kept-name rule was not tested');
 if (!STREET.tested) fail('street fixture: no held one-word mission at any position, so the street rule was not tested');
 else notes.push('street fixture: ' + STREET.tested + ' held one-word mission(s) checked; a street keeps its name, the mission stays held');
 if (AHEAD) {
