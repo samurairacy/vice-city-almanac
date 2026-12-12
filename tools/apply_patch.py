@@ -64,7 +64,7 @@ ATTRS = {
     "location": {"region", "kind", "services", "valuables"},
     "weapon": {"class", "unique", "base_weapon", "acquisition", "preinstalled", "carries_over"},
     "gear": {"category", "unlock_how", "use"},
-    "vehicle": {"class", "acquisition"},
+    "vehicle": {"class", "acquisition", "standout", "base_vehicle", "standout_set"},
     "app": {"unlock_how", "functions"},
     "system": {"per_character", "levels"},
     "stat": {"governs", "trained_by", "levels"},

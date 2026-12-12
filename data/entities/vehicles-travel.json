@@ -1419,6 +1419,18 @@
         "stakes": "none",
         "replaceable_by": "You build up new personal vehicles and garages from Chapter 2.",
         "note": "Lost at the end of Chapter 1 whatever you do, with any mods; nothing to collect, so do not spend on it."
+      },
+      "register_price": {
+        "value": 6500,
+        "claim": "vehicles-travel.vapid-ganado-price"
+      },
+      "sale_value": {
+        "value": 1980,
+        "claim": "vehicles-travel.vapid-ganado-price"
+      },
+      "tracker": {
+        "value": "No",
+        "claim": "vehicles-travel.vapid-ganado-price"
       }
     },
     "sources": [
@@ -1476,7 +1488,19 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Mission Daily Driver"
+      "acquisition": "Mission Daily Driver",
+      "register_price": {
+        "value": 7900,
+        "claim": "vehicles-travel.canis-crawler-price"
+      },
+      "sale_value": {
+        "value": 2365,
+        "claim": "vehicles-travel.canis-crawler-price"
+      },
+      "tracker": {
+        "value": "No",
+        "claim": "vehicles-travel.canis-crawler-price"
+      }
     },
     "sources": [
       "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/"
@@ -1519,7 +1543,10 @@
         "claim": "community.ch4-missables-list",
         "stakes": "unknown",
         "note": "A relayed community list calls it missable; GTABase describes it as a fixed spawn from Chapter 4, and boats cannot be owned. Ultimate Edition only."
-      }
+      },
+      "standout": true,
+      "standout_set": "ultra-luxe",
+      "base_vehicle": "vehicle:shitzu-squalo-standard"
     },
     "sources": [
       "https://www.gtabase.com/gta-6/articles/can-you-buy-cars-in-gta-6-how-to-acquire-vehicles"
@@ -1559,7 +1586,10 @@
       "register_price": {
         "value": 70000,
         "claim": "vehicles-travel.thrax-standout-starfish-mansion"
-      }
+      },
+      "standout": true,
+      "standout_set": "ultra-luxe",
+      "base_vehicle": "vehicle:truffade-thrax"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/fastest-standout-vehicles/"
@@ -1583,7 +1613,10 @@
       "register_price": {
         "value": 29900,
         "claim": "vehicles-travel.best-cars-to-sell"
-      }
+      },
+      "standout": true,
+      "standout_set": "street-racer",
+      "base_vehicle": "vehicle:progen-emerus"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/fastest-standout-vehicles/"
@@ -1599,7 +1632,19 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": "Mission Moses"
+      "acquisition": "Mission Moses",
+      "register_price": {
+        "value": 3400,
+        "claim": "vehicles-travel.montagne-xl-price"
+      },
+      "sale_value": {
+        "value": 550,
+        "claim": "vehicles-travel.montagne-xl-price"
+      },
+      "tracker": {
+        "value": "No",
+        "claim": "vehicles-travel.montagne-xl-price"
+      }
     },
     "sources": [
       "https://www.videogameschronicle.com/guide/gta-6-moses-mission-walkthrough/"
@@ -2040,7 +2085,15 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": "Hog Stars Garage robbery"
+      "acquisition": "Hog Stars Garage robbery",
+      "register_price": {
+        "value": 8500,
+        "claim": "vehicles-travel.robbery-car-value-devils-rope-gauntlet"
+      },
+      "sale_value": {
+        "value": 21890,
+        "claim": "vehicles-travel.robbery-car-value-devils-rope-gauntlet"
+      }
     },
     "sources": [
       "https://www.gtaboom.com/gta-6-hog-stars-garage-robbery-1f9d",
@@ -2081,7 +2134,15 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": "La Perle Trap House robbery"
+      "acquisition": "La Perle Trap House robbery",
+      "register_price": {
+        "value": 8950,
+        "claim": "vehicles-travel.robbery-car-value-charred-toros"
+      },
+      "sale_value": {
+        "value": 22835,
+        "claim": "vehicles-travel.robbery-car-value-charred-toros"
+      }
     },
     "sources": [
       "https://insider-gaming.com/gta-6-la-perle-trap-house-all-key-valuables/",
@@ -2285,7 +2346,10 @@
       "register_price": {
         "value": 29900,
         "claim": "vehicles-travel.robbery-car-value-purple-drank-emerus"
-      }
+      },
+      "standout": true,
+      "standout_set": "ultra-luxe",
+      "base_vehicle": "vehicle:progen-emerus"
     },
     "sources": [
       "https://insider-gaming.com/gta-6-chatfield-storage-logistics-all-key-valuables/",
@@ -2303,7 +2367,18 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": "Vespucci Mansion robbery"
+      "acquisition": "Vespucci Mansion robbery",
+      "standout": true,
+      "standout_set": "ultra-luxe",
+      "base_vehicle": "vehicle:progen-emerus",
+      "register_price": {
+        "value": 29900,
+        "claim": "vehicles-travel.robbery-car-value-royal-ruby-emerus"
+      },
+      "sale_value": {
+        "value": 33000,
+        "claim": "vehicles-travel.robbery-car-value-royal-ruby-emerus"
+      }
     },
     "sources": [
       "https://www.keengamer.com/articles/guides/gta-6-royal-ruby-emerus-location-and-vespucci-mansion-loot/",
@@ -2320,7 +2395,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Super)",
       "tracker": {
         "value": "Advanced",
         "claim": "vehicles-travel.log-values-pegassi-vitello"
@@ -2350,7 +2425,19 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": null
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Super)",
+      "register_price": {
+        "value": 34750,
+        "claim": "vehicles-travel.pegassi-infernus-price"
+      },
+      "sale_value": {
+        "value": 17160,
+        "claim": "vehicles-travel.pegassi-infernus-price"
+      },
+      "tracker": {
+        "value": "Advanced",
+        "claim": "vehicles-travel.pegassi-infernus-price"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/96-pegassi-infernus/"
@@ -2366,7 +2453,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Coupes)",
       "tracker": {
         "value": "Advanced",
         "claim": "vehicles-travel.log-values-buckingham-windsor-drop"
@@ -2397,7 +2484,19 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": null
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, SUVs)",
+      "register_price": {
+        "value": 29900,
+        "claim": "vehicles-travel.pegassi-toros-price"
+      },
+      "sale_value": {
+        "value": 13250,
+        "claim": "vehicles-travel.pegassi-toros-price"
+      },
+      "tracker": {
+        "value": "Advanced",
+        "claim": "vehicles-travel.pegassi-toros-price"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/cars/suvs/pegassi-toros/"
@@ -2413,7 +2512,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Super)",
       "tracker": {
         "value": "Advanced",
         "claim": "vehicles-travel.log-values-pegassi-tempesta"
@@ -2441,7 +2540,19 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Coupes)",
+      "register_price": {
+        "value": 31400,
+        "claim": "vehicles-travel.ascot-paragon-price"
+      },
+      "sale_value": {
+        "value": 16555,
+        "claim": "vehicles-travel.ascot-paragon-price"
+      },
+      "tracker": {
+        "value": "Advanced",
+        "claim": "vehicles-travel.ascot-paragon-price"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/cars/coupes/ascot-paragon/"
@@ -2457,7 +2568,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Sedans)",
       "tracker": {
         "value": "Standard",
         "claim": "vehicles-travel.log-values-ocelot-jugular"
@@ -2485,7 +2596,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, SUVs)",
       "tracker": {
         "value": "Advanced",
         "claim": "vehicles-travel.log-values-buckingham-jubilee"
@@ -2513,7 +2624,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Super)",
       "tracker": {
         "value": "Advanced",
         "claim": "vehicles-travel.log-values-grotti-itali-rsx"
@@ -2541,7 +2652,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Sports)",
       "tracker": {
         "value": "Standard",
         "claim": "vehicles-travel.log-values-pfister-growler"
@@ -2569,7 +2680,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Muscle)",
       "tracker": {
         "value": "Standard",
         "claim": "vehicles-travel.log-values-bravado-gauntlet-hellfire"
@@ -2597,7 +2708,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Super)"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/piccia-furia/"
@@ -2613,7 +2724,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, SUVs)",
       "tracker": {
         "value": "Standard",
         "claim": "vehicles-travel.log-values-benefactor-dubsta"
@@ -2641,7 +2752,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Sports)",
       "tracker": {
         "value": "Standard",
         "claim": "vehicles-travel.log-values-bravado-banshee"
@@ -2669,7 +2780,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, SUVs)",
       "tracker": {
         "value": "Standard",
         "claim": "vehicles-travel.log-values-gallivanter-baller-st-d"
@@ -2697,7 +2808,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Sports)",
       "tracker": {
         "value": "Advanced",
         "claim": "vehicles-travel.log-values-pfister-neon"
@@ -2725,7 +2836,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Super)",
       "register_price": {
         "value": 87400,
         "claim": "vehicles-travel.zorrusso-register-cost"
@@ -2745,7 +2856,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Sports)",
       "tracker": {
         "value": "Advanced",
         "claim": "vehicles-travel.log-values-invetero-coquette-d10"
@@ -2773,7 +2884,15 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Super)",
+      "register_price": {
+        "value": 100000,
+        "claim": "vehicles-travel.truffade-thrax-price"
+      },
+      "tracker": {
+        "value": "Advanced",
+        "claim": "vehicles-travel.truffade-thrax-price"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/truffade-thrax/"
@@ -2789,7 +2908,7 @@
     "aliases": [],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Pickups)",
       "register_price": {
         "value": 5750,
         "claim": "vehicles-travel.log-values-declasse-yosemite-1500"
@@ -2811,7 +2930,7 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Coupes)",
       "register_price": {
         "value": 4750,
         "claim": "vehicles-travel.log-values-karin-futo"
@@ -2833,7 +2952,7 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, SUVs)",
       "tracker": {
         "value": "No",
         "claim": "vehicles-travel.log-values-annis-hellion"
@@ -2863,7 +2982,19 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": null
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Off-Road)",
+      "register_price": {
+        "value": 4750,
+        "claim": "vehicles-travel.bf-bandito-price"
+      },
+      "sale_value": {
+        "value": 1430,
+        "claim": "vehicles-travel.bf-bandito-price"
+      },
+      "tracker": {
+        "value": "No",
+        "claim": "vehicles-travel.bf-bandito-price"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/cars/off-road-vehicles/77-bf-bandito/"
@@ -2881,7 +3012,7 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Muscle)",
       "tracker": {
         "value": "No",
         "claim": "vehicles-travel.log-values-declasse-vamos"
@@ -2909,7 +3040,7 @@
     "aliases": [],
     "attrs": {
       "class": "bike",
-      "acquisition": null,
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Motorcycles)",
       "tracker": {
         "value": "No",
         "claim": "vehicles-travel.log-values-western-nightblade"
@@ -2994,7 +3125,10 @@
         "claim": "vehicles-travel.wyman-buggy-uncollected-bug",
         "stakes": "reward",
         "note": "PowerPyx: the questline can break if left until Chapter 4 or later (Wyman's fee cannot be sent); Chapter 3 is safe. GamesRadar (2 Dec): leaving the Dominator Buggy uncollected for a long time can stop Wyman from getting in touch."
-      }
+      },
+      "standout": true,
+      "standout_set": "mudder",
+      "base_vehicle": "vehicle:vapid-dominator-buggy-67"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
@@ -3015,7 +3149,22 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard",
+      "standout": true,
+      "standout_set": "ripped-shredded",
+      "base_vehicle": "vehicle:sirius-transgressor",
+      "register_price": {
+        "value": 21500,
+        "claim": "vehicles-travel.sirius-axanthic-transgressor-price"
+      },
+      "sale_value": {
+        "value": 6060,
+        "claim": "vehicles-travel.sirius-axanthic-transgressor-price"
+      },
+      "tracker": {
+        "value": "No",
+        "claim": "vehicles-travel.sirius-axanthic-transgressor-price"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
@@ -3036,7 +3185,10 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard",
+      "standout": true,
+      "standout_set": "all-terrain",
+      "base_vehicle": "vehicle:vapid-riata-70"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
@@ -3058,7 +3210,10 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard",
+      "standout": true,
+      "standout_set": "retro",
+      "base_vehicle": "vehicle:declasse-mamba-gt"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
@@ -3080,7 +3235,10 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard",
+      "standout": true,
+      "standout_set": "retro",
+      "base_vehicle": "vehicle:reynolds-kit-car"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
@@ -3100,7 +3258,10 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard"
+      "acquisition": "Ultimate Edition: Find Cars for Wyman, then pay his fee by BuckMe and collect at his scrapyard",
+      "standout": true,
+      "standout_set": "patriot",
+      "base_vehicle": "vehicle:schyster-deviant"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
@@ -3142,7 +3303,22 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Ultimate Edition: Pegassi Residences underground car park, from a Chapter 5 mission"
+      "acquisition": "Ultimate Edition: Pegassi Residences underground car park, from a Chapter 5 mission",
+      "standout": true,
+      "standout_set": "ultra-luxe",
+      "base_vehicle": "vehicle:grotti-cheetah-95",
+      "register_price": {
+        "value": 32750,
+        "claim": "vehicles-travel.ue-tequesta-garage-car-price"
+      },
+      "sale_value": {
+        "value": 16775,
+        "claim": "vehicles-travel.ue-tequesta-garage-car-price"
+      },
+      "tracker": {
+        "value": "Advanced",
+        "claim": "vehicles-travel.ue-tequesta-garage-car-price"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
@@ -3162,7 +3338,18 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Reward for finishing Randy's Wish List (Collect the Tempesta), in the Domestic Timbers garage in Balsero"
+      "acquisition": "Reward for finishing Randy's Wish List (Collect the Tempesta), in the Domestic Timbers garage in Balsero",
+      "standout": true,
+      "standout_set": "ultra-luxe",
+      "base_vehicle": "vehicle:pegassi-tempesta",
+      "register_price": {
+        "value": 11600,
+        "claim": "vehicles-travel.reward-tempesta-register-or-sell"
+      },
+      "sale_value": {
+        "value": 27150,
+        "claim": "vehicles-travel.reward-tempesta-register-or-sell"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/",
@@ -3213,7 +3400,10 @@
       "register_price": {
         "value": 38750,
         "claim": "vehicles-travel.gold-tempesta-keep"
-      }
+      },
+      "standout": true,
+      "standout_set": "blinged-up",
+      "base_vehicle": "vehicle:pegassi-tempesta"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/standout/blinged-up/gold-rush-tempesta/",
@@ -3234,7 +3424,22 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "In a garage in Capri"
+      "acquisition": "In a garage in Capri",
+      "standout": true,
+      "standout_set": "stock-car",
+      "base_vehicle": "vehicle:progen-emerus",
+      "register_price": {
+        "value": 59900,
+        "claim": "vehicles-travel.progen-seaspray-emerus-price"
+      },
+      "sale_value": {
+        "value": 21890,
+        "claim": "vehicles-travel.progen-seaspray-emerus-price"
+      },
+      "tracker": {
+        "value": "Advanced",
+        "claim": "vehicles-travel.progen-seaspray-emerus-price"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/standout/stock-car/seaspray-emerus/",
@@ -3262,7 +3467,10 @@
       "register_price": {
         "value": 40650,
         "claim": "vehicles-travel.best-cars-to-sell"
-      }
+      },
+      "standout": true,
+      "standout_set": "stock-car",
+      "base_vehicle": "vehicle:grotti-itali-rsx"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/standout/stock-car/status-rsx/",
@@ -3282,7 +3490,10 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Dante Fresh's mansion, Starfish Island (easiest from the water)"
+      "acquisition": "Dante Fresh's mansion, Starfish Island (easiest from the water)",
+      "standout": true,
+      "standout_set": "ultra-luxe",
+      "base_vehicle": "vehicle:pegassi-vitello"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/standout/ultra-luxe/dantes-vitello/",
@@ -3302,7 +3513,22 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "A luxury villa on the Rialto Islands"
+      "acquisition": "A luxury villa on the Rialto Islands",
+      "standout": true,
+      "standout_set": "ultra-luxe",
+      "base_vehicle": "vehicle:grotti-itali-rsx",
+      "register_price": {
+        "value": 40650,
+        "claim": "vehicles-travel.grotti-dolce-vita-rsx-price"
+      },
+      "sale_value": {
+        "value": 7800,
+        "claim": "vehicles-travel.grotti-dolce-vita-rsx-price"
+      },
+      "tracker": {
+        "value": "Standard",
+        "claim": "vehicles-travel.grotti-dolce-vita-rsx-price"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/standout/ultra-luxe/dolce-vita-rsx/",
@@ -3322,7 +3548,18 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "First house on the left after the bridge onto Starfish Island"
+      "acquisition": "First house on the left after the bridge onto Starfish Island",
+      "standout": true,
+      "standout_set": "retro",
+      "base_vehicle": "vehicle:pfister-comet-s2",
+      "register_price": {
+        "value": 34250,
+        "claim": "vehicles-travel.pfister-class-act-comet-price"
+      },
+      "sale_value": {
+        "value": 17050,
+        "claim": "vehicles-travel.pfister-class-act-comet-price"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/standout/retro/class-act-comet/",
@@ -3342,7 +3579,22 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Outside a paint-covered house in Capri"
+      "acquisition": "Outside a paint-covered house in Capri",
+      "standout": true,
+      "standout_set": "fine-art",
+      "base_vehicle": "vehicle:pegassi-vitello",
+      "register_price": {
+        "value": 43750,
+        "claim": "vehicles-travel.pegassi-splattered-vitello-price"
+      },
+      "sale_value": {
+        "value": 8050,
+        "claim": "vehicles-travel.pegassi-splattered-vitello-price"
+      },
+      "tracker": {
+        "value": "Advanced",
+        "claim": "vehicles-travel.pegassi-splattered-vitello-price"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/standout/fine-art/splattered-vitello/",
@@ -3480,7 +3732,22 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Parked: the large garage of a yellow mansion on southern Casanova Island. Key Cloner."
+      "acquisition": "Parked: the large garage of a yellow mansion on southern Casanova Island. Key Cloner.",
+      "standout": true,
+      "standout_set": "blinged-up",
+      "base_vehicle": "vehicle:pegassi-toros",
+      "register_price": {
+        "value": 29900,
+        "claim": "vehicles-travel.pegassi-lustrous-toros-price"
+      },
+      "sale_value": {
+        "value": 8580,
+        "claim": "vehicles-travel.pegassi-lustrous-toros-price"
+      },
+      "tracker": {
+        "value": "Advanced",
+        "claim": "vehicles-travel.pegassi-lustrous-toros-price"
+      }
     },
     "sources": [
       "https://insider-gaming.com/where-to-find-the-gold-pegassi-lustrous-toros-in-gta-6",
@@ -3510,7 +3777,8 @@
       "register_price": {
         "value": 6750,
         "claim": "vehicles-travel.penumbra-ff-vespucci-garage"
-      }
+      },
+      "standout": true
     },
     "sources": [
       "https://www.videogameschronicle.com/guide/gta-6-find-steal-paul-walkers-car-fast-furious/",
@@ -3543,7 +3811,10 @@
       "sale_value": {
         "value": 4235,
         "claim": "vehicles-travel.drifter-elegy-register-or-sell"
-      }
+      },
+      "standout": true,
+      "standout_set": "street-racer",
+      "base_vehicle": "vehicle:annis-elegy"
     },
     "sources": [
       "https://www.gfinityesports.com/article/gta-6-how-to-get-the-fast-furious-nissan-skyline-annis-elegy-90",
@@ -3570,7 +3841,10 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": "Parked: the small garage opposite a farmhouse in North Leonard County."
+      "acquisition": "Parked: the small garage opposite a farmhouse in North Leonard County.",
+      "standout": true,
+      "standout_set": "driveshaft-famous",
+      "base_vehicle": "vehicle:albany-devanity"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/easter-eggs/christine-stephen-king/"
@@ -3588,7 +3862,7 @@
     ],
     "attrs": {
       "class": "car",
-      "acquisition": null
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Super)"
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/progen-emerus/"
@@ -6583,12 +6857,12 @@
     "id": "location:pay-n-spray-west-vice-dale-county",
     "type": "location",
     "name": "Pay 'n' Spray – West Vice-Dale County",
-    "summary": "Pay 'n' Spray body shop in Vice-Dale County.",
+    "summary": "Pay 'n' Spray body shop in West Vice-Dale County.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
     "attrs": {
-      "region": "region:vice-dale-county",
+      "region": "region:west-vice-dale-county",
       "kind": "service",
       "services": [
         "repair",

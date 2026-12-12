@@ -788,6 +788,13 @@ def map_entity(model, e):
     elif t == "vehicle":
         cols["vehicle_class"] = model.code("vehicle_class", take("class"), f"{w}.class")
         cols["acquisition"] = text_or_none(take("acquisition"))
+        # A Standout: its own entry, built on a base model and in a set
+        cols["is_standout"] = as_bool(take("standout"), f"{w}.standout")
+        cols["base_vehicle_id"] = model.ref(take("base_vehicle"), f"{w}.base_vehicle", "vehicle") if attrs.get("base_vehicle") else None
+        cols["standout_set"] = model.code("standout_set", take("standout_set"), f"{w}.standout_set")
+        if cols["is_standout"] != 1 and (cols["base_vehicle_id"] or cols["standout_set"]):
+            R.add("Values not understood", f"{w}: base_vehicle and standout_set need standout: true; dropped")
+            cols["base_vehicle_id"] = cols["standout_set"] = None
     elif t == "app":
         cols["unlock_how"] = text_or_none(take("unlock_how"))
         for i, f in enumerate([x for x in (text_or_none(v) for v in as_list(take("functions"))) if x], 1):
@@ -1914,7 +1921,7 @@ def write_db(model, db):
                 W.ins("entity_source", {"entity_id": ent_id[k], "source_id": src_id[u]}, f"{k} <{u}>")
             else:
                 R.add("Bad source references", f"`{k}` cites <{u}>, which no sources file defines; dropped")
-    ref_cols = {"ends_with_mission_id", "giver_id", "parent_region_id", "region_id", "base_weapon_id", "set_id",
+    ref_cols = {"ends_with_mission_id", "giver_id", "parent_region_id", "region_id", "base_weapon_id", "base_vehicle_id", "set_id",
                 "location_id"}
     for k, (table, cols) in model.subtype.items():
         row = {"entity_id": ent_id[k]}

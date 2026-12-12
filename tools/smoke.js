@@ -1130,6 +1130,37 @@ pageFaults.forEach((wheres, id) => {
   });
 })();
 
+/* ---------- Standouts and their base models ----------
+ * A Standout is its own entry built on a base model, as a unique weapon is.
+ * For a finished reader, the base's page lists every Standout built on it,
+ * and the Standout's page names its base. */
+(function standoutsAndBases() {
+  const route = routes.find((r) => r.pattern === '/e/:type/:slug');
+  const kids = store.entities('vehicle').filter((v) => v.sub && v.sub.baseVehicle);
+  if (!kids.length) { notes.push('standouts: no vehicle names a base model yet'); return; }
+  profile.reset(); profile.placeAt({ stage: 'finished' });
+  const slug = (k) => k.slice(k.indexOf(':') + 1);
+  const pageOf = (k) => route.handler({ type: 'vehicle', slug: slug(k) }, {}).html;
+  const hrefs = (html) => { const out = new Set(); String(html || '').replace(/\bhref="([^"]*)"/g, (m, v) => { out.add(huntDecode(v)); return m; }); return out; };
+  const bases = new Map();
+  kids.forEach((v) => {
+    const b = store.entity(v.sub.baseVehicle);
+    if (!b) { fail('standouts: ' + v.key + ' names a base model with no entry'); return; }
+    if (b.sub && b.sub.isStandout) fail('standouts: ' + v.key + ' is built on another Standout, ' + b.key);
+    if (!v.sub.isStandout) fail('standouts: ' + v.key + ' names a base model but is not marked a Standout');
+    if (!bases.has(b.key)) bases.set(b.key, []);
+    bases.get(b.key).push(v.key);
+    if (!hrefs(pageOf(v.key)).has(VCA.href('entity', b.key))) fail('standouts: ' + v.key + '\'s page does not link its base ' + b.key);
+  });
+  bases.forEach((list, b) => {
+    const hs = hrefs(pageOf(b));
+    const missing = list.filter((k) => !hs.has(VCA.href('entity', k)));
+    if (missing.length) fail('standouts: ' + b + '\'s page does not list ' + missing.join(', '));
+  });
+  notes.push('standouts: ' + kids.length + ' Standout(s) on ' + bases.size + ' base model(s), each linked both ways');
+  profile.reset();
+})();
+
 /* ---------- one-word names in addresses (round thirteen) ----------
  * A person's or a gang's one-word name ("Yago", "Randy") counts in a key or a
  * URL. A source whose address spells one held from the reader shows its

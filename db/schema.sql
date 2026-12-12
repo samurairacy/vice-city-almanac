@@ -895,11 +895,25 @@ CREATE TABLE gear (
   FOREIGN KEY (entity_id, entity_type) REFERENCES entity (entity_id, entity_type) ON DELETE CASCADE
 ) STRICT;
 
+-- The game's Standout sets ("Ultra-Luxe", "Mudder"): seeded from
+-- data/vocab.json lookups.standout_set, so a set is added by data.
+CREATE TABLE standout_set (
+  code TEXT PRIMARY KEY CHECK (code NOT GLOB '*[^a-z0-9-]*' AND code <> ''),
+  label TEXT NOT NULL, sort_order INTEGER NOT NULL UNIQUE, note TEXT
+) STRICT;
+
+-- A Standout is its own entry, like a unique weapon: is_standout, the
+-- base model it is built on (when that model has an entry) and its set.
 CREATE TABLE vehicle (
-  entity_id     INTEGER PRIMARY KEY,
-  entity_type   TEXT NOT NULL DEFAULT 'vehicle' CHECK (entity_type = 'vehicle'),
-  vehicle_class TEXT REFERENCES vehicle_class (code),
-  acquisition   TEXT,
+  entity_id       INTEGER PRIMARY KEY,
+  entity_type     TEXT NOT NULL DEFAULT 'vehicle' CHECK (entity_type = 'vehicle'),
+  vehicle_class   TEXT REFERENCES vehicle_class (code),
+  acquisition     TEXT,
+  is_standout     INTEGER CHECK (is_standout IN (0, 1)),
+  base_vehicle_id INTEGER REFERENCES vehicle (entity_id),
+  standout_set    TEXT REFERENCES standout_set (code),
+  CHECK (base_vehicle_id IS NULL OR base_vehicle_id <> entity_id),
+  CHECK (is_standout = 1 OR (base_vehicle_id IS NULL AND standout_set IS NULL)),
   FOREIGN KEY (entity_id, entity_type) REFERENCES entity (entity_id, entity_type) ON DELETE CASCADE
 ) STRICT;
 
@@ -2005,6 +2019,15 @@ FROM entity AS e
 WHERE e.is_stub = 1;
 
 -- Escape-hatch discipline.
+-- A Standout is built on a base model, never on another Standout.
+CREATE VIEW chk_standout_base_is_standout AS
+SELECT ev.key AS vehicle_key, eb.key AS base_key
+FROM vehicle AS v
+JOIN vehicle AS b ON b.entity_id = v.base_vehicle_id
+JOIN entity AS ev ON ev.entity_id = v.entity_id
+JOIN entity AS eb ON eb.entity_id = b.entity_id
+WHERE b.is_standout = 1;
+
 CREATE VIEW chk_fact_attribute_misuse AS
 SELECT e.key, f.attribute, fa.entity_type AS allowed_type, fa.value_type
 FROM entity_fact AS f

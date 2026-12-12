@@ -1924,7 +1924,11 @@
   var STANDOUT = /^(?:Ultimate Edition )?([A-Z][\w'’-]*(?: [A-Z][\w'’-]*){0,2}) Standout\b/;
 
   var SET_NOTE = /^The (.+?) Standout set has (\d+)/;
-  function standoutSet(v) { var m = STANDOUT.exec((v && v.summary) || ''); return m ? m[1] : null; }
+  // A Standout's set: the declared one, else the one its summary opens with.
+  function standoutSet(v) {
+    if (v && v.sub && v.sub.standoutSet) return label('standout_set', v.sub.standoutSet);
+    var m = STANDOUT.exec((v && v.summary) || ''); return m ? m[1] : null;
+  }
   // The Browse chip: a vehicle's set from the notes the reader may read on
   // the list page, worked out once per reader position.
   var setCache = { stamp: null, map: null };
@@ -1992,7 +1996,19 @@
       var held = heldGives(e, null, h.scope, function (t) { return any.some(function (re) { return re.test(t); }); });
       rows.push({ k: 'Keep or sell', v: '<span class="muted">' + (held ? HELD_FIGURE + '.' : 'Not documented yet: no note gives its tracker, register cost or sale value.') + '</span>' });
     }
-    return rows;
+    // A Standout and its base model, as a unique weapon and its base.
+    var s = store(), base = e.sub && e.sub.baseVehicle, html = '';
+    if (base) {
+      rows.push(h.row('Built on', [base]));
+      var sibs = s.entities('vehicle').filter(function (v) { return v.sub && v.sub.baseVehicle === base && v.key !== e.key; }).map(function (v) { return v.key; });
+      if (sibs.length) rows.push(h.row('Other Standouts of its base', sibs));
+    }
+    var outs = s.entities('vehicle').filter(function (v) { return v.sub && v.sub.baseVehicle === e.key; });
+    if (outs.length) {
+      html = section(ui().sectionHead('Standouts of this model', { count: outs.length }) +
+        entitiesPaged(outs, sid('e', e.key) + ':standouts', 24, 24, { param: 'standouts' }));
+    }
+    return { rows: rows, html: html };
   }
 
   // A place's services list carries a few figures as words ("1 slot",
@@ -2481,7 +2497,7 @@
     if (districts) h.used['out:located-in'] = true;
     var rows = [districts ? null : whereRow(e, h)], hubHtml = '';
     if (e.type === 'mission') { var mh = missionHub(e, h); rows = rows.concat(mh.rows); hubHtml = mh.html + strandBlock(e); }
-    if (e.type === 'vehicle') rows = rows.concat(vehicleHub(e, h));
+    if (e.type === 'vehicle') { var vh = vehicleHub(e, h); rows = rows.concat(vh.rows); hubHtml = vh.html; }
     if (e.type === 'location') {
       rows = rows.concat(serviceParts(e).rows);
       rows.push(h.row('Unlocked by', relKeys(e, 'in', 'unlocks'), 'in:unlocks'));
