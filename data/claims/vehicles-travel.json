@@ -25307,7 +25307,7 @@
   {
     "id": "vehicles-travel.mission-cars-keep-rule",
     "text": "No guide read lists which mission cars you keep. Treat one like any taken car: register it or park it in a garage, or it can be lost if left elsewhere or wrecked, GAMES.GG says. Some kinds of vehicle cannot be registered at all.",
-    "detail": "GAMES.GG says garages hold unregistered cars too, so a car you cannot register yet can wait there. Cultured Vultures mentions claiming a reward car as the wrong lead and finding it registered to them. Which kinds cannot be registered is in the held note on registration; Game8's page on it is linked but refused the fetch tool on 7 Dec and was not re-read. Read on 7 Dec: GAMES.GG, Cultured Vultures.",
+    "detail": "GAMES.GG says garages hold unregistered cars too, so a car you cannot register yet can wait there. Cultured Vultures mentions claiming a reward car as the wrong lead and finding it registered to them. Which kinds cannot be registered is in the held note on registration; Game8's page on it is linked but refused the fetch tool on 7 Dec and was not re-read. Read on 7 Dec: GAMES.GG, Cultured Vultures. No page read on 13 Dec says whether a car you upgrade during a mission is handed back afterwards, or keeps its mods; the guides only treat an unregistered car as at risk once a mission fails, you reload or the story moves on. A car with a standard tracker cannot be modded until it is registered (GTA Playbook).",
     "action": null,
     "action_spoiler": null,
     "kind": "open-question",
@@ -25337,7 +25337,12 @@
       "will the mission car stay",
       "garage a car after a job",
       "is a mission car mine afterwards",
-      "keep the car once the mission ends"
+      "keep the car once the mission ends",
+      "if i mod a car in a mission do i lose it",
+      "gta 6 mission car keep after modding",
+      "lose custom car mission",
+      "spent money on a mission ride is it gone",
+      "do i keep upgrades on a mission car"
     ],
     "entities": [],
     "sources": [
@@ -25361,10 +25366,24 @@
         "access": "read",
         "basis": null,
         "note": "Reward cars are registered to the lead who claims them."
+      },
+      {
+        "url": "https://gtaplaybook.com/gta6/guides/keeping-a-car/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "A car with a standard tracker cannot go into a mod shop until it is registered; garage parking alone does not make it yours."
+      },
+      {
+        "url": "https://oneeyedwilliesmodshop.com/blog/gta-6-unique-vehicles/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "An unregistered car can vanish after a reload, a failed mission, an arrest or story progress."
       }
     ],
-    "first_seen": "2026-12-07",
-    "last_checked": "2026-12-07",
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-13",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -26269,6 +26288,62 @@
     ],
     "first_seen": "2026-12-07",
     "last_checked": "2026-12-12",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.owned-cars-later-in-story",
+    "text": "Is your garage safe to the end? No guide read reports a bought garage, or a car you registered, being taken from you later in the story. A registered car stays yours until you sell it.",
+    "detail": "A missables guide that lists, chapter by chapter, what can be lost names no bought garage and no registered car among them. Some players report cars vanishing from garages since the 30 November update (see that note); a manual save in a spare slot is a sensible guard.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "garages",
+      "cars",
+      "collector"
+    ],
+    "asks": [
+      "will my garage and everything in it be safe",
+      "gta 6 lose garage cars story",
+      "is my stuff safe",
+      "do i keep my collection to the end",
+      "can the story take my cars",
+      "are my cars safe for the rest of the game",
+      "will i lose my garages later",
+      "is my car collection permanent"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://wantedlevelguide.com/guides/gta-6-how-to-keep-stolen-cars/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "A registered car is yours until sold or swapped."
+      },
+      {
+        "url": "https://conquestcapped.com/guides/gta-6/missables/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Its chapter-by-chapter list of losses names no bought garage or registered car."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-13",
     "version": null,
     "patched_by": null,
     "dispute": null,

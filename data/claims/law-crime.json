@@ -20250,7 +20250,7 @@
   {
     "id": "law-crime.stick-up-convenience-mariana",
     "text": "PowerPyx lists 10 convenience stores to stick up in Mariana County, among them Randy's Big Gas Mart, Jim's Mini Mart and the 247 in Key Lento.",
-    "detail": "Stores, as PowerPyx names them: Xero Food Mart – Southwind; Leonida Key Lento Mini Mart; 247 – Key Lento; Randy's Big Gas Mart; Poppers Convenience Store; Jim's Mini Mart; Xero Food Mart – Grassrivers (two stores); Xero Food Mart – Capri; LTD Food Mart – Capri.",
+    "detail": "Stores, as PowerPyx names them: Xero Food Mart – Southwind; Leonida Key Lento Mini Mart; 247 – Key Lento; Randy's Big Gas Mart; Poppers Convenience Store; Jim's Mini Mart; Xero Food Mart – Grassrivers (two stores); Xero Food Mart – Capri; LTD Food Mart – Capri. Gas stations in the Keys can be held up too: GTA6META logs a 24/7 there at $254 and Three Sheets Liquor in Key Lento at $915 to $925 from its safe, each from one or two creator videos. No page says takes are set by region; Tpose Gaming's estimates differ by area ($300 to $1,700 in Port Gellhorn, $500 to $2,000 at Xero and Globe Oil stations), but they are estimates.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -20277,7 +20277,11 @@
       "grassrivers mini mart holdup",
       "list of robbable shops keys",
       "early money robbing stores",
-      "southwind store stick up"
+      "southwind store stick up",
+      "can i rob gas stations in the keys",
+      "gta 6 keys robberies",
+      "rob petrol station",
+      "do robberies pay more in some areas"
     ],
     "entities": [
       "activity:store-robbery",
@@ -20306,10 +20310,24 @@
         "stance": "supports",
         "access": "read",
         "note": "Names some of the same stores."
+      },
+      {
+        "url": "https://gta6meta.com/missions",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Keys stores robbed in creator videos: a 24/7 gas station ($254), Three Sheets Liquor in Key Lento ($915 to $925 from the safe)."
+      },
+      {
+        "url": "https://tposegaming.com/gta-6-gas-station-robbery/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Estimated takes differ by area; Keys not named."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-13",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -28686,6 +28704,62 @@
     "first_seen": "2026-11-19",
     "last_checked": "2026-12-12",
     "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.house-robbery",
+    "text": "Houses can be robbed: any building shown dark blue on the map can be broken into from the start of the game. Most pay a few hundred dollars; mansions pay most. Light blue buildings stay locked.",
+    "detail": "Break Open is loud; a quiet lock tool comes later in the story. Safes open with a code found in the house or with an explosive, and drugs pay only when sold to a fence. One Vespucci Island mansion run took $1,089 from the safe plus $2,240 of cocaine (Timesaver). Armed owners may report you, and some houses have alarms.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "robbery",
+      "crime",
+      "houses"
+    ],
+    "asks": [
+      "can you break into rich peoples houses",
+      "rob a mansion while the owners are away",
+      "mansion break in",
+      "rob rich houses",
+      "can i rob houses in gta 6",
+      "house robbery gta 6",
+      "burglary gta 6",
+      "which houses can i rob"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://timesaver.gg/blog/gta-6-house-robbery",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Dark-blue houses robbable from the start; takes per house; mansions pay most."
+      },
+      {
+        "url": "https://gta6.house/guides/gta-6-how-to-rob-houses-break-in",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Any dark-blue house can be robbed; loud and quiet entry; not a reliable income."
+      }
+    ],
+    "first_seen": "2026-11-26",
+    "last_checked": "2026-12-13",
+    "version": null,
+    "patched_by": null,
     "dispute": null,
     "impact": 1
   }
