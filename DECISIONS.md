@@ -2253,3 +2253,57 @@ twentieth source, and fourteen new sources moved the sample onto it.
    by readers first, not made to turn a gate green. For the spoiler
    engineer: the alignment as a candidate, and in any case a veil
    sentence that is true.
+
+## D-063 · 2026-12-13 · Sixth blind set: the content route moves the level; still far from the targets
+
+The sixth blind pre-batch ran on 87d0f98, the tree after one round of
+work on what the fifth set found: 21 notes added and 8 extended for
+topics no note held, the editor's pass on 36 notes, and readers'
+wording added to 70 notes. No ranking candidate: two runs, the shipped
+ranking and the words-only reference (240 fresh questions, 232
+answerable; labels locked before any run; strict, own positions; each
+judge and reader in a folder of its own).
+
+| Shipped ranking | Fourth set | Fifth set | Sixth set |
+| :-- | --: | --: | --: |
+| Main, first three | 63.1% | 65.5% | 69.4% (161/232) |
+| Variants, first three | 54.5% | 54.3% | 58.2% (405/696) |
+| Pages showing something ahead (rulings applied) | not comparable | 74 | 67 |
+| Main answers wrongly withheld | 2 | 0 | 1 |
+
+Words only on the sixth set: 62.1% main, 54.0% variants (60.9% and
+51.3% on the fifth).
+
+**Reading.** Targets are 95% and 85%; passing blind batches: zero. The
+sixth set is 3.9 points above the fifth on main and on variants. One
+set measures a level to about six points either way, and sets differ in
+difficulty, so this is a direction and not yet a measured gain: three
+sets in a row have risen (63.1, 65.5, 69.4), and the gain over
+words-only on the same questions grew from 4.6 to 7.3 points on main,
+which the difficulty of a set does not explain. The working position of
+D-061 stands: content and readers' wording are what move a blind level,
+a few points a round; nothing in sight reaches the targets. The
+stopping rule is the owner's to keep or change.
+
+**Shown ahead.** 67 pages of 928 with the three rulings applied by the
+readers as they read (the fifth set's 74 had them applied by script
+afterwards, and this round's readers drew "play goes on after the
+story" wider, so the two are near each other and no more than that).
+Not-started readers, counted apart: Chapter 1 items on 47 pages,
+Chapter 2 items on 18; the Chapter 1 horizon is still not in the code.
+
+**A fault found, to be fixed first.** A grade 3 note on a fixed
+Chapter 2 story death is released, rightly, to a reader who has passed
+its mission (D-026). Its detail also tells of deaths in two optional
+side strands, which that reader may not have reached. Two sibling notes
+have the same shape, one of them with a sentence on how the endings are
+decided. The rule releases a note by the story missions it is about, so
+a note released that way must say nothing beyond them. For the editor:
+those three notes now, and a sweep of every story-graded note the
+mission rule can release for a sentence about anything else.
+
+**Withheld wrongly.** One main answer: a Chapter 3 note at grade 1 held
+from a Chapter 2 reader at limit 1 because it links a Chapter 3 story
+mission (the names-ahead rule, D-027). The reader judged it should
+show. For the engineer as a possible rule fault; the editor may also
+make the note stand without the link.
