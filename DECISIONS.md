@@ -2104,3 +2104,74 @@ one fix unapplied (tab titles; applied and committed 12 December as
 ad11e39) and five agents stopped mid-task. One agent stopped its run by
 killing every node process on the machine. Rule added to every brief:
 stop only processes you started, by process id; never by name.
+
+## D-061 · 2026-12-12 · Fifth blind set: the floor's gain did not hold; nothing adopted; what the blind sets now say
+
+The fifth blind pre-batch ran on c9ea11d (the base after the tab-title
+fix, fifteen new notes and the editor's two passes), with three
+candidates hashed before the set existed, labels locked before any run,
+one run each (240 questions, 235 answerable; eight judges, four
+reconcilers, five further page readers; strict, own positions).
+
+| Candidate | Main | Variants | Pages showing something ahead (main) | Main answers wrongly withheld |
+| :-- | --: | --: | --: | --: |
+| a re-ranker as shipped | 65.5% | 54.3% | 88 (25) | 0 |
+| b floor, listing held to shipped's | 65.5% | 55.3% | 88 (24) | 0 |
+| c floor's first three, shipped listing otherwise | 66.4% | 56.3% | 88 (24) | 0 |
+| words only (reference) | 60.9% | 51.3% | 82 (23) | 0 |
+
+Targets are 95% / 85%. Passing blind batches: still zero.
+
+**By the rule's first route.** b gains nothing on main and c 0.9 of a
+point; three are asked. Within one point the cheaper page wins: shipped
+stands. The other three conditions held for both (variants up 1.0 and
+2.0, shown ahead level, no answer withheld wrongly), so holding the
+listing did cure what failed the floor on the fourth set.
+
+**What three blind sets say about the floor.** Its gain on main was
++1.7, +7.2 and now +0.9 (the last in the first-three form). The search
+engineer predicted +2 to +6 for c from development figures on the four
+earlier sets (711 against 683 of 945); blind it gave +0.9. A gain that
+size on questions the candidate was chosen on, and a third of it on
+fresh ones, is the ordinary gap between development and blind, and is
+why the rule reads only blind sets. No further variant of the floor is
+put forward without a new idea behind it.
+
+**The level.** The shipped ranking has now scored 72.6%, 63.1% and
+65.5% on main and 64.7%, 54.5% and 54.3% on variants over three fresh
+sets. One set of about 236 measures a level to about six points either
+way. The honest statement is about 65% main and 55% variants. The
+search engineer's estimate of what ranking alone can reach without a
+pretrained model is 70 to 76% main and 58 to 65% variants. The targets
+are not reachable by ranking changes of the kind tried; what remains is
+the model (the owner's ruling), coverage (topics no note holds) and
+wording (how notes say what readers ask).
+
+**Shown ahead.** The harness counted 0 on every candidate. The readers,
+on the corrected six-point reading, counted 88 pages of 940 on the
+shipped ranking (143 on the fourth set by the nearest comparable
+reading; the readings differ, so this is a direction, not a measure).
+Rulings made while the readers worked: an outcome line in a note graded
+2 or 3 shown to a reader whose limit admits it is that reader's choice
+and is not counted; the same line in anything graded 0 or 1 is a fault
+whatever the limit; a line that says only that play goes on after the
+story is not ahead (15 such lines, taken out as a class). The
+overseer's first wording of the first of these would have thrown out
+every outcome line in a low-graded note; it was corrected before the
+counts were merged. Shown to a reader who has not started, counted
+apart: Chapter 1 items on 42 pages and Chapter 2 items on 21; the
+ruling that such a reader's horizon is Chapter 1 (D-060) is not yet in
+the code.
+
+**Withheld wrongly.** No main answer on any candidate. Held entries
+judged wrong on the settled reading: 36 (9 on main pages) shipped. Of
+those, 19 are story-graded notes from a chapter the reader has passed
+(17 distinct): by the rule a story note is released when the reader has
+passed what it is about, so these are faults in the rule or the data,
+for the spoiler engineer.
+
+**Method note.** The page readers shared a scratch space and one
+reader's working file was overwritten by another's; nothing suggests
+any reader saw another's output. Each reader gets its own from here.
+
+**The set** is now development material.
