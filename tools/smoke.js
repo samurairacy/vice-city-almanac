@@ -1121,7 +1121,12 @@ if (FIX) {
           if ([c.text, c.detail, c.action].join(' ').indexOf(s.title) >= 0) return true;
           return c.entities.some((ek) => { const e = store.entity(ek); return !!e && e.name === s.title; });
         });
-        if ((!v.open || v.linkHeld) && ((s.title && !viaNote && pageText(pageWithTitle(out)).indexOf(s.title) >= 0) || (s.url && out.html.indexOf('href="' + s.url) >= 0)))
+        // Only the notes list is exempt: the heading, the tab title and a
+        // source card's title line are the source's own words and are tested
+        // whatever its notes say (round nineteen, on the overseer's review).
+        const own = (html) => (html.match(/<h1[^>]*>[\s\S]*?<\/h1>/g) || []).map((h) => pageText(h)).join(' ') + ' ' + shownTitles(html).join(' ');
+        const shown = !s.title ? false : viaNote ? own(pageWithTitle(out)).indexOf(s.title) >= 0 : pageText(pageWithTitle(out)).indexOf(s.title) >= 0;
+        if ((!v.open || v.linkHeld) && (shown || (s.url && out.html.indexOf('href="' + s.url) >= 0)))
           pageFault('held record', st.name, k + ' (prints its title or address)', '/sources/' + k);
       });
     }

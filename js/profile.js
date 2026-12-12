@@ -228,8 +228,15 @@
   var FLOOR_RANK = { confirmed: 4, reported: 3, anecdotal: 2, lead: 1 };
   var peeked = Object.create(null);
 
+  // A reader who has not started (D-060, round nineteen): Chapter 1 is the
+  // horizon whether the setting is "this chapter" or "the next one". A first
+  // visit (nothing set) counts too only when the switch below is on;
+  // measured, not adopted (round nineteen, item 1, variant ii).
+  var NOT_STARTED_FIRST_VISIT = false;
+  function notStarted() { return state.stage === 'before' || (NOT_STARTED_FIRST_VISIT && !state.set && state.stage !== 'finished'); }
   function horizonLimit() {
     if (state.stage === 'finished' || state.horizon === 'all') return 99;
+    if (notStarted()) return 1;
     var ch = chapterNow();
     return state.horizon === 'chapter' ? ch : ch + 1;
   }
