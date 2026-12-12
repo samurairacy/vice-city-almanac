@@ -4381,6 +4381,7 @@
   "kind": "easter-egg",
   "status": "anecdotal",
   "spoiler": 3,
+  "spoils_until": 1,
   "chapter_from": 2,
   "chapter_to": null,
   "platform": null,
@@ -6658,7 +6659,7 @@
   "action_spoiler": 0,
   "kind": "mechanic",
   "status": "confirmed",
-  "spoiler": 2,
+  "spoiler": 3,
   "chapter_from": null,
   "chapter_to": null,
   "platform": null,
@@ -7886,7 +7887,7 @@
   "action_spoiler": 0,
   "kind": "mechanic",
   "status": "reported",
-  "spoiler": 2,
+  "spoiler": 3,
   "chapter_from": null,
   "chapter_to": null,
   "platform": null,
@@ -7909,7 +7910,8 @@
    "is the relationship meter important",
    "what happens if relationship is low",
    "missable ending",
-   "couple bond level endings"
+   "couple bond level endings",
+   "does the relationship affect ending"
   ],
   "entities": [
    "system:relationship-status"
@@ -7993,7 +7995,7 @@
   "impact": 1
  },
  {
-  "id": "progression.rel-locks-after-story",
+  "id": "progression.relationship-after-story",
   "text": "Once the story ends, the relationship level stops changing and stays where it was at the end.",
   "detail": "gta.wiki says it locks on the last level reached; XboxPlay.games says reloading a hand save from before the end can change it; The Tab says only that it is locked.",
   "kind": "mechanic",
@@ -9219,8 +9221,8 @@
  },
  {
   "id": "progression.relationship-what-it-changes",
-  "text": "The relationship level changes dialogue and story moments and is one of the inputs to the ending; a low level never blocks the story and can be mended. No guide read lists a perk for the top level.",
-  "detail": "Read on 7 Dec: Dexerto's relationship wiki, Red Bull's comparison, The Tab on the lowest level, Beebom on splitting up. The ending notes give what the relationship needs for each ending. Asked of the relay (CR1, characters-2).",
+  "text": "The relationship level changes dialogue and story moments; a low level never blocks the story and can be mended. No guide read lists a perk for the top level.",
+  "detail": "Read on 7 Dec: Dexerto's relationship wiki, Red Bull's comparison, The Tab on the lowest level, Beebom on splitting up. Asked of the relay (CR1, characters-2).",
   "action": null,
   "kind": "open-question",
   "status": "reported",
@@ -9243,7 +9245,6 @@
    "max relationship benefits",
    "what does the heart meter do",
    "jason lucia relationship",
-   "does the relationship affect ending",
    "low relationship bad",
    "can i fix relationship",
    "couple bond",
@@ -9259,7 +9260,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Dialogue, moments and endings; not a guarantee; can be repaired."
+    "note": "Dialogue and story moments; not a guarantee; can be repaired."
    },
    {
     "url": "https://www.redbull.com/int-en/gta-6-jason-lucia-abilities-teamwork",

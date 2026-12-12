@@ -130,7 +130,7 @@
  {
   "id": "story-structure.chapter-trophies-named-after-next-chapter",
   "text": "In the Almanac's reading, each chapter-completion trophy carries the title of the chapter you are entering, so finishing Chapter 1 unlocks the trophy named Paradise Lost. PowerPyx lists the trophies but does not state the pattern.",
-  "detail": "PowerPyx: Just Like Paradise pops on Gone Fishing; Paradise Lost on Chapter 1 complete (it times the pop at the first Chapter 2 mission); through Top Of The World, Ma on Chapter 4 complete. The final mission gives a separate gold trophy. The pattern is the Almanac's own reading of that trophy list beside the chapter titles; the guide lists the trophies without stating it.",
+  "detail": "PowerPyx: Just Like Paradise pops on Gone Fishing; Paradise Lost on Chapter 1 complete (it times the pop at the first Chapter 2 mission); and so on, one for each chapter, through the trophy for Chapter 4 complete. The final mission gives a separate gold trophy. The pattern is the Almanac's own reading of that trophy list beside the chapter titles; the guide lists the trophies without stating it.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -1729,7 +1729,7 @@
  {
   "id": "story-structure.post-credits-state",
   "text": "After the credits you are returned to the open world at the point just before the finale.",
-  "detail": "xboxplay.games puts the return point a mission earlier, before the meeting that starts Protective Custody, and says the world goes back to its state then. The last mission's marker stays on the map, so it can be played again (Kotaku, The Tab). StealthyGaming reasons that you keep the money you held at that point; no page checks it. FinalBoss does not say where you return.",
+  "detail": "xboxplay.games puts the return point a mission earlier, before the meeting that starts Protective Custody, and says the world goes back to its state then. The last mission's marker stays on the map, so it can be played again (Kotaku, The Tab). PowerPyx calls the Chapter 5 home your base for the rest of the game. StealthyGaming reasons that you keep the money you held at that point; no page checks it. FinalBoss does not say where you return.",
   "kind": "mechanic",
   "status": "confirmed",
   "spoiler": 2,
@@ -1750,16 +1750,16 @@
    "where do i spawn after beating the game",
    "after the credits where am i",
    "free roam after finishing the story",
-   "beat the game now what",
-   "postgame free roam",
    "game reloaded before last mission",
-   "can i do side stuff after ending",
    "does the game continue after the ending",
    "what point does the game send me back to",
    "end of game save point",
    "play the last mission again",
    "what i had before final mission",
-   "world reset after ending"
+   "world reset after ending",
+   "where do i live after the story",
+   "post credits home",
+   "where's my base after the story"
   ],
   "entities": [
    "mission:the-end-of-the-road"
@@ -1811,7 +1811,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Put back at the choice before the last mission."
+    "note": "Put back just before the last mission."
    },
    {
     "url": "https://xboxplay.games/gta-6/gta-6-post-game-guide-cheats-world-state-100-tips-77708",
@@ -1840,6 +1840,13 @@
     "access": "read",
     "basis": "assertion",
     "note": "Takes the return to before the finale from other outlets; reasons the money held then stays."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The Chapter 5 home stays your base for the rest of the game."
    }
   ],
   "first_seen": "2026-11-18",
@@ -2369,7 +2376,7 @@
  {
   "id": "story-structure.ch1-key-lento-return",
   "text": "Per VGC, Key Lento can be visited again a few hours into Chapter 2; the chapter's action is a long way from the Keys, so a trip back may be some time off.",
-  "detail": "Two fan guides disagree. RetroBroker says Key Lento stays off limits, with a wanted status there, for all of Chapter 2; ALLGTA World, citing IGN without a link, says its activities are closed all chapter and suggests finishing them in Chapter 1 or after the move to Vice City. GamesRadar+ says the Keys are harder to reach from the start of Chapter 2 but its illegal operations stay open. None of these pages describes a bridge, roadblock or invisible wall.",
+  "detail": "Two fan guides disagree. RetroBroker says Key Lento stays off limits, with a wanted status there, for all of Chapter 2; ALLGTA World, citing IGN without a link, says its activities are closed all chapter and suggests finishing them in Chapter 1 or later in the story. GamesRadar+ says the Keys are harder to reach from the start of Chapter 2 but its illegal operations stay open. None of these pages describes a bridge, roadblock or invisible wall.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 2,
@@ -2444,7 +2451,7 @@
   "id": "story-structure.ch1-transition-house",
   "text": "Near the end of Chapter 1 the Key Lento house stops being Jason's safehouse, and Beebom says his money is lost at the same time.",
   "detail": "Beebom does not say what happens to items left inside. The exact money rules belong to the economy domain.",
-  "action": "Before you start Tourist Trap, don't leave anything you want to keep at Jason's house.",
+  "action": "Before you start Tourist Trap, take with you whatever you want from Jason's house.",
   "action_spoiler": 1,
   "kind": "warning",
   "status": "reported",
@@ -5232,7 +5239,7 @@
  },
  {
   "id": "story-structure.ch4-y-hotel-note-trigger",
-  "text": "Sunset starts when you collect a message at the Y Hotel front desk (not the concierge); from then the story runs through to Chapter 5 without free roam, so finish side content, stock up and save first.",
+  "text": "Sunset starts when you collect a message at the Y Hotel front desk (not the concierge); from then the story runs on without free roam until later in the story, so finish side content, stock up and save first.",
   "detail": null,
   "kind": "warning",
   "status": "confirmed",
@@ -5254,12 +5261,11 @@
    "what to do before the y hotel note",
    "is there a point of no return",
    "last chance for free roam",
-   "what to do before final chapter",
    "can i free roam after the y hotel",
    "y hotel reception message",
    "should i finish side quests first",
    "locked out of free roam",
-   "finish side content before chapter 5"
+   "finish side content before sunset"
   ],
   "entities": [
    "mission:sunset",
@@ -5568,7 +5574,6 @@
    "before chapter 4 ends"
   ],
   "entities": [
-   "chapter:chapter-4",
    "mission:passing-the-torch",
    "weapon:petes-kz-59"
   ],
@@ -6359,7 +6364,7 @@
  {
   "id": "story-structure.finale-count-insider",
   "text": "Insider Gaming documents nine endings; it puts the total at almost ten in its opening, then says as many as 23 have been reported and that more surely exist.",
-  "detail": "Insider Gaming explains the spread through savings: the same ending with less money left behind can be counted as a separate one.\nIt rests only on pages the Almanac has not read, because their sites refuse automated readers.",
+  "detail": "Insider Gaming explains the spread through counting: small differences within one ending can be counted as separate ones.\nIt rests only on pages the Almanac has not read, because their sites refuse automated readers.",
   "kind": "fact",
   "status": "disputed",
   "spoiler": 2,
@@ -24556,7 +24561,7 @@
  },
  {
   "id": "story-structure.post-story-open",
-  "text": "After the credits free roam keeps the robberies and the fences that buy their loot, gang operations, races, golf, Bret's hunts and the gym. No post-story guide read names a shop or service that closes for good.",
+  "text": "After the credits free roam keeps the robberies and somewhere to sell their loot, gang operations, races, golf, hunting and the gym. No post-story guide read names a shop or service that closes for good.",
   "detail": "None of the four guides says anything closes for good, and PowerPyx's checklist says nothing on the 100% list is missable. Side jobs the story can close earlier have notes of their own. Story-only places are not covered by any guide read.",
   "kind": "fact",
   "status": "confirmed",
@@ -24583,30 +24588,29 @@
    "can i still sell loot after the story",
    "does golf stay open after ending",
    "shops closing after the story",
-   "bret hunts post game",
    "gym after credits",
    "endgame content",
    "activities after the credits",
-   "minigames after the ending"
+   "minigames after the ending",
+   "hunting after the story"
   ],
   "entities": [
    "system:completion-checklist",
    "term:fence",
-   "activity:illegal-operation-raid",
-   "character:shirley"
+   "activity:illegal-operation-raid"
   ],
   "sources": [
    {
     "url": "https://www.redbull.com/gb-en/gta-6-things-to-do-after-main-story",
     "stance": "supports",
     "access": "read",
-    "note": "Races, golf, gang operations, bank jobs and vaults with notes to a fence, Bret's hunts, collectibles."
+    "note": "Races, golf, gang operations, bank jobs and vaults, hunting, collectibles."
    },
    {
     "url": "https://thetab.com/2026/11/26/finished-gta-6-already-here-are-all-the-things-you-can-still-do-in-leonida-afterwards",
     "stance": "supports",
     "access": "read",
-    "note": "Activities including the gym, golf, diving; collectibles; cheats; the final mission can be replayed."
+    "note": "Activities including the gym, golf, diving; collectibles; cheats."
    },
    {
     "url": "https://gamertagmythras.com/blog/gta-6/gta-6-what-to-do-after-story",
@@ -28343,6 +28347,7 @@
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 2,
+  "spoils_until": 2,
   "chapter_from": 2,
   "chapter_to": null,
   "platform": null,
@@ -29831,7 +29836,7 @@
     "url": "https://insider-gaming.com/all-gta-6-endings-explained-how-to-get-best-ending/",
     "stance": "supports",
     "access": "refused",
-    "note": "Nine endings documented, with up to 23 reported; a small money difference can make a separate ending."
+    "note": "Nine endings documented, with up to 23 reported; a small difference can make a separate ending."
    }
   ],
   "first_seen": "2026-11-23",
@@ -40827,7 +40832,8 @@
   "detail": "After the last Chapter 3 mission, Hang Out keeps free roam until you walk back into the apartment, which starts Ocean Beach (KeenGamer).\nA Growler and garage already unlocked from the laptop stay yours (KeenGamer).",
   "kind": "fact",
   "status": "confirmed",
-  "spoiler": 1,
+  "spoiler": 2,
+  "spoils_until": 3,
   "chapter_from": 4,
   "chapter_to": null,
   "platform": null,
@@ -42145,7 +42151,7 @@
   "impact": 1
  },
  {
-  "id": "story-structure.fates-fixed-ch2",
+  "id": "story-structure.cast-chapter-2",
   "text": "Chapter 2's story death that no choice changes: Dr. Bill, shot by the Kolts in Slam Dunk.",
   "detail": "Beebom places it at an airstrip ambush, Mythras at the meeting. Kirk dies at the end of his strand by PowerPyx's account, as Mythras reports it, and Kyle can, if you side with the police; see their notes.",
   "action": null,
@@ -42383,7 +42389,7 @@
   "impact": 1
  },
  {
-  "id": "story-structure.fates-by-choice-early",
+  "id": "story-structure.cast-early-chapters",
   "text": "Up to Chapter 3, a choice decides whether Arnold (Hey Arnold!) and Halifax (Dubious Provenance) live; Nicole survives The Cartel Heist only if it goes perfectly, by Beebom's and Mythras's accounts.",
   "detail": "Mythras says PowerPyx calls Nicole's death fixed. A perfect heist means no alarm and the full take; Mythras lists the prep it needs. In Kyle's strand, siding with the police ends with his death; the other choice does not.",
   "action": null,
@@ -42460,7 +42466,7 @@
   "impact": 1
  },
  {
-  "id": "story-structure.fates-by-choice-late",
+  "id": "story-structure.cast-late-chapters",
   "text": "From Chapter 4, a choice decides whether Felipe (Bad Driver!), Omar (VCIA Takedown) and Méndez (Protective Custody) live; Jason's and Lucia's own fates turn on choices at the end, with their relationship and Criminal Profiles.",
   "detail": "Mythras agrees on Felipe and Omar. Beebom ties each ending to the pair's relationship, their profiles and choices in the closing missions, such as shooting Méndez or taking his deal. The endings' requirements have their own notes and an open dispute.",
   "action": null,
@@ -42907,7 +42913,9 @@
    "continue after the finale",
    "free roam on the same save",
    "replay the finale",
-   "can i redo the ending without restarting"
+   "can i redo the ending without restarting",
+   "beat the game now what",
+   "can i do side stuff after ending"
   ],
   "entities": [],
   "sources": [
@@ -42941,7 +42949,7 @@
  },
  {
   "id": "story-structure.post-game-same-state",
-  "text": "Which ending you saw does not change free roam afterwards (xboxplay.games); Kotaku was put back at the choice before the last mission, its marker still there to try again. No guide read says outright that every ending returns you there.",
+  "text": "Which ending you saw does not change free roam afterwards (xboxplay.games); Kotaku was put back just before the last mission, its marker still there to play it again. No guide read says outright that every ending returns you there.",
   "detail": "xboxplay.games puts the return point earlier, before the meeting that starts Protective Custody. Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
   "action": null,
   "kind": "fact",
@@ -42981,7 +42989,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Whatever ending you see, you are put back at the choice before the last mission."
+    "note": "Whatever ending you see, you are put back just before the last mission."
    },
    {
     "url": "https://xboxplay.games/gta-6/gta-6-post-game-guide-cheats-world-state-100-tips-77708",
@@ -43149,12 +43157,12 @@
  {
   "id": "story-structure.side-content-that-closes",
   "text": "Most side content waits for the post-game, but some closes for good: Shirley's favours, Meditate with Lucia and Ring the Bell! (Chapter 1), and the 1010 murals and Race Against Yago (Chapter 3).",
-  "detail": "A list of the held missables notes, each with its own sources. PowerPyx says none of it blocks 100% or a trophy; Beebom warns that skipping the first meditation could cost the Positive Mental Attitude trophy. GTABase also flags Pool Day and Eddie Acosta's party in Chapter 4 as missable; it refused the fetch on 7 Dec, and PowerPyx lists Pool Day as a main mission and Eddie's party as optional, neither marked missable. Players also report some Chapter 1 loot spots do not come back. The chapter notes give the deadlines.",
+  "detail": "A list of the held missables notes, each with its own sources. PowerPyx says none of it blocks 100% or a trophy; Beebom warns that skipping the first meditation could cost the Positive Mental Attitude trophy. Players also report some Chapter 1 loot spots do not come back. The chapter notes give the deadlines.",
   "action": null,
   "kind": "fact",
   "status": "confirmed",
   "spoiler": 1,
-  "chapter_from": 4,
+  "chapter_from": 3,
   "chapter_to": null,
   "platform": null,
   "audience": [
@@ -43179,10 +43187,8 @@
    "do missables block 100%"
   ],
   "entities": [
-   "character:eddie-acosta",
    "character:shirley",
    "mission:meditate-with-lucia",
-   "mission:pool-day",
    "mission:race-against-yago",
    "mission:ring-the-bell"
   ],
@@ -43192,7 +43198,7 @@
     "stance": "supports",
     "access": "refused",
     "basis": "assertion",
-    "note": "Shirley's favours close with Chapter 1. Meditate with Lucia is Chapter 1 only. Ring the Bell! is Chapter 1 only. Pool Day and Eddie Acosta's party flagged missable in Chapter 4."
+    "note": "Shirley's favours close with Chapter 1. Meditate with Lucia is Chapter 1 only. Ring the Bell! is Chapter 1 only. Flags two later items as missable too."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
@@ -44817,7 +44823,7 @@
  },
  {
   "id": "story-structure.post-game-homes",
-  "text": "After the credits your home is the Chapter 5 one, which PowerPyx calls your home for the rest of the game; the story gives one home per stage before it. No guide read says whether an earlier home can be entered again after the story.",
+  "text": "The story gives one home per stage. No guide read says whether an earlier home can be entered again once the story is over.",
   "detail": "Read on 7 Dec: Kotaku, FinalBoss's post-game guide, Mythras's post-game guide, Red Bull, The Tab and xboxplay.games; none mentions homes after the story. Asked of the relay (MG16 in missions-2).",
   "action": null,
   "kind": "open-question",
@@ -44837,17 +44843,12 @@
   "asks": [
    "can i go back to my old house after beating the game",
    "old safehouse locked after the ending",
-   "where do i live after the story",
    "post game safehouse",
    "use an earlier home after the credits",
    "return to old apartment",
    "previous safehouses after ending",
-   "post credits home",
-   "endgame house",
    "visit my first house again",
-   "where's my base after the story",
-   "can i visit old home",
-   "last home after story"
+   "can i visit old home"
   ],
   "entities": [
    "system:save-game"
@@ -44879,14 +44880,14 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "The Chapter 5 home stays your base for the rest of the game."
+    "note": "Names your base for the rest of the game; nothing on earlier homes."
    },
    {
     "url": "https://kotaku.com/yes-you-can-keep-playing-gta-6-after-the-credits-roll-and-dont-worry-thats-not-a-spoiler-2000756333",
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "The post-game starts just before the last mission."
+    "note": "Play goes on after the credits; no word on homes."
    },
    {
     "url": "https://finalboss.io/gta-6-ending-post-game",
@@ -45257,8 +45258,8 @@
  },
  {
   "id": "story-structure.ch2-what-next",
-  "text": "Chapter 2, what next: around the motel do Ambulance Chaser, Overnight Charges and Just Moved In; then Girls' Trip; then the Moses, Dunk and new-look jobs until Breakfast Run and Coffee Break; then hold $15,000 to leave.",
-  "detail": "In order, from the mission notes: What's in the Bag? opens the chapter at the Starlet Motel. Ambulance Chaser (the barn east of the motel), Overnight Charges (front desk) and Just Moved In (the store across the road) appear at once; after Overnight Charges comes Behind on Payments, which asks $900. Girls' Trip, with Vicki in Room 10, opens when Overnight Charges and Just Moved In are done. After it come Moses, New Look, How Do I Look?, Painkiller Supplier (Dunk's calls take a few in-game days) and the optional Pick Up a Gun. Dunk's second call brings Slam Dunk; Jason calls about half a day later for Breakfast Run; Coffee Break follows and opens switching and the pawn-shop jobs, and by GTABase Bret's hunts. Prepare for Vice City asks you to make at least $15,000; Vicki's Afternoon Delight pays $10,000 the next day. With every story job done and the money held, a call marks the motel for Checking Out, the point of no return, which takes you to Vice City.",
+  "text": "Chapter 2, what next: around the motel do Ambulance Chaser, Overnight Charges and Just Moved In; then Girls' Trip; then the Moses, Dunk and new-look jobs until Breakfast Run and Coffee Break; then hold $15,000 to end the chapter.",
+  "detail": "In order, from the mission notes: What's in the Bag? opens the chapter at the Starlet Motel. Ambulance Chaser (the barn east of the motel), Overnight Charges (front desk) and Just Moved In (the store across the road) appear at once; after Overnight Charges comes Behind on Payments, which asks $900. Girls' Trip, with Vicki in Room 10, opens when Overnight Charges and Just Moved In are done. After it come Moses, New Look, How Do I Look?, Painkiller Supplier (Dunk's calls take a few in-game days) and the optional Pick Up a Gun. Dunk's second call brings Slam Dunk; Jason calls about half a day later for Breakfast Run; Coffee Break follows and opens switching and the pawn-shop jobs, and by GTABase Bret's hunts. Prepare for Vice City asks you to make at least $15,000; Vicki's Afternoon Delight pays $10,000 the next day. With every story job done and the money held, a call marks the motel for Checking Out, the point of no return that ends the chapter.",
   "action": null,
   "kind": "fact",
   "status": "confirmed",
@@ -45405,14 +45406,14 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Hold $15,000 to leave."
+    "note": "Hold $15,000 before the chapter's last mission."
    },
    {
     "url": "https://www.videogameschronicle.com/guide/gta-6-coffee-break-walkthrough/",
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Hold $15,000 to leave."
+    "note": "Hold $15,000 before the chapter's last mission."
    },
    {
     "url": "https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/",
@@ -47703,9 +47704,7 @@
    "long missions save partway",
    "how long does each mission take"
   ],
-  "entities": [
-   "chapter:chapter-3"
-  ],
+  "entities": [],
   "sources": [
    {
     "url": "https://www.vice.com/en/article/gta-6-chapter-3-length-missions-missables/",
