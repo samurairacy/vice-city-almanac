@@ -3130,7 +3130,6 @@
     "spoiler": 0,
     "chapter": 2,
     "aliases": [
-      "'67 Vapid Dominator Buggy",
       "Dominator Buggy",
       "Vapid Wyman's '67 Dominator Buggy"
     ],
@@ -3247,7 +3246,6 @@
     "spoiler": 0,
     "chapter": 2,
     "aliases": [
-      "Reynolds Kit Car",
       "Revival Kit Car",
       "Wyman's Kit Car"
     ],
@@ -3796,7 +3794,8 @@
         "value": 6750,
         "claim": "vehicles-travel.penumbra-ff-vespucci-garage"
       },
-      "standout": true
+      "standout": true,
+      "base_vehicle": "vehicle:maibatsu-penumbra-ff-97"
     },
     "sources": [
       "https://www.videogameschronicle.com/guide/gta-6-find-steal-paul-walkers-car-fast-furious/",
@@ -13442,7 +13441,8 @@
       "class": "car",
       "standout": true,
       "standout_set": "stock-car",
-      "acquisition": "two spots, south of Ambrosia Raceway (Ambrosia, Kelly County); yellow container at Port Gellhorn Raceway (PowerPyx)"
+      "acquisition": "two spots, south of Ambrosia Raceway (Ambrosia, Kelly County); yellow container at Port Gellhorn Raceway (PowerPyx)",
+      "base_vehicle": "vehicle:maibatsu-penumbra-ff-97"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/",
@@ -15864,6 +15864,38 @@
       "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/",
       "https://www.gta6pros.com/vehicles/standouts",
       "https://gtadb.gg/vehicles/willard-thirsty-grouse/"
+    ]
+  },
+  {
+    "id": "vehicle:maibatsu-penumbra-ff-97",
+    "type": "vehicle",
+    "name": "'97 Maibatsu Penumbra FF",
+    "summary": "Maibatsu coupe from the Progress menu's Coupes list; turns up at random. The base of the Paul Walker tribute Standout.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Maibatsu Penumbra FF '97"
+    ],
+    "attrs": {
+      "class": "car",
+      "acquisition": "Random traffic: no fixed spot listed (PowerPyx, Coupes)",
+      "register_price": {
+        "value": 6750,
+        "claim": "vehicles-travel.maibatsu-penumbra-ff-97-price"
+      },
+      "sale_value": {
+        "value": 915,
+        "claim": "vehicles-travel.maibatsu-penumbra-ff-97-price"
+      },
+      "tracker": {
+        "value": "Standard",
+        "claim": "vehicles-travel.maibatsu-penumbra-ff-97-price"
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-coupes/",
+      "https://gta.wiki/w/Vehicles_in_GTA_VI",
+      "https://gtadb.gg/vehicles/maibatsu-penumbra-ff-97/"
     ]
   }
 ]

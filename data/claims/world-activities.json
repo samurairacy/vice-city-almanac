@@ -19397,7 +19397,9 @@
       "dating app on npc phones",
       "matchmaking app"
     ],
-    "entities": [],
+    "entities": [
+      "app:dating"
+    ],
     "sources": [
       {
         "url": "https://beebom.com/all-gta-6-phone-apps/",
@@ -27903,6 +27905,26 @@
         "stance": "supports",
         "access": "read",
         "note": "The Backyard Wrestling luchador mask is won as Jason."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yehcxq/you_dont_have_to_do_solo_missions_solo/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: Lucia came along on one contact's hunting jobs and has lines with him; commenters say not every such job allows it."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ygoxab/psa_there_is_at_least_one_chain_of_jason_only/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a later chain of jobs marked as Jason's accepts Lucia along, with more dialogue between the two."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1d9995-88f4-83ec-ab37-bed8ab4e661a",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -31014,7 +31036,7 @@
   {
     "id": "world-activities.radio-station-gone-undocumented",
     "text": "Station gone from the radio list? No guide read reports one disappearing, or offers a way to hide or favourite stations; hold D-pad Left in a vehicle and cycle with L1/R1 (LB/RB) through the whole list.",
-    "detail": "Two stations stay out of the list until a WAiNK poster scan unlocks them (The Vault note). For a silent or stuck radio The Droid Guy's checks: radio on, Settings > Audio > Vehicle Radio, radio volume, Mute Licensed Music off; then update, restart fully and reload. Rockstar Support has a page on the in-game radio not working; it did not answer the fetch tool on 14 Dec. Asked of the relay.",
+    "detail": "Two stations stay out of the list until a WAiNK poster scan unlocks them (The Vault note). For a silent or stuck radio The Droid Guy's checks: radio on, Settings > Audio > Vehicle Radio, radio volume, Mute Licensed Music off; then update, restart fully and reload. Rockstar Support has a page on the in-game radio not working; it did not answer the fetch tool on 14 Dec. Asked of the relay.\nRelated, from 1 Dec: the station wheel would not open while the radio played; another vehicle, or a full restart, cured it for several players. No thread reports one station leaving the list.",
     "action": null,
     "kind": "open-question",
     "status": "anecdotal",
@@ -31050,6 +31072,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Station list controls; only the Vehicle Radio setting; no hide or favourite option; no radio fix as of 21 Nov."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yac4pv/is_the_radio_menu_not_popping_up_for_anyone_else/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Several first-hand: the station wheel would not open while the radio played; another vehicle or a full restart cured it."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1d9b33-2854-83ec-8e5e-2c973f22bf9b",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-21",
@@ -33876,6 +33911,95 @@
       }
     ],
     "first_seen": "2026-12-04",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.kelly-county-seaplane-supplier-where",
+    "text": "Avery Allen & Co. Aviation Services is listed among Leonida's airports by gta.wiki; it is the supplier on the water in Kelly County where one of Pete's Chapter 4 seaplane runs sets down.",
+    "detail": "gta.wiki gives the name only; the county and the water landing come from PowerPyx's walkthrough of the run. No page read says what else you can do there: not listed.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 4,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "places"
+    ],
+    "asks": [
+      "where is the seaplane supplier in kelly county",
+      "kelly county aviation services"
+    ],
+    "entities": [
+      "location:kelly-county-seaplane-supplier",
+      "region:kelly-county",
+      "mission:ch4-kelly-county-water-pickup-run"
+    ],
+    "sources": [
+      {
+        "url": "https://gta.wiki/w/Leonida",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Airports section: the aviation services supplier, by name only."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pete's run: the seaplane sets down by the supplier on the water in Kelly County."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.dating-app-which-phones",
+    "text": "The dating app Beebom counts among the phone apps cannot be opened by you: it shows on other characters' phones, not on Jason's or Lucia's.",
+    "detail": "Beebom's list of 15 apps includes it in place of On Demand, which GAMES.GG and noobfeed count instead; the app-count disagreement is in the app notes.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "apps",
+      "phone"
+    ],
+    "asks": [
+      "dating app gta 6",
+      "can you use tinder in gta 6",
+      "dating app on phone"
+    ],
+    "entities": [
+      "app:dating"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/all-gta-6-phone-apps/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Counted among 15 apps; not usable by the protagonists."
+      }
+    ],
+    "first_seen": "2026-12-14",
     "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,

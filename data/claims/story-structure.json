@@ -25988,7 +25988,7 @@
   "text": "Finishing the bunker retest for Freddie adds hurricanes to the weather; the first one starts at the end of the mission, when you choose whether to stay in the bunker or leave.",
   "detail": null,
   "kind": "hidden-feature",
-  "status": "reported",
+  "status": "disputed",
   "spoiler": 1,
   "chapter_from": 1,
   "chapter_to": null,
@@ -26056,7 +26056,7 @@
   "first_seen": "2026-11-22",
   "last_checked": "2026-12-07",
   "version": null,
-  "dispute": null,
+  "dispute": "dispute.hurricanes-need-bunker-retest",
   "impact": 2
  },
  {
@@ -28611,7 +28611,7 @@
  },
  {
   "id": "story-structure.ch2-wyman-car-hunt-deadline",
-  "text": "Start Wyman's car hunt by Chapter 3: PowerPyx says it seems to break if started later, possibly in Chapter 4, when Wyman will not take the first car's fee, and that it still worked in Chapter 3.",
+  "text": "Start Wyman's car hunt in the chapter it opens or the one after: PowerPyx found it still worked then, and says it seems to break if left later, possibly a chapter after that, when Wyman will not take the first car's fee.",
   "detail": "Relayed threads: one player collected the Buggy in Chapter 4 and got no messages after it; another got no payment request for the Riata in Chapter 4. One Ultimate Edition owner could still do the hunt much later, and a full console restart brought the request back for one Chapter 4 player, so Chapter 4 is a risk, not a cutoff.",
   "kind": "warning",
   "status": "reported",
@@ -49574,7 +49574,7 @@
  {
   "id": "story-structure.first-home-after-story",
   "text": "No guide read says the first house can be used after the credits. It burns at the end of Chapter 1 and is never a safehouse again; its ruins can be walked once the police leave, from Dealer's Choice in Chapter 3.",
-  "detail": "gta.wiki: the stash in the ruins survives. Of Zen And Computing: there is no going back to the house. GAMES.GG: one home at a time, each lost as the story moves on. No page says which homes work after the story. Asked of the relay.",
+  "detail": "gta.wiki: the stash in the ruins survives. Of Zen And Computing: there is no going back to the house. GAMES.GG: one home at a time, each lost as the story moves on. No page says which homes work after the story. Asked of the relay.\nPlayers after the credits ask for the earlier homes back; none reports sleeping or saving in one, and one says loading a save puts you at whichever safehouse you saved in.",
   "action": null,
   "action_spoiler": null,
   "kind": "fact",
@@ -49624,6 +49624,26 @@
     "access": "read",
     "basis": null,
     "note": "One home at a time; silent on after the story."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ydqtwz/post_game_properties_sleep_qol/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "Players ask for earlier homes back after the story; a comment (12 Dec): loading a save puts you at whichever safehouse you saved in."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1yf9sy1/just_let_me_buy_equipment_for_the_room_please/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "Comments on the last home's bedroom; players annoyed the earlier homes are closed."
+   },
+   {
+    "url": "https://chatgpt.com/c/6b1d9b33-2854-83ec-8e5e-2c973f22bf9b",
+    "stance": "mentions",
+    "access": "read",
+    "note": "ChatGPT relay that surfaced the thread(s)."
    }
   ],
   "first_seen": "2026-11-25",
@@ -49753,7 +49773,7 @@
  {
   "id": "story-structure.who-is-around-after-story",
   "text": "After the story, Timesaver names Bret, Kenton, Andy and Yasmani as still offering work, and says some strangers vanish for a while and come back. No guide read names a character who left the story and returns.",
-  "detail": "KeenGamer: most character questlines can still be finished after the story. The scene after the credits shows only Cal (Gfinity). Asked of the relay.",
+  "detail": "KeenGamer: most character questlines can still be finished after the story. The scene after the credits shows only Cal (Gfinity). Asked of the relay.\nPlayers add Cal's fishing and Kenton's treasure hunts (11 Dec) and Abe's office for completion goals (12 Dec); one who had just finished lists fishing, hunting, racing, diving and robberies as open. No thread names a new contact.",
   "action": null,
   "action_spoiler": null,
   "kind": "fact",
@@ -49802,6 +49822,33 @@
     "access": "read",
     "basis": null,
     "note": "Only Cal appears after the credits."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1y4pef3/can_we_go_back_and_complete_side_missions/",
+    "stance": "supports",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "A comment (28 Nov, first-hand, finished the night before): fishing, hunting, racing, diving and several criminal activities still open."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1yj8il9/what_did_you_do_after_finishing_the_story_spoiler/",
+    "stance": "supports",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "First-hand, after the story: Abe's office can still be used for completion goals."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1yihply/cal_kenton/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "A comment (whether the commenter had finished is not stated): Cal's fishing and Kenton's treasure hunts can both be done after the story."
+   },
+   {
+    "url": "https://chatgpt.com/c/6b1d9b33-2854-83ec-8e5e-2c973f22bf9b",
+    "stance": "mentions",
+    "access": "read",
+    "note": "ChatGPT relay that surfaced the thread(s)."
    }
   ],
   "first_seen": "2026-12-08",
@@ -49913,7 +49960,7 @@
  {
   "id": "story-structure.partner-death-general",
   "text": "No guide read gives a general reason a partner dies while you protect them. The second update fixed partners refusing to fight or take cover and getting stuck; mission guides name single dangers.",
-  "detail": "The update is Title Update 930.087.001 (its own note lists the partner fixes). Install it, then Retry Checkpoint; a manual save before a hard mission is the safe fallback. A danger named for one mission, such as a burning car near the partner, is in that mission's tip. Asked of the relay.",
+  "detail": "The update is Title Update 930.087.001 (its own note lists the partner fixes). Install it, then Retry Checkpoint; a manual save before a hard mission is the safe fallback. A danger named for one mission, such as a burning car near the partner, is in that mission's tip. Asked of the relay.\nPlayers still report partners dying outside missions after 30 Nov: one minutes after a side job, one during a free-roam ATM robbery, which also cut the relationship rating. No thread ties a death to a named story mission failing.",
   "action": null,
   "kind": "open-question",
   "status": "anecdotal",
@@ -49957,6 +50004,26 @@
     "access": "read",
     "basis": "assertion",
     "note": "No entry for a partner dying."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTAVI/comments/1yh97p0/partner_dying/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "A comment (first-hand): Jason died minutes after a side job ended, left alone after a switch to Lucia."
+   },
+   {
+    "url": "https://www.reddit.com/r/GTA6/comments/1yj63bu/did_partner_ai_get_worse_since_the_last_update/",
+    "stance": "mentions",
+    "access": "relay",
+    "basis": "testimony",
+    "note": "A comment (first-hand): Jason died during a free-roam ATM robbery, cutting the relationship rating; an earlier save was loaded."
+   },
+   {
+    "url": "https://chatgpt.com/c/6b1d9995-88f4-83ec-ab37-bed8ab4e661a",
+    "stance": "mentions",
+    "access": "read",
+    "note": "ChatGPT relay that surfaced the thread(s)."
    }
   ],
   "first_seen": "2026-12-14",
