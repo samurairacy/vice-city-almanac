@@ -10590,5 +10590,127 @@
     "version": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "meta-tech.invisible-wall-steps",
+    "text": "No guide read documents an invisible wall outside a mission. What does pin you: a shop or garage menu where Back does nothing (do what the mission asks, or close the game to the last autosave), and a mod-shop trap.",
+    "detail": "The mod-shop trap was fixed by the 8 December update (GAMES.GG, PlayDay; PlayDay calls it 930.087.001, the number the base gives the 30 November update). The 30 November update fixed collision and map-boundary faults (its own note). Inside a mission, area limits and Quit Mission have their own note. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "glitch",
+      "stuck"
+    ],
+    "asks": [
+      "gta 6 blocked by invisible barrier",
+      "game wont let me go past a certain point",
+      "blocked area bug",
+      "invisible wall",
+      "cant leave the area",
+      "stuck behind invisible wall",
+      "trapped in a shop",
+      "invisible barrier free roam",
+      "something stops me walking"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://meowdb.com/gta6/glitches",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Stuck in a wardrobe, gun shop or garage menu: fix found; no invisible-wall entry."
+      },
+      {
+        "url": "https://games.gg/news/gta-6-mission-progression-fixes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The 8 Dec update fixed players trapped in a mod shop."
+      },
+      {
+        "url": "https://playday.one/2026/12/08/new-gta-6-title-update-fixes-multiple-mission-progression-bugs/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Same fix; labels the update 930.087.001."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.npc-in-wall-unrecorded",
+    "text": "No update notes read name a person stuck in a wall who blocks a side job, so no fix is on record. A fan tracker lists side jobs vanishing when their person dies or runs off as unfixed.",
+    "detail": "The 30 November update fixed frozen NPCs, bad pathing and friendly mission NPCs falling through the ground, and stuck optional missions (their own notes). The steps for a missing mission target apply: retry, restart the mission, update, reload. Asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "glitch",
+      "side-jobs"
+    ],
+    "asks": [
+      "npc clipping fix side job",
+      "character inside wall blocks job",
+      "npc in wall patched",
+      "quest giver stuck in wall",
+      "side mission person stuck",
+      "cant talk to the job giver",
+      "npc stuck in building",
+      "side job wont start bug",
+      "clipped npc"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://meowdb.com/gta6/glitches",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Side jobs vanish if the person dies or runs off: no fix yet (3 Dec)."
+      },
+      {
+        "url": "https://games.gg/news/gta-6-mission-progression-fixes/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "8 Dec fixes: three story missions, a mod-shop trap, phone clipping; nothing on NPCs in walls."
+      },
+      {
+        "url": "https://www.kitguru.net/gaming/matthew-wilson/gta-vi-update-fixes-mission-blockers-broken-ai-and-floating-fish/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Second-update fixes for stuck optional content; nothing on NPCs in walls."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
   }
 ]

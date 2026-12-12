@@ -41900,7 +41900,9 @@
    "is there a timer if i leave the mission",
    "map boundary bug",
    "can i quit a mission",
-   "lose the mission if i go too far"
+   "lose the mission if i go too far",
+   "wont let me drive away mid mission",
+   "leaving the mission zone"
   ],
   "entities": [
    "system:mission-checkpoints",
@@ -41930,7 +41932,7 @@
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -49476,5 +49478,464 @@
   "version": null,
   "dispute": null,
   "impact": 2
+ },
+ {
+  "id": "story-structure.heist-venues-after-not-documented",
+  "text": "Can you go back inside a big job's building afterwards? No guide read says. Guides agree a finished story mission cannot be replayed except from a save made before it.",
+  "detail": "TheGamer says, generally, that a building with no obvious way in may belong to a later mission and can usually be entered in free roam after it; it names no building. Asked of the relay.",
+  "action": null,
+  "action_spoiler": null,
+  "kind": "fact",
+  "status": "anecdotal",
+  "spoiler": 1,
+  "spoils_until": null,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious",
+   "completionist"
+  ],
+  "tags": [
+   "heists",
+   "interiors",
+   "not-documented"
+  ],
+  "asks": [
+   "after the last big job can i go back inside that building and look around",
+   "gta 6 revisit heist location",
+   "go back to job building",
+   "gta6 heist building after",
+   "can i re-enter the heist building",
+   "heist location free roam after mission",
+   "is the robbed building locked afterwards",
+   "explore heist interior after the job",
+   "can you go back to heist places",
+   "mission buildings open after mission"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/can-you-replay-missions-in-gta-6/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "No replay; only an earlier manual save goes back."
+   },
+   {
+    "url": "https://timesaver.gg/blog/gta-6-heists",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "A finished big heist cannot be run again; silent on the venue afterwards."
+   },
+   {
+    "url": "https://www.thegamer.com/gta-6-how-to-enter-building-interiors/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": null,
+    "note": "Mission-tied buildings can usually be entered after their mission; none named."
+   }
+  ],
+  "first_seen": "2026-11-19",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "patched_by": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.first-home-after-story",
+  "text": "No guide read says the first house can be used after the credits. It burns at the end of Chapter 1 and is never a safehouse again; its ruins can be walked once the police leave, from Dealer's Choice in Chapter 3.",
+  "detail": "gta.wiki: the stash in the ruins survives. Of Zen And Computing: there is no going back to the house. GAMES.GG: one home at a time, each lost as the story moves on. No page says which homes work after the story. Asked of the relay.",
+  "action": null,
+  "action_spoiler": null,
+  "kind": "fact",
+  "status": "anecdotal",
+  "spoiler": 3,
+  "spoils_until": null,
+  "chapter_from": 5,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "completionist",
+   "curious"
+  ],
+  "tags": [
+   "safehouses",
+   "post-game"
+  ],
+  "asks": [
+   "can i go back to the first safehouse now",
+   "gta 6 first hideout usable after credits",
+   "return to first hideout",
+   "gta6 first safe house after end",
+   "jason's house after the story",
+   "key lento house after ending",
+   "old safehouses after credits",
+   "which safehouses work after the story"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://gta.wiki/w/Key_Lento_Safehouse",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "The fire, the two-star area until a Chapter 3 mission, the stash."
+   },
+   {
+    "url": "https://www.ofzenandcomputing.com/all-safehouse-locations-in-gta-6/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "No returning to the first house; five story homes."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/all-safehouse-locations-grand-theft-auto-6-by-chapter/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": null,
+    "note": "One home at a time; silent on after the story."
+   }
+  ],
+  "first_seen": "2026-11-25",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "patched_by": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.phone-after-story-not-documented",
+  "text": "Do people keep texting and calling after the ending? No guide read says. The game puts you back just before the finale, and KeenGamer says most side questlines, many begun by a call or text, can still be finished.",
+  "detail": "KeenGamer's contacts guide lists who gives work by phone but not who still does so after the story. Asked of the relay.",
+  "action": null,
+  "action_spoiler": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 3,
+  "spoils_until": null,
+  "chapter_from": 5,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious"
+  ],
+  "tags": [
+   "phone",
+   "post-game",
+   "not-documented"
+  ],
+  "asks": [
+   "do people keep texting and calling after the ending",
+   "gta 6 post game texts",
+   "calls after story",
+   "gta6 do contacts still text me",
+   "phone calls after credits",
+   "texts after beating the game",
+   "do contacts still call after finishing",
+   "post story phone messages"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Most questlines remain after the story; many start by phone."
+   },
+   {
+    "url": "https://timesaver.gg/blog/gta-6-what-to-do-after-beating",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Post-story state rewinds to before the finale; silent on the phone."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": null,
+    "note": "Who gives work by phone; nothing on after the story."
+   }
+  ],
+  "first_seen": "2026-11-23",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "patched_by": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.story-mission-easter-eggs",
+  "text": "Nods inside story missions: in Meet the Heders, Lucia refuses to shuffle shipping containers, a dig at GTA V's Scouting the Port (Gfinity); Niko Bellic shows up in two cutscenes of Taking Liberties (KeenGamer).",
+  "detail": "No guide read lists easter eggs mission by mission; most lists place theirs in free roam, encounters or side strands.",
+  "action": null,
+  "action_spoiler": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 3,
+  "spoils_until": null,
+  "chapter_from": 5,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious"
+  ],
+  "tags": [
+   "easter-eggs",
+   "story",
+   "references"
+  ],
+  "asks": [
+   "which easter eggs in the story missions did i probably miss",
+   "gta 6 hidden references in story missions",
+   "hidden details in missions",
+   "gta6 secrets in missions",
+   "scouting the port reference",
+   "story mission references to old gta games",
+   "easter eggs during missions",
+   "niko cameo mission"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://www.gfinityesports.com/article/gta-6-roasts-one-of-gta-5s-worst-missions",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "The container line in Meet the Heders."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/11-biggest-gta-series-easter-eggs-in-gta-6-from-michaels-boat-to-vice-city/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Niko in two cutscenes of Taking Liberties; its other ten nods are outside story missions."
+   }
+  ],
+  "first_seen": "2026-11-21",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "patched_by": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.who-is-around-after-story",
+  "text": "After the story, Timesaver names Bret, Kenton, Andy and Yasmani as still offering work, and says some strangers vanish for a while and come back. No guide read names a character who left the story and returns.",
+  "detail": "KeenGamer: most character questlines can still be finished after the story. The scene after the credits shows only Cal (Gfinity). Asked of the relay.",
+  "action": null,
+  "action_spoiler": null,
+  "kind": "fact",
+  "status": "anecdotal",
+  "spoiler": 3,
+  "spoils_until": null,
+  "chapter_from": 5,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious"
+  ],
+  "tags": [
+   "characters",
+   "post-game"
+  ],
+  "asks": [
+   "do characters who dropped out of the story turn up again for side content",
+   "gta 6 do old faces show up in side content",
+   "who's still around in the world afterward",
+   "gta6 do they come back",
+   "which characters are around after the ending",
+   "can i meet story characters after credits",
+   "who gives jobs after the story",
+   "characters in free roam after ending"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://timesaver.gg/blog/gta-6-what-to-do-after-beating",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Bret, Kenton, Andy and Yasmani available; some strangers return after a gap."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": null,
+    "note": "Most questlines remain after the story."
+   },
+   {
+    "url": "https://www.gfinityesports.com/article/gta-6-is-there-a-post-credits-scene",
+    "stance": "mentions",
+    "access": "read",
+    "basis": null,
+    "note": "Only Cal appears after the credits."
+   }
+  ],
+  "first_seen": "2026-12-08",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "patched_by": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.both-leads-keep-story-missions",
+  "text": "Both Jason and Lucia carry required story missions, so the one you have not played for a while gets more; the campaign cannot be finished as one lead. No guide read says when the story turns back to either.",
+  "detail": "The game names the lead a mission needs before it starts (KeenGamer). The Story tab sorts optional jobs under Jason Only, Lucia Only and Requires Partner (its own note), and PowerPyx's per-chapter counts are in the missions-per-lead note; neither gives timing. Asked of the relay.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "protagonists"
+  ],
+  "asks": [
+   "gta 6 lucia missions when",
+   "when do you play the other lead again",
+   "more jason missions soon",
+   "been jason for ages",
+   "does the story go back to lucia",
+   "lead missions balance",
+   "when does it switch back to jason",
+   "one protagonist for ages",
+   "other character no missions",
+   "which jobs are lucia's"
+  ],
+  "entities": [
+   "system:character-switching"
+  ],
+  "sources": [
+   {
+    "url": "https://www.keengamer.com/articles/guides/how-to-switch-between-jason-and-lucia-in-gta-6/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Both leads have required story missions; some missions need one lead and switching stays off until they end."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.boat-section-no-general-fix",
+  "text": "No guide read gives a general fix for a mission boat that sinks or a target lost on the water. One boat mission's guide: shoot the other boats' drivers first and use the rifle and armour left aboard.",
+  "detail": "The Droid Guy adds that only a save made before that mission takes you back if you lose the boats, and that Rockstar keeps no known-issues list for it. Bullets can hole a small boat's hull (the boat controls note); a grounded boat can be put back with RESET (the stuck-vehicle note). Asked of the relay.",
+  "action": null,
+  "kind": "open-question",
+  "status": "anecdotal",
+  "spoiler": 1,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "boats",
+   "missions"
+  ],
+  "asks": [
+   "gta 6 boat mission fail",
+   "boat section help",
+   "boat sinks mission",
+   "keep losing the boat chase",
+   "boat keeps sinking",
+   "how to stop boat sinking",
+   "lost the target on the water",
+   "boat chase tips",
+   "boat getting shot up"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://thedroidguy.com/gta-6-crosstown-traffic-mission-1294134",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Drivers first; rifle and armour on the rear seats; no fail conditions listed; no known-issues list."
+   },
+   {
+    "url": "https://meowdb.com/gta6/glitches",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "No entry for boats sinking."
+   }
+  ],
+  "first_seen": "2026-11-22",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.partner-death-general",
+  "text": "No guide read gives a general reason a partner dies while you protect them. The second update fixed partners refusing to fight or take cover and getting stuck; mission guides name single dangers.",
+  "detail": "The update is Title Update 930.087.001 (its own note lists the partner fixes). Install it, then Retry Checkpoint; a manual save before a hard mission is the safe fallback. A danger named for one mission, such as a burning car near the partner, is in that mission's tip. Asked of the relay.",
+  "action": null,
+  "kind": "open-question",
+  "status": "anecdotal",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "partner",
+   "missions"
+  ],
+  "asks": [
+   "gta 6 partner dies mission fail",
+   "ai buddy keeps dying",
+   "ally died unfair",
+   "partner killed mission failed",
+   "protect partner keeps failing",
+   "companion dies too easily",
+   "buddy ai bad",
+   "keep my partner alive",
+   "escort dies"
+  ],
+  "entities": [
+   "patch:title-update-930-087-001",
+   "system:mission-checkpoints"
+  ],
+  "sources": [
+   {
+    "url": "https://www.kitguru.net/gaming/matthew-wilson/gta-vi-update-fixes-mission-blockers-broken-ai-and-floating-fish/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Partner AI fixes: refusing combat, not seeking cover, stuck walking, crashing cars."
+   },
+   {
+    "url": "https://meowdb.com/gta6/glitches",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "No entry for a partner dying."
+   }
+  ],
+  "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
  }
 ]

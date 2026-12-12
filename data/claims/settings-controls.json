@@ -4490,7 +4490,9 @@
       "exit cinematic camera",
       "widescreen bars",
       "clean screen driving",
-      "film look camera"
+      "film look camera",
+      "cinematic view hides the minimap",
+      "cinematic bars"
     ],
     "entities": [
       "system:cinematic-mode",
@@ -4505,7 +4507,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -9241,6 +9243,77 @@
     ],
     "first_seen": "2026-12-13",
     "last_checked": "2026-12-13",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.cinematic-bars-no-option",
+    "text": "Cinematic Mode is still there: in a vehicle, hold D-pad Down and press Options (Menu); hold D-pad Down again to leave. No guide read lists a setting that removes its black bars or changes its framing.",
+    "detail": "The Camera tab's Cinematic group has three rows: Cinematic Kill Shot Frequency and Cinematic Vehicle Crash Frequency (sliders, default 3) and Idle Camera (AllThingsHow, 23 Nov). None of four guides read on 14 Dec mentions the bars at all; they are described only in a search summary (the Cinematic Mode HUD note). Nerds Chalk gives R3 (RS) as the toggle instead, with three angles cycled by Square (X). Silence is not a no: asked of the relay.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "camera",
+      "settings"
+    ],
+    "asks": [
+      "gta 6 cinematic cam letterbox",
+      "cinema cam bars off",
+      "remove black bars cinematic view",
+      "drive in cinematic view without bars",
+      "is the cinematic camera back",
+      "cinematic camera like gta 5",
+      "how to leave cinematic mode",
+      "widescreen bars while driving",
+      "letterbox setting camera tab",
+      "turn off the black borders"
+    ],
+    "entities": [
+      "system:cinematic-mode",
+      "setting:cinematic-kill-crash-frequency",
+      "setting:idle-camera"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/how-to-auto-drive-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Entry with D-pad Down and Options, exit by holding D-pad Down; no option for bars."
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-how-to-auto-drive-use-autopilot-controls-77416",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Same entry and exit; no option for bars."
+      },
+      {
+        "url": "https://allthings.how/gta-6-camera-settings-camera-shake/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The Camera tab's Cinematic group lists only kill-shot and crash frequency and Idle Camera."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/best-gta-6-settings-to-change-first-motion-blur-aim-and-ps5-pro/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Turn the crash camera down; no mention of bars."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
