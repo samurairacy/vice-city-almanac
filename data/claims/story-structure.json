@@ -1729,7 +1729,7 @@
  {
   "id": "story-structure.post-credits-state",
   "text": "After the credits you are returned to the open world at the point just before the finale.",
-  "detail": null,
+  "detail": "xboxplay.games puts the return point a mission earlier, before the meeting that starts Protective Custody, and says the world goes back to its state then. The last mission's marker stays on the map, so it can be played again (Kotaku, The Tab). StealthyGaming reasons that you keep the money you held at that point; no page checks it. FinalBoss does not say where you return.",
   "kind": "mechanic",
   "status": "confirmed",
   "spoiler": 2,
@@ -1756,7 +1756,10 @@
    "can i do side stuff after ending",
    "does the game continue after the ending",
    "what point does the game send me back to",
-   "end of game save point"
+   "end of game save point",
+   "play the last mission again",
+   "what i had before final mission",
+   "world reset after ending"
   ],
   "entities": [
    "mission:the-end-of-the-road"
@@ -1809,6 +1812,34 @@
     "access": "read",
     "basis": "assertion",
     "note": "Put back at the choice before the last mission."
+   },
+   {
+    "url": "https://xboxplay.games/gta-6/gta-6-post-game-guide-cheats-world-state-100-tips-77708",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Puts the return point before the meeting that starts the second-to-last mission; the world goes back to its state then."
+   },
+   {
+    "url": "https://thetab.com/2026/11/26/finished-gta-6-already-here-are-all-the-things-you-can-still-do-in-leonida-afterwards",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The last mission can be started again after the story."
+   },
+   {
+    "url": "https://gamertagmythras.com/blog/gta-6/gta-6-what-to-do-after-story",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Back in free roam just before the finale, on the same save."
+   },
+   {
+    "url": "https://stealthygaming.com/?p=39602",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Takes the return to before the finale from other outlets; reasons the money held then stays."
    }
   ],
   "first_seen": "2026-11-18",
@@ -42823,13 +42854,13 @@
  },
  {
   "id": "story-structure.after-credits-carry-on",
-  "text": "After the credits you carry on in free roam on the same save, from the point just before the last mission, and that mission's marker stays on the map so you can play it again.",
-  "detail": "xboxplay.games puts the return point a mission earlier, before the meeting that starts Protective Custody. FinalBoss does not say where you return, and advises a new manual save once free roam resumes. Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
+  "text": "After the credits you carry on in free roam on the same save, with side content and collectibles still there to finish.",
+  "detail": "FinalBoss advises a new manual save once free roam resumes. Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
   "action": null,
   "kind": "fact",
   "status": "reported",
-  "spoiler": 1,
-  "chapter_from": null,
+  "spoiler": 0,
+  "chapter_from": 5,
   "chapter_to": null,
   "platform": null,
   "audience": [
@@ -42856,30 +42887,28 @@
    "replay the finale",
    "can i redo the ending without restarting"
   ],
-  "entities": [
-   "mission:the-end-of-the-road"
-  ],
+  "entities": [],
   "sources": [
    {
     "url": "https://kotaku.com/yes-you-can-keep-playing-gta-6-after-the-credits-roll-and-dont-worry-thats-not-a-spoiler-2000756333",
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Put back at the choice before the last mission; its marker stays on the map."
+    "note": "Play goes on after the credits, on the same save."
    },
    {
     "url": "https://thetab.com/2026/11/26/finished-gta-6-already-here-are-all-the-things-you-can-still-do-in-leonida-afterwards",
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Free roam goes on after the story; the last mission can be started again."
+    "note": "Free roam goes on after the story, with things left to do."
    },
    {
     "url": "https://gamertagmythras.com/blog/gta-6/gta-6-what-to-do-after-story",
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Back in free roam just before the finale, on the same save."
+    "note": "Back in free roam on the same save."
    }
   ],
   "first_seen": "2026-11-18",
@@ -42955,8 +42984,8 @@
  },
  {
   "id": "story-structure.post-game-what-you-keep",
-  "text": "The post-game is the same save put back to just before the last mission, so you have what you held then. StealthyGaming takes that to include your cash and checking; no guide read checks it.",
-  "detail": "The late-story money notes say what the last two missions pay and where to put cash first. Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch. Asked of the relay (MG7).",
+  "text": "Once the story is over you go on with the same save, and the progress you built during the story is kept. Whether all your cash and checking money is still there is unsettled: StealthyGaming reasons that it is; no guide read checks it.",
+  "detail": "The late-story money notes say where to put cash first. Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
   "action": null,
   "kind": "open-question",
   "status": "disputed",
@@ -42988,16 +43017,14 @@
    "should i spend money before last mission",
    "post story inventory"
   ],
-  "entities": [
-   "mission:the-end-of-the-road"
-  ],
+  "entities": [],
   "sources": [
    {
     "url": "https://kotaku.com/yes-you-can-keep-playing-gta-6-after-the-credits-roll-and-dont-worry-thats-not-a-spoiler-2000756333",
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "The return point: before the last mission."
+    "note": "Play goes on after the credits, on the same save."
    },
    {
     "url": "https://gamertagmythras.com/blog/gta-6/gta-6-what-to-do-after-story",
@@ -43011,7 +43038,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Reasons that you continue with the money you had at the rewind point."
+    "note": "Reasons that the money you held stays with you; checks no balance."
    }
   ],
   "first_seen": "2026-11-18",
@@ -43022,7 +43049,7 @@
  },
  {
   "id": "story-structure.post-game-world-unchanged",
-  "text": "After the credits the world is as it stood before the last mission; Kotaku says it feels a little frozen in time, with no new major story. No guide read says police, gangs, people or the map change after the story.",
+  "text": "After the credits there is no new major story, and no guide read says police, gangs, people or the map change after the story.",
   "detail": "Read on 7 Dec: Kotaku (18 Nov), FinalBoss's ending and post-game guide, Mythras's post-game guide, The Tab, Red Bull, xboxplay.games; Dot Esports's post-game page refused the fetch.",
   "action": null,
   "kind": "open-question",
@@ -43053,23 +43080,21 @@
    "gangs after story",
    "nothing new after beating it"
   ],
-  "entities": [
-   "mission:the-end-of-the-road"
-  ],
+  "entities": [],
   "sources": [
    {
     "url": "https://kotaku.com/yes-you-can-keep-playing-gta-6-after-the-credits-roll-and-dont-worry-thats-not-a-spoiler-2000756333",
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "The world is frozen in time after the end; no new storylines."
+    "note": "No new storylines after the story."
    },
    {
     "url": "https://xboxplay.games/gta-6/gta-6-post-game-guide-cheats-world-state-100-tips-77708",
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "The world goes back to its state before the finale."
+    "note": "Free roam after the story; names no new change to the world."
    },
    {
     "url": "https://www.redbull.com/gb-en/gta-6-things-to-do-after-main-story",
