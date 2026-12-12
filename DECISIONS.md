@@ -2387,3 +2387,34 @@ though it is functionally an encyclopedia.
 | Scope | An entry for every thing in the game, each one complete, is a goal beside answer quality |
 | Measure | A coverage audit by kind: the game's total from public lists, entries held, entries missing, stubs. It counts and names; it writes no claims. First audit under the coverage mapper |
 | Stopping rule | Open. 95% and 85% on two blind sets stands until the owner changes it (D-064 says it is out of reach by the routes in hand). No eighth blind set is run just to re-measure a round worth two points |
+
+## D-066 · 2026-12-13 · A reader who has not started sees ahead to Chapter 1
+
+The spoiler engineer's round nineteen, item 1. A reader who says they
+have not started and looks ahead by one grade was shown through
+Chapter 2. The horizon is now the chapter they are about to play.
+
+| | |
+| :-- | :-- |
+| Not started, one grade ahead | Horizon is Chapter 1. Measured cost at that position: seed bank 92% to 89.8%, packages bank 66.3% to 60.4% in the top three. All of it is entries moving under a veil that states a count and a reason; misses unchanged |
+| Nothing set | Unchanged. A reader who has set nothing is not treated as one who said "not started": that would cost the default reader the same, with money answers at 0% |
+| "Do this" at not started, limit 0 | Chapter 2 deadline tips move under the veil (73 pages). No exemption: D-037.6 keeps actions in front of a reader who could miss them, and this reader cannot yet. At Chapter 1 they print exactly as before (0 of 11,320 pages differ) |
+| The gate | Its four standard positions are playing or finished; its figures do not move |
+
+## D-067 · 2026-12-13 · Coverage audit 1, and how the gaps are closed
+
+The audit (D-065) counted 1,538 entries against public lists and named
+1,794 things with no entry: vehicles 86 of 558, stick-up stores 3 of
+107, challenges 0 of 80, animals 0 of 255. Weapons, cheats, trophies,
+chapters and radio stations were complete in breadth.
+
+| | |
+| :-- | :-- |
+| How | Researchers write entries in bulk by generator, in batches, to the usual standard of proof: an entry exists because a page read lists the thing; every entry has a sourced note; a thing no readable page places or prices says "not listed". Each batch is gated and published before the next |
+| Standout vehicles | Their own entries with a base model and a set, as unique weapons have a base weapon: `vehicle.is_standout`, `base_vehicle_id`, and a `standout_set` lookup filled from vocab |
+| New kinds | Declared in data (`vocab.json` `lookups.entity_type` with plural, about, group, stand-in and redact), not coded for. A kind the spoiler rule does not know is held by default. Challenges and animals are kinds of their own; manufacturer a kind with a made-by relation; Standout set stays a lookup; landmark a location kind; random events and easter eggs stay activities |
+| Set facts | Said once, on the set's note. A caveat about a source is said once, on the source. A member's note gives its own particulars. Decided after 100 store notes repeating one caveat sent the question it answers from 2nd to 113th |
+| Notes in a dispute | Read "disputed", both sides, with the earlier status kept in the history. No exceptions for thin evidence on one side |
+| Held back | Entries whose one-word name is an ordinary word or part of another name in open notes wait for the redactor to tell them apart. Eight ammo entries wait for a search rule that a new entry cannot tip (they sent "best sniper rifle" from 1st to 13th) |
+| Measure | Our own bank's main figure is compared before and after every group, and any question that falls is traced before the group is committed. The gate's floor alone does not show one question falling |
+| Tiers | gtadb.gg, gta6pros, GTA6Info, Vice City Times, ToGame 4; Inverse 2 |
