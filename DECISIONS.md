@@ -2206,3 +2206,20 @@ any reader saw another's output. Each reader gets its own from here.
    a Chapter 2 note shown in full at limit 0, is the same rule working
    the other way: an editor recorded that it stops spoiling after
    Chapter 1.
+
+**Second addendum, same day: why the floor's gain did not carry, and
+what is left.** The search engineer's analysis, on development material
+only. The fifth set held as many answers the floor could rescue as the
+fourth (16 against 18), but more questions with a second topic in them
+("like the last game", "chapter by chapter"); there a looser match
+entered second or third place and pushed out an answer the shipped page
+already had (8 lost against 1). The notes added between the two sets
+lifted shipped and candidate alike by about six main answers on the
+fifth set, measured before and after on the same questions: content is
+the one change that has moved a blind level. The engineer's view, taken
+as the working position: no ranking change without a pretrained model
+is worth five points on unseen questions; with the small model it
+proposed it expects +4 to +10 main, about 70 to 76% on sets like these,
+which is lower than its estimate before the blind sets and still far
+from 95%. Neither route reaches the owner's targets as set; that is put
+to the owner with the model question.
