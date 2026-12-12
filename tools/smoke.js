@@ -529,6 +529,37 @@ function proseFixtures() {
   notes.push('prose fixture: ' + checked + ' sentence(s): titles without their closing mark, either apostrophe; keys in prose');
 }
 
+/* ---------- stand-ins that read as English (round nineteen, item 4) ----------
+ *
+ * A held name used to name what belongs to it ("<group> variants", "the
+ * <place> bank") reads as an owner; a chapter title's stand-in mid-sentence
+ * takes a small letter; "on Chapter N complete" reads as finishing it.
+ * Names come from the data at run time.
+ */
+function grammarFixtures() {
+  const vis = VCA.vis;
+  let checked = 0;
+  const want = (text, test, what) => { const got = vis.redact(text); checked++; if (!test(got)) fail('grammar fixture: ' + what + ': printed as ' + JSON.stringify(got)); };
+  profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 });
+  const held = vis.heldNames().filter((h) => !h.alias);
+  const pick = (type) => held.find((h) => h.type === type && h.name.split(/\s+/).length >= 2 && !/[!?.]$/.test(h.name));
+  const grp = pick('faction'), place = pick('location'), wpn = pick('weapon'), ch = held.find((h) => h.type === 'chapter');
+  if (grp) want('Base of the plain and ' + grp.name + ' variants.', (g) => /\bgroup's variants\b/.test(g), 'a group before "variants"');
+  else fail('grammar fixture: no held two-word group before the start');
+  if (place) want('It opens at the ' + place.name + ' bank.', (g) => /\bplace's bank\b/.test(g) && !/\bthe the\b/.test(g), 'a place before "bank"');
+  else fail('grammar fixture: no held two-word place before the start');
+  if (wpn) {
+    want('Base of the plain and ' + wpn.name + ' variants.', (g) => /\bweapon's variants\b/.test(g), 'a weapon before "variants"');
+    want('Select the ' + wpn.name + ' variant there.', (g) => !/'s variant\b/.test(g), 'a weapon before a single "variant" is not made an owner');
+  }
+  if (ch) want('Finishing it unlocks the trophy named ' + ch.name + '.', (g) => !/named A /.test(g), 'a chapter title mid-sentence');
+  else fail('grammar fixture: no held chapter title before the start');
+  profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0 });
+  want('The trophy pops on Chapter 4 complete.', (g) => g === 'The trophy pops on finishing a later chapter.', '"on Chapter N complete"');
+  want('Chapter 4 complete is the trigger.', (g) => !/finishing/.test(g), '"Chapter N complete" without "on" is left to the chapter rule');
+  notes.push('grammar fixture: ' + checked + ' sentence(s): owners before a noun, chapter titles mid-sentence, "on Chapter N complete"');
+}
+
 /* ---------- source titles (round seventeen, grades-19) ----------
  *
  * A source's title is the publisher's wording. If redaction would change it,
@@ -959,6 +990,7 @@ watching = false;
 expectAbsent();
 chapterGrammar();
 proseFixtures();
+grammarFixtures();
 sourceTitles();
 
 if (!KEPT || !KEPT.tested) fail('kept fixture: the fixture title was never held, so the kept-name rule was not tested');

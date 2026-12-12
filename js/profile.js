@@ -741,7 +741,11 @@
   var MODIFIERS = '(?:Chapter\\s+\\d+|side|story|main|optional|stranger|final|first|last|next|later|hidden|unique|early|late|free|missable)';
   var DETERMINER = /(^|[^A-Za-z0-9$])(the|a|an|this|that|its|his|her|their|your|our|my)(\s+(?:\$[\d,.]+[kKmM]?|\d[\d,.]*|[A-Za-z]+-[A-Za-z]+)\s+|\s+)$/i;
   var ADJUNCT_TYPES = { character: 1, faction: 1, location: 1, region: 1 };
-  var ADJUNCT = /^\s+(?:garage|garages|strand|job|jobs|missions?|side missions?|race|races|house|safehouse|apartment|crew|boat|boatyard|yard|car|trailer|lockup|fence|store|shop|warehouse|bar|club|hideouts?|calls?|requests?|outfit|questline|easter egg|errands?|favou?rs?|safes?|safe codes?|codes?|members?|boss|base|turf|territory|compound|ranch|farm|marina|docks?|headquarters|operations?|stash(?: house)?|deals?|jobs? board)\b/i;
+  var ADJUNCT = /^\s+(?:garage|garages|strand|job|jobs|missions?|side missions?|race|races|house|safehouse|apartment|crew|boat|boatyard|yard|car|trailer|lockup|fence|store|shop|warehouse|bar|club|hideouts?|calls?|requests?|outfit|questline|easter egg|errands?|favou?rs?|safes?|safe codes?|codes?|members?|boss|base|turf|territory|compound|ranch|farm|marina|docks?|headquarters|operations?|stash(?: house)?|deals?|jobs? board|bank|banks|branch|variants?)\b/i;
+  // A weapon or vehicle named before its variants ("the X and Y variants"):
+  // "a later weapon's variants" (round nineteen, item 4).
+  var THING_ADJUNCT_TYPES = { weapon: 1, vehicle: 1, gear: 1 };
+  var THING_ADJUNCT = /^\s+(?:variants|skins|liveries)\b/i; // plural: "the X variant" reads as it is
   var redactor = { stamp: -1, re: null, forms: null, names: [], held: [], protect: null, streets: [], streetRe: null, slugRe: null, openSlugs: [], siCache: null, nameRe: null };
   var revealDepth = 0;
 
@@ -1011,6 +1015,7 @@
       // A person, group or place used to name what belongs to it: "X garage",
       // "X strand" read as "an unmet group's garage".
       else if (ADJUNCT_TYPES[si.type] && ADJUNCT.test(after)) u.poss = true;
+      else if (THING_ADJUNCT_TYPES[si.type] && THING_ADJUNCT.test(after)) u.poss = true;
       // A weapon's kind after its name ("X shotgun", "X bolt-action rifle")
       // becomes the stand-in's noun: "a shotgun from later in the story".
       if (!u.poss && si.type === 'weapon' && (q = WEAPON_KIND.exec(after))) {
@@ -1243,6 +1248,9 @@
         out = plural ? 'later chapters\'' : 'a later chapter\'s';
       } else {
         out = plural ? 'later chapters' : 'a later chapter';
+        // "on Chapter 4 complete" (when it is finished) → "on finishing a later chapter"
+        var done = /^\s+complete\b/.exec(after);
+        if (done && /\bon\s+$/.test(before)) return { out: 'finishing ' + out, len: m.length + done[0].length };
         if (named) out = 'in ' + out;
         // "later in Chapter 3" → "later in the story", not "later in a later chapter"
         if (!pre && !det && /\blater,?\s+in\s+$/i.test(before)) out = 'the story';
@@ -1343,6 +1351,9 @@
       info.spans.forEach(function (sp) {
         rebuilt += inProse(out.slice(pos, sp.start));
         var phrase = inProse(out.slice(sp.start, sp.end));
+        // A stand-in rewritten on its own reads as if it opened a sentence
+        // ("through A later chapter"): mid-sentence it takes a small letter.
+        if (phrase !== out.slice(sp.start, sp.end) && !isSentenceStart(rebuilt)) phrase = phrase.replace(/^(A|Later)\b/, function (w) { return w.toLowerCase(); });
         pos = sp.end;
         sp.start = rebuilt.length; rebuilt += phrase; sp.end = rebuilt.length;
       });
