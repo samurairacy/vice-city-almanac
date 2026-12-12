@@ -10136,5 +10136,132 @@
     "version": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "meta-tech.mission-vehicle-flipped-or-stuck",
+    "text": "No page read reports a mission car spawning upside down, and no update notes mention one. For a stuck mission vehicle, a RESET prompt (hold the touch pad) can put it back in play; or right the car beside it, or Retry Checkpoint.",
+    "detail": "AllThingsHow shows RESET in the bottom right when a vehicle is stuck; holding the touch pad, not tapping it, fades the screen and, in its example, put a grounded boat back in open water with the mission running. It does not say whether RESET appears for every car or mission. The 30 Nov update (01.003.000) fixed vehicles appearing suddenly, clipping or falling through the ground, but lists nothing about flipped spawns (Beebom); GTA Cheat Sheet found no newer update at its 7 Dec recheck. A different bug, the swingset glitch, can launch a car so it lands upside down; a fan tracker says it does not block progress and suggests Retry Checkpoint, unconfirmed by players.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "bug",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "bug",
+      "missions",
+      "vehicles",
+      "stuck"
+    ],
+    "asks": [
+      "car spawns upside down in a mission",
+      "gta 6 car spawns flipped",
+      "vehicle spawns upside down",
+      "gta6 flipped car softlock",
+      "mission car stuck can't continue",
+      "reset stuck vehicle gta 6",
+      "hold touch pad to reset car",
+      "chase car flipped over can't get in"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://allthings.how/gta-6-how-to-reset-a-stuck-vehicle-hold-the-touch-pad/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "RESET prompt: hold the touch pad to put a stuck mission vehicle back in play."
+      },
+      {
+        "url": "https://beebom.com/gta-6-update-patch-notes-fixes-softlock-bug/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The 30 Nov notes list vehicle fixes, none about flipped or upside-down spawns."
+      },
+      {
+        "url": "https://gtacheatsheet.com/gta-6/fixes/gta-6-mission-stuck-bugged-retry-skip-checkpoint",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Retry Checkpoint, Skip and Restart; no update after 01.003.000 at 7 Dec."
+      },
+      {
+        "url": "https://gta6bugs.com/bugs/gta-6-swingset-glitch-car-launched-tree",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "A launched car can land upside down; Retry Checkpoint suggested, unconfirmed."
+      }
+    ],
+    "first_seen": "2026-11-24",
+    "last_checked": "2026-12-08",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.police-tuning-in-updates",
+    "text": "Did an update make police harsher? The notes for both updates (23 and 30 Nov) list no change to how many police come or how aggressive they are; every police item is a bug fix, such as stars with no witnesses.",
+    "detail": "The 23 Nov update (01.002.002) fixed being unable to lose a wanted level. Title Update 930.087.001 (01.003.000 on PS5, 1.0.3.0 on Xbox, 30 Nov) fixed wrong police behaviour and dialogue, wanted levels marked wrongly or rising and falling wrongly, and stars with no witnesses. No later update was listed at 8 Dec. Patch notes can omit a change, so a feel that police are harsher is not ruled out.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "police",
+      "updates",
+      "patch-notes",
+      "returning"
+    ],
+    "asks": [
+      "did they change how many cops spawn",
+      "gta 6 police spawn patch",
+      "cops harder after update",
+      "gta6 police buffed?",
+      "police more aggressive after update",
+      "did the patch change wanted levels",
+      "more cops since the update",
+      "police nerf gta 6"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Both updates' notes; every police item is a fix; nothing on spawns or aggression."
+      },
+      {
+        "url": "https://twistedvoxel.com/gta-vi-update-1-0-3-0-patch-notes/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Title Update 930.087.001: police items are fixes; no spawn, response or difficulty change."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-08",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
   }
 ]

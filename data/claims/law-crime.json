@@ -5321,7 +5321,7 @@
   {
     "id": "law-crime.laundering-is-fence-only",
     "text": "There is no laundering business to buy: marked bills are cleaned simply by selling them to fences.",
-    "detail": null,
+    "detail": "No guide read (Tech4Gamers, GAMES.GG, and two fan sites) gives a per-sale or daily limit at a fence, a wait between sales, or a cap on how much you can clean at once; one fan site's full rate list is members-only, so it was not read.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 1,
@@ -5348,7 +5348,11 @@
       "how to wash stolen cash",
       "car wash business to wash money",
       "turn marked bills into clean money",
-      "fence for dirty bills"
+      "fence for dirty bills",
+      "is there a limit on how much dirty money i can clean",
+      "money laundering cap",
+      "gta6 launder cash max",
+      "fence limit per sale"
     ],
     "entities": [
       "term:marked-bills",
@@ -5366,10 +5370,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Marked bills are laundered through a fence."
+      },
+      {
+        "url": "https://gta.tech4gamers.com/gta-6/guides/sell-marked-bills/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Marked bills are sold to fences, at rates by fence; no per-sale cap, daily limit or cooldown stated."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-08",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -28555,6 +28566,55 @@
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
     "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.robbery-run-in-one-night",
+    "text": "No guide read gives a route for a night of robberies. OutputLag's advice: hit clustered stores back to back with a partner, rob a nearby one while police wait outside the first, and fence or bank between jobs.",
+    "detail": "OutputLag suggests the Decor District's clustered stores for a back-to-back run. After you escape, police still know your location, car and outfit and recognise you again inside the red heat zone, so change both before the next job. A robbed store stays shut for a while, how long it does not say. Pocket cash is capped, so bank it as you go (see that note).",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "robbery",
+      "money",
+      "heat",
+      "optimiser"
+    ],
+    "asks": [
+      "efficient route for several robberies in one night",
+      "gta 6 robbery route",
+      "chain robberies quickly",
+      "gta6 rob loop route",
+      "best order to rob stores",
+      "how to do a robbery spree",
+      "rob stores back to back",
+      "does heat carry over between robberies"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-how-to-rob-stores-heists/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Back-to-back stores with a partner; hit a nearby store while police wait outside; police remember car and outfit inside the heat zone."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-08",
+    "version": null,
+    "patched_by": null,
     "dispute": null,
     "impact": 1
   }

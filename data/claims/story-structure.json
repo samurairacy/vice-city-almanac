@@ -46016,7 +46016,7 @@
  {
   "id": "story-structure.mission-keeps-failing",
   "text": "To get past a mission you keep failing, take Skip Checkpoint when the fail screen offers it, or switch the damage assists on in the settings while a mission is too hard.",
-  "detail": "Beebom: the skip appears only on the fail screen, and you may have to fail again to skip the next section. PowerPyx keeps the assists for missions you struggle with, as they change the game's balance a lot. No guide read says how many fails bring the skip.",
+  "detail": "Beebom: the skip appears only on the fail screen, and you may have to fail again to skip the next section. PowerPyx keeps the assists for missions you struggle with, as they change the game's balance a lot. No guide read says how many fails bring the skip. For a chase that fails because a partner or escort falls behind, no guide read gives a distance, a rubber-band rule or a special trick; the general advice is to keep the partner's marker in sight, follow at their pace, and use Skip Checkpoint, which may need taking more than once (AllThingsHow).",
   "action": "Retry from the checkpoint a few times; take Skip Checkpoint when it is offered, or turn the assists on, then off again.",
   "kind": "tip",
   "status": "reported",
@@ -46042,7 +46042,11 @@
    "can't beat this mission",
    "mission too difficult help",
    "skip a mission section",
-   "died too many times on a mission"
+   "died too many times on a mission",
+   "chase keeps failing because my partner falls behind",
+   "gta 6 chase fail partner",
+   "partner too slow in chase mission",
+   "gta6 ai driver too slow keep failing"
   ],
   "entities": [
    "system:mission-checkpoints"
@@ -46082,10 +46086,17 @@
     "access": "read",
     "basis": "assertion",
     "note": "Advises leaving the damage assists off at first."
+   },
+   {
+    "url": "https://allthings.how/gta-6-how-to-retry-or-skip-a-checkpoint-after-failing-a-mission/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Fail screen: Retry, Skip Checkpoint, Restart; Skip may land before the hard part, so skip again."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-08",
   "version": null,
   "dispute": null,
   "impact": 2

@@ -11908,7 +11908,7 @@
   {
     "id": "economy.heist-loud-or-quiet-take",
     "text": "No guide read says a quiet approach pays more in itself. PowerPyx says a clean run to the Chapter 3 heist's vault leaves time to loot every stack; GAMES.GG says opening a bank safe by its code preserves more than explosives do.",
-    "detail": "What the Chapter 3 heist pays is disputed (see that note); PowerPyx gives $120,000 with no conditions. GAMES.GG's walkthrough says killing armed enemies costs the heist's Professional rating, and does not say whether that rating costs money. NeonLightsMedia names one reward for an unseen jewellery-store robbery, the Sneakthief trophy, and says dye packs that come with bank and Payday Loans cash burst once you are too far from the building, unless you have the Dye Pack Jammer. Store robberies are in the stealth pay note. Read on 7 Dec. Asked of the relay.",
+    "detail": "What the Chapter 3 heist pays is disputed (see that note); PowerPyx gives $120,000 with no conditions. GAMES.GG's walkthrough says killing armed enemies costs the heist's Professional rating, and does not say whether that rating costs money. NeonLightsMedia names one reward for an unseen jewellery-store robbery, the Sneakthief trophy, and says dye packs that come with bank and Payday Loans cash burst once you are too far from the building, unless you have the Dye Pack Jammer. Store robberies are in the stealth pay note. Read on 7 Dec. Asked of the relay. No page read ties how the heist goes to anything you earn afterwards (later jobs, fence rates or payouts); the run affects only the heist itself.",
     "action": null,
     "kind": "open-question",
     "status": "reported",
@@ -11935,7 +11935,11 @@
       "killing guards less money heist",
       "stealthy bank robbery reward",
       "explosives destroy cash in the safe",
-      "professional rating heist money"
+      "professional rating heist money",
+      "does how this job goes change what i can earn later",
+      "gta 6 heist result affects money",
+      "does doing it well pay later",
+      "gta6 job outcome income"
     ],
     "entities": [
       "term:heist",
@@ -11969,10 +11973,17 @@
         "access": "read",
         "basis": "assertion",
         "note": "An undetected jewellery job earns the Sneakthief trophy; dye packs burst away from the building without the jammer."
+      },
+      {
+        "url": "https://www.vicecityhustle.com/guides/heists-and-big-scores-maximizing-payouts",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Ties the heist's choices to its own clock and cut; nothing on later income, fence rates or businesses."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-08",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -12231,6 +12242,70 @@
     ],
     "first_seen": "2026-11-18",
     "last_checked": "2026-12-07",
+    "impact": 1
+  },
+  {
+    "id": "economy.mods-and-resale-not-documented",
+    "text": "Do upgrades add to a car's sale price? No guide read says so, or says that removing a part refunds money. Guides name the model, condition, tracker and buyer as what sets the price.",
+    "detail": "Game Rant says a standout sells for more than an ordinary car because of its factory-fitted unique parts, and that an ordinary car can often be modded to outperform one, but it does not tie bought parts to sale value. Rare Thief names condition as the one thing to watch: deliver the car undamaged. One fan blog advises selling a car before spending on parts, which is its own advice, not a rule it states.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual"
+    ],
+    "tags": [
+      "cars",
+      "selling",
+      "mods",
+      "optimiser"
+    ],
+    "asks": [
+      "do car upgrades add to resale",
+      "do mods increase sell price",
+      "is money spent on upgrades lost",
+      "gta 6 resale value mods",
+      "do upgrades sell back",
+      "gta6 car mods worth money back?",
+      "refund for removing a car part",
+      "sell a modded car for more"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://oneeyedwilliesmodshop.com/blog/gta-6-get-rid-of-a-car/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Price depends on model and condition, and for stolen cars tracker and buyer; nothing on mods or refunds."
+      },
+      {
+        "url": "https://rarethief.com/where-to-sell-cars-in-gta-vi/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Condition is the one price factor named; nothing on mods."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-standout-vehicles-sell-register/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "A standout's factory parts make it worth more; nothing on parts the player buys."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-08",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
     "impact": 1
   }
 ]
