@@ -2373,3 +2373,17 @@ editor.
 checklist pages were in no reader's slice, in this set or the sixth
 (1,564 distinct lines). A reader is on them now; its count is reported
 apart.
+
+## D-065 · 2026-12-13 · Encyclopedic in scope; the name stays
+
+The owner, today: in retrospect the project might have been called an
+encyclopedia, and what they have in mind is "something encyclopedic in
+scope"; asked about a rename, that it can still be called an almanac
+though it is functionally an encyclopedia.
+
+| | |
+| :-- | :-- |
+| Name | Stays. An almanac is a dated reference reissued as facts change, which is what the runs and the Changes page are. No rename, no change of address |
+| Scope | An entry for every thing in the game, each one complete, is a goal beside answer quality |
+| Measure | A coverage audit by kind: the game's total from public lists, entries held, entries missing, stubs. It counts and names; it writes no claims. First audit under the coverage mapper |
+| Stopping rule | Open. 95% and 85% on two blind sets stands until the owner changes it (D-064 says it is out of reach by the routes in hand). No eighth blind set is run just to re-measure a round worth two points |
