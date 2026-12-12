@@ -4261,7 +4261,7 @@
   },
   {
     "id": "completion.checklist-weighting",
-    "text": "Story completion is worth half of the 100%: Story 50%, Tasks 27%, Exploration & Activities 20%, Discovery 3%.",
+    "text": "Why your completion percent can seem low: the story is worth half of the 100% (Story 50%, Tasks 27%, Exploration & Activities 20%, Discovery 3%).",
     "detail": "GTABase: 100 optional tasks are worth 6%; every other Tasks line 2%; each Exploration & Activities and Discovery line 1%. GTABase counts 109 main missions (25/18/30/27/9 by chapter).\nIt rests only on pages the Almanac has not read, because their sites refuse automated readers.",
     "kind": "fact",
     "status": "lead",
@@ -4286,7 +4286,9 @@
       "how much are side quests worth",
       "discovery 3 percent",
       "number of main missions",
-      "completion weighting"
+      "completion weighting",
+      "completion percent seems low",
+      "percent complete lower than expected"
     ],
     "entities": [
       "system:completion-checklist"
@@ -5383,7 +5385,8 @@
       "spongebob house easter egg",
       "how many secrets found so far",
       "all the easter eggs",
-      "every secret in the game"
+      "every secret in the game",
+      "ghost and alien easter eggs"
     ],
     "entities": [
       "activity:belville-conspiracy-garage",
@@ -5538,7 +5541,10 @@
       "can i mess anything up for good in the first hour",
       "first hour mistakes",
       "things you can't undo at the start",
-      "anything to warn me about early on"
+      "anything to warn me about early on",
+      "can i miss a trophy in the first chapter",
+      "missable trophies in chapter 1",
+      "finish side stuff before the next chapter"
     ],
     "entities": [
       "mission:tourist-trap",
@@ -29287,7 +29293,7 @@
   },
   {
     "id": "completion.hundred-percent-reward",
-    "text": "Finishing the 100% checklist unlocks the A Long Road trophy. No guide read names an ending, a scene or an item that 100% gives.",
+    "text": "What you get for doing everything: finishing the 100% checklist unlocks the A Long Road trophy. No guide read names an ending, a scene or an item, such as an outfit or a car, that 100% gives.",
     "detail": "Read on 7 Dec: Stealthy Gaming's and FinalBoss's post-game guides. Asked of the relay whether players found anything more.",
     "action": null,
     "kind": "open-question",
@@ -29395,7 +29401,8 @@
       "250000 money cheat",
       "cheats menu after ending",
       "when does the completion list appear",
-      "do you get money for finishing"
+      "do you get money for finishing",
+      "does a secret area open after the ending"
     ],
     "entities": [
       "system:completion-checklist",
@@ -29434,7 +29441,7 @@
   },
   {
     "id": "completion.activities-what-counts-and-pays",
-    "text": "Races pay the winner (gta6heists' cards: $3,000 to $6,300 for a win, $300 to $630 to enter) and Top Fun drone trials pay cash. No guide read gives cash for golf, hoops, ranges, stunts, video games or meditation.",
+    "text": "Which side activities pay? Races pay the winner (gta6heists' cards: $3,000 to $6,300 for a win, $300 to $630 to enter) and Top Fun drone trials pay cash. No guide read gives cash for golf, hoops, ranges, stunts, video games or meditation.",
     "detail": "gta6heists' cards cover three races; other meets list higher entry fees, from $500 at La Perle and Gloriana Key and from $1,000 at Ocean Beach. The Click says a win can cover the entry and rental fees and leave a profit.\nMoney elsewhere: Bret pays per animal hunted (see the hunting notes); pool can be played for small bets (see the gambling note).\nNot documented: any cash prize for golf, hoops, ranges, stunts, video games or meditation.",
     "kind": "fact",
     "status": "anecdotal",
@@ -29463,7 +29470,9 @@
       "golf prize money",
       "best activity to earn cash",
       "does meditation pay",
-      "do arcade games pay"
+      "do arcade games pay",
+      "collectibles or activities that pay",
+      "profitable side activities"
     ],
     "entities": [
       "activity:unique-races",
@@ -29577,7 +29586,7 @@
   },
   {
     "id": "completion.activities-shared-or-per-character",
-    "text": "A gun bought by either lead is owned by both, and a unique gun found by one unlocks for both; picked-up guns are not kept. Meditation counts per character, and each lead has their own style magazines.",
+    "text": "Does it matter which lead you use? A gun bought by either is owned by both, and a unique gun found by one unlocks for both; picked-up guns are not kept. Meditation counts per character, and each has their own style magazines.",
     "detail": "Attachments and the guns each lead carries are set per character (Tech4Gamers).\nNo page cited here says whether the other collectible sets keep one tally for the pair, whether the gym membership or stats are shared, or which side strands belong to one lead. Races and dive treasure have their own open question; cash and the BuckMe account have their own notes.",
     "kind": "mechanic",
     "status": "anecdotal",
@@ -29601,7 +29610,9 @@
       "per character collectibles",
       "do both characters need to meditate",
       "do collectibles count for both",
-      "does each character need own collectibles"
+      "does each character need own collectibles",
+      "jason or lucia for side jobs",
+      "does who i play as change anything"
     ],
     "entities": [
       "activity:meditation",
@@ -30109,7 +30120,7 @@
   },
   {
     "id": "completion.sets-open-later",
-    "text": "Some collectible sets open only as the story goes on: Kenton's dive sites in stages from Chapter 1, Bret's hunting decks from Chapter 2 and the 1010 murals from Chapter 3. Nothing on the 100% list is lost for good.",
+    "text": "Which collectible sets can you start now? Some open only as the story goes on: Kenton's dive sites in stages from Chapter 1, Bret's hunting decks from Chapter 2 and the 1010 murals from Chapter 3. Nothing on the 100% list is lost for good.",
     "detail": "Bret's legendary animals come only after his Target Decks, and each needs his clue by text (PowerPyx's animal guide). The guides read give no chapter for the other sets.",
     "kind": "fact",
     "status": "reported",
@@ -30130,7 +30141,9 @@
       "murals not counting",
       "too early for some collectibles",
       "collectible not available yet",
-      "unlock order for collectibles"
+      "unlock order for collectibles",
+      "collectibles to start now or wait on",
+      "should i grab collectibles early"
     ],
     "entities": [],
     "sources": [

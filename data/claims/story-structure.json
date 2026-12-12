@@ -374,16 +374,13 @@
   "asks": [
    "next mission not showing",
    "no mission marker",
-   "story stuck no mission",
    "next mission not on the map",
    "waiting for the next mission",
    "how to skip time for the next mission",
-   "story won't continue nothing to do",
    "game won't give me the next quest",
    "should i sleep to trigger a mission",
    "how to pass time",
    "main quest vanished from the map",
-   "stuck between story missions",
    "do side missions unlock the next story"
   ],
   "entities": [
@@ -490,7 +487,8 @@
    "sand timer symbol on map",
    "can i lose missions by waiting too long",
    "what does the clock icon mean",
-   "mission failed because i took too long"
+   "mission failed because i took too long",
+   "can i still pick up a side job i walked away from"
   ],
   "entities": [],
   "sources": [
@@ -521,7 +519,7 @@
  },
  {
   "id": "story-structure.story-recap-incomplete",
-  "text": "The Story Recap lists completed main missions inconsistently and does not list completed optional missions at all.",
+  "text": "The story so far is in the Story Recap, but it lists completed main missions inconsistently and does not list completed optional missions at all.",
   "detail": null,
   "kind": "bug",
   "status": "reported",
@@ -547,7 +545,11 @@
    "check which missions i've done",
    "recap incomplete",
    "journal missing missions",
-   "completed quests list"
+   "completed quests list",
+   "summary of the story so far",
+   "previously on recap",
+   "forgot what i was doing",
+   "where was i in the story"
   ],
   "entities": [
    "system:story-recap"
@@ -593,7 +595,9 @@
    "is switching available in chapter 1",
    "jason only at start",
    "swap character whenever",
-   "when do i control both"
+   "when do i control both",
+   "will switching still work later",
+   "free roam as both of them after this chapter"
   ],
   "entities": [
    "system:character-switching",
@@ -1072,7 +1076,8 @@
    "does it save by itself",
    "does the game save on its own",
    "autosave or manual save",
-   "is there autosave"
+   "is there autosave",
+   "is progress kept when i stop playing"
   ],
   "entities": [
    "system:save-game"
@@ -4819,7 +4824,7 @@
  },
  {
   "id": "story-structure.ch3-dubious-provenance-followups",
-  "text": "Finish the Dubious Provenance follow-ups for Halifax, and make his optional call, before Chapter 3 ends.",
+  "text": "Side missions that expire with Chapter 3: finish the Dubious Provenance follow-ups for Halifax, and make his optional call, before the chapter ends.",
   "detail": null,
   "kind": "warning",
   "status": "confirmed",
@@ -4934,7 +4939,7 @@
  },
  {
   "id": "story-structure.ch3-y-hotel-cars",
-  "text": "The high-value cars in the Y Hotel driveway can only be taken before you move in at the start of Chapter 4.",
+  "text": "A missable car chance: the high-value cars in the Y Hotel driveway can only be taken before you move in at the start of Chapter 4.",
   "detail": null,
   "kind": "warning",
   "status": "reported",
@@ -4961,7 +4966,9 @@
    "high end cars missable",
    "steal luxury cars at a hotel",
    "valet parking supercars",
-   "hotel cars disappeared"
+   "hotel cars disappeared",
+   "unique cars you can miss",
+   "one-off cars lost if you push the story"
   ],
   "entities": [
    "chapter:chapter-3",
@@ -5304,7 +5311,9 @@
    "y hotel reception message",
    "should i finish side quests first",
    "locked out of free roam",
-   "finish side content before sunset"
+   "finish side content before sunset",
+   "final chapter won't start",
+   "what triggers the last chapter"
   ],
   "entities": [
    "mission:sunset",
@@ -5610,7 +5619,9 @@
    "passing the torch",
    "flight missions deadline",
    "plane questline",
-   "before chapter 4 ends"
+   "before chapter 4 ends",
+   "trophy cleanup before chapter 5",
+   "what to finish before the last chapter for trophies"
   ],
   "entities": [
    "mission:passing-the-torch",
@@ -6212,7 +6223,7 @@
  },
  {
   "id": "story-structure.finale-structure",
-  "text": "The game has multiple endings, chosen during the last two missions, Protective Custody and The End of the Road.",
+  "text": "Is there more than one ending? Yes: the game has multiple endings, chosen during the last two missions, Protective Custody and The End of the Road.",
   "detail": null,
   "action": "Before the last story missions, make a manual save in its own slot and keep it.",
   "action_spoiler": 0,
@@ -29674,12 +29685,9 @@
    "no mission call",
    "nobody is calling me for the next mission",
    "missed the call for a mission",
-   "story stuck no new missions",
    "phone won't ring",
    "how to trigger next story mission",
    "waiting for someone to text me",
-   "can't continue the story",
-   "game bugged no story progress",
    "sleeping doesn't bring the call",
    "contact says busy",
    "call wont connect",
@@ -41279,7 +41287,9 @@
    "can i do jason missions as lucia",
    "quest list filter by protagonist",
    "solo or duo missions",
-   "symbol on mission tile"
+   "symbol on mission tile",
+   "mission givers i never talked to",
+   "check for leftover side missions"
   ],
   "entities": [
    "system:story-recap",
@@ -41469,7 +41479,8 @@
    "did the latest update alter missions",
    "did a patch change the early missions",
    "were opening missions tweaked since release",
-   "patch early missions"
+   "patch early missions",
+   "did a patch change my choices"
   ],
   "entities": [
    "patch:launch-update-01-002-002",
@@ -41529,7 +41540,8 @@
    "after the credits cutscene explained",
    "bonus scene end of game",
    "credits roll anything hidden",
-   "what plays after the credits"
+   "what plays after the credits",
+   "what was the scene after the credits about"
   ],
   "entities": [
    "character:cal-hampton",
@@ -42354,8 +42366,7 @@
    "mission:south-leonida-real-estate",
    "mission:the-missing-link",
    "character:ch3-hamlet-m7-member",
-   "character:ch3-polilla-negra-hideout-boss",
-   "mission:here-kitty-kitty"
+   "character:ch3-polilla-negra-hideout-boss"
   ],
   "sources": [
    {
@@ -43213,7 +43224,9 @@
    "does story continue after ending",
    "world reset after ending",
    "gangs after story",
-   "nothing new after beating it"
+   "nothing new after beating it",
+   "do my choices change who shows up afterwards",
+   "choices affect free roam"
   ],
   "entities": [],
   "sources": [
@@ -49318,6 +49331,92 @@
   "last_checked": "2026-12-13",
   "version": null,
   "patched_by": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.here-kitty-kitty-who",
+  "text": "Charles dies in Here, Kitty Kitty, by Mythras's account, and no choice there changes it.",
+  "detail": null,
+  "action": null,
+  "kind": "fact",
+  "status": "anecdotal",
+  "spoiler": 3,
+  "spoils_until": "mission:the-end-of-the-road",
+  "chapter_from": 3,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious"
+  ],
+  "tags": [
+   "deaths",
+   "story"
+  ],
+  "asks": [
+   "does charles die",
+   "can charles be saved",
+   "here kitty kitty death",
+   "who dies in here kitty kitty"
+  ],
+  "entities": [
+   "mission:here-kitty-kitty"
+  ],
+  "sources": [
+   {
+    "url": "https://gamertagmythras.com/blog/gta-6/gta-6-who-can-you-save",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Charles in Here, Kitty Kitty, among the deaths no choice stops."
+   }
+  ],
+  "first_seen": "2026-11-27",
+  "last_checked": "2026-12-07",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.after-story-switching",
+  "text": "After the story both leads stay playable and you can switch between them, Stealthy Gaming says.",
+  "detail": null,
+  "action": null,
+  "kind": "fact",
+  "status": "anecdotal",
+  "spoiler": 3,
+  "spoils_until": "mission:the-end-of-the-road",
+  "chapter_from": 5,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "curious",
+   "completionist"
+  ],
+  "tags": [
+   "post-story"
+  ],
+  "asks": [
+   "can i play as both after the ending",
+   "switch characters after the story",
+   "both characters playable after the end"
+  ],
+  "entities": [
+   "system:character-switching",
+   "mission:the-end-of-the-road"
+  ],
+  "sources": [
+   {
+    "url": "https://stealthygaming.com/?p=39602",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Both leads playable after the story, with switching."
+   }
+  ],
+  "first_seen": "2026-11-30",
+  "last_checked": "2026-12-07",
+  "version": null,
   "dispute": null,
   "impact": 1
  }
