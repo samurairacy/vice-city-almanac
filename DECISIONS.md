@@ -2307,3 +2307,64 @@ from a Chapter 2 reader at limit 1 because it links a Chapter 3 story
 mission (the names-ahead rule, D-027). The reader judged it should
 show. For the engineer as a possible rule fault; the editor may also
 make the note stand without the link.
+
+## D-064 · 2026-12-13 · Seventh blind set: a small rise on main, none on variants; synonym rows not adopted
+
+The seventh blind pre-batch ran on 6dd30da, the tree after one more
+round on what the sixth set found: 14 notes added and 15 extended, the
+editor's sweep of notes the mission rule releases (D-063), and readers'
+wording on 62 notes. Three runs: the shipped ranking, the same tree
+with 43 synonym rows for words readers bring from other games
+(candidate s), and words only. 240 fresh questions, 239 answerable;
+labels locked before any run; strict, own positions.
+
+| Shipped ranking | Fifth set | Sixth set | Seventh set |
+| :-- | --: | --: | --: |
+| Main, first three | 65.5% | 69.4% | 71.1% (170/239) |
+| Variants, first three | 54.3% | 58.2% | 58.2% (417/717) |
+| Main answers wrongly withheld | 0 | 1 | 1 |
+
+Words only on the seventh set: 64.9% main, 52.6% variants.
+
+**Candidate s: not adopted.** Main 170 against 170, variants 416
+against 417, the same pages shown ahead, the same answers withheld.
+Three phrasings cross the line between the two runs, two out and one
+in. The rows do no harm and no good on unseen questions; the adopt rule
+wants three points. They stay out of the data.
+
+**Reading.** Targets are 95% and 85%; passing blind batches: zero. Four
+sets in a row have risen on main (63.1, 65.5, 69.4, 71.1), each step
+inside what one set can measure. Variants have not moved since the
+sixth set. The wording round lifted the sixth set's own questions from
+70.4% to 84.6% and bought 1.7 points on questions it had not seen,
+which is the search engineer's reading confirmed: readers' wording
+added to a note repairs that note for that set and carries little.
+Notes for missing topics carry more (one question of 240 had no note
+this time, against eight), and are nearly used up as a source of gain.
+A round of this kind is worth about two points on main. The targets
+are not reachable by more such rounds; the one untried route is the
+pretrained model, which is the owner's decision, and the engineer's
+estimate for it (70 to 76%) is also short of the targets.
+
+**Shown ahead: 86 pages of 956, by a stricter reading than before.**
+Half the readers had first read only the lines their own scripts
+flagged; all were sent back to read every line by hand, which added
+items in every part, and one test was applied in all parts to lines
+saying who is there after the story. The sixth set's 67 was counted
+without those checks and is likely an undercount, so 86 against 67 is
+method more than change. From now on the brief requires a hand reading
+of every line and a statement of how each reader read. What the count
+holds: one note naming who returns after the story on 14 pages; history
+rows on 33 lines; source titles and addresses, some for the fourth set
+running (the spoiler engineer's queue).
+
+**The sweep held.** Of nine notes this set saw released by the mission
+rule, none says anything beyond its missions. Three notes released at a
+point the editor set by hand (after Chapter 1) say something about
+later: two mention Chapter 3, one names a Chapter 2 mission. For the
+editor.
+
+**Not yet read by any set:** note cards listed on guide, entry and
+checklist pages were in no reader's slice, in this set or the sixth
+(1,564 distinct lines). A reader is on them now; its count is reported
+apart.
