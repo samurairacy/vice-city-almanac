@@ -7478,7 +7478,10 @@
       "disable notification popups",
       "immersive mode no ui",
       "ui settings menu options",
-      "hide health bar"
+      "hide health bar",
+      "change hud back",
+      "hud settings defaults",
+      "show street names on hud"
     ],
     "entities": [
       "setting:minimap-and-compass",
@@ -7511,10 +7514,17 @@
         "stance": "mentions",
         "access": "read",
         "note": "The minimap can be switched off in the HUD settings."
+      },
+      {
+        "url": "https://allthings.how/gta-6-hud-settings-minimap-street-names/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The UI tab's rows and their defaults, each switched on its own."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-08",
     "version": null,
     "dispute": null,
     "impact": 1

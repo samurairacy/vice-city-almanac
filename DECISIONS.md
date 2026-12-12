@@ -2072,3 +2072,35 @@ a later event.
 4 on unsearched lines. Under the floor the wording misses fall to 3 and
 what is left is ranking. Four topics no note holds and 26 held in part
 go to the researchers.
+
+**Addendum, 2026-12-12: the cause was not only length.** The mapper
+recounted by script on the settled readings. Pages showing something
+ahead, as judged / without side and stranger mission names at the middle
+setting (D-045) / also without what a not-started reader is shown of
+Chapter 2: shipped 177 / 145 / 143; floor 234 / 194 / 190; retrained 237
+/ 196 / 192; words only 176 / 149 / 142. The decision stands on every
+reading. But most of the floor's increase sits in the first 20 cards,
+not the tail: they are more numerous (sections that were part empty now
+fill) and carry about 1.5 times as many items per card (1.41 per 100
+against 0.95). The search engineer's reading: at 0.3 a note that
+matches one of the reader's three or four words is listed, so the
+entries section fills with places and people from anywhere in the
+story. "Length, not ranking" above is wrong as written. Entries held
+wrongly, on the settled reading: 109 (37 on main pages) shipped, 103
+(34) under the floor; main answers 2 and 0.
+
+**Candidates for the fifth blind set**, accepted on development evidence
+only: shipped; the floor with the listing held to what the shipped page
+lists; and the floor's first three results with the shipped listing
+otherwise. On the four earlier sets the last scores 710 of 945 on main
+against 709 for the floor as tested and 683 shipped, and on the fourth
+set's judged items it shows fewer pages with something ahead than
+shipped (125 against 143; a slight undercount, since a few of its cards
+were never read). They are hashed against the base once the faults the
+fourth set found are fixed.
+
+**The stop of 8 December.** Work stopped at the weekly usage limit with
+one fix unapplied (tab titles; applied and committed 12 December as
+ad11e39) and five agents stopped mid-task. One agent stopped its run by
+killing every node process on the machine. Rule added to every brief:
+stop only processes you started, by process id; never by name.

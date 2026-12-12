@@ -6128,7 +6128,10 @@
       "hud area name missing",
       "ui bugs fixed patch",
       "in game shop bug",
-      "interface fixes update"
+      "interface fixes update",
+      "hud looks different after the update",
+      "what changed in the hud",
+      "new hud after patch"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -6142,7 +6145,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-08",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7244,8 +7247,8 @@
   },
   {
     "id": "meta-tech.no-cross-save",
-    "text": "Cross-save between PS5 and Xbox is unconfirmed: Rockstar has announced nothing either way.",
-    "detail": null,
+    "text": "Cross-save is unconfirmed: Rockstar has announced no way to move a story save between PS5 and Xbox, or to a PC version, which does not exist yet.",
+    "detail": "The Click finds no save importer in Rockstar's support pages, and Rockstar has not said that linking a Rockstar account merges saves. Output Lag lists carrying console saves to a future PC version as unknown.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -7275,7 +7278,10 @@
       "playstation to xbox progress",
       "rockstar cross save announcement",
       "is there cross save yet",
-      "change platform keep save"
+      "change platform keep save",
+      "save transfer to pc",
+      "move console save to pc",
+      "carry my ps5 save to pc"
     ],
     "entities": [
       "system:save-game"
@@ -7294,10 +7300,24 @@
         "access": "read",
         "basis": null,
         "note": "No official word on cross-save or cross-progression."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-cross-progression/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No confirmed feature or importer moves a story save between consoles; updated 7 Dec."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-pc-online/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Console saves to a future PC version: unknown; no PC version announced."
       }
     ],
     "first_seen": "2026-11-13",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-08",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -10261,6 +10281,114 @@
     "last_checked": "2026-12-08",
     "version": null,
     "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.no-checkpoint-skip-glitch-listed",
+    "text": "No checkpoint-skip or mission-skip glitch is documented: NiaDB's glitch list (59 entries, updated 3 December) has none. What skips part of a mission is the fail screen's own Skip Checkpoint option.",
+    "detail": "NiaDB lists each glitch with whether it still works after the 30 November update; the page is marked unfinished. Its fix for one stuck mission is to fail on purpose and take Skip Checkpoint. The feature has its own note.",
+    "action": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "glitches",
+      "missions",
+      "updates"
+    ],
+    "asks": [
+      "mission skip glitch",
+      "checkpoint glitch still working",
+      "skip glitch patched",
+      "is there a glitch to skip missions",
+      "checkpoint exploit",
+      "skip part of a mission glitch",
+      "glitch list after update",
+      "does the skip trick still work"
+    ],
+    "entities": [
+      "system:mission-checkpoints"
+    ],
+    "sources": [
+      {
+        "url": "https://meowdb.com/gta6/glitches",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No skip glitch among its entries; Skip Checkpoint appears only as a fix for a stuck mission."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-08",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.online-carry-over-unannounced",
+    "text": "Nothing is known to carry over to an online mode, because none has been announced: Rockstar has said nothing about story progress, or GTA Online characters, moving into one (early December 2026).",
+    "detail": "Screen Rant thinks a move from GTA Online unlikely; its opening speaks of an online part as confirmed, which the other two pages do not support. When an online mode might come has its own notes.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "online",
+      "saves"
+    ],
+    "asks": [
+      "does my campaign progress transfer to online",
+      "story progress carry to online",
+      "will my gta online character transfer",
+      "gta 5 online money to gta 6",
+      "keep my cars in online",
+      "fresh start online",
+      "carry over anything to online",
+      "is gta 6 online out",
+      "transfer shark cards"
+    ],
+    "entities": [
+      "term:gta-online"
+    ],
+    "sources": [
+      {
+        "url": "https://screenrant.com/gta-6-online-save-transfer-fresh-start/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A move of GTA Online progress into a GTA VI online mode is not confirmed; no date for an online mode."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-cross-progression/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No announced path for GTA Online characters, money or property; no date for a new multiplayer service."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-pc-online/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No online mode announced; the stores call the game single-player; carry-over not addressed."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-08",
+    "version": null,
     "dispute": null,
     "impact": 1
   }

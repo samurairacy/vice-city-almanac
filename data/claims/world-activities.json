@@ -507,7 +507,9 @@
       "locked areas",
       "dark parts of map",
       "open world from start",
-      "restricted zones"
+      "restricted zones",
+      "how much can you roam at the very start",
+      "how much of the map is open at the start"
     ],
     "entities": [
       "term:map-fog",
@@ -535,7 +537,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-08",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -24196,7 +24198,11 @@
       "map twice as big",
       "biggest rockstar map ever",
       "land size vs gta iv",
-      "is the map really that big"
+      "is the map really that big",
+      "map size vs los santos",
+      "how big compared with v",
+      "gta 6 map size",
+      "leonida compared with gta v"
     ],
     "entities": [
       "region:leonida"
@@ -24222,7 +24228,7 @@
       }
     ],
     "first_seen": "2026-10-30",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-08",
     "version": null,
     "related": [
       {
@@ -27171,7 +27177,10 @@
       "exclusive outfits",
       "why can't i buy that jacket",
       "padlock on clothes",
-      "vice city style outfit"
+      "vice city style outfit",
+      "items greyed out in store",
+      "clothes greyed out cant purchase",
+      "cant buy anything in clothes shop"
     ],
     "entities": [],
     "sources": [
@@ -27183,7 +27192,7 @@
       }
     ],
     "first_seen": "2026-11-24",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-08",
     "version": null,
     "related": [
       {
@@ -29984,6 +29993,115 @@
     "last_checked": "2026-12-08",
     "version": null,
     "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.mission-outfits-kept-or-missed",
+    "text": "No one rule covers mission clothes. A dress chosen for an early story mission stays in Lucia's wardrobe afterwards; some accessories met during missions are kept only if you pick them up then.",
+    "detail": "The Click lists early items that are missed if you do not pick them up, or buy them when they are offered. The named cases are in the note on clothes from missions. The other dresses from that mission are sold in shops (Game Rant).",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "clothing",
+      "missions",
+      "missable"
+    ],
+    "asks": [
+      "keep mission outfits",
+      "mission clothes in wardrobe",
+      "mission outfit saved",
+      "do i keep clothes from missions",
+      "outfit from mission disappeared",
+      "missable clothes",
+      "lucia dress kept",
+      "accessories found in missions",
+      "how to keep mission clothes"
+    ],
+    "entities": [
+      "system:wardrobe"
+    ],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta-6-which-dress-brown-black-gold-lucia-day-release/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The chosen dress stays in Lucia's wardrobe after the mission."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-missable-clothing-items/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Several early accessories are not added on their own and are missed unless picked up or bought when offered."
+      }
+    ],
+    "first_seen": "2026-11-22",
+    "last_checked": "2026-12-08",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.matching-tattoos-together",
+    "text": "Jason and Lucia can get matching hand tattoos in a cutscene at a tattoo parlour when they visit together. TheGamer says it needs their top relationship level and came in Chapter 3 of its run.",
+    "detail": "KeenGamer calls the required level and chapter, and whether it repeats, unconfirmed; it also lets each character buy coordinated designs from the menu. TheGamer's run triggered it at Blood Sugar Tattoo and says it may not be the only parlour; if it does not trigger, try again after a few in-game days. No guide read says whether tattoos you buy show in story cutscenes.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 2,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "tattoos",
+      "relationship"
+    ],
+    "asks": [
+      "matching tattoos",
+      "couple tattoos jason lucia",
+      "do tattoos show in cutscenes",
+      "tats show in cutscenes",
+      "relationship tattoo scene",
+      "how to unlock matching tattoos",
+      "hand tattoos together",
+      "tattoo parlour cutscene"
+    ],
+    "entities": [
+      "location:blood-sugar-tattoo",
+      "system:relationship-status"
+    ],
+    "sources": [
+      {
+        "url": "https://www.thegamer.com/gta-6-jason-lucia-matching-tattoos-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The cutscene, the top relationship level, Chapter 3 in the author's run, a visit with both."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-11-tattoo-shop-locations-and-matching-tattoos/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Matching tattoos by a cutscene in which each tattoos the other's hands; level and chapter not confirmed."
+      }
+    ],
+    "first_seen": "2026-11-27",
+    "last_checked": "2026-12-08",
+    "version": null,
     "dispute": null,
     "impact": 1
   }

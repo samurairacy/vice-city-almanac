@@ -48788,5 +48788,61 @@
   "version": null,
   "dispute": null,
   "impact": 1
+ },
+ {
+  "id": "story-structure.marker-gone-after-a-call",
+  "text": "No guide read says that taking a call fails a mission. A mission can still be running with no marker on the map: look for it in the map's Story list, your messages and calls, and the Brief log.",
+  "detail": "The Brief log keeps instructions you missed, such as one given while you were driving (The Click). The phone does not pause the game, so a call or a look at it while driving costs attention (Game Rant). No page read says a call changes or fails an objective; if the mission has truly stopped, the steps for a missing objective have their own note.",
+  "action": null,
+  "kind": "tip",
+  "status": "anecdotal",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "missions",
+   "phone",
+   "stuck"
+  ],
+  "asks": [
+   "marker disappeared after call",
+   "answered the phone and lost my waypoint",
+   "did the phone call fail my mission",
+   "gps route gone after phone call",
+   "mission marker vanished while driving",
+   "where is my objective now",
+   "missed what they said on the phone",
+   "brief log missed instructions",
+   "yellow marker gone from the map"
+  ],
+  "entities": [
+   "control:phone",
+   "system:mission-checkpoints"
+  ],
+  "sources": [
+   {
+    "url": "https://www.theclick.gg/gta-6-phone-calls-not-triggering/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "A mission without a marker can still be active; the Story list, messages, recent calls and the Brief log recover a missed instruction, including one missed while driving."
+   },
+   {
+    "url": "https://gamerant.com/gta-6-use-phone-mobile/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The phone does not pause the game; silent on calls changing an objective."
+   }
+  ],
+  "first_seen": "2026-11-25",
+  "last_checked": "2026-12-08",
+  "version": null,
+  "dispute": null,
+  "impact": 1
  }
 ]
