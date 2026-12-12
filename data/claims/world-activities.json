@@ -4185,7 +4185,7 @@
   {
     "id": "world-activities.animal-study-binoculars",
     "text": "Study an animal by equipping binoculars from the weapon wheel, zooming with D-pad Up and holding R1/RB; 100 of 255 animals are needed for 100%.",
-    "detail": "Hunting is not required. Each cat and dog breed counts separately.",
+    "detail": "Hunting is not required. Each cat and dog breed counts separately. No guide read names an animal found only in an area or at a point that opens later: GAMES.GG says no region is locked once free roam opens, and PowerPyx says studying what you meet from the start easily reaches 100. Only the hunting side content and its legendary animals open later in the story; a polar bear turns up only in a random event.",
     "kind": "mechanic",
     "status": "reported",
     "spoiler": 0,
@@ -4209,7 +4209,11 @@
       "animals needed for completion",
       "cat dog breeds count",
       "animal encyclopedia",
-      "zoom binoculars"
+      "zoom binoculars",
+      "can i finish the wildlife photos now",
+      "gta 6 wildlife photography",
+      "gta 6 animal photos all",
+      "gta6 animals only in later areas?"
     ],
     "entities": [
       "activity:animal-study",
@@ -4229,10 +4233,24 @@
         "stance": "supports",
         "access": "refused",
         "note": "100 of 255 Animals Studied."
+      },
+      {
+        "url": "https://www.powerpyx.com/?p=379993",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Any 100 of the 255 can be studied with binoculars from the start; no species tied to a region or story point."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-map-unlock-how-to-reveal-full-map/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "No region is locked behind a mission once free roam opens."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-12",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -30102,6 +30120,187 @@
     "first_seen": "2026-11-27",
     "last_checked": "2026-12-08",
     "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.random-events-by-area",
+    "text": "Which areas have the most random events? Fan trackers disagree, counting different things: GTA Scoop's guide has the most entries in Vice City, and a fan map a wiki quotes has Kelly County highest. Rockstar gives no breakdown.",
+    "detail": "GTA Scoop names Ocean Beach, Vice Beach, Little Cuba and Crosstown in Vice City, Key Lento (about half a dozen, the most in the Keys), Hamlet and Cottonmouth Lake, and the road past the Starlet Motel in Port Gellhorn. The fan map the GTA 6 Community Wiki quotes (281 spots on 26 Nov, which it calls incomplete) gives Kelly County 94, Mariana County 74, Vice-Dale 68, Lummox 29 and Leonard 12, with North Gellhorn Hills the busiest district (28). ProgressBar puts most of its UFO and missing-person spots around Port Gellhorn. Some events fire only at night or on a later visit.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "random-events",
+      "exploration"
+    ],
+    "asks": [
+      "which neighbourhoods throw up the most random events",
+      "gta 6 random events locations",
+      "gta 6 where random encounters",
+      "gta6 best area for random stuff",
+      "best place to find random encounters",
+      "where do most random events happen",
+      "random event hotspots",
+      "which county has most random events"
+    ],
+    "entities": [
+      "activity:random-events"
+    ],
+    "sources": [
+      {
+        "url": "https://gtascoop.com/guides/gta-6-random-encounters/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Most entries in Vice City; Key Lento about half a dozen; hotspots named."
+      },
+      {
+        "url": "https://gta6communitywiki.com/secrets/random-events",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Fan map by county: Kelly County highest (94 of 281); North Gellhorn Hills 28."
+      },
+      {
+        "url": "https://progressbar.gg/gta6/random-events/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Groups spots by theme; Port Gellhorn holds most UFO and missing-person spots."
+      }
+    ],
+    "first_seen": "2026-12-07",
+    "last_checked": "2026-12-12",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.beach-at-night",
+    "text": "Does the beach get busy at night? One fan guide says the sand goes quiet after dark while the bars and clubs on Ocean Drive fill up, and you can walk into them. No page read describes parties or crowds on the beach at night.",
+    "detail": "By day, the same guide says, the sand has lifeguard towers, volleyball, sunbathers, joggers, street performers and outdoor gyms, busiest near the hotels; the art deco hotels light up at night, and crowds on the strip act as witnesses if you cause trouble. A pre-release leak showed a crowded beach in the evening (Kotaku), not the released game at night. The clubs and a rooftop pool party have their own notes.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "beach",
+      "nightlife",
+      "exploration"
+    ],
+    "asks": [
+      "is there a beach that gets busy at night",
+      "gta 6 nightlife beach",
+      "gta 6 night parties",
+      "gta6 beach at night stuff",
+      "where is the nightlife",
+      "beach parties at night",
+      "ocean drive at night",
+      "what happens on the beach at night"
+    ],
+    "entities": [
+      "region:ocean-beach",
+      "region:vice-beach"
+    ],
+    "sources": [
+      {
+        "url": "https://mobstersdaily.com/blogs/articles/gta-6-vice-city-beach-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Beach quiet after dark; Ocean Drive's bars and clubs busy; clubs can be entered."
+      },
+      {
+        "url": "https://kotaku.com/gta-6-leak-13-beach-crowds-bike-rockstar-cyberleek-grand-theft-auto-2000727857",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Pre-release leak: a crowded beach in the evening."
+      }
+    ],
+    "first_seen": "2026-12-04",
+    "last_checked": "2026-12-12",
+    "version": null,
+    "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.sea-boundary-not-documented",
+    "text": "How far out to sea can you go? No page read tests the edge first-hand, or gives a distance. Offshore, PlayStation LifeStyle reports Burg Industries underwater labs east of Little Hardin Island, marked by yellow buoys.",
+    "detail": "A fan page relays another outlet's report that a plane meets an invisible limit at the edge and runs out of fuel, and that a jet ski runs dry and leaves you stranded; the page has not tested it, and no readable page confirms it. Nothing read covers boats, swimming, sharks or storms at the edge. The labs are entered by a hatch underneath and hold scuba gear and a laptop (PlayStation LifeStyle); the underwater discoveries have their own notes.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "open-question",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "sea",
+      "exploration",
+      "map"
+    ],
+    "asks": [
+      "how far out to sea can i go",
+      "gta 6 map edge ocean",
+      "gta 6 out at sea",
+      "gta6 what happens if u keep sailing",
+      "is there an invisible wall at sea",
+      "anything out in the ocean",
+      "what is at the edge of the map",
+      "offshore secrets gta 6"
+    ],
+    "entities": [
+      "region:little-hardin-island"
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstationlifestyle.net/2026/12/11/gta-6-underwater-easter-egg-burg-industries",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Burg Industries labs east of Little Hardin Island, marked by yellow buoys; entered by a hatch."
+      },
+      {
+        "url": "https://gta6pat.com/edge-of-the-map/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Relays an untested report of an invisible limit and running out of fuel."
+      }
+    ],
+    "first_seen": "2026-12-11",
+    "last_checked": "2026-12-12",
+    "version": null,
+    "patched_by": null,
     "dispute": null,
     "impact": 1
   }

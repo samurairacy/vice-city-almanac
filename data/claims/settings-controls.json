@@ -3604,7 +3604,7 @@
   {
     "id": "settings-controls.subtitles-three-modes",
     "text": "Subtitles can be Off, Mission Only or On; only On subtitles ambient dialogue outside missions.",
-    "detail": null,
+    "detail": "No guide read says whether radio hosts, adverts or talk shows are subtitled. The Droid Guy says Rockstar has not confirmed which background lines are covered, and calls a report that radio is untranslated unconfirmed.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 0,
@@ -3630,7 +3630,10 @@
       "ambient dialogue subtitles",
       "subs only during story",
       "background chatter captions",
-      "subtitle modes explained"
+      "subtitle modes explained",
+      "subtitles for radio",
+      "does the radio get captions",
+      "radio chatter subtitles"
     ],
     "entities": [
       "setting:subtitles"
@@ -3647,10 +3650,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Recommends on to follow dialogue outside missions."
+      },
+      {
+        "url": "https://thedroidguy.com/gta-6-change-language-subtitles-1293289",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Subtitles & Captions group; which background lines are covered is unconfirmed."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-12",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7884,7 +7894,7 @@
   {
     "id": "settings-controls.map-set-own-waypoint",
     "text": "To set your own waypoint, open the map (touchpad on PS5; on Xbox, Beebom names the Menu button and the controller settings the View button), move the cursor to a spot or icon and press X (A on Xbox): a pink route runs on the minimap.",
-    "detail": "PowerPyx says Auto Drive will take a car or boat to the mark, and first sets Settings > Gameplay > Auto Drive to Unrestricted so that it works anywhere. Its waypoint marker is green.",
+    "detail": "To clear it, open the map over the active destination and choose Remove Destination (X/A); Quick Navigation (hold D-pad Down) has it on Circle/B. A new destination replaces the old one, and Add Marker (Square/X) drops a pin with no route (The Click).\nPowerPyx says Auto Drive will take a car or boat to the mark, and first sets Settings > Gameplay > Auto Drive to Unrestricted so that it works anywhere. Its waypoint marker is green.",
     "kind": "tip",
     "status": "confirmed",
     "spoiler": 0,
@@ -7912,7 +7922,10 @@
       "how to open map ps5",
       "navigate somewhere",
       "mark location",
-      "waypoint xbox"
+      "waypoint xbox",
+      "remove waypoint",
+      "clear gps route",
+      "how do i pin a place so it shows the road"
     ],
     "entities": [
       "control:map",
@@ -7938,10 +7951,17 @@
         "stance": "mentions",
         "access": "read",
         "note": "Lists the Xbox View Button among the controller options, set to Map or Camera."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-how-to-set-waypoints/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Set and Remove Destination on the map; the route on the minimap."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-12",
     "version": null,
     "related": [
       {
@@ -8988,6 +9008,107 @@
     ],
     "first_seen": "2026-11-19",
     "last_checked": "2026-12-07",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.weapon-wheel-slows-time",
+    "text": "Holding L1 (LB on Xbox) opens the weapon wheel, and time slows while it is open but does not stop.",
+    "detail": "GAMES.GG, updated 12 December. No page read compares the slowdown with GTA V's, or says whether a setting changes it.",
+    "action": null,
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "weapons",
+      "controls"
+    ],
+    "asks": [
+      "weapon wheel slow motion",
+      "does the weapon wheel pause the game",
+      "weapon select slows down time",
+      "wheel slowmo still a thing",
+      "is weapon selection real time",
+      "time slows when choosing a gun",
+      "weapon wheel like gta 5",
+      "can i pick weapons safely in a fight"
+    ],
+    "entities": [
+      "control:loadout",
+      "system:loadout"
+    ],
+    "sources": [
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-wheel-and-inventory-system-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Time slows while the wheel is open, without stopping."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-12",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.vehicle-radio-setting",
+    "text": "Settings > Audio > Vehicle Radio decides whether the radio comes on by itself when you get into a vehicle (On) or stays off (Off). No guide read says whether your station carries over between vehicles.",
+    "detail": "Beebom does not describe the setting's third option. Neither guide mentions a favourite-station setting or a way to hide stations. To change station, hold Left on the D-pad.",
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "radio",
+      "settings",
+      "vehicles"
+    ],
+    "asks": [
+      "radio station keeps",
+      "favourite radio station setting",
+      "radio resets every car",
+      "turn off radio when getting in car",
+      "radio comes on automatically",
+      "set a default radio station",
+      "hide radio stations",
+      "radio remembers station"
+    ],
+    "entities": [
+      "control:radio-toggle"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/how-to-turn-on-radio-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Vehicle Radio On starts the radio on entering a vehicle; Off does not, and it can still be switched on by hand."
+      },
+      {
+        "url": "https://allthings.how/gta-6-radio-stations-list/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Station controls and the station list; silent on carrying a station over."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-12",
     "version": null,
     "dispute": null,
     "impact": 1

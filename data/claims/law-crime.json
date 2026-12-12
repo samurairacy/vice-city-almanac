@@ -28617,5 +28617,66 @@
     "patched_by": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "law-crime.clerk-memory-undocumented",
+    "text": "No guide read says store staff recognise you when you come back after a robbery. The guides describe police and camera recognition instead; a clerk you spared is the same one when the store reopens.",
+    "detail": "A small heat area stays around a robbed store, and robbing it again while that is active brings the police faster (GAMES.GG). Game Rant gives the closure as the rest of the in-game day; Output Lag and GAMES.GG say only a while.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "robbery",
+      "heat"
+    ],
+    "asks": [
+      "npc remember you",
+      "do shopkeepers recognize you",
+      "store clerk remembers robbery",
+      "go back to a store i robbed",
+      "clerk recognises me",
+      "same cashier after robbery",
+      "shop staff memory rdr2",
+      "return to robbed shop safe"
+    ],
+    "entities": [
+      "activity:store-robbery",
+      "system:heat"
+    ],
+    "sources": [
+      {
+        "url": "https://gamerant.com/can-you-rob-same-place-multiple-times-do-shop-keepers-respawn-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A robbed store shuts for the rest of the in-game day; a spared clerk returns, a killed one is replaced; nothing on recognition."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Recognition is by police and cameras; masks, hats or glasses make cameras' job harder; nothing on clerks."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-how-to-rob-stores-heists/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Police remember your outfit, car and location; cameras record faces; nothing on clerks."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-12",
+    "version": null,
+    "dispute": null,
+    "impact": 1
   }
 ]

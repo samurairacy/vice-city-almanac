@@ -12384,6 +12384,7 @@
  {
   "id": "story-structure.pick-up-a-gun-unlocks",
   "text": "Pick Up a Gun rewards Lucia with a gun early in Chapter 2; PowerPyx names nothing else it unlocks, and it counts toward the optional missions needed for 100%.",
+  "detail": "Nothing has to be bought: taking a gun you already own from the green weapon locker at the store also completes it (GAMES.GG). GAMES.GG lists it as missable: do it before Chapter 2 ends.",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -12407,7 +12408,10 @@
    "what does lucia get",
    "early weapon lucia",
    "pick up a gun worth doing",
-   "lucia gets a gun when"
+   "lucia gets a gun when",
+   "do i have to buy a gun",
+   "skipped the gun shop purchase",
+   "didnt buy the gun is that bad"
   ],
   "entities": [
    "mission:pick-up-a-gun"
@@ -12418,10 +12422,17 @@
     "stance": "supports",
     "access": "read",
     "note": "Reward is a gun; no unlock named; counts toward the 100 optional missions."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/missable-missions-cutoff-points-grand-theft-auto-6/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Buy a weapon or take an owned one from the green locker; missable at the end of Chapter 2."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-12",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -30288,8 +30299,8 @@
  },
  {
   "id": "story-structure.skip-checkpoint-after-fail",
-  "text": "After you fail a section, the fail screen can offer Skip Checkpoint to jump past it; you may have to fail more than once, and whole missions cannot be skipped.",
-  "detail": null,
+  "text": "After you fail a section, the fail screen can offer Skip Checkpoint to jump past it; you may have to fail more than once, and whole missions cannot be skipped. No guide read gives a cost for skipping.",
+  "detail": "A skip moves you to the next checkpoint, which in a long fight may be only a little further, so you may need to skip again (AllThingsHow). No page read says skipping changes rewards, money or trophies. No guide read describes a skip for the drive to an objective; in free roam, a taxi ride can be skipped for a fee.",
   "action": null,
   "action_spoiler": null,
   "kind": "mechanic",
@@ -30322,7 +30333,11 @@
    "how many fails before skip",
    "can't beat this mission",
    "skip checkpoint not appearing",
-   "bypass difficult section"
+   "bypass difficult section",
+   "does skipping a checkpoint matter",
+   "skip the drive to the objective",
+   "checkpoint too far back",
+   "skip trip mission"
   ],
   "entities": [
    "system:mission-checkpoints"
@@ -30355,10 +30370,17 @@
     "access": "read",
     "basis": null,
     "note": "ChatGPT relay that surfaced the thread(s)."
+   },
+   {
+    "url": "https://allthings.how/gta-6-how-to-retry-or-skip-a-checkpoint-after-failing-a-mission/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Skip only on the fail screen; it may move you only a little; silent on costs and on a drive skip."
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-12",
   "version": null,
   "patched_by": null,
   "dispute": null,
@@ -48866,6 +48888,179 @@
   ],
   "first_seen": "2026-11-25",
   "last_checked": "2026-12-08",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.world-changes-with-story",
+  "text": "Do places change with the story? Guides read describe no district transformed and no change in police by area. What changes is where the leads live, which moves with the chapters, and a few places that close at set points.",
+  "detail": "Three missables guides list the changes chapter by chapter, and each is a point of no return rather than a change to the city, such as a home given up or a place that closes. No page read describes buildings rebuilt, businesses opening in their place, or more police in a district. The missables notes give each change with its chapter.",
+  "action": null,
+  "action_spoiler": null,
+  "kind": "open-question",
+  "status": "anecdotal",
+  "spoiler": 2,
+  "spoils_until": null,
+  "chapter_from": 2,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "curious"
+  ],
+  "tags": [
+   "story",
+   "world",
+   "chapters"
+  ],
+  "asks": [
+   "do places change after things happen in the story",
+   "gta vi do neighbourhoods look different after big missions",
+   "gta 6 locations change after missions",
+   "gta6 map changes over time",
+   "does the city change as you progress",
+   "do buildings change after missions",
+   "world changes during the story",
+   "does the map change after the story moves on"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://conquestcapped.com/guides/gta-6/missables/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Changes listed are homes, closures and points of no return; nothing on districts or police by area."
+   },
+   {
+    "url": "https://gamertweak.com/points-of-no-return-gta-6-missables/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Same list of points of no return; no general account of the world changing."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/all-safehouse-locations-grand-theft-auto-6-by-chapter/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "A new home in each chapter."
+   }
+  ],
+  "first_seen": "2026-12-09",
+  "last_checked": "2026-12-12",
+  "version": null,
+  "patched_by": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.side-strands-longest",
+  "text": "No guide read ranks who has most left after the story. By mission count the longest are Billy's and Andy's (5 to 7), Yasmani's (4 to 7), Pilot Pete's (5) and Yago's (4); any strand not marked missable stays open after the credits.",
+  "detail": "Counts differ by guide: PowerPyx gives Billy 5, Andy 5, Yasmani 7, Randy 6 and Papa Audacity 6; KeenGamer gives Billy 7, Andy 7, Yasmani 4 and Randy and Papa Audacity 1 each, probably counting repeatable jobs differently. KeenGamer says the last chapter adds no new questlines, and calls Dr. Merle's and Freddie's strands worth doing after the story (Freddie pays $10,000; Merle gives lasting stamina).",
+  "action": null,
+  "action_spoiler": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "spoils_until": null,
+  "chapter_from": 5,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "completionist",
+   "curious"
+  ],
+  "tags": [
+   "side-strands",
+   "post-game",
+   "finished"
+  ],
+  "asks": [
+   "which side characters have the most left after the story",
+   "gta vi which side folks still have jobs after the end",
+   "gta 6 side stories",
+   "gta6 whos got the most leftover side stuff",
+   "longest side questlines",
+   "what side missions are left after the ending",
+   "most side content after credits",
+   "who still has missions after the credits"
+  ],
+  "entities": [],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Mission counts per strand; non-missable strands stay open after the story."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": null,
+    "note": "Mission counts per questline; no new questlines in the last chapter; most stay open."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-12",
+  "version": null,
+  "patched_by": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.pause-during-cutscene",
+  "text": "You can pause a cutscene instead of skipping it: press Options (PS5) or Menu (Xbox), and resume when you are ready.",
+  "detail": "Skipping is a separate hold of Cross or A, and a skipped scene cannot be watched again; both have their own notes.",
+  "action": null,
+  "kind": "tip",
+  "status": "reported",
+  "spoiler": 0,
+  "chapter_from": null,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual"
+  ],
+  "tags": [
+   "cutscenes",
+   "controls"
+  ],
+  "asks": [
+   "pause cutscene",
+   "what happens if i pause in a cut scene",
+   "stop cutscenes without skipping",
+   "will i miss the cutscene if i pause",
+   "pause during cinematic",
+   "need to get up mid cutscene",
+   "freeze cutscene",
+   "cutscene pause button"
+  ],
+  "entities": [
+   "system:cutscenes",
+   "control:pause"
+  ],
+  "sources": [
+   {
+    "url": "https://beebom.com/how-to-pause-gta-6/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The game can be paused during cutscenes and resumed later; time is frozen while paused."
+   },
+   {
+    "url": "https://www.theclick.gg/gta-6-how-to-skip-cutscenes/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Pausing a cinematic lets you resume it without skipping."
+   }
+  ],
+  "first_seen": "2026-11-19",
+  "last_checked": "2026-12-12",
   "version": null,
   "dispute": null,
   "impact": 1

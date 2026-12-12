@@ -21937,7 +21937,7 @@
   {
     "id": "community.mission-locked-while-wanted",
     "text": "Three players in two threads found a mission would not start while they were wanted: a lock on its marker, the contact absent in one case, and the mission open again once the police lost them.",
-    "detail": "Seen on Cal's Chapter 1 mission. One player reports a late-story office mission that could be started while wanted, if nobody saw them go in.",
+    "detail": "Seen on Cal's Chapter 1 mission. One player reports a late-story office mission that could be started while wanted, if nobody saw them go in.\nWith no stars showing, a red Heat area can remain where you were last seen; The Click calls that normal. No page read says Heat alone stops a mission starting. Its steps when a mission stays blocked: update, restart the game, retry the checkpoint. Updates on 23 November, 30 November and 8 December fixed wanted levels that would not clear or were applied wrongly (The Click).",
     "action": "Lose the police first, then go back to the marker.",
     "kind": "fact",
     "status": "anecdotal",
@@ -21966,7 +21966,10 @@
       "contact disappeared",
       "start mission with wanted level",
       "lock icon on the map",
-      "cal mission won't start"
+      "cal mission won't start",
+      "says i'm wanted but no stars",
+      "mission blocked phantom wanted",
+      "cant start mission no stars"
     ],
     "entities": [],
     "sources": [
@@ -21996,10 +21999,17 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-wanted-level-not-going-away/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Heat area after the stars; restart steps; wanted-level fixes on 23 Nov, 30 Nov and 8 Dec."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-12",
     "version": null,
     "dispute": null,
     "impact": 2
