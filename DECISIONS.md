@@ -2343,8 +2343,13 @@ Notes for missing topics carry more (one question of 240 had no note
 this time, against eight), and are nearly used up as a source of gain.
 A round of this kind is worth about two points on main. The targets
 are not reachable by more such rounds; the one untried route is the
-pretrained model, which is the owner's decision, and the engineer's
-estimate for it (70 to 76%) is also short of the targets.
+pretrained model, which is the owner's decision. The engineer's
+estimate for it is unchanged at 4 to 10 points on main over the shipped
+level (so 75 to 81% from today's 71.1%; the 70 to 76% of D-061 was the
+same gain on the level of that day), also short of the targets. Its
+reason: the wording misses that remain (28 of 69 main misses, 26 of
+them sharing some words and falling under the coverage floor) are
+paraphrases, which a model can match and word rows cannot.
 
 **Shown ahead: 86 pages of 956, by a stricter reading than before.**
 Half the readers had first read only the lines their own scripts
