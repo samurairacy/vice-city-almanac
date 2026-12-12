@@ -1414,6 +1414,7 @@
   // is built in idle slices as before. Postings, aliases, synonyms and
   // phrases are always made here from the documents. The file is local: no
   // request leaves the site, and a script tag works from file://.
+  var GROUP_LOOK = 6;
   var INDEX_FILE = 'js/kb-index.js', INDEX_FORMAT = 2, INDEX_SAMPLE = 64;
   var DOC_FIELDS = { kind: 1, key: 1, prior: 1, w: 1, bi: 1, nb: 1, names: 1, digits: 1, timing: 1, askOnly: 1, askSets: 1, kindStems: 1 };
   var PRE = { state: 'none', data: null, checked: false, why: 'not requested' };
@@ -2588,8 +2589,25 @@
       // members, the notes that rank them answer it and the list would only
       // push them down; when it is a note that only shares the words ("best
       // smg"), the list answers it.
-      var top = hits[0] && hits[0].kind === 'claim' ? claimByKey.get(hits[0].key) : null;
-      if (group.ranked && top && top.entities.some(function (k) { return group.keys.indexOf(k) >= 0; })) group = null;
+      // The best match is read past what only shares the group's words: an entry that is neither the group's own
+      // entry nor a member ("Sniper rifle ammo" for "best sniper rifle"), and the notes about such entries only,
+      // are skipped; the first other note decides, as hits[0] did (D-068). A member or the group's entry first: as before.
+      var top = null;
+      if (group.ranked) {
+        var bys = {};
+        for (var gt = 0; gt < Math.min(hits.length, GROUP_LOOK); gt++) {
+          var th = hits[gt];
+          if (th.kind === 'entity') { if (th === lead || group.keys.indexOf(th.key) >= 0) break; bys[th.key] = true; continue; }
+          if (th.kind !== 'claim') break;
+          var tc = claimByKey.get(th.key);
+          if (!tc) break;
+          var mem = tc.entities.some(function (k) { return group.keys.indexOf(k) >= 0; });
+          if (!mem && tc.entities.length && tc.entities.every(function (k) { return bys[k]; })) continue;
+          if (mem) top = tc;
+          break;
+        }
+      }
+      if (group.ranked && top) group = null;
       // "best fence": the group's own entry leads, and the notes that rank
       // its members follow it; the whole list would push them down.
       else if (group.ranked && lead) group = null;

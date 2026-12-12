@@ -98,7 +98,9 @@ ATTRS = {
 def codes():
     db = sqlite3.connect(":memory:")
     db.executescript((ROOT / "db" / "schema.sql").read_text(encoding="utf-8"))
-    get = lambda t: {r[0] for r in db.execute(f'SELECT code FROM "{t}"')}
+    # the lookups vocab.json adds (data kinds, D-067) count as known codes, as the build seeds them
+    extra = json.loads((DATA / "vocab.json").read_text(encoding="utf-8")).get("lookups") or {}
+    get = lambda t: {r[0] for r in db.execute(f'SELECT code FROM "{t}"')} | set(extra.get(t) or {})
     return {"status": get("claim_status"), "kind": get("claim_kind"), "audience": get("audience"),
             "recovery": get("miss_recovery"), "relation": get("relation_type"), "stance": get("stance"),
             "access": get("access_mode"), "source_kind": get("source_kind"),
@@ -384,7 +386,7 @@ class Patcher:
                     and self.check_value(wi, "spoiler", e.get("spoiler")) and self.check_value(wi, "chapter", e.get("chapter"))):
                 continue
             attrs = e.get("attrs") or {}
-            if not self.unknown(wi + ".attrs", attrs, ATTRS[m.group(1)] | {"missable"}):
+            if not self.unknown(wi + ".attrs", attrs, ATTRS.get(m.group(1), set()) | {"missable"}):
                 continue
             if attrs.get("valuables") is not None and not self.valuables_shape(wi, key, attrs["valuables"]):
                 continue
@@ -577,7 +579,7 @@ class Patcher:
             if not all(self.check_value(wi, f, v) for f, v in sets.items()):
                 continue
             attrs = ed.get("attrs") or {}
-            if not self.unknown(wi + ".attrs", attrs, ATTRS[e["type"]] | {"missable"}):
+            if not self.unknown(wi + ".attrs", attrs, ATTRS.get(e["type"], set()) | {"missable"}):
                 continue
             if attrs.get("valuables") is not None and not self.valuables_shape(wi, e["id"], attrs["valuables"]):
                 continue

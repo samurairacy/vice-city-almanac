@@ -1805,10 +1805,21 @@ def seed_vocab(db, vocab):
     for table, values in (vocab.get("lookups") or {}).items():
         existing = {r[0] for r in db.execute(f'SELECT code FROM "{table}"')}
         nxt = (db.execute(f'SELECT COALESCE(MAX(sort_order), 0) FROM "{table}"').fetchone()[0]) + 1
+        cols = {r[1] for r in db.execute(f'PRAGMA table_info("{table}")')} - {"code", "sort_order"}
         for code, label in values.items():
             if code in existing:
                 continue
-            db.execute(f'INSERT INTO "{table}" (code, label, sort_order) VALUES (?, ?, ?)', (code, label, nxt))
+            # a value is a label, or an object of that table's columns (a kind declared in data, D-067)
+            row = dict(label) if isinstance(label, dict) else {"label": label}
+            for k in sorted(set(row) - cols):
+                R.add("Unknown vocabulary", f"vocab.json lookups.{table}.{code}: `{k}` is not a column of {table}; ignored")
+                del row[k]
+            if not row.get("label"):
+                R.add("Unknown vocabulary", f"vocab.json lookups.{table}.{code}: no label; the code stands in")
+                row["label"] = code
+            names = ["code", "sort_order"] + sorted(row)
+            db.execute(f'INSERT INTO "{table}" ({", ".join(names)}) VALUES ({", ".join("?" * len(names))})',
+                       [code, nxt] + [row[k] for k in sorted(row)])
             nxt += 1
     for i, fa in enumerate(vocab.get("fact_attribute") or [], 1):
         db.execute("INSERT INTO fact_attribute (code, label, sort_order, note, entity_type, value_type, unit) "

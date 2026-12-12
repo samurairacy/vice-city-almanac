@@ -560,6 +560,77 @@ function grammarFixtures() {
   notes.push('grammar fixture: ' + checked + ' sentence(s): owners before a noun, chapter titles mid-sentence, "on Chapter N complete"');
 }
 
+/* ---------- a kind declared in data is held by default (D-067) ----------
+ *
+ * A kind js/profile.js does not know takes its redaction and stand-in from
+ * its entity_type row; with no row, or no redact value, its names are
+ * redacted. Built from data at run time: a held grade-2 entry named in an
+ * open note is given, in memory, a kind declared only by a row. On the
+ * note's card and page its name must not print, and the row's stand-in
+ * must. A row with redact 0 shows it; with no row it is held as "a thing".
+ */
+function dataKindFixture() {
+  const vis = VCA.vis, CODE = 'fixture-kind';
+  // The first position, of a few, with a held entry named in an open note.
+  const POS = [[3, 1, 2], [3, 0, 2], [1, 1, 2], [1, 0, 1], [1, 0, 2]];
+  let at = POS[0];
+  const place = () => { profile.reset(); profile.placeAt({ chapter: at[0] }); profile.set({ ceiling: at[1] }); };
+  const plainTypes = { weapon: 1, vehicle: 1, item: 1, gear: 1, location: 1, character: 1, faction: 1, activity: 1, collectible: 1 };
+  const name = (e) => String(e.name || '');
+  // The name as a word, not inside a longer word.
+  const wordIn = (t, w) => new RegExp('(^|[^a-z0-9])' + w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])').test(String(t).toLowerCase());
+  const counts = {};
+  store.entities().forEach((e) => { const k = name(e).toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
+  const list = store.lookup('entity_type');
+  const row = { code: CODE, label: 'Fixture kind', sort_order: 9999, note: null, subtype_table: null, plural: 'Gizmos', about: null, grp: null, standin: 'gizmo', redact: null };
+  const pageOf = (c) => expectText(expectPages(c.key, ['page']).page);
+  // A candidate counts only if its name shows on the note when its kind is
+  // declared with redact 0: the note prints it once the kind is plain (not
+  // held whole, not inside another word). That trial does not need item A.
+  let trials = 0;
+  const shows = (e, c) => {
+    const t0 = e.type;
+    trials++;
+    try { row.redact = 0; list.push(row); list.byCode.set(CODE, row); e.type = CODE; place(); return wordIn(pageOf(c), name(e)); }
+    finally { e.type = t0; list.byCode.delete(CODE); const i = list.indexOf(row); if (i >= 0) list.splice(i, 1); row.redact = null; place(); }
+  };
+  let pick = null;
+  for (const pos of POS) {
+    at = pos; place();
+    const ents = store.entities().filter((e) => !e.isStub && plainTypes[e.type] && (e.spoiler || 0) === pos[2] && name(e).length >= 5 &&
+      counts[name(e).toLowerCase()] === 1 && !vis.entity(e).open).sort((a, b) => (a.key < b.key ? -1 : 1));
+    for (const e of ents) {
+      if (trials >= 60) break;
+      const c = store.claims().filter((c) => c.text && wordIn(c.text, name(e)) && vis.claim(c).open).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+      if (c && shows(e, c)) { pick = { e, c }; break; }
+    }
+    if (pick || trials >= 60) break;
+  }
+  if (!pick) { fail('data-kind fixture: no held entry is named, and printable, in an open note at ' + POS.length + ' positions (Chapter 3 or 1, ceiling 0 or 1; ' + trials + ' tried)'); return; }
+  at = POS.find((x) => x === at); place();
+  const was = pick.e.type, n = name(pick.e).toLowerCase();
+  const seen = () => { const p = expectPages(pick.c.key, ['card', 'page']); return [expectText(p.card), expectText(p.page)]; };
+  let checked = 0;
+  try {
+    list.push(row); list.byCode.set(CODE, row); pick.e.type = CODE; place();
+    seen().forEach((t, i) => {
+      checked++;
+      const where = i ? 'page' : 'card';
+      if (wordIn(t, n)) fail('data-kind fixture: a held entry of a kind declared only in data prints its name on the note ' + where + ' (' + pick.c.key + ')');
+      else if (t.indexOf('gizmo') < 0) fail('data-kind fixture: the row\'s stand-in is not used on the note ' + where + ' (' + pick.c.key + ')');
+    });
+    row.redact = 0; place();
+    checked++;
+    if (!wordIn(seen()[1], n)) fail('data-kind fixture: a row with redact 0 does not show the name (' + pick.c.key + ')');
+    row.redact = null; list.byCode.delete(CODE); place();
+    checked++;
+    if (wordIn(seen()[1], n)) fail('data-kind fixture: a kind with no row at all prints a held name (' + pick.c.key + ')');
+  } finally {
+    pick.e.type = was; list.byCode.delete(CODE); const i = list.indexOf(row); if (i >= 0) list.splice(i, 1); place();
+  }
+  notes.push('data-kind fixture: ' + checked + ' check(s) on one held grade-' + at[2] + ' entry named in an open note at Chapter ' + at[0] + ', ceiling ' + at[1] + ', under a kind declared only in data');
+}
+
 /* ---------- note keys that print a later chapter (round nineteen, item 2) ----------
  *
  * A note's key is its address. A note a Chapter 1 reader sees at ceiling 0
@@ -1046,6 +1117,7 @@ expectAbsent();
 chapterGrammar();
 proseFixtures();
 grammarFixtures();
+dataKindFixture();
 keyChapters();
 sourceTitles();
 
@@ -1222,6 +1294,36 @@ pageFaults.forEach((wheres, id) => {
   profile.reset();
 })();
 
+/* ---------- kinds declared in data (D-067) ----------
+ * A kind the schema does not list is declared in data/vocab.json
+ * (lookups.entity_type) with its plural, its group and whether its held
+ * names are redacted. One declared in part would ship with a bare label, sit
+ * under "Other", or be redacted by default where its author meant otherwise:
+ * every one of the three is required. The kind's index page then carries its
+ * plural and its group, and the Browse page has a card for it. */
+(function dataKinds() {
+  const sql = fs.readFileSync(path.join(ROOT, 'db', 'schema.sql'), 'utf8');
+  const block = (sql.match(/INSERT INTO entity_type[^;]*;/) || [''])[0];
+  const builtIn = new Set((block.match(/\(\s*'([a-z0-9-]+)'/g) || []).map((m) => m.replace(/\(\s*'|'/g, '')));
+  if (!builtIn.size) { fail('data kinds: the schema\'s entity_type rows could not be read'); return; }
+  const rows = store.lookup('entity_type').filter((t) => !builtIn.has(t.code));
+  if (!rows.length) { notes.push('data kinds: none declared'); return; }
+  profile.reset(); profile.placeAt({ stage: 'finished' });
+  const index = routes.find((r) => r.pattern === '/browse/:type'), browse = routes.find((r) => r.pattern === '/browse');
+  const browseHtml = String(browse.handler({}, {}).html || '');
+  rows.forEach((t) => {
+    const miss = ['plural', 'grp', 'redact'].filter((c) => t[c] === null || t[c] === undefined || t[c] === '');
+    if (miss.length) { fail('data kinds: ' + t.code + ' is declared without ' + miss.join(', ') + ' (data/vocab.json lookups.entity_type)'); return; }
+    if (!store.entities(t.code).length) return;
+    const html = String(index.handler({ type: t.code }, {}).html || '');
+    if (html.indexOf(VCA.ui.esc(t.plural)) < 0) fail('data kinds: /browse/' + t.code + ' does not carry its plural, ' + JSON.stringify(t.plural));
+    if (html.indexOf(VCA.ui.esc(t.grp)) < 0) fail('data kinds: /browse/' + t.code + ' does not sit in its group, ' + JSON.stringify(t.grp) + ' (a group the Browse page has?)');
+    if (browseHtml.indexOf('href="' + VCA.href('type', t.code) + '"') < 0) fail('data kinds: the Browse page has no card for ' + t.code);
+  });
+  notes.push('data kinds: ' + rows.map((t) => t.code).join(', ') + ' declared in data');
+  profile.reset();
+})();
+
 /* ---------- one-word names in addresses (round thirteen) ----------
  * A person's or a gang's one-word name ("Yago", "Randy") counts in a key or a
  * URL. A source whose address spells one held from the reader shows its
@@ -1266,6 +1368,58 @@ wording.forEach((examples, id) => {
   const [kind, state] = id.split('|');
   fail('redaction wording [' + state + ']: ' + kind + ': ' + examples.map((e) => '"' + e.slice(0, 160) + '"').join('; '));
 });
+
+/* ---------- search order (D-068) ----------
+ * Questions whose first results the search must keep as the data grows:
+ * tools/search-order.json. Each case names the reader position, the
+ * question, and either the keys one of which must be in the first `top`
+ * visible results, or `first: "claim"` with `noList: true` (the first
+ * result is a note and no group list is put above it: "best sniper rifle"
+ * answered by the note that ranks them, not by eighteen entries). A case
+ * may say `when`: keys that must all be in the export for it to apply (the
+ * entries that once broke it); without them it is noted and skipped. An
+ * expected key missing from the export is a failure, so a rename is caught.
+ * The order checked is the reader's: the re-ranker (js/kb-rank.js, D-051)
+ * is loaded and adopted first, as tools/ask.js does; the rest of this file
+ * searches without it. */
+(function searchOrder() {
+  const file = path.join(ROOT, 'tools', 'search-order.json');
+  if (!fs.existsSync(file)) return;
+  const rankFile = path.join(ROOT, 'js', 'kb-rank.js');
+  if (typeof store.adoptRank === 'function' && !(store.rankInfo && store.rankInfo().ready)) {
+    if (!fs.existsSync(rankFile)) { fail('search order: js/kb-rank.js is missing, so the order checked would not be the reader\'s'); return; }
+    vm.runInContext(fs.readFileSync(rankFile, 'utf8'), ctx, { filename: 'js/kb-rank.js' });
+    if (!store.adoptRank()) { fail('search order: the re-ranker was not adopted (' + store.rankInfo().why + ')'); return; }
+  }
+  const has = (k) => !!(store.claim(k) || store.entity(k));
+  const at = { first: () => profile.placeAt({ stage: 'before' }), finished: () => profile.placeAt({ stage: 'finished' }) };
+  let ran = 0;
+  JSON.parse(fs.readFileSync(file, 'utf8')).cases.forEach((c) => {
+    const tag = 'search order [' + c.position + ']: "' + c.q + '"';
+    if (c.when && !c.when.every(has)) { notes.push(tag + ': skipped, ' + c.when.filter((k) => !has(k)).join(', ') + ' not in the export'); return; }
+    const gone = (c.expect || []).filter((k) => !has(k));
+    if (gone.length) { fail(tag + ': expected key(s) not in the export: ' + gone.join(', ')); return; }
+    profile.reset();
+    if (/^ch\d+$/.test(c.position)) profile.placeAt({ chapter: +c.position.slice(2) }); else (at[c.position] || at.finished)();
+    const r = store.query(c.q, { chapter: profile.chapterNow ? profile.chapterNow() : null });
+    const shown = r.hits.filter((h) => {
+      if (h.kind === 'claim') { const v = vis.claim(store.claim(h.key)); return v.open; }
+      if (h.kind === 'entity') return vis.entity(store.entity(h.key)).open;
+      return true;
+    });
+    ran++;
+    if (c.first) {
+      if (!shown.length || shown[0].kind !== c.first) fail(tag + ': the first result should be a ' + c.first + ', is ' + (shown[0] ? shown[0].kind + ' ' + shown[0].key : 'nothing'));
+      if (c.noList && r.group) fail(tag + ': a list of ' + r.group.keys.length + ' (' + r.group.label + ') is put above the notes that answer it');
+    }
+    if (c.expect) {
+      const n = c.top || 3, i = shown.slice(0, n).findIndex((h) => c.expect.indexOf(h.key) >= 0);
+      if (i < 0) { const j = shown.findIndex((h) => c.expect.indexOf(h.key) >= 0); fail(tag + ': none of ' + c.expect.join(', ') + ' in the first ' + n + ' (at ' + (j < 0 ? 'none' : j + 1) + ')'); }
+    }
+  });
+  profile.reset();
+  notes.push('search order: ' + ran + ' case(s) checked');
+})();
 
 const expected = ['/', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',
   '/e/:type/:slug', '/c/:key', '/topic/:domain', '/guides/:key?', '/track/:list?', '/pulse/:shelf?', '/disputes/:key?',

@@ -402,7 +402,7 @@
 
   // Which link names a thing whose name is all it gives away?
   function isNavigation(e) {
-    if (!REDACT_TYPES[e.type] || e.type === 'chapter') return false;
+    if (!redactsType(e.type) || e.type === 'chapter') return false;
     if ((e.spoiler || 0) > 1) return false;
     if (e.type === 'mission' && (!e.sub.kind || e.sub.kind === 'main' || e.sub.kind === 'intro')) return false;
     return true;
@@ -673,7 +673,7 @@
       si.pre = 'hidden'; si.noun = 'trophy'; si.nouns = 'trophies'; si.post = '';
       si.heads = 'trophy';
     } else {
-      var k = KIND[e.type] || ['thing', 'things', null, null, 'thing'];
+      var k = kindOf(e.type);
       si.noun = k[0]; si.nouns = k[1]; si.pre = ''; si.heads = k[4];
       if (k[2]) { si.post = k[2]; si.possForm = k[3]; }
       // A chapter behind the reader is named too: the thing is held for its
@@ -743,6 +743,34 @@
     mission: 1, chapter: 1, character: 1, faction: 1, location: 1, region: 1, trophy: 1,
     collectible: 1, weapon: 1, vehicle: 1, activity: 1, media: 1, item: 1, gear: 1
   };
+  // The kinds whose names are ordinary words ("Cheats", "Switching"), as
+  // they stood when kinds could be declared in data (D-067). Their rows
+  // carry no redact value, and they keep today's behaviour.
+  var PLAIN_TYPES = {
+    app: 1, system: 1, stat: 1, setting: 1, control: 1, 'collectible-set': 1, cheat: 1, patch: 1, term: 1, resource: 1
+  };
+  // A kind declared in data (D-067): its entity_type row says whether its
+  // names are redacted, and gives its stand-in. A kind this file does not
+  // know is held unless its row says redact = 0: an unset value, or no row
+  // at all, redacts (when unsure, redact).
+  function typeRow(t) {
+    var l = store.lookup ? store.lookup('entity_type') : null;
+    return (l && l.byCode && l.byCode.get(String(t))) || null;
+  }
+  function redactsType(t) {
+    if (REDACT_TYPES[t]) return true;
+    if (PLAIN_TYPES[t]) return false;
+    var r = typeRow(t);
+    return !(r && r.redact != null && Number(r.redact) === 0);
+  }
+  function kindOf(t) {
+    if (KIND[t]) return KIND[t];
+    var r = typeRow(t);
+    var one = r && r.standin ? String(r.standin).trim().toLowerCase() : '';
+    if (!one) return ['thing', 'things', null, null, 'thing'];
+    var many = r.plural ? String(r.plural).trim().toLowerCase() : one + 's';
+    return [one, many, null, null, reEsc(one)];
+  }
   var WEAPON_KIND = /^\s+((?:(?:bolt-action|scoped|suppressed|compact|pump|pump-action|sawn-off|small-game|full-auto|semi-auto|hunting|sniper|assault|heavy|combat|sporting|stubby|light|\.\d+)\s+){0,2}(?:machine pistol|machine gun|sniper rifle|shotgun|rifle|revolver|pistol|SMG|carbine|LMG|launcher))\b/i;
   var HELD_LINE ='(One sentence held back: it names more than one thing still ahead of you.)';
   var MODIFIERS = '(?:Chapter\\s+\\d+|side|story|main|optional|stranger|final|first|last|next|later|hidden|unique|early|late|free|missable)';
@@ -844,7 +872,7 @@
       var isOpen = visEntity(e).open;
       // Concept names ("Cheats", "Switching") are ordinary words; only the
       // names of people, places, story beats and things are redacted in prose.
-      if (!REDACT_TYPES[e.type]) { if (isOpen) namesOf(e).forEach(function (n) { if (n && nameLongEnough(n)) { openNames[n.toLowerCase()] = n; openEnt[n.toLowerCase()] = e; } }); return; }
+      if (!redactsType(e.type)) { if (isOpen) namesOf(e).forEach(function (n) { if (n && nameLongEnough(n)) { openNames[n.toLowerCase()] = n; openEnt[n.toLowerCase()] = e; } }); return; }
       namesOf(e).forEach(function (n, i) {
         n = (n || '').trim();
         if (!nameLongEnough(n)) return;

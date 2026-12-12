@@ -1,0 +1,43 @@
+{
+  "about": "Search-order cases for tools/smoke.js (D-068), group-word step: the cases the group fix makes pass and the guard. The template cases join with the template repair.",
+  "cases": [
+    {
+      "position": "ch3",
+      "q": "how many cars can i own",
+      "expect": [
+        "vehicles-travel.max-vehicles-18",
+        "vehicles-travel.max-vehicles-26",
+        "community.max-vehicles-27-estimate"
+      ],
+      "why": "the base vehicles must not bury the garage limit"
+    },
+    {
+      "position": "finished",
+      "q": "best sniper rifle",
+      "first": "claim",
+      "noList": true,
+      "when": [
+        "item:sniper-rifle-ammo"
+      ],
+      "why": "an ammo entry at the top once let the 18-entry list sit above the ranking note"
+    },
+    {
+      "position": "finished",
+      "q": "best pistol",
+      "first": "claim",
+      "noList": true,
+      "when": [
+        "item:pistol-ammo"
+      ]
+    },
+    {
+      "position": "finished",
+      "q": "best shotgun",
+      "first": "claim",
+      "noList": true,
+      "when": [
+        "item:shotgun-ammo"
+      ]
+    }
+  ]
+}

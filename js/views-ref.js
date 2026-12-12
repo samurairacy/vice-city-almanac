@@ -244,8 +244,9 @@
   function typeInfo(code) {
     var t = TYPES[code];
     if (t) return { title: t[0], one: t[1], many: t[2], about: t[3] };
-    var l = label('entity_type', code);
-    return { title: l, one: l.toLowerCase(), many: l.toLowerCase(), about: '' };
+    // A kind declared in data (D-067) describes itself in its entity_type row.
+    var r = store().lookup('entity_type').byCode.get(code) || {}, l = label('entity_type', code);
+    return { title: r.plural || l, one: l.toLowerCase(), many: String(r.plural || l).toLowerCase(), about: r.about || '' };
   }
 
   var GROUPS = [
@@ -259,7 +260,8 @@
 
   function groupOf(code) {
     for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][1].indexOf(code) >= 0) return GROUPS[i][0];
-    return 'Other';
+    var r = store().lookup('entity_type').byCode.get(code);
+    return r && r.grp && GROUPS.some(function (g) { return g[0] === r.grp; }) ? r.grp : 'Other';
   }
 
   var DOMAINS = {
@@ -561,7 +563,10 @@
 
     var types = s.types(), byCode = {}, used = {};
     types.forEach(function (t) { byCode[t.code] = t; });
-    var groups = GROUPS.concat([['Other', types.map(function (t) { return t.code; }).filter(function (c) { return groupOf(c) === 'Other'; })]]);
+    var codes = types.map(function (t) { return t.code; });
+    var groups = GROUPS.map(function (g) {
+      return [g[0], g[1].concat(codes.filter(function (c) { return g[1].indexOf(c) < 0 && groupOf(c) === g[0]; }))];
+    }).concat([['Other', codes.filter(function (c) { return groupOf(c) === 'Other'; })]]);
     var typeHtml = groups.map(function (g) {
       var cards = g[1].filter(function (c) { return byCode[c] && !used[c]; }).map(function (c) { used[c] = true; return typeCard(byCode[c]); });
       if (!cards.length) return '';
