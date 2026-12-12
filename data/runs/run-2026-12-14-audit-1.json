@@ -1,0 +1,44 @@
+{
+ "run": {
+  "key": "run-2026-12-14-audit-1",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5 (medium), overseen by Fable 5.2",
+  "domains": [
+   "arsenal",
+   "completion",
+   "economy",
+   "meta-tech",
+   "progression",
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Audit 1 (D-065): the coverage audit's data faults. Three vehicles renamed or remodelled (Pink Gin Tulip, Typhoon Squalo, the Penumbra tribute); aliases that were names of separate base models taken off seven cars; the duffel bag merged into the stash bag, and golf putting into mini golf; a trophy name's ellipsis; the 8 December update entered, its number left open. No page was read; no status changed."
+ },
+ "checks": [
+  {
+   "claim": "meta-tech.invisible-wall-steps",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Audit 1: link to the new 8 December update entry. No page was read; status unchanged."
+  },
+  {
+   "claim": "meta-tech.wall-clip-with-phone",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Audit 1: link to the new 8 December update entry. No page was read; status unchanged."
+  },
+  {
+   "claim": "story-structure.ch4-m17-reward",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Audit 1: link to the new 8 December update entry. No page was read; status unchanged."
+  }
+ ],
+ "retrievals": []
+}
