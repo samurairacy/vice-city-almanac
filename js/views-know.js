@@ -1066,7 +1066,7 @@
     // kind (as a held title does on the card), not as a half-redacted string,
     // and stays so after a peek: the peeked card below shows the full title.
     var name = sourceName(src);
-    if (vis().redact(name) !== name) {
+    if (vis().redact(name) !== name || vis().source(src).redacted) {
       var kind = label('source_kind', src.kind), pub = src.publisher || '';
       name = pub && kind ? pub + ' · ' + kind : (pub || kind || 'Source');
     }

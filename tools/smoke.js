@@ -560,6 +560,26 @@ function grammarFixtures() {
   notes.push('grammar fixture: ' + checked + ' sentence(s): owners before a noun, chapter titles mid-sentence, "on Chapter N complete"');
 }
 
+/* ---------- note keys that print a later chapter (round nineteen, item 2) ----------
+ *
+ * A note's key is its address. A note a Chapter 1 reader sees at ceiling 0
+ * must not carry "chN" or "chapter-N" (N of 2 or more) in its key: rename it
+ * with a redirect (tools/rename_keys.py --redirect).
+ */
+const KEY_CHAPTER = /(?:^|[.-])(?:ch|chapters?-?)([2-5])(?=[-.]|$)/;
+function keyChapters() {
+  profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0 });
+  let seen = 0;
+  store.claims().forEach((c) => {
+    if (!VCA.vis.claim(c).open) return;
+    seen++;
+    const m = KEY_CHAPTER.exec(c.key);
+    if (m) fail('note keys: ' + c.key + ' is seen by a Chapter 1 reader at ceiling 0, and its key prints Chapter ' + m[1]);
+  });
+  if (!KEY_CHAPTER.test('story-structure.ch3-sample') || KEY_CHAPTER.test('story-structure.ch1-sample') || KEY_CHAPTER.test('economy.church-sample')) fail('note keys: the key pattern does not read keys as it should');
+  notes.push('note keys: ' + seen + ' note(s) seen at Chapter 1, ceiling 0, checked for a later chapter in the key');
+}
+
 /* ---------- source titles (round seventeen, grades-19) ----------
  *
  * A source's title is the publisher's wording. If redaction would change it,
@@ -575,6 +595,9 @@ const TITLE_FIXTURES = [
   { source: 'beebom-gta-6-chapter-3-missables-items', pos: { chapter: 1, ceiling: 1 }, link: false },
   { source: 'beebom-gta-6-chapter-3-missables-items', pos: { chapter: 1, ceiling: 0 }, link: false },
   { source: 'alcasthq-gta-6-register-cars', pos: { chapter: 1, ceiling: 0 }, link: true },
+  // Round nineteen: the address prints a later chapter, the title does not.
+  { source: 'ibtimes-gta-6-patch-chapter-3-softlock-red-barn', pos: { chapter: 1, ceiling: 0 }, link: false },
+  { source: 'player-gta-6-adds-optional-gta-story-mode', pos: { chapter: 1, ceiling: 1 }, link: false },
 ];
 const PEEK_FIXTURES = [
   { source: 'beebom-gta-6-chapter-3-missables-items', pos: { chapter: 1, ceiling: 0 } },
@@ -991,6 +1014,7 @@ expectAbsent();
 chapterGrammar();
 proseFixtures();
 grammarFixtures();
+keyChapters();
 sourceTitles();
 
 if (!KEPT || !KEPT.tested) fail('kept fixture: the fixture title was never held, so the kept-name rule was not tested');

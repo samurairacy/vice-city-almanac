@@ -1428,16 +1428,26 @@
   // chapter's number ("chapter-4-missables") counts, and so does any word
   // redaction took out of the title ("bank-robbery").
   var ADDRESS_STOP = /^(?:the|and|for|with|from|how|what|gta|vi|guide|best|all|every|your|you|get|to|in|of|on|a|an)$/;
-  function addressShows(s, shown) {
-    var words = (String(s.url || '') + ' ' + String(s.key || '')).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-    var bound = chapterBound();
-    for (var i = 0; i + 1 < words.length; i++) {
+  function addressWords(s) { return (String(s.url || '') + ' ' + String(s.key || '')).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean); }
+  // Does the address print a chapter number past the chapter-number rule's
+  // bound (ceilings 0 and 1)? Round nineteen: this holds the link whether or
+  // not the title says the chapter ("patch-chapter-3-softlock-…" under a
+  // title that does not).
+  function addressChapter(s) {
+    var words = addressWords(s), bound = chapterBound();
+    if (bound >= 99) return false;
+    for (var i = 0; i < words.length; i++) {
       // "chapter-4", and "chapter_24" for "Chapter 2-4" with its dash dropped
-      if (/^chapters?$/.test(words[i]) && /^[1-5]{1,2}$/.test(words[i + 1]) &&
+      if (/^chapters?$/.test(words[i]) && /^[1-5]{1,2}$/.test(words[i + 1] || '') &&
         words[i + 1].split('').some(function (d) { return +d > bound; })) return true;
-      var glued = words[i].match(/^chapters?([1-5])$/);
+      var glued = words[i].match(/^(?:chapters?|ch)([1-5])$/);
       if (glued && +glued[1] > bound) return true;
     }
+    return false;
+  }
+  function addressShows(s, shown) {
+    var words = addressWords(s);
+    if (addressChapter(s)) return true;
     var kept = shown.toLowerCase().split(/[^a-z0-9]+/);
     var gone = s.title.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) {
       return w.length > 2 && !ADDRESS_STOP.test(w) && !/^chapters?$|^\d+$/.test(w) && kept.indexOf(w) < 0;
@@ -1464,8 +1474,11 @@
     var redacted = false, linkHeld = false;
     if (s.title) {
       var shown = redact(s.title);
-      redacted = shown !== s.title;
-      linkHeld = redacted && addressShows(s, shown);
+      // An address with a later chapter's number holds the link, and the
+      // title with it: one veil and one reason, as when the title says it.
+      var laterCh = addressChapter(s);
+      redacted = shown !== s.title || laterCh;
+      linkHeld = laterCh || (redacted && addressShows(s, shown));
     }
     for (var i = 0; i < s.claims.length; i++) {
       var c = store.claim(s.claims[i].claim);
