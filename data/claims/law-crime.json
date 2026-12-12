@@ -21353,7 +21353,7 @@
   {
     "id": "law-crime.stick-up-take-bands",
     "text": "Stick-up map cards show takes from $50 to $500 up to $1,000 to $3,000; most convenience-store cards that show a figure read $500 to $2,000, and PowerPyx puts liquor stores at $100 to $3,000 depending on the store.",
-    "detail": "NiaDB saw a figure on 11 of its 35 convenience stores, 8 of them $500 to $2,000; the others showed none.",
+    "detail": "NiaDB saw a figure on 11 of its 35 convenience stores, 8 of them $500 to $2,000; the others showed none.\nNo guide read says the take is bigger at night or with more customers in. Customers can step in (GAMES.GG, Gfinity), and robbing a store again before it restocks can cut the take (Gfinity). KeenGamer says police come more slowly at night (its own note).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -21380,7 +21380,11 @@
       "liquor store pays more",
       "stick up rewards",
       "corner shop robbery",
-      "robbery cash range"
+      "robbery cash range",
+      "rob at night for more money",
+      "more customers bigger payout",
+      "what makes stickups pay more",
+      "register stickup pay"
     ],
     "entities": [
       "activity:store-robbery"
@@ -21403,10 +21407,24 @@
         "stance": "supports",
         "access": "read",
         "note": "14 liquor stores, robbable for $100 to $3,000 depending on the store."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Register cash varies by store; customers can intervene; nothing on time of day."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-robbery-guide-how-to-rob-stores-banks-and-npcs",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Robbing before a restock may cut the take; NPCs may resist; nothing on time of day."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-13",
     "version": null,
     "dispute": null,
     "impact": 1

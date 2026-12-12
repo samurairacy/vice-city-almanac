@@ -8102,7 +8102,7 @@
   {
     "id": "settings-controls.hud-bars-top-left",
     "text": "The health (heart), stamina (lightning) and Focus (eye) bars sit at the top left and show only when a value changes or the weapon wheel is open.",
-    "detail": "Underwater with a scuba tank an oxygen meter joins them.\nWanted stars, cash and the BuckMe balance show at the top right.\nNo guide read describes a separate armour bar.",
+    "detail": "Underwater with a scuba tank an oxygen meter joins them.\nWanted stars, cash and the BuckMe balance show at the top right.\nEquipped armour shows as a blue bar above the health bar (Beebom's armour guide).",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -8145,10 +8145,17 @@
         "stance": "supports",
         "access": "read",
         "note": "The three bars top left, shown when they change or with the weapon wheel open; Wanted stars, cash and BuckMe at the top right."
+      },
+      {
+        "url": "https://beebom.com/gta-6-body-armor/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Blue armour bar above the health bar."
       }
     ],
     "first_seen": "2026-12-07",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-13",
     "version": null,
     "related": [
       {
@@ -9179,6 +9186,62 @@
     "last_checked": "2026-12-13",
     "version": null,
     "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.minimap-rotation-undocumented",
+    "text": "No guide read lists a setting to keep the minimap north-up or stop it turning. Settings > UI > Navigation has Minimap (Off, Dynamic, On), Minimap Size, the Compass and GPS options.",
+    "detail": "Beebom (updated 20 November) and AllThingsHow (updated 23 November) list the Navigation rows; neither mentions rotation. Turning the Compass on adds a strip at the top centre with N, E, S and W, which helps with bearings. Silence is not a no: a setting neither guide names may exist.",
+    "action": null,
+    "kind": "open-question",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "minimap",
+      "settings"
+    ],
+    "asks": [
+      "minimap north up",
+      "lock minimap rotation",
+      "stop the minimap spinning",
+      "gta 6 minimap rotation option",
+      "fixed minimap orientation",
+      "minimap turns with the camera",
+      "keep north at the top of the radar",
+      "radar rotation setting",
+      "i get lost easily which map setting",
+      "compass to find north"
+    ],
+    "entities": [
+      "setting:minimap-and-compass",
+      "control:map"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-minimap-and-compass-navigation-experience-guide/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Every Navigation option listed; none for rotation."
+      },
+      {
+        "url": "https://allthings.how/gta-6-hud-settings-minimap-street-names/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Navigation rows listed (Minimap, Minimap Size, Compass, GPS Route, turn indicators, markers); none for rotation."
+      }
+    ],
+    "first_seen": "2026-12-13",
+    "last_checked": "2026-12-13",
+    "version": null,
     "dispute": null,
     "impact": 1
   }

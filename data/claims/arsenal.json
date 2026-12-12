@@ -4972,7 +4972,7 @@
   {
     "id": "arsenal.stock-unlocks-by-buying",
     "text": "Gun store stock and attachments open up as you buy more; locked items say what you need, such as buying four more guns.",
-    "detail": null,
+    "detail": "No guide read ties new stock to a chapter. KeenGamer and GameLeap give locks by purchases and by store size (Expanded stores carry the most); Gfinity says some heavy weapons open later in the story without saying when. Story and hunting unlocks are in the note on why a gun will not sell.",
     "kind": "mechanic",
     "status": "anecdotal",
     "spoiler": 0,
@@ -5000,7 +5000,9 @@
       "unlock weapon upgrades",
       "more stock at ammunation",
       "requirements for new guns",
-      "locked gun says buy more"
+      "locked gun says buy more",
+      "new guns next chapter",
+      "ammu-nation stock unlock"
     ],
     "entities": [],
     "sources": [
@@ -5028,10 +5030,31 @@
         "access": "relay",
         "basis": "testimony",
         "note": "Some guns are locked by story progress and others by buying more guns; no counts given."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Guns locked until more inventory is unlocked or more guns bought; no chapter tied to stock."
+      },
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-weapons-guide-unique-variants-ammu-nation-best-picks",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Expanded stores carry the full range; no chapter tied to stock."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-how-to-get-heavy-weapons-early-rocket-launcher-snipers-lmg",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Heavy stock opens later in the game; no chapter given."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-13",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -7291,7 +7314,7 @@
   {
     "id": "arsenal.cover-controls",
     "text": "Press R1/RB to take or leave cover, X/A to round a corner while staying in cover, and R2/RT to pop out and shoot.",
-    "detail": null,
+    "detail": "No guide read compares cover with GTA V's or Red Dead Redemption 2's. AllThingsHow's list of changes from GTA V, written from pre-release footage, has no section on cover; it says bullets go through walls, so judge your cover. Settings has a Cover Selection option (its own entry).",
     "kind": "mechanic",
     "status": "anecdotal",
     "spoiler": 0,
@@ -7316,7 +7339,11 @@
       "duck behind car shootout",
       "take cover ps5 button",
       "cover controls xbox",
-      "aim from behind cover"
+      "aim from behind cover",
+      "sticky cover like gta 5",
+      "cover compared to rdr2",
+      "cover snap feels different",
+      "cover button behaviour compared to v"
     ],
     "entities": [
       "control:take-cover"
@@ -7333,10 +7360,17 @@
         "stance": "supports",
         "access": "read",
         "note": "R1/RB is cover."
+      },
+      {
+        "url": "https://allthings.how/every-gta-6-mechanic-that-works-differently-from-gta-5/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Pre-release comparison with GTA V; no section on cover."
       }
     ],
     "first_seen": "2026-11-15",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-13",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -26458,6 +26492,113 @@
     ],
     "first_seen": "2026-11-19",
     "last_checked": "2026-12-12",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.armor-absorbs-then-breaks",
+    "text": "Equipped body armour takes gunshot and explosion damage before your health and shows as a blue bar above the health bar. Once used up it is gone: healing items do not refill it, so equip a fresh piece.",
+    "detail": "Unlike GTA V's light-to-super-heavy vests there is one type (its own note). No guide gives how much damage a vest absorbs. A fresh piece comes from a gun store, a spare in the item wheel, or a police car's trunk (Beebom).",
+    "action": null,
+    "kind": "mechanic",
+    "status": "reported",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "armour"
+    ],
+    "asks": [
+      "how does armour work now",
+      "armor bar like gta 5",
+      "does armour stop explosions",
+      "blue bar above health",
+      "can armour be refilled",
+      "does zombix restore armor",
+      "armour broke what now",
+      "how much damage does a vest block",
+      "vest mechanics changed",
+      "body armour plates"
+    ],
+    "entities": [
+      "gear:body-armor"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-body-armor/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Blue bar above health; depleted armour cannot be restored; Zombix, Adrenaline and snacks do not refill it."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/how-to-get-and-equip-body-armor-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Shields health from gunshots and explosions, reducing and sometimes stopping the damage."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-13",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "arsenal.buy-guns-now-or-wait",
+    "text": "No guide read says a better gun is about to be handed to you. GameLeap says only a few weapons come from story missions; GAMES.GG advises buying when a job shows a gap and keeping cash for story costs.",
+    "detail": "Bought guns are kept: retrieve them from a weapon locker or your car (GameLeap). Free guns to find in the world, and those from optional strands, have their own notes.",
+    "action": null,
+    "kind": "tip",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "weapons",
+      "spending"
+    ],
+    "asks": [
+      "upgrade weapons now or wait",
+      "worth upgrading weapons early",
+      "do you get free guns in story",
+      "should i spend on gun mods yet",
+      "save money for better guns",
+      "will the game give me a better rifle",
+      "buy guns early or later",
+      "when to spend on weapons"
+    ],
+    "entities": [
+      "term:owned-weapon"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-weapons-guide-unique-variants-ammu-nation-best-picks",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "A few weapons are handed over by story missions, unnamed; nothing bought is lost."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-what-to-buy-best-ways-to-spend-your-money/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Buy gear that fixes a problem you have hit; keep a reserve for story objectives that cost thousands."
+      }
+    ],
+    "first_seen": "2026-11-21",
+    "last_checked": "2026-12-13",
     "version": null,
     "dispute": null,
     "impact": 1

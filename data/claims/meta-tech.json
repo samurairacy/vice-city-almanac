@@ -3260,7 +3260,9 @@
       "do i need to restart my save",
       "missing story mission bug",
       "install update before restarting",
-      "headline fixes title update"
+      "headline fixes title update",
+      "setup bugged",
+      "prep never completes"
     ],
     "entities": [
       "patch:title-update-930-087-001",
@@ -3293,7 +3295,7 @@
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-13",
     "version": "01.002.002",
     "patched_by": [
       {
@@ -5913,7 +5915,7 @@
   {
     "id": "meta-tech.tu-930-player-state-fixes",
     "text": "Title Update 930.087.001 fixed being warped across the map, stuck permanently sweaty, losing control, sinking or floating, turning invisible, or being unable to take out the phone.",
-    "detail": "The same update fixed various collision and map-boundary problems and the partner turning invisible.",
+    "detail": "The same update fixed various collision and map-boundary problems and the partner turning invisible.\nNo page read reports a freeze in a pose after a cutscene by name. For a character that is stuck, The Droid Guy's steps: reload the last save or checkpoint, close and relaunch the game, update, then clear the console cache.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 0,
@@ -5941,7 +5943,9 @@
       "random teleport bug",
       "glitches fixed in title update",
       "clipping through walls fixed",
-      "falling through the map patched"
+      "falling through the map patched",
+      "frozen after cutscene",
+      "t pose bug"
     ],
     "entities": [
       "patch:title-update-930-087-001"
@@ -5952,10 +5956,17 @@
         "stance": "supports",
         "access": "read",
         "note": "Player Behavior section and the collision headline line."
+      },
+      {
+        "url": "https://thedroidguy.com/gta-6-stuck-fell-through-map-1293000",
+        "stance": "mentions",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Steps for a stuck character; no post-cutscene freeze named."
       }
     ],
     "first_seen": "2026-11-30",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-13",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -10187,7 +10198,7 @@
   {
     "id": "meta-tech.mission-vehicle-flipped-or-stuck",
     "text": "No page read reports a mission car spawning upside down, and no update notes mention one. For a stuck mission vehicle, a RESET prompt (hold the touch pad) can put it back in play; or right the car beside it, or Retry Checkpoint.",
-    "detail": "AllThingsHow shows RESET in the bottom right when a vehicle is stuck; holding the touch pad, not tapping it, fades the screen and, in its example, put a grounded boat back in open water with the mission running. It does not say whether RESET appears for every car or mission. The 30 Nov update (01.003.000) fixed vehicles appearing suddenly, clipping or falling through the ground, but lists nothing about flipped spawns (Beebom); GTA Cheat Sheet found no newer update at its 7 Dec recheck. A different bug, the swingset glitch, can launch a car so it lands upside down; a fan tracker says it does not block progress and suggests Retry Checkpoint, unconfirmed by players.",
+    "detail": "No page read says whether a destroyed mission car comes back; RESET is for a stuck car and keeps the mission running (xboxplay.games). If a wrecked car does not fail the mission by itself, Retry Checkpoint from the pause menu.\nAllThingsHow shows RESET in the bottom right when a vehicle is stuck; holding the touch pad, not tapping it, fades the screen and, in its example, put a grounded boat back in open water with the mission running. It does not say whether RESET appears for every car or mission. The 30 Nov update (01.003.000) fixed vehicles appearing suddenly, clipping or falling through the ground, but lists nothing about flipped spawns (Beebom); GTA Cheat Sheet found no newer update at its 7 Dec recheck. A different bug, the swingset glitch, can launch a car so it lands upside down; a fan tracker says it does not block progress and suggests Retry Checkpoint, unconfirmed by players.",
     "action": null,
     "action_spoiler": null,
     "kind": "bug",
@@ -10214,7 +10225,10 @@
       "mission car stuck can't continue",
       "reset stuck vehicle gta 6",
       "hold touch pad to reset car",
-      "chase car flipped over can't get in"
+      "chase car flipped over can't get in",
+      "mission vehicle destroyed",
+      "needed car blew up",
+      "soft lock vehicle"
     ],
     "entities": [],
     "sources": [
@@ -10245,10 +10259,17 @@
         "access": "read",
         "basis": null,
         "note": "A launched car can land upside down; Retry Checkpoint suggested, unconfirmed."
+      },
+      {
+        "url": "https://xboxplay.games/gta-6/gta-6-how-to-reset-a-stuck-vehicle-hold-touchpad-77424",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Hold the touch pad at RESET; mission progress kept; stuck vehicles only."
       }
     ],
-    "first_seen": "2026-11-24",
-    "last_checked": "2026-12-08",
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-13",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -10415,6 +10436,147 @@
     ],
     "first_seen": "2026-11-20",
     "last_checked": "2026-12-08",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.wall-clip-with-phone",
+    "text": "NiaMeowDB lists a wall clip as working: crouch into a tight corner, or wedge a car against a wall, and take out the phone to pass into it; behind it you often drop under the map. No page read gets into closed interiors.",
+    "detail": "The page was updated on 3 December; it marks the clip working with no test date and does not say whether the 30 November or 8 December update changed it. A version between a parked car and a fence drops you through the floor with no way back: save first and reload. Title Update 930.087.001 fixed some collision and map-boundary faults (its own note).",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "glitch"
+    ],
+    "asks": [
+      "out of bounds glitch",
+      "clip into interiors",
+      "wall glitch patched",
+      "walk through walls glitch",
+      "get inside locked buildings",
+      "phone clip glitch",
+      "fell under the map after a glitch",
+      "closed off interiors",
+      "does wall clipping still work"
+    ],
+    "entities": [
+      "patch:title-update-930-087-001"
+    ],
+    "sources": [
+      {
+        "url": "https://meowdb.com/gta6/glitches",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Walking through walls listed as working; behind the wall you often drop under the map; no interior entry listed."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-13",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.speedrun-status",
+    "text": "No GTA VI speedrun is verified yet. Speedrun.com had not opened runs in November, and a streamer's claimed first full run of 39:38:22, two days after release, is unverified. No page read describes a route or skips.",
+    "detail": "Critical Hits (20 November) and KamiLabs (22 November) report the claim; both say the speedrun.com board was due to open about six weeks after launch. The speedrun.com page refused the fetch tool, so its current state was not read.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "speedrun"
+    ],
+    "asks": [
+      "gta 6 speedrun",
+      "any% record",
+      "speedrun skips",
+      "fastest completion time",
+      "world record gta 6",
+      "speedrun.com leaderboard",
+      "how fast can you beat gta 6",
+      "first speedrun claim",
+      "is anyone speedrunning gta 6"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://criticalhits.com.br/games/streamer-reivindica-primeira-speedrun-de-gta-6-em-menos-de-40-horas",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The 39:38:22 claim, not officially verified; the board due to open about 41 days later."
+      },
+      {
+        "url": "https://kami-labs.fr/en/grand-theft-auto-6/finir-gta-6-39-heures-vrai-temps-de-jeu/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The same claim, unofficial and unverified; leaderboard not yet open."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-13",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "meta-tech.player-three-files",
+    "text": "A dataminer reports textures labelled player_three in the release build, including a man's face at two ages, read as a cut third lead. Rockstar has not confirmed it; pages read report nothing else dug from the files.",
+    "detail": "ARY News (3 December) credits the dataminer HeySlickThatsMe, via GTAForums, and adds clothing items. It cites Rockstar North's Rob Nelson saying the story once considered three connected characters before settling on two. Cut features known from interviews, such as the fridge, have their own notes.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "cut-content"
+    ],
+    "asks": [
+      "cut content found in files",
+      "datamined content",
+      "unused stuff dug out of the game data",
+      "removed missions in the files",
+      "third protagonist cut",
+      "player three files",
+      "what have dataminers found",
+      "hidden content in game code",
+      "cut character found"
+    ],
+    "entities": [],
+    "sources": [
+      {
+        "url": "https://arynews.tv/rockstar-considered-three-gta-6-leads-as-player_three-files-surface",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "player_three textures and clothing reported by dataminer HeySlickThatsMe; unconfirmed."
+      }
+    ],
+    "first_seen": "2026-12-03",
+    "last_checked": "2026-12-13",
     "version": null,
     "dispute": null,
     "impact": 1

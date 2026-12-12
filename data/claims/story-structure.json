@@ -1100,7 +1100,7 @@
  {
   "id": "story-structure.loading-old-save-overwrites-autosave",
   "text": "Loading an older manual save can overwrite your autosave, so save your current progress to a manual slot first.",
-  "detail": null,
+  "detail": "Loading an older save takes you back to that save's state, and progress made after it is not kept (GAMES.GG, KeenGamer). No guide read says whether collectibles picked up since stay found or go back with it.",
   "kind": "warning",
   "status": "reported",
   "spoiler": 0,
@@ -1126,7 +1126,10 @@
    "backup save before loading",
    "manual save first",
    "can i undo loading a save",
-   "progress gone after loading"
+   "progress gone after loading",
+   "are collectibles per save",
+   "reload save lose pickups",
+   "older save collectibles gone"
   ],
   "entities": [
    "system:save-game"
@@ -1137,10 +1140,24 @@
     "stance": "supports",
     "access": "read",
     "note": null
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-save-and-load/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Loading an older manual save replaces the autosave; later progress is not kept."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/how-to-save-in-gta-6-manual-saves-autosave-and-safehouses/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Progress after a manual save does not carry back into it."
    }
   ],
   "first_seen": null,
-  "last_checked": "2026-12-06",
+  "last_checked": "2026-12-13",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -21952,6 +21969,7 @@
  {
   "id": "story-structure.ch4-m17-reward",
   "text": "Power Play pays $40,000. As Jason, open the planning-room door quietly with the Snap Gun; the shirts and the bags by the garage door can be photographed too, but the plans are on the back of the whiteboard.",
+  "detail": "A bug stopped the whiteboard turning over or the photo registering; update 01.003.001 (PS5) or 1.0.3.1 (Xbox) fixes it, then restart the game fully. Photographing the wrong side of the board also leaves the objective waiting. If still blocked, reload a save from before the mission (The Click).",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -21976,7 +21994,9 @@
    "missing a photo in power play",
    "stealth tips power play",
    "power play 40k reward",
-   "which character for power play"
+   "which character for power play",
+   "whiteboard wont flip",
+   "planning room photo not registering"
   ],
   "entities": [
    "mission:power-play",
@@ -21988,10 +22008,17 @@
     "stance": "supports",
     "access": "read",
     "note": "$40,000; the Snap Gun opens the planning room quietly; the plans are on the back of the whiteboard, other photos optional."
+   },
+   {
+    "url": "https://www.theclick.gg/gta-6-power-play-not-working/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Whiteboard and photo bug, its fix and the wrong-side photo."
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-13",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -24705,7 +24732,7 @@
  {
   "id": "story-structure.ch3-heist-preps-fixed",
   "text": "Chapter 3's heist waits on a fixed list of setup missions, all required; the guides read describe no approach or crew choice. The setups set your time in the bank: saved cargo means more charges, and each charge adds time.",
-  "detail": "PowerPyx's Heist Planning entry tracks six preparation entries; GameLeap lists four setup missions and says Raul will not call until the list is done. The payout for the heist itself is in dispute.",
+  "detail": "PowerPyx's Heist Planning entry tracks six preparation entries; GameLeap lists four setup missions and says Raul will not call until the list is done. The payout for the heist itself is in dispute.\nThe Heist Planning card has no marker and reads Complete prep work until every setup is done; if it will not clear, look on the map for a setup not yet played (GAMES.GG).",
   "kind": "fact",
   "status": "reported",
   "spoiler": 1,
@@ -24730,7 +24757,10 @@
    "bank heist preparation",
    "can i skip heist setups",
    "heist timer inside bank",
-   "heist approaches like gta 5"
+   "heist approaches like gta 5",
+   "heist prep not completing",
+   "prep wont tick",
+   "heist planning stuck on prep work"
   ],
   "entities": [
    "term:heist",
@@ -24757,10 +24787,17 @@
     "stance": "supports",
     "access": "read",
     "note": "Four setup missions, all needed; saved cargo and charges add time."
+   },
+   {
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-heist-planning-how-to-complete-prep-work/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Card completes only when every prep mission is done; check the map for one not played."
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-13",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -29610,7 +29647,7 @@
  {
   "id": "story-structure.story-call-not-arriving-steps",
   "text": "If a story call never comes, GameRiv says to look for missions with both leads and keep the game updated. One player it cites got the call after a manual save, a full restart and five to ten minutes outside.",
-  "detail": "That player had already tried sleeping and switching leads without result. GameRiv says to keep your saves, since a later update may fix it; the 23 Nov update fixed some story calls, but reports kept coming.\nOn relayed threads, one commenter says answering pending phone notifications brought their calls, though the poster had already answered them all; another says finishing a solo mission did, and a third got past it by loading an earlier save. Waiting, sleeping and days of free roam did not work for either poster.",
+  "detail": "That player had already tried sleeping and switching leads without result. GameRiv says to keep your saves, since a later update may fix it; the 23 Nov update fixed some story calls, but reports kept coming.\nOn relayed threads, one commenter says answering pending phone notifications brought their calls, though the poster had already answered them all; another says finishing a solo mission did, and a third got past it by loading an earlier save. Waiting, sleeping and days of free roam did not work for either poster.\nNo guide read describes a contact who answers busy. The Click's checks: update first; read the Story diary (map, then D-pad Right), since some steps are a visit or an app, not a call; some calls come after a scripted wait; some jobs belong to the other lead; restart the game fully. KeenGamer ties each contact to a point in the story.",
   "action": null,
   "action_spoiler": null,
   "kind": "tip",
@@ -29642,7 +29679,10 @@
    "waiting for someone to text me",
    "can't continue the story",
    "game bugged no story progress",
-   "sleeping doesn't bring the call"
+   "sleeping doesn't bring the call",
+   "contact says busy",
+   "call wont connect",
+   "contact won't pick up"
   ],
   "entities": [
    "system:character-switching",
@@ -29684,10 +29724,24 @@
     "access": "read",
     "basis": null,
     "note": "ChatGPT relay that surfaced the thread(s)."
+   },
+   {
+    "url": "https://www.theclick.gg/gta-6-phone-calls-not-triggering/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Update, Story diary, scripted waits, the other lead, full restart."
+   },
+   {
+    "url": "https://www.keengamer.com/articles/guides/gta-6-all-known-phone-contacts-and-what-they-do/",
+    "stance": "mentions",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Contacts open at story milestones; some are called as a given lead."
    }
   ],
   "first_seen": "2026-11-22",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-13",
   "version": null,
   "patched_by": null,
   "dispute": null,
