@@ -2175,3 +2175,34 @@ reader's working file was overwritten by another's; nothing suggests
 any reader saw another's output. Each reader gets its own from here.
 
 **The set** is now development material.
+
+**Addendum, same day: rulings on the full report, and one correction.**
+
+1. *"Do this" lines stand (D-037.6).* Eleven story-graded notes print
+   their instruction while the note itself is held ("before you start
+   Tourist Trap, put $5,000 into Family Savings"). The readers counted
+   them because an instruction with a deadline implies something
+   happens at the deadline. That is the price D-037.6 chose to pay: a
+   warning that cannot say when is no warning. They are by design and
+   come out of the count: 74 pages for the shipped ranking and both
+   candidates, not 88. An instruction that goes further and says what
+   is lost is still a fault.
+2. *Sources about endings stay in the count.* A source's title and
+   address carry no grade in this base, so a reader who asked not to be
+   told sees "endings guide" beside a note. The remedy is the source
+   title grade ruled in D-060, which is not built yet.
+3. *Notes about endings are grade 3 where they say what an ending is,
+   how one is reached or what a choice leads to* (the research
+   contract's own ladder). A note that says only that the story has
+   more than one ending stays at 2. The editor checks each.
+4. *Correction to the paragraph on wrongly withheld entries above.* It
+   said a story note is released when the reader has passed what it is
+   about. The rule (D-026) is narrower: a note is released on evidence,
+   when an editor has recorded the point it stops spoiling
+   (`spoils_until`) or every story mission it is about is behind the
+   reader. A chapter window alone releases nothing. The 17 held notes
+   from passed chapters are therefore the editor's to judge one by one,
+   not faults in the rule. One item the report listed as a code fault,
+   a Chapter 2 note shown in full at limit 0, is the same rule working
+   the other way: an editor recorded that it stops spoiling after
+   Chapter 1.
