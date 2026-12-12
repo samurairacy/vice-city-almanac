@@ -748,9 +748,20 @@
   function namesOf(e) {
     var out = [e.name];
     if (e.type === 'chapter') out.push(e.name.replace(/^Chapter\s+\d+\s*[:.\-–—]\s*/i, ''));
-    return out.concat(e.aliases || []);
+    out = out.concat(e.aliases || []);
+    // Prose drops a title's closing mark ("met at It's a Date" for a title
+    // that ends in "!"), so the bare form is a name too. Only for two words
+    // or more: a one-word core ("Buddy" from "Buddy?") is an ordinary word.
+    out.slice().forEach(function (n) {
+      var core = String(n || '').replace(/\s*[!?.\u2026]+$/, '');
+      if (core !== n && /\s/.test(core) && out.indexOf(core) < 0) out.push(core);
+    });
+    return out;
   }
   function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  // A straight and a curly apostrophe are the same letter in a name.
+  function formKey(n) { return String(n).toLowerCase().replace(/[\u2018\u2019]/g, "'"); }
+  function formPat(n) { return reEsc(n).replace(/['\u2018\u2019]/g, "['\u2018\u2019]"); }
   function wordsOf(n) { return n.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean); }
   function bareOf(n) { return n.replace(/^(the|a|an)\s+/i, ''); }
   // A name the redactor can tell apart in prose: four characters or more,
@@ -845,10 +856,10 @@
     held.forEach(function (h) {
       var nWords = h.name.split(/\s+/).length;
       var info = { held: h, multi: nWords >= 2, single: nWords === 1, words: wordsOf(h.name) };
-      forms[h.name.toLowerCase()] = forms[h.name.toLowerCase()] || info;
+      forms[formKey(h.name)] = forms[formKey(h.name)] || info;
       var bare = bareOf(h.name);
-      if (bare !== h.name && bare.split(/\s+/).length >= 2 && !openNames[bare.toLowerCase()] && !forms[bare.toLowerCase()]) {
-        forms[bare.toLowerCase()] = { held: h, multi: true, single: false, words: info.words, bare: true };
+      if (bare !== h.name && bare.split(/\s+/).length >= 2 && !openNames[bare.toLowerCase()] && !forms[formKey(bare)]) {
+        forms[formKey(bare)] = { held: h, multi: true, single: false, words: info.words, bare: true };
       }
     });
     var list = Object.keys(forms).sort(function (a, b) { return b.length - a.length; });
@@ -869,7 +880,7 @@
     redactor.names = held.map(function (h) { return h.name; });
     redactor.forms = forms;
     redactor.siCache = Object.create(null);
-    redactor.re = list.length ? new RegExp('(^|[^A-Za-z0-9])(' + list.map(reEsc).join('|') + ')(?![A-Za-z0-9])', 'gi') : null;
+    redactor.re = list.length ? new RegExp('(^|[^A-Za-z0-9])(' + list.map(formPat).join('|') + ')(?![A-Za-z0-9])', 'gi') : null;
     redactor.nameRe = labels.length ? new RegExp('(^|[^A-Za-z0-9])(' + labels.map(reEsc).join('|') + ')(?![A-Za-z0-9])', 'g') : null;
     redactor.protect = protect.length ? new RegExp(protect.map(reEsc).join('|'), 'gi') : null;
     // A held one-word mission title used as a street name ("Sunset Dr",
@@ -951,7 +962,7 @@
     if (redactor.re) {
       redactor.re.lastIndex = 0;
       while ((m = redactor.re.exec(text))) {
-        var form = redactor.forms[m[2].toLowerCase()];
+        var form = redactor.forms[formKey(m[2])];
         var s = m.index + m[1].length, e = s + m[2].length;
         if (!form || inGuard(s, e) || !accepts(text, m, form)) { redactor.re.lastIndex = s + 1; continue; }
         // Two names overlap ("the Guardia Brothers FRA": a group, and a
@@ -960,7 +971,7 @@
           redactor.re.lastIndex = s + 1;
           var m2 = redactor.re.exec(text);
           if (!m2) break;
-          var s3 = m2.index + m2[1].length, e3 = s3 + m2[2].length, f3 = redactor.forms[m2[2].toLowerCase()];
+          var s3 = m2.index + m2[1].length, e3 = s3 + m2[2].length, f3 = redactor.forms[formKey(m2[2])];
           if (s3 >= e || e3 <= e || !f3 || inGuard(s3, e3) || !accepts(text, m2, f3)) break;
           m = m2; form = f3; s = s3; e = e3;
         }
@@ -1141,6 +1152,37 @@
     return from ? res + text.slice(from) : text;
   }
 
+  // A note's key printed in prose ("tips (ch4-m20-tip, the-missing-link-choice)")
+  // is an address, and the name rule for addresses applies: a key that spells
+  // a held name or a later chapter's number is held. Round nineteen: a
+  // history row printed four such keys to a Chapter 1 reader.
+  var KEY_RE = /(^|[\s(\[,;"\u201c\u2018])((?:[a-z][a-z-]*\.)?[a-z0-9]+(?:-[a-z0-9]+)+)(?=[\s)\],;:!?"\u201d\u2019]|\.(?:\s|$)|$)/g;
+  var KEY_STANDIN = 'a note further on';
+  function keyHeld(k) {
+    var bound = chapterBound(), w = k.split(/[^a-z0-9]+/);
+    // Prose has its own hyphened words ("bank-robbery guides"): an undotted
+    // token is read as a key only from three words up, or with a chapter word.
+    var dotted = k.indexOf('.') > 0, chWord = w.some(function (x) { return /^(?:ch|chapters?)[1-5]?$/.test(x); });
+    if (!dotted && !chWord && w.length < 3) return false;
+    for (var i = 0; i < w.length; i++) {
+      var glued = w[i].match(/^(?:ch|chapters?)([1-5])$/);
+      if (glued && +glued[1] > bound) return true;
+      if (/^chapters?$/.test(w[i]) && /^[1-5]$/.test(w[i + 1] || '') && +w[i + 1] > bound) return true;
+    }
+    return spellsHeld(k);
+  }
+  function heldKeys(text) {
+    if (typeof text !== 'string' || text.indexOf('-') < 0) return text;
+    // A string that is only a key is an address or an attribute, not prose:
+    // links are held by the link rule, and rewriting one would break it.
+    if (/^(?:[a-z][a-z-]*\.)?[a-z0-9]+(?:-[a-z0-9]+)+$/.test(text)) return text;
+    KEY_RE.lastIndex = 0;
+    var out = text.replace(KEY_RE, function (m, pre, k) { return keyHeld(k) ? pre + KEY_STANDIN : m; });
+    if (out === text) return out;
+    return out.replace(/a note further on(?:,? (?:and |or )?a note further on)+/g, 'notes further on');
+  }
+  function inProse(text) { return heldKeys(chapterBound() < 99 ? laterChapters(text) : text); }
+
   function chapterRewrite(g, whole, bound) {
     var m = g[0], pre = g[1], det = g[2], word = g[3], n0 = g[4], rest = g[5], ord = g[6], ordWord = g[7], poss = g[8], at = g.index;
     var keep = function (s) { return { out: s, len: s.length }; };
@@ -1222,7 +1264,7 @@
     ensure();
     if (redactor.re || redactor.nameRe) units = findUnits(text);
     if (!units.length) {
-      info.text = laterChapters(text);
+      info.text = inProse(text);
       info.changed = info.text !== text;
       return info;
     }
@@ -1295,15 +1337,16 @@
     rest = rest.split(HELD_LINE).join(' ');
     info.onlyStandIns = !/[A-Za-z]{3,}/.test(rest.replace(/\b(the|and|or|of|in|at|to|by|from|after|before|with|for|on|its|this|that|then|gone|done)\b/gi, ' '));
     // Chapter numbers ahead of the reader, in the text and in its stand-ins.
-    if (chapterBound() < 99) {
+    // Keys in the text that spell what is held (heldKeys).
+    {
       var rebuilt = '', pos = 0;
       info.spans.forEach(function (sp) {
-        rebuilt += laterChapters(out.slice(pos, sp.start));
-        var phrase = laterChapters(out.slice(sp.start, sp.end));
+        rebuilt += inProse(out.slice(pos, sp.start));
+        var phrase = inProse(out.slice(sp.start, sp.end));
         pos = sp.end;
         sp.start = rebuilt.length; rebuilt += phrase; sp.end = rebuilt.length;
       });
-      out = rebuilt + laterChapters(out.slice(pos));
+      out = rebuilt + inProse(out.slice(pos));
     }
     info.changed = out !== text;
     info.text = out;
@@ -1313,11 +1356,11 @@
   function redact(text) {
     if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 2) return text;
     ensure();
-    if (!redactor.re && !redactor.nameRe) return laterChapters(text);
+    if (!redactor.re && !redactor.nameRe) return inProse(text);
     redactor.re && (redactor.re.lastIndex = 0);
     var hit = (redactor.re && redactor.re.test(text));
     if (!hit && redactor.nameRe) { redactor.nameRe.lastIndex = 0; hit = redactor.nameRe.test(text); }
-    if (!hit) return laterChapters(text);
+    if (!hit) return inProse(text);
     return redactInfo(text).text;
   }
 

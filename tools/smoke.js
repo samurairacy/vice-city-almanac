@@ -484,6 +484,51 @@ function chapterGrammar() {
   notes.push('chapter grammar: ' + CHAPTER_GRAMMAR.length + ' list and range sentence(s) checked at Chapter 1, ceiling 0');
 }
 
+/* ---------- text the redactor used to miss (round nineteen, item 3) ----------
+ *
+ * Prose drops a title's closing mark and may spell its apostrophe either
+ * way; a note's key printed in prose is an address. Names and keys are taken
+ * from the data at run time, so nothing held is written here.
+ */
+function proseFixtures() {
+  const vis = VCA.vis;
+  let checked = 0;
+  // (a) a held title ending in "!" or "?", written without it, both apostrophes
+  profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 });
+  const marked = vis.heldNames().filter((h) => /[!?]$/.test(h.name) && /\s/.test(h.name.replace(/\s*[!?.…]+$/, '')));
+  if (!marked.length) { fail('prose fixture: no held title ending in "!" or "?" before the start, so the closing-mark rule was not tested'); }
+  marked.forEach((h) => {
+    const core = h.name.replace(/\s*[!?.…]+$/, '');
+    [core, core.replace(/'/g, '’'), core.replace(/’/g, "'")].forEach((form) => {
+      const got = vis.redact('The update fixed the marker for ' + form + ' and two other faults.');
+      checked++;
+      if (got.toLowerCase().indexOf(form.toLowerCase()) >= 0) fail('prose fixture: a held title written without its closing mark was printed (' + h.key + ')');
+    });
+  });
+  // (b) keys in prose, at Chapter 1, ceiling 0 and 1
+  [0, 1].forEach((c) => {
+    profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: c });
+    const later = vis.chapterBound() + 1;
+    const keyed = 'Contradicts two tips (economy.ch' + later + '-sample-tip, ch' + later + '-m01-sample) on this.';
+    const got = vis.redact(keyed);
+    checked++;
+    if (got.indexOf('-sample') >= 0) fail('prose fixture [ch1/c' + c + ']: keys naming a later chapter were printed: ' + JSON.stringify(got));
+    const spelt = vis.heldNames().find((h) => h.type === 'mission' && h.name.split(/\s+/).length >= 2);
+    if (spelt) {
+      const slug = spelt.name.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean).join('-') + '-sample-tip';
+      const g2 = vis.redact('See the tip (' + slug + ') for the order.');
+      checked++;
+      if (g2.indexOf('-sample-tip') >= 0) fail('prose fixture [ch1/c' + c + ']: a key that spells a held mission was printed (' + spelt.key + ')');
+    }
+    // and what must stay: a hyphened phrase, a key alone, an open chapter
+    [['A black-and-white photo of the long-range crew.', null], ['economy.ch' + later + '-sample-tip', null], ['Tips (economy.ch1-sample-tip) agree.', null]].forEach(([t]) => {
+      checked++;
+      if (vis.redact(t) !== t) fail('prose fixture [ch1/c' + c + ']: text with nothing held was changed: ' + JSON.stringify(t) + ' → ' + JSON.stringify(vis.redact(t)));
+    });
+  });
+  notes.push('prose fixture: ' + checked + ' sentence(s): titles without their closing mark, either apostrophe; keys in prose');
+}
+
 /* ---------- source titles (round seventeen, grades-19) ----------
  *
  * A source's title is the publisher's wording. If redaction would change it,
@@ -913,6 +958,7 @@ watching = false;
 
 expectAbsent();
 chapterGrammar();
+proseFixtures();
 sourceTitles();
 
 if (!KEPT || !KEPT.tested) fail('kept fixture: the fixture title was never held, so the kept-name rule was not tested');
