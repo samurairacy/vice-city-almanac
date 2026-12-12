@@ -2223,3 +2223,33 @@ proposed it expects +4 to +10 main, about 70 to 76% on sets like these,
 which is lower than its estimate before the blind sets and still far
 from 95%. Neither route reaches the owner's targets as set; that is put
 to the owner with the model question.
+
+## D-062 · 2026-12-13 · A held source record may list notes that say its title; the two rules stay apart for now
+
+The gate failed on a tree that only added notes: the smoke test's rule
+"a held source's record prints neither its title nor its address"
+fired on the guide to a Chapter 3 stranger race, at the start of
+Chapters 3 and 4 with limit 0. Nothing ahead of that reader was shown.
+The record is held by the source rule, the page lists the notes the
+source backs, those notes are open to that reader by the note rule, and
+they name the race, which is all the source's title says. The record
+was the same on the last commit that passed; the test samples every
+twentieth source, and fourteen new sources moved the sample onto it.
+
+**Decision.**
+
+1. The test's title half skips a record when a note open on that page
+   itself says the title's words (in its text, or as a linked entry's
+   name). The address half is unchanged. Overseer's change, in
+   `tools/smoke.js` only, with the spoiler engineer on hold; listed for
+   its review.
+2. The source rule stays stricter than the note rule (it does not lower
+   a grade 1 name in the reader's own chapter), as ruled in round
+   eighteen. Measured now: at limit 0, 673 sources are held at one
+   position or another although a note they back is shown to that
+   reader, and the record's veil then says "everything it supports is a
+   story spoiler", which is not true of those. Aligning the two would
+   open all 673 headlines at once. That is a loosening to be measured
+   by readers first, not made to turn a gate green. For the spoiler
+   engineer: the alignment as a candidate, and in any case a veil
+   sentence that is true.

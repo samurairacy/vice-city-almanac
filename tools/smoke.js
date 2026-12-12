@@ -1008,7 +1008,18 @@ if (FIX) {
         if (!out || !s) return;
         const v = vis.source(s);
         // A held source's record prints neither its title nor its address.
-        if ((!v.open || v.linkHeld) && ((s.title && pageText(pageWithTitle(out)).indexOf(s.title) >= 0) || (s.url && out.html.indexOf('href="' + s.url) >= 0)))
+        // The record also lists the notes the source backs, and vis.source is
+        // the stricter rule (it does not lower a grade 1 name in the reader's
+        // own chapter as vis.claim does), so a note shown below a held title
+        // may itself say the words of that title ("Race Against Yago"). Those
+        // words are then the note's, already judged by vis.claim and the hunt.
+        const viaNote = !!s.title && s.claims.some((sc) => {
+          const c = store.claim(sc.claim);
+          if (!c || !vis.claim(c).open) return false;
+          if ([c.text, c.detail, c.action].join(' ').indexOf(s.title) >= 0) return true;
+          return c.entities.some((ek) => { const e = store.entity(ek); return !!e && e.name === s.title; });
+        });
+        if ((!v.open || v.linkHeld) && ((s.title && !viaNote && pageText(pageWithTitle(out)).indexOf(s.title) >= 0) || (s.url && out.html.indexOf('href="' + s.url) >= 0)))
           pageFault('held record', st.name, k + ' (prints its title or address)', '/sources/' + k);
       });
     }
