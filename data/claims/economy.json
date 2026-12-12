@@ -2924,7 +2924,7 @@
   {
     "id": "economy.ch2-lockbox-envelope",
     "text": "A $5,000 Rainy Day Fund envelope in a lockbox at Jason's old house survives and can be collected later.",
-    "detail": "KeenGamer has Lucia collect it in Chapter 2, coming in by the boat ramp behind the house because police watch it, and says to bank the cash at an ATM straight after. GameBrief sets Output Lag's Chapter 2 against Rare Thief's partway through Chapter 3, and treats the survival as unconfirmed, since Rare Thief also says the floorboard stash burns.",
+    "detail": "KeenGamer has Lucia collect it in Chapter 2, coming in by the boat ramp behind the house because police watch it, and says to bank the cash at an ATM straight after. GameBrief notes that the creators it gathers disagree on when the envelope can be had, and treats the survival as unconfirmed, since Rare Thief also says the floorboard stash burns.",
     "kind": "hidden-feature",
     "status": "reported",
     "spoiler": 2,
@@ -2967,7 +2967,7 @@
         "url": "https://www.gamebrief.net/gta-6/gta-6-chapter-1-ending-what-you-lose-keep",
         "stance": "supports",
         "access": "read",
-        "note": "Says the lockbox survives but names no source and calls it unverified; timing split between Chapter 2 and partway into Chapter 3."
+        "note": "Says the lockbox survives but names no source and calls it unverified; the creators disagree on the timing."
       },
       {
         "url": "https://kami-labs.fr/en/grand-theft-auto-6/faille-argent-gta-6-grange-hamlet/",
@@ -2987,7 +2987,7 @@
         "stance": "supports",
         "access": "relay",
         "basis": "testimony",
-        "note": "First-hand: about $5,000 taken on a later visit; a comment puts it at about Chapter 3."
+        "note": "First-hand: about $5,000 taken on a later visit."
       },
       {
         "url": "https://chatgpt.com/c/6b157e29-1ed4-83ec-85c2-1a197d62006b",
@@ -5005,7 +5005,7 @@
   },
   {
     "id": "economy.moses-car-sales",
-    "text": "From Chapter 2 (the mission Moses), Moses at Watkins Auto Parts in Port Gellhorn buys untracked stolen cars, on average for $1,000 to $5,000 and rare ones for much more, and he still buys after the story.",
+    "text": "From Chapter 2 (the mission Moses), Moses at Watkins Auto Parts in Port Gellhorn buys untracked stolen cars, on average for $1,000 to $5,000 and rare ones for much more.",
     "detail": "iGeeksBlog puts his range at $1,000 to $20,000 a car; Red Bull says he usually pays one to a few thousand, and its fence guide adds a premium for cars on his wanted list. One rare car's price is in the Black Moth Kamacho note. Undamaged cars pay better (iGeeksBlog, GAMES.GG).",
     "kind": "fact",
     "status": "confirmed",
@@ -5078,7 +5078,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
         "stance": "supports",
         "access": "read",
-        "note": "Untracked cars only; still there after the story."
+        "note": "Untracked cars only."
       },
       {
         "url": "https://games.gg/grand-theft-auto-vi/guides/all-fence-locations-in-gta-6/",
@@ -8585,7 +8585,7 @@
   {
     "id": "economy.fence-dunk-rates",
     "text": "Dunk's fence in Port Gellhorn opens after Slam Dunk: low for narcotics and jewelry, very low for marked bills, left in a drop box in his car's trunk; he is away for part of the story.",
-    "detail": "Beebom and StealthyGaming put the trailer in southern Port Gellhorn, Red Bull near its centre. PowerPyx and GAMES.GG say he is out of reach for a stretch of the story and still buying after it; no guide says exactly when he goes or returns.",
+    "detail": "Beebom and StealthyGaming put the trailer in southern Port Gellhorn, Red Bull near its centre. PowerPyx and GAMES.GG say he is out of reach for a stretch of the story; no guide says exactly when he goes or returns.",
     "kind": "fact",
     "status": "confirmed",
     "spoiler": 1,
@@ -8626,7 +8626,7 @@
         "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
         "stance": "supports",
         "access": "read",
-        "note": "Unavailable for part of the story, back after it."
+        "note": "Unavailable for part of the story."
       },
       {
         "url": "https://beebom.com/gta-6-fence-locations/",
@@ -12383,6 +12383,56 @@
     "last_checked": "2026-12-13",
     "version": null,
     "patched_by": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "economy.fences-after-story",
+    "text": "PowerPyx's fence page has Moses still buying untracked cars after the story, and Dunk, out of reach for part of the story, buying again by then.",
+    "detail": null,
+    "action": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 2,
+    "spoils_until": "mission:the-end-of-the-road",
+    "chapter_from": 5,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser",
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "income",
+      "fences",
+      "post-story"
+    ],
+    "asks": [
+      "can i still sell cars after the story",
+      "fences after the ending",
+      "is moses still there after the story",
+      "where to sell loot after the story",
+      "is dunk still there after the ending"
+    ],
+    "entities": [
+      "character:moses",
+      "character:dunk",
+      "term:fence",
+      "activity:moses-car-sales"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Moses still there after the story; Dunk away for part of the story and back after it."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-07",
+    "version": null,
     "dispute": null,
     "impact": 1
   }
