@@ -285,7 +285,9 @@
       published: r.published_on || null,
       community: cm ? { platform: cm.platform, name: cm.name } : null,
       access: null, retrieved: null, score: null, comments: null, views: null,
-      copyOf: null, note: r.note || null, claims: []
+      copyOf: null, note: r.note || null, claims: [],
+      // D-060: the headline's own grade; read only by the rule in profile.js
+      titleSpoiler: r.title_spoiler || 0, titleChapter: r.title_chapter || null
     };
     s._copy = r.copy_of_source_id;
     srcById.set(r.source_id, s);

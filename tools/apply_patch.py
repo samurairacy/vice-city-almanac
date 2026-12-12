@@ -40,7 +40,18 @@ CLAIM_EDIT_FIELDS = {"set", "audiences_add", "audiences_remove", "tags_add", "ta
 CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
                     "status", "dispute", "text", "detail", "kind", "first_seen", "last_checked", "patched_by", "version",
                     "related", "asks"}
-SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher"}
+SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher",
+                     "title_spoiler", "title_chapter"}
+
+
+def title_grade_bad(s):
+    """D-060: title_spoiler is 0 to 3, title_chapter 1 to 5 (or null), both optional."""
+    ts, tc = s.get("title_spoiler"), s.get("title_chapter")
+    if ts is not None and (not isinstance(ts, int) or isinstance(ts, bool) or not 0 <= ts <= 3):
+        return f"title_spoiler {ts!r} is not 0 to 3"
+    if tc is not None and (not isinstance(tc, int) or isinstance(tc, bool) or not 1 <= tc <= 5):
+        return f"title_chapter {tc!r} is not 1 to 5"
+    return None
 CLAIM_SOURCE_FIELDS = {"claim", "url", "stance", "access", "basis", "note"}
 NEEDS_WHY = {"text", "status", "spoiler"}
 ENTITY_EDIT_FIELDS = {"set", "attrs", "aliases_add", "aliases_remove", "why"}
@@ -340,6 +351,9 @@ class Patcher:
                     or s.get("access") not in self.v["access"] or not is_date(s.get("retrieved")):
                 self.err(wi, "needs tier 1-5, a known kind, a known access and a retrieved date")
                 continue
+            if title_grade_bad(s):
+                self.err(wi, title_grade_bad(s))
+                continue
             row = {k: v for k, v in s.items() if k != "domain"}
             rows_ = self.d.files[("sources", dom)]
             same = [r for r in rows_ if norm_url(r["url"]) == url]
@@ -453,6 +467,9 @@ class Patcher:
                 continue
             if "tier" in sets and sets["tier"] not in (1, 2, 3, 4, 5):
                 self.err(wi, f"tier {sets['tier']!r} is not 1 to 5")
+                continue
+            if title_grade_bad(sets):
+                self.err(wi, title_grade_bad(sets))
                 continue
             bad = [f for f in ("retrieved", "published") if sets.get(f) is not None and not is_date(sets[f])]
             if bad:

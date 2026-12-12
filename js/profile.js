@@ -1479,7 +1479,14 @@
     if (state.stage === 'finished') return { open: true, reason: null };
     if (spellsHeld(s.key) || spellsHeld(s.url)) return withWhy({ open: false, reason: 'spoiler', address: true }, 'spoiler', 'names', 1, null);
     var redacted = false, linkHeld = false;
-    if (s.title) {
+    // D-060: a headline graded above the reader's limit is held with its
+    // links, as a held name is: the same reason and the same veil. A grade 1
+    // title from the reader's own chapter or before is in reach (limitGrade),
+    // and a graded title from past the horizon is held as a name would be.
+    var tg = s.titleSpoiler || 0;
+    if (tg > 0 && (limitGrade(tg, s.titleChapter) > state.ceiling || (s.titleChapter && s.titleChapter > horizonLimit()))) {
+      redacted = true; linkHeld = true;
+    } else if (s.title) {
       var shown = redact(s.title);
       // An address with a later chapter's number holds the link, and the
       // title with it: one veil and one reason, as when the title says it.

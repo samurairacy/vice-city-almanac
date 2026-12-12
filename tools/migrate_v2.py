@@ -46,7 +46,7 @@ CLAIM_ORDER = ["id", "text", "detail", "action", "action_spoiler", "kind", "stat
 LINK_ORDER = ["url", "stance", "access", "basis", "note"]
 ENTITY_ORDER = ["id", "type", "name", "summary", "spoiler", "chapter", "aliases", "attrs", "sources"]
 SOURCE_ORDER = ["url", "title", "publisher", "kind", "tier", "author", "published", "retrieved", "access",
-                "community", "copy_of", "note"]
+                "community", "copy_of", "note", "title_spoiler", "title_chapter"]
 
 
 def ordered(d, order):

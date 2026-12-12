@@ -665,6 +665,38 @@ function sourceTitles() {
     profile.reset(); profile.placeAt({ stage: 'finished' });
     if (shownTitles(VCA.ui.sourceRow(src))[0] !== src.title || sourceLinks(src, VCA.ui.sourceRow(src)).length < 2) fail(tag + ': a finished reader does not see the title and links either, so the fixture cannot bite');
   });
+  // D-060 (round nineteen, item 5): a headline graded by an editor is held
+  // with its links above the reader's limit, though the redactor sees no name
+  // in it. Graded in memory on a source the reader sees in full.
+  (function titleGrade() {
+    profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0 });
+    const src = store.sources().find((x) => x.url && !x.titleSpoiler && (() => { const v = vis.source(x); return v.open && !v.redacted && !v.address; })());
+    if (!src) { fail('title grade: no source shown in full at Chapter 1, ceiling 0'); return; }
+    const tag = 'title grade [' + src.key + ']';
+    if (!('titleSpoiler' in src)) fail(tag + ': the store does not carry titleSpoiler');
+    const was = [src.titleSpoiler, src.titleChapter];
+    try {
+      src.titleSpoiler = 2; src.titleChapter = 3;
+      const vs = vis.source(src), row = VCA.ui.sourceRow(src), card = VCA.ui.sourceCard(src);
+      if (!vs.redacted || !vs.linkHeld) fail(tag + ': graded 2 (Chapter 3), not held at Chapter 1, ceiling 0');
+      if (huntDecode(row + card).indexOf(src.title) >= 0) fail(tag + ': the graded title is printed');
+      if (sourceLinks(src, row + card + VCA.ui.sourceMark(src)).length) fail(tag + ': the graded title\'s address is still a link');
+      if (row.indexOf('Title and link held') < 0) fail(tag + ': held with no reason given');
+      const page = recRoute.handler({ key: src.key }, {});
+      if (huntDecode(page.html).indexOf(src.title) >= 0 || String(page.title).indexOf(src.title) >= 0) fail(tag + ': its record page prints the graded title');
+      profile.set({ ceiling: 2 });
+      if (!vis.source(src).linkHeld) fail(tag + ': a Chapter 3 title past a Chapter 1 reader\'s horizon is shown at ceiling 2 (a held name would not be)');
+      profile.reset(); profile.placeAt({ chapter: 3 }); profile.set({ ceiling: 2 });
+      if (vis.source(src).redacted && vis.redact(src.title) === src.title) fail(tag + ': still held at Chapter 3, ceiling 2');
+      src.titleSpoiler = 1; src.titleChapter = 1;
+      profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0 });
+      if (vis.source(src).linkHeld) fail(tag + ': a grade 1 title from the reader\'s own chapter is held');
+      profile.reset(); profile.placeAt({ stage: 'finished' });
+      src.titleSpoiler = 3;
+      if (vis.source(src).redacted) fail(tag + ': held from a finished reader');
+    } finally { src.titleSpoiler = was[0]; src.titleChapter = was[1]; }
+    notes.push('title grade: one source graded in memory, held with its links at Chapter 1, ceiling 0; shown in reach and when finished');
+  })();
   // A reader who peeks on a held source's record has chosen to see it: the
   // full title and both links, and a way to hide it again.
   PEEK_FIXTURES.forEach((f) => {
