@@ -2418,3 +2418,32 @@ chapters and radio stations were complete in breadth.
 | Held back | Entries whose one-word name is an ordinary word or part of another name in open notes wait for the redactor to tell them apart. Eight ammo entries wait for a search rule that a new entry cannot tip (they sent "best sniper rifle" from 1st to 13th) |
 | Measure | Our own bank's main figure is compared before and after every group, and any question that falls is traced before the group is committed. The gate's floor alone does not show one question falling |
 | Tiers | gtadb.gg, gta6pros, GTA6Info, Vice City Times, ToGame 4; Inverse 2 |
+
+## D-068 · 2026-12-13 · Search after bulk entries: what goes in, and how a bank label changes
+
+Seven hundred entries in a day moved no question of our own bank, but
+the larger bank slid (variants 5,462 to 5,415) and single questions
+fell far: "do stick-ups count for 100%" from 2nd to 113th.
+
+| | |
+| :-- | :-- |
+| Notes first | The mapper's detemplate-1 rewrote 1,214 generated member notes to their own particulars; set facts sit on the set's note, source caveats on the source row. Alone it brought "how many stores can I stick up" from 87th to 3rd |
+| Group words | A list of a class's members is dropped when the first result past entries that merely share the class's words is a note about a member. Costs nothing on any line; the eight ammo entries are back. `tools/search-order.json` holds cases smoke asks with the re-ranker loaded |
+| Template families | The search engineer's repair (members of one generated shape do not crowd the first twenty) is adopted as a repair on development figures, not a candidate: it changes no frozen file. It goes in after a measure on the rewritten tree, with a guard so a set's own note or entry is never a member. Set notes carry the tag `set-note` |
+| Bank labels | A key joins a question's expected list only when it was already in the top three before the change under test, states the answer in its own text, and the addition is logged with its reason. First use: the note of the 19 Pay 'n' Spray branches for "pay and spray locations" |
+| Not done | No tuning of the frozen re-ranker; no label added to make a figure pass |
+
+## D-069 · 2026-12-13 · A one-word name: the person, another name, or a word
+
+Ten characters could not be entered because their names are ordinary
+words or parts of other names in open notes (a magazine, a jeweller's,
+card names, a developer). The redactor now reads the words around a
+held one-word name.
+
+| | |
+| :-- | :-- |
+| Prose | Not the person when a surname follows, an ordinary word or another kind's word precedes, or it is a verb. Everything else is held, and every use that means the person is held |
+| What prose cannot decide | An editor's list, `not_this_person` in `data/vocab.json`: a phrase goes in only when a source shows it is not the person. Cards that may show a held character stay held |
+| The leak hunts | A use read as another name passes only when `tools/other-name-uses.json` lists it with where and why; an unlisted one fails with its text. Smoke and the question harness read the same file and print the count on every run, so a rise shows. The overseer reads every row before it ships |
+| Bylines | No field skips the redactor. A source's Author prints a held first name only through a reviewed row scoped to that field and those sources |
+| The weakest row | A first name and surname printed on a team card, against a character known by first name only. Accepted on the facts, with the condition written in the row: a source showing they are one person takes it out |

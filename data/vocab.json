@@ -37,7 +37,9 @@
     "resource": "meta-tech",
     "system": null,
     "item": null,
-    "faction": null
+    "faction": null,
+    "challenge": "completion",
+    "animal": "world-activities"
   },
   "protagonist_map": {
     "jason": [
@@ -297,7 +299,11 @@
     "Inverse": 2,
     "GTA6Info": 4,
     "Vice City Times": 4,
-    "ToGame": 4
+    "ToGame": 4,
+    "Fextralife": 3,
+    "gtaside": 4,
+    "GTA6 GPS": 4,
+    "Rockstar Report": 4
   },
   "publisher_tier_conflicts": {
     "_about": "Publishers two agents tiered differently on 2026-12-06. Settled by DECISIONS.md D-024: publisher_tier holds the ruling and tools/migrate_v2.py aligned the source rows to it.",
@@ -384,6 +390,24 @@
       "clout-chaser": "Clout Chaser",
       "pedal-power": "Pedal Power",
       "throwback": "Throwback"
+    },
+    "entity_type": {
+      "challenge": {
+        "label": "Challenge",
+        "plural": "Challenges",
+        "grp": "Completion",
+        "standin": "challenge",
+        "redact": 1,
+        "about": "The Progress menu's challenges by category, and the cheat each one unlocks."
+      },
+      "animal": {
+        "label": "Animal",
+        "plural": "Animals",
+        "grp": "World",
+        "standin": "animal",
+        "redact": 1,
+        "about": "Species to hunt, photograph and count, and where they live."
+      }
     }
   },
   "fact_attribute": [
@@ -476,6 +500,70 @@
       "entity_type": "media",
       "value_type": "text",
       "note": "What a station or show is: Music, Talk, or Hidden (unlocked in play)."
+    },
+    {
+      "code": "challenge_category",
+      "label": "Category",
+      "entity_type": "challenge",
+      "value_type": "text",
+      "note": "The Progress-menu category: Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival or Vehicle."
+    },
+    {
+      "code": "challenge_target",
+      "label": "Task",
+      "entity_type": "challenge",
+      "value_type": "text",
+      "note": "What the challenge asks, in our own words, with its count."
+    },
+    {
+      "code": "challenge_menu_order",
+      "label": "Place in its category",
+      "entity_type": "challenge",
+      "value_type": "number",
+      "note": "Where the menu lists it within its category, from 1."
+    },
+    {
+      "code": "animal_class",
+      "label": "Class",
+      "entity_type": "animal",
+      "value_type": "text",
+      "note": "mammal, bird, reptile, amphibian or fish."
+    },
+    {
+      "code": "huntable",
+      "label": "Can be hunted",
+      "entity_type": "animal",
+      "value_type": "boolean",
+      "note": "Whether its carcass can be skinned and sold."
+    },
+    {
+      "code": "pelt_value",
+      "label": "Pelt sells for",
+      "entity_type": "animal",
+      "value_type": "number",
+      "unit": "$",
+      "note": "What a pristine pelt sells for; the note that says so is the attribute's claim."
+    },
+    {
+      "code": "pristine_weapon",
+      "label": "Keeps it pristine",
+      "entity_type": "animal",
+      "value_type": "text",
+      "note": "The weapon class that leaves a pristine carcass."
+    },
+    {
+      "code": "photographable",
+      "label": "Counts for wildlife photos",
+      "entity_type": "animal",
+      "value_type": "boolean",
+      "note": "Whether a photo of it counts toward the wildlife set."
+    },
+    {
+      "code": "rarity",
+      "label": "Rarity",
+      "entity_type": "animal",
+      "value_type": "text",
+      "note": "rare or legendary, only where a source says so."
     }
   ],
   "search": {
