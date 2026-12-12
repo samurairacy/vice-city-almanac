@@ -1093,7 +1093,7 @@
       kicker: label('entity_type', e.type),
       crumbs: [browseCrumb(), { label: info.title, href: href('type', e.type) }]
     }) + u.empty('held', 'This entry is held back. ' + why, { action: actions });
-    return { title: name, html: page(html) };
+    return { title: vis().title(name), html: page(html) };
   }
 
   function yesNo(v) { return v === true ? 'Yes' : v === false ? 'No' : ''; }
@@ -2526,7 +2526,7 @@
 
     return page(parts.join(''));
     }
-    var out = { title: vis().name(e, { scope: scope }), html: v.peeked && vis().reveal ? vis().reveal(render) : render() };
+    var out = { title: vis().title(vis().name(e, { scope: scope })), html: v.peeked && vis().reveal ? vis().reveal(render) : render() };
     if (query.note) out.after = function (root) { return landOnNote(root, query.note); };
     return out;
   }

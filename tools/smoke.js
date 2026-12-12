@@ -731,6 +731,78 @@ function huntRedacted(info) {
   return out;
 }
 
+/* ---------- later chapter numbers and held titles on every page (round eighteen) ----------
+ *
+ * At ceiling 0, and at ceiling 1 past the horizon, a chapter number ahead of
+ * the reader is not printed (D-057). And a source title that redaction would
+ * change is printed nowhere, whole or half-redacted, and its address is no
+ * link where it spells what the title held. Every page smoke renders at those
+ * positions is read for both; so are every run's Changes page, guide,
+ * checklist and dispute, and the source records (the held-title sources and every
+ * twentieth key) in pageSweep() below.
+ */
+const LATER_CH = /\b(?:Chapters?|Ch\.?)\s*([1-5])((?:\s*(?:,|and|or|to|through|&|[–—-])\s*(?:Chapter\s*)?[1-5]\b)*)/g;
+function pageText(html) { return huntDecode(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' '); }
+function laterNumbersIn(html, bound) {
+  if (!(bound < 99)) return [];
+  const t = pageText(html), out = [];
+  let m; LATER_CH.lastIndex = 0;
+  while ((m = LATER_CH.exec(t))) {
+    const ns = [+m[1]].concat((m[2].match(/[1-5]/g) || []).map(Number));
+    if (ns.some((n) => n > bound)) out.push('…' + t.slice(Math.max(0, m.index - 40), m.index + m[0].length + 20) + '…');
+  }
+  return out;
+}
+// The sources whose titles are held at this position. A title that redacts to
+// the held-sentence notice is matched whole only: the notice is on many pages.
+function heldTitlesNow() {
+  return store.sources().filter((s) => s.title).map((s) => ({ s, v: vis.source(s) })).filter((x) => x.v.open && x.v.redacted).map((x) => {
+    const half = vis.redact(x.s.title);
+    return { s: x.s, half: half !== x.s.title && half.length > 12 && !/^\(/.test(half) ? half : null, linkHeld: !!x.v.linkHeld, rec: VCA.href('source', x.s.key) };
+  });
+}
+function heldTitlesIn(html, held) {
+  if (!held.length) return [];
+  const t = pageText(html), out = [];
+  const hrefs = []; String(html || '').replace(/\bhref="([^"]*)"/g, (m, v) => { hrefs.push(huntDecode(v)); return m; });
+  held.forEach((h) => {
+    if (t.indexOf(h.s.title) >= 0) out.push({ kind: 'title', key: h.s.key, how: 'printed whole' });
+    else if (h.half && t.indexOf(h.half) >= 0) out.push({ kind: 'title', key: h.s.key, how: 'printed half-redacted' });
+    if (h.linkHeld && hrefs.some((x) => x === h.rec || (h.s.url && x === h.s.url))) out.push({ kind: 'link', key: h.s.key, how: 'its address is a link' });
+  });
+  return out;
+}
+const pageFaults = new Map();   // "kind|state|what" -> [where]
+function pageFault(kind, state, what, where) {
+  const id = kind + '|' + state + '|' + what;
+  if (!pageFaults.has(id)) pageFaults.set(id, []);
+  const list = pageFaults.get(id);
+  if (list.length < 2) list.push(where);
+}
+// The tab title is printed text too (app.js sets it unchanged): it is read
+// with the page, as a heading of its own.
+function pageWithTitle(out) {
+  return String((out && out.html) || '') + '<h1 data-tab-title>' + String((out && out.title) || '').replace(/[<>]/g, ' ') + '</h1>';
+}
+// A tab title the redactor would still change was printed without passing
+// through the rule (a view returns it; app.js adds no redaction step). Checked
+// at every position, for every page smoke renders.
+function titleCheck(out, state, where) {
+  const t = String((out && out.title) || '');
+  if (t && realRedact(t) !== t) pageFault('tab title', state, 'the redactor would change it', where);
+}
+function pageChecks(ctx, html, state, where) {
+  if (!ctx) return;
+  laterNumbersIn(html, ctx.bound).forEach((at) => pageFault('later chapter', state, at, where));
+  heldTitlesIn(html, ctx.held).forEach((f) => pageFault('held ' + f.kind, state, f.key + ' (' + f.how + ')', where));
+}
+// A position the two checks apply at: ceiling 0 or 1, not finished.
+function pageContext(st) {
+  const c = profile.get().ceiling;
+  if (st.name === 'finished' || (c !== 0 && c !== 1)) return null;
+  return { bound: vis.chapterBound(), held: heldTitlesNow() };
+}
+
 /* ---------- run ---------- */
 
 let calls = 0;
@@ -762,6 +834,8 @@ for (const st of STATES) {
   if (hunt) streetCheck(VCA, st.name);
   if (hunt) keptCheck(VCA, st.name);
   if (hunt) standInsAhead(VCA, profile).forEach((x) => fail('stand-in from ahead [' + st.name + ']: ' + x.key + ' (Chapter ' + x.chapter + ') stands in as ' + JSON.stringify(x.label)));
+  watching = false;
+  const pageCtx = hunt ? pageContext(st) : null;
   currentState = st.name;
   watching = !!hunt;
   for (const route of routes) {
@@ -819,6 +893,9 @@ for (const st of STATES) {
             if (v.action && lc.indexOf(FIX.action) >= 0 && /^\/changes/.test(route.pattern)) FIX.seenAction++;
           }
         }
+        pageChecks(pageCtx, pageWithTitle(out), st.name, where.replace(/ \[[^\]]*\]$/, ''));
+        // A search title repeats what the reader typed; the hunt allows that too.
+        if (!query.q) titleCheck(out, st.name, where.replace(/ \[[^\]]*\]$/, ''));
         if (hunt) {
           huntPage(hunt, out.html, out.title, query.q, Object.values(params)).forEach((f) => {
             const id = f.kind + '|' + st.name + '|' + f.name + ' (' + f.key + ')';
@@ -881,6 +958,68 @@ if (FIX) {
     }
   }
 })();
+
+/* ---------- every Changes page, guide, checklist and a set of source records (round eighteen) ----------
+ * The route table renders one of each. At the ceiling-0 and ceiling-1
+ * positions every run's Changes page, guide, checklist and dispute is read
+ * for later chapter numbers and held titles; and the source records of the
+ * held-title sources, with every twentieth source key in sorted order, are
+ * hunted as well. (Every record at every such position would add about three
+ * minutes to smoke; the held-title sources are the ones the record rules
+ * touch, and the sample keeps the rest in view.) */
+(function pageSweep() {
+  const changes = routes.find((r) => r.pattern === '/changes/:run?');
+  const guide = routes.find((r) => r.pattern === '/guides/:key?');
+  const track = routes.find((r) => r.pattern === '/track/:list');
+  const dispute = routes.find((r) => r.pattern === '/disputes/:key?');
+  const record = routes.find((r) => r.pattern === '/sources/:key?');
+  const sample = store.sources().map((s) => s.key).sort().filter((k, i) => i % 20 === 0);
+  let pages = 0, records = 0;
+  for (const st of STATES) {
+    st.setup();
+    const ctx = pageContext(st);
+    if (!ctx) continue;
+    const hunt = huntSetup(VCA);
+    const render = (route, params, own, label) => {
+      calls++; pages++;
+      let out;
+      try { out = route.handler(params, {}); } catch (err) { fail('threw: ' + label + ' [' + st.name + ']'); return; }
+      if (typeof out === 'string') out = { title: '', html: out };
+      pageChecks(ctx, pageWithTitle(out), st.name, label);
+      titleCheck(out, st.name, label);
+      huntPage(hunt, out.html, out.title, null, own).forEach((f) => {
+        const id = f.kind + '|' + st.name + '|' + f.name + ' (' + f.key + ')';
+        if (!leaks.has(id)) leaks.set(id, []);
+        const list = leaks.get(id);
+        if (list.length < 2) list.push(label + (f.kind === 'address' ? ' → ' + f.at.slice(0, 120) : ''));
+      });
+      return out;
+    };
+    if (changes) store.runs().forEach((r) => render(changes, { run: r.key }, [r.key], '/changes/' + r.key));
+    if (guide) store.guides().forEach((g) => render(guide, { key: g.key }, [g.key], '/guides/' + g.key));
+    if (track) store.checklists().forEach((l) => render(track, { list: l.key }, [l.key], '/track/' + l.key));
+    if (dispute) store.disputes().forEach((d) => render(dispute, { key: d.key }, [d.key], '/disputes/' + d.key));
+    if (record) {
+      const keys = new Set(sample.concat(ctx.held.map((h) => h.s.key)));
+      keys.forEach((k) => {
+        const s = store.source(k);
+        const out = render(record, { key: k }, [k], '/sources/' + k);
+        records++;
+        if (!out || !s) return;
+        const v = vis.source(s);
+        // A held source's record prints neither its title nor its address.
+        if ((!v.open || v.linkHeld) && ((s.title && pageText(pageWithTitle(out)).indexOf(s.title) >= 0) || (s.url && out.html.indexOf('href="' + s.url) >= 0)))
+          pageFault('held record', st.name, k + ' (prints its title or address)', '/sources/' + k);
+      });
+    }
+  }
+  notes.push('page sweep: ' + pages + ' page(s) at the ceiling-0 and ceiling-1 positions (every Changes page, guide, checklist and dispute; ' + records + ' source record(s): the held-title sources and every twentieth key of ' + store.sources().length + ')');
+})();
+
+pageFaults.forEach((wheres, id) => {
+  const [kind, state, what] = id.split('|');
+  fail(kind + ' [' + state + ']: ' + what + ' at ' + wheres.join('; '));
+});
 
 /* ---------- readers with no chapter of their own (D-043, round eleven) ----------
  * A first visit and a reader who has not started have been shown nothing. At

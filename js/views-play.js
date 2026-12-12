@@ -151,7 +151,7 @@
   // A veiled mission's stand-in makes a poor title ("Before A later mission"):
   // name it by position instead ("Before the last story mission of Chapter 3").
   function beforeTitle(m) {
-    return views().closingTitle ? views().closingTitle(pointFor(m)) : (vis().entity(m).open ? 'Before ' + vis().name(m) : 'Before your next closing point');
+    return vis().title(views().closingTitle ? views().closingTitle(pointFor(m)) : (vis().entity(m).open ? 'Before ' + vis().name(m) : 'Before your next closing point'));
   }
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
 
@@ -597,7 +597,7 @@
         (eSplit.shown.length > shown.length ? '<p class="muted">' + esc(plural(eSplit.shown.length - shown.length, 'more entry', 'more entries') + ' in Browse.') + '</p>' : '') +
         u.veil(eSplit.held, eScope), 'First met in this chapter');
     }
-    return { title: title, html: page(out) };
+    return { title: vis().title(title), html: page(out) };
   }
 
   /* ================================================================

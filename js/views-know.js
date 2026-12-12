@@ -659,7 +659,7 @@
       claims.map(function (c) { return u.claimCard(c, { noDispute: true, scope: scope, showEntities: true }); }).join(''));
     body += u.note('info', '<b>Seen this first-hand?</b> Tell us what happened in your game, on which platform and version. ' +
       '<a href="' + esc(page('about/corrections', { d: d.key })) + '">Report what you saw</a>');
-    return { title: question, html: wrap(head, body) };
+    return { title: vis().title(question, 70), html: wrap(head, body) };
   }
 
   route('/disputes/:key?', function (params, query) {
@@ -1061,7 +1061,16 @@
     if (!src) return notFound('Source not found', 'Source', 'There is no source at this address.', crumbs, { label: 'All sources', href: page('sources') });
     var scope = 'source:' + src.key;
     var open = sourceOpen(src, scope);
+    // The heading and the tab title are printed text: through the rule, as a
+    // note's are. A name the redactor would change stands in as publisher and
+    // kind (as a held title does on the card), not as a half-redacted string,
+    // and stays so after a peek: the peeked card below shows the full title.
     var name = sourceName(src);
+    if (vis().redact(name) !== name) {
+      var kind = label('source_kind', src.kind), pub = src.publisher || '';
+      name = pub && kind ? pub + ' · ' + kind : (pub || kind || 'Source');
+    }
+    name = vis().title(name, 70);
     var head = u.pageHead(name, { kicker: 'Source · tier ' + src.tier, crumbs: crumbs });
     var body = '';
     // Reached by a typed or saved address: a source whose title and link are
@@ -1087,7 +1096,7 @@
     var acc = src.access ? lookupRow('access_mode', src.access) : null;
     var facts = [
       '<b>Tier ' + esc(src.tier) + ', ' + esc(tierRow ? tierRow.label.toLowerCase() : '') + '.</b> ' + esc(tierWhat(src.tier)) + '. ' + esc(TIER_USE[src.tier] || ''),
-      '<b>Publisher.</b> ' + esc(src.publisher || 'Not recorded') + (src.community && src.community.name ? ' · ' + esc(src.community.name) : '') + ' · ' + esc(label('source_kind', src.kind))
+      '<b>Publisher.</b> ' + esc(src.publisher || 'Not recorded') + (src.community && src.community.name && vis().redact(src.community.name) === src.community.name ? ' · ' + esc(src.community.name) : '') + ' · ' + esc(label('source_kind', src.kind))
     ];
     if (acc && src.access === 'refused') {
       // D-054: one plain sentence; the table's label and note would repeat it.
