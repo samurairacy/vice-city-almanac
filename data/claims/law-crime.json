@@ -5239,7 +5239,8 @@
     ],
     "entities": [
       "activity:bank-robbery",
-      "system:completion-checklist"
+      "system:completion-checklist",
+      "activity:small-bank-jobs"
     ],
     "sources": [
       {
@@ -5268,7 +5269,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -25952,7 +25953,8 @@
       "repeat heists post game"
     ],
     "entities": [
-      "activity:large-bank-vaults"
+      "activity:large-bank-vaults",
+      "activity:bank-robbery"
     ],
     "sources": [
       {
@@ -25985,7 +25987,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -35493,6 +35495,199 @@
       }
     ],
     "first_seen": "2026-12-14",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.pawn-shop-jobs-take-and-restock",
+    "text": "Pawn Shop Jobs open after Coffee Break in Chapter 2; a shop's map card shows a take of $1,000 to $12,000, and a robbed shop closes and restocks.",
+    "detail": "Drawn from story-structure.coffee-break-unlocks-pawn-hunting, economy.robberies-early-takes, economy.robbed-stores-restock.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activity-depth"
+    ],
+    "asks": [
+      "pawn shop jobs open when",
+      "how much does a pawn shop pay",
+      "can i rob a pawn shop again",
+      "pawn shop restock",
+      "pawn shop take value",
+      "does a pawn shop reset after robbery"
+    ],
+    "entities": [
+      "activity:pawn-shops"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.coffee-break-unlocks-pawn-hunting, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.coffee-break-unlocks-pawn-hunting, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://gta.wiki/w/Smash_'n'_Grabs",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.coffee-break-unlocks-pawn-hunting, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://finalboss.io/gta-6-smash-n-grab-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.coffee-break-unlocks-pawn-hunting, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.coffee-break-unlocks-pawn-hunting, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-make-money-fast-single-player-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports economy.robberies-early-takes, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://gamerant.com/gta-6-best-ways-to-make-money-fast-chapter-1/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports economy.robberies-early-takes, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports economy.robbed-stores-restock, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://allthings.how/?p=369961",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports economy.robbed-stores-restock, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://meowdb.com/gta6/robberies",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports economy.robbed-stores-restock, which this note draws on (activity depth 1)."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.small-bank-jobs-open-and-100",
+    "text": "Small bank jobs open after Credit Check in Chapter 3, and 100% needs all 14.",
+    "detail": "Drawn from story-structure.credit-check-unlocks, law-crime.all-banks-for-100-percent.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activity-depth"
+    ],
+    "asks": [
+      "when can i rob small banks",
+      "how many small banks for 100%",
+      "which mission opens small banks",
+      "do i need every small bank",
+      "small bank robberies chapter",
+      "bank jobs unlock mission"
+    ],
+    "entities": [
+      "activity:small-bank-jobs"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.credit-check-unlocks, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.credit-check-unlocks, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-credit-check-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.credit-check-unlocks, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-open-bank-vaults-in-gta-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports law-crime.all-banks-for-100-percent, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://gta.wiki/w/Bank_Jobs",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports law-crime.all-banks-for-100-percent, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://finalboss.io/gta-6-bank-jobs-vaults",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports law-crime.all-banks-for-100-percent, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://meowdb.com/gta6/robberies",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports law-crime.all-banks-for-100-percent, which this note draws on (activity depth 1)."
+      }
+    ],
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,

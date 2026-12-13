@@ -2519,3 +2519,19 @@ found two causes.
 | Reversed | The overseer had said five Vice City random events would come out if the template repair did not restore "random events in vice city". It did not, and they stay: the scope is an entry for everything, and the cure is wording, sent to the editor |
 | Refused | A change to the leak hunt that would ignore a held source title when an open source has the same words. The hunt had found one of two twin rows graded and the other not; that is settled in the data |
 | The model | The pretrained model's gain, held out, is about 1.4 points (0.3 to 2.6 over eight sets): real, small. Put to the owner as that, with a 25 MB fetch; default until they rule: fetched only when the reader turns it on |
+
+## D-075 · 2026-12-13 · The gate did not see the search page; a diff that removes results is tested by what is removed
+
+A diff meant to stop a search for a held name returning open entries
+through an alias went to review inside a larger package that reported
+clean on every leak hunt. The search engineer rendered every bank
+phrasing's page at four positions with and without it.
+
+| | |
+| :-- | :-- |
+| What it did | It took a typed word as suspect when it shared a three-letter prefix with any word of any held name. A not-started reader has 953 held names made of ordinary words (car, money, where, how, bowling). 403 answers left the page altogether; "bowling alley" at not started went from 24 results to 1; thirteen more answered pages said nothing was documented |
+| Why no test showed it | A result taken away leaks nothing, so the hunts were clean. And the question harness ranks the engine's results itself and never passes through the page's own result view, so the four gated lines were identical with and without it |
+| Chosen | The diff is out and comes back narrow: withhold a hit only when the typed word is, whole, a held name of a person, group or place that no open text prints at that position, and the hit matched through nothing but a field the card does not print |
+| Gate | A page-level check goes into the gate: it fails if the page shows fewer answers than the engine returns. Until it is in, nothing that changes what a search page shows is gated without a page-level run |
+| Rule | For any change that holds more back, the test is what a reader who may see the answer has lost: the four lines, the wrongly-withheld count and the page itself. "No leaks" is half a result. The overseer read it as the whole |
+| Depth | A depth pass writes facts and links first; a new note only for what no held note states. A note whose only backing is one held note is that note said twice, and it outranked its source on five questions before it was cut |

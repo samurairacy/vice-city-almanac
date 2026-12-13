@@ -246,10 +246,18 @@
     ],
     "attrs": {
       "kind": "robbery",
-      "repeatable": null,
+      "repeatable": true,
       "duo": true,
       "trains": [],
-      "rewards": "Jewelry worth roughly $1,000 to $25,000 per store, sold to a fence"
+      "rewards": "Jewelry worth roughly $1,000 to $25,000 per store, sold to a fence",
+      "counts_for_100": {
+        "value": "yes",
+        "claim": "completion.checklist-smash-n-grabs"
+      },
+      "activity_unlock": {
+        "value": "Pawn shops partway into Chapter 2; jewelry stores in Chapter 3",
+        "claim": "completion.robbery-unlocks"
+      }
     },
     "sources": [
       "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
@@ -272,10 +280,18 @@
     ],
     "attrs": {
       "kind": "robbery",
-      "repeatable": null,
+      "repeatable": true,
       "duo": true,
       "trains": [],
-      "rewards": "Marked bills; big vaults about $65,000 to $205,000 with the Dye Pack Jammer"
+      "rewards": "Marked bills; big vaults about $65,000 to $205,000 with the Dye Pack Jammer",
+      "counts_for_100": {
+        "value": "yes",
+        "claim": "law-crime.all-banks-for-100-percent"
+      },
+      "activity_unlock": {
+        "value": "Small banks after Credit Check; vaults after an optional mission late in Chapter 4",
+        "claim": "law-crime.bank-target-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/gta-6/articles/how-to-open-bank-vaults-in-gta-6",
@@ -298,10 +314,14 @@
     ],
     "attrs": {
       "kind": "raid",
-      "repeatable": null,
+      "repeatable": true,
       "duo": null,
       "trains": [],
-      "rewards": "Cash, narcotics and valuables in stash bags"
+      "rewards": "Cash, narcotics and valuables in stash bags",
+      "counts_for_100": {
+        "value": "yes",
+        "claim": "completion.checklist-gang-ops"
+      }
     },
     "sources": [
       "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",
@@ -352,7 +372,11 @@
       "repeatable": true,
       "duo": null,
       "trains": [],
-      "rewards": "Marked bills: roughly $6,000 to $10,000 per ATM; more from Yasmani's marked targets"
+      "rewards": "Marked bills: roughly $6,000 to $10,000 per ATM; more from Yasmani's marked targets",
+      "activity_unlock": {
+        "value": "Yasmani's marked ATMs: Chapter 3, after his Jewelry Jobs and Credit Check",
+        "claim": "law-crime.atm-jobs-unlock"
+      }
     },
     "sources": [
       "https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide",

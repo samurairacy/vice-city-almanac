@@ -5462,7 +5462,9 @@
       "activity:unique-races",
       "location:thrillbilly-mud-club",
       "mission:thrillbillies",
-      "character:mud-club-biker-leader"
+      "character:mud-club-biker-leader",
+      "activity:mud-club-dirt-track-races",
+      "activity:mud-club-oval-races"
     ],
     "sources": [
       {
@@ -5479,7 +5481,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -10217,7 +10219,8 @@
       "mission:island-dreams",
       "collectible-set:kenton-sets",
       "collectible-set:meteorites",
-      "collectible-set:doubloons"
+      "collectible-set:doubloons",
+      "activity:treasure-diving"
     ],
     "sources": [
       {
@@ -10240,7 +10243,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -15400,7 +15403,10 @@
     ],
     "entities": [
       "activity:shooting-range-challenge",
-      "location:griffin-shooting-range"
+      "location:griffin-shooting-range",
+      "activity:griffin-compound-range",
+      "activity:griffin-maze-range",
+      "activity:griffin-villa-range"
     ],
     "sources": [
       {
@@ -15411,7 +15417,7 @@
       }
     ],
     "first_seen": "2026-12-02",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -15446,7 +15452,10 @@
     ],
     "entities": [
       "activity:shooting-range-challenge",
-      "location:rodgers-ranch-shooting-range"
+      "location:rodgers-ranch-shooting-range",
+      "activity:rodgers-alien-range",
+      "activity:rodgers-cops-and-robbers-range",
+      "activity:rodgers-saloon-range"
     ],
     "sources": [
       {
@@ -15457,7 +15466,7 @@
       }
     ],
     "first_seen": "2026-12-02",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -28106,7 +28115,8 @@
       "location:nine1nine",
       "location:delights-cabaret",
       "activity:bret-vogel-hunting",
-      "location:jack-of-hearts"
+      "location:jack-of-hearts",
+      "activity:golf"
     ],
     "sources": [
       {
@@ -28147,7 +28157,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -53339,6 +53349,622 @@
       }
     ],
     "first_seen": "2026-11-27",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.golf-pay-and-opening",
+    "text": "Golf is open from Chapter 1, and no guide read gives a cash prize for a round.",
+    "detail": "Drawn from world-activities.when-activities-open, completion.activities-what-counts-and-pays. Pages read on what activities pay: Output Lag, The Click, Timesaver, gta6heists.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activity-depth"
+    ],
+    "asks": [
+      "does golf pay money",
+      "when can i play golf",
+      "cash for winning at golf",
+      "is golf open from the start",
+      "what do you get for golf",
+      "golf rewards cash"
+    ],
+    "entities": [
+      "activity:golf"
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/top-10-things-safehouse-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.when-activities-open, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gfinityesports.com/article/gta-6-strip-clubs-locations-prices-and-everything-you-can-do-inside",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.when-activities-open, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.smartworld.it/news/gta-6-golf-minigolf-leonida-strutture.html",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.when-activities-open, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gameleap.com/articles/gta-6-side-activities-businesses",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.when-activities-open, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-races",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.when-activities-open, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.when-activities-open, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-side-activities",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gta6heists.com/money/street-races",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-street-races-yago/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.knife-flights-pay-and-100",
+    "text": "Knife Flights: no guide read gives a cash prize for one; they count toward the stunt total for 100%.",
+    "detail": "Drawn from completion.activities-what-counts-and-pays, world-activities.stunts-397. Pages read on what activities pay: Output Lag, The Click, Timesaver, gta6heists.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activity-depth"
+    ],
+    "asks": [
+      "do knife flights pay",
+      "knife flight reward",
+      "do knife flights count for completion",
+      "what do i get for knife flights",
+      "knife flight prize money",
+      "are knife flights needed"
+    ],
+    "entities": [
+      "activity:knife-flights"
+    ],
+    "sources": [
+      {
+        "url": "https://timesaver.gg/blog/gta-6-side-activities",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gta6heists.com/money/street-races",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-street-races-yago/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.stunts-397, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.stunts-397, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.stunts-397, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/?p=381132",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.stunts-397, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.stunts-397, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-all-knife-flight-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.stunts-397, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-stunts",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.stunts-397, which this note draws on (activity depth 1)."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.mini-golf-open-and-100",
+    "text": "Mini golf needs no mission: pay the attendant at the course. Two of the three courses count for 100%.",
+    "detail": "Drawn from world-activities.golf-how-to-start, world-activities.golf-courses.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activity-depth"
+    ],
+    "asks": [
+      "how do i unlock mini golf",
+      "how many mini golf courses for 100%",
+      "is mini golf free",
+      "mini golf attendant",
+      "do i need all three mini golf courses",
+      "mini golf mission needed"
+    ],
+    "entities": [
+      "activity:mini-golf"
+    ],
+    "sources": [
+      {
+        "url": "https://www.smartworld.it/news/gta-6-golf-minigolf-leonida-strutture.html",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.golf-how-to-start, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://finalboss.io/gta-6-golf-mini-golf-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.golf-how-to-start, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.golf-courses, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.golf-courses, which this note draws on (activity depth 1)."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.street-trash-iii-where",
+    "text": "Street Trash III is on the console Feng Shui leaves at Jason's house; no guide read gives a prize, and starting it counts for 100%.",
+    "detail": "Drawn from story-structure.feng-shui-console, completion.activities-what-counts-and-pays, world-activities.video-games-4. Pages read on what activities pay: Output Lag, The Click, Timesaver, gta6heists.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activity-depth"
+    ],
+    "asks": [
+      "where can i play street trash",
+      "street trash iii console",
+      "does street trash count for 100%",
+      "street trash reward",
+      "jason's house video game",
+      "how to play street trash iii"
+    ],
+    "entities": [
+      "activity:street-trash-iii"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-feng-shui-mission-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.feng-shui-console, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-side-activities",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gta6heists.com/money/street-races",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-street-races-yago/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-video-game-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://game-checklists.com/gta6/activities-checklist/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.tenebrae-lux-where",
+    "text": "Tenebrae Lux is on the console Feng Shui leaves at Jason's house; no guide read gives a prize, and starting it counts for 100%.",
+    "detail": "Drawn from story-structure.feng-shui-console, completion.activities-what-counts-and-pays, world-activities.video-games-4. Pages read on what activities pay: Output Lag, The Click, Timesaver, gta6heists.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activity-depth"
+    ],
+    "asks": [
+      "where can i play tenebrae lux",
+      "tenebrae lux console",
+      "does tenebrae lux count for 100%",
+      "tenebrae lux reward",
+      "joysystem games at home",
+      "how to play tenebrae lux"
+    ],
+    "entities": [
+      "activity:tenebrae-lux"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-feng-shui-mission-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.feng-shui-console, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-side-activities",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gta6heists.com/money/street-races",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-street-races-yago/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-video-game-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://game-checklists.com/gta6/activities-checklist/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.time-jackers-rewind-where",
+    "text": "Time Jackers Rewind is on the console Feng Shui leaves at Jason's house; no guide read gives a prize, and starting it counts for 100%.",
+    "detail": "Drawn from story-structure.feng-shui-console, completion.activities-what-counts-and-pays, world-activities.video-games-4. Pages read on what activities pay: Output Lag, The Click, Timesaver, gta6heists.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 1,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activity-depth"
+    ],
+    "asks": [
+      "where can i play time jackers",
+      "time jackers rewind console",
+      "does time jackers count for 100%",
+      "time jackers reward",
+      "home console game time jackers",
+      "how to play time jackers rewind"
+    ],
+    "entities": [
+      "activity:time-jackers-rewind"
+    ],
+    "sources": [
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-feng-shui-mission-walkthrough/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports story-structure.feng-shui-console, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://timesaver.gg/blog/gta-6-side-activities",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gta6heists.com/money/street-races",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-street-races-yago/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-video-game-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://game-checklists.com/gta6/activities-checklist/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-4, which this note draws on (activity depth 1)."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.video-games-pay-and-100",
+    "text": "Playing the video games pays nothing in any guide read: no prize, no cash. For 100%, starting each of the four once is enough.",
+    "detail": "Drawn from completion.activities-what-counts-and-pays, world-activities.video-games-start-counts. Pages read on what activities pay: Output Lag, The Click, Timesaver, gta6heists.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "activity-depth"
+    ],
+    "asks": [
+      "do video games give rewards",
+      "do the arcade games pay money",
+      "prize for beating a video game",
+      "in game arcade prize",
+      "is there a reward for the console games",
+      "do video games pay anything"
+    ],
+    "entities": [
+      "activity:video-games"
+    ],
+    "sources": [
+      {
+        "url": "https://timesaver.gg/blog/gta-6-side-activities",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.gta6heists.com/money/street-races",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-street-races-yago/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports completion.activities-what-counts-and-pays, which this note draws on (activity depth 1)."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-video-game-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Supports world-activities.video-games-start-counts, which this note draws on (activity depth 1)."
+      }
+    ],
+    "first_seen": "2026-11-18",
     "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
