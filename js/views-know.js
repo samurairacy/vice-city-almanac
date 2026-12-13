@@ -1078,7 +1078,10 @@
     // A reader who peeks has chosen to see what is held: the full card, title
     // and links, without redaction (as a peeked note shows its text).
     var peeked = vis().isPeeked(scope);
-    var linkHeld = !peeked && vis().source(src).linkHeld;
+    var vsrc = vis().source(src);
+    // Held for its address alone (its own grade): the card prints the title
+    // with no link, and says why.
+    var linkHeld = !peeked && vsrc.linkHeld && vsrc.redacted;
     if (peeked) {
       body += vis().reveal(function () { return u.sourceCard(src, { peeked: true }); }) +
         '<div class="peeked" role="note"><p class="peeked-text">' + u.icon('eye') + '<span>Shown in full because you peeked.</span></p>' +

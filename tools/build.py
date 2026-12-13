@@ -533,8 +533,24 @@ def load_sources(model, files):
                 title_spoiler, title_chapter = ts or 0, tc if ts else title_chapter
             elif tc is not None and title_chapter is None and title_spoiler:
                 title_chapter = tc
+        # The address's own grade (round twenty-four): the same reading, per
+        # address; the highest across files wins.
+        address_spoiler, address_chapter = 0, None
+        for d, r in group:
+            ag, ac = r.get("address_spoiler"), r.get("address_chapter")
+            if ag is not None and (not isinstance(ag, int) or isinstance(ag, bool) or not 0 <= ag <= 3):
+                R.add("Values not understood", f"{where}: address_spoiler {ag!r} is not 0 to 3; read as 3")
+                ag = 3
+            if ac is not None and (not isinstance(ac, int) or isinstance(ac, bool) or not 1 <= ac <= 5):
+                R.add("Values not understood", f"{where}: address_chapter {ac!r} is not 1 to 5; dropped")
+                ac = None
+            if (ag or 0) > address_spoiler or ((ag or 0) == address_spoiler and address_chapter is None):
+                address_spoiler, address_chapter = ag or 0, ac if ag else address_chapter
+            elif ac is not None and address_chapter is None and address_spoiler:
+                address_chapter = ac
         model.sources[url] = {
             "title_spoiler": title_spoiler, "title_chapter": title_chapter,
+            "address_spoiler": address_spoiler, "address_chapter": address_chapter,
             "url": url, "title": text_or_none(pick("title")) or url, "publisher": publisher, "kind": kind,
             "tier": tier, "author": text_or_none(pick("author")), "published_on": published,
             "community_key": community_key, "copy_of": norm_url(pick("copy_of")), "note": text_or_none(pick("note")),
@@ -1990,7 +2006,8 @@ def write_db(model, db):
                          "publisher_id": pub_id[s["publisher"]], "kind": s["kind"], "tier": s["tier"],
                          "author": s["author"], "published_on": s["published_on"],
                          "community_id": com_id.get(s["community_key"]), "copy_of_source_id": src_id.get(s["copy_of"]),
-                         "note": s["note"], "title_spoiler": s["title_spoiler"], "title_chapter": s["title_chapter"]}, u)
+                         "note": s["note"], "title_spoiler": s["title_spoiler"], "title_chapter": s["title_chapter"],
+                         "address_spoiler": s["address_spoiler"], "address_chapter": s["address_chapter"]}, u)
     for (u, rk), r in model.retrievals.items():
         W.ins("source_retrieval", {"source_id": src_id[u], "run_id": run_id[rk], "retrieved_on": r["retrieved_on"],
                                    "access": r["access"], "outcome": r["outcome"], "note": r.get("note")}, u)

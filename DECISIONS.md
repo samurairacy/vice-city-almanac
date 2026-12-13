@@ -2568,3 +2568,41 @@ Three questions that had been waiting were answered by the owner.
 | Stopping rule | The owner deferred it to the overseer. 95% and 85% in the first three on two fresh blind sets running, read at page level, stays as the bar at which search work stops and goes to upkeep. It is no longer when the project stops. Coverage is measured beside it: each kind of thing against its known total, with "no page gives it" recorded where that is the answer. Knowledge runs do not stop: a companion that is not re-checked goes stale |
 | dexerto.com | On hold at the owner's word. It is not opened in any browser or tool; its held notes stand as last read |
 | Still open | Whether the owner would weigh D-066 differently |
+
+## D-078 · 2026-12-13 · Images on the pages, under a fair-use policy
+
+Until now the rule was no game art, logos or screenshots anywhere. The
+owner changed it: the pages are to be enriched with images, as fair
+use by a non-commercial reference, and image files may be downloaded
+for that purpose without asking for each.
+
+| | |
+| :-- | :-- |
+| What changes | Images of the game may appear on entry pages and cards. Audio stays out; the owner asked for images |
+| The practice | Made to match the argument, as encyclopedias handle non-free images: one image per entry, to identify or explain that entry; low resolution; a visible credit and source; no galleries, wallpapers, full-size key art or whole-map tiles; the publisher's own published material before another fan's capture; nothing watermarked. Fair use is a defence, not a licence, and the owner was told so |
+| The record | Every image is a row in one manifest: source, bytes, what it shows, why it is used, credit, grade. An image not in the manifest is not on the site. All images sit in one directory, so any or all can be removed in one commit if a rights holder asks |
+| Spoilers | An image is content. It carries a grade at least its entry's, higher when it shows more than the entry's name does. A withheld image is absent from the page, address included. File names never describe a story event |
+| The site | Served from the site's own files, never hot-linked; a byte budget per image and per page; loaded lazily. Sites that refuse automated requests, reddit.com and dexerto.com are not requested for images either |
+| How | A dedicated session gathers a trial of about sixty, safe for a reader who has not started, with a design and diffs for the pages; the editor reviews the pages, the spoiler engineer the withholding; the changes pass the gate on their own. It goes wide by kind only after the trial is read, characters and missions last |
+| Left for when images ship | The README and the blueprint still say the Almanac uses no game art; they are true until the first image is live and are amended in that commit |
+
+## D-079 · 2026-12-13 · Tracks are rows, an item is graded by where it can be bought, and what the model is for
+
+Rulings given while the one-word-name package was at its gate and just
+after it passed (live at 2e2d5e1).
+
+| | |
+| :-- | :-- |
+| Radio tracks | A track is a generated entry of kind track: its name is the title, the artist is a fact, and it is related to each station that plays it. Tracks are not prose on a station. Read as prose, seven real artists who share a word with a held character's one-word name were blanked, the redactor working as designed |
+| How a track prints | Artist and title print whole. A row is held when a credited part of the artist (split on the usual joining words) equals a held entry's name or alias as a whole, or a held name of two or more words is found whole in artist or title; it then takes that entry's grade. A held one-word name inside a longer real name does not hold the row. The wider cut is for characters who are musicians in the story. A row is never below its station's grade |
+| Reading the list | The page that lists every station is longer than the reading tool's window. D-071 applies: the remaining windows are read once each; a window that returns only a summary, or is declined, is the answer for that window. Nothing was declined this time |
+| An item's grade | The lowest over the places that sell it, each place's grade raised by the note that places it there; then the higher of that and any clash with a held name. Something a reader can buy today at an open shop is not ahead of them. A held place on an open item shows as a count with a reason |
+| Items and search | Before any catalogue beyond the tattoo trial is generated, the rule for new kinds widens: an item leads only when its name is typed beside its kind's word, and an item the question did not ask for goes behind the rest of the first twenty. A tattoo named for an animal had led the question of where to find the animal. Kinds and their words sit in one table |
+| Item summaries | One shape per catalogue, so that the engine's cap on same-shaped entries applies. Who an item is for is a fact, not a word in the summary: repeated over thousands of items it drains the weight of the two leads' names |
+| Abbreviations | "ft.", "Mr.", "St." and their like do not end a sentence for the redactor. Every line the fix newly prints or drops is read before it gates |
+| A source's address | A source row can carry a grade for its address apart from its title, so that a link whose address names something ahead is held while the title prints. Inert until a row uses it; gates with the typo rule |
+| A held name typed as a word | The narrow search rule leaves out a held one-word name that the data's own prose writes as an ordinary lowercase word. The exempt words are listed in a file the checks read, so a new one appears in a diff |
+| Image file names | The entry's key and a number. The data file already ships every key and name to every reader; the rule protects the rendered page, and keys may not state a story outcome. No served file lists image addresses beyond what the data holds |
+| Rechecks | A note is not split to earn a higher status when the split moves the figure a reader asks about out of the note. Two pages that relay one original are not two independent pages; whether a source row should name the row it relays is with the editor |
+| The search model | Wordings written with the model's help and read by an editor measured at least as well as the model running in the page, with nothing for the reader to fetch. The next blind set measures three engines: as shipped, with the model in the page, and with the editor-read wordings. The acceptance rule must be one an editor can apply without the set's labels |
+| How to read a small difference | A data batch with no search change moves between none and seven phrasings of 10,744 on the larger bank. A difference under about ten is noise |

@@ -1257,6 +1257,43 @@ function sourceTitles() {
     } finally { src.titleSpoiler = was[0]; src.titleChapter = was[1]; }
     notes.push('title grade: one source graded in memory, held with its links at Chapter 1, ceiling 0; shown in reach and when finished');
   })();
+  // Round twenty-four: an address graded apart from its title. Above the
+  // reader's limit both links go and the title still prints, with the
+  // reason; another source with the same title is not held with it.
+  (function addressGrade() {
+    profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0 });
+    const full = (x) => { const v = vis.source(x); return v.open && !v.redacted && !v.address && !v.linkHeld; };
+    const src = store.sources().find((x) => x.url && !x.titleSpoiler && !x.addressSpoiler && x.title && full(x));
+    if (!src) { fail('address grade: no source shown in full at Chapter 1, ceiling 0'); return; }
+    const tag = 'address grade [' + src.key + ']';
+    if (!('addressSpoiler' in src)) fail(tag + ': the store does not carry addressSpoiler');
+    const twin = Object.assign({}, src, { key: src.key + '-twin', url: src.url + '#twin', addressSpoiler: 0, addressChapter: null, claims: src.claims });
+    const was = [src.addressSpoiler, src.addressChapter];
+    try {
+      src.addressSpoiler = 2; src.addressChapter = 3;
+      const vs = vis.source(src), row = VCA.ui.sourceRow(src), card = VCA.ui.sourceCard(src), mark = VCA.ui.sourceMark(src);
+      if (!vs.linkHeld) fail(tag + ': graded 2 (Chapter 3), its links are not held at Chapter 1, ceiling 0');
+      if (vs.redacted) fail(tag + ': the address grade holds the title too');
+      if (sourceLinks(src, row + card + mark).length) fail(tag + ': the graded address is still a link');
+      if (row.indexOf('href="' + src.url) >= 0 || card.indexOf('href="' + src.url) >= 0) fail(tag + ': the original is linked');
+      if (huntDecode(row).indexOf(src.title) < 0 || huntDecode(card).indexOf(src.title) < 0) fail(tag + ': the innocent title is not printed');
+      if (row.indexOf('Link held') < 0 || card.indexOf('Link held') < 0) fail(tag + ': held with no reason given');
+      const page = recRoute.handler({ key: src.key }, {});
+      if (huntDecode(page.html).indexOf(src.title) < 0) fail(tag + ': its record page does not print the innocent title');
+      if (sourceLinks(src, page.html).some((h) => h.indexOf(src.url) >= 0)) fail(tag + ': its record page links the original');
+      if (!full(twin)) fail(tag + ': a source with the same title and an ungraded address is held with it');
+      profile.set({ ceiling: 2 });
+      if (!vis.source(src).linkHeld) fail(tag + ': a Chapter 3 address past a Chapter 1 reader\'s horizon is linked at ceiling 2');
+      profile.reset(); profile.placeAt({ chapter: 3 }); profile.set({ ceiling: 2 });
+      if (vis.source(src).linkHeld) fail(tag + ': still held at Chapter 3, ceiling 2');
+      src.addressSpoiler = 1; src.addressChapter = 1;
+      profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0 });
+      if (vis.source(src).linkHeld) fail(tag + ': a grade 1 address from the reader\'s own chapter is held');
+      src.addressSpoiler = 3; profile.reset(); profile.placeAt({ stage: 'finished' });
+      if (vis.source(src).linkHeld) fail(tag + ': held from a finished reader');
+    } finally { src.addressSpoiler = was[0]; src.addressChapter = was[1]; profile.reset(); }
+    notes.push('address grade: one source graded in memory, its links held at Chapter 1, ceiling 0, with its title printed; a same-titled source not held; shown in reach and when finished');
+  })();
   // A reader who peeks on a held source's record has chosen to see it: the
   // full title and both links, and a way to hide it again.
   PEEK_FIXTURES.forEach((f) => {

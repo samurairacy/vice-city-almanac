@@ -11,6 +11,10 @@
     { "position": "finished", "q": "best shotgun", "first": "claim", "noList": true, "when": ["item:shotgun-ammo"] },
     {"position": "ch3", "q": "basketball", "expect": ["activity:basketball"], "top": 1, "why": "the frozen re-ranker lifted three challenges named after the activity above its entry (new kinds yield)"},
     {"position": "finished", "q": "impaler car location", "expect": ["vehicles-travel.ambrosia-impound-job", "vehicle:declasse-impaler-20", "vehicle:declasse-impaler-80", "vehicle:declasse-impaler-sz"], "top": 1, "why": "the maker's entry and range note were lifted above the Impalers it names (new kinds yield)"},
-    {"position": "finished", "q": "boar location", "first": "claim", "why": "an animal entry the question does not name (the Spotted Wild Boar) led (new kinds yield)"}
+    {"position": "finished", "q": "boar location", "first": "claim", "why": "an animal entry the question does not name (the Spotted Wild Boar) led (new kinds yield)"},
+    {"position": "finished", "q": "gta6 save corupted help", "expect": ["community.saves-will-not-load", "story-structure.lost-save-recovery-steps", "story-structure.crash-loses-since-last-autosave"], "why": "a misspelling with an English ending was taken as meant and matched only 'save' (doubled-letter typos)"},
+    {"position": "finished", "q": "agressive police", "expect": ["law-crime.three-layers-of-police-pressure", "law-crime.profile-shapes-police-aggression"], "why": "'agressive' was taken as meant and matched nothing (doubled-letter typos)"},
+    {"position": "finished", "q": "haunted", "expect": ["activity:night-road-haunted-car"], "top": 1, "why": "guard: a real word one letter from another ('hunted') is not corrected (doubled-letter typos)"},
+    {"position": "finished", "q": "hunted animals", "expect": ["activity:hunting"], "top": 1, "why": "guard: 'hunted' is not read as 'haunted' (doubled-letter typos)"}
   ]
 }

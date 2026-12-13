@@ -287,7 +287,8 @@
       access: null, retrieved: null, score: null, comments: null, views: null,
       copyOf: null, note: r.note || null, claims: [],
       // D-060: the headline's own grade; read only by the rule in profile.js
-      titleSpoiler: r.title_spoiler || 0, titleChapter: r.title_chapter || null
+      titleSpoiler: r.title_spoiler || 0, titleChapter: r.title_chapter || null,
+      addressSpoiler: r.address_spoiler || 0, addressChapter: r.address_chapter || null
     };
     s._copy = r.copy_of_source_id;
     srcById.set(r.source_id, s);
@@ -1937,6 +1938,12 @@
   // Almanac does not use: "haunted", "expansion" and "furious" are left as
   // typed. A word with an English ending is taken as meant.
   var READS_AS_ENGLISH = /(ed|ous|ness|ful|less|ive|ity|ise|ize|ly|ship|hood)$/;
+  function doubledFrom(a, b) {   // b is a with one letter doubled, or with one doubled letter single
+    if (Math.abs(a.length - b.length) !== 1) return false;
+    var lo = a.length < b.length ? a : b, hi = a.length < b.length ? b : a;
+    for (var i = 0; i < hi.length; i++) if (hi.charAt(i) !== lo.charAt(i)) break;
+    return i > 0 && hi.charAt(i) === hi.charAt(i - 1) && hi.slice(i + 1) === lo.slice(i) && READS_AS_ENGLISH.test(b);
+  }
   // A contraction typed without its apostrophe is a word, not a slip:
   // "wasnt" was respelled "wants" and "hadnt" "hasnt" (round ten).
   var CONTRACTIONS = setOf(
@@ -2301,7 +2308,10 @@
       // A typo: nothing matched the word or its start; try the nearest
       // spellings of a word of five letters or more.
       t.typo = null;
-      if (!exact && !t.phrase && !alts.some(function (a) { return a.how === 'prefix' || a.how === 'synonym'; }) && t.surface.length >= 5 && !/\d/.test(t.surface) && !READS_AS_ENGLISH.test(t.surface) && !ENGLISH[t.surface] && !CONTRACTIONS[t.surface]) {
+      if (!exact && !t.phrase && !alts.some(function (a) { return a.how === 'prefix' || a.how === 'synonym'; }) && t.surface.length >= 5 && !/\d/.test(t.surface) && !ENGLISH[t.surface] && !CONTRACTIONS[t.surface]) {
+        // A word with an English ending is taken as meant, unless it is one doubled letter from a word
+        // the Almanac uses with the same ending ("corupted", "succesful").
+        var engEnd = READS_AS_ENGLISH.test(t.surface);
         // One slip only: every correction readers needed in the banks is one
         // edit away, and two-edit fixes turned real words into others
         // (blackjack → backpack).
@@ -2311,6 +2321,7 @@
           if (Math.abs(c2.length - t.stem.length) > max || /\d/.test(c2)) continue;
           if (c2.charAt(0) !== t.stem.charAt(0)) continue;
           var dist = editDistance(t.stem, c2, max);
+          if (engEnd && !doubledFrom(t.surface, IX.surface.get(c2) || c2)) continue;
           if (dist === 1 && !likelySlip(t.stem, c2)) {
             // The words as typed may show the slip the stems hide ("vehicel").
             // (Its fuller forms only as a swap of two letters: "vehicel".)

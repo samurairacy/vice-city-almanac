@@ -1797,6 +1797,11 @@
       redacted = shown !== s.title || laterCh;
       linkHeld = laterCh || (redacted && addressShows(s, shown));
     }
+    // The address's own grade (round twenty-four): above the reader's limit
+    // the links are held, read as for a title; the title is left to its own
+    // grade and the redactor.
+    var ag = s.addressSpoiler || 0;
+    if (ag > 0 && (limitGrade(ag, s.addressChapter) > state.ceiling || (s.addressChapter && s.addressChapter > horizonLimit()))) linkHeld = true;
     for (var i = 0; i < s.claims.length; i++) {
       var c = store.claim(s.claims[i].claim);
       if (c && (claimGrade(c) <= state.ceiling || claimPassed(c))) return { open: true, reason: null, redacted: redacted, linkHeld: linkHeld };

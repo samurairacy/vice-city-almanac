@@ -1511,7 +1511,7 @@
       (metaHtml ? '<span class="srow-meta">' + metaHtml + '</span>' : '') + '</div></div>' +
       '<div class="srow-tags">' +
       (opts.stance ? '<span class="stance" data-stance="' + esc(opts.stance) + '">' + icon(STANCE_ICON[opts.stance] || 'dot') + esc(label('stance', opts.stance)) + '</span>' : '') +
-      accessLabel(access) + (titleHeld ? titleHeldTag(linkHeld) : '') + metrics(src, access) +
+      accessLabel(access) + (titleHeld ? titleHeldTag(linkHeld) : linkHeld ? linkHeldTag() : '') + metrics(src, access) +
       (vs.address || linkHeld ? '' : '<a class="srow-rec" href="' + esc(href('source', src.key)) + '">Source record</a>') + '</div>' +
       (opts.note && open ? '<p class="srow-note">' + esc(opts.note) + '</p>' : '') + '</div>';
   }
@@ -1527,6 +1527,8 @@
     return pub && kind ? pub + ' · ' + kind : (pub || kind || 'Source');
   }
   function titleHeldText(linkHeld) { return linkHeld ? 'Title and link held: they name something ahead of you' : 'Title held: it names something ahead of you'; }
+  var LINK_HELD_TEXT = 'Link held: its address names something ahead of you';
+  function linkHeldTag() { return '<span class="acc-full" data-acc="held">' + icon('veil') + LINK_HELD_TEXT + '</span>'; }
   function titleHeldTag(linkHeld) { return '<span class="acc-full" data-acc="held">' + icon('veil') + titleHeldText(linkHeld) + '</span>'; }
 
   // Per-row access in plain words; first-hand reading needs no flag.
@@ -1588,7 +1590,7 @@
     return '<article class="scard" data-t="' + esc(src.tier) + '"' + (open ? '' : ' data-veiled="true"') + '>' +
       '<p class="plate">' + esc(open ? sourceName(src) : publisherName(src)) + '</p>' +
       '<h3 class="scard-title">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + icon('ext') + '<span class="sr-only"> (opens the original in a new tab)</span></a>' : esc(title)) + '</h3>' +
-      (open ? (titleHeld ? '<p class="srow-held">' + icon('veil') + titleHeldText(linkHeld) + '</p>' : '') : '<p class="srow-held">' + icon('veil') + (vsc.address ? 'Source held back: its address names a story spoiler' : 'Headline held back: story spoiler') + '</p>') +
+      (open ? (titleHeld ? '<p class="srow-held">' + icon('veil') + titleHeldText(linkHeld) + '</p>' : linkHeld ? '<p class="srow-held">' + icon('veil') + LINK_HELD_TEXT + '</p>' : '') : '<p class="srow-held">' + icon('veil') + (vsc.address ? 'Source held back: its address names a story spoiler' : 'Headline held back: story spoiler') + '</p>') +
       '<dl class="facts facts--tight">' + rows.map(function (r) { return '<div class="fact"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' +
       (src.note && open ? '<p class="srow-note">' + esc(src.note) + '</p>' : '') +
       '<p class="scard-foot">' + (vsc.address || linkHeld ? '<span class="muted">' + esc(n ? plural(n, 'note rests', 'notes rest') + ' on it' : 'No note rests on it yet') + '</span>'

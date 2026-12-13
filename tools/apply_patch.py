@@ -41,7 +41,7 @@ CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chap
                     "status", "dispute", "text", "detail", "kind", "first_seen", "last_checked", "patched_by", "version",
                     "related", "asks"}
 SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher",
-                     "title_spoiler", "title_chapter"}
+                     "title_spoiler", "title_chapter", "address_spoiler", "address_chapter"}
 
 
 def title_grade_bad(s):
@@ -51,6 +51,11 @@ def title_grade_bad(s):
         return f"title_spoiler {ts!r} is not 0 to 3"
     if tc is not None and (not isinstance(tc, int) or isinstance(tc, bool) or not 1 <= tc <= 5):
         return f"title_chapter {tc!r} is not 1 to 5"
+    ag, ac = s.get("address_spoiler"), s.get("address_chapter")
+    if ag is not None and (not isinstance(ag, int) or isinstance(ag, bool) or not 0 <= ag <= 3):
+        return f"address_spoiler {ag!r} is not 0 to 3"
+    if ac is not None and (not isinstance(ac, int) or isinstance(ac, bool) or not 1 <= ac <= 5):
+        return f"address_chapter {ac!r} is not 1 to 5"
     return None
 CLAIM_SOURCE_FIELDS = {"claim", "url", "stance", "access", "basis", "note"}
 NEEDS_WHY = {"text", "status", "spoiler"}

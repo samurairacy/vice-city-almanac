@@ -68,8 +68,12 @@ The page works from `file://` except the SQL console.
 - Reddit reaches the Almanac only by relay through a model that can query it.
   Relayed claims are capped at `anecdotal`. Do not try to open Reddit by
   another route.
-- Paraphrase. Never reproduce a source's wording. No game art, logos,
-  screenshots or audio, anywhere.
+- Paraphrase. Never reproduce a source's wording. No audio, anywhere.
+- Images of the game are used only under the image policy (D-078): one per
+  entry, to identify or explain that entry; low resolution; credited, with
+  its source and reason in the image manifest; served from the site's own
+  files; graded for spoilers like any other content. No galleries, no
+  full-size art. An image not in the manifest is not on the site.
 - Natural keys (`mission:tourist-trap`, `economy.family-savings-cap`) are
   public identity: addresses and saved progress use them. Do not rename one
   without a redirect in `data/redirects.json`
