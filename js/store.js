@@ -900,7 +900,7 @@
     if (!def || !def.key || !def.title || !def.route) return;
     PAGES = PAGES.filter(function (p) { return p.key !== def.key; });
     PAGES.push(def);
-    IX = null; building = null; pageCache = null; containerCache = null;   // a page registered late joins the next build
+    IX = null; building = null; pageCache = null; containerCache = null; TPL_COMMON = null;   // a page registered late joins the next build
     if (PRE.checked && PRE.why === 'adopted') PRE.why = 'a page registered after it was adopted';
     PRE.data = null;   // made for the old pages
   }
@@ -1174,8 +1174,43 @@
     var domainLabel = function (code) { return code ? label('domain', code) : ''; };
     var tagLabel = function (k) { var t = tagByKey.get(k); return t ? t.label : k; };
 
+    // Template families: notes written to one pattern ("X is a convenience store in Y ...", "Registering
+    // the X costs ..."), the same text once the note's own entry names and the figures are taken out.
+    // A family of TPL_MIN or more counts as one document when a word's rarity is weighed (idf), so a
+    // hundred notes sharing "registering" or "random traffic" do not make those words cheap for every
+    // other note that uses them.
+    var TPL_MIN = 8, TPLN = null;
+    function tplSig(text) {
+      var t = String(text || '').replace(/(^|[^\w'’])([A-Z0-9$'’][\w'’.,–-]*)/g, '$1 qqnameqq ');
+      return norm(t).replace(/(qqnameqq\s*)+/g, '# ').replace(/\s+/g, ' ').trim();
+    }
+    function ownStems(text) {   // the stems of its names: words that start with a capital, after the first word
+      var out = [];
+      String(text || '').replace(/(^|[^\w'’])([A-Z][\w'’.,–-]*)/g, function (m, a, w) { words(w).forEach(function (x) { if (!STOP[x.s] && out.indexOf(x.s) < 0) out.push(x.s); }); return m; });
+      return out;
+    }
+    var TPLE = null;
+    function entSig(e) { return e.type + ' | ' + tplSig(e.summary || ''); }
+    // A set's own entry is never a member of a family: an entry that heads TPL_MIN or more notes of its own (a card
+    // set, a cheat's challenge list). D-068. Set notes are not exempted: where they are alike (the 21 Standout set
+    // notes) they are members of the set above them, and exempting them crowds that set's own count note.
+    var TPLHEAD = null;
+    function tplHead(k) {
+      if (!TPLHEAD) { TPLHEAD = new Map(); claimList.forEach(function (x) { (x.entities || []).forEach(function (ek) { TPLHEAD.set(ek, (TPLHEAD.get(ek) || 0) + 1); }); }); }
+      return (TPLHEAD.get(k) || 0) >= TPL_MIN;
+    }
+    function tplOf(c) {
+      if (!TPLN) { TPLN = new Map(); claimList.forEach(function (x) { var g = tplSig(x.text); TPLN.set(g, (TPLN.get(g) || 0) + 1); }); }
+      var g = tplSig(c.text); return TPLN.get(g) >= TPL_MIN ? g : null;
+    }
+    function tplOfEnt(e) {
+      if (!e.summary || tplHead(e.key)) return null;
+      if (!TPLE) { TPLE = new Map(); entList.forEach(function (x) { if (x.summary) { var g = entSig(x); TPLE.set(g, (TPLE.get(g) || 0) + 1); } }); }
+      var g = entSig(e); return TPLE.get(g) >= TPL_MIN ? g : null;
+    }
     function claimDoc(c) {
       var d = addDoc('claim', c.key, (STATUS_PRIOR[c.status] || 0.85) * (0.96 + 0.02 * (c.impact || 1)));
+      var tg = tplOf(c); if (tg) { d.tpl = tg; d.own = ownStems(c.text); }
       // A note that states a moment: a chapter, "after" a mission, what unlocks or opens.
       d.timing = TIMING_TEXT.test(c.text);
       field(d, c.text, 3);
@@ -1210,6 +1245,7 @@
 
     function entityDoc(e) {
       var d = addDoc('entity', e.key, e.isStub ? 0.7 : 1);
+      var tge = tplOfEnt(e); if (tge) { d.tpl = 'e ' + tge; d.own = words(e.name).map(function (x) { return x.s; }).filter(function (x) { return !STOP[x]; }); }
       field(d, e.name, 6, { name: true });
       if (e.type === 'chapter') field(d, e.name.replace(/^Chapter\s+\d+\s*[:.\-–—]\s*/i, ''), 5, { name: true });
       e.aliases.forEach(function (a) { field(d, a, 5, { name: true }); });
@@ -1385,7 +1421,9 @@
       var phrases = PHRASES.map(function (p) {
         return { words: words(p[0], true).map(function (x) { return x.w; }), alts: p[1].map(stem), text: p[0] };
       });
-      return { docs: docs, post: post, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, aliasOf: aliasOf, ms: 0, prebuilt: !!pre };
+      var df = new Map();
+      post.forEach(function (p, st) { var seen = new Set(), n = 0; for (var q = 0; q < p.length; q += 2) { var t = docs[p[q]].tpl; if (t) { if (seen.has(t)) continue; seen.add(t); } n++; } df.set(st, n); });
+      return { docs: docs, post: post, df: df, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, aliasOf: aliasOf, ms: 0, prebuilt: !!pre };
     }
 
     return {
@@ -1414,9 +1452,10 @@
   // is built in idle slices as before. Postings, aliases, synonyms and
   // phrases are always made here from the documents. The file is local: no
   // request leaves the site, and a script tag works from file://.
+  var TPL_KEEP = 0, TPL_TOP = 10, TPL_COMMON = null;
   var GROUP_LOOK = 6;
   var INDEX_FILE = 'js/kb-index.js', INDEX_FORMAT = 2, INDEX_SAMPLE = 64;
-  var DOC_FIELDS = { kind: 1, key: 1, prior: 1, w: 1, bi: 1, nb: 1, names: 1, digits: 1, timing: 1, askOnly: 1, askSets: 1, kindStems: 1 };
+  var DOC_FIELDS = { kind: 1, key: 1, prior: 1, w: 1, bi: 1, nb: 1, names: 1, digits: 1, timing: 1, askOnly: 1, askSets: 1, kindStems: 1, tpl: 1, own: 1 };
   var PRE = { state: 'none', data: null, checked: false, why: 'not requested' };
 
   function fnv(s) {
@@ -1451,6 +1490,7 @@
     if (d.askOnly) x.a = Array.from(d.askOnly, s);
     if (d.askSets) x.p = d.askSets.map(function (a) { return a.map(s); });
     if (d.kindStems) x.k = d.kindStems.map(s);
+    if (d.tpl) { x.f = s(d.tpl); x.o = (d.own || []).map(s); }
     // Word pairs as their two words (format 2): the pair strings were most
     // of the file.
     var bi = [];
@@ -1471,6 +1511,7 @@
     if (x.a) d.askOnly = new Set(x.a.map(S));
     if (x.p) d.askSets = x.p.map(function (a) { return a.map(S); });
     if (x.k) d.kindStems = x.k.map(S);
+    if (x.f !== undefined) { d.tpl = strings[x.f]; d.own = (x.o || []).map(S); }
     return d;
   }
 
@@ -1881,7 +1922,7 @@
 
   function idf(s) {
     var p = IX.post.get(s);
-    return p ? Math.log(1 + IX.docs.length / (p.length / 2)) : 0;
+    return p ? Math.log(1 + IX.docs.length / (IX.df ? IX.df.get(s) : p.length / 2)) : 0;
   }
 
   // Bounded edit distance with adjacent transpositions; > max returns max + 1.
@@ -2613,6 +2654,29 @@
       else if (group.ranked && lead) group = null;
     }
 
+    // Template families (D-065): a family of notes or entries written to one pattern shows at most
+    // TPL_KEEP members the question does not name before the re-ranker reads the first twenty; the rest
+    // go to the end of the list, in their order. A member
+    // is named when the question has one of its own names' words that most of its family lacks.
+    if (TPL_KEEP >= 0) {
+      var famCommon = TPL_COMMON || (TPL_COMMON = (function () {
+        var m = new Map(), n = new Map();
+        IX.docs.forEach(function (d) { if (!d.tpl || !d.own) return; n.set(d.tpl, (n.get(d.tpl) || 0) + 1); d.own.forEach(function (x) { var k = d.tpl + '\u0001' + x; m.set(k, (m.get(k) || 0) + 1); }); });
+        var common = new Set(); m.forEach(function (v, k) { var f = k.split('\u0001')[0]; if (v * 2 > n.get(f)) common.add(k); });
+        return common;
+      })());
+      var qs = new Set(); T.forEach(function (t) { t.alts.forEach(function (a) { qs.add(a.s); }); });
+      var kept = [], later = [], seenF = {};
+      hits.forEach(function (h, i) {
+        var d = IX.docs[h._d];
+        if (d && d.tpl) {
+          var named = (d.own || []).some(function (x) { return qs.has(x) && !famCommon.has(d.tpl + '\u0001' + x); });
+          if (!named) { seenF[d.tpl] = (seenF[d.tpl] || 0) + 1; if (seenF[d.tpl] > TPL_KEEP) { later.push(h); return; } }
+        }
+        kept.push(h);
+      });
+      if (later.length) { hits.length = 0; Array.prototype.push.apply(hits, kept.concat(later)); }
+    }
     // D-051: the re-ranker re-orders the first twenty, once its file is here.
     if (RANK) rankHits(q, P, T, nT, nShown, impTotal, hits, stemOf, opts);
 

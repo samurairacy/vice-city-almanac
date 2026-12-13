@@ -1,43 +1,13 @@
 {
-  "about": "Search-order cases for tools/smoke.js (D-068), group-word step: the cases the group fix makes pass and the guard. The template cases join with the template repair.",
+  "about": "Search-order cases for tools/smoke.js (D-068). Each must hold at its position; see the block 'search order' in smoke.js.",
   "cases": [
-    {
-      "position": "ch3",
-      "q": "how many cars can i own",
-      "expect": [
-        "vehicles-travel.max-vehicles-18",
-        "vehicles-travel.max-vehicles-26",
-        "community.max-vehicles-27-estimate"
-      ],
-      "why": "the base vehicles must not bury the garage limit"
-    },
-    {
-      "position": "finished",
-      "q": "best sniper rifle",
-      "first": "claim",
-      "noList": true,
-      "when": [
-        "item:sniper-rifle-ammo"
-      ],
-      "why": "an ammo entry at the top once let the 18-entry list sit above the ranking note"
-    },
-    {
-      "position": "finished",
-      "q": "best pistol",
-      "first": "claim",
-      "noList": true,
-      "when": [
-        "item:pistol-ammo"
-      ]
-    },
-    {
-      "position": "finished",
-      "q": "best shotgun",
-      "first": "claim",
-      "noList": true,
-      "when": [
-        "item:shotgun-ammo"
-      ]
-    }
+    { "position": "ch3", "q": "trading cards", "expect": ["completion.cards-finite", "collectible-set:collectible-cards"], "why": "53 card notes of one pattern buried the set entry (D-065)" },
+    { "position": "ch1", "q": "do stick-ups count for 100%", "expect": ["completion.checklist-stick-ups", "completion.stick-ups-not-in-100-ppx"], "why": "189 store and station notes of one pattern buried the checklist note (D-065)" },
+    { "position": "ch3", "q": "how many standout vehicles are there", "expect": ["vehicles-travel.standout-count-280-281", "vehicles-travel.standout-log-menu"], "why": "235 Standout notes of one pattern buried the count note" },
+    { "position": "ch3", "q": "is my car haunted forever", "expect": ["world-activities.haunted-car"], "why": "template families made 'car' cheap" },
+    { "position": "ch3", "q": "how many cars can i own", "expect": ["vehicles-travel.max-vehicles-18", "vehicles-travel.max-vehicles-26", "community.max-vehicles-27-estimate"], "why": "the base vehicles must not bury the garage limit" },
+    { "position": "finished", "q": "best sniper rifle", "first": "claim", "noList": true, "when": ["item:sniper-rifle-ammo"], "why": "an ammo entry at the top once let the 18-entry list sit above the ranking note" },
+    { "position": "finished", "q": "best pistol", "first": "claim", "noList": true, "when": ["item:pistol-ammo"] },
+    { "position": "finished", "q": "best shotgun", "first": "claim", "noList": true, "when": ["item:shotgun-ammo"] }
   ]
 }

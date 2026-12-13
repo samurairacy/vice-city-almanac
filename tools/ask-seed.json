@@ -1,5 +1,8 @@
 {
  "_about": "Seed questions for tools/ask.js, written by the search engineer before the real question bank existed. Same format as docs/qa/questions (id, persona, position, question, variants, type, topic, good_answer) plus expect: keys that count as the answer. Natural phrasing on purpose: question words, colloquial names, misspellings.",
+ "_changes": [
+  { "date": "2026-12-13", "id": "seed-030", "change": "expect + vehicles-travel.pay-n-spray-locations-19", "rule": "D-068 bank-label rule: a key joins a question's expect list only if it was already in the first three before the change under test, states the answer in its own text, and is logged here with the reason", "reason": "The set note states how many Pay 'n' Spray locations there are and where (19, five counties); it was 1st at all four standard positions on 97dc855 before the template repair, and is 1st after it." }
+ ],
  "questions": [
   {
    "id": "seed-001",
@@ -708,7 +711,8 @@
    "expect": [
     "location:pay-n-spray",
     "vehicles-travel.pns-respray-loses-heat",
-    "law-crime.clear-vehicle-icon"
+    "law-crime.clear-vehicle-icon",
+    "vehicles-travel.pay-n-spray-locations-19"
    ]
   },
   {
