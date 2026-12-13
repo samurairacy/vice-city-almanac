@@ -2674,7 +2674,11 @@
       }
       var subj = null;
       if (h.kind === 'entity') subj = h.key;
-      else if (h.kind === 'claim') { var c = claimByKey.get(h.key); subj = c && c.entities && c.entities[0]; }
+      else if (h.kind === 'claim') {
+        // A challenge's own note links the challenges system first; its subject is the challenge.
+        var c = claimByKey.get(h.key), es = (c && c.entities) || [];
+        subj = es[0] === 'system:challenges' ? (es.filter(function (k) { return k.indexOf('challenge:') === 0; })[0] || es[0]) : es[0];
+      }
       if (!subj) return false;
       var kind = subj.split(':')[0]; if (!NEW_KINDS[kind]) return false;
       if (NEW_KIND_STEMS[kind].some(function (x) { return qs.has(x); })) return false;
