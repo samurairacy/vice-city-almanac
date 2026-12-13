@@ -8,6 +8,9 @@
     { "position": "ch3", "q": "how many cars can i own", "expect": ["vehicles-travel.max-vehicles-18", "vehicles-travel.max-vehicles-26", "community.max-vehicles-27-estimate"], "why": "the base vehicles must not bury the garage limit" },
     { "position": "finished", "q": "best sniper rifle", "first": "claim", "noList": true, "when": ["item:sniper-rifle-ammo"], "why": "an ammo entry at the top once let the 18-entry list sit above the ranking note" },
     { "position": "finished", "q": "best pistol", "first": "claim", "noList": true, "when": ["item:pistol-ammo"] },
-    { "position": "finished", "q": "best shotgun", "first": "claim", "noList": true, "when": ["item:shotgun-ammo"] }
+    { "position": "finished", "q": "best shotgun", "first": "claim", "noList": true, "when": ["item:shotgun-ammo"] },
+    {"position": "ch3", "q": "basketball", "expect": ["activity:basketball"], "top": 1, "why": "the frozen re-ranker lifted three challenges named after the activity above its entry (new kinds yield)"},
+    {"position": "finished", "q": "impaler car location", "expect": ["vehicles-travel.ambrosia-impound-job", "vehicle:declasse-impaler-20", "vehicle:declasse-impaler-80", "vehicle:declasse-impaler-sz"], "top": 1, "why": "the maker's entry and range note were lifted above the Impalers it names (new kinds yield)"},
+    {"position": "finished", "q": "boar location", "first": "claim", "why": "an animal entry the question does not name (the Spotted Wild Boar) led (new kinds yield)"}
   ]
 }

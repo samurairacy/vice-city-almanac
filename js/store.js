@@ -794,6 +794,12 @@
       .replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
+  // Kinds the frozen re-ranker never saw (each added after it was trained), with the words that ask
+  // for one; and, for a maker, the words that ask for its range rather than for one of its models.
+  var NEW_KINDS = { challenge: ['challenge'], manufacturer: ['manufacturer', 'maker', 'brand'], animal: ['animal'] };
+  var NEW_KIND_STEMS = null, MAKER_GENERIC = null, NEW_KIND_DEPTH = 20;
+  var MAKER_WORDS = 'car cars vehicle vehicles model models make makes made range list all every which what manufacturer maker brand bike bikes boat boats truck trucks';
+
   // Words of a text, as index terms: stop words and stray letters dropped.
   // Returns [{w: word as normalised, s: stem}].
   function words(text, keepStops) {
@@ -1828,7 +1834,8 @@
       var sets = k === 'claim' ? rankAskSets(h.key) : null;
       f.lscore = Math.log(1 + h.score); f.rinv = 1 / (i + 1); f.rel = h.score / (top || 1);
       f.gap = next ? (h.score - next.score) / (top || 1) : 0;
-      f.tie = (next && next.score === h.score) || (prev && prev.score === h.score) ? 1 : 0;
+      var same = function (o) { return o && (o.raw !== undefined && h.raw !== undefined && o.score === h.score ? Math.abs(o.raw - h.raw) <= 1e-9 * Math.max(1, Math.abs(h.raw)) : o.score === h.score); };
+      f.tie = same(next) || same(prev) ? 1 : 0;
       var vc = rankCos(q, k, h.key);
       f.vcos = vc === null ? 0 : vc; f.vhas = vc === null ? 0 : 1;
       f.cov = h.cov; f.prior = doc.prior;
@@ -2568,7 +2575,9 @@
       }
       if (lifted) hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
     }
-    hits.forEach(function (h) { h.score = Math.round(h.score * 100) / 100; });
+    // The score is shown rounded; the unrounded one is kept for the re-ranker's tie:
+    // two results tie when their evidence is the same, not when rounding makes them look so.
+    hits.forEach(function (h) { h.raw = h.score; h.score = Math.round(h.score * 100) / 100; });
 
     // A question about a place: the place first, what is linked to it next.
     var place = null;
@@ -2654,6 +2663,28 @@
       else if (group.ranked && lead) group = null;
     }
 
+    // An entry of a new kind, or a note whose subject is one, that the question does
+    // not ask for: it does not say the kind ("challenge", "maker"), and it lacks a word of the entry's
+    // own name. A challenge named after an activity, a set or a hunt is then not the thing asked about.
+    // A maker is not asked for beside a model's name ("albany emperor"): only with words for its range.
+    function newKindUnasked(h, qs, qs0) {
+      if (!NEW_KIND_STEMS) {
+        NEW_KIND_STEMS = {}; Object.keys(NEW_KINDS).forEach(function (k) { NEW_KIND_STEMS[k] = NEW_KINDS[k].map(function (w) { return stem(w); }); });
+        MAKER_GENERIC = MAKER_WORDS.split(' ').map(function (w) { return stem(w); });
+      }
+      var subj = null;
+      if (h.kind === 'entity') subj = h.key;
+      else if (h.kind === 'claim') { var c = claimByKey.get(h.key); subj = c && c.entities && c.entities[0]; }
+      if (!subj) return false;
+      var kind = subj.split(':')[0]; if (!NEW_KINDS[kind]) return false;
+      if (NEW_KIND_STEMS[kind].some(function (x) { return qs.has(x); })) return false;
+      var e = entByKey.get(subj); if (!e) return false;
+      var own = words(String(e.name || ''));
+      if (!own.every(function (x) { return qs.has(x.s); })) return true;
+      if (kind !== 'manufacturer') return false;
+      var mine = {}; own.forEach(function (x) { mine[x.s] = 1; }); MAKER_GENERIC.forEach(function (x) { mine[x] = 1; });
+      var other = false; qs0.forEach(function (x) { if (!mine[x]) other = true; }); return other;
+    }
     // Template families (D-065): a family of notes or entries written to one pattern shows at most
     // TPL_KEEP members the question does not name before the re-ranker reads the first twenty; the rest
     // go to the end of the list, in their order. A member
@@ -2677,8 +2708,23 @@
       });
       if (later.length) { hits.length = 0; Array.prototype.push.apply(hits, kept.concat(later)); }
     }
+    // The re-ranker may not lift such an item above what stood above it before, nor may it lead.
+    var nkQs = new Set(); T.forEach(function (t) { t.alts.forEach(function (a) { nkQs.add(a.s); }); });
+    var nkQs0 = new Set(); T.forEach(function (t) { if (t.stem) nkQs0.add(t.stem); });
+    var lexOrder = hits.slice(0, NEW_KIND_DEPTH);
     // D-051: the re-ranker re-orders the first twenty, once its file is here.
     if (RANK) rankHits(q, P, T, nT, nShown, impTotal, hits, stemOf, opts);
+    (function () {
+      var un = function (h) { return newKindUnasked(h, nkQs, nkQs0); };
+      var pos = new Map(); lexOrder.forEach(function (h, i) { pos.set(h, i); });
+      var n = Math.min(hits.length, NEW_KIND_DEPTH), out = [], wait = [], done = new Set();
+      var ready = function (h) { var p = pos.get(h); for (var i = 0; i < p; i++) if (!done.has(lexOrder[i])) return false; return true; };
+      var flush = function () { for (var j = 0; j < wait.length; j++) if (ready(wait[j])) { out.push(wait[j]); done.add(wait[j]); wait.splice(j, 1); j = -1; } };
+      for (var i = 0; i < n; i++) { var h = hits[i]; if (un(h) && !ready(h)) { wait.push(h); continue; } out.push(h); done.add(h); flush(); }
+      out = out.concat(wait);
+      if (out.length > 1 && un(out[0])) { var f = 1; while (f < out.length && un(out[f])) f++; if (f < out.length) out.unshift(out.splice(f, 1)[0]); }
+      for (var k = 0; k < n; k++) hits[k] = out[k];
+    })();
 
     var anyMatch = new Array(nT);
     scored.forEach(function (h) { h.matched.forEach(function (ti) { anyMatch[ti] = true; }); });
