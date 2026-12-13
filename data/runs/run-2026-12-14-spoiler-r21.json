@@ -1,0 +1,87 @@
+{
+ "run": {
+  "key": "run-2026-12-14-spoiler-r21",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "domains": [
+   "story-structure",
+   "world-activities"
+  ],
+  "note": "Round 21: the 223 notes fix 1 opens at ceiling 1, read as a reader at those positions; ten raised to grade 2. No page re-read."
+ },
+ "checks": [
+  {
+   "claim": "story-structure.checking-out-unlocks",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Grade 1 to 2: tells that the motel stops being home when Chapter 2 ends, as story-structure.ch2-transition-motel (grade 2) does. Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  },
+  {
+   "claim": "story-structure.ch2-motel-collectibles",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Grade 1 to 2: tells that the motel is left behind after Checking Out; community.checking-out-motel-cutoff, the same fact, is grade 2. Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  },
+  {
+   "claim": "story-structure.buy-lucia-a-necklace-unlocks",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Grade 1 to 2: tells that the pair cannot pay the motel rent and hand the necklace over: a turn in their fortunes early in Chapter 2. Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  },
+  {
+   "claim": "story-structure.ch2-pay-rent-early",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "disputed",
+   "note": "Grade 1 to 2: tells that the necklace was handed over for the rent, as buy-lucia-a-necklace-unlocks does. Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  },
+  {
+   "claim": "story-structure.ch4-m02-start",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Grade 1 to 2: tells of a flashback to Lucia's old home: her past, told in Chapter 4. Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  },
+  {
+   "claim": "story-structure.ch4-m02-tip",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Grade 1 to 2: tells that there is a baby in that flashback: a fact of Lucia's past the story holds back until then. Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  },
+  {
+   "claim": "story-structure.ch4-s1-start",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Grade 1 to 2: sends Lucia to the prison for Shayna, which tells where Shayna is; the title of the Shayna prison pick-up thread is graded 2 (titles-1). Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  },
+  {
+   "claim": "story-structure.ch4-m01-unlocks",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Grade 1 to 2: tells that Chapter 4 moves the pair out of their Vice City home into a hotel; the earlier moves (ch1-transition-safehouse, ch2-transition-motel) are grade 2. Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  },
+  {
+   "claim": "world-activities.y-hotel-room-701",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "Grade 1 to 2: the same move as story-structure.ch4-m01-unlocks. Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  },
+  {
+   "claim": "world-activities.pegassi-towers-chapter-5",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Grade 1 to 2: tells of a further move of home in Chapter 5, as the earlier moves are graded. Fix 1 of round 21 stops a mission link from holding it at ceiling 1."
+  }
+ ],
+ "retrievals": []
+}

@@ -3976,7 +3976,7 @@
   "detail": null,
   "kind": "tip",
   "status": "disputed",
-  "spoiler": 1,
+  "spoiler": 2,
   "chapter_from": 2,
   "chapter_to": 2,
   "platform": null,
@@ -4134,7 +4134,7 @@
   "detail": null,
   "kind": "fact",
   "status": "reported",
-  "spoiler": 1,
+  "spoiler": 2,
   "chapter_from": 2,
   "chapter_to": 2,
   "platform": null,
@@ -18960,7 +18960,7 @@
   "text": "Checking Out ends Chapter 2 and runs straight into Welcome to Vice City; the Starlet Motel is no longer your home after it.",
   "kind": "fact",
   "status": "confirmed",
-  "spoiler": 1,
+  "spoiler": 2,
   "chapter_from": 2,
   "chapter_to": null,
   "platform": null,
@@ -19241,7 +19241,7 @@
   "detail": "PowerPyx says only that it helps later in Chapter 2, as collateral. VGC's Just Moved In guide ties it to the unpaid rent and expects most players to be short of the cash. Neither page says where in the motel it is handed over.",
   "kind": "fact",
   "status": "confirmed",
-  "spoiler": 1,
+  "spoiler": 2,
   "chapter_from": 2,
   "chapter_to": null,
   "platform": null,
@@ -19350,7 +19350,7 @@
   "text": "Ocean Beach makes Room 701 at the Y Hotel your Chapter 4 home, with a wardrobe of new outfits; the hotel concierge valets your car.",
   "kind": "fact",
   "status": "confirmed",
-  "spoiler": 1,
+  "spoiler": 2,
   "chapter_from": 4,
   "chapter_to": 4,
   "platform": null,
@@ -19456,7 +19456,7 @@
   "text": "Another Life follows Ocean Beach at once: control passes to Lucia for a playable flashback in her old home.",
   "kind": "fact",
   "status": "confirmed",
-  "spoiler": 1,
+  "spoiler": 2,
   "chapter_from": 4,
   "chapter_to": 4,
   "platform": null,
@@ -19556,7 +19556,7 @@
   "text": "In Another Life, if the baby will not settle, use more of the highlighted objects in the living room; the radio is on the counter between the living room and kitchen.",
   "kind": "tip",
   "status": "reported",
-  "spoiler": 1,
+  "spoiler": 2,
   "chapter_from": 4,
   "chapter_to": 4,
   "platform": null,
@@ -24004,7 +24004,7 @@
   "text": "Shayna's request reaches Lucia by message after Lawyer Up, when she drives through or near Hamlet; go to the prison as soon as it arrives, as it expires.",
   "kind": "fact",
   "status": "confirmed",
-  "spoiler": 1,
+  "spoiler": 2,
   "chapter_from": 4,
   "chapter_to": 4,
   "platform": null,
@@ -32840,7 +32840,8 @@
    "mission:catalan-key-oceanarium-night-job",
    "faction:dodos-rising",
    "region:catalan-key",
-   "location:vice-city-oceanarium"
+   "location:vice-city-oceanarium",
+   "character:rosebud"
   ],
   "sources": [
    {
@@ -32960,7 +32961,8 @@
   "entities": [
    "mission:catalan-key-oceanarium-night-job",
    "animal:leonida-manatee",
-   "location:vice-city-oceanarium"
+   "location:vice-city-oceanarium",
+   "character:rosebud"
   ],
   "sources": [
    {
@@ -33017,7 +33019,8 @@
    "mission:watson-bay-fracking-site",
    "faction:dodos-rising",
    "region:watson-bay",
-   "region:mariana-county"
+   "region:mariana-county",
+   "character:tyler"
   ],
   "sources": [
    {
@@ -52798,6 +52801,140 @@
    }
   ],
   "first_seen": "2026-11-21",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.rosebud-who",
+  "text": "Rosebud is the Dodos Rising protester outside the Vice City Oceanarium on Catalan Key who wants the orca freed; she starts Sisters of the Sea a day after you talk to her.",
+  "detail": null,
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": 1,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "curious"
+  ],
+  "tags": [
+   "characters"
+  ],
+  "asks": [
+   "rosebud dodos rising",
+   "green haired protester oceanarium",
+   "rosebud gta 6",
+   "where do you meet rosebud"
+  ],
+  "entities": [
+   "character:rosebud",
+   "mission:catalan-key-oceanarium-night-job",
+   "faction:dodos-rising"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-sisters-of-the-sea-help-free-the-orca-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Names the person as the mission's quest giver and says where you meet them."
+   }
+  ],
+  "first_seen": "2026-11-25",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.tyler-who",
+  "text": "Tyler is the Dodos Rising member who gets in touch once Bring Out the Chimp and Sisters of the Sea are done, and meets you in Watson Bay for Twin Flames.",
+  "detail": null,
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": 1,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "curious"
+  ],
+  "tags": [
+   "characters"
+  ],
+  "asks": [
+   "who is tyler",
+   "tyler dodos rising",
+   "twin flames contact",
+   "tyler gta 6",
+   "where do you meet tyler"
+  ],
+  "entities": [
+   "character:tyler",
+   "mission:watson-bay-fracking-site",
+   "faction:dodos-rising"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-twin-flames-shut-down-the-fracking-site-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Names the person as the mission's quest giver and says where you meet them."
+   }
+  ],
+  "first_seen": "2026-11-25",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.yvonne-who",
+  "text": "Yvonne is PowerPyx's quest giver for Dodo, Rise!, the Dodos' last job, which starts at Emerald Springs park in Kelly County; you bring the dodo to her at a watchtower.",
+  "detail": null,
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": 1,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "casual",
+   "curious"
+  ],
+  "tags": [
+   "characters"
+  ],
+  "asks": [
+   "who is yvonne",
+   "yvonne dodos rising",
+   "dodo rise contact",
+   "yvonne gta 6",
+   "where do you meet yvonne"
+  ],
+  "entities": [
+   "character:yvonne",
+   "mission:emerald-springs-zoo-egg",
+   "faction:dodos-rising"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-dodo-rise-meet-with-the-dodos-contact-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Names the person as the mission's quest giver and says where you meet them."
+   }
+  ],
+  "first_seen": "2026-11-25",
   "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,

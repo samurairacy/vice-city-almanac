@@ -39,7 +39,8 @@
     "item": null,
     "faction": null,
     "challenge": "completion",
-    "animal": "world-activities"
+    "animal": "world-activities",
+    "manufacturer": "vehicles-travel"
   },
   "protagonist_map": {
     "jason": [
@@ -407,6 +408,14 @@
         "standin": "animal",
         "redact": 1,
         "about": "Species to hunt, photograph and count, and where they live."
+      },
+      "manufacturer": {
+        "label": "Manufacturer",
+        "plural": "Manufacturers",
+        "grp": "Kit",
+        "standin": "vehicle maker",
+        "redact": 1,
+        "about": "The makers whose names are on the vehicles, and what each one builds."
       }
     }
   },
@@ -564,6 +573,27 @@
       "entity_type": "animal",
       "value_type": "text",
       "note": "rare or legendary, only where a source says so."
+    },
+    {
+      "code": "manufacturer_parody_of",
+      "label": "Parody of",
+      "entity_type": "manufacturer",
+      "value_type": "text",
+      "note": "The real maker it parodies, only where a page read says so."
+    },
+    {
+      "code": "manufacturer_country",
+      "label": "Country",
+      "entity_type": "manufacturer",
+      "value_type": "text",
+      "note": "The country a page says it comes from, only where a page read says so."
+    },
+    {
+      "code": "manufacturer_style",
+      "label": "Style",
+      "entity_type": "manufacturer",
+      "value_type": "text",
+      "note": "A page's own word for its style (luxury, muscle, utility), only where a page read says so."
     }
   ],
   "search": {
@@ -2125,5 +2155,12 @@
     "https://www.rosenberryrooms.com/?p=376039": "rosenberryrooms",
     "https://www.gtabase.com/gta-6/map/?feature=unique-weapon": "gtabase-map",
     "https://www.reddit.com/r/GTAVI/comments/1y59ko7/do_standout_vehicles_respawn/": "reddit-do-standout-vehicles-respawn"
-  }
+  },
+  "relation_rule": [
+    [
+      "made-by",
+      "vehicle",
+      "manufacturer"
+    ]
+  ]
 }

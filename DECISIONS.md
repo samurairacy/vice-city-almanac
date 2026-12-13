@@ -2447,3 +2447,27 @@ held one-word name.
 | The leak hunts | A use read as another name passes only when `tools/other-name-uses.json` lists it with where and why; an unlisted one fails with its text. Smoke and the question harness read the same file and print the count on every run, so a rise shows. The overseer reads every row before it ships |
 | Bylines | No field skips the redactor. A source's Author prints a held first name only through a reviewed row scoped to that field and those sources |
 | The weakest row | A first name and surname printed on a team card, against a character known by first name only. Accepted on the facts, with the condition written in the row: a source showing they are one person takes it out |
+
+## D-070 · 2026-12-13 · Catalogues are held as notes first
+
+Clothing (about 900 pieces), tattoos (about 280), hairstyles (829
+looks), vehicle mods (185 parts), brands and phone contacts have public
+lists and no entries here. As entries they would be about 1,350 thin
+entries and up to 3,000 member notes of the shape that hurt search on
+this day (D-068).
+
+| | |
+| :-- | :-- |
+| How | One sourced note per store, salon, studio or category, listing "Name – $price" as that page gives it; the store is the entity; a set note carries the totals and their disagreement once |
+| Entries | Deferred, not refused. Each note is written so entries can be generated from it. Put to the owner, who asked for an entry for everything |
+| Radio | Station tracklists were to be held the same way; the fetch tool declined to return the rows, and a refusal is not worked round by another tool or by cutting the request smaller. Stations carry counts until the owner rules |
+| Out | Weather types: both pages are pre-release, which is not evidence of the released game |
+
+## D-071 · 2026-12-13 · A long page is read in windows; names that clash are ruled first
+
+| | |
+| :-- | :-- |
+| Windows | A page longer than the fetch tool's window is read in consecutive windows, each requested once, never the same window twice. That is one read of the page, recorded as one retrieval noting the windows. A window that returns only a summary, or is declined, is the answer for that window. This corrects a ruling earlier in the day that had two researchers record the rest of a cut page from the tool's summary |
+| Name clashes | A new entry whose name or alias equals an existing entry's is listed by its author and ruled before it goes in. The usual ruling: the game's name with the kind's stand-in word in brackets, in the name, and no alias of the bare name. Found when a challenge named "Collectible Cards" took first place from the card set for "how many collectible cards are there" |
+| Before anything opens | A rule fix that opens notes ships only after every note it opens has been read as printed. The first such read re-graded eleven notes that a link had been holding by accident |
+| Vehicle figures | A Standout never takes its base model's figure. Where a page's Standout card repeats the base card exactly, the sale value is not used |
