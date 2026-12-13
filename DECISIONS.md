@@ -2485,3 +2485,19 @@ held. The search engineer sorted the 104 that fell by what now leads.
 | Template families | The repair (D-068) is live from this decision: +3 main and +10 variants on the larger bank, +1 and +4 on ours, nothing withheld. It was built for crowding and recovers little of this slide, because little of it was crowding |
 | Label rule, amended | A key joins a question's expected list when it was in the top three before the change under test and states the answer; or when it is a new entry whose name's words are all in the phrasing and that an expected note links. Tested on the 104: it admits 30 and refuses the challenge that took "how many collectible cards are there" from the card set. A new note that answers is added only by hand, by the overseer, with the reason |
 | Lesson | A falling figure is sorted by cause before it is treated. The overseer had read the whole slide as crowding |
+
+## D-073 · 2026-12-13 · The search page says only what is true by construction
+
+On a weak page the search view said "Nothing documented yet answers
+this". The search engineer measured it on the eight development sets:
+the sentence fired 312 times and the answer was in the first three on
+153 of them. The second source, an open question leading the page, said
+the same while the note at 2 or 3 answered.
+
+| | |
+| :-- | :-- |
+| No threshold | The trigger measures word overlap with a long question, not whether a note answers. At every cut about four in ten firings are wrong |
+| Why the gate missed it | Our banks ask short phrasings, where it never fires falsely |
+| Chosen | Keep both triggers; change what they claim. "None of these notes matches all of that; each shares only some of its words." and "The first note below is an open question: what is known, and what no source read so far covers. Others may answer part of it." The harness's honest-page pattern takes the two phrases, so credit does not move with wording |
+| Rule | A sentence the page writes about its own results claims what the page can know. It can know what matched; it cannot know that nothing answers |
+| Also ruled | A note's status covers every clause of its text: a figure resting on one fan list goes in the detail with its source named when the note stands above anecdotal. A place the story gives carries no price; zero is a price. A read that found no figure is recorded as "not listed" and counted apart from a figure |

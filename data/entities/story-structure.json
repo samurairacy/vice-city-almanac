@@ -8075,5 +8075,179 @@
     "sources": [
       "https://gta6info.com/wiki/Phil_Jr"
     ]
+  },
+  {
+    "id": "mission:pay-abes-fee",
+    "type": "mission",
+    "name": "Pay Abe's Fee",
+    "summary": "Payment step with no map marker, in Chapter 4 and again in Chapter 5: send the lawyer's fee through BuckMe.",
+    "spoiler": 2,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "kind": "main",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:abe-gonzalez",
+      "point_of_no_return": false,
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": {
+        "value": "None (PowerPyx); it costs $75,000, and $150,000 the second time",
+        "claim": "story-structure.pay-abes-fee-in-order"
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/",
+      "https://www.powerpyx.com/gta-6-full-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:call-nate",
+    "type": "mission",
+    "name": "Call Nate",
+    "summary": "Chapter 4 phone step for Lucia with no map marker: call Nate to set up the next job.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "kind": "main",
+      "order": null,
+      "protagonist": "lucia",
+      "giver": "character:nate",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:cash-injections"
+      ],
+      "mission_reward": {
+        "value": "None (PowerPyx); it marks Cash Injections",
+        "claim": "story-structure.call-nate-in-order"
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-call-nate-walkthrough/",
+      "https://www.powerpyx.com/gta-6-full-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:nate-will-be-in-touch",
+    "type": "mission",
+    "name": "Nate Will Be in Touch",
+    "summary": "Chapter 4 waiting step for Lucia with no map marker: wait for Nate's call about the next job.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "kind": "main",
+      "order": null,
+      "protagonist": "lucia",
+      "giver": "character:nate",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:power-play"
+      ],
+      "mission_reward": {
+        "value": "None (PowerPyx); it starts Power Play",
+        "claim": "story-structure.nate-will-be-in-touch-in-order"
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-nate-will-be-in-touch-walkthrough/",
+      "https://www.powerpyx.com/gta-6-full-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:ch4-wait-after-babysitting",
+    "type": "mission",
+    "name": "Rafa's Kidnapping",
+    "summary": "Chapter 4 waiting step for Jason with no map marker: wait for a call after Adventures in Babysitting.",
+    "spoiler": 2,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "kind": "main",
+      "order": null,
+      "protagonist": "jason",
+      "giver": "character:abe-gonzalez",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": [
+        "mission:childs-play"
+      ],
+      "mission_reward": {
+        "value": "None (PowerPyx); the call marks Child's Play",
+        "claim": "story-structure.ch4-wait-after-babysitting-in-order"
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-rafas-kidnapping-walkthrough/",
+      "https://www.powerpyx.com/gta-6-full-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:call-valentina-back",
+    "type": "mission",
+    "name": "Call Valentina Back",
+    "summary": "Chapter 4 phone step after VCIA Takedown: call Valentina to bring the next mission sooner.",
+    "spoiler": 2,
+    "chapter": 4,
+    "aliases": [],
+    "attrs": {
+      "kind": "main",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:valentina",
+      "point_of_no_return": false,
+      "missable": false,
+      "unlocks": [
+        "mission:sunset"
+      ],
+      "mission_reward": {
+        "value": "None (PowerPyx)",
+        "claim": "story-structure.call-valentina-back-in-order"
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-call-valentina-back-walkthrough/",
+      "https://www.powerpyx.com/gta-6-full-walkthrough/"
+    ]
+  },
+  {
+    "id": "mission:drequans-gift",
+    "type": "mission",
+    "name": "Dre'Quan's Gift",
+    "summary": "Optional Chapter 4 pick-up in La Perle a few days after Photo/Shoot: a race bike.",
+    "spoiler": 1,
+    "chapter": 4,
+    "aliases": [
+      "Dre’Quan’s Gift"
+    ],
+    "attrs": {
+      "kind": "side",
+      "order": null,
+      "protagonist": "both",
+      "giver": "character:dre-quan-priest",
+      "point_of_no_return": false,
+      "missable": {
+        "cutoff": "chapter:chapter-4",
+        "recovery": "unknown",
+        "stakes": "reward",
+        "claim": "vehicles-travel.missable-cars-chapter-4",
+        "note": "Beebom lists the bike as missable once Chapter 4 ends; PowerPyx's page gives no deadline."
+      },
+      "unlocks": [
+        "vehicle:nagasaki-kds-sfb-1000"
+      ],
+      "mission_reward": {
+        "value": "KD's SFB 1000 race bike (PowerPyx)",
+        "claim": "story-structure.ch4-m07-gift"
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/",
+      "https://www.powerpyx.com/gta-6-full-walkthrough/"
+    ]
   }
 ]

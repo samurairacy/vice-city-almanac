@@ -5744,7 +5744,8 @@
   ],
   "entities": [
    "character:abe-gonzalez",
-   "app:buckme"
+   "app:buckme",
+   "mission:pay-abes-fee"
   ],
   "sources": [
    {
@@ -5767,7 +5768,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -6043,7 +6044,8 @@
   "entities": [
    "mission:unfinished-business",
    "app:buckme",
-   "character:abe-gonzalez"
+   "character:abe-gonzalez",
+   "mission:pay-abes-fee"
   ],
   "sources": [
    {
@@ -6066,7 +6068,7 @@
    }
   ],
   "first_seen": "2026-11-24",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -20627,7 +20629,8 @@
    "mission:photo-shoot",
    "character:dre-quan-priest",
    "location:pay-n-spray",
-   "region:la-perle"
+   "region:la-perle",
+   "mission:drequans-gift"
   ],
   "sources": [
    {
@@ -20644,7 +20647,7 @@
    }
   ],
   "first_seen": "2026-11-25",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -21243,7 +21246,8 @@
    "mission:cash-injections",
    "character:nate",
    "mission:amateur-hour",
-   "region:ocean-beach"
+   "region:ocean-beach",
+   "mission:call-nate"
   ],
   "sources": [
    {
@@ -21266,7 +21270,7 @@
    }
   ],
   "first_seen": "2026-11-20",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -21549,7 +21553,8 @@
    "mission:dirty-work",
    "character:nate",
    "mission:childs-play",
-   "mission:power-play"
+   "mission:power-play",
+   "mission:nate-will-be-in-touch"
   ],
   "sources": [
    {
@@ -21560,7 +21565,7 @@
    }
   ],
   "first_seen": "2026-11-24",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -22877,7 +22882,8 @@
    "mission:tie-up-loose-ends",
    "mission:sunset",
    "character:valentina",
-   "mission:vcia-takedown"
+   "mission:vcia-takedown",
+   "mission:call-valentina-back"
   ],
   "sources": [
    {
@@ -22888,7 +22894,7 @@
    }
   ],
   "first_seen": "2026-11-21",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -54034,6 +54040,334 @@
    }
   ],
   "first_seen": "2026-12-14",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.pay-abes-fee-in-order",
+  "text": "Pay Abe's Fee is a payment step, not a played mission: PowerPyx lists it ninth in Chapter 4 and again eighth in Chapter 5, and neither payment gives anything back.",
+  "detail": "PowerPyx gives each payment its own page. The first ($75,000) comes after Party Hard; the second ($150,000) after Honest Abe. Both are main missions with no marker, paid in the BuckMe app, and either protagonist can pay.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 2,
+  "chapter_from": 4,
+  "chapter_to": 5,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "mission-start",
+   "mission-reward"
+  ],
+  "asks": [
+   "pay abe's fee reward",
+   "pay abe's fee twice",
+   "is pay abe's fee a mission",
+   "do i get the money back from abe",
+   "75000 fee",
+   "150000 fee"
+  ],
+  "entities": [
+   "mission:pay-abes-fee",
+   "character:abe-gonzalez",
+   "mission:party-hard",
+   "mission:honest-abe",
+   "app:buckme"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its own page: giver, requirement, protagonist, reward line."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "The Chapter 5 payment's own page: $150,000, no reward."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its place in the chapter's order."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.call-nate-in-order",
+  "text": "Call Nate is a phone step for Lucia only: PowerPyx lists it nineteenth in Chapter 4, after Amateur Hour, with no reward; the call marks Cash Injections.",
+  "detail": "It joins the story list with no marker once Nate texts Lucia. Call him from the phone, or pick the step on the map.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": 4,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "mission-start",
+   "mission-reward"
+  ],
+  "asks": [
+   "call nate",
+   "how to call nate",
+   "call nate reward",
+   "call nate not on map",
+   "call nate as jason",
+   "phone nate mission"
+  ],
+  "entities": [
+   "mission:call-nate",
+   "character:nate",
+   "mission:amateur-hour"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-call-nate-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its own page: giver, requirement, protagonist, reward line."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its place in the chapter's order."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.nate-will-be-in-touch-in-order",
+  "text": "Nate Will Be in Touch is Lucia's waiting step after Dirty Work: PowerPyx lists it twenty-second in Chapter 4, with no marker and no reward.",
+  "detail": "Jason's open story missions it waits on, per PowerPyx: Too Much Baggage, Watch It, Adventures in Babysitting, the waiting step after it, Fresh Evidence and Child's Play.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": 4,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "mission-start",
+   "mission-reward"
+  ],
+  "asks": [
+   "nate will be in touch",
+   "nate will be in touch reward",
+   "nate wont call lucia",
+   "which jason missions before nate calls"
+  ],
+  "entities": [
+   "mission:nate-will-be-in-touch",
+   "character:nate",
+   "mission:dirty-work"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-nate-will-be-in-touch-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its own page: giver, requirement, protagonist, reward line."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its place in the chapter's order."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.ch4-wait-after-babysitting-in-order",
+  "text": "Rafa's Kidnapping is Jason's waiting step after Adventures in Babysitting: finish his other open story missions, and the call that comes marks Child's Play. No reward.",
+  "detail": "PowerPyx lists it twenty-fourth in Chapter 4, with no marker. Its page names Andrés and Abe as givers and says the call comes from Abe, not Andrés. Watch It and Fresh Evidence may still be open as Jason.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 2,
+  "chapter_from": 4,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "mission-start",
+   "mission-reward"
+  ],
+  "asks": [
+   "rafa's kidnapping",
+   "rafas kidnapping mission",
+   "no call after adventures in babysitting",
+   "waiting for a call as jason",
+   "rafa's kidnapping reward",
+   "call never comes chapter 4"
+  ],
+  "entities": [
+   "mission:ch4-wait-after-babysitting",
+   "character:abe-gonzalez",
+   "mission:adventures-in-babysitting",
+   "character:andres"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-rafas-kidnapping-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its own page: giver, requirement, protagonist, reward line."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its place in the chapter's order."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.call-valentina-back-in-order",
+  "text": "Call Valentina Back is the phone step after VCIA Takedown: PowerPyx lists it thirty-eighth in Chapter 4, before Sunset, and gives no reward for it.",
+  "detail": "PowerPyx says not calling only slows things: Sunset still comes in time.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 2,
+  "chapter_from": 4,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "mission-start",
+   "mission-reward"
+  ],
+  "asks": [
+   "call valentina back reward",
+   "do i have to call valentina back",
+   "how to call valentina",
+   "after vcia takedown what next"
+  ],
+  "entities": [
+   "mission:call-valentina-back",
+   "character:valentina",
+   "mission:vcia-takedown"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-call-valentina-back-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its own page: giver, requirement, protagonist, reward line."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its place in the chapter's order."
+   }
+  ],
+  "first_seen": "2026-11-18",
+  "last_checked": "2026-12-14",
+  "version": null,
+  "dispute": null,
+  "impact": 1
+ },
+ {
+  "id": "story-structure.drequans-gift-in-order",
+  "text": "Dre'Quan's Gift is an optional mission: PowerPyx lists it thirteenth in Chapter 4 and names the bike it gives as KD's SFB 1000.",
+  "detail": "Either protagonist can collect it. PowerPyx suggests keeping it if you have no race bike yet.",
+  "action": null,
+  "kind": "fact",
+  "status": "reported",
+  "spoiler": 1,
+  "chapter_from": 4,
+  "chapter_to": null,
+  "platform": null,
+  "audience": [
+   "beginner",
+   "casual"
+  ],
+  "tags": [
+   "mission-start",
+   "mission-reward"
+  ],
+  "asks": [
+   "is dre'quan's gift optional",
+   "dre'quan's gift reward",
+   "kd's sfb 1000 how to get",
+   "free race bike chapter 4"
+  ],
+  "entities": [
+   "mission:drequans-gift",
+   "character:dre-quan-priest",
+   "vehicle:nagasaki-kds-sfb-1000"
+  ],
+  "sources": [
+   {
+    "url": "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its own page: giver, requirement, protagonist, reward line."
+   },
+   {
+    "url": "https://www.powerpyx.com/gta-6-full-walkthrough/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Its place in the chapter's order."
+   }
+  ],
+  "first_seen": "2026-11-18",
   "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
