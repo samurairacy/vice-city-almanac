@@ -1,0 +1,31 @@
+{
+ "run": {
+  "key": "run-2026-12-14-editor-26",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "domains": [
+   "completion",
+   "story-structure"
+  ],
+  "note": "Editor: the two Strangers & Freaks lists put in story order so the held names print as one stand-in after the abbreviation fix; the first address grade (VGC Cartel Heist walkthrough), the PowerPyx twin's title grade back to 0. No page re-read."
+ },
+ "checks": [
+  {
+   "claim": "completion.strangers-freaks-eight-strands",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Reordered only: the same eight, and the same lists in the detail, by the chapter each is met in."
+  },
+  {
+   "claim": "completion.strangers-freaks-which-count",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Reordered only, as the eight-strands note."
+  }
+ ],
+ "retrievals": []
+}
