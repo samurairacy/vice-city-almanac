@@ -665,7 +665,9 @@
     "summary": "Strip club in Crosstown, Vice City.",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "Nine 1 Nine"
+    ],
     "attrs": {
       "region": "region:crosstown",
       "kind": "poi",
@@ -7109,7 +7111,8 @@
     "spoiler": 1,
     "chapter": 5,
     "aliases": [
-      "Pegassi Tower safehouse"
+      "Pegassi Tower safehouse",
+      "Pegassi Residences penthouse"
     ],
     "attrs": {
       "region": "region:tequesta",
@@ -14755,6 +14758,10 @@
       "counts_for_100": {
         "value": "yes",
         "claim": "world-activities.video-games-4"
+      },
+      "activity_unlock": {
+        "value": "At any arcade cabinet.",
+        "claim": "world-activities.video-game-bang-for-your-buck"
       }
     },
     "sources": [
@@ -14779,6 +14786,10 @@
       "counts_for_100": {
         "value": "yes",
         "claim": "world-activities.video-games-4"
+      },
+      "activity_unlock": {
+        "value": "From Feng Shui on; not during Chapter 2.",
+        "claim": "world-activities.console-games-chapter-2-gap"
       }
     },
     "sources": [
@@ -14793,7 +14804,10 @@
     "summary": "Video game on the JoySystem home console.",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "Street Trash 3: Dezombifier",
+      "Street Trash 3"
+    ],
     "attrs": {
       "kind": "minigame",
       "repeatable": true,
@@ -14803,6 +14817,10 @@
       "counts_for_100": {
         "value": "yes",
         "claim": "world-activities.video-games-4"
+      },
+      "activity_unlock": {
+        "value": "From Feng Shui on; not during Chapter 2.",
+        "claim": "world-activities.console-games-chapter-2-gap"
       }
     },
     "sources": [
@@ -14827,6 +14845,10 @@
       "counts_for_100": {
         "value": "yes",
         "claim": "world-activities.video-games-4"
+      },
+      "activity_unlock": {
+        "value": "From Feng Shui on; not during Chapter 2.",
+        "claim": "world-activities.console-games-chapter-2-gap"
       }
     },
     "sources": [
@@ -16003,6 +16025,10 @@
       "rarity": {
         "value": "legendary",
         "claim": "world-activities.unique-black-bear-where"
+      },
+      "pelt_value": {
+        "value": 12000,
+        "claim": "world-activities.unique-black-bear-where"
       }
     },
     "sources": [
@@ -16026,6 +16052,10 @@
       },
       "rarity": {
         "value": "legendary",
+        "claim": "world-activities.unique-buck-where"
+      },
+      "pelt_value": {
+        "value": 11250,
         "claim": "world-activities.unique-buck-where"
       }
     },
@@ -16055,6 +16085,10 @@
       "pristine_weapon": {
         "value": "Hawk & Little Mediator",
         "claim": "world-activities.target-deck-14-snapmatic-coyote"
+      },
+      "pelt_value": {
+        "value": 16750,
+        "claim": "world-activities.unique-coyote-where"
       }
     },
     "sources": [
@@ -16083,6 +16117,10 @@
       "pristine_weapon": {
         "value": "Shrewsbury SM-69",
         "claim": "world-activities.target-deck-13-snapmatic-panther"
+      },
+      "pelt_value": {
+        "value": 15000,
+        "claim": "world-activities.unique-panther-where"
       }
     },
     "sources": [
@@ -16111,6 +16149,10 @@
       "pristine_weapon": {
         "value": "Hawk & Little Mediator",
         "claim": "world-activities.target-deck-15-snapmatic-white-fox"
+      },
+      "pelt_value": {
+        "value": 18250,
+        "claim": "world-activities.unique-white-fox-where"
       }
     },
     "sources": [
@@ -16134,6 +16176,10 @@
       },
       "rarity": {
         "value": "legendary",
+        "claim": "world-activities.unique-wild-boar-where"
+      },
+      "pelt_value": {
+        "value": 18250,
         "claim": "world-activities.unique-wild-boar-where"
       }
     },
@@ -18817,6 +18863,10 @@
       "rarity": {
         "value": "legendary",
         "claim": "world-activities.unique-crocodile-where"
+      },
+      "pelt_value": {
+        "value": 28250,
+        "claim": "world-activities.unique-crocodile-where"
       }
     },
     "sources": [
@@ -18840,6 +18890,10 @@
       },
       "rarity": {
         "value": "legendary",
+        "claim": "world-activities.unique-swamp-alligator-where"
+      },
+      "pelt_value": {
+        "value": 13750,
         "claim": "world-activities.unique-swamp-alligator-where"
       }
     },
@@ -22345,6 +22399,205 @@
       "https://theleonida.com/locations",
       "https://www.gta6pros.com/vehicles/standouts",
       "https://www.powerpyx.com/gta-6-all-garage-locations/"
+    ]
+  },
+  {
+    "id": "activity:skeeters-pool-game",
+    "type": "activity",
+    "name": "Skeeter's pool game",
+    "summary": "Pool against a regular at Skeeter's, the bar on the south edge of Hamlet.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "bar-game",
+      "repeatable": true,
+      "duo": true,
+      "trains": [
+        "stat:focus"
+      ],
+      "rewards": "A small cash stake, about $5 to $10 a game"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+      "https://game-checklists.com/gta6/activities-checklist/",
+      "https://gta6info.com/wiki/Sports_and_Mini-Games"
+    ]
+  },
+  {
+    "id": "activity:zoticos-pool-game",
+    "type": "activity",
+    "name": "Zotico's pool game",
+    "summary": "Pool against a regular at Zotico's, a bar on the western edge of Balsero.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "bar-game",
+      "repeatable": true,
+      "duo": true,
+      "trains": [
+        "stat:focus"
+      ],
+      "rewards": "A small cash stake, about $5 to $10 a game"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+      "https://game-checklists.com/gta6/activities-checklist/",
+      "https://gta6info.com/wiki/Sports_and_Mini-Games"
+    ]
+  },
+  {
+    "id": "activity:the-thirsty-wolf-pool-game",
+    "type": "activity",
+    "name": "The Thirsty Wolf pool game",
+    "summary": "Pool against a regular at The Thirsty Wolf, a bar on the north-west edge of Belville.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "bar-game",
+      "repeatable": true,
+      "duo": true,
+      "trains": [
+        "stat:focus"
+      ],
+      "rewards": "A small cash stake, about $5 to $10 a game"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+      "https://game-checklists.com/gta6/activities-checklist/",
+      "https://gta6info.com/wiki/Sports_and_Mini-Games"
+    ]
+  },
+  {
+    "id": "activity:jacobs-tavern-pool-game",
+    "type": "activity",
+    "name": "Jacob's Tavern pool game",
+    "summary": "Pool against a regular at Jacob's Tavern, beside the Pay 'n' Spray in Millport.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "bar-game",
+      "repeatable": true,
+      "duo": true,
+      "trains": [
+        "stat:focus"
+      ],
+      "rewards": "A small cash stake, about $5 to $10 a game"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+      "https://game-checklists.com/gta6/activities-checklist/",
+      "https://gta6info.com/wiki/Sports_and_Mini-Games"
+    ]
+  },
+  {
+    "id": "activity:kowaachobee-cafe-bar-pool-game",
+    "type": "activity",
+    "name": "Kowaachobee Cafe & Bar pool game",
+    "summary": "Pool against a regular at the Kowaachobee Cafe & Bar, off the highway in Buckskin Swamp.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "bar-game",
+      "repeatable": true,
+      "duo": true,
+      "trains": [
+        "stat:focus"
+      ],
+      "rewards": "A small cash stake, about $5 to $10 a game"
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+      "https://game-checklists.com/gta6/activities-checklist/",
+      "https://gta6info.com/wiki/Sports_and_Mini-Games"
+    ]
+  },
+  {
+    "id": "activity:the-rusty-anchor-pool-game",
+    "type": "activity",
+    "name": "The Rusty Anchor pool game",
+    "summary": "Pool against a regular at The Rusty Anchor on Key Lento, who is not always there.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "bar-game",
+      "repeatable": true,
+      "duo": true,
+      "trains": [
+        "stat:focus"
+      ],
+      "rewards": "A small cash stake, about $5 to $10 a game",
+      "activity_unlock": {
+        "value": "When the challenger is at the table; he is not always there.",
+        "claim": "world-activities.rusty-anchor-what-is-there"
+      },
+      "counts_for_100": {
+        "value": "yes",
+        "claim": "world-activities.rusty-anchor-what-is-there"
+      }
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+      "https://game-checklists.com/gta6/activities-checklist/",
+      "https://gta6info.com/wiki/Sports_and_Mini-Games"
+    ]
+  },
+  {
+    "id": "location:vice-city-casino",
+    "type": "location",
+    "name": "Vice City Casino",
+    "summary": "Casino beside the Vice City Casino Racetrack, east of Belville; it cannot be entered.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:leonida",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://lootmapped.com/gta-6/activities/"
+    ]
+  },
+  {
+    "id": "location:merlins-palace-casino",
+    "type": "location",
+    "name": "Merlin's Palace Casino",
+    "summary": "Casino in Balsero, Vice City, signed as closed for refurbishment; it cannot be entered.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Merlin's Palace"
+    ],
+    "attrs": {
+      "region": "region:balsero",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://lootmapped.com/gta-6/activities/"
+    ]
+  },
+  {
+    "id": "location:buckskin-casino",
+    "type": "location",
+    "name": "Buckskin Casino",
+    "summary": "Casino in Ambrosia, south of Buckskin Swamp; it cannot be entered.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ambrosia",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://lootmapped.com/gta-6/activities/"
     ]
   }
 ]

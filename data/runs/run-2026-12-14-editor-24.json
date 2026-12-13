@@ -1,0 +1,52 @@
+{
+ "run": {
+  "key": "run-2026-12-14-editor-24",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "domains": [
+   "story-structure",
+   "economy",
+   "vehicles-travel"
+  ],
+  "note": "Editor: actions timed only by a mission name, read for a reader a chapter back (one re-timed); the Pilot Pete dispute candidate; three items from properties-1. Read 14 Dec: VGC and Beebom on Checking Out, GameLeap's safehouses page, PowerPyx's garages, GAMES.GG, PowerPyx and FinalBoss on Pete, Red Bull's money guide."
+ },
+ "checks": [
+  {
+   "claim": "story-structure.ch2-transition-motel",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "VGC and Beebom both call Checking Out Chapter 2's final mission and say the room, bed, wardrobe and save go with it. Action re-timed by the chapter's final mission instead of by the held name."
+  },
+  {
+   "claim": "economy.story-or-side-jobs-money",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Red Bull gives Pete's pay per run and 'regular work' from Chapter 4, not repeatable runs; text no longer says his runs repeat."
+  },
+  {
+   "claim": "economy.pilot-pete-deliveries",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "reported",
+   "note": "GAMES.GG and PowerPyx: three runs at $20,000 each; neither says a run can be repeated or retried."
+  },
+  {
+   "claim": "story-structure.ch4-leonard-county-last-run",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx: the third run finishes Pete's questline; FinalBoss: a five-job chain with a fixed end."
+  },
+  {
+   "claim": "vehicles-travel.paradise-garage-locker",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal"
+  }
+ ],
+ "retrievals": []
+}
