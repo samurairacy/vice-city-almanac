@@ -1679,6 +1679,141 @@
     return redactor.names.slice();
   }
 
+  // Search: may an open hit be returned for the words the reader typed?
+  // Narrowly (round twenty-two, the overseer's ruling): not when
+  //  (a) a word the reader typed is, as a whole word (or a run of whole
+  //      words), a held name or held alias of a person, group or place
+  //      (character, faction, location): not a prefix of one, and not a word
+  //      inside a mission title or a trophy name, and not a one-word name
+  //      the data also writes as an ordinary lower-case word ("rob"); and
+  //  (b) the hit matched the query through nothing else: every query word it
+  //      matched is such a word, matched literally (exact, alias or phrase;
+  //      not a stem, synonym, typo fix or prefix), and the hit, as this
+  //      reader sees it, prints none of those words. It was
+  //      found through an alias left out, or text or asks where the name is
+  //      stood in, and would tell the reader the name is real and where it
+  //      leads.
+  // Anything else the reader may see stays. `terms` are store.query's terms
+  // ({ word, ... }); `h` is the hit ({ matched: [term index], via: {index:
+  // how} }). A hit without `matched` (a mention) is read as matching every
+  // term literally.
+  function foldWords(t) {
+    var x = String(t || '').toLowerCase();
+    if (x.normalize) x = x.normalize('NFKD').replace(/[̀-ͯ]/g, '');
+    return x.replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  var HIT_TYPES = { character: true, faction: true, location: true };
+  var LITERAL = { exact: true, alias: true, phrase: true };
+  var hitCache = { stamp: -1, forms: null, seen: null };
+  // Words the data's own prose writes in lower case, as ordinary words ("rob
+  // a store", "a lucky shot"); not the asks, which are written in lower case
+  // throughout. A one-word held name that is one of them does
+  // not tell us the reader typed the person: it is not a held form here.
+  var lowerWords = null;
+  function ordinaryWords() {
+    if (lowerWords) return lowerWords;
+    lowerWords = Object.create(null);
+    var add = function (t) { String(t || '').replace(/(^|[^A-Za-z0-9'])([a-z][a-z]+)(?![A-Za-z0-9])/g, function (m, a, w) { lowerWords[w] = true; return m; }); };
+    store.claims().forEach(function (c) { add(c.text); add(c.detail); add(c.action); });
+    store.entities().forEach(function (e) { add(e.summary); });
+    return lowerWords;
+  }
+  function heldForms() {
+    ensure();
+    if (hitCache.stamp !== stamp) {
+      var f = Object.create(null), ord = ordinaryWords();
+      heldNames().forEach(function (n) {
+        if (!HIT_TYPES[n.type]) return;
+        var w = foldWords(n.name);
+        if (w.length === 1 && ord[w[0]]) return;
+        if (w.length && w.join(' ').length >= 3) f[w.join(' ')] = w;
+      });
+      hitCache = { stamp: stamp, forms: Object.keys(f).map(function (k) { return f[k]; }), seen: Object.create(null) };
+    }
+    return hitCache.forms;
+  }
+  // → the indexes of the query terms that make up, as whole words, a held
+  // form (a run of consecutive terms for a name of more than one word).
+  function heldTermIndexes(terms) {
+    var words = terms.map(function (t) { var w = foldWords(t && t.word); return w.length === 1 ? w[0] : (w.length ? w.join(' ') : ''); });
+    var out = Object.create(null);
+    heldForms().forEach(function (form) {
+      for (var i = 0; i + form.length <= words.length; i++) {
+        var ok = true;
+        for (var j = 0; j < form.length && ok; j++) ok = words[i + j] === form[j];
+        if (!ok && form.length > 1 && words[i] === form.join(' ')) { out[i] = true; continue; }
+        if (ok) for (var k = 0; k < form.length; k++) out[i + k] = true;
+      }
+    });
+    return out;
+  }
+  function hitPrints(obj, kind) {
+    var ck = kind + ':' + obj.key, seen = hitCache.seen[ck];
+    if (seen) return seen;
+    // What the hit and its page print, read as the index reads them: an
+    // entry's name, the aliases it may show, its summary, facts, levels,
+    // rows and missable note, and the names of the open entries it links
+    // (its chips: "Found here"); a note's text, detail, readable action and
+    // the open entries it links, with their regions; a dispute's question
+    // and its open notes. A held entry's name is never among them.
+    var openNames = function (k) {
+      var e = store.entity(k);
+      return e && visEntity(e).open ? [e.name].concat((e.aliases || []).filter(function (a) { return redact(a) === a; })) : [];
+    };
+    // A row's string: an entry's key prints as that entry's name, and only
+    // when it is open; a note's key prints nothing; anything else as written.
+    var strings = function (v, out) {
+      if (typeof v === 'string') {
+        if (/^[a-z][a-z0-9-]*:[a-z0-9-]+$/.test(v) && store.entity(v)) Array.prototype.push.apply(out, openNames(v));
+        else if (!(/^[a-z][a-z0-9-]*\.[a-z0-9-]+$/.test(v) && store.claim(v))) out.push(redact(v));
+      }
+      else if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { strings(v[k], out); });
+      return out;
+    };
+    var claimParts = function (c) {
+      return [redact(c.text || ''), redact(c.detail || ''), c.action && actionReadable(c) ? redact(c.action) : '']
+        .concat.apply([], (c.entities || []).map(function (k) {
+          var e = store.entity(k), reg = e && e.sub && e.sub.region;
+          return openNames(k).concat(reg && openNames(reg).length && openNames(k).length ? openNames(reg) : []);
+        }));
+    };
+    var entityParts = function (e) {
+      var out = [e.name].concat((e.aliases || []).filter(function (a) { return redact(a) === a; }), [redact(e.summary || '')]);
+      (e.facts || []).forEach(function (x) { out.push(redact(String(x.label || '') + ' ' + (x.value == null ? '' : x.value))); });
+      (e.levels || []).forEach(function (x) { out.push(redact(String(x.name || '') + ' ' + (x.effect || ''))); });
+      if (e.missable) out.push(redact(String(e.missable.note || '') + ' ' + (e.missable.recoverHow || '')));
+      strings(e.sub || {}, out);
+      (e.out || []).forEach(function (r) { out = out.concat(openNames(r.to)); });
+      (e.in || []).forEach(function (r) { out = out.concat(openNames(r.from)); });
+      return out;
+    };
+    var parts = kind === 'entity'
+      ? (visEntity(obj).open ? entityParts(obj) : [])
+      : kind === 'claim' ? claimParts(obj)
+      : [redact(obj.question || '')].concat.apply([redact(obj.question || '')], (obj.claims || []).map(function (k) {
+        var c = store.claim(k); return c && visClaim(c).open ? claimParts(c) : [];
+      }));
+    var set = Object.create(null);
+    foldWords(parts.join(' ')).forEach(function (w) { set[w] = true; });
+    return (hitCache.seen[ck] = set);
+  }
+  function hitAnswers(obj, kind, terms, h) {
+    if (state.stage === 'finished' || !obj || !terms || !terms.length) return true;
+    if (kind !== 'entity' && kind !== 'claim' && kind !== 'dispute') return true;
+    var held = heldTermIndexes(terms), any = false;
+    for (var k in held) { any = true; break; }
+    if (!any) return true;                                   // (a) no held name typed
+    var matched = h && h.matched && h.matched.length ? h.matched : terms.map(function (t, i) { return i; });
+    var via = (h && h.via) || {};
+    if (!matched.every(function (ti) { return held[ti] && (!h || !h.matched || !h.matched.length || LITERAL[via[ti]]); })) return true; // (b) found through something else
+    // Matched through a field it prints when any of those words prints
+    // (the index gives how a word matched, not in which field): kept.
+    // A possessive prints the word folded with its s ("Randy's" as
+    // "randys"): it still prints the name.
+    var seen = hitPrints(obj, kind);
+    return matched.some(function (ti) { return foldWords(terms[ti] && terms[ti].word).every(function (w) { return seen[w] || seen[w + 's']; }); });
+  }
+
   // The held names with what they belong to, for leak hunts.
   function heldNames() {
     if (state.stage === 'finished') return [];
@@ -2107,6 +2242,7 @@
     standInPattern: STAND_IN_PATTERN,
     heldLine: HELD_LINE,
     veiledNames: veiledNames,
+    hitAnswers: hitAnswers,
     peek: function (scope) { peeked[scope] = true; },
     unpeek: function (scope) { delete peeked[scope]; },
     isPeeked: function (scope) { return !!peeked[scope]; },

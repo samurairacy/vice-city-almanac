@@ -346,7 +346,7 @@ function querySets(route) {
   const p = route.pattern;
   if (p === '/search') {
     return [{}, { q: 'money' }, { q: 'tourist trap' }, { q: 'family savings' }, { q: 'zzzzqqq' }, { q: '<script>alert(1)</script>' },
-      { tag: (store.tags()[0] || {}).key || 'money' }, { q: 'gun', kind: 'entity' }];
+      { tag: (store.tags()[0] || {}).key || 'money' }, { q: 'money', tag: (store.tags()[0] || {}).key || 'money' }, { q: 'gun', kind: 'entity' }];
   }
   if (p === '/start') return [{}, { step: '1' }, { step: '2' }, { step: '3' }, { step: '4' }, { step: '5' }, { step: 'x' }];
   if (p === '/about/:page?') return [{}, { c: (claimSamples[0] || {}).key }, { d: (store.disputes()[0] || {}).key }];
@@ -775,6 +775,127 @@ function oneWordFixture() {
     run('never uses the word', { key: dom + x + '-almost-any-store' }, false);
   } finally { Object.assign(c, was); profile.set({ ceiling: 0 }); }
   notes.push('one-word fixture: ' + checked + ' check(s) on one held one-word person: longer names, titles and words kept; the person held; keys read as the note means them');
+}
+
+/* ---------- search: a hit found through a held name ----------
+ *
+ * A reader who types a held name must not get back an open entry or note
+ * that carries the name only where the page stands it in or leaves it out
+ * (an alias, a summary, an ask): that tells them the name is real and where
+ * it leads (vis.hitAnswers). Over today's data, at not started, ceiling 0:
+ * every held name that an open thing's alias, summary or asks carries is
+ * searched for, and every hit the page links must print a word of it.
+ */
+// Every rendered search page: the status line ("12 results for ...") and the
+// All tab give the same number, tag or no tag.
+function searchCountCheck(html, where) {
+  const st = /<p id="search-status"[^>]*>([\d,]+) results? for /.exec(html), tab = /<span>All<\/span><span class="tab-n">([\d,]+)<\/span>/.exec(html);
+  if (st && tab && st[1] !== tab[1]) fail('search count: the status line says ' + st[1] + ' results and the All tab ' + tab[1] + ': ' + where);
+}
+function searchHeldNameFixture() {
+  const vis = VCA.vis, route = routes.find((r) => r.pattern === '/search');
+  if (!route || !vis.hitAnswers) { fail('search fixture: no search route or no vis.hitAnswers'); return; }
+  const fold = (t) => String(t || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 });
+  // The narrow rule (round twenty-two): a held person's, group's or place's
+  // name typed whole.
+  // Words the data's prose writes in lower case (the rule's own reading).
+  const lowerData = new Set();
+  const addLower = (t) => String(t || '').replace(/(^|[^A-Za-z0-9'])([a-z][a-z]+)(?![A-Za-z0-9])/g, (m, a, w) => { lowerData.add(w); return m; });
+  store.claims().forEach((c) => { addLower(c.text); addLower(c.detail); addLower(c.action); });
+  store.entities().forEach((e) => addLower(e.summary));
+  const held = vis.heldNames().filter((h) => h.name.length >= 3 && /^(character|faction|location)$/.test(h.type));
+  const plainName = (h) => { const w = fold(h.name); return w.length === 1 && lowerData.has(w[0]); };
+  const openE = store.entities().filter((e) => vis.entity(e).open), openC = store.claims().filter((c) => vis.claim(c).open);
+  const carried = new Map();
+  held.forEach((h) => {
+    if (plainName(h)) return;
+    const re = new RegExp('(^|[^A-Za-z0-9])' + reEsc(h.name) + '(?![A-Za-z0-9])', 'i');
+    openE.forEach((e) => { if (e.key !== h.key && ((e.aliases || []).some((a) => re.test(a)) || re.test(e.summary || ''))) carried.set(h.name, (carried.get(h.name) || new Set()).add('#/e/' + e.type + '/' + e.slug)); });
+    openC.forEach((c) => { if ((c.asks || []).some((a) => re.test(a))) carried.set(h.name, (carried.get(h.name) || new Set()).add('#/c/' + c.key)); });
+  });
+  const shown = (o) => o.key.indexOf(':') > 0 && store.entity(o.key)
+    ? [o.name].concat(vis.aliases(o), [vis.redact(o.summary || '')]).join(' ')
+    : [vis.redact(o.text || ''), vis.redact(o.detail || '')].concat((o.entities || []).map((k) => { const e = store.entity(k); return e && vis.entity(e).open ? e.name : ''; })).join(' ');
+  let checked = 0, pages = 0;
+  [...carried.keys()].sort().slice(0, 40).forEach((q) => {
+    const out = route.handler({}, { q }), html = typeof out === 'string' ? out : out.html; pages++;
+    // The status line counts what the page lists: the All tab's number.
+    const said = /id="search-status"[^>]*>(\d[\d,]*) results? for/.exec(html), all = /<span>All<\/span><span class="tab-n">(\d[\d,]*)</.exec(html);
+    if (said && all && said[1] !== all[1]) fail('search fixture: the page for a held name says ' + said[1] + ' results and lists ' + all[1] + ' (the rule\'s removed hits are counted)');
+    const words = fold(q).filter((w) => w.length >= 3);
+    carried.get(q).forEach((href) => {
+      if (html.indexOf('href="' + href + '"') < 0) return;
+      checked++;
+      const m = /^#\/e\/([^/]+)\/(.+)$/.exec(href), o = m ? store.entity(m[1] + ':' + m[2]) : store.claim(href.slice(4));
+      if (!o) return;
+      // What the reader sees of it: its card's words, and its own page
+      // (an open entry's chips print there: "Found here").
+      const own = routes.find((r) => r.pattern === (m ? '/e/:type/:slug' : '/c/:key'));
+      const pg = own ? own.handler(m ? { type: m[1], slug: m[2] } : { key: href.slice(4) }, {}) : '';
+      const seen = fold(shown(o) + ' ' + pageText(typeof pg === 'string' ? pg : (pg && pg.html) || ''));
+      if (!words.some((w) => seen.indexOf(w) >= 0 || seen.indexOf(w + 's') >= 0)) fail('search fixture: a search for a held name links ' + href.replace(/[^/#]+$/, (x) => x.length > 3 ? x.slice(0, 3) + '…' : x) + ', which carries the name only where it is stood in or left out');
+    });
+  });
+  if (!carried.size) notes.push('search fixture: no held name carried by an open thing at not started, ceiling 0');
+  // Nothing else is taken away: ordinary words (some the start of a held
+  // name's word, some words of held mission titles) keep every open hit.
+  const forms = new Set(held.map((h) => fold(h.name).join(' ')));
+  const ordinary = ['car', 'money', 'family', 'chapter', 'mission', 'where', 'gun', 'fishing', 'bowling alley', 'savings', 'all']
+    .concat(vis.heldNames().filter((h) => h.type === 'mission').map((h) => fold(h.name).filter((w) => w.length >= 4)[0]).filter(Boolean).slice(0, 15))
+    .filter((q) => !forms.has(q));
+  let kept = 0;
+  ordinary.forEach((q) => {
+    const r = store.query(q);
+    (r.hits || []).forEach((h) => {
+      const o = h.kind === 'entity' ? store.entity(h.key) : h.kind === 'claim' ? store.claim(h.key) : null;
+      if (!o || !(h.kind === 'entity' ? vis.entity(o).open : vis.claim(o).open)) return;
+      kept++;
+      if (!vis.hitAnswers(o, h.kind, r.terms, h)) fail('search fixture: a search for the ordinary word "' + q + '" loses an open hit (' + h.kind + ')');
+    });
+  });
+  // A one-word held name the data also writes as an ordinary lower-case
+  // word ("rob a store") keeps every open hit: the word alone does not say
+  // the reader means the person.
+  profile.reset(); profile.set({ ceiling: 0 });
+  const plain = [...new Set(held.map((h) => fold(h.name)).filter((w) => w.length === 1 && w[0].length >= 3 && lowerData.has(w[0])).map((w) => w[0]))];
+  let plainKept = 0;
+  plain.forEach((q) => {
+    const r = store.query(q);
+    (r.hits || []).forEach((h) => {
+      const o = h.kind === 'entity' ? store.entity(h.key) : h.kind === 'claim' ? store.claim(h.key) : null;
+      if (!o || !(h.kind === 'entity' ? vis.entity(o).open : vis.claim(o).open)) return;
+      plainKept++;
+      if (!vis.hitAnswers(o, h.kind, r.terms, h)) fail('search fixture: a search for "' + q + '", a held one-word name the data also writes as an ordinary word, loses an open hit (' + h.kind + ')');
+    });
+  });
+  // The list a person reads: tools/plain-held-names.json. A word the rule
+  // exempts that is not in it, or one in it the rule no longer exempts,
+  // fails, so a new exemption is read in a diff.
+  let listed = [];
+  try { listed = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'plain-held-names.json'), 'utf8')).words || []; } catch (err) { fail('search fixture: tools/plain-held-names.json does not parse: ' + err.message); }
+  plain.filter((w) => listed.indexOf(w) < 0).forEach((w) => fail('search fixture: "' + w + '" is a held one-word name the prose writes in lower case, so search does not withhold for it, but it is not listed in tools/plain-held-names.json'));
+  listed.filter((w) => plain.indexOf(w) < 0).forEach((w) => fail('search fixture: tools/plain-held-names.json lists "' + w + '", which the rule no longer exempts; remove it'));
+  notes.push('search fixture: ' + plain.length + ' held one-word name(s) the data also writes in lower case (' + plain.slice(0, 6).join(', ') + (plain.length > 6 ? ', …' : '') + ') keep ' + plainKept + ' open hit(s)');
+  // An open place named with a held name's possessive ("X's shop") prints
+  // the name: a search for the name keeps it.
+  let poss = 0;
+  [[null, 0], [{ chapter: 1 }, 1]].forEach(([pl, ceil]) => {
+    profile.reset(); if (pl) profile.placeAt(pl); profile.set({ ceiling: ceil });
+    const heldForms = new Set(vis.heldNames().filter((h) => /^(character|faction|location)$/.test(h.type)).map((h) => fold(h.name).join(' ')));
+    store.entities().filter((e) => vis.entity(e).open).forEach((e) => {
+      const m = String(e.name || '').match(/([A-Za-z]+)'s\b/);
+      if (!m || !heldForms.has(fold(m[1]).join(' '))) return;
+      const r = store.query(m[1]), h = (r.hits || []).find((x) => x.kind === 'entity' && x.key === e.key);
+      if (!h) return;
+      poss++;
+      if (!vis.hitAnswers(e, 'entity', r.terms, h)) fail('search fixture: a search for "' + m[1] + '" drops the open ' + e.type + ' named with its possessive');
+    });
+  });
+  profile.reset(); profile.set({ ceiling: 0 });
+  notes.push('search fixture: ' + poss + ' open entr(ies) named with a held name\'s possessive checked');
+  notes.push('search fixture: ' + pages + ' search(es) for held names that open things carry, ' + checked + ' linked hit(s) checked; ' + ordinary.length + ' ordinary words keep ' + kept + ' open hit(s); at not started, ceiling 0');
 }
 
 /* ---------- phrases that are not the person (D-069) ----------
@@ -1668,6 +1789,7 @@ for (const st of STATES) {
         }
         if (typeof out === 'string') out = { title: '', html: out };
         if (!out || typeof out.html !== 'string' || !out.html.trim()) { fail('returned no html: ' + where); continue; }
+        if (route.pattern === '/search') searchCountCheck(out.html, where);
         if (/\bundefined\b|\[object Object\]|\bNaN\b/.test(out.html.replace(/<[^>]*>/g, ' '))) {
           const m = /.{0,40}(\bundefined\b|\[object Object\]|\bNaN\b).{0,40}/.exec(out.html.replace(/<[^>]*>/g, ' '));
           fail('prints "' + m[1] + '": ' + where + ' — …' + m[0].trim() + '…');
@@ -1738,6 +1860,7 @@ bylineFixture();
 actionMissionFixture();
 endingsFixture();
 aliasVeilFixture();
+searchHeldNameFixture();
 storyTrophyFixture();
 chapterLinkFixture();
 nameAheadFixture();

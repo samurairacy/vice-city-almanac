@@ -2606,3 +2606,19 @@ after it passed (live at 2e2d5e1).
 | Rechecks | A note is not split to earn a higher status when the split moves the figure a reader asks about out of the note. Two pages that relay one original are not two independent pages; whether a source row should name the row it relays is with the editor |
 | The search model | Wordings written with the model's help and read by an editor measured at least as well as the model running in the page, with nothing for the reader to fetch. The next blind set measures three engines: as shipped, with the model in the page, and with the editor-read wordings. The acceptance rule must be one an editor can apply without the set's labels |
 | How to read a small difference | A data batch with no search change moves between none and seven phrasings of 10,744 on the larger bank. A difference under about ten is noise |
+
+## D-080 · 2026-12-14 · Where images may come from
+
+The image trial's first cut took 35 of its 59 pictures by way of a fan
+database that is on the list of sites refusing automated reads (D-050).
+The session's own script had been served there; the reading tool had
+never been tried. The brief had said "sites that refuse" without naming
+them, which is the overseer's omission.
+
+| | |
+| :-- | :-- |
+| Withdrawn | All 48 rows from that site are rejected in the manifest and their files moved out of the trial; nothing from it was published. The trial is 24 pictures, all from the publisher's own pages. The owner was told, and asked whether that site should be allowed for images; until they say so it is not |
+| The rule for a script | It reads a site's robots file first and obeys it; it names itself plainly as an automated tool; it refuses the sites on the refusing list, which has one home that the build, the checks and the script all read; it stops at a site's first refusal; and it fetches only from a site the session's own reading tool has been served by |
+| The publisher's site | Its robots file shuts out eight named crawlers that collect for training or archiving, and sets no rule for others; the reading tool is served. One picture for one entry, at the owner's instruction, is within what the file allows as written. It is never a crawl: an address is found by reading a page, one request per picture, and nothing else is collected. If the file changes to cover the script, or the tool is refused, the site is out the same day. The owner is told of that line |
+| What the reviews found | A picture graded beyond its entry opened once the entry was passed; the check that should have caught it used the function under test to decide what was held. Fixed, and the check now decides for itself at every reader position. A credit link is held by the same rule as a source's link |
+| The page | A picture never draws past its own pixels or taller than 200 pixels on a phone; an entry without one leaves no gap and says nothing about it; no thumbnails on cards in this phase |

@@ -116,18 +116,27 @@
   function asItem(o) { return { spoiler: o.spoiler || 0, chapterTo: o.chapterTo == null ? null : o.chapterTo }; }
 
   // What the reader may see of one hit: the object and whether it is open.
-  function hitView(h) {
+  // With the query's terms, an open hit found only through a held person's,
+  // group's or place's name typed whole is not shown and not counted
+  // (vis.hitAnswers); a held hit keeps its veil.
+  function hitView(h, terms) {
     var s = store(), v = vis();
     var o, r;
     if (h.kind === 'claim') {
       o = s.claim(h.key); if (!o) return null;
       r = v.claim(o);
+      if ((r.open || r.action) && terms && v.hitAnswers && !v.hitAnswers(o, 'claim', terms, h)) return null;
       // Held, and found only through its asks: not shown, not counted, so an
       // ask never tells more about a held note than its own words would.
       if (!r.open && h.asked) return null;
       return { obj: o, open: !!r.open, partial: !r.open && !!r.action };
     }
-    if (h.kind === 'entity') { o = s.entity(h.key); return o ? { obj: o, open: !!v.entity(o).open } : null; }
+    if (h.kind === 'entity') {
+      o = s.entity(h.key); if (!o) return null;
+      var eo = !!v.entity(o).open;
+      if (eo && terms && v.hitAnswers && !v.hitAnswers(o, 'entity', terms, h)) return null;
+      return { obj: o, open: eo };
+    }
     if (h.kind === 'guide') { o = s.guide(h.key); return o ? { obj: o, open: !!v.item(asItem(o)).open } : null; }
     if (h.kind === 'checklist') {
       o = s.checklist ? s.checklist(h.key) : null;
@@ -138,7 +147,9 @@
     if (h.kind === 'source') { o = s.source(h.key); return o ? { obj: o, open: !!v.source(o).open } : null; }
     if (h.kind === 'dispute') {
       o = s.dispute(h.key); if (!o) return null;
-      return { obj: o, open: (o.claims || []).some(function (k) { var c = s.claim(k); return c && v.claim(c).open; }) };
+      var dopen = (o.claims || []).some(function (k) { var c = s.claim(k); return c && v.claim(c).open; });
+      if (dopen && terms && v.hitAnswers && !v.hitAnswers(o, 'dispute', terms, h)) return null;
+      return { obj: o, open: dopen };
     }
     return null;
   }
@@ -389,7 +400,7 @@
       if (seenTerm[ti]) return false;
       var s = store();
       if (typeof s.mentions !== 'function' || !t.stems) return true;
-      return !s.mentions(t.stems).some(function (d) { var v = hitView(d); return v && (v.open || v.partial); });
+      return !s.mentions(t.stems).some(function (d) { var v = hitView(d, [t]); return v && (v.open || v.partial); });
     }).map(function (t) { return t.word; });
     var anyFull = shownHits.some(function (x) { return (x.h.matched || []).length === terms.length; });
     var why = weakWhy(r, shownHits, grouped);
@@ -475,18 +486,22 @@
     });
   }
 
+  // A tag keeps only the notes that carry it (the results and the status line).
+  function tagged(hits, tag) {
+    if (!tag) return hits;
+    var s = store();
+    return hits.filter(function (h) {
+      if (h.kind !== 'claim') return false;
+      var c = s.claim(h.key); return c && c.tags.indexOf(tag) >= 0;
+    });
+  }
+
   function searchResults(q, query) {
     var u = ui(), s = store();
     var tag = query.tag || null;
     var kind = query.kind && SEARCH_KINDS.some(function (k) { return k[0] === query.kind; }) ? query.kind : null;
     var r = runQuery(q);
-    var hits = r.hits || [];
-    if (tag) {
-      hits = hits.filter(function (h) {
-        if (h.kind !== 'claim') return false;
-        var c = s.claim(h.key); return c && c.tags.indexOf(tag) >= 0;
-      });
-    }
+    var hits = tagged(r.hits || [], tag);
 
     var out = '';
     var tagObj = tag ? s.tag(tag) : null;
@@ -512,13 +527,14 @@
 
     // Visibility, once per hit, in rank order.
     var views = [];
-    hits.forEach(function (h) { var v = hitView(h); if (v) views.push({ h: h, obj: v.obj, open: v.open, partial: v.partial }); });
+    hits.forEach(function (h) { var v = hitView(h, r.terms || []); if (v) views.push({ h: h, obj: v.obj, open: v.open, partial: v.partial }); });
     var shownHits = views.filter(function (x) { return x.open || x.partial; });
 
     var by = {};
     SEARCH_KINDS.forEach(function (k) { by[k[0]] = []; });
     var total = 0;
     views.forEach(function (x) { if (by[x.h.kind]) { by[x.h.kind].push(x.h.key); total++; } });
+    // total is keptCount(hits, r.terms): the status line says the same.
 
     var tabItems = [{ key: 'all', label: 'All', count: total, href: href('search', q, { tag: tag }) }];
     SEARCH_KINDS.forEach(function (k) {
@@ -629,10 +645,20 @@
     return searchLanding();
   }
 
+  // How many results the page lists: the hits hitView keeps, of the kinds
+  // the tabs count.
+  function keptCount(hits, terms) {
+    var kinds = {};
+    SEARCH_KINDS.forEach(function (k) { kinds[k[0]] = true; });
+    return hits.filter(function (h) { return kinds[h.kind] && hitView(h, terms); }).length;
+  }
+
   function statusText(q, query) {
     if (!q) return '';
     if (indexComing()) return COMING;
-    var n = (runQuery(q).hits || []).length;
+    // The count the tabs give (All): a hit the held-name rule takes off the
+    // page is not counted here either.
+    var r = runQuery(q), n = keptCount(tagged(r.hits || [], query.tag || null), r.terms || []);
     return n ? plural(n, 'result') + ' for ' + q : 'Nothing documented yet for ' + q;
   }
 

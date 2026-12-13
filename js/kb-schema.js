@@ -67,7 +67,7 @@ window.VCA_SCHEMA = [
 "-- data/vocab.json (they are marked \"seeded from data\").",
 "-- =====================================================================",
 "",
-"PRAGMA user_version = 2;   -- schema version; bump on any DDL change",
+"PRAGMA user_version = 3;   -- schema version; bump on any DDL change",
 "",
 "CREATE TABLE schema_info (",
 "  key   TEXT PRIMARY KEY,",
