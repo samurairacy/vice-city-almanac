@@ -6706,7 +6706,8 @@
       "location:hog-stars-garage",
       "region:watson-bay",
       "weapon:hunters-laird-350",
-      "activity:injured-hunters"
+      "activity:injured-hunters",
+      "activity:rival-crew-robbery"
     ],
     "sources": [
       {
@@ -14737,7 +14738,8 @@
       "location:gellhorn-international-raceway",
       "region:port-gellhorn",
       "region:kelly-county",
-      "activity:gellhorn-raceway-trial"
+      "activity:gellhorn-raceway-trial",
+      "character:beau"
     ],
     "sources": [
       {
@@ -18775,7 +18777,8 @@
       "animal:polar-bear",
       "character:ms-sharleen",
       "activity:talking-parrot-stash",
-      "activity:exploding-beached-whale"
+      "activity:exploding-beached-whale",
+      "activity:polar-bear-on-the-loose"
     ],
     "sources": [
       {
@@ -18871,7 +18874,8 @@
     "entities": [
       "activity:random-events",
       "character:shirley",
-      "mission:by-invitation-only"
+      "mission:by-invitation-only",
+      "activity:immersive-huh"
     ],
     "sources": [
       {
@@ -18882,7 +18886,7 @@
       }
     ],
     "first_seen": "2026-12-07",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -43299,7 +43303,8 @@
     ],
     "entities": [
       "animal:polar-bear",
-      "region:vice-city"
+      "region:vice-city",
+      "activity:polar-bear-on-the-loose"
     ],
     "sources": [
       {
@@ -54514,7 +54519,7 @@
   {
     "id": "world-activities.egg-fisherwoman-and-python",
     "text": "On a Watson Bay riverbank, a phone left beside a python tells what became of the woman who was fishing there.",
-    "detail": "Only Fextralife, a crowd-edited wiki, describes it among the pages read. Dexerto's encounter list has a Swallowed Influencer, which may be another scene.",
+    "detail": "Fextralife places it; Vice City Times lists it as a random event, Giant Snake With a Body, without a place. Dexerto's encounter list has a Swallowed Influencer, which may be the same scene.",
     "action": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -54531,7 +54536,8 @@
     "asks": [
       "python ate a woman",
       "fisherwoman python",
-      "snake swallowed fisherman"
+      "snake swallowed fisherman",
+      "giant snake with a body"
     ],
     "entities": [
       "activity:fisherwoman-and-python",
@@ -54545,6 +54551,13 @@
         "access": "read",
         "basis": "assertion",
         "note": "Fisherwoman swallowed by a python: Watson Bay / Pelican River riverbank; inspect the phone by the python."
+      },
+      {
+        "url": "https://vicecitytimes.com/gta-vi/random-events/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Giant Snake With a Body: a huge snake in the swamp with a dead body in its mouth; no place."
       }
     ],
     "first_seen": "2026-12-03",
@@ -56189,7 +56202,7 @@
   {
     "id": "world-activities.brands-food-and-drink",
     "text": "Food and drink brands in Leonida: eCola, Sprunk and FizzAzz are soft drinks, and Burger Shot, Cluckin' Bell and Chacey's are fast-food chains (Beebom). Fan lists add beers, spirits and snacks.",
-    "detail": "Beer: Pißwasser, and a Pißwasser Nein on a billboard (GTA BOOM spells it NIEN); Logger Beer and Logger Light Dreich; Barracho (GTA BOOM: Barracho Beer; Gameranx: Cerveza Barracho); Lavazas and Pindayho Cerveza; Patrior Beer (Gameranx). GTA BOOM also lists Benedict Beer and Blarneye's Stout.\nSpirits: Ragga Rum; Pilok, which Gameranx takes for vodka; Dignity, an alcohol brand of no stated kind. GTA BOOM also lists Nogo Vodka and Richard's Whiskey.\nSoft drinks: Gameranx adds Zester (GTA BOOM: Zesta) and calls FizzAzz Fizz. It says Sprunk had not been seen in footage; Beebom says it had.\nSnacks (Gameranx): Phat Chips; Flaming-Os; Jesters crisps in a tube (GTA BOOM: Jester's); Tiny Frank baked goods; Man Man tinned and boxed fruit.\nMarbles is a fast-food chain too (Gameranx). Beebom had seen Burger Shot and Cluckin' Bell only in real-world promotion, not in footage.\nAll were seen in trailers and promotion before release. No page read says which can be bought, eaten or drunk in the game.",
+    "detail": "Beer: Pißwasser, and a Pißwasser Nein on a billboard (GTA BOOM spells it NIEN); Logger Beer and Logger Light Dreich; Barracho (GTA BOOM: Barracho Beer; Gameranx: Cerveza Barracho); Lavazas and Pindayho Cerveza; Patrior Beer (Gameranx). GTA BOOM also lists Benedict Beer and Blarneye's Stout.\nSpirits: Ragga Rum; Pilok, which Gameranx takes for vodka; Dignity, an alcohol brand of no stated kind. GTA BOOM also lists Nogo Vodka and Richard's Whiskey.\nSoft drinks: Gameranx adds Zester (GTA BOOM: Zesta) and calls FizzAzz Fizz. It says Sprunk had not been seen in footage; Beebom says it had.\nSnacks (Gameranx): Phat Chips; Flaming-Os; Jesters crisps in a tube (GTA BOOM: Jester's); Tiny Frank baked goods; Man Man tinned and boxed fruit.\nMarbles is a fast-food chain too (Gameranx). Beebom had seen Burger Shot and Cluckin' Bell only in real-world promotion, not in footage.\nAll were seen in trailers and promotion before release. No page read says which can be bought, eaten or drunk in the game.\nAfter release, PowerPyx counts 21 fast-food places: Pollo Diablo (5), Marbles (4), Taco Bomb (4), Peewees (3), Chacey's (2), and one each of Frank's Waffles, Hank's Waffles and Burger Shot (Ocean Beach). Cluckin' Bell is not among them. It says fast food buffs your stats and gives no menus.\nALLGTA World, which gathers other guides, names no drink or snack brand on sale: soda comes from stores and vending machines without a name, and it says no menu or price list has been published.\nDrink brands seen after release are on clothes, signs and tattoos: a Retro Sprunk Sweatshirt at Nifty Threads Island Wear and a Pißwasser T-Shirt at Aline's Thrift Store (NiaDB), an orange FizzAzz sign on a Permit Keys beach hut, and a Patriot Beer tattoo at The Inked Mermaid.\nNo post-release page read names eCola, Zester, the other beers and spirits, or the snacks.",
     "action": null,
     "kind": "fact",
     "status": "reported",
@@ -56216,7 +56229,9 @@
       "is there pisswasser",
       "logger beer",
       "fizzazz",
-      "patriot beer"
+      "patriot beer",
+      "can you drink sprunk in gta 6",
+      "is cluckin bell in the game"
     ],
     "entities": [
       "location:burger-shot-ocean-beach",
@@ -56225,7 +56240,10 @@
       "location:marbles-ambrosia",
       "location:marbles-key-lento",
       "location:marbles-salton",
-      "location:marbles-west-vice-dale-county"
+      "location:marbles-west-vice-dale-county",
+      "location:nifty-threads-island-wear",
+      "location:alines-thrift-store",
+      "location:the-inked-mermaid"
     ],
     "sources": [
       {
@@ -56248,6 +56266,41 @@
         "access": "read",
         "basis": "assertion",
         "note": "Drink names in its new and returning lists, without types."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-fast-food-stores-locations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "21 fast-food places by name; no Cluckin' Bell; no menus."
+      },
+      {
+        "url": "https://allgtaworld.com/guides/gta-6-food-drinks",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "No drink or snack brand named; soda sold unnamed; no menu published."
+      },
+      {
+        "url": "https://meowdb.com/gta6/clothes",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Retro Sprunk Sweatshirt (Nifty Threads Island Wear), Pißwasser T-Shirt (Aline's Thrift Store)."
+      },
+      {
+        "url": "https://meowdb.com/gta6/tattoos",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Patriot Beer tattoo at The Inked Mermaid."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-waink-curiosities-locations",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "The beach hut with the orange FizzAzz sign."
       }
     ],
     "first_seen": "2026-01-06",
@@ -56259,7 +56312,7 @@
   {
     "id": "world-activities.brands-clothing-and-fashion",
     "text": "Clothing and fashion brands: Eris makes shoes, Ferruccio Tucci clothes, Dix and Kowalski are fashion labels, and Kronos makes watches (Beebom). GTA BOOM names six labels the cast wear in the trailers.",
-    "detail": "GTA BOOM's six: Stock 305, Nola, Ferruccio Tucci and This/That (clothes and glasses), Caliber (jewellery and chains) and Blagueurs (a shirt). Its returning list adds Lobon Sportswear, and Hinterland and Sessanta Nove with no type.\nEris, Ferruccio Tucci, Stock 305, Nola and This/That are also clothing stores in the game, each with its own page.\nBeebom could not tell whether Kronos watches can be worn. Gameranx names Lure and Reel, a fishing brand, on a shirt of Jason's.",
+    "detail": "GTA BOOM's six: Stock 305, Nola, Ferruccio Tucci and This/That (clothes and glasses), Caliber (jewellery and chains) and Blagueurs (a shirt). Its returning list adds Lobon Sportswear, and Hinterland and Sessanta Nove with no type.\nEris, Ferruccio Tucci, Stock 305, Nola and This/That are also clothing stores in the game, each with its own page.\nBeebom could not tell whether Kronos watches can be worn. Gameranx names Lure and Reel, a fishing brand, on a shirt of Jason's.\nAfter release, NiaDB's shop menus (942 rows, updated 10 Dec) sell own-label clothes at Stock 305, Nola, Ferruccio Tucci and This / That; Hinterland items at Stock 305 and Suburban; Sessanta Nove shoes at Callus; Lure & Reel at Bargain World and Nifty Threads Island Wear.\nNo item on those menus carries Caliber, Blagueurs, Lobon, Kronos or Dix, and no post-release page read names a store for them.",
     "action": null,
     "kind": "fact",
     "status": "reported",
@@ -56284,14 +56337,21 @@
       "what brand is jason wearing",
       "lucia clothes brand",
       "ferruccio tucci brand",
-      "luxury fashion brand in leonida"
+      "luxury fashion brand in leonida",
+      "where to buy stock 305 clothes",
+      "hinterland clothes",
+      "sessanta nove shoes"
     ],
     "entities": [
       "location:eris",
       "location:ferruccio-tucci",
       "location:stock-305",
       "location:nola",
-      "location:this-that"
+      "location:this-that",
+      "location:suburban",
+      "location:callus",
+      "location:bargain-world",
+      "location:nifty-threads-island-wear"
     ],
     "sources": [
       {
@@ -56314,6 +56374,13 @@
         "access": "read",
         "basis": "assertion",
         "note": "Lure and Reel, a fishing brand, on a shirt Jason wears."
+      },
+      {
+        "url": "https://meowdb.com/gta6/clothes",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Own-label, Hinterland, Sessanta Nove and Lure & Reel items by store; none for Caliber, Blagueurs, Lobon, Kronos, Dix."
       }
     ],
     "first_seen": "2025-01-17",
@@ -56635,6 +56702,258 @@
       }
     ],
     "first_seen": "2025-01-17",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.event-cop-asks-a-driver-on-a-date",
+    "text": "At a traffic stop in Vice City, a police officer breathalyses a woman driver, then asks her out for a drink and drives off with her (the Cop Asks a Driver on a Date encounter).",
+    "detail": "gta.wiki names it Flirty Breathalyzer Test and says you can follow them; the match to Vice City Times is by what happens.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "random-events"
+    ],
+    "asks": [
+      "cop asks driver out",
+      "flirty breathalyzer test",
+      "cop flirting traffic stop",
+      "cop asks a driver on a date gta 6"
+    ],
+    "entities": [
+      "activity:cop-asks-a-driver-on-a-date",
+      "region:vice-city",
+      "activity:random-events"
+    ],
+    "sources": [
+      {
+        "url": "https://vicecitytimes.com/gta-vi/random-events/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Names the event and what happens; gives no place."
+      },
+      {
+        "url": "https://gta.wiki/w/Random_Events_in_GTA_VI",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Flirty Breathalyzer Test, Vice City: an officer tests a woman, invites her for a drink, and they drive off together."
+      }
+    ],
+    "first_seen": "2026-12-14",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.event-immersive-huh",
+    "text": "In a house on Key Lento or in Capri, a man in a VR headset is watching adult content and thinks he is alone (the Immersive, Huh? encounter).",
+    "detail": "gta.wiki names it VR Gamer, with rows on Key Lento and in Capri, where the safe holds a B&G Ark Royal Quantum watch; two more rows in Ambrosia, where threatening him gives up a safe, may be another house. Dexerto calls it The VR Gamer's House. The match to Vice City Times is by what happens.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "random-events"
+    ],
+    "asks": [
+      "vr gamer house",
+      "guy in vr headset",
+      "immersive huh gta 6",
+      "where is the vr gamer"
+    ],
+    "entities": [
+      "activity:immersive-huh",
+      "region:key-lento",
+      "region:capri",
+      "activity:random-events"
+    ],
+    "sources": [
+      {
+        "url": "https://vicecitytimes.com/gta-vi/random-events/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Names the event and what happens; gives no place."
+      },
+      {
+        "url": "https://gta.wiki/w/Random_Events_in_GTA_VI",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "VR Gamer: a house on Key Lento (watching adult content in VR) and a house in Capri (thinks he is alone; watch in the safe)."
+      }
+    ],
+    "first_seen": "2026-12-14",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.event-polar-bear-on-the-loose",
+    "text": "On a Vice City freeway, protesters try to stop a truck taking a polar bear to the zoo, and the bear can get loose (the Polar Bear on the Loose encounter).",
+    "detail": "gta.wiki names it Polar Bear Protest, with a row on a Vice City freeway and others it places only in Leonida; Dexerto lists it under the same name. The match to Vice City Times is by what happens. Where to study the bear: world-activities.animal-polar-bear.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "random-events"
+    ],
+    "asks": [
+      "polar bear protest",
+      "polar bear on the loose",
+      "free the polar bear truck",
+      "polar bear on the loose gta 6"
+    ],
+    "entities": [
+      "activity:polar-bear-on-the-loose",
+      "region:vice-city",
+      "animal:polar-bear",
+      "activity:random-events"
+    ],
+    "sources": [
+      {
+        "url": "https://vicecitytimes.com/gta-vi/random-events/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Names the event and what happens; gives no place."
+      },
+      {
+        "url": "https://gta.wiki/w/Random_Events_in_GTA_VI",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Polar Bear Protest, Vice City: activists on the freeway protest for a polar bear's release."
+      }
+    ],
+    "first_seen": "2026-12-14",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.event-rival-crew-robbery",
+    "text": "In Vice City, another crew robs an armoured truck or a bank; beat them and their haul is yours (the Rival Crew Robbery encounter).",
+    "detail": "gta.wiki names it Armored Truck Robbery, with the bag at $15,000 in one row and $10,800 in another, and has a bank robbery in progress in Vice City that you can stop. The match to Vice City Times is by what happens.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "random-events"
+    ],
+    "asks": [
+      "armored truck robbery event",
+      "rival crew robbing a bank",
+      "stop the armoured truck robbers",
+      "rival crew robbery gta 6"
+    ],
+    "entities": [
+      "activity:rival-crew-robbery",
+      "region:vice-city",
+      "activity:random-events"
+    ],
+    "sources": [
+      {
+        "url": "https://vicecitytimes.com/gta-vi/random-events/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Names the event and what happens; gives no place."
+      },
+      {
+        "url": "https://gta.wiki/w/Random_Events_in_GTA_VI",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Armored Truck Robbery and Armored Truck Attack, Vice City: thieves rob an armoured truck, and the bag ($15,000; $10,800) is yours; Bank Robbery, Vice City."
+      }
+    ],
+    "first_seen": "2026-12-14",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.event-street-streamer-interview",
+    "text": "On a Vice City street, a streamer stops you for an interview; be rude and it turns into a fist fight (the Street Streamer Interview encounter).",
+    "detail": "gta.wiki names it Influencer Interview and gives no more than the ask; the fight is Vice City Times'. The match is by what happens.",
+    "action": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "random-events"
+    ],
+    "asks": [
+      "streamer interview",
+      "influencer interview event",
+      "street interview fight",
+      "street streamer interview gta 6"
+    ],
+    "entities": [
+      "activity:street-streamer-interview",
+      "region:vice-city",
+      "activity:random-events"
+    ],
+    "sources": [
+      {
+        "url": "https://vicecitytimes.com/gta-vi/random-events/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Names the event and what happens; gives no place."
+      },
+      {
+        "url": "https://gta.wiki/w/Random_Events_in_GTA_VI",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Influencer Interview, Vice City: an influencer asks you for an interview."
+      }
+    ],
+    "first_seen": "2026-12-14",
     "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
