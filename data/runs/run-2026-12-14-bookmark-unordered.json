@@ -1,0 +1,31 @@
+{
+ "run": {
+  "key": "run-2026-12-14-bookmark-unordered",
+  "kind": "recheck",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5 (medium), overseen by Fable 5.2",
+  "domains": [
+   "arsenal",
+   "world-activities"
+  ],
+  "note": "Two notes carried a bookmark naming a side job that the story order does not place, so the bookmark never did anything. It is removed, and the build now refuses one like it. No page re-read."
+ },
+ "checks": [
+  {
+   "claim": "arsenal.ch4-airfield-hangar-kz-59",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "No page re-read. A bookmark that named a job with no place in the story order is removed; what a reader sees is unchanged at every position."
+  },
+  {
+   "claim": "world-activities.animal-dodo",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "No page re-read. A bookmark that named a job with no place in the story order is removed; what a reader sees is unchanged at every position."
+  }
+ ],
+ "retrievals": []
+}
