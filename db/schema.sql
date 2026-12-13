@@ -64,7 +64,7 @@
 -- data/vocab.json (they are marked "seeded from data").
 -- =====================================================================
 
-PRAGMA user_version = 4;   -- schema version; bump on any DDL change
+PRAGMA user_version = 5;   -- schema version; bump on any DDL change
 
 CREATE TABLE schema_info (
   key   TEXT PRIMARY KEY,
@@ -2232,6 +2232,17 @@ SELECT c.key, c.chapter_from, su.spoils_until_chapter
 FROM claim AS c
 JOIN v_claim_spoils_until AS su ON su.claim_id = c.claim_id
 WHERE su.spoils_until_chapter + 1 < c.chapter_from;
+
+-- A spoils-until mission the story order does not place (a stranger job,
+-- a side job): the reader's bookmark can never pass it, so the claim would
+-- never expire by it (round twenty-five). Give it a story mission or a
+-- chapter instead.
+CREATE VIEW chk_spoils_until_mission_unordered AS
+SELECT c.key, e.key AS mission_key, m.kind AS mission_kind
+FROM claim   AS c
+JOIN mission AS m ON m.entity_id = c.spoils_until_mission_id
+JOIN entity  AS e ON e.entity_id = m.entity_id
+WHERE m.story_order IS NULL;
 
 -- A valuable row is a reading of its claim. The claim must name the site,
 -- and the item when there is one, or the row has drifted from its source.

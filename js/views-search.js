@@ -98,15 +98,20 @@
   // a number; search ranks the same for every reader otherwise.
   // A search answered before the re-ranker arrived (D-051) is answered again
   // after: the order changes, so the cached answer is not reused.
-  var lastRun = { q: null, here: null, ranked: null, r: null };
+  // The cache is keyed on the whole reader position: a link opens with the ceiling as well as the chapter.
+  var lastRun = { q: null, here: null, pos: null, ranked: null, r: null };
+  // Whether a link may be drawn for the reader (vis.relation): the store's ranking reads links only
+  // through this, so a held note does not move a result (D-080).
+  function edgeOpen(r, e) { return vis().relation(r, e).open; }
   function runQuery(q) {
     var p = VCA.profile, here = p && typeof p.chapterNow === 'function' ? p.chapterNow() : null;
+    var pos = p && typeof p.get === 'function' ? JSON.stringify(p.get()) : null;
     var s = store();
     var ranked = typeof s.rankInfo === 'function' ? s.rankInfo().ready : null;
-    if (lastRun.q === q && lastRun.here === here && lastRun.ranked === ranked && lastRun.r) return lastRun.r;
-    var r = typeof s.query === 'function' ? s.query(q, { chapter: here })
+    if (lastRun.q === q && lastRun.here === here && lastRun.pos === pos && lastRun.ranked === ranked && lastRun.r) return lastRun.r;
+    var r = typeof s.query === 'function' ? s.query(q, { chapter: here, edgeOpen: edgeOpen })
       : { q: q, terms: [], hits: s.search(q), total: 0, mode: 'all', missing: [], corrected: [], ignored: [] };
-    lastRun = { q: q, here: here, ranked: ranked, r: r };
+    lastRun = { q: q, here: here, pos: pos, ranked: ranked, r: r };
     return r;
   }
 

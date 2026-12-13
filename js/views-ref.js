@@ -357,7 +357,7 @@
     if (!e) return null;
     if (e.type === 'location') return e.key;
     if (e.sub && e.sub.location) return e.sub.location;
-    var r = (e.out || []).filter(function (x) { return x.relation === 'located-in'; })[0];
+    var r = vis().edges(e, 'out', 'located-in')[0];
     return r ? r.to : null;
   }
 
@@ -379,8 +379,7 @@
   function inRegion(e, set) {
     var r = regionOf(e);
     if (r && set[r]) return true;
-    return (e.out || []).some(function (x) {
-      if (x.relation !== 'located-in') return false;
+    return vis().edges(e, 'out', 'located-in').some(function (x) {
       var p = ent(x.to);
       var pr = p ? (p.type === 'region' ? p.key : p.sub && p.sub.region) : null;
       return !!(pr && set[pr]);
@@ -1353,7 +1352,7 @@
      ================================================================ */
 
   function relKeys(e, dir, code) {
-    return (dir === 'out' ? e.out : e.in).filter(function (r) { return r.relation === code; })
+    return vis().edges(e, dir, code)
       .map(function (r) { return dir === 'out' ? r.to : r.from; });
   }
 
@@ -1863,7 +1862,7 @@
     if (shops.length) rows.push(h.row('Sold at', shops, 'out:sold-at'));
     rows.push({ k: 'Price', v: price
       ? '<b>' + esc(priceText(price)) + '</b> <span class="muted">·</span> ' + statusLink(price.claim)
-      : '<span class="muted">' + (priceHeld(e, scope) ? HELD_FIGURE : shops.length ? 'Not documented yet' : 'No shop documented: see How to get it') + '</span>' });
+      : '<span class="muted">' + (priceHeld(e, scope) ? HELD_FIGURE : shops.length ? 'Not documented yet' : e.sub && e.sub.acquisition ? 'No shop documented: see How to get it' : 'No shop documented') + '</span>' }); // the pointer only where the section prints
 
     // A variant's siblings: the other variants of the same base.
     var base = e.sub && e.sub.baseWeapon;
@@ -2146,8 +2145,15 @@
     if (rels.length < 2) return '';
     var u = ui(), scope = sid('e', e.key) + ':districts';
     return openly(scope, function () {
+      // Only the links whose note is open are rows, and the heading counts
+      // the rows; a held link goes on the veil with its reason.
+      var drawn = vis().edges(e, 'out', 'located-in', { scope: scope });
+      var heldLinks = drawn.held;
+      rels = drawn.filter(function (r) { return r.claim && store().claim(r.claim); });
       var notes = rels.map(function (r) { return store().claim(r.claim); });
       var split = vis().split(notes, { scope: scope, noActions: true });
+      ['total', 'spoiler', 'horizon', 'floor'].forEach(function (k) { split.held[k] += heldLinks[k] || 0; });
+      split.held.items = split.held.items.concat(heldLinks.items);
       var open = {};
       split.shown.forEach(function (c) { if (vis().claim(c, { scope: scope }).open) open[c.key] = true; }); // a row links the note by its key
       var placed = 0, total = e.sub && e.sub.totalCount;
@@ -2162,7 +2168,7 @@
         } };
       }).sort(function (a, b) { return b.n - a.n; }).map(function (x) { return x.row; });
       var line = placed ? fmt(placed) + (total ? ' of the ' + fmt(total) : '') + ' placed district by district in the notes linked here.' : '';
-      return section(u.sectionHead('By district', { count: rels.length, kicker: 'Where they are' }) + (line ? muted(line) : '') +
+      return section(u.sectionHead('By district', { count: rows.length, kicker: 'Where they are' }) + (line ? muted(line) : '') +
         (rows.length ? '<div class="hub-vals">' + u.table([{ key: 'd', label: 'District', html: true }, { key: 'c', label: 'How many', html: true }, { key: 'w', label: 'Where', html: true }], rows) + '</div>' : '') +
         u.veil(split.held, scope));
     });
@@ -2273,7 +2279,7 @@
   function strandOrder(list) {
     var inSet = {}, indeg = {}, out = [], done = {};
     list.forEach(function (m) { inSet[m.key] = m; indeg[m.key] = 0; });
-    list.forEach(function (m) { (m.out || []).forEach(function (r) { if (r.relation === 'unlocks' && inSet[r.to]) indeg[r.to]++; }); });
+    list.forEach(function (m) { vis().edges(m, 'out', 'unlocks').forEach(function (r) { if (inSet[r.to]) indeg[r.to]++; }); });
     function so(m) { var o = store().storyOrder(m); return o === null || o === undefined ? 999 : o; }
     function before(a, b) { return (a.chapter || 99) - (b.chapter || 99) || so(a) - so(b) || cmp(lc(a.name), lc(b.name)); }
     var ready = list.filter(function (m) { return !indeg[m.key]; });
@@ -2282,7 +2288,7 @@
       var m = ready.shift();
       if (done[m.key]) continue;
       done[m.key] = true; out.push(m);
-      (m.out || []).forEach(function (r) { if (r.relation === 'unlocks' && inSet[r.to] && --indeg[r.to] === 0) ready.push(inSet[r.to]); });
+      vis().edges(m, 'out', 'unlocks').forEach(function (r) { if (inSet[r.to] && --indeg[r.to] === 0) ready.push(inSet[r.to]); });
     }
     list.slice().sort(before).forEach(function (m) { if (!done[m.key]) out.push(m); });
     return out;
@@ -2320,13 +2326,17 @@
   var STOCK_FIRST = 15;
   function stockBlock(e, h, query) {
     var s = store(), u = ui();
-    var rels = (e.in || []).filter(function (r) { return r.relation === 'sold-at'; });
+    var rels = (e.in || []).filter(function (r) { return r.relation === 'sold-at'; }); // counted only; drawn through vis().edges below
     if (!rels.length) return '';
     h.used['in:sold-at'] = true;
     var scope = sid('e', e.key) + ':stock';
     var items = rels.map(function (r) { return ent(r.from); }).filter(Boolean);
     return openly(scope, function () {
-      var split = vis().split(items, { scope: scope });
+      var open = vis().edges(e, 'in', 'sold-at', { scope: scope });
+      rels = open;
+      var split = vis().split(open.map(function (r) { return ent(r.from); }).filter(Boolean), { scope: scope });
+      ['total', 'spoiler', 'horizon', 'floor'].forEach(function (k) { split.held[k] += open.held[k] || 0; });
+      split.held.items = split.held.items.concat(open.held.items);
       var classes = (s.lookup('weapon_class') || []).map(function (c) { return c.code; });
       var rows = split.shown.map(function (x) {
         var r = rels.filter(function (y) { return y.from === x.key; })[0];
@@ -2405,7 +2415,9 @@
       var codes = s.lookup('relation_type').map(function (r) { return r.code; });
       ['out', 'in'].forEach(function (dir) {
         var byRel = {};
-        (dir === 'out' ? e.out : e.in).forEach(function (r) {
+        var open = vis().edges(e, dir, null, { scope: scope });
+        addHeld(held, open.held);
+        open.forEach(function (r) {
           var k = dir === 'out' ? r.to : r.from;
           inRel[k] = true;
           if (used[dir + ':' + r.relation]) return;

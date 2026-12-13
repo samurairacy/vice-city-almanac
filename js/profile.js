@@ -615,6 +615,42 @@
   // held. `linkOpen` says whether the credit may link the page it came from:
   // not when that address spells a held name or a chapter past the bound.
   // A held picture is not drawn at all, so it needs no stand-in.
+  // A link between two entries ("located in", "sold at", "unlocks"). It is
+  // open only when both its ends are open and so is the note it carries:
+  // the note that places a pistol in a county is held, so the county is not
+  // printed as where the pistol is, on either entry's page (round
+  // twenty-five). `r` is a row of e.out or e.in; `e` is the entry it hangs on.
+  function visRelation(r, e, opts) {
+    var near = typeof e === 'string' ? store.entity(e) : e;
+    var far = r && store.entity(r.to || r.from);
+    if (!near || !far) return { open: false, reason: 'missing' };
+    var vn = visEntity(near, opts); if (!vn.open) return vn;
+    var vf = visEntity(far, opts); if (!vf.open) return vf;
+    var c = r.claim ? store.claim(r.claim) : null;
+    if (c) { var vc = visClaim(c, opts); if (!vc.open) return { open: false, reason: vc.reason || 'spoiler', note: c.key }; }
+    return { open: true, reason: null };
+  }
+  // The links of `e` in one direction (and of one kind) that a view may
+  // draw: every one whose own note is open. The far end is left to the
+  // caller, which veils a held entry as it veils any (a chip that counts);
+  // a link held for its note is counted on the list's `held`, so a view that
+  // veils can say so, and one that does not prints nothing in its place.
+  // Every view that draws a link reads it here, none from e.out or e.in.
+  function edges(e, dir, code, opts) {
+    var list = (e && (dir === 'in' ? e.in : e.out)) || [];
+    var held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
+    var out = list.filter(function (r) {
+      if (code && r.relation !== code) return false;
+      var c = r.claim ? store.claim(r.claim) : null;
+      var v = c ? visClaim(c, opts) : null;
+      if (!v || v.open) return true;
+      held.total++; held[v.reason] = (held[v.reason] || 0) + 1; held.items.push(c);
+      return false;
+    });
+    out.held = held;
+    return out;
+  }
+
   function visImage(im, opts) {
     opts = opts || {};
     var e = im && store.entity(im.entity);
@@ -2247,6 +2283,8 @@
     entityLimitGrade: entityLimitGrade,
     ownChapter: ownChapter,
     entity: visEntity,
+    relation: visRelation,
+    edges: edges,
     image: visImage,
     item: visItem,
     source: visSource,

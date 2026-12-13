@@ -15,6 +15,8 @@
     {"position": "finished", "q": "gta6 save corupted help", "expect": ["community.saves-will-not-load", "story-structure.lost-save-recovery-steps", "story-structure.crash-loses-since-last-autosave"], "why": "a misspelling with an English ending was taken as meant and matched only 'save' (doubled-letter typos)"},
     {"position": "finished", "q": "agressive police", "expect": ["law-crime.three-layers-of-police-pressure", "law-crime.profile-shapes-police-aggression"], "why": "'agressive' was taken as meant and matched nothing (doubled-letter typos)"},
     {"position": "finished", "q": "haunted", "expect": ["activity:night-road-haunted-car"], "top": 1, "why": "guard: a real word one letter from another ('hunted') is not corrected (doubled-letter typos)"},
-    {"position": "finished", "q": "hunted animals", "expect": ["activity:hunting"], "top": 1, "why": "guard: 'hunted' is not read as 'haunted' (doubled-letter typos)"}
+    {"position": "finished", "q": "hunted animals", "expect": ["activity:hunting"], "top": 1, "why": "guard: 'hunted' is not read as 'haunted' (doubled-letter typos)"},
+    {"position": "first", "q": "what is in draper island", "absent": ["vehicle:karin-futo"], "top": 25, "held": ["vehicles-travel.mechanic-request-karin-futo"], "when": ["vehicle:karin-futo", "region:draper-island"], "why": "the Futo's only link to Draper Island is the held mechanic request: it was 21st through that link alone (a link whose note is held does not move a result (D-080))"},
+    {"position": "first", "q": "Low Point Nipper .38", "absent": ["region:little-cuba"], "top": 10, "held": ["arsenal.low-point-nipper-38-where"], "when": ["weapon:low-point-nipper-38", "region:little-cuba"], "why": "where the Nipper is found is held: Little Cuba was 7th through that link alone (a link whose note is held does not move a result (D-080))"}
   ]
 }

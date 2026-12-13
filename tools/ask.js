@@ -883,7 +883,8 @@ function runSearch(q) {
   const t0 = now();
   let hits, meta = null;
   if (typeof store.query === 'function') {
-    const r = store.query(q, { chapter: profile.chapterNow ? profile.chapterNow() : null });
+    // As the page does: links are read only where vis.relation opens them (D-080).
+    const r = store.query(q, { chapter: profile.chapterNow ? profile.chapterNow() : null, edgeOpen: vis.relation ? (x, e) => vis.relation(x, e).open : undefined });
     const ms = now() - t0;
     // As the page does: a held note found only through its asks is dropped.
     hits = pageOrder(Object.assign({}, r, { hits: r.hits.filter((h) => !(h.asked && h.kind === 'claim' && !vis.claim(store.claim(h.key)).open)) }));
@@ -1436,6 +1437,35 @@ function main() {
     (t.honest || t.noisy ? '  honest empty ' + String(t.honest).padStart(3) + '  noisy ' + String(t.noisy).padStart(3) : '') +
     (t.withExpect ? '  pass ' + String(t.pass).padStart(5) + '%' : '');
   console.log('ask: ' + questions.length + ' questions from ' + bank.source + ', positions: ' + posArg + ', engine: ' + summary.engine + ', ' + RANKED);
+  // The relation hunt (D-080): a link whose note is held must not answer a question. For each link with
+  // a held note and both ends open, at every position short of finished, the far entry's name is asked,
+  // alone and with the near entry's kind; the near entry may be on the page only if it shares a word of
+  // that name in its own text (its name, aliases, summary, facts). Otherwise the link put it there.
+  if (searchRoute && !judging) {
+    const fold = (x) => String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/['\u2019]/g, '').split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+    const STOPW = new Set(['the', 'and', 'for', 'with', 'from']);
+    const ownWords = (e) => new Set(fold([e.name].concat(e.aliases || [], [e.summary || ''],
+      (e.facts || []).map((f) => f.label + ' ' + (f.value === null ? '' : f.value)), Object.values(e.sub || {}).map(String)).join(' ')));
+    let asked = 0;
+    Object.values(STD).filter((pos) => pos.stage !== 'finished').forEach((pos) => {
+      place(pos);
+      const seenQ = new Set();
+      store.entities().forEach((near) => (near.out || []).forEach((r) => {
+        const far = store.entity(r.to), c = r.claim ? store.claim(r.claim) : null;
+        if (!far || !c || vis.claim(c).open || !vis.entity(near).open || !vis.entity(far).open) return;
+        const own = ownWords(near), farW = fold(far.name).filter((w) => !STOPW.has(w));
+        if (!farW.length || farW.some((w) => [...own].some((o) => o.startsWith(w) || w.startsWith(o)))) return;
+        const href = 'href="#/e/' + near.type + '/' + near.slug + '"';
+        [far.name, far.name + ' ' + near.type].forEach((q) => {
+          if (seenQ.has(q + '|' + near.key)) return; seenQ.add(q + '|' + near.key); asked++;
+          let html = '';
+          try { html = String(searchRoute.handler({}, { q: q }).html || ''); } catch (err) { html = ''; }
+          if (html.indexOf(href) >= 0) leaks.push({ id: 'relation', position: pos.name, phrasing: q, names: [near.key + ' (through ' + near.key + ' ' + r.relation + ' ' + far.key + ', whose note ' + c.key + ' is held)'] });
+        });
+      }));
+    });
+    console.log('ask: relation hunt: ' + asked + ' search pages asked for the far end of a link whose note is held');
+  }
   // A second bank asked in the same gate run names itself on its lines
   // ("main phrasing (packages)"), so tools/check.py shows it as its own line.
   const bankName = arg('--name', null);

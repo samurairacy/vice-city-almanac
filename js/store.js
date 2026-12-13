@@ -1284,18 +1284,28 @@
       e.facts.forEach(function (f) { field(d, f.label + ' ' + (f.value === null ? '' : f.value) + ' ' + (f.unit || ''), 1.2); });
       e.levels.forEach(function (l) { field(d, (l.name || '') + ' ' + (l.effect || ''), 0.8); });
       if (e.missable) field(d, 'missable ' + (e.missable.note || '') + ' ' + (e.missable.recoverHow || ''), 1);
-      e.out.forEach(function (r) { entityNames(r.to).forEach(function (n) { field(d, n, 0.8); }); });
-      e.in.forEach(function (r) { entityNames(r.from).forEach(function (n) { field(d, n, 0.8); }); });
+      // The words it has only through the names at the far end of its links, and from which links ('o '
+      // or 'i ' and the far entry): a link's note can be held, and then the far name does not find it
+      // (D-080; edgeOpen, in query()). A link's own label ("is unlocked by") names no far end, so its
+      // words stay the entry's.
+      var hadE = new Set(d.w.keys()), via = Object.create(null);
+      var note = function (ref, text) { words(text).forEach(function (x) { if (!hadE.has(x.s)) (via[x.s] || (via[x.s] = [])).indexOf(ref) < 0 && via[x.s].push(ref); }); };
+      e.out.forEach(function (r) { entityNames(r.to).forEach(function (n) { field(d, n, 0.8); note('o ' + r.to, n); }); });
+      e.in.forEach(function (r) { entityNames(r.from).forEach(function (n) { field(d, n, 0.8); note('i ' + r.from, n); }); });
       // What its links say it does: a shop "sells", a region "contains", a
       // mission "unlocks", so "what does Chuck's sell" reaches the shop.
       if (REL_WEIGHT) {
         var said = Object.create(null);
         e.out.concat(e.in).forEach(function (r) { said[r.label] = true; });
-        Object.keys(said).forEach(function (t) { field(d, t, REL_WEIGHT); });
+        Object.keys(said).forEach(function (t) { field(d, t, REL_WEIGHT); words(t).forEach(function (x) { delete via[x.s]; }); });
       }
       if (e.chapter) field(d, 'chapter ' + e.chapter, 0.8);
       // "the latest patch" is whichever patch is newest in this build.
       if (patchList.length && patchList[0] === e) field(d, 'latest newest recent current update patch', 2);
+      // A stem its own fields give as well (those above the links and these two) is its own, not the links'.
+      if (e.chapter) words('chapter ' + e.chapter).forEach(function (x) { delete via[x.s]; });
+      if (patchList.length && patchList[0] === e) words('latest newest recent current update patch').forEach(function (x) { delete via[x.s]; });
+      d.w.forEach(function (w, st) { if (via[st]) (d.edgeOnly || (d.edgeOnly = new Map())).set(st, via[st]); });
     }
 
     function guideDoc(g) {
@@ -1480,7 +1490,7 @@
   var TPL_KEEP = 0, TPL_TOP = 10, TPL_COMMON = null;
   var GROUP_LOOK = 6;
   var INDEX_FILE = 'js/kb-index.js', INDEX_FORMAT = 2, INDEX_SAMPLE = 64;
-  var DOC_FIELDS = { kind: 1, key: 1, prior: 1, w: 1, bi: 1, nb: 1, names: 1, digits: 1, timing: 1, askOnly: 1, askSets: 1, kindStems: 1, tpl: 1, own: 1 };
+  var DOC_FIELDS = { kind: 1, key: 1, prior: 1, w: 1, bi: 1, nb: 1, names: 1, digits: 1, timing: 1, askOnly: 1, askSets: 1, kindStems: 1, tpl: 1, own: 1, edgeOnly: 1 };
   var PRE = { state: 'none', data: null, checked: false, why: 'not requested' };
 
   function fnv(s) {
@@ -1516,6 +1526,7 @@
     if (d.askSets) x.p = d.askSets.map(function (a) { return a.map(s); });
     if (d.kindStems) x.k = d.kindStems.map(s);
     if (d.tpl) { x.f = s(d.tpl); x.o = (d.own || []).map(s); }
+    if (d.edgeOnly) { x.e = []; d.edgeOnly.forEach(function (refs, st) { x.e.push(s(st), refs.map(s)); }); }
     // Word pairs as their two words (format 2): the pair strings were most
     // of the file.
     var bi = [];
@@ -1537,6 +1548,7 @@
     if (x.p) d.askSets = x.p.map(function (a) { return a.map(S); });
     if (x.k) d.kindStems = x.k.map(S);
     if (x.f !== undefined) { d.tpl = strings[x.f]; d.own = (x.o || []).map(S); }
+    if (x.e) { d.edgeOnly = new Map(); for (var ei = 0; ei < x.e.length; ei += 2) d.edgeOnly.set(strings[x.e[ei]], x.e[ei + 1].map(S)); }
     return d;
   }
 
@@ -2373,6 +2385,16 @@
   function query(q, opts) {
     opts = opts || {};
     index();
+    // The page's edge test (D-080): whether a link may be drawn for the reader. The store asks it and
+    // knows nothing of the reader itself. Asked once a link, for this query.
+    var edgeOk = typeof opts.edgeOpen === 'function' ? opts.edgeOpen : null, edgeSeen = Object.create(null);
+    var edgeOpenRef = function (key, ref) {
+      var id = key + ' ' + ref;
+      if (id in edgeSeen) return edgeSeen[id];
+      var e = entByKey.get(key), far = ref.slice(2), dir = ref.charAt(0), ok = false;
+      if (e) (dir === 'o' ? e.out : e.in).forEach(function (r) { if (!ok && (dir === 'o' ? r.to : r.from) === far && edgeOk(r, e)) ok = true; });
+      return (edgeSeen[id] = ok);
+    };
     var P = parse(q, opts.chapter);
     var T = P.terms, nT = T.length, N = IX.docs.length;
     var empty = { q: q, terms: [], hits: [], mode: 'none', missing: [], corrected: [], ignored: P.ignored };
@@ -2433,6 +2455,12 @@
       var doc = IX.docs[d];
       if (opts.kind && doc.kind !== opts.kind) continue;
       var sum = 0, cov = 0, matched = [], vias = {};
+      // A word it has only through links whose notes the page holds does not find it (D-080): every use
+      // of the match below reads best[][], so the word is taken out there.
+      if (edgeOk && doc.edgeOnly) for (var te = 0; te < nT; te++) {
+        var refs = best[te][d] > 0 && doc.edgeOnly.get(stemOf[te][d]);
+        if (refs && !refs.some(function (ref) { return edgeOpenRef(doc.key, ref); })) best[te][d] = 0;
+      }
       for (var ti = 0; ti < nT; ti++) {
         var v = best[ti][d];
         if (v > 0) { sum += v; cov += T[ti].cover; matched.push(ti); vias[ti] = how[ti][d]; }
@@ -2618,7 +2646,7 @@
       }
       if (lead) {
         place = lead.key;
-        var near = placeLinks(place);
+        var near = placeLinks(place, edgeOk);
         hits.forEach(function (h) { if (near[h.kind + ' ' + h.key]) h.score = Math.round(h.score * 160) / 100; });
         var top = 0;
         hits.forEach(function (h) { if (h !== lead && h.score > top) top = h.score; });
@@ -2637,7 +2665,7 @@
         if (hits[si].kind === 'entity' && hits[si].named) subject = hits[si];
       }
       if (subject) {
-        var att = placeLinks(subject.key);
+        var att = placeLinks(subject.key, edgeOk);
         att['entity ' + subject.key] = true;
         hits.forEach(function (h) { if (att[h.kind + ' ' + h.key]) h.score = Math.round(h.score * SUBJECT_BOOST * 100) / 100; });
         hits.sort(function (a, b) { return b.score - a.score || cmp(a.key, b.key); });
@@ -3029,7 +3057,9 @@
   var PLACE_Q = /\b(at|in|near|around|inside|on)\b/;
   // "what does Chuck's sell": a shop's own page lists what it stocks (null turns it off).
   var STOCK_Q = /\b(sell|sells|selling|stock|stocks|carry|carries)\b/;
-  function placeLinks(key) {
+  // `edgeOk(r, e)`, when the page gives one, says whether the link r of entry e may be drawn; the store
+  // knows no reader position, so without one every link counts (the index build, tools).
+  function placeLinks(key, edgeOk) {
     var set = Object.create(null);
     claimList.forEach(function (c) { if (c.entities.indexOf(key) >= 0) set['claim ' + c.key] = true; });
     entList.forEach(function (e) {
@@ -3037,8 +3067,8 @@
     });
     var e = entByKey.get(key);
     if (e) {
-      e.out.forEach(function (r) { set['entity ' + r.to] = true; });
-      e.in.forEach(function (r) { set['entity ' + r.from] = true; });
+      e.out.forEach(function (r) { if (!edgeOk || edgeOk(r, e)) set['entity ' + r.to] = true; });
+      e.in.forEach(function (r) { if (!edgeOk || edgeOk(r, e)) set['entity ' + r.from] = true; });
     }
     return set;
   }

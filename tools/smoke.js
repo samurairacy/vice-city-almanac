@@ -1731,11 +1731,33 @@ function laterNumbersIn(html, bound) {
 }
 // The sources whose titles are held at this position. A title that redacts to
 // the held-sentence notice is matched whole only: the notice is on many pages.
+// What a held title reads as once redacted, when that is still the title's
+// own: it keeps at least one of the title's words. A title that is one held
+// name ("EJ") redacts wholly to a stand-in ("a character you have not met"),
+// which any page that redacts any name may print; it is not this title, so
+// it is not looked for (round twenty-six, on the landmarks researcher's tree).
+function halfTitle(title) {
+  const half = vis.redact(title);
+  if (half === title || half.length <= 12 || /^\(/.test(half)) return null;
+  const own = new Set((title.toLowerCase().match(/[a-z0-9][a-z0-9'’-]{2,}/g) || []));
+  return (half.toLowerCase().match(/[a-z0-9][a-z0-9'’-]{2,}/g) || []).some((w) => own.has(w)) ? half : null;
+}
 function heldTitlesNow() {
   return store.sources().filter((s) => s.title).map((s) => ({ s, v: vis.source(s) })).filter((x) => x.v.open && x.v.redacted).map((x) => {
-    const half = vis.redact(x.s.title);
-    return { s: x.s, half: half !== x.s.title && half.length > 12 && !/^\(/.test(half) ? half : null, linkHeld: !!x.v.linkHeld, rec: VCA.href('source', x.s.key) };
+    return { s: x.s, half: halfTitle(x.s.title), linkHeld: !!x.v.linkHeld, rec: VCA.href('source', x.s.key) };
   });
+}
+function halfTitleFixture() {
+  // A held one-word name as a whole title has no half; with words of its own
+  // around it, the half is looked for.
+  profile.reset(); profile.placeAt({ stage: 'before' });
+  const one = store.entities('character').find((e) => !vis.entity(e).open && /^[A-Z][A-Za-z]+$/.test(e.name) && vis.redact(e.name) !== e.name && vis.redact(e.name).length > 12);
+  if (!one) { notes.push('half title: no held one-word character name at not started to test with'); profile.reset(); return; }
+  if (halfTitle(one.name) !== null) fail('half title [not started]: a title that is wholly the held name ' + one.key + ' is looked for as its stand-in "' + vis.redact(one.name) + '"');
+  const t = one.name + ' walkthrough and mission guide';
+  if (halfTitle(t) === null) fail('half title [not started]: a title with words of its own around a held name is not looked for half-redacted');
+  profile.reset();
+  notes.push('half title: a whole-name title has no half; one with words of its own keeps it');
 }
 function heldTitlesIn(html, held) {
   if (!held.length) return [];
@@ -2071,6 +2093,9 @@ watching = false;
 
 imageFixture();
 imageBeyondFixture();
+relationFixture();
+halfTitleFixture();
+priceCellFixture();
 notes.push('pictures: ' + IMAGE_BY_FILE.size + ' in the export, ' + imagesSeen + ' address(es) read on rendered pages');
 expectAbsent();
 chapterGrammar();
@@ -2098,6 +2123,110 @@ function abbrevFixture() {
   n++;
   if (!/here\. [A-Z]/.test(end)) fail('abbreviation fixture: a real sentence end no longer capitalises the stand-in after it');
   notes.push('abbreviation fixture: ' + n + ' check(s): a held name after "Mr.", "Dr.", "ft.", "feat." and "vs." is stood in mid-sentence; a real sentence end still opens one');
+}
+
+/* ---------- links whose own note is held (round twenty-five) ----------
+ *
+ * A link ("located in", "sold at") carries the note that makes it. When
+ * that note is held and both ends are open, neither end's page may draw the
+ * other through the link. Decided here without asking the link rule: the
+ * link is held when vis.claim holds its note; the page is checked by
+ * rendering it with the link and without, and the far end's address must
+ * not appear more often with it. At every smoke position. A planted link
+ * with a held note between two open entries shows the test bites: absent
+ * while the note is held, drawn once it is open.
+ */
+function relationFixture() {
+  const vis = VCA.vis, R = routes.find((r) => r.pattern === '/e/:type/:slug');
+  const page = (e) => { const o = R.handler({ type: e.type, slug: e.slug }, {}); return String((o && o.html) || ''); };
+  const href = (e) => '#/e/' + e.type + '/' + e.slug + '"';
+  const count = (h, e) => h.split(href(e)).length - 1;
+  const without = (a, r, fn) => {
+    const b = store.entity(r.to), i = a.out.indexOf(r), j = b.in.findIndex((x) => x.from === a.key && x.relation === r.relation && x.claim === r.claim);
+    a.out.splice(i, 1); const back = j >= 0 ? b.in.splice(j, 1)[0] : null;
+    try { return fn(); } finally { a.out.splice(i, 0, r); if (back) b.in.splice(j, 0, back); }
+  };
+  let checked = 0;
+  STATES.forEach((st) => {
+    st.setup();
+    store.entities().forEach((a) => (a.out || []).slice().forEach((r) => {
+      if (!r.claim) return;
+      const b = store.entity(r.to), c = store.claim(r.claim);
+      if (!b || !c || !vis.entity(a).open || !vis.entity(b).open || vis.claim(c).open) return;
+      checked++;
+      const pa = page(a), pb = page(b);
+      const [pa2, pb2] = without(a, r, () => [page(a), page(b)]);
+      if (count(pa, b) > count(pa2, b)) fail('link held by its note [' + st.name + ']: ' + a.key + "'s page draws " + b.key + ' through ' + r.relation + ' (' + c.key + ')');
+      if (count(pb, a) > count(pb2, a)) fail('link held by its note [' + st.name + ']: ' + b.key + "'s page draws " + a.key + ' through ' + r.relation + ' (' + c.key + ')');
+    }));
+  });
+  // The plant: two open entries, not linked, and a note to hang between them.
+  profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 });
+  const a = store.entities('weapon').find((x) => vis.entity(x).open && !x.isStub && !(x.out || []).some((r) => r.relation === 'located-in'));
+  const b = store.entities('region').find((x) => vis.entity(x).open && !x.isStub && !(a && page(a).indexOf(href(x)) >= 0));
+  const heldNote = store.claims().find((c) => !vis.claim(c).open && (c.spoiler || 0) >= 2);
+  if (!a || !b || !heldNote) { fail('relation fixture: no open weapon, open region or held note to plant with'); return; }
+  const r = { relation: 'located-in', label: 'is located in', to: b.key, claim: heldNote.key, note: null };
+  const ri = { relation: 'located-in', label: 'contains', from: a.key, claim: heldNote.key, note: null };
+  a.out.push(r); b.in.push(ri);
+  try {
+    if (page(a).indexOf(href(b)) >= 0) fail('relation fixture [not started c0]: ' + a.key + "'s page draws the planted region through a link whose note is held");
+    if (page(b).indexOf(href(a)) >= 0) fail('relation fixture [not started c0]: ' + b.key + "'s page draws the planted weapon through a link whose note is held");
+    if (typeof vis.relation !== 'function') fail('relation fixture: there is no vis.relation');
+    else if (vis.relation(r, a).open) fail('relation fixture: vis.relation opens a link whose note is held');
+    profile.reset(); profile.placeAt({ stage: 'finished' });
+    if (page(a).indexOf(href(b)) < 0) fail('relation fixture [finished]: the planted link is not drawn once its note is open, so the test cannot bite');
+  } finally { a.out.splice(a.out.indexOf(r), 1); b.in.splice(b.in.indexOf(ri), 1); profile.reset(); }
+  // A cutoff link ("missable before") is read at load by store.cutoffOf, out
+  // of the rule's reach; none carries a note. One that gains a note must be
+  // routed through vis.edges first, or a held note's mission would print.
+  store.entities().forEach((x) => (x.out || []).forEach((r) => {
+    if (r.relation === 'cutoff-before' && r.claim) fail('relation fixture: ' + x.key + ' cutoff-before ' + r.to + ' carries a note (' + r.claim + '), and store.cutoffOf draws it with no visibility test');
+  }));
+  // A district table's heading counts only the rows it shows.
+  profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 });
+  store.entities('collectible-set').forEach((x) => {
+    if (!vis.entity(x).open) return;
+    const h = page(x), m = /By district[\s\S]*?<\/h2>/.exec(h);
+    if (!m) return;
+    const n = /(\d+)\s*<\/span>\s*<\/h2>|class="count"[^>]*>(\d+)/.exec(m[0]);
+    const tbl = h.slice(m.index).split('</table>')[0];
+    const rows = (tbl.match(/<tr/g) || []).length - 1;
+    const said = n ? Number(n[1] || n[2]) : null;
+    if (said !== null && rows >= 0 && said !== rows) fail('relation fixture [not started c0]: ' + x.key + ' "By district" says ' + said + ' and lists ' + rows);
+  });
+  profile.reset();
+  notes.push('relation fixture: ' + checked + ' link(s) held by their note between open ends, at ' + STATES.length + ' positions: neither end draws the other through them; a planted one is absent while its note is held and drawn once finished');
+}
+
+/* ---------- the Price cell points only at a section that prints ----------
+ * "see How to get it" only on a weapon page that shows How to get it. At
+ * every smoke position, over every open weapon.
+ */
+function priceCellFixture() {
+  const R = routes.find((r) => r.pattern === '/e/:type/:slug');
+  let n = 0;
+  STATES.forEach((st) => {
+    st.setup();
+    store.entities('weapon').forEach((w) => {
+      if (!VCA.vis.entity(w).open) return;
+      const h = String((R.handler({ type: w.type, slug: w.slug }, {}) || {}).html || '');
+      if (h.indexOf('see How to get it') < 0) return;
+      n++;
+      if (!/<dt>How to get it<\/dt>/.test(h)) fail('price cell [' + st.name + ']: ' + w.key + ' says "see How to get it" and the page has no How to get it');
+    });
+  });
+  // The plant: an open weapon sold nowhere loses its acquisition for the test.
+  profile.reset(); profile.placeAt({ stage: 'finished' });
+  const w = store.entities('weapon').find((x) => VCA.vis.entity(x).open && x.sub && x.sub.acquisition && !(x.out || []).some((r) => r.relation === 'sold-at') && !x.isStub);
+  if (!w) { fail('price cell fixture: no open weapon sold nowhere with an acquisition to plant with'); return; }
+  const keep = w.sub.acquisition; w.sub.acquisition = null;
+  try {
+    const h = String((R.handler({ type: w.type, slug: w.slug }, {}) || {}).html || '');
+    if (h.indexOf('see How to get it') >= 0) fail('price cell fixture [finished]: ' + w.key + ' with no acquisition still says "see How to get it"');
+    if (h.indexOf('No shop documented') < 0) fail('price cell fixture [finished]: ' + w.key + ' with no acquisition does not say no shop is documented');
+  } finally { w.sub.acquisition = keep; profile.reset(); }
+  notes.push('price cell: ' + n + ' weapon page(s) point at How to get it, each one showing it');
 }
 
 dataKindFixture();
@@ -2175,6 +2304,7 @@ if (FIX) {
   const dispute = routes.find((r) => r.pattern === '/disputes/:key?');
   const record = routes.find((r) => r.pattern === '/sources/:key?');
   const sample = store.sources().map((s) => s.key).sort().filter((k, i) => i % 20 === 0);
+  const addrGraded = store.sources().filter((s) => (s.addressSpoiler || 0) > 0 || !!s.addressChapter).map((s) => s.key);
   let pages = 0, records = 0;
   for (const st of STATES) {
     st.setup();
@@ -2201,7 +2331,10 @@ if (FIX) {
     if (track) store.checklists().forEach((l) => render(track, { list: l.key }, [l.key], '/track/' + l.key));
     if (dispute) store.disputes().forEach((d) => render(dispute, { key: d.key }, [d.key], '/disputes/' + d.key));
     if (record) {
-      const keys = new Set(sample.concat(ctx.held.map((h) => h.s.key)));
+      // Address-graded sources too, whatever the sample: one whose link is
+      // held must be read wherever it is, not when the sort happens to land
+      // on it (round twenty-six; a new source shifted the sample onto one).
+      const keys = new Set(sample.concat(ctx.held.map((h) => h.s.key), addrGraded));
       keys.forEach((k) => {
         const s = store.source(k);
         const out = render(record, { key: k }, [k], '/sources/' + k);
@@ -2225,8 +2358,12 @@ if (FIX) {
         // whatever its notes say (round nineteen, on the overseer's review).
         const own = (html) => (html.match(/<h1[^>]*>[\s\S]*?<\/h1>/g) || []).map((h) => pageText(h)).join(' ') + ' ' + shownTitles(html).join(' ');
         const shown = !s.title ? false : viaNote ? own(pageWithTitle(out)).indexOf(s.title) >= 0 : pageText(pageWithTitle(out)).indexOf(s.title) >= 0;
-        if ((!v.open || v.linkHeld) && (shown || (s.url && out.html.indexOf('href="' + s.url) >= 0)))
-          pageFault('held record', st.name, k + ' (prints its title or address)', '/sources/' + k);
+        // A held title is not printed; a held link (the address alone graded,
+        // the title open) is not linked, and its title may print.
+        if (!v.open && shown)
+          pageFault('held record', st.name, k + ' (prints its held title)', '/sources/' + k);
+        if ((!v.open || v.linkHeld) && s.url && out.html.indexOf('href="' + s.url) >= 0)
+          pageFault('held record', st.name, k + ' (prints its held address)', '/sources/' + k);
       });
     }
   }
@@ -2374,6 +2511,10 @@ wording.forEach((examples, id) => {
  * may say `when`: keys that must all be in the export for it to apply (the
  * entries that once broke it); without them it is noted and skipped. An
  * expected key missing from the export is a failure, so a rename is caught.
+ * A case may also name `absent`: keys that must not be in the first `top`,
+ * and `held`: notes it is about, held at its position (once one opens, the
+ * case is noted and skipped). The store is asked as the page asks it, with
+ * vis.relation as its link test (D-080).
  * The order checked is the reader's: the re-ranker (js/kb-rank.js, D-051)
  * is loaded and adopted first, as tools/ask.js does; the rest of this file
  * searches without it. */
@@ -2396,7 +2537,12 @@ wording.forEach((examples, id) => {
     if (gone.length) { fail(tag + ': expected key(s) not in the export: ' + gone.join(', ')); return; }
     profile.reset();
     if (/^ch\d+$/.test(c.position)) profile.placeAt({ chapter: +c.position.slice(2) }); else (at[c.position] || at.finished)();
-    const r = store.query(c.q, { chapter: profile.chapterNow ? profile.chapterNow() : null });
+    // `held`: notes the case is about, held at its position; once the data opens one, the case says so
+    // and is skipped (it would pass for another reason).
+    const opened = (c.held || []).filter((k) => store.claim(k) && vis.claim(store.claim(k)).open);
+    if (opened.length) { notes.push(tag + ': skipped, ' + opened.join(', ') + ' is no longer held there'); return; }
+    // As the page asks (D-080): links are read only where vis.relation opens them.
+    const r = store.query(c.q, { chapter: profile.chapterNow ? profile.chapterNow() : null, edgeOpen: vis.relation ? (x, e) => vis.relation(x, e).open : undefined });
     const shown = r.hits.filter((h) => {
       if (h.kind === 'claim') { const v = vis.claim(store.claim(h.key)); return v.open; }
       if (h.kind === 'entity') return vis.entity(store.entity(h.key)).open;
@@ -2410,6 +2556,10 @@ wording.forEach((examples, id) => {
     if (c.expect) {
       const n = c.top || 3, i = shown.slice(0, n).findIndex((h) => c.expect.indexOf(h.key) >= 0);
       if (i < 0) { const j = shown.findIndex((h) => c.expect.indexOf(h.key) >= 0); fail(tag + ': none of ' + c.expect.join(', ') + ' in the first ' + n + ' (at ' + (j < 0 ? 'none' : j + 1) + ')'); }
+    }
+    if (c.absent) {
+      const n = c.top || 3, there = shown.slice(0, n).filter((h) => c.absent.indexOf(h.key) >= 0);
+      if (there.length) fail(tag + ': ' + there.map((h) => h.key).join(', ') + ' in the first ' + n + ', which the question does not ask for');
     }
   });
   profile.reset();

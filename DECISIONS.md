@@ -2644,3 +2644,24 @@ one page as printed.
 | Two cast names for one held entry | A character held at a high grade under one name gets no second entry under the name the credits print. The credit is an alias on the held entry, at its grade |
 | An honest fill | Where no source names who gives a mission, how it starts is recorded, and the audit counts the field as answered |
 | Randy's Chapter 4 cars | Two pages disagree on whether two cars can still be delivered after the chapter. It is a dispute with a test a player can run, and the page keeps the cautious advice until it is settled |
+
+## D-082 · 2026-12-14 · An edge is as open as its note, in a page and in search
+
+Rulings made while the relation rule was being cut, and from three more
+gates of data.
+
+| | |
+| :-- | :-- |
+| The rule | A relation is open only when both of its ends and the note it rests on are open. One function decides; no view draws an edge by its own test. A dropped edge leaves nothing, or adds to a count a page already shows. Never an empty heading |
+| What was read before it gated | The list of every relation the rule drops at each of twelve reader positions: 250 rows, 58 relations. Each was a place, a shop or a mission printed from a note the reader could not see. None was an edge a reader should have kept |
+| Search is under the same rule | The index gave an entry the names at the far end of every relation, held or not, so a question about a place could put a held thing on the page. Options: leave ranking alone because it prints no relation, or hold the words. Held: a result is a statement that the two are connected. An entry's own words still count |
+| An edge cites the note that says it | Fifteen relations placed an activity in each of its shops on the strength of each shop's robbery note, which is graded. Under the rule a reader at the lowest ceiling would lose the list of shops, although nothing about it is ahead of them. The rule stays; the edges are re-pointed to an open note that names the shops, written from pages already read. A place named only in a note's detail does not carry an edge |
+| A weapon found beside a body, settled | The note is grade 2 in its chapter and says only the place. The entry is grade 1 with the class alone as its summary and no acquisition line. The entry is not moved to a later chapter to hide it: a chapter is a printed fact |
+| A run's key | A run key appears in addresses. One spelled a held name and was renamed before it gated. Keys for runs follow the rule for every other key |
+| A vehicle entry | No "drivable only" test. Every vehicle a source names gets an entry; whether it can be driven or stored is a fact on it, or "not listed" |
+| A picture of a set | A still titled for a set may show something else beside its members, if at least one member is recognisable and the record does not claim the rest. Nothing is identified by eye. One picture was withdrawn because its title fits two entries |
+| A set the publisher names | An edition's items get an entry as a set under the publisher's own name for it |
+| A list and its members | A batch of notes on single landmarks moved one question in the plural from the list to a member. Options: widen the bank to accept the member, or take a word out of a true note. Neither: the batch went in with the cost stated, and the question of a list outranking its members is a search case of its own |
+| A ledger after a rename | Two run ledgers named notes by keys their patches had since renamed. The checks were dropped and the build covered for them with generated ones. A ledger is now checked against the built tree, the loader warns on any dropped check, and a report says "checks loaded N of N" from a build that read the run |
+| A run's model label | The loader stamped every run with one effort level. It now keeps what the ledger says. Earlier labels are left as they are: which level each run used cannot be verified now |
+| Indentation | Three data files had drifted from the patch tool's form, so a one-line change showed as a whole-file rewrite. They were rewritten in a commit of their own, with the export's tables shown identical |

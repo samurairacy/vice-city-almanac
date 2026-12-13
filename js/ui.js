@@ -416,9 +416,9 @@
     return '<span class="mono-g" title="Played as ' + esc(p.name) + '"><b aria-hidden="true">' + p.letter + '</b><span class="sr-only">played as ' + esc(p.name) + '</span></span>';
   }
   function monogramsOf(e) {
-    if (!e || !e.out) return '';
+    if (!e || !e.out || !V()) return '';
     var out = '';
-    e.out.forEach(function (r) { if (r.relation === 'played-as' && PROTAGONISTS[r.to]) out += monogram(r.to); });
+    V().edges(e, 'out', 'played-as').forEach(function (r) { if (PROTAGONISTS[r.to]) out += monogram(r.to); });
     return out;
   }
 
@@ -1563,8 +1563,9 @@
       if (!idx[lbl]) { idx[lbl] = { label: lbl, keys: [] }; groups.push(idx[lbl]); }
       if (idx[lbl].keys.indexOf(key) < 0) idx[lbl].keys.push(key);
     }
-    (e.out || []).forEach(function (r) { if (r.relation !== 'played-as') add(r.label, r.to); });
-    (e.in || []).forEach(function (r) { add(r.label, r.from); });
+    if (!V()) return '';
+    V().edges(e, 'out').forEach(function (r) { if (r.relation !== 'played-as') add(r.label, r.to); });
+    V().edges(e, 'in').forEach(function (r) { add(r.label, r.from); });
     if (!groups.length) return '';
     return '<dl class="rels">' + groups.map(function (g) {
       return '<div class="rel"><dt>' + esc(humanize(g.label)) + '</dt><dd>' + g.keys.map(function (k) { return entityChip(k); }).join('') + '</dd></div>';
