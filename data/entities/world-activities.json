@@ -2171,7 +2171,7 @@
     "id": "media:vice-city-fm",
     "type": "media",
     "name": "Vice City FM",
-    "summary": "Music radio station: 1980s pop. Hosted by \"Weird Al\" Yankovic and Brigitte Nielsen.",
+    "summary": "Music radio station: 1980s pop.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -2377,7 +2377,7 @@
     "id": "location:la-cascara-motel",
     "type": "location",
     "name": "La Cascara Motel",
-    "summary": "Kolt Associates hideout in Port Gellhorn in Chapter 2; the Scrapper VF5C SMG is in a weapon case on its top floor.",
+    "summary": "Kolt Associates hideout in Port Gellhorn in Chapter 2.",
     "spoiler": 0,
     "chapter": 2,
     "aliases": [
@@ -2595,7 +2595,7 @@
     "id": "activity:status-auto-free-cars",
     "type": "activity",
     "name": "Free cars at Status Auto Imports",
-    "summary": "Early in Chapter 4, in the mission Company Cars, Jason and Lucia each claim one free car from five at Status Auto Imports.",
+    "summary": "Free-car offer at Status Auto Imports.",
     "spoiler": 1,
     "chapter": 4,
     "aliases": [],
@@ -4847,7 +4847,7 @@
     "id": "location:ammu-nation-stores",
     "type": "location",
     "name": "Ammu-Nation",
-    "summary": "Chain of 24 gun stores selling weapons, ammunition, armour and parachutes; most have a weapon locker and six carry an Expanded inventory.",
+    "summary": "Chain of 24 gun stores selling weapons, ammunition, armour and parachutes; six carry an Expanded inventory.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [
@@ -4952,7 +4952,7 @@
     "id": "location:iaa-black-site",
     "type": "location",
     "name": "IAA Black Site",
-    "summary": "Bunker in North Mariana County; staying inside drops the wanted level, even at six stars.",
+    "summary": "Bunker in North Mariana County.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [
@@ -6806,7 +6806,7 @@
     "id": "activity:take-out-kitty-litter",
     "type": "activity",
     "name": "Take Out Kitty Litter",
-    "summary": "Tyrone's Chapter 3 side job: find and destroy Kitty Litter drug labs across Vice City for a fee per lab.",
+    "summary": "Tyrone's Chapter 3 side job against the Kitty Litter drug labs across Vice City, paid per lab.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [
@@ -18196,6 +18196,10 @@
       "pelt_value": {
         "value": 20250,
         "claim": "world-activities.animal-karkinos"
+      },
+      "animal_class": {
+        "value": "invertebrate",
+        "claim": "world-activities.animal-karkinos"
       }
     },
     "sources": [
@@ -19146,7 +19150,12 @@
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
-    "attrs": {},
+    "attrs": {
+      "animal_class": {
+        "value": "invertebrate",
+        "claim": "world-activities.animal-portuguese-man-o-war"
+      }
+    },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-aquatic-animals/",
       "https://www.redbull.com/int-en/gta-6-wildlife"
@@ -19160,7 +19169,12 @@
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
-    "attrs": {},
+    "attrs": {
+      "animal_class": {
+        "value": "invertebrate",
+        "claim": "world-activities.animal-moon-jellyfish"
+      }
+    },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
     ]
@@ -19250,7 +19264,12 @@
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
-    "attrs": {},
+    "attrs": {
+      "animal_class": {
+        "value": "invertebrate",
+        "claim": "world-activities.animal-blue-land-crab"
+      }
+    },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
     ]
@@ -19294,7 +19313,12 @@
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
-    "attrs": {},
+    "attrs": {
+      "animal_class": {
+        "value": "invertebrate",
+        "claim": "world-activities.animal-leonida-stone-crab"
+      }
+    },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
     ]
@@ -21180,7 +21204,7 @@
       "repeatable": null,
       "duo": false,
       "trains": [],
-      "rewards": "Contraband"
+      "rewards": "A hidden contraband compartment behind the hatch (Fextralife)"
     },
     "sources": [
       "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"

@@ -1,0 +1,46 @@
+{
+ "run": {
+  "key": "run-2026-12-14-words-9",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "domains": [
+   "world-activities"
+  ],
+  "note": "words-9: two disputes opened from the activities and animals reports; no page re-read by this run."
+ },
+ "checks": [
+  {
+   "claim": "world-activities.gliding-man-what-is-known",
+   "checked_on": "2026-12-14",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "reported",
+   "note": "Two pages give the shed code as 69185 against the held 6985 (activities report, 14 Dec); dispute opened."
+  },
+  {
+   "claim": "world-activities.fish-species-35",
+   "checked_on": "2026-12-14",
+   "outcome": "weakened",
+   "status": "disputed",
+   "was": "reported",
+   "note": "game-checklists says only a catch logs a fish; PowerPyx says studying is enough (animals report, 14 Dec); dispute opened."
+  },
+  {
+   "claim": "world-activities.stone-hills-shed-code-69185",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "words-9: the other side of dispute.stone-hills-shed-code, from the researcher's report."
+  },
+  {
+   "claim": "world-activities.fish-logged-only-when-caught",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "disputed",
+   "note": "words-9: the other side of dispute.fish-study-or-catch, from the researcher's report."
+  }
+ ],
+ "retrievals": []
+}

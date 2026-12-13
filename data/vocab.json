@@ -537,7 +537,7 @@
       "label": "Class",
       "entity_type": "animal",
       "value_type": "text",
-      "note": "mammal, bird, reptile, amphibian or fish."
+      "note": "mammal, bird, reptile, amphibian, fish or invertebrate."
     },
     {
       "code": "huntable",
@@ -616,6 +616,13 @@
       "entity_type": "activity",
       "value_type": "text",
       "note": "yes or no, only where the note it points at says so in terms."
+    },
+    {
+      "code": "animal_menu_group",
+      "label": "Progress menu group",
+      "entity_type": "animal",
+      "value_type": "text",
+      "note": "The Progress menu's group: Hunting, Fish, Mammals, Cats & Dogs, Reptiles & Amphibians, Birds, Aquatic or Other."
     }
   ],
   "search": {
