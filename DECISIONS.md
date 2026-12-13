@@ -2501,3 +2501,21 @@ the same while the note at 2 or 3 answered.
 | Chosen | Keep both triggers; change what they claim. "None of these notes matches all of that; each shares only some of its words." and "The first note below is an open question: what is known, and what no source read so far covers. Others may answer part of it." The harness's honest-page pattern takes the two phrases, so credit does not move with wording |
 | Rule | A sentence the page writes about its own results claims what the page can know. It can know what matched; it cannot know that nothing answers |
 | Also ruled | A note's status covers every clause of its text: a figure resting on one fan list goes in the detail with its source named when the note stands above anecdotal. A place the story gives carries no price; zero is a price. A read that found no figure is recorded as "not listed" and counted apart from a figure |
+
+## D-074 · 2026-12-13 · Why answers jumped between builds, and what the re-ranker may not do with kinds it never saw
+
+Through the day single answers moved many places with data that had
+nothing to do with them: "how many cars can i own" fell from 1st to
+about 15th when one source row was added on one tree, and held on the
+next. The overseer first read these as noise. The search engineer
+found two causes.
+
+| | |
+| :-- | :-- |
+| Rounded ties | The re-ranker has a feature for a result whose score equals a neighbour's, worth about a third of a point against it, and the score was rounded to two decimals before the comparison. Every new document shifts every score slightly, so pairs fell into and out of ties from build to build. Chosen: results tie only when their unrounded scores agree. Neutral on the banks; no longer dependent on unrelated data |
+| Kinds it never saw | The frozen re-ranker was trained before challenges, manufacturers and animals were kinds, and lifted their entries over better answers ("basketball" led with three challenges). Chosen: an entry of those kinds, or a note led by one, that the question does not ask for (neither the kind's word nor every word of its name) may not rise above where the word match put it, nor lead. A maker beside a named model is unasked. Three ordered cases in smoke hold it |
+| Also in | Nine contractions added to the stop list ("hasnt", "werent": one missed phrasing now found); eight bank labels under D-068 and D-072, each with its reason in the bank, two the rule admitted vetoed by the overseer |
+| Figures | 336 / 879 and 2650 / 5341 → 340 / 885 and 2667 / 5370. The four main gains on our bank are one question at four positions through a label; the rule's own gains are in the variants and on the larger bank. No phrasing fell |
+| Reversed | The overseer had said five Vice City random events would come out if the template repair did not restore "random events in vice city". It did not, and they stay: the scope is an entry for everything, and the cure is wording, sent to the editor |
+| Refused | A change to the leak hunt that would ignore a held source title when an open source has the same words. The hunt had found one of two twin rows graded and the other not; that is settled in the data |
+| The model | The pretrained model's gain, held out, is about 1.4 points (0.3 to 2.6 over eight sets): real, small. Put to the owner as that, with a 25 MB fetch; default until they rule: fetched only when the reader turns it on |

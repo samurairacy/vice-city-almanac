@@ -1,5 +1,14 @@
 {
   "_about": "The packages bank: questions each research package wrote about its own work, folded from docs/qa/scratch/*/ask-bank*.json (143 on 2026-12-06; every other bank, 712 questions, on 2026-12-07, round six). A question already here by its wording was not added twice; an id that clashed is prefixed with its package. Expect keys were followed through data/redirects.json and the rename and merge maps in docs/editorial/; 38 keys naming notes not in the data were dropped, and 9 questions left with no expected key were left out (listed in the search engineer report, round six). Asked by the gate beside the seed (tools/ask.js --seed asks both, each with its own lines and floors). Expect keys follow data/redirects.json at run time; a key or pattern that matches nothing is a warning, which fails the gate. Add questions here when a knowledge run adds a package; do not tune search on this bank more than on the seed.",
+  "_changes": [
+    {"date": "2026-12-13", "id": "q26", "change": "expect + challenge:train-jump", "rule": "D-072 entry clause: a new entry whose name's words are all in the phrasing and that an expected note links", "reason": "phrasing \"train jump challenge\" names \"Train Jump\"; linked by expected note world-activities.vehicle-challenges-races-stunts", "batch": "f14f0a8 (80 challenges, 255 animals and places)"},
+    {"date": "2026-12-13", "id": "hf07", "change": "expect + animal:whitetail-deer", "rule": "D-072 entry clause: a new entry whose name's words are all in the phrasing and that an expected note links", "reason": "phrasing \"where to find whitetail deer\" names \"Whitetail Deer\"; linked by expected note world-activities.target-deck-01-adrenal-glands-venison", "batch": "f14f0a8 (80 challenges, 255 animals and places)"},
+    {"date": "2026-12-13", "id": "hf08", "change": "expect + animal:wild-boar", "rule": "D-072 entry clause: a new entry whose name's words are all in the phrasing and that an expected note links", "reason": "phrasing \"where is the wild boar\" names \"Wild Boar\"; linked by expected note world-activities.target-deck-02-hog-endocrine-glands", "batch": "f14f0a8 (80 challenges, 255 animals and places)"},
+    {"date": "2026-12-13", "id": "hf14", "change": "expect + animal:unique-panther", "rule": "D-072 entry clause: a new entry whose name's words are all in the phrasing and that an expected note links", "reason": "phrasing \"where is the unique panther\" names \"Unique Panther\"; linked by expected note world-activities.unique-panther-where", "batch": "f14f0a8 (80 challenges, 255 animals and places)"},
+    {"date": "2026-12-13", "id": "hf26", "change": "expect + animal:atlantic-tarpon", "rule": "D-072 entry clause: a new entry whose name's words are all in the phrasing and that an expected note links", "reason": "phrasing \"atlantic tarpon location\" names \"Atlantic Tarpon\"; linked by expected note world-activities.fish-hotspots-mariana-county", "batch": "f14f0a8 (80 challenges, 255 animals and places)"},
+    {"date": "2026-12-13", "id": "hf28", "change": "expect + animal:candy-fish", "rule": "D-072 entry clause: a new entry whose name's words are all in the phrasing and that an expected note links", "reason": "phrasing \"candy fish location\" names \"Candy Fish\"; linked by expected note world-activities.candy-cane-lure-where", "batch": "f14f0a8 (80 challenges, 255 animals and places)"},
+    {"date": "2026-12-13", "id": "robberies-shops-q07", "change": "expect + location:saras-unisex-salon", "rule": "D-068 first clause: in the first three before the change under test, and it states the answer", "reason": "1st for \"where is sara's unisex salon\" at cdc506f, before hairstyles (b9566ac); it is the place asked about"}
+  ],
   "questions": [
     {
       "id": "wb01",
@@ -8095,7 +8104,8 @@
       ],
       "good_answer": "",
       "expect": [
-        "world-activities.vehicle-challenges-races-stunts"
+        "world-activities.vehicle-challenges-races-stunts",
+        "challenge:train-jump"
       ],
       "package": "robberies/activities"
     },
@@ -9438,7 +9448,8 @@
       ],
       "good_answer": "",
       "expect": [
-        "world-activities.ultimate-edition-shops"
+        "world-activities.ultimate-edition-shops",
+        "location:saras-unisex-salon"
       ],
       "package": "robberies/shops"
     },
@@ -16500,7 +16511,8 @@
       "expect": [
         "world-activities.target-deck-01-adrenal-glands-venison",
         "world-activities.target-deck-11-iguana-glands-turtle-meat",
-        "world-activities.hunting-swamp-only-animals"
+        "world-activities.hunting-swamp-only-animals",
+        "animal:whitetail-deer"
       ]
     },
     {
@@ -16523,7 +16535,8 @@
       "expect": [
         "world-activities.target-deck-02-hog-endocrine-glands",
         "world-activities.unique-wild-boar-where",
-        "world-activities.hunting-forest-animals"
+        "world-activities.hunting-forest-animals",
+        "animal:wild-boar"
       ]
     },
     {
@@ -16656,7 +16669,8 @@
       "good_answer": "",
       "expect": [
         "world-activities.unique-panther-where",
-        "world-activities.target-deck-13-snapmatic-panther"
+        "world-activities.target-deck-13-snapmatic-panther",
+        "animal:unique-panther"
       ]
     },
     {
@@ -16922,7 +16936,8 @@
       "good_answer": "",
       "expect": [
         "world-activities.fish-hotspots-mariana-county",
-        "world-activities.fish-hotspots-guides-differ"
+        "world-activities.fish-hotspots-guides-differ",
+        "animal:atlantic-tarpon"
       ]
     },
     {
@@ -16964,7 +16979,8 @@
       ],
       "good_answer": "The candy cane lure, free in the white garage at the Anti Sugar Residence south-west of Ambrosia.",
       "expect": [
-        "world-activities.candy-cane-lure-where"
+        "world-activities.candy-cane-lure-where",
+        "animal:candy-fish"
       ]
     },
     {
