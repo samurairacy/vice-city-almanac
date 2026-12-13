@@ -586,6 +586,12 @@ def load_sources(model, files):
         if s["copy_of"] and s["copy_of"] not in model.sources:
             R.add("Bad source references", f"source <{url}>: copy_of <{s['copy_of']}> is not a known source; dropped")
             s["copy_of"] = None
+    # ... and at a root: the evidence view counts a copy under its original's publisher
+    # one step up only, so a chain would count the middle row as the voice. Fatal.
+    for problem in copy_chain_problems({u: s["copy_of"] for u, s in model.sources.items()}):
+        R.add("Fatal", problem)
+    for failure in copy_chain_self_test():
+        R.add("Fatal", failure)
     # route keys
     bases = defaultdict(list)
     for url in sorted(model.sources):
@@ -1832,6 +1838,29 @@ def check_slugs(model):
         words = outcome_words(k.split(":", 1)[1])
         if e["spoiler"] >= 3 and words:
             R.add("Spoilery slugs to review", f"entity `{k}` (spoiler {e['spoiler']}): {', '.join(words)}")
+
+
+def copy_chain_problems(copy_of):
+    """{url: original url or None} -> one line per copy whose original is itself a copy."""
+    out = []
+    for url in sorted(copy_of):
+        orig = copy_of[url]
+        if orig and copy_of.get(orig):
+            out.append(f"source <{url}>: copy_of <{orig}>, which is itself a copy of <{copy_of[orig]}>; "
+                       f"point copy_of at the root (chains are refused)")
+    return out
+
+
+def copy_chain_self_test():
+    """The chain rule's own fixture: a chain must be caught, a copy of a root must not."""
+    chain = {"https://a.test/1": "https://b.test/1", "https://b.test/1": "https://c.test/1", "https://c.test/1": None}
+    flat = {"https://a.test/1": "https://c.test/1", "https://b.test/1": "https://c.test/1", "https://c.test/1": None}
+    fails = []
+    if len(copy_chain_problems(chain)) != 1:
+        fails.append("copy_of chain rule: its fixture chain (a -> b -> c) was not caught")
+    if copy_chain_problems(flat):
+        fails.append("copy_of chain rule: its fixture of two copies of one root was refused")
+    return fails
 
 
 def check_key_names(model):

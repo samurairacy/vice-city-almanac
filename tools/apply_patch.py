@@ -40,7 +40,7 @@ CLAIM_EDIT_FIELDS = {"set", "audiences_add", "audiences_remove", "tags_add", "ta
 CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
                     "status", "dispute", "text", "detail", "kind", "first_seen", "last_checked", "patched_by", "version",
                     "related", "asks"}
-SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher",
+SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher", "copy_of",
                      "title_spoiler", "title_chapter", "address_spoiler", "address_chapter"}
 
 
@@ -482,6 +482,16 @@ class Patcher:
             if bad:
                 self.err(wi, f"{bad} must be ISO dates")
                 continue
+            if "copy_of" in sets:
+                if not (isinstance(ed.get("why"), str) and ed["why"].strip()):
+                    self.err(wi, "copy_of needs a why (what shows the page repeats the other)")
+                    continue
+                bad = self.copy_of_bad(norm_url(url), sets["copy_of"])
+                if bad:
+                    self.err(wi, bad)
+                    continue
+                if sets["copy_of"] is not None:
+                    sets = dict(sets, copy_of=norm_url(sets["copy_of"]))
             want, hit = norm_url(url), False
             for (kind, stem), rows in self.d.files.items():
                 if kind != "sources":
@@ -496,6 +506,28 @@ class Patcher:
                         self.mark("sources", stem)
             if not hit:
                 self.err(wi, "is in no sources file (add it under new_sources)")
+
+    def copy_of_bad(self, url, target):
+        """A copy names its original, and the original names none: chains are refused, so
+        every copy points straight at its root (tools/README.md, "a source that repeats
+        another"). None clears the mark."""
+        if target is None:
+            return None
+        if not (isinstance(target, str) and re.match(r"^https?://\S+$", target)):
+            return f"copy_of {target!r} is not an http(s) URL"
+        target = norm_url(target)
+        if target == url:
+            return "copy_of names the row itself"
+        rows = [r for (kind, _), rs in self.d.files.items() if kind == "sources" for r in rs]
+        root = [r for r in rows if norm_url(r.get("url")) == target]
+        if not root:
+            return f"copy_of <{target}> is in no sources file (add the original first, under new_sources)"
+        if any(r.get("copy_of") for r in root):
+            return f"copy_of <{target}> is itself a copy of <{root[0].get('copy_of')}>: point at that root instead"
+        copies = [r["url"] for r in rows if r.get("copy_of") and norm_url(r["copy_of"]) == url]
+        if copies:
+            return f"<{url}> is the original of {len(copies)} row(s) (<{copies[0]}>, ...): it cannot be a copy itself"
+        return None
 
     def claim_source_links(self, rows, w):
         """claim_sources: add a source link to a claim, or update the stance, access, basis or note of one it has."""
