@@ -1,0 +1,72 @@
+{
+ "run": {
+  "key": "run-2026-12-14-entries-1-contacts",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5 (medium), overseen by Fable 5.2",
+  "domains": [
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "world-activities.saved-contacts-list",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, phone contacts): the set note."
+  },
+  {
+   "claim": "world-activities.saved-contacts-ch1",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, phone contacts): Contacts app names grouped by the chapter the Almanac gives each person."
+  },
+  {
+   "claim": "world-activities.saved-contacts-ch2",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, phone contacts): Contacts app names grouped by the chapter the Almanac gives each person."
+  },
+  {
+   "claim": "world-activities.saved-contacts-ch3",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, phone contacts): Contacts app names grouped by the chapter the Almanac gives each person."
+  },
+  {
+   "claim": "world-activities.saved-contacts-ch4",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, phone contacts): Contacts app names grouped by the chapter the Almanac gives each person."
+  },
+  {
+   "claim": "world-activities.saved-contacts-unplaced",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, phone contacts): Contacts app names grouped by the chapter the Almanac gives each person."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "One window of 39,947 of 50,073 characters as page text; the tool offered no further offset and returned the remaining 10,126 as a summary only (D-071: that is the answer for that part). The 33-name list is inside the page-text part."
+  },
+  {
+   "url": "https://www.theclick.gg/?p=120925",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "One window, the whole page (25,978 characters) as page text."
+  }
+ ]
+}
