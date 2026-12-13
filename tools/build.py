@@ -33,6 +33,9 @@ from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+IMG = ROOT / "assets" / "img"           # published pictures (D-078); one row each in data/images.json
+IMG_MAX_SIDE = 480
+IMG_MAX_BYTES = 60 * 1024
 SCHEMA = ROOT / "db" / "schema.sql"
 KB_JS = ROOT / "js" / "kb.js"
 SCHEMA_JS = ROOT / "js" / "kb-schema.js"
@@ -1318,6 +1321,165 @@ def load_disputes(model):
 
 
 # ---------------------------------------------------------------------------
+# Pictures (D-078): data/images.json, files under assets/img/
+# ---------------------------------------------------------------------------
+IMAGE_KEY_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def webp_size(data):
+    """(width, height) from a WebP file's header, or None if it is not one."""
+    if len(data) < 30 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None
+    kind = data[12:16]
+    if kind == b"VP8 " and data[23:26] == b"\x9d\x01\x2a":
+        return (int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF)
+    if kind == b"VP8L" and data[20] == 0x2F:
+        b = data[21:25]
+        return (1 + (b[0] | (b[1] & 0x3F) << 8), 1 + (b[1] >> 6 | b[2] << 2 | (b[3] & 0x0F) << 10))
+    if kind == b"VP8X":
+        return (1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little"))
+    return None
+
+
+_HELD_NAMES = {}
+
+
+def held_names(model, grade):
+    """(key, lower-case name or alias) of every entry graded above `grade`."""
+    if grade not in _HELD_NAMES:
+        out = []
+        for k, e in model.entities.items():
+            if (e.get("spoiler", 0) or 0) > grade and not e.get("stub"):
+                for n in [e.get("name")] + list(e.get("aliases") or []):
+                    if isinstance(n, str) and len(n.strip()) >= 3:
+                        out.append((k, n.strip().lower()))
+        _HELD_NAMES[grade] = out
+    return _HELD_NAMES[grade]
+
+
+def load_images(model):
+    """data/images.json: one row per published picture. Every check here is
+    fatal: a picture is shown to readers, so a wrong one must not ship."""
+    model.images = []
+    path = DATA / "images.json"
+    rows = read_json(path, "data/images.json") if path.exists() else []
+    if rows is None:
+        rows = []
+    if not isinstance(rows, list):
+        R.add("Fatal", "data/images.json: top level is not an array")
+        rows = []
+    seen_keys, seen_files, per_entity = set(), set(), Counter()
+    for i, r in enumerate(rows):
+        where = f"images.json[{i}]"
+        if not isinstance(r, dict):
+            R.add("Fatal", f"{where}: not an object")
+            continue
+        key, file = r.get("key"), r.get("file")
+        where = f"images.json `{key}`"
+        bad = [f for f in ("key", "entity", "file", "alt", "shows", "rationale", "publisher", "source_page", "retrieved_on")
+               if not isinstance(r.get(f), str) or not r[f].strip()]
+        if bad:
+            R.add("Fatal", f"{where}: missing {', '.join(bad)}")
+            continue
+        if not IMAGE_KEY_RE.match(key) or key in seen_keys:
+            R.add("Fatal", f"{where}: key is not kebab case, or is used twice")
+            continue
+        if file != key + ".webp" or file in seen_files:
+            R.add("Fatal", f"{where}: the file must be named `{key}.webp`, once")
+            continue
+        seen_keys.add(key)
+        seen_files.add(file)
+        ent_key = r["entity"]
+        if ent_key in model.entity_redirects:
+            R.add("References to retired keys", f"{where}: `{ent_key}` is retired; followed the redirect to `{model.entity_redirects[ent_key]['new']}`")
+            ent_key = model.entity_redirects[ent_key]["new"]
+        e = model.entities.get(ent_key)
+        if not e or e.get("stub"):
+            R.add("Fatal", f"{where}: entity `{ent_key}` is not defined in data/entities/")
+            continue
+        slug = ent_key.split(":", 1)[1]
+        if not re.fullmatch(re.escape(slug) + r"-[1-9][0-9]*", key):
+            R.add("Fatal", f"{where}: the key must be exactly the entry's slug and a number, `{slug}-<n>`")
+            continue
+        fp = IMG / file
+        if not fp.is_file():
+            R.add("Fatal", f"{where}: assets/img/{file} does not exist")
+            continue
+        data = fp.read_bytes()
+        size = webp_size(data)
+        if size is None:
+            R.add("Fatal", f"{where}: assets/img/{file} is not a WebP file")
+            continue
+        if len(data) > IMG_MAX_BYTES or max(size) > IMG_MAX_SIDE:
+            R.add("Fatal", f"{where}: {len(data)} bytes, {size[0]}x{size[1]}; the caps are {IMG_MAX_BYTES} bytes and {IMG_MAX_SIDE} px")
+            continue
+        if r.get("sha1") != hashlib.sha1(data).hexdigest() or r.get("bytes") != len(data) or [r.get("width"), r.get("height")] != list(size):
+            R.add("Fatal", f"{where}: bytes, sha1, width or height differ from assets/img/{file}")
+            continue
+        if not str(r["source_page"]).startswith("https://"):
+            R.add("Fatal", f"{where}: source_page must be an https address")
+            continue
+        # The credit links this page: never a site that refuses automated
+        # reads (D-050; the list has one home, tools/status_clauses.py).
+        from status_clauses import refusing_host
+        if refusing_host(str(r["source_page"])):
+            R.add("Fatal", f"{where}: source_page is on {refusing_host(str(r['source_page']))}, a site that refuses automated reads (D-050)")
+            continue
+        # No intermediary in the credit: one would need its own review.
+        if r.get("via") not in (None, ""):
+            R.add("Fatal", f"{where}: `via` is not taken; an intermediary site needs its own review")
+            continue
+        if not is_date(r["retrieved_on"]):
+            R.add("Fatal", f"{where}: retrieved_on is not a date")
+            continue
+        spoiler = r.get("spoiler", 0)
+        chapter = r.get("chapter")
+        if spoiler not in (0, 1, 2, 3) or not (chapter is None or chapter in model.chapter_numbers.values() or chapter in (1, 2, 3, 4, 5)):
+            R.add("Fatal", f"{where}: spoiler must be 0 to 3 and chapter a chapter number or null")
+            continue
+        # Who and what the picture shows, as entry keys: it is graded at least
+        # as high as each, and when graded, placed no earlier than each.
+        pictured = r.get("pictured")
+        if not isinstance(pictured, list) or ent_key not in [model.entity_redirects.get(k, {}).get("new", k) for k in pictured if isinstance(k, str)]:
+            R.add("Fatal", f"{where}: pictured must be a list of entry keys that includes `{ent_key}`")
+            continue
+        low = []
+        for pk in pictured:
+            pk = model.entity_redirects.get(pk, {}).get("new", pk) if isinstance(pk, str) else pk
+            pe = model.entities.get(pk) if isinstance(pk, str) else None
+            if not pe or pe.get("stub"):
+                low.append(f"`{pk}` is not an entry")
+                continue
+            pg, pc = pe.get("spoiler", 0) or 0, pe.get("chapter")
+            if spoiler < pg or (pg > 0 and pc and (chapter is None or chapter < pc)):
+                low.append(f"it shows `{pk}` (grade {pg}, chapter {pc})")
+        if low:
+            R.add("Fatal", f"{where}: graded {spoiler}, chapter {chapter}, below what it shows: " + "; ".join(low))
+            continue
+        # The alt text and credit are printed, and what it shows and why are in
+        # this tracked file: none may name an entry graded above the picture
+        # (D-079; the page would hold the picture, and the file would name it).
+        said = " " + " ".join([r["alt"], r["publisher"], r["shows"], r["rationale"]]).lower() + " "
+        named = sorted(k for k, n in held_names(model, spoiler) if re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", said))
+        if named:
+            R.add("Fatal", f"{where}: its alt, credit, shows or rationale names entries graded above the picture: {', '.join(named[:5])}")
+            continue
+        per_entity[ent_key] += 1
+        if per_entity[ent_key] > 2:
+            R.add("Fatal", f"{where}: `{ent_key}` already has two pictures")
+            continue
+        credit = r["publisher"].strip()
+        model.images.append({"key": key, "entity": ent_key, "ordinal": per_entity[ent_key], "file": file,
+                             "width": size[0], "height": size[1], "bytes": len(data), "alt": r["alt"].strip(),
+                             "credit": credit, "source_page": r["source_page"], "spoiler": spoiler, "chapter": chapter})
+    # A file with no row would be served with no credit, grade or reason.
+    if IMG.is_dir():
+        for fp in sorted(IMG.iterdir()):
+            if fp.name not in seen_files:
+                R.add("Fatal", f"assets/img/{fp.name} has no row in data/images.json")
+
+
+# ---------------------------------------------------------------------------
 # v2 side files: redirects, relations, guides, checklists
 # ---------------------------------------------------------------------------
 def load_redirects(model):
@@ -2156,6 +2318,13 @@ def write_db(model, db):
         seen_rel.add((cr["from"], cr["type"], to))
         W.ins("claim_relation", {"from_claim_id": claim_id[cr["from"]], "relation_type": cr["type"],
                                  "to_claim_id": claim_id[to], "note": cr["note"]}, cr["where"])
+    # pictures (D-078)
+    for n, im in enumerate(sorted(getattr(model, "images", []), key=lambda x: (x["entity"], x["ordinal"])), 1):
+        if im["entity"] in ent_id:
+            W.ins("entity_image", {"image_id": n, "key": im["key"], "entity_id": ent_id[im["entity"]], "ordinal": im["ordinal"],
+                                   "file": im["file"], "width": im["width"], "height": im["height"], "bytes": im["bytes"],
+                                   "alt": im["alt"], "credit": im["credit"], "source_page": im["source_page"],
+                                   "spoiler": im["spoiler"], "chapter_number": im["chapter"]}, im["key"])
     # redirects
     for old, r in sorted(model.entity_redirects.items()):
         if r["new"] in ent_id:
@@ -2300,6 +2469,7 @@ def build():
     load_relations(model)
     load_checklists(model)
     load_guides(model)
+    load_images(model)
     check_redirect_targets(model)
     check_sources(model)
     check_slugs(model)

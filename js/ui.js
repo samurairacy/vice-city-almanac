@@ -1378,6 +1378,7 @@
       out += veil(heldOne(v, [e]), sid('entity', e.key));
       return out + '</header>';
     }
+    out += entityFigure(e, { scope: sid('entity', e.key) });
     if (e.summary) out += '<p class="lede">' + esc(e.summary) + '</p>';
     var aka = VCA.vis.aliases(e);
     if (aka.length) out += '<p class="ehead-aka">Also called ' + aka.map(function (a) { return '<i>' + esc(a) + '</i>'; }).join(', ') + '</p>';
@@ -1394,6 +1395,29 @@
     out += peekedLine([e], sid('entity', e.key), 'entry');
     out += statusSummary(e);
     return out + '</header>';
+  }
+
+  // entityFigure(entity, {scope}) — the entry's first picture this reader may
+  // see (D-078), with its credit; '' when it has none, or none is open. A
+  // held picture leaves nothing: no <img>, no address, no alt, no box.
+  // The credit links the page the picture came from (a link, not a fetch).
+  function entityFigure(entity, opts) {
+    var e = entityOf(entity);
+    if (!e || !e.images || !e.images.length) return '';
+    var vo = opts && opts.scope ? { scope: opts.scope } : undefined;
+    for (var i = 0; i < e.images.length; i++) {
+      var im = e.images[i];
+      var iv = VCA.vis.image(im, vo);
+      if (!iv.open) continue;
+      var credit = esc(String(im.credit));
+      // The link opens only when pressed: no request until then (D-078).
+      var by = iv.linkOpen ? '<a href="' + esc(im.sourcePage) + '" rel="noopener noreferrer nofollow">' + credit + '</a>' : credit;
+      // The header figure is above the fold: not lazy (editor's review).
+      return '<figure class="efig"><img src="' + esc(im.file) + '" width="' + (im.width | 0) + '" height="' + (im.height | 0) +
+        '" alt="' + esc(im.alt) + '" decoding="async">' +
+        '<figcaption class="efig-cap" data-file="' + esc(im.file) + '">Image: ' + by + '</figcaption></figure>';
+    }
+    return '';
   }
 
   // Which lookup table names each coded field, per entity type. Every shared
@@ -2157,7 +2181,7 @@
     keys: keys, binding: binding,
     claimCard: claimCard, claimList: claimList, claimFull: claimFull,
     veil: veil, disputeBlock: disputeBlock,
-    entityChip: entityChip, entityCard: entityCard, heldOne: heldOne, reasonShort: reasonShort, reasonWords: reasonWords, kindLabel: kindLabel, subLabel: subLabel, entityHeader: entityHeader, entityList: entityList,
+    entityChip: entityChip, entityCard: entityCard, entityFigure: entityFigure, heldOne: heldOne, reasonShort: reasonShort, reasonWords: reasonWords, kindLabel: kindLabel, subLabel: subLabel, entityHeader: entityHeader, entityList: entityList,
     factTable: factTable, levels: levels, relations: relations,
     sourceRow: sourceRow, sourceCard: sourceCard,
     checkItem: checkItem, checkList: checkList, progress: progress,

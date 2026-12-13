@@ -523,6 +523,21 @@
 
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
 
+    // A picture that fails to load says so, with its address (D-078). Load
+    // errors do not bubble, so this listens in the capture phase.
+    doc.addEventListener('error', function (ev) {
+      var img = ev.target;
+      if (!img || img.tagName !== 'IMG' || !img.parentNode || !img.parentNode.classList || !img.parentNode.classList.contains('efig')) return;
+      var fig = img.parentNode, cap = fig.querySelector('.efig-cap');
+      if (fig.classList.contains('is-failed')) return;
+      fig.classList.add('is-failed');
+      if (cap) {
+        var note = doc.createElement('span');
+        note.className = 'efig-fail';
+        note.textContent = 'The picture did not load (' + (cap.getAttribute('data-file') || 'unknown file') + '). ';
+        cap.insertBefore(note, cap.firstChild);
+      }
+    }, true);
     doc.addEventListener('click', onClick);
     doc.addEventListener('keydown', onKeydown);
     doc.addEventListener('change', function (ev) { dispatch('data-change', ev); });

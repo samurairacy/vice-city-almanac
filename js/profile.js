@@ -605,6 +605,49 @@
     return { open: true, reason: null };
   }
 
+  // A picture of an entry (D-078). It is drawn only when its entry is open,
+  // and is then tested as an entry is, on its own grade and chapter: a
+  // picture can show more than the entry's name does (another person, a
+  // later place). A peek of the entry opens only a picture graded no higher
+  // than the entry: one graded above it shows more than the reader asked to
+  // see. Its alt text and credit are printed whole or not at all, as a
+  // source's title is: if redaction would change either, the picture is
+  // held. `linkOpen` says whether the credit may link the page it came from:
+  // not when that address spells a held name or a chapter past the bound.
+  // A held picture is not drawn at all, so it needs no stand-in.
+  function visImage(im, opts) {
+    opts = opts || {};
+    var e = im && store.entity(im.entity);
+    if (!e) return { open: false, reason: 'missing' };
+    var ev = visEntity(e, opts);
+    if (!ev.open) return ev;
+    var g = im.spoiler || 0, eg = e.spoiler || 0;
+    // A picture graded above its entry, or placed later than it, shows more
+    // than the entry: neither passing the entry nor a peek at it opens it.
+    var beyond = g > eg || (!!im.chapter && (!e.chapter || im.chapter > e.chapter));
+    if (ev.peeked) {
+      if (beyond && state.stage !== 'finished') return { open: false, reason: 'spoiler' };
+    } else {
+      var passed = state.stage === 'finished' || (entityPassed(e) && !beyond);
+      if (limitGrade(g, im.chapter || null) > state.ceiling && !passed) return { open: false, reason: 'spoiler' };
+      if (!opts.ignoreHorizon && !passed && g > 0 && im.chapter && im.chapter > horizonLimit()) return { open: false, reason: 'horizon' };
+    }
+    var alt = String(im.alt || ''), credit = String(im.credit || '');
+    if (redact(alt) !== alt || redact(credit) !== credit) return { open: false, reason: 'spoiler', redacted: true };
+    var page = String(im.sourcePage || '');
+    var linkOpen = !!page && !spellsHeld(page) && !addressChapter({ url: page, key: '' });
+    // The same address as a source row: that row's address grade holds it too.
+    if (linkOpen) {
+      if (!visImage.byUrl) {
+        visImage.byUrl = new Map();
+        store.sources().forEach(function (s) { if (s.url && !visImage.byUrl.has(s.url)) visImage.byUrl.set(s.url, s); });
+      }
+      var src = visImage.byUrl.get(page);
+      if (src) { var vs = visSource(src); if (!vs.open || vs.address || vs.linkHeld) linkOpen = false; }
+    }
+    return { open: true, reason: null, peeked: !!ev.peeked, linkOpen: linkOpen };
+  }
+
   // A checklist row: its label can name a story beat, so it is graded too.
   function visItem(item, opts) {
     opts = opts || {};
@@ -2204,6 +2247,7 @@
     entityLimitGrade: entityLimitGrade,
     ownChapter: ownChapter,
     entity: visEntity,
+    image: visImage,
     item: visItem,
     source: visSource,
     split: split,

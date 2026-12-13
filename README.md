@@ -98,8 +98,11 @@ This is a non-commercial fan project. It is not affiliated with, endorsed by,
 or sponsored by Rockstar Games or Take-Two Interactive.
 
 Grand Theft Auto, Grand Theft Auto VI and all associated names are trademarks
-of Take-Two Interactive Software, Inc. The Almanac uses no game art, logos,
-screenshots or audio.
+of Take-Two Interactive Software, Inc. The Almanac uses no audio or video.
+It shows a few of the publisher's own published images, one small credited
+picture per entry to identify what the entry is about, under a fair-use
+policy ([`blueprint/04-images.md`](blueprint/04-images.md)); a rights
+holder's request to remove one is met in the next commit.
 
 Source material is **paraphrased, never reproduced**, and attributed with
 links back to the originals. If you publish one of those sources and want

@@ -2622,3 +2622,25 @@ them, which is the overseer's omission.
 | The publisher's site | Its robots file shuts out eight named crawlers that collect for training or archiving, and sets no rule for others; the reading tool is served. One picture for one entry, at the owner's instruction, is within what the file allows as written. It is never a crawl: an address is found by reading a page, one request per picture, and nothing else is collected. If the file changes to cover the script, or the tool is refused, the site is out the same day. The owner is told of that line |
 | What the reviews found | A picture graded beyond its entry opened once the entry was passed; the check that should have caught it used the function under test to decide what was held. Fixed, and the check now decides for itself at every reader position. A credit link is held by the same rule as a source's link |
 | The page | A picture never draws past its own pixels or taller than 200 pixels on a phone; an entry without one leaves no gap and says nothing about it; no thumbnails on cards in this phase |
+
+## D-081 · 2026-12-14 · What a link claims, what a picture shows, and what an edge may print
+
+Rulings made across four gates on one night. Several came from reading
+one page as printed.
+
+| | |
+| :-- | :-- |
+| A link's stance | A link is `supports` only when its page says what the note's sentence says. A page that supplies only a figure in the detail, or a fact on the entry, is a mention. A batch of vehicle facts had linked 625 figures as support on notes whose sentence was about something else, which raised their evidence and dated them by a page that did not say the sentence. The batch was not published until a links-only patch corrected it |
+| A gate that passed is not always published | Options: publish the passed data and correct the links in the next gate, or hold the push. Held: a link that claims support it does not give is a false statement about a source, and the correction was in hand |
+| Naming a picture | A picture goes to an entry only when the publisher's own title, caption or file name names what it shows, and the record says which words. Three were taken out on that test: a boat whose title fits two entries, and two animals cropped from stills titled for a region. Animals wait for a page that names the species |
+| People in a picture | Where the publisher names a held character in a shot, the picture takes at least that character's grade, and the character is listed as pictured so the build refuses a lower grade later. Where the publisher names nobody, the record says so. Nobody is identified by guess |
+| Pictures live | 23, all from the publisher's own pages, two of them held by their own grade |
+| A source that repeats another | The existing `copy_of` field is used; no new field. A copy counts under its original. A chain is refused. A copy is never pointed at an address nobody could verify: eight marks were held for that reason |
+| What a page leads with | A group whose first note is about the entry comes before a group whose first note only lists it. The rule trusts the first entity on a note, so a note with the wrong one first is corrected, with the reason, through a field in the patch tool. A list with no subject entry is left alone until its subject has an entry; seven such terms are being written |
+| A stock table | Prints a price where one is documented, "Held back" where the price's note is held, and "Not documented yet" only where no figure exists |
+| A body beside a weapon | A note at the lowest grade may not say whose body something lies beside, and an unnamed body is graded by whether the scene exists from the start. Where no source dates the scene, the higher grade. A unique pistol's note went to grade 2 and its entry's summary to the class alone, because nothing in the rule can make a note wait for a mission |
+| The bookmark field | It can only open a note early; it cannot hold one. On a side job with no story order it does nothing, and the build will refuse it there. Side jobs having no order is recorded as a gap in the rule |
+| An edge and its note | A relation was drawn whenever both of its ends were open, without asking whether the note it rests on was open; a held note's place printed through its own edge at 50 relations for a reader who has not started. Fixing it goes ahead of every catalogue, which add edges by the hundred |
+| Two cast names for one held entry | A character held at a high grade under one name gets no second entry under the name the credits print. The credit is an alias on the held entry, at its grade |
+| An honest fill | Where no source names who gives a mission, how it starts is recorded, and the audit counts the field as answered |
+| Randy's Chapter 4 cars | Two pages disagree on whether two cars can still be delivered after the chapter. It is a dispute with a test a player can run, and the page keeps the cautious advice until it is settled |

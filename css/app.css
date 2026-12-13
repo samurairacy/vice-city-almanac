@@ -1486,3 +1486,12 @@ div.claim-detail > p { margin: 0; }
 .hub-list { margin: var(--s-2) 0 0; padding-left: 1.1em; display: grid; gap: var(--s-2); }
 .hub-list li { overflow-wrap: break-word; }
 .hub-list li > .muted { display: block; }
+
+/* Pictures of an entry (D-078): one per entry page, never wider than the
+   column, its box reserved by width and height so nothing jumps. */
+.efig { margin: var(--s-3) 0 var(--s-2); max-width: min(100%, 480px); }
+.efig img { display: block; width: auto; height: auto; max-width: 100%; max-height: 200px; border: 1px solid var(--rule); border-radius: var(--r-2); background: var(--sunken); }
+.efig-cap { font-size: var(--t-xs); color: var(--ink-3); margin-top: var(--s-1); overflow-wrap: anywhere; }
+.efig-cap a { color: inherit; }
+.efig.is-failed img { display: none; }
+.efig-fail { color: var(--ink-2); }

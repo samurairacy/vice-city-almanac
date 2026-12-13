@@ -230,7 +230,9 @@ the newest of those. The Changes page is a view over this history.
 
 **Identity.** A pocket annual printed for the night shift: a paper almanac's
 structure (nameplate, edition line, tables, margins) in a dark, warm palette.
-No game art, no logos, no console brand colours.
+No game art as decoration, no console brand colours. The publisher's own
+images appear only as one credited picture in an entry's header, to identify
+it ([`04-images.md`](04-images.md)).
 
 - **Certainty is drawn as moon phases.** Full for confirmed, gibbous for
   reported, half for anecdotal, a dashed crescent for a lead, split for
@@ -318,7 +320,7 @@ settle it" for every dispute; safe-to-show actions on the warnings that
 matter most. Without these the position-aware pages are empty frames.
 
 **Next.** Installable offline copy. Share-a-position links. Left-handed dock.
-Personal "you are here" marks on weapon and vehicle ladders. An interactive map layer (needs original cartography; no game art).
+Personal "you are here" marks on weapon and vehicle ladders. An interactive map layer (needs original cartography; no game map art).
 
 **Later.** Online mode and PC, when they exist. Languages other than English.
 

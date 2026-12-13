@@ -64,7 +64,7 @@
 -- data/vocab.json (they are marked "seeded from data").
 -- =====================================================================
 
-PRAGMA user_version = 3;   -- schema version; bump on any DDL change
+PRAGMA user_version = 4;   -- schema version; bump on any DDL change
 
 CREATE TABLE schema_info (
   key   TEXT PRIMARY KEY,
@@ -766,6 +766,31 @@ CREATE TABLE entity_redirect (
   entity_id  INTEGER NOT NULL REFERENCES entity (entity_id),
   retired_on TEXT NOT NULL CHECK (date(retired_on) IS retired_on),
   reason     TEXT
+) STRICT;
+
+-- Pictures of an entry (D-078, fair use; docs: the image policy). One row per
+-- file under assets/img/; the build fails on a row without its file or a
+-- file without its row, so any image comes down by deleting both in one
+-- commit. A picture can show more than the entry's name does (another
+-- person, a later place), so it carries its own grade and chapter, never
+-- below its entry's; the visibility rule tests it as it tests an entry
+-- (js/profile.js, vis.image). What it shows and why it is used stay in
+-- data/images.json: the export carries only what the page draws.
+CREATE TABLE entity_image (
+  image_id       INTEGER PRIMARY KEY,
+  key            TEXT NOT NULL UNIQUE CHECK (key NOT GLOB '*[^a-z0-9-]*' AND key <> ''),
+  entity_id      INTEGER NOT NULL REFERENCES entity (entity_id) ON DELETE CASCADE,
+  ordinal        INTEGER NOT NULL CHECK (ordinal BETWEEN 1 AND 2),
+  file           TEXT NOT NULL UNIQUE CHECK (file NOT GLOB '*[^a-z0-9.-]*' AND file GLOB '*.webp'),
+  width          INTEGER NOT NULL CHECK (width BETWEEN 1 AND 480),
+  height         INTEGER NOT NULL CHECK (height BETWEEN 1 AND 480),
+  bytes          INTEGER NOT NULL CHECK (bytes BETWEEN 1 AND 61440),
+  alt            TEXT NOT NULL CHECK (length(alt) > 0),
+  credit         TEXT NOT NULL CHECK (length(credit) > 0),
+  source_page    TEXT NOT NULL CHECK (source_page GLOB 'https://*'),
+  spoiler        INTEGER NOT NULL DEFAULT 0 REFERENCES spoiler_grade (code),
+  chapter_number INTEGER REFERENCES chapter (number) DEFERRABLE INITIALLY DEFERRED,
+  UNIQUE (entity_id, ordinal)
 ) STRICT;
 
 
@@ -2119,6 +2144,15 @@ UNION ALL
 SELECT r.old_key FROM claim_redirect  AS r JOIN claim  AS c ON c.key = r.old_key
 UNION ALL
 SELECT r.old_key FROM dispute_redirect AS r JOIN dispute AS d ON d.key = r.old_key;
+
+-- A picture is at least as much of a spoiler as its entry: never a lower
+-- grade, and when graded, never an earlier chapter.
+CREATE VIEW chk_image_grade_below_entity AS
+SELECT i.key, e.key AS entity, i.spoiler, e.spoiler AS entity_spoiler, i.chapter_number, e.chapter_number AS entity_chapter
+FROM entity_image AS i JOIN entity AS e ON e.entity_id = i.entity_id
+WHERE i.spoiler < e.spoiler
+   OR (i.spoiler > 0 AND e.chapter_number IS NOT NULL
+       AND (i.chapter_number IS NULL OR i.chapter_number < e.chapter_number));
 
 CREATE VIEW warn_tier_differs_from_publisher AS
 SELECT s.url, s.tier, p.name AS publisher, p.default_tier

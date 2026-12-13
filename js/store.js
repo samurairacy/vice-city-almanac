@@ -114,7 +114,7 @@
       name: r.name, summary: r.summary || null, spoiler: r.spoiler || 0,
       chapter: r.chapter_number, domain: r.domain || null, isStub: !!r.is_stub,
       aliases: [], sub: {}, facts: [], levels: [], missable: null,
-      out: [], in: [], claims: [], sources: []
+      out: [], in: [], claims: [], sources: [], images: []
     };
     entById.set(r.entity_id, e);
     entByKey.set(e.key, e);
@@ -486,6 +486,24 @@
     var e = entById.get(r.entity_id);
     if (e) entRedirect.set(r.old_key, e);
   });
+
+  /* ---------- pictures (D-078) ---------- */
+
+  // An entry's pictures, in order. Each carries its own grade and chapter:
+  // only vis.image (js/profile.js) decides whether one is drawn.
+  var imageList = [];
+  rows('entity_image').forEach(function (r) {
+    var e = entById.get(r.entity_id);
+    if (!e) return;
+    var im = {
+      key: r.key, entity: e.key, ordinal: r.ordinal, file: 'assets/img/' + r.file,
+      width: r.width, height: r.height, alt: r.alt, credit: r.credit, sourcePage: r.source_page,
+      spoiler: r.spoiler || 0, chapter: r.chapter_number || null
+    };
+    e.images.push(im);
+    imageList.push(im);
+  });
+  entList.forEach(function (e) { if (e.images.length > 1) e.images.sort(function (a, b) { return a.ordinal - b.ordinal; }); });
 
   /* ---------- guides and checklists ---------- */
 
@@ -3151,6 +3169,7 @@
 
     entity: function (key) { return entByKey.get(key) || entRedirect.get(key) || null; },
     entities: function (type) { return type ? (entsByType.get(type) || []) : entList; },
+    images: function () { return imageList; },
 
     source: function (key) { return srcByKey.get(key) || null; },
     sources: function () { return srcList; },

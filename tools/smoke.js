@@ -301,6 +301,12 @@ function sample(list, n) {
 const types = store.lookup('entity_type').map((t) => t.code);
 const entitySamples = [];
 types.forEach((t) => sample(store.entities(t), 5).forEach((e) => entitySamples.push(e)));
+// Every entry with a picture is rendered too (D-078): the picture check
+// below reads every address a page prints.
+(store.images ? store.images() : []).forEach((im) => {
+  const e = store.entity(im.entity);
+  if (e && entitySamples.indexOf(e) < 0) entitySamples.push(e);
+});
 
 const claimSamples = [];
 ['confirmed', 'reported', 'anecdotal', 'lead', 'disputed', 'patched', 'debunked'].forEach((s) => {
@@ -1773,9 +1779,166 @@ function pageContext(st) {
   return { bound: vis.chapterBound(), held: heldTitlesNow() };
 }
 
+/* ---------- pictures (D-078) ----------
+ *
+ * A planted second picture, graded 3 for Chapter 5, on an open grade-0
+ * entry that has a picture of its own. Put first, so the figure would draw
+ * it if the rule let it. At not started its address, its alt text and its
+ * credit must be absent from the entry's page and the entry's own picture
+ * present; once finished it must be drawn. Then it is taken out again.
+ */
+function imageFixture() {
+  const list = store.images ? store.images() : [];
+  const own = list.find((im) => im.spoiler === 0 && store.entity(im.entity) && (store.entity(im.entity).spoiler || 0) === 0);
+  const route = routes.find((r) => r.pattern === '/e/:type/:slug');
+  if (!own || !route) { notes.push('image fixture: no grade-0 picture or no entry route; skipped'); return; }
+  const e = store.entity(own.entity);
+  const plant = { key: 'smoke-planted', entity: e.key, ordinal: 0, file: 'assets/img/smoke-planted-picture.webp', width: 480, height: 270,
+    alt: 'Smokeplanted ahead-of-you picture', credit: 'Rockstar Games, via Smokeplanted Site', sourcePage: 'https://example.invalid/smoke', spoiler: 3, chapter: 5 };
+  e.images.unshift(plant);
+  IMAGE_BY_FILE.set(plant.file, plant);
+  const render = () => { const o = route.handler({ type: e.type, slug: e.slug }, {}); return String(o && o.html || ''); };
+  try {
+    profile.reset(); profile.placeAt({ stage: 'before' });
+    if (!imageAgree(plant, '[not started]')) fail('image fixture [not started]: the oracle opens the grade-3 plant');
+    let html = render();
+    ['smoke-planted', 'Smokeplanted'].forEach((s) => { if (html.indexOf(s) >= 0) fail('image fixture [not started]: the held picture prints "' + s + '" on ' + e.key); });
+    if (html.indexOf(own.file) < 0) fail('image fixture [not started]: the entry\'s own open picture ' + own.file + ' is missing on ' + e.key);
+    if (html.indexOf(plant.file) >= 0) fail('image fixture [not started]: the held picture\'s address (img or failure caption) is in the page on ' + e.key);
+    // A grade-0 picture whose alt text names something held: printed whole
+    // or not at all, so it is held while the name is.
+    const held = (vis.heldNames() || []).find((h) => h.type === 'character' && /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(h.name));
+    if (held) {
+      const named = Object.assign({}, plant, { key: 'smoke-named', file: 'assets/img/smoke-named-picture.webp', spoiler: 0, chapter: null,
+        alt: 'Smokenamed picture beside ' + held.name, credit: 'Rockstar Games' });
+      e.images.unshift(named);
+      IMAGE_BY_FILE.set(named.file, named);
+      try {
+        html = render();
+        if (html.indexOf('Smokenamed') >= 0 || html.indexOf(named.file) >= 0) fail('image fixture [not started]: a picture whose alt text names the held ' + held.key + ' is drawn on ' + e.key);
+        if (vis.image(named).open) fail('image fixture [not started]: vis.image opens a picture whose alt text names a held entry');
+      } finally { e.images.shift(); IMAGE_BY_FILE.delete(named.file); }
+    } else notes.push('image fixture: no held two-word character name at not started; the alt-text plant was skipped');
+    profile.reset(); profile.placeAt({ stage: 'finished' });
+    imageAgree(plant, '[finished]');
+    html = render();
+    if (html.indexOf(plant.file) < 0) fail('image fixture [finished]: the planted picture is not drawn once finished, so the test cannot bite');
+  } finally {
+    e.images.shift();
+    IMAGE_BY_FILE.delete(plant.file);
+    profile.reset();
+  }
+}
+
+// A picture graded or placed beyond its entry shows more than the entry, so
+// passing the entry, or peeking at it, does not open it (spoiler engineer's
+// review). The entry is a Chapter 1 mission the reader at chapter 3 has
+// passed; the plant is graded 2 for Chapter 4.
+function imageBeyondFixture() {
+  const route = routes.find((r) => r.pattern === '/e/:type/:slug');
+  const m = store.entities().find((x) => x.type === 'mission' && x.chapter === 1 && (x.spoiler || 0) <= 1 && !x.isStub);
+  if (!m || !route) { notes.push('image fixture (beyond): no Chapter 1 mission; skipped'); return; }
+  const plant = { key: 'smoke-beyond', entity: m.key, ordinal: 0, file: 'assets/img/smoke-beyond-picture.webp', width: 480, height: 270,
+    alt: 'Smokebeyond later picture', credit: 'Rockstar Games', sourcePage: 'https://example.invalid/beyond', spoiler: 2, chapter: 4 };
+  m.images.unshift(plant);
+  IMAGE_BY_FILE.set(plant.file, plant);
+  const render = () => { const o = route.handler({ type: m.type, slug: m.slug }, {}); return String(o && o.html || ''); };
+  const scope = VCA.ui.sid('entity', m.key);
+  try {
+    profile.reset(); profile.placeAt({ chapter: 3 });
+    if (!vis.entity(m).open) { notes.push('image fixture (beyond): ' + m.key + ' is not open at chapter 3; skipped'); return; }
+    if (!imageAgree(plant, '[chapter 3]')) fail('image fixture [chapter 3]: the oracle opens the beyond plant');
+    let html = render();
+    if (html.indexOf(plant.file) >= 0 || html.indexOf('Smokebeyond') >= 0) fail('image fixture [chapter 3]: a picture graded 2 for Chapter 4 opens on the passed Chapter 1 entry ' + m.key);
+    if (vis.image(plant).open) fail('image fixture [chapter 3]: vis.image opens a picture graded beyond its passed entry');
+    if (vis.image(plant, { peek: true }).open) fail('image fixture [chapter 3, peek]: a peek opens a picture graded beyond its entry');
+    // Same grade as the entry, placed later: a peek still does not open it.
+    const later = Object.assign({}, plant, { spoiler: m.spoiler || 0, chapter: 4 });
+    if (vis.image(later, { peek: true }).open) fail('image fixture [chapter 3, peek]: a peek opens a picture at its entry\'s grade but placed later (Chapter 4)');
+    vis.peek(scope);
+    try {
+      html = render();
+      if (html.indexOf(plant.file) >= 0) fail('image fixture [chapter 3, peek]: the peeked page draws a picture graded beyond its entry ' + m.key);
+    } finally { vis.unpeek(scope); }
+    profile.reset(); profile.placeAt({ stage: 'finished' });
+    if (render().indexOf(plant.file) < 0) fail('image fixture (beyond) [finished]: the plant is not drawn once finished, so the test cannot bite');
+  } finally {
+    m.images.shift();
+    IMAGE_BY_FILE.delete(plant.file);
+    profile.reset();
+  }
+}
+
+// Is this picture held at the current position? Decided here by its own
+// arithmetic from the row and the position, not by asking vis.image, so a
+// fault in vis.image shows as a disagreement (spoiler engineer's review).
+function imageHeld(im) {
+  const e = store.entity(im.entity);
+  if (!e || !vis.entity(e).open) return true;
+  const st = profile.get();
+  const finished = st.stage === 'finished';
+  const g = im.spoiler || 0, eg = e.spoiler || 0, ch = im.chapter || null;
+  const own = vis.ownChapter();
+  const lim = g === 1 && ch && ch <= own ? 0 : g;
+  const now = st.stage === 'before' ? 1 : finished ? 6 : st.chapter;
+  const horizon = finished || st.horizon === 'all' ? 99 : st.stage === 'before' ? 1 : st.horizon === 'chapter' ? now : now + 1;
+  const fails = lim > st.ceiling || (g > 0 && !!ch && ch > horizon);
+  const beyond = g > eg || (!!ch && (!e.chapter || ch > e.chapter));
+  // The entry is open although its own grade is over the limit: it is open
+  // because the reader has passed it.
+  // (the entry is open here; it is open because it was passed when its own
+  // grade is over the limit or it lies past the horizon)
+  const passed = finished || vis.entityLimitGrade(e) > st.ceiling || ((e.spoiler || 0) > 0 && !!e.chapter && e.chapter > horizon);
+  if (!finished && fails && (beyond || !passed)) return true;
+  const alt = String(im.alt || ''), credit = String(im.credit || '');
+  return vis.redact(alt) !== alt || vis.redact(credit) !== credit;
+}
+
+// The fixtures' plants are held where the real pictures (all grade 0 today)
+// are not: check the oracle and vis.image agree on them too.
+function imageAgree(im, tag) {
+  const held = imageHeld(im);
+  if (held !== !vis.image(im).open) fail('image rule ' + tag + ': smoke holds ' + im.key + (held ? ' but vis.image opens it' : ' open but vis.image holds it'));
+  return held;
+}
+
+// The sites that refuse automated reads (D-050): one home, tools/status_clauses.py.
+const REFUSING = (() => {
+  const src = fs.readFileSync(path.join(ROOT, 'tools', 'status_clauses.py'), 'utf8');
+  const m = /^REFUSING\s*=\s*\(([\s\S]*?)\)/m.exec(src);
+  if (!m) { fail('smoke: tools/status_clauses.py has no REFUSING tuple'); return []; }
+  return (m[1].match(/"([^"]+)"|'([^']+)'/g) || []).map((x) => x.slice(1, -1).toLowerCase());
+})();
+function creditLinks(html) {
+  const out = [], re = /<figcaption class="efig-cap"[^>]*>([\s\S]*?)<\/figcaption>/g;
+  let m;
+  while ((m = re.exec(String(html)))) {
+    const hr = /href="([^"]+)"/g; let h;
+    while ((h = hr.exec(m[1]))) out.push(h[1].replace(/&amp;/g, '&'));
+  }
+  return out;
+}
+function refusingHost(url) {
+  const mm = /^https?:\/\/(?:www\.)?([^/]+)/i.exec(url || '');
+  const d = mm ? mm[1].toLowerCase() : '';
+  return REFUSING.find((h) => d === h || d.endsWith('.' + h)) || null;
+}
+
 /* ---------- run ---------- */
 
 let calls = 0;
+let imagesSeen = 0;
+let heldAlts = [];
+const IMAGE_BY_FILE = new Map((store.images ? store.images() : []).map((im) => [im.file, im]));
+// Alt texts are matched as the hunt reads a page: decoded, lower case.
+let IMAGE_ALTS = null;
+function imageAlts() { return (store.images ? store.images() : []).map((im) => ({ file: im.file, text: huntDecode(im.alt) })); }
+function imageAddresses(html) {
+  const out = [], re = /assets\/img\/[a-z0-9.-]+\.webp/g;
+  let m;
+  while ((m = re.exec(String(html)))) out.push(m[0]);
+  return out;
+}
 const leaks = new Map();      // "kind|state|name" -> [where]
 const wording = new Map();    // "kind|state" -> [example]
 
@@ -1797,6 +1960,7 @@ vis.redact = function (text) {
 };
 let currentState = '';
 
+IMAGE_ALTS = imageAlts();
 for (const st of STATES) {
   try { st.setup(); } catch (err) { fail('could not set up state "' + st.name + '": ' + err.message); continue; }
   const hunt = st.name !== 'finished' ? huntSetup(VCA) : null;
@@ -1806,6 +1970,13 @@ for (const st of STATES) {
   if (hunt) standInsAhead(VCA, profile).forEach((x) => fail('stand-in from ahead [' + st.name + ']: ' + x.key + ' (Chapter ' + x.chapter + ') stands in as ' + JSON.stringify(x.label)));
   watching = false;
   const pageCtx = hunt ? pageContext(st) : null;
+  const heldNow = new Set();
+  (store.images ? store.images() : []).forEach((im) => {
+    const held = imageHeld(im);
+    if (held) heldNow.add(im.file);
+    if (held !== !vis.image(im).open) fail('image rule [' + st.name + ']: smoke holds ' + im.file + ' (' + im.entity + ', grade ' + im.spoiler + ', chapter ' + im.chapter + ') ' + (held ? 'but vis.image opens it' : 'open but vis.image holds it'));
+  });
+  heldAlts = (store.images ? store.images() : []).filter((im) => heldNow.has(im.file)).map((im) => ({ file: im.file, held: true, text: huntDecode(im.alt) }));
   currentState = st.name;
   watching = !!hunt;
   for (const route of routes) {
@@ -1829,6 +2000,22 @@ for (const st of STATES) {
           fail('prints "' + m[1] + '": ' + where + ' — …' + m[0].trim() + '…');
         }
         if (/<script/i.test(out.html)) fail('emits a script tag: ' + where);
+        // A held picture's alt text is printed nowhere, and search prints no
+        // picture's alt text at all (D-078: alt is not indexed or shown there).
+        {
+          const lc = huntDecode(out.html);
+          (/^\/search/.test(route.pattern) ? IMAGE_ALTS : heldAlts).forEach((a) => {
+            if (lc.indexOf(a.text) >= 0) fail('image text [' + st.name + ']: the alt text of ' + a.file + (a.held ? ' (held)' : '') + ' is printed at ' + where);
+          });
+        }
+        // A picture's address is printed only when vis.image opens it (D-078).
+        imageAddresses(out.html).forEach((file) => {
+          imagesSeen++;
+          const im = IMAGE_BY_FILE.get(file);
+          if (!im) fail('image: a page prints ' + file + ', which no row of data/images.json names: ' + where);
+          else if (heldNow.has(file)) fail('image leak [' + st.name + ']: ' + file + ' (' + im.entity + ', grade ' + im.spoiler + ') is in the page at ' + where);
+        });
+        creditLinks(out.html).forEach((u) => { const h = refusingHost(u); if (h) fail('image credit [' + st.name + ']: a credit links ' + h + ', a site that refuses automated reads (D-050), at ' + where); });
         if (/\son[a-z]+\s*=/i.test(out.html.replace(/>[^<]*</g, '><'))) fail('emits an inline event handler: ' + where);
         if (ahead.length) {
           const lc = huntDecode(out.html);
@@ -1882,6 +2069,9 @@ for (const st of STATES) {
 
 watching = false;
 
+imageFixture();
+imageBeyondFixture();
+notes.push('pictures: ' + IMAGE_BY_FILE.size + ' in the export, ' + imagesSeen + ' address(es) read on rendered pages');
 expectAbsent();
 chapterGrammar();
 proseFixtures();
