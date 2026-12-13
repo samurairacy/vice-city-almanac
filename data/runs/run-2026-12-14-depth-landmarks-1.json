@@ -1,0 +1,107 @@
+{
+ "run": {
+  "key": "run-2026-12-14-depth-landmarks-1",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "world-activities.grassrivers-visitor-center-what",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Held: the visitor centre's own theleonida.com page, read in full, checked it in the game on PS5 (23 Nov) and supports the cafe, lockers and marina; tier 4, so anecdotal stands. Joined as a source; wording is the editor's."
+  },
+  {
+   "claim": "world-activities.macalister-gold-mine-where",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (landmarks depth 1)."
+  },
+  {
+   "claim": "world-activities.allied-crystal-refinery-what",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (landmarks depth 1)."
+  },
+  {
+   "claim": "world-activities.ambrosia-sheriffs-office-what",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (landmarks depth 1)."
+  },
+  {
+   "claim": "world-activities.lake-tallaloko-resort-where",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (landmarks depth 1)."
+  },
+  {
+   "claim": "world-activities.oceanarium-mermaid-tank-what",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (landmarks depth 1)."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://theleonida.com/locations/allied-crystal-sugar-refinery",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in one window, requested once; the whole page came back as page text (5,411 characters)."
+  },
+  {
+   "url": "https://theleonida.com/locations/ambrosia-county-sheriffs-office",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in one window, requested once; the whole page came back as page text (4,697 characters)."
+  },
+  {
+   "url": "https://theleonida.com/locations/macalister-gold-mine",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in one window, requested once; the whole page came back as page text (4,986 characters)."
+  },
+  {
+   "url": "https://theleonida.com/locations/tallaloko-lakeside-resort",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in one window, requested once; the whole page came back as page text (4,846 characters)."
+  },
+  {
+   "url": "https://theleonida.com/locations/grassrivers-visitor-center",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in one window, requested once; the whole page came back as page text (5,761 characters)."
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in two consecutive windows (0, 39,930), each requested once (D-071); page text to the end (70,341 characters). The tool's summary of the second window missed two entries the first window lists."
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in two consecutive windows (0, 39,931), each requested once (D-071); page text to the end (63,090 characters)."
+  }
+ ]
+}
