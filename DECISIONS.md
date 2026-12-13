@@ -2471,3 +2471,17 @@ this day (D-068).
 | Name clashes | A new entry whose name or alias equals an existing entry's is listed by its author and ruled before it goes in. The usual ruling: the game's name with the kind's stand-in word in brackets, in the name, and no alias of the bare name. Found when a challenge named "Collectible Cards" took first place from the card set for "how many collectible cards are there" |
 | Before anything opens | A rule fix that opens notes ships only after every note it opens has been read as printed. The first such read re-graded eleven notes that a link had been holding by accident |
 | Vehicle figures | A Standout never takes its base model's figure. Where a page's Standout card repeats the base card exactly, the sale value is not used |
+
+## D-072 · 2026-12-13 · What the day's slide on the larger bank was, and the label rule for new entries
+
+From the morning's rewritten notes to the evening, the larger bank lost
+20 main phrasings and 74 variants from the top three while our own bank
+held. The search engineer sorted the 104 that fell by what now leads.
+
+| | |
+| :-- | :-- |
+| New right answers | 34 are a new animal entry named by the question ("where to find whitetail deer" now leads with the deer's entry). The answer keys predate the entries. Not a ranking loss |
+| Challenge names | 24 are a challenge entry named after an activity, a set or a hunt leading the question about that thing. A real loss; the search engineer's next item |
+| Template families | The repair (D-068) is live from this decision: +3 main and +10 variants on the larger bank, +1 and +4 on ours, nothing withheld. It was built for crowding and recovers little of this slide, because little of it was crowding |
+| Label rule, amended | A key joins a question's expected list when it was in the top three before the change under test and states the answer; or when it is a new entry whose name's words are all in the phrasing and that an expected note links. Tested on the 104: it admits 30 and refuses the challenge that took "how many collectible cards are there" from the card set. A new note that answers is added only by hand, by the overseer, with the reason |
+| Lesson | A falling figure is sorted by cause before it is treated. The overseer had read the whole slide as crowding |
