@@ -877,29 +877,45 @@
         n = (n || '').trim();
         if (!nameLongEnough(n)) return;
         if (isOpen) { openNames[n.toLowerCase()] = n; openEnt[n.toLowerCase()] = e; return; }
-        // A name both a person and a mission carry ("Tyrone", "Moses") stands
-        // in as the person: prose means the person far more often, and "a
-        // character you have not met" tells less than "a Chapter 3 mission".
-        var had = veiled[n.toLowerCase()];
-        if (!had || (had.entity.type === 'mission' && e.type === 'character')) veiled[n.toLowerCase()] = { name: n, entity: e, alias: i > 0 && !(e.type === 'chapter' && i === 1) };
+        // Every held thing that carries the name is kept; which one a match
+        // stands for is settled below, never by entity order (ids change on
+        // every build: round twenty, item B).
+        (veiled[n.toLowerCase()] = veiled[n.toLowerCase()] || []).push({ name: n, entity: e, alias: i > 0 && !(e.type === 'chapter' && i === 1) });
       });
     });
     // A name shared with something the reader may see (a district and a
     // mission with the same name) cannot be told apart in prose: leave it.
-    // Chapter numbers alone are not spoilers.
+    // Chapter numbers alone are not spoilers. Of two held things with one
+    // name, the first in TIE_ORDER is the name in the lists below; the
+    // others are kept on the form, for a sentence whose own words point at
+    // one of them (tieBreak).
+    var heldAlts = Object.create(null);
     Object.keys(veiled).forEach(function (lc) {
       if (openNames[lc] || /^chapter\s+\d+$/.test(lc)) return;
-      held.push(veiled[lc]);
+      var c = veiled[lc].sort(tieOrder);
+      held.push(c[0]);
+      if (c.length > 1) heldAlts[lc] = c.slice(1);
+    });
+    var cands = Object.create(null);
+    var addCand = function (k, h, bare) { (cands[k] = cands[k] || []).push({ held: h, bare: bare }); };
+    held.forEach(function (h) {
+      [h].concat(heldAlts[h.name.toLowerCase()] || []).forEach(function (x) {
+        addCand(formKey(x.name), x, false);
+        var bare = bareOf(x.name);
+        if (bare !== x.name && bare.split(/\s+/).length >= 2 && !openNames[bare.toLowerCase()]) addCand(formKey(bare), x, true);
+      });
     });
     var forms = Object.create(null);
-    held.forEach(function (h) {
-      var nWords = h.name.split(/\s+/).length;
-      var info = { held: h, multi: nWords >= 2, single: nWords === 1, words: wordsOf(h.name) };
-      forms[formKey(h.name)] = forms[formKey(h.name)] || info;
-      var bare = bareOf(h.name);
-      if (bare !== h.name && bare.split(/\s+/).length >= 2 && !openNames[bare.toLowerCase()] && !forms[formKey(bare)]) {
-        forms[formKey(bare)] = { held: h, multi: true, single: false, words: info.words, bare: true };
-      }
+    Object.keys(cands).forEach(function (k) {
+      // A name written in full outranks a title met without its mark;
+      // then TIE_ORDER. One thing twice (its name and its bare form) once.
+      var seen = Object.create(null);
+      var c = cands[k].sort(function (a, b) { return tieOrder(a.held, b.held) || (a.bare ? 1 : 0) - (b.bare ? 1 : 0); })
+        .filter(function (x) { return seen[x.held.entity.key] ? false : (seen[x.held.entity.key] = true); });
+      var top = c[0], nWords = top.held.name.split(/\s+/).length;
+      forms[k] = top.bare ? { held: top.held, multi: true, single: false, words: wordsOf(top.held.name), bare: true }
+        : { held: top.held, multi: nWords >= 2, single: nWords === 1, words: wordsOf(top.held.name) };
+      if (c.length > 1) forms[k].alts = c.slice(1).map(function (x) { return x.held; });
     });
     var list = Object.keys(forms).sort(function (a, b) { return b.length - a.length; });
     // Names the reader may see that contain a held name ("Ocean Beach Lab"
@@ -947,6 +963,39 @@
       var oe = openEnt[lc];
       return oe ? String(oe.slug || oe.key.slice(oe.key.indexOf(':') + 1)).toLowerCase() : null;
     }).filter(Boolean));
+  }
+
+  // Two held things with one name (round twenty, item B): which one a
+  // sentence means. A person over a mission (one name for both): prose means the
+  // person far more often, and "a character you have not met" tells less
+  // than "a Chapter 3 mission". A place over a mission, for the same
+  // reason. A chapter over the trophy named for it, a mission over its
+  // trophy: the trophy is named for the thing, and prose means the thing.
+  // Kinds not listed (a kind declared in data) come after, by type, then
+  // by key: the order never depends on how many entries exist.
+  var TIE_ORDER = ['character', 'faction', 'location', 'region', 'chapter', 'mission', 'trophy',
+    'activity', 'collectible', 'weapon', 'vehicle', 'gear', 'item', 'media'];
+  function tieRank(t) { var i = TIE_ORDER.indexOf(t); return i < 0 ? TIE_ORDER.length : i; }
+  function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  function tieOrder(a, b) {
+    return tieRank(a.entity.type) - tieRank(b.entity.type) || cmp(a.entity.type, b.entity.type) ||
+      (a.alias ? 1 : 0) - (b.alias ? 1 : 0) || cmp(a.entity.key, b.entity.key);
+  }
+  // The sentence's own words first: "his mission X", "the optional job X".
+  // The kind word right before the name (after any modifiers) picks the
+  // held thing whose stand-in has that word for a head; that stand-in then
+  // takes the kind word in, where the other would leave "the mission a
+  // character you have not met". A kind word after the name ("X trophy")
+  // does not pick: the first one's stand-in reads well before it ("a later
+  // chapter trophy", "an unmet character's mission"). Otherwise TIE_ORDER.
+  function tieBreak(form, text, s) {
+    if (!form.alts) return form.held;
+    var all = [form.held].concat(form.alts), before = text.slice(0, s).replace(/['"‘“]$/, '');
+    for (var i = 0; i < all.length; i++) {
+      var heads = standInOf(all[i].entity).heads;
+      if (heads && new RegExp('(?:^|[^A-Za-z0-9])(?:' + heads + ')\\s+(?:' + MODIFIERS + '\\s+)*$', 'i').test(before)) return all[i];
+    }
+    return form.held;
   }
 
   function ensure() { if (redactor.stamp !== stamp) buildRedactor(); }
@@ -1014,7 +1063,8 @@
           if (s3 >= e || e3 <= e || !f3 || inGuard(s3, e3) || !accepts(text, m2, f3)) break;
           m = m2; form = f3; s = s3; e = e3;
         }
-        units.push({ s: s, e: e, form: form, entity: form.held.entity, si: standInOf(form.held.entity) });
+        var pick = tieBreak(form, text, s);
+        units.push({ s: s, e: e, form: form, entity: pick.entity, si: standInOf(pick.entity) });
         redactor.re.lastIndex = e;
       }
     }

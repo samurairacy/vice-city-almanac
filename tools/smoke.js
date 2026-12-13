@@ -579,6 +579,8 @@ function dataKindFixture() {
   const name = (e) => String(e.name || '');
   // The name as a word, not inside a longer word.
   const wordIn = (t, w) => new RegExp('(^|[^a-z0-9])' + w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])').test(String(t).toLowerCase());
+  // The name as the data writes it, capital and all: "sandy tracks" is not the person Sandy.
+  const nameIn = (t, w) => new RegExp('(^|[^A-Za-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])').test(String(t));
   const counts = {};
   store.entities().forEach((e) => { const k = name(e).toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
   const list = store.lookup('entity_type');
@@ -601,7 +603,7 @@ function dataKindFixture() {
       counts[name(e).toLowerCase()] === 1 && !vis.entity(e).open).sort((a, b) => (a.key < b.key ? -1 : 1));
     for (const e of ents) {
       if (trials >= 60) break;
-      const c = store.claims().filter((c) => c.text && wordIn(c.text, name(e)) && vis.claim(c).open).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+      const c = store.claims().filter((c) => c.text && nameIn(c.text, name(e)) && vis.claim(c).open).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
       if (c && shows(e, c)) { pick = { e, c }; break; }
     }
     if (pick || trials >= 60) break;
@@ -629,6 +631,57 @@ function dataKindFixture() {
     pick.e.type = was; list.byCode.delete(CODE); const i = list.indexOf(row); if (i >= 0) list.splice(i, 1); place();
   }
   notes.push('data-kind fixture: ' + checked + ' check(s) on one held grade-' + at[2] + ' entry named in an open note at Chapter ' + at[0] + ', ceiling ' + at[1] + ', under a kind declared only in data');
+}
+
+/* ---------- one name, two held things (round twenty, item B) ----------
+ *
+ * When two held entries of different kinds share a name (a mission and the
+ * trophy named for it, a person and their mission), the stand-in must not
+ * depend on entity order: ids change on every build, so one added entry
+ * anywhere would flip it. Built from data at run time: every such name is
+ * redacted with the entries in their order and reversed, and must print the
+ * same. And a kind word before the name ("the mission X") picks the entry
+ * of that kind, so the sentence does not read "the mission a character you
+ * have not met".
+ */
+function tieFixtures() {
+  const vis = VCA.vis;
+  const key = (n) => String(n).toLowerCase().replace(/[‘’]/g, "'").trim();
+  const bare = (n) => String(n).replace(/\s*[!?.…]+$/, '');
+  const HEAD = { mission: 'mission', trophy: 'trophy', character: 'character', chapter: 'chapter', location: 'place', faction: 'group', region: 'region' };
+  let ties = 0, checked = 0;
+  [['before', 0], ['ch1', 0], ['ch1', 1]].forEach(([st, c]) => {
+    const place = () => { profile.reset(); profile.placeAt(st === 'before' ? { stage: 'before' } : { chapter: 1 }); profile.set({ ceiling: c }); };
+    place();
+    const by = {};
+    store.entities().forEach((e) => {
+      if (e.isStub || vis.entity(e).open) return;
+      const n = e.name; if (!n || n.length < 4) return;
+      const forms = [key(n)];
+      if (bare(n) !== n && /\s/.test(bare(n))) forms.push(key(bare(n)));
+      forms.forEach((k) => { (by[k] = by[k] || []).push(e); });
+    });
+    const groups = Object.keys(by).filter((k) => new Set(by[k].map((e) => e.type)).size > 1);
+    if (!groups.length) return;
+    const text = (k) => by[k].find((e) => key(e.name) === k) ? by[k].find((e) => key(e.name) === k).name : bare(by[k][0].name);
+    const plain = groups.map((k) => 'Notes on ' + text(k) + ' are here.');
+    const pointed = [];
+    groups.forEach((k) => by[k].forEach((e) => { if (HEAD[e.type]) pointed.push([HEAD[e.type], 'It comes in the ' + HEAD[e.type] + ' ' + text(k) + ' there.']); }));
+    const first = plain.map((t) => vis.redact(t));
+    const orig = store.entities;
+    store.entities = function () { return orig.apply(store, arguments).slice().reverse(); };
+    try {
+      place();
+      plain.forEach((t, i) => { checked++; const got = vis.redact(t); if (got !== first[i]) fail('tie fixture (' + st + '/c' + c + '): a name two held entries share prints by entity order: ' + JSON.stringify(first[i]) + ' then, reversed, ' + JSON.stringify(got)); });
+    } finally { store.entities = orig; place(); }
+    pointed.forEach(([head, t]) => {
+      checked++;
+      const got = vis.redact(t);
+      if (new RegExp('\\b' + head + '\\s+(?:a|an|the|that)\\s', 'i').test(got) || /One sentence held back/.test(got)) fail('tie fixture (' + st + '/c' + c + '): the kind word before a shared name does not pick its entry: printed as ' + JSON.stringify(got));
+    });
+    ties += groups.length;
+  });
+  notes.push('tie fixture: ' + ties + ' shared name(s) held at three positions, ' + checked + ' sentence(s): order-independent, and a kind word before the name picks its entry');
 }
 
 /* ---------- note keys that print a later chapter (round nineteen, item 2) ----------
@@ -1118,6 +1171,7 @@ chapterGrammar();
 proseFixtures();
 grammarFixtures();
 dataKindFixture();
+tieFixtures();
 keyChapters();
 sourceTitles();
 
