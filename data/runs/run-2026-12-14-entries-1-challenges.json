@@ -1,0 +1,58 @@
+{
+ "run": {
+  "key": "run-2026-12-14-entries-1-challenges",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "completion"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "completion.challenge-stick-ups",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, challenges)."
+  },
+  {
+   "claim": "completion.challenge-stick-up-spree",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, challenges)."
+  },
+  {
+   "claim": "completion.challenge-strength-regime",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, challenges)."
+  },
+  {
+   "claim": "completion.challenge-cardio-regime",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run (entries 1, challenges)."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "One request. The fetch returned the first 40,000 of about 118,000 characters as text (Combat to Shopping row 2); the later rows came back only as the tool's summary and were checked against AllThingsHow."
+  },
+  {
+   "url": "https://allthings.how/gta-6-challenges-list/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "One request; all 80 rows."
+  }
+ ]
+}
