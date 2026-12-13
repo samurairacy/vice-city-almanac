@@ -1,0 +1,186 @@
+{
+ "run": {
+  "key": "run-2026-12-14-properties",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5 (medium), overseen by Fable 5.2",
+  "domains": [
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Garages and properties (coverage audit 2, item 4): slot counts and free-garage unlocks from the PowerPyx and KeenGamer garage lists; parking at each safehouse from games.gg and GameLeap; no hangar, dock or business for sale."
+ },
+ "checks": [
+  {
+   "claim": "vehicles-travel.shore-court-preorder",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "PowerPyx's and KeenGamer's garage lists (read 14 Dec) give it one slot; the note lacked the count."
+  },
+  {
+   "claim": "vehicles-travel.paradise-garage-unlock",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx's and KeenGamer's garage lists (read 14 Dec) give it one slot; the note lacked the count."
+  },
+  {
+   "claim": "vehicles-travel.gta-plus-garage-caledonia",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "PowerPyx's and KeenGamer's garage lists (read 14 Dec) give it one slot; the note lacked the count."
+  },
+  {
+   "claim": "vehicles-travel.del-rio-garage-code",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "confirmed",
+   "note": "PowerPyx's and KeenGamer's garage lists (read 14 Dec) give it one slot; the note lacked the count."
+  },
+  {
+   "claim": "vehicles-travel.mcclane-garage-where",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer and PowerPyx (read 14 Dec) agree on the place; neither gives a slot count."
+  },
+  {
+   "claim": "vehicles-travel.scuttlebutt-garage-reward",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer (read 14 Dec) still gives no slot count, and PowerPyx still does not list the garage."
+  },
+  {
+   "claim": "vehicles-travel.thompson-court-garage-capacity",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run (garages and properties)."
+  },
+  {
+   "claim": "vehicles-travel.ne-15th-street-garage-capacity",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run (garages and properties)."
+  },
+  {
+   "claim": "vehicles-travel.pegassi-residences-garage-capacity",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run (garages and properties)."
+  },
+  {
+   "claim": "world-activities.jasons-house-parking",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (garages and properties)."
+  },
+  {
+   "claim": "world-activities.starlet-motel-parking",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (garages and properties)."
+  },
+  {
+   "claim": "world-activities.bayside-apartment-parking",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (garages and properties)."
+  },
+  {
+   "claim": "world-activities.y-hotel-suite-parking",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (garages and properties)."
+  },
+  {
+   "claim": "world-activities.pegassi-towers-residence-parking",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (garages and properties)."
+  },
+  {
+   "claim": "vehicles-travel.no-hangar-or-dock-to-buy",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run (garages and properties)."
+  },
+  {
+   "claim": "world-activities.five-safehouses",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "games.gg and GameLeap (read 14 Dec): five homes, none for sale."
+  },
+  {
+   "claim": "economy.no-property-or-business-income",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "GameLeap (read 14 Dec): no house or business can be bought; games.gg agrees on homes."
+  },
+  {
+   "claim": "vehicles-travel.eight-purchasable-garages-prices",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer (read 14 Dec) gives the same eight prices and Gold prices; PowerPyx and GameLeap list the Gold prices."
+  },
+  {
+   "claim": "vehicles-travel.story-garages-free",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "KeenGamer, PowerPyx and GameLeap (read 14 Dec) list the four free story garages."
+  },
+  {
+   "claim": "vehicles-travel.bonus-garages-editions",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "reported",
+   "note": "KeenGamer and GameLeap (read 14 Dec) list the edition and GTA+ garages."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "one request; the first 39,939 of 62,159 characters came back as page text, which holds the whole garage list"
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "one request; the first 39,911 of 64,875 characters came back as page text, which holds the whole article body"
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/all-safehouse-locations-grand-theft-auto-6-by-chapter/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "one request; the page came back whole as text (22,422 characters)"
+  },
+  {
+   "url": "https://www.gameleap.com/articles/gta-6-safehouses-properties",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "one request; the page came back whole as text (9,195 characters)"
+  }
+ ]
+}

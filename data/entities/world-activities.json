@@ -2263,7 +2263,11 @@
     "attrs": {
       "region": "region:port-gellhorn",
       "kind": "safehouse",
-      "services": [],
+      "services": [
+        "sleep",
+        "save",
+        "wardrobe"
+      ],
       "missable": {
         "cutoff": "mission:checking-out",
         "recovery": "never",
@@ -2550,7 +2554,11 @@
     "attrs": {
       "region": "region:bayside",
       "kind": "safehouse",
-      "services": null,
+      "services": [
+        "sleep",
+        "save",
+        "wardrobe"
+      ],
       "missable": {
         "cutoff": "mission:the-cartel-heist",
         "recovery": "never",
@@ -7002,7 +7010,10 @@
       "services": [
         "sleep",
         "save",
-        "wardrobe"
+        "wardrobe",
+        "home gym",
+        "pool",
+        "helipad"
       ]
     },
     "sources": [
