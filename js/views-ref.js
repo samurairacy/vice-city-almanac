@@ -830,7 +830,7 @@
     return '<dl class="stack">' + terms.map(function (e) {
       var kind = e.type !== 'term' ? ' <span class="muted">' + esc(label('entity_type', e.type)) + '</span>' : '';
       return '<div><dt>' + ui().entityChip(e, { scope: scope }) + kind + '</dt><dd>' + esc(e.summary || 'Definition not written yet.') +
-        (e.aliases && e.aliases.length ? ' <span class="muted">Also: ' + esc(e.aliases.join(', ')) + '</span>' : '') + '</dd></div>';
+        (VCA.vis.aliases(e).length ? ' <span class="muted">Also: ' + esc(VCA.vis.aliases(e).join(', ')) + '</span>' : '') + '</dd></div>';
     }).join('') + '</dl>';
   }
 

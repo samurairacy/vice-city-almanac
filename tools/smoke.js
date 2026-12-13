@@ -577,15 +577,16 @@ function dataKindFixture() {
   const place = () => { profile.reset(); profile.placeAt({ chapter: at[0] }); profile.set({ ceiling: at[1] }); };
   const plainTypes = { weapon: 1, vehicle: 1, item: 1, gear: 1, location: 1, character: 1, faction: 1, activity: 1, collectible: 1 };
   const name = (e) => String(e.name || '');
-  // The name as a word, not inside a longer word.
-  const wordIn = (t, w) => new RegExp('(^|[^a-z0-9])' + w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])').test(String(t).toLowerCase());
-  // The name as the data writes it, capital and all: "sandy tracks" is not the person Sandy.
+  // The name as printed, as a word: case kept and not inside a longer word,
+  // so an ordinary word that spells a held name in lower case ("sandy
+  // tracks") is not taken for it, on the note or on the page.
   const nameIn = (t, w) => new RegExp('(^|[^A-Za-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])').test(String(t));
   const counts = {};
   store.entities().forEach((e) => { const k = name(e).toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
   const list = store.lookup('entity_type');
   const row = { code: CODE, label: 'Fixture kind', sort_order: 9999, note: null, subtype_table: null, plural: 'Gizmos', about: null, grp: null, standin: 'gizmo', redact: null };
-  const pageOf = (c) => expectText(expectPages(c.key, ['page']).page);
+  const caseText = (html) => huntDecode(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+  const pageOf = (c) => caseText(expectPages(c.key, ['page']).page);
   // A candidate counts only if its name shows on the note when its kind is
   // declared with redact 0: the note prints it once the kind is plain (not
   // held whole, not inside another word). That trial does not need item A.
@@ -593,7 +594,7 @@ function dataKindFixture() {
   const shows = (e, c) => {
     const t0 = e.type;
     trials++;
-    try { row.redact = 0; list.push(row); list.byCode.set(CODE, row); e.type = CODE; place(); return wordIn(pageOf(c), name(e)); }
+    try { row.redact = 0; list.push(row); list.byCode.set(CODE, row); e.type = CODE; place(); return nameIn(pageOf(c), name(e)); }
     finally { e.type = t0; list.byCode.delete(CODE); const i = list.indexOf(row); if (i >= 0) list.splice(i, 1); row.redact = null; place(); }
   };
   let pick = null;
@@ -610,23 +611,23 @@ function dataKindFixture() {
   }
   if (!pick) { fail('data-kind fixture: no held entry is named, and printable, in an open note at ' + POS.length + ' positions (Chapter 3 or 1, ceiling 0 or 1; ' + trials + ' tried)'); return; }
   at = POS.find((x) => x === at); place();
-  const was = pick.e.type, n = name(pick.e).toLowerCase();
-  const seen = () => { const p = expectPages(pick.c.key, ['card', 'page']); return [expectText(p.card), expectText(p.page)]; };
+  const was = pick.e.type, n = name(pick.e);
+  const seen = () => { const p = expectPages(pick.c.key, ['card', 'page']); return [caseText(p.card), caseText(p.page)]; };
   let checked = 0;
   try {
     list.push(row); list.byCode.set(CODE, row); pick.e.type = CODE; place();
     seen().forEach((t, i) => {
       checked++;
       const where = i ? 'page' : 'card';
-      if (wordIn(t, n)) fail('data-kind fixture: a held entry of a kind declared only in data prints its name on the note ' + where + ' (' + pick.c.key + ')');
-      else if (t.indexOf('gizmo') < 0) fail('data-kind fixture: the row\'s stand-in is not used on the note ' + where + ' (' + pick.c.key + ')');
+      if (nameIn(t, n)) fail('data-kind fixture: a held entry of a kind declared only in data prints its name on the note ' + where + ' (' + pick.c.key + ')');
+      else if (!/gizmo/i.test(t)) fail('data-kind fixture: the row\'s stand-in is not used on the note ' + where + ' (' + pick.c.key + ')');
     });
     row.redact = 0; place();
     checked++;
-    if (!wordIn(seen()[1], n)) fail('data-kind fixture: a row with redact 0 does not show the name (' + pick.c.key + ')');
+    if (!nameIn(seen()[1], n)) fail('data-kind fixture: a row with redact 0 does not show the name (' + pick.c.key + ')');
     row.redact = null; list.byCode.delete(CODE); place();
     checked++;
-    if (wordIn(seen()[1], n)) fail('data-kind fixture: a kind with no row at all prints a held name (' + pick.c.key + ')');
+    if (nameIn(seen()[1], n)) fail('data-kind fixture: a kind with no row at all prints a held name (' + pick.c.key + ')');
   } finally {
     pick.e.type = was; list.byCode.delete(CODE); const i = list.indexOf(row); if (i >= 0) list.splice(i, 1); place();
   }
@@ -682,6 +683,441 @@ function tieFixtures() {
     ties += groups.length;
   });
   notes.push('tie fixture: ' + ties + ' shared name(s) held at three positions, ' + checked + ' sentence(s): order-independent, and a kind word before the name picks its entry');
+}
+
+/* ---------- a one-word name: the person, or another name or a word (round twenty, item C) ----------
+ *
+ * Built from data at run time: the first held one-word person (by key) at
+ * not started, ceiling 0, is written into sentences where the name is part
+ * of another name, a title after a kind word, a title used with "the",
+ * or a lower-case word; each must print it. The same name
+ * as the person (after a role word, in a list, with "'s", bare, in a title-
+ * case heading, after a title such as "Uncle", on a numbered card, after a
+ * first name) must not print. Then a real
+ * open note's key is made, in memory, to spell the name: a note that means
+ * the word stays open; one that links the person, or writes the name with
+ * a capital, is held.
+ */
+function oneWordFixture() {
+  const vis = VCA.vis;
+  profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 });
+  const held = vis.heldNames().filter((h) => h.type === 'character' && /^[A-Z][a-z]{3,}$/.test(h.name) && !h.alias).sort((a, b) => (a.key < b.key ? -1 : 1));
+  const p = held[0];
+  if (!p) { fail('one-word fixture: no held one-word person at not started, ceiling 0'); return; }
+  const X = p.name, x = X.toLowerCase();
+  let checked = 0;
+  // An ordinary word the data writes in lower case, capitalised, before the
+  // name: "Defend X" is the person. Not a word of any entry's name.
+  const nameWords = new Set();
+  store.entities().forEach((e) => [e.name].concat(e.aliases || []).join(' ').toLowerCase().split(/[^a-z0-9]+/).forEach((w) => nameWords.add(w)));
+  const lw = (store.claims().map((n) => n.text).join(' ').match(/\b[a-z]{6,}\b/g) || []).find((w) => !nameWords.has(w)) || 'curious';
+  const adj = lw.charAt(0).toUpperCase() + lw.slice(1);
+  const has = (t) => new RegExp('(^|[^A-Za-z])' + X + '(?![A-Za-z])').test(t);
+  const kept = [
+    ['part of a longer name after it', 'Vice Beach: ' + X + ' Harrow (Pink), desk in a shop.'],
+    ['a title after a kind word', 'The review compares it with the sitcom ' + X + ' and others.'],
+    ['a title used with "the"', 'Magazine, Two Pricks in the ' + X + ': in a home up the road.']
+  ];
+  const heldUses = [
+    ['after a role word', 'Backstage you meet his manager ' + X + ' and the crew.'],
+    ['in a list', 'Mario and ' + X + ' are at the club tonight.'],
+    ['with "\'s"', 'Park beside ' + X + '\'s car on the way.'],
+    ['bare', 'Then ' + X + ' arrives.'],
+    ['in a title-case heading', 'Where to Find ' + X + ' Mission Walkthrough'],
+    ['after a title', 'Uncle ' + X + ' waits at the dock.'],
+    ['as a numbered card', 'Salton: No. 29 ' + X + ' (Silver), lawn chair on a roof.'],
+    ['after a first name', 'The villain is Zev ' + X + ', who frames the pair.'],
+    ['after a capitalised ordinary word (a step named for them)', 'Fight on the ground in the ' + adj + ' ' + X + ' step.']
+  ];
+  kept.forEach(([why, t]) => { checked++; const got = vis.redact(t); if (!has(got)) fail('one-word fixture: a name ' + why + ' is taken for a held person: printed as ' + JSON.stringify(got.split(X).join('<name>'))); });
+  // The hunt's text keeps a literal "<" or ">" apart from the tags.
+  checked++; if ((huntText('<p>5 &lt; 9 &gt; 2</p>').match(/[<>]/g) || []).length !== 4) fail('one-word fixture: the leak hunt reads a literal "<" or ">" in the text as a tag');
+  // The leak hunt reads a kept name as the redactor did, on a page where a
+  // title-case heading sits beside it.
+  kept.forEach(([why, t]) => {
+    checked++;
+    const page = '<h2>Where To Find Every Hidden Treasure Location</h2><p>' + vis.redact(t) + '</p><p>Final Words: Other Places Nearby</p>';
+    const at = page.search(new RegExp('(^|[^A-Za-z])' + X + '(?![A-Za-z])')) + (page.search(new RegExp('(^|[^A-Za-z])' + X + '(?![A-Za-z])')) > 0 ? 1 : 0);
+    if (at > 0 && !otherNameAt(page, at, at + X.length, p.key)) fail('one-word fixture: the leak hunt reads a name ' + why + ' as the held person on a page, though the redactor kept it');
+  });
+  heldUses.forEach(([why, t]) => { checked++; const got = vis.redact(t); if (has(got)) fail('one-word fixture: the held person ' + why + ' prints'); });
+  // The name in lower case is an ordinary word ("its sandy tracks"), never
+  // the person: kept, here and in every open note that writes such a word.
+  // A surname after it, possessive too, is another person: "<name> Halvorsen's demo".
+  const sur = 'A report quotes ' + X + ' Halvorsen\'s demo for a magazine.';
+  checked++; if (vis.redact(sur) !== sur) fail('one-word fixture: the held name before a surname with \'s is taken for the person');
+  const lower = 'Follow its ' + x + ' tracks to the creek.';
+  checked++; if (vis.redact(lower) !== lower) fail('one-word fixture: the held name in lower case is taken for the person: ' + JSON.stringify(vis.redact(lower).split(x).join('<word>')));
+  const lowerOf = (t, w) => (String(t).match(new RegExp('(^|[^A-Za-z0-9])' + w + '(?![A-Za-z0-9])', 'g')) || []).length;
+  vis.heldNames().filter((h) => (h.type === 'character' || h.type === 'faction') && /^[A-Z][a-z]{3,}$/.test(h.name) && !h.alias).forEach((h) => {
+    const w = h.name.toLowerCase();
+    store.claims().filter((n) => n.text && lowerOf(n.text, w) && vis.claim(n).open).forEach((n) => {
+      checked++;
+      if (lowerOf(vis.redact(n.text), w) < lowerOf(n.text, w)) fail('one-word fixture: an open note\'s ordinary word that spells a held name in lower case is redacted (' + n.key + ')');
+    });
+  });
+  // Keys: a real grade-0 open note, its key and words changed in memory.
+  const c = store.claims().filter((n) => !n.action && !n.dispute && (n.spoiler || 0) === 0 && vis.claim(n).open && (n.entities || []).indexOf(p.key) < 0 &&
+    !new RegExp(x, 'i').test([n.text, n.detail].concat(n.asks || []).join(' '))).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+  if (!c) { fail('one-word fixture: no open grade-0 note to test keys with'); return; }
+  const was = { key: c.key, asks: c.asks, entities: c.entities, text: c.text };
+  const dom = c.key.slice(0, c.key.indexOf('.') + 1);
+  const run = (why, change, open) => {
+    Object.assign(c, change); profile.set({ ceiling: 0 });
+    checked++;
+    if (vis.claim(c).open !== open) fail('one-word fixture: a note whose key spells the name and ' + why + ' is ' + (open ? 'held' : 'shown'));
+    Object.assign(c, was); profile.set({ ceiling: 0 });
+  };
+  try {
+    run('means the word', { key: dom + x + '-almost-any-store', asks: (was.asks || []).concat(['can you ' + x + ' any store']) }, true);
+    run('links the person', { key: dom + x + '-almost-any-store', asks: (was.asks || []).concat(['can you ' + x + ' any store']), entities: (was.entities || []).concat([p.key]) }, false);
+    run('writes the name with a capital', { key: dom + x + '-almost-any-store', asks: (was.asks || []).concat(['can you ' + x + ' any store']), text: was.text + ' ' + X + ' is there.' }, false);
+    run('never uses the word', { key: dom + x + '-almost-any-store' }, false);
+  } finally { Object.assign(c, was); profile.set({ ceiling: 0 }); }
+  notes.push('one-word fixture: ' + checked + ' check(s) on one held one-word person: longer names, titles and words kept; the person held; keys read as the note means them');
+}
+
+/* ---------- phrases that are not the person (D-069) ----------
+ *
+ * data/vocab.json "not_this_person" lists phrases that hold a person's or a
+ * group's one-word name and mean something else; the redactor keeps them
+ * like open names. So the list cannot rot, every phrase must still occur in
+ * the data and still hold a one-word name of its entry that is held at not
+ * started, ceiling 0. A planted row shows the redactor keeps a phrase it
+ * would hold, and stops when the row goes.
+ */
+function phraseFaults(r, keyOf, heldOne, hay, heldAll) {
+  const key = keyOf.get(r.entity_id), names = heldOne.get(key) || [];
+  const word = (n) => new RegExp('(^|[^A-Za-z0-9])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])', 'i');
+  if (hay.indexOf(r.phrase) < 0) return 'no longer occurs in the data';
+  if (!names.some((n) => word(n).test(r.phrase))) {
+    return 'holds no one-word name of ' + key + ' that is held at not started, ceiling 0';
+  }
+  // A row speaks for its own entry: another held name in it stays held.
+  const other = (heldAll || []).find((h) => h.key !== key && word(h.name).test(r.phrase));
+  if (other) return 'also holds the held name of ' + other.key + '; the redactor does not keep it';
+  return null;
+}
+let PHRASES = 0;
+function notPersonPhrases() {
+  const vis = VCA.vis, place = () => { profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 }); };
+  const rows = store.rows('not_person_phrase');
+  PHRASES = rows.length;
+  const keyOf = new Map(store.rows('entity').map((r) => [r.entity_id, r.key]));
+  const idOf = new Map(store.rows('entity').map((r) => [r.key, r.entity_id]));
+  place();
+  const heldOne = new Map();
+  vis.heldNames().forEach((h) => { if (!/\s/.test(h.name)) { if (!heldOne.has(h.key)) heldOne.set(h.key, []); heldOne.get(h.key).push(h.name); } });
+  const parts = [];
+  store.tableNames().forEach((t) => { if (t !== 'not_person_phrase') store.rows(t).forEach((r) => { for (const k in r) if (typeof r[k] === 'string') parts.push(r[k]); }); });
+  const hay = parts.join('\n');
+  const heldAll = vis.heldNames();
+  rows.forEach((r) => { const f = phraseFaults(r, keyOf, heldOne, hay, heldAll); if (f) fail('not-this-person phrases: "' + r.phrase + '" ' + f + ' (data/vocab.json not_this_person)'); });
+  // The planted row.
+  const p = vis.heldNames().filter((h) => h.type === 'character' && /^[A-Z][a-z]{3,}$/.test(h.name) && !h.alias).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+  if (!p) { fail('not-this-person phrases: no held one-word person at not started, ceiling 0, to plant a row with'); return; }
+  const X = p.name, text = 'The villain is Zev ' + X + ', who frames the pair.';
+  const has = (t) => new RegExp('(^|[^A-Za-z])' + X + '(?![A-Za-z])').test(t);
+  const row = { phrase: 'Zev ' + X, entity_id: idOf.get(p.key), source_id: null, why: 'fixture' };
+  let checked = 0;
+  checked++; if (has(vis.redact(text))) fail('not-this-person phrases: the fixture\'s sentence prints the held person before any row is planted');
+  try {
+    rows.push(row); place();
+    checked++; if (!has(vis.redact(text))) fail('not-this-person phrases: a planted phrase is not kept by the redactor');
+    checked++; if (vis.protectedNames().map((s) => s.toLowerCase()).indexOf(row.phrase.toLowerCase()) < 0) fail('not-this-person phrases: a planted phrase is not among the protected names the leak hunt reads');
+    checked++; if (phraseFaults(row, keyOf, heldOne, hay, heldAll) !== 'no longer occurs in the data') fail('not-this-person phrases: a phrase missing from the data is not reported');
+    checked++; if (!/holds no one-word name/.test(phraseFaults({ phrase: 'Zev Zev', entity_id: row.entity_id }, keyOf, heldOne, hay + '\nZev Zev') || '')) fail('not-this-person phrases: a phrase without its held name is not reported');
+  } finally { const i = rows.indexOf(row); if (i >= 0) rows.splice(i, 1); place(); }
+  checked++; if (has(vis.redact(text))) fail('not-this-person phrases: the person still prints after the planted row is gone');
+  // A row for one person whose phrase also holds a second held person: the
+  // second stays held, the phrase is not protected, and the row is reported.
+  const q = vis.heldNames().filter((h) => h.key !== p.key && h.type === 'character' && /^[A-Z][a-z]{3,}$/.test(h.name) && !h.alias).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+  if (q) {
+    const Y = q.name, both = 'The card reads ' + X + ' ' + Y + ' on its front.';
+    const hasY = (t) => new RegExp('(^|[^A-Za-z])' + Y + '(?![A-Za-z])').test(t);
+    const two = { phrase: X + ' ' + Y, entity_id: idOf.get(p.key), source_id: null, why: 'fixture' };
+    try {
+      rows.push(two); place();
+      checked++; if (hasY(vis.redact(both))) fail('not-this-person phrases: a row for one person prints a second held name its phrase holds');
+      checked++; if (vis.protectedNames().map((s) => s.toLowerCase()).indexOf(two.phrase.toLowerCase()) >= 0) fail('not-this-person phrases: a phrase that holds a second held name is protected');
+      checked++; if (!/also holds the held name/.test(phraseFaults(two, keyOf, heldOne, hay + '\n' + two.phrase, heldAll) || '')) fail('not-this-person phrases: a phrase that holds a second held name is not reported');
+    } finally { const i = rows.indexOf(two); if (i >= 0) rows.splice(i, 1); place(); }
+  }
+  notes.push('not-this-person phrases: ' + rows.length + ' in the list, each checked against the data; ' + checked + ' check(s) on a planted row');
+}
+
+/* ---------- an action timed by a held mission (grades 22) ----------
+ *
+ * A held note may still offer its action. An action timed by a mission the
+ * reader may not see ("Before you start a later mission, ...") tells them
+ * nothing they can act on, so it is not offered; one timed by an open
+ * mission, or by nothing, still is. Notes made here, never added.
+ */
+function actionMissionFixture() {
+  const vis = VCA.vis;
+  let n = 0, pick = null;
+  const main = (e) => e.type === 'mission' && (!e.sub.kind || e.sub.kind === 'main') && store.storyOrder(e) !== null && (e.spoiler || 0) <= 1 && String(e.name || '').length >= 5;
+  const place = (ch) => { profile.reset(); profile.placeAt({ chapter: ch }); profile.set({ ceiling: 1 }); };
+  for (const ch of [1, 2, 3]) {
+    place(ch);
+    const held = store.entities().filter((e) => main(e) && e.chapter === ch + 1 && !vis.entity(e).open).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+    const open = store.entities().filter((e) => main(e) && e.chapter === ch && vis.entity(e).open).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+    if (held && open) { pick = { ch, held, open }; break; }
+  }
+  if (!pick) { fail('action-mission fixture: no held and open story mission pair at Chapter 1, 2 or 3, ceiling 1'); return; }
+  const { ch, held, open } = pick;
+  const note = (action, m) => ({ key: 'fixture.action-mission-' + (++n), text: 'Everything left in the room is lost when the story moves on.', detail: null,
+    action: action, actionSpoiler: 1, spoiler: 2, chapterFrom: ch + 1, status: 'confirmed', entities: m ? [m.key] : [] });
+  place(ch);
+  const v = vis.claim(note('Before you start ' + held.name + ', sell everything in the room.', held));
+  if (v.open) fail('action-mission fixture: the grade-2 note is open at Chapter ' + ch + ', ceiling 1');
+  else if (v.action) fail('action-mission fixture: an action timed by a held mission is offered (Chapter ' + ch + ', ceiling 1)');
+  if (!vis.claim(note('Before the chapter ends, sell everything in the room.')).action) fail('action-mission fixture: an action naming no mission is not offered');
+  if (!vis.claim(note('Before you start ' + open.name + ', sell everything in the room.', open)).action) fail('action-mission fixture: an action timed by an open mission is not offered');
+  notes.push('action-mission fixture: ' + n + ' check(s) at Chapter ' + ch + ', ceiling 1, on actions timed by a held mission, an open one and none');
+}
+
+/* ---------- notes on the endings wait for the end (grades 22) ----------
+ *
+ * A grade-3 note that links the endings entry and a story mission is not
+ * released when that mission is behind the reader: only its own
+ * spoils_until or finishing releases it. The same note without the link is
+ * released by its mission. Notes made here, never added to the store.
+ */
+function endingsFixture() {
+  const vis = VCA.vis;
+  if (!store.entity('system:endings')) { fail('endings fixture: there is no system:endings entry'); return; }
+  const ms = store.missions().filter((m) => (!m.sub.kind || m.sub.kind === 'main') && store.storyOrder(m) !== null);
+  const m = ms[ms.length - 2];
+  if (!m) { fail('endings fixture: fewer than two story missions'); return; }
+  let n = 0;
+  const note = (links, extra) => Object.assign({ key: 'fixture.endings-' + (++n), text: 'Which way the story ends turns on a choice made late on.', detail: null,
+    action: null, actionSpoiler: 0, spoiler: 3, chapterFrom: m.chapter, status: 'confirmed', entities: links }, extra || {});
+  const place = (ceiling) => { profile.reset(); profile.placeAt({ mission: m.key }); profile.set({ ceiling: ceiling, horizon: 'all' }); };
+  try {
+    for (const ceiling of [2, 1]) {
+      place(ceiling);
+      if (vis.claim(note([m.key, 'system:endings'])).open) fail('endings fixture: a grade-3 note on the endings is released by its mission (after ' + m.key + ', ceiling ' + ceiling + ')');
+    }
+    place(2);
+    if (!vis.claim(note([m.key])).open) fail('endings fixture: the same note without the endings link is not released by its mission');
+    if (!vis.claim(note([m.key, 'system:endings'], { spoilsUntilMission: m.key })).open) fail('endings fixture: a note on the endings with its own spoils_until is not released');
+    profile.reset(); profile.placeAt({ stage: 'finished' });
+    if (!vis.claim(note([m.key, 'system:endings'])).open) fail('endings fixture: a note on the endings is held after the end');
+  } finally { profile.reset(); }
+  notes.push('endings fixture: ' + n + ' check(s) after ' + m.key + ', the second-to-last story mission');
+}
+
+/* ---------- a veil undone by an alias (prebatch 7, S7) ----------
+ *
+ * An open place may carry an alias that holds a held group's or person's
+ * name ("<group> Compound"). The page must not print that name: not in the
+ * entry's "Also called" line, not in prose that uses the alias. The alias
+ * is planted here on an open place for the run, so the fixture does not
+ * wait on data; it is taken out again at the end.
+ */
+function aliasVeilFixture() {
+  const vis = VCA.vis;
+  const entityRoute = routes.find((r) => r.pattern === '/e/:type/:slug');
+  const word = (t, w) => new RegExp('(^|[^a-z0-9])' + w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])').test(String(t).toLowerCase());
+  const counts = {};
+  store.entities().forEach((e) => { const k = String(e.name || '').toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
+  let pick = null, n = 0;
+  const place = (ch, c) => { profile.reset(); profile.placeAt({ chapter: ch }); profile.set({ ceiling: c }); };
+  for (const [ch, c] of [[2, 0], [1, 0], [3, 0]]) {
+    place(ch, c);
+    const h = store.entities().filter((e) => (e.type === 'faction' || e.type === 'character') && !e.isStub && /^[A-Z][A-Za-z0-9]{1,}$/.test(String(e.name || '')) &&
+      counts[String(e.name).toLowerCase()] === 1 && !vis.entity(e).open && !vis.redact('They met ' + e.name + ' there.').includes(e.name)).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+    const l = h && store.entities().filter((e) => e.type === 'location' && !e.isStub && vis.entity(e).open && String(e.name || '').length >= 5 &&
+      !word(e.name, h.name) && vis.redact(e.name) === e.name).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+    if (h && l) { pick = { ch, c, h, l }; break; }
+  }
+  if (!pick) { fail('alias fixture: no held one-word group or person beside an open place at Chapter 2, 1 or 3, ceiling 0'); return; }
+  const { ch, c, h, l } = pick, alias = h.name + ' Compound', was = l.aliases;
+  const printable = () => (vis.aliases ? vis.aliases(l) : l.aliases || []);
+  const page = () => { const out = entityRoute.handler({ type: l.type, slug: l.slug }, {}); return expectText(typeof out === 'string' ? out : out.html); };
+  try {
+    l.aliases = (was || []).concat([alias]); place(ch, c);
+    n++; if (printable().indexOf(alias) >= 0) fail('alias fixture: an alias that holds a held name is among the names that may print (' + l.key + ')');
+    const said = vis.redact('Most indexes list it as ' + alias + '.');
+    n++; if (word(said, h.name)) fail('alias fixture: prose that uses the alias prints the held name: "' + said + '"');
+    else if (!said.includes(l.name)) fail('alias fixture: prose that uses the alias does not read as the place\'s own name: "' + said + '"');
+    n++; if (vis.redact(said) !== said) fail('alias fixture: the rewritten text changes again on a second pass');
+    if (entityRoute) { n++; if (word(page(), h.name)) fail('alias fixture: the place\'s page prints the held name (' + l.key + ')'); }
+    profile.set({ ceiling: 3, horizon: 'all' });
+    n++; if (vis.entity(h).open && printable().indexOf(alias) < 0) fail('alias fixture: the alias is left out once the name it holds is open');
+  } finally { l.aliases = was; place(ch, c); }
+  notes.push('alias fixture: ' + n + ' check(s) on an alias planted on an open place, holding a held ' + h.type + '\'s name, at Chapter ' + ch + ', ceiling ' + c);
+}
+
+/* ---------- story trophies pass with what they require (grades 21) ----------
+ *
+ * A story trophy is graded for its name (a chapter's title, a mission's
+ * event). Once every story mission or chapter it requires is behind the
+ * reader, it is passed: open at ceiling 0. Before that it is held, and so is
+ * one that also requires something outside the story order, or is graded 3.
+ * Built from data at run time.
+ */
+function storyTrophyFixture() {
+  const vis = VCA.vis;
+  const story = (t) => t && (t.type === 'chapter' || store.storyOrder(t) !== null);
+  const reqs = (e) => (e.out || []).filter((r) => r.relation === 'requires').map((r) => store.entity(r.to));
+  const list = store.entities().filter((e) => e.type === 'trophy' && (e.spoiler || 0) > 0 && (e.spoiler || 0) <= 2 && reqs(e).length && reqs(e).every(story))
+    .sort((a, b) => (a.key < b.key ? -1 : 1));
+  if (!list.length) { fail('story-trophy fixture: no trophy graded 1 or 2 requires only story missions or chapters'); return; }
+  // Just past the last thing it requires, and at the start of that thing's chapter.
+  const order = (t) => (t.type === 'chapter' ? 1000 * (t.sub.number || t.chapter) + 999 : 1000 * (t.chapter || 1) + store.storyOrder(t) / 1000);
+  const past = (e) => { const t = reqs(e).sort((a, b) => order(a) - order(b)).pop(); profile.reset();
+    if (t.type === 'chapter') profile.placeAt({ chapter: (t.sub.number || t.chapter) + 1 }); else profile.placeAt({ mission: t.key }); profile.set({ ceiling: 0 }); return t; };
+  const before = (t) => { profile.reset(); profile.placeAt({ chapter: t.type === 'chapter' ? (t.sub.number || t.chapter) : (t.chapter || 1) }); profile.set({ ceiling: 0 }); };
+  let n = 0;
+  for (const e of list) {
+    const t = past(e);
+    if (t.type === 'chapter' && (t.sub.number || t.chapter) >= 5) continue;
+    n++;
+    if (!vis.entity(e).open) fail('story-trophy fixture: ' + e.key + ' is held at ceiling 0 after what it requires (' + t.key + ')');
+    if (profile.get().stage === 'finished') continue;
+    before(t);
+    if (vis.entityLimitGrade(e) === 0) continue; // a grade 1 in the reader's own chapter is open anyway (D-043)
+    n++;
+    if (vis.entity(e).open) fail('story-trophy fixture: ' + e.key + ' is open at ceiling 0 before what it requires (' + t.key + ')');
+  }
+  const e = list[0], was = e.spoiler, out = e.out, other = store.entities().find((x) => x.type === 'location');
+  try {
+    e.spoiler = 3; past(e); n++;
+    if (vis.entity(e).open) fail('story-trophy fixture: a trophy graded 3 is open before the end (' + e.key + ')');
+    e.spoiler = was;
+    if (other) { e.out = out.concat([{ relation: 'requires', to: other.key }]); past(e); n++;
+      if (vis.entity(e).open) fail('story-trophy fixture: a trophy that also requires a place is passed (' + e.key + ')'); }
+  } finally { e.spoiler = was; e.out = out; profile.reset(); }
+  notes.push('story-trophy fixture: ' + n + ' check(s) on ' + list.length + ' story troph' + (list.length === 1 ? 'y' : 'ies') + ' at ceiling 0, before and after what each requires');
+}
+
+/* ---------- a link to the next chapter, by number only (grades 21) ----------
+ *
+ * A later chapter is held at limit 1 for its title. A grade-1 note that
+ * links it and prints only "Chapter N" must not be held for the link; one
+ * that prints the title shows it stood in. Still held at limit 0 and past
+ * the horizon. Built from data at run time: notes made here, never added.
+ */
+function chapterLinkFixture() {
+  const vis = VCA.vis;
+  let n = 0, pick = null;
+  const place = (ch, ceiling, horizon) => { profile.reset(); profile.placeAt({ chapter: ch }); profile.set({ ceiling: ceiling, horizon: horizon || 'next' }); };
+  for (const ch of [1, 2, 3]) {
+    place(ch, 1);
+    const c = store.entities().find((e) => e.type === 'chapter' && (e.sub.number || e.chapter) === ch + 1 && (e.spoiler || 0) <= 1 && !vis.entity(e).open);
+    const title = c && String(c.name || '').replace(/^Chapter\s*\d+\s*:\s*/i, '');
+    if (c && title.length >= 5 && !/^chapter\s*\d+$/i.test(title)) { pick = { ch, c, title }; break; }
+  }
+  if (!pick) { fail('chapter-link fixture: no next chapter with a title is held at Chapter 1, 2 or 3, ceiling 1'); return; }
+  const { ch, c, title } = pick;
+  const note = (text, extra) => Object.assign({ key: 'fixture.chapter-link-' + (++n), text: text, detail: null, action: null, actionSpoiler: 0,
+    spoiler: 1, chapterFrom: ch + 1, status: 'confirmed', entities: [c.key] }, extra || {});
+  const plain = 'In Chapter ' + (ch + 1) + ' the reward can be collected twice.';
+  try {
+    place(ch, 1);
+    if (!vis.claim(note(plain)).open) fail('chapter-link fixture: a grade-1 note that prints only "Chapter ' + (ch + 1) + '" is held at Chapter ' + ch + ', ceiling 1 for linking it');
+    const named = note('The chapter called ' + title + ' has a reward that can be collected twice.');
+    if (vis.claim(named).open && vis.redact(named.text).indexOf(title) >= 0) fail('chapter-link fixture: an open note prints the held chapter title');
+    place(ch, 0);
+    if (vis.claim(note(plain)).open) fail('chapter-link fixture: a grade-1 note is open at ceiling 0');
+    place(ch, 1, 'chapter');
+    if (vis.claim(note(plain, { chapterFrom: ch })).open) fail('chapter-link fixture: a link to a chapter past the reader\'s horizon does not hold the note');
+  } finally { place(ch, 1); }
+  notes.push('chapter-link fixture: ' + n + ' check(s) on Chapter ' + (ch + 1) + ', held for its title at Chapter ' + ch + ', ceiling 1');
+}
+
+/* ---------- a link to a story mission ahead, named nowhere (sets 6 and 7) ----------
+ *
+ * A main story mission from the next chapter is held at limit 1 for its name
+ * alone (graded 2 while ahead). A grade-1 note that links it but prints no
+ * name must not be held for the link: its own grade decides. It still is
+ * when the mission's own grade is 2, past the horizon, or at limit 0. Built
+ * from data at run time: notes made here, never added to the store.
+ */
+function nameAheadFixture() {
+  const vis = VCA.vis;
+  let n = 0, pick = null;
+  const place = (ch, ceiling, horizon) => { profile.reset(); profile.placeAt({ chapter: ch }); profile.set({ ceiling: ceiling, horizon: horizon || 'next' }); };
+  for (const ch of [2, 1, 3]) {
+    place(ch, 1);
+    const m = store.entities().filter((e) => e.type === 'mission' && (!e.sub.kind || e.sub.kind === 'main') && store.storyOrder(e) !== null &&
+      e.chapter === ch + 1 && (e.spoiler || 0) <= 1 && String(e.name || '').length >= 5 && !vis.entity(e).open).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+    if (m) { pick = { ch, m }; break; }
+  }
+  if (!pick) { fail('name-ahead fixture: no main story mission graded 1 or less is held for its name at Chapter 1, 2 or 3, ceiling 1'); return; }
+  const { ch, m } = pick;
+  const note = (text, extra) => Object.assign({ key: 'fixture.name-ahead-' + (++n), text: text, detail: null, action: null, actionSpoiler: 0,
+    spoiler: 1, chapterFrom: ch + 1, status: 'confirmed', entities: [m.key] }, extra || {});
+  const was = m.spoiler;
+  try {
+    place(ch, 1);
+    if (!vis.claim(note('A reward from the next chapter can be collected more than once.')).open)
+      fail('name-ahead fixture: a grade-1 note from Chapter ' + (ch + 1) + ' that only links a held mission of that chapter is held at Chapter ' + ch + ', ceiling 1');
+    const named = note('The reward comes from ' + m.name + ' and can be collected more than once.');
+    const shown = vis.redact(named.text);
+    if (!vis.claim(named).open) fail('name-ahead fixture: the note that names the held mission is held, though the redactor stands in for the name');
+    else if (shown.indexOf(m.name) >= 0) fail('name-ahead fixture: the note prints the held mission\'s name');
+    place(ch, 0);
+    if (vis.claim(note('A reward from the next chapter can be collected more than once.')).open) fail('name-ahead fixture: a grade-1 note is open at ceiling 0');
+    place(ch, 1, 'chapter');
+    if (vis.claim(note('A reward from the next chapter can be collected more than once.', { chapterFrom: ch })).open)
+      fail('name-ahead fixture: a link to a mission past the reader\'s horizon does not hold the note');
+    m.spoiler = 2; place(ch, 1);
+    if (vis.claim(note('A reward from the next chapter can be collected more than once.')).open) fail('name-ahead fixture: a link to a mission graded 2 does not hold the note');
+  } finally { m.spoiler = was; place(ch, 1); }
+  notes.push('name-ahead fixture: ' + n + ' check(s) on a held Chapter ' + (ch + 1) + ' story mission at Chapter ' + ch + ', ceiling 1');
+}
+
+/* ---------- reviewed bylines (D-069) ----------
+ *
+ * A source's Author field prints a held one-word name only for a source a
+ * byline row of tools/other-name-uses.json names, and only when the field is
+ * exactly that name. Each row's sources must still exist with that author;
+ * at a position where the name is held its card prints it, and prints it no
+ * more once the row is taken out, or once the field says anything else.
+ */
+function bylineFixture() {
+  const vis = VCA.vis, rows = store.rows('author_byline');
+  // The first of a few positions where a row's name is held and its card open.
+  const POS = [[{ stage: 'before' }, 0], [{ chapter: 1 }, 0], [{ chapter: 1 }, 1]];
+  let at = POS[0];
+  const place = () => { profile.reset(); profile.placeAt(at[0]); profile.set({ ceiling: at[1] }); };
+  const byKey = new Map(store.sources().map((s) => [s.key, s]));
+  let checked = 0;
+  OTHER_USES.filter((u) => u.field === 'source.author').forEach((u) => (u.sources || []).forEach((k) => {
+    checked++;
+    const s = byKey.get(k);
+    if (!s) fail('bylines: ' + k + ' (tools/other-name-uses.json) is not a source');
+    else if (String(s.author || '').trim() !== u.phrase) fail('bylines: ' + k + '\'s author is no longer the reviewed byline (tools/other-name-uses.json)');
+  }));
+  if (!rows.length) { notes.push('bylines: none reviewed'); return; }
+  const keyOf = new Map(store.rows('source').map((r) => [r.source_id, r.key]));
+  let r = null;
+  for (const pos of POS) {
+    at = pos; place();
+    const held = new Set(vis.heldNames().map((h) => h.name));
+    r = rows.find((x) => held.has(String(x.author)) && vis.source(byKey.get(keyOf.get(x.source_id))).open);
+    if (r) break;
+  }
+  if (!r) { notes.push('bylines: ' + rows.length + ' reviewed; at no position tried is a name held and its card open'); return; }
+  const s = byKey.get(keyOf.get(r.source_id)), a = String(r.author);
+  const card = () => expectText(VCA.ui.sourceCard(s));
+  const has = (t) => new RegExp('(^|[^a-z\u00c0-\u024f])' + a.toLowerCase() + '(?![a-z\u00c0-\u024f])').test(t);
+  checked++; if (!has(card())) fail('bylines: a reviewed byline does not print on its card (' + s.key + ')');
+  // On a search page the typed word is taken out of the text, not the tags:
+  // a card whose source key holds the word still passes its byline (r22).
+  const word = (s.key.split('-').filter((w) => w.length > 3 && a.toLowerCase().indexOf(w) < 0)[0]) || s.key;
+  checked++; if (huntPage(huntSetup(VCA), VCA.ui.sourceCard(s), '', word).some((f) => f.name === a || f.kind === 'other')) fail('bylines: on a search for "' + word + '" a reviewed byline is read as the held name (' + s.key + ')');
+  const i = rows.indexOf(r), was = s.author;
+  try {
+    rows.splice(i, 1); place();
+    checked++; if (has(card())) fail('bylines: a byline prints with its row taken out (' + s.key + ')');
+    rows.splice(i, 0, r); s.author = 'Zev ' + a; place();
+    checked++; if (has(card())) fail('bylines: a reviewed byline prints inside an Author field that is not exactly it (' + s.key + ')');
+  } finally { if (rows.indexOf(r) < 0) rows.splice(i, 0, r); s.author = was; place(); }
+  notes.push('bylines: ' + rows.length + ' reviewed; ' + checked + ' check(s)');
 }
 
 /* ---------- note keys that print a later chapter (round nineteen, item 2) ----------
@@ -919,15 +1355,80 @@ function huntDecode(html) {
   return html.replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 }
 
+// The page as the hunt reads it. A literal "<" or ">" in the text (sent as
+// &lt; or &gt;) is read as a look-alike, so every "<" and ">" left is a
+// tag's: the text between tags is then the string the redactor printed.
+function huntText(html) {
+  return huntDecode(String(html || '').replace(/&lt;/g, '\u2039').replace(/&gt;/g, '\u203a'));
+}
+
 // → [{ kind: 'text'|'address', name, key, at }]. `typed` is what the reader
 // typed; `own` is the page's own address parts (the reader is already there).
+// The reviewed uses of a held one-word name read as another name (round
+// twenty, item C). → index of the phrase covering [start, end), or -1.
+const OTHER_FILE = path.join(ROOT, 'tools', 'other-name-uses.json');
+const OTHER_USES = (() => {
+  let j;
+  try { j = JSON.parse(fs.readFileSync(OTHER_FILE, 'utf8')); } catch (err) { fail('other-name uses: tools/other-name-uses.json does not parse: ' + err.message); return []; }
+  return (j.uses || []).filter((u, i) => {
+    const ok = u && typeof u.phrase === 'string' && u.phrase.trim() && typeof u.why === 'string' && u.why.trim() && typeof u.where === 'string' &&
+      (u.field === undefined || (u.field === 'source.author' && Array.isArray(u.sources) && u.sources.length));
+    if (!ok) fail('other-name uses: entry ' + (i + 1) + ' needs phrase, where and why (and a field of "source.author" needs its sources)');
+    return ok;
+  });
+})();
+const OTHER_SEEN = new Map();
+// A byline row ("field": "source.author", D-069) passes a held one-word
+// name only as the whole Author field of a card for one of its sources.
+function authorUseAt(hay, start, end, uses, own, raw) {
+  const ls = hay.lastIndexOf('>', start - 1) + 1, lt = hay.indexOf('<', end), le = lt < 0 ? hay.length : lt;
+  if (!/<dt>Author<\/dt><dd>$/.test(hay.slice(Math.max(0, ls - 20), ls))) return -1;
+  const node = hay.slice(ls, le).trim();
+  const page = raw || hay, a0 = page.lastIndexOf('<article', start), a1 = page.indexOf('</article>', end);
+  const card = a0 >= 0 && a1 >= 0 ? page.slice(a0, a1) : '';
+  for (let i = 0; i < uses.length; i++) {
+    const u = uses[i];
+    if (u.field !== 'source.author' || node !== u.phrase) continue;
+    if ((u.sources || []).some((k) => card.indexOf('#/sources/' + k + '"') >= 0 || (own || []).indexOf(k) >= 0)) return i;
+  }
+  return -1;
+}
+// The redactor reads a one-word name inside the string it prints; on a page
+// that is the text between tags. → is the use at [start, end) of `hay` read
+// as another name or a word, not the held `key`?
+function otherNameAt(hay, start, end, key) {
+  if (!VCA.vis.otherName) return false;
+  const ls = hay.lastIndexOf('>', start - 1) + 1, lt = hay.indexOf('<', end), le = lt < 0 ? hay.length : lt;
+  return VCA.vis.otherName(hay.slice(ls, le), start - ls, end - ls, key);
+}
+function otherUseAt(hay, start, end) {
+  for (let i = 0; i < OTHER_USES.length; i++) {
+    if (OTHER_USES[i].field) continue; // a byline row never covers prose
+    const ph = OTHER_USES[i].phrase;
+    for (let at = hay.indexOf(ph, Math.max(0, end - ph.length)); at >= 0 && at <= start; at = hay.indexOf(ph, at + 1)) {
+      if (at + ph.length >= end) return i;
+    }
+  }
+  return -1;
+}
+// Each reviewed phrase must still be in the data: one that is not is a note.
+function otherUsesStale() {
+  const hay = [];
+  VCA.store.tableNames().forEach((t) => VCA.store.rows(t).forEach((r) => { for (const k in r) if (typeof r[k] === 'string') hay.push(r[k]); }));
+  const all = hay.join('\n');
+  return OTHER_USES.filter((u) => all.indexOf(u.phrase) < 0);
+}
 function huntPage(hs, html, title, typed, own) {
   const out = [];
   const ownLc = (own || []).filter((v) => typeof v === 'string' && v).map((v) => v.toLowerCase());
   const typedLc = String(typed || '').toLowerCase();
-  let hay = huntDecode(String(html || '')) + '\n' + String(title || '');
-  if (typed) hay = hay.split(typed).join(' ');
-  if (hs.protRe) hay = hay.replace(hs.protRe, ' ');
+  let hay = huntText(html) + '\n' + String(title || '');
+  // What the reader typed and the open names are blanked, not cut, so the
+  // page as rendered (`raw`) keeps the same positions: a byline row is
+  // checked against the card's links there ("sniper" is a word of a key).
+  const raw = hay, blank = (m) => ' '.repeat(m.length);
+  if (typed) hay = hay.split(typed).join(blank(typed));
+  if (hs.protRe) hay = hay.replace(hs.protRe, blank);
   const addrs = [];
   String(html || '').replace(/\s(?:href|src|action|id|data-[a-z-]+)="([^"]*)"/gi, (m, v) => { addrs.push(huntDecode(v).toLowerCase()); return m; });
   hs.hunters.forEach((x) => {
@@ -948,13 +1449,35 @@ function huntPage(hs, html, title, typed, own) {
         const next = /^\s+([A-Z][A-Za-z]+)/.exec(after);
         if (next && x.own.indexOf(next[1].toLowerCase()) < 0) isName = false;
       }
+      // A one-word name the redactor reads as another name or a word (round
+      // twenty, item C) passes only when a reviewed phrase in
+      // tools/other-name-uses.json covers it; any other such use fails.
+      if (isName && !x.multi) {
+        const ai = authorUseAt(hay, start, start + hit.length, OTHER_USES, ownLc.concat(own || []), raw);
+        if (ai >= 0) { OTHER_SEEN.set(ai, (OTHER_SEEN.get(ai) || 0) + 1); isName = false; }
+      }
+      if (isName && !x.multi && otherNameAt(hay, start, start + hit.length, x.h.key)) {
+        const i = otherUseAt(hay, start, start + hit.length);
+        if (i >= 0) { OTHER_SEEN.set(i, (OTHER_SEEN.get(i) || 0) + 1); isName = false; }
+        else {
+          out.push({ kind: 'unreviewed other-name use', name: x.h.name, key: x.h.key,
+            at: '…' + hay.slice(Math.max(0, start - 40), start + hit.length + 30).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ') + '…' });
+          break;
+        }
+      }
       if (isName) {
         out.push({ kind: 'text', name: x.h.name, key: x.h.key, at: '…' + hay.slice(Math.max(0, start - 50), start + hit.length + 30).replace(/\s+/g, ' ') + '…' });
         break;
       }
     }
     if (x.slug && !(typedLc && typedLc.indexOf(x.slugText.replace(/-/g, ' ')) >= 0) && !ownLc.some((v) => v.indexOf(x.slugText) >= 0)) {
-      const a = addrs.find((v) => x.slug.test(v) && !hs.protSlugs.some((p) => p.indexOf(x.slugText) >= 0 && v.indexOf(p) >= 0));
+      // A note's key in the address is read as the rule reads it: a key whose
+      // one-word name means the word ("rob-almost-any-store") is not the name.
+      const keyAsWord = (v) => {
+        const m = /(?:#\/c\/|[?&]note=)([a-z0-9-]+\.[a-z0-9-]+)/.exec(v), c = m && store.claim(m[1]);
+        return !!c && !VCA.vis.keySpellsHeld(c) && !x.slug.test(v.split(m[1]).join(' '));
+      };
+      const a = addrs.find((v) => x.slug.test(v) && !hs.protSlugs.some((p) => p.indexOf(x.slugText) >= 0 && v.indexOf(p) >= 0) && !keyAsWord(v));
       if (a) out.push({ kind: 'address', name: x.h.name, key: x.h.key, at: a });
     }
   });
@@ -1156,7 +1679,7 @@ for (const st of STATES) {
             const id = f.kind + '|' + st.name + '|' + f.name + ' (' + f.key + ')';
             if (!leaks.has(id)) leaks.set(id, []);
             const list = leaks.get(id);
-            if (list.length < 2) list.push(route.pattern + ' ' + JSON.stringify(params) + (f.kind === 'address' ? ' → ' + f.at : ''));
+            if (list.length < 2) list.push(route.pattern + ' ' + JSON.stringify(params) + (f.kind !== 'text' ? ' → ' + f.at : ''));
           });
         }
       }
@@ -1172,6 +1695,15 @@ proseFixtures();
 grammarFixtures();
 dataKindFixture();
 tieFixtures();
+oneWordFixture();
+notPersonPhrases();
+bylineFixture();
+actionMissionFixture();
+endingsFixture();
+aliasVeilFixture();
+storyTrophyFixture();
+chapterLinkFixture();
+nameAheadFixture();
 keyChapters();
 sourceTitles();
 
@@ -1213,7 +1745,7 @@ if (FIX) {
         const id = f.kind + '|' + st.name + '|' + f.name + ' (' + f.key + ')';
         if (!leaks.has(id)) leaks.set(id, []);
         const list = leaks.get(id);
-        if (list.length < 2) list.push('/about/corrections ?d=' + d.key + (f.kind === 'address' ? ' → ' + f.at.slice(0, 120) : ''));
+        if (list.length < 2) list.push('/about/corrections ?d=' + d.key + (f.kind !== 'text' ? ' → ' + f.at.slice(0, 120) : ''));
       });
     }
   }
@@ -1251,7 +1783,7 @@ if (FIX) {
         const id = f.kind + '|' + st.name + '|' + f.name + ' (' + f.key + ')';
         if (!leaks.has(id)) leaks.set(id, []);
         const list = leaks.get(id);
-        if (list.length < 2) list.push(label + (f.kind === 'address' ? ' → ' + f.at.slice(0, 120) : ''));
+        if (list.length < 2) list.push(label + (f.kind !== 'text' ? ' → ' + f.at.slice(0, 120) : ''));
       });
       return out;
     };
@@ -1416,7 +1948,7 @@ pageFaults.forEach((wheres, id) => {
 
 leaks.forEach((wheres, id) => {
   const [kind, state, name] = id.split('|');
-  fail('spoiler leak [' + state + ']: held name "' + name + '" ' + (kind === 'address' ? 'spelled in an address' : 'in page text') + ' at ' + wheres.join('; '));
+  fail('spoiler leak [' + state + ']: held name "' + name + '" ' + (kind === 'address' ? 'spelled in an address' : kind === 'text' ? 'in page text' : 'in page text, read as another name but in no reviewed phrase of tools/other-name-uses.json') + ' at ' + wheres.join('; '));
 });
 wording.forEach((examples, id) => {
   const [kind, state] = id.split('|');
@@ -1487,7 +2019,12 @@ expected.forEach((p) => {
   fail('route missing from the blueprint table: ' + p);
 });
 
+const otherStale = otherUsesStale();
+otherStale.forEach((u) => notes.push('other-name uses: "' + u.phrase + '" (' + u.where + ') no longer occurs in the data; take it out of tools/other-name-uses.json'));
+const otherSummary = 'other-name uses: ' + OTHER_USES.length + ' reviewed phrase(s), ' + new Set(OTHER_USES.map((u) => u.phrase)).size + ' distinct; ' +
+  OTHER_SEEN.size + ' met by the leak hunt (' + [...OTHER_SEEN.values()].reduce((a, b) => a + b, 0) + ' use(s)); ' + otherStale.length + ' no longer in the data';
 console.log('smoke: ' + routes.length + ' routes, ' + STATES.length + ' reader positions, ' + calls + ' renders');
+console.log('smoke: ' + otherSummary + '; not-this-person phrases: ' + PHRASES);
 if (VERBOSE) notes.forEach((n) => console.log('  note: ' + n));
 if (failures.length) {
   const shown = failures.slice(0, 60);

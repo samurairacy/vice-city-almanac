@@ -1310,7 +1310,8 @@
       return out + '</header>';
     }
     if (e.summary) out += '<p class="lede">' + esc(e.summary) + '</p>';
-    if (e.aliases && e.aliases.length) out += '<p class="ehead-aka">Also called ' + e.aliases.map(function (a) { return '<i>' + esc(a) + '</i>'; }).join(', ') + '</p>';
+    var aka = VCA.vis.aliases(e);
+    if (aka.length) out += '<p class="ehead-aka">Also called ' + aka.map(function (a) { return '<i>' + esc(a) + '</i>'; }).join(', ') + '</p>';
     var flags = '';
     if (e.sub && e.sub.isPointOfNoReturn) flags += '<span class="flag flag--you">' + icon('noreturn') + 'Point of no return</span>';
     if (e.missable) {
@@ -1553,6 +1554,13 @@
     return '<span class="metric">' + esc(parts.join(', ') + ((access || src.access) === 'relay' ? ', as relayed' : '')) + '</span>';
   }
 
+  // A source's Author field: through the redactor, unless the visibility
+  // rule says it is a reviewed byline (vis.byline, D-069).
+  function authorText(src) {
+    var b = VCA.vis && VCA.vis.byline ? VCA.vis.byline(src) : null;
+    return b === null ? esc(src.author) : String(b).replace(/[&<>"']/g, function (c) { return ESC[c]; });
+  }
+
   // sourceCard(source, {peeked}) — a source on the Sources page or its own
   // record. `peeked`: the reader chose to see it (render it inside vis.reveal).
   function sourceCard(source, opts) {
@@ -1568,7 +1576,7 @@
     var rows = [
       ['Tier', tierStamp(src.tier) + ' ' + esc(label('source_tier', src.tier))],
       ['Kind', esc(label('source_kind', src.kind))],
-      src.author && open ? ['Author', esc(src.author)] : null,
+      src.author && open ? ['Author', authorText(src)] : null,
       src.published ? ['Published', timeTag(src.published, 'long')] : null,
       src.retrieved ? ['Retrieved', timeTag(src.retrieved, 'long')] : null,
       src.access ? ['Access', accessLabel(src.access)] : null,

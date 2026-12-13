@@ -258,6 +258,7 @@
     }
     var story = 0;
     for (var i = 0; i < c.entities.length; i++) {
+      if (ENDS_STORY[c.entities[i]]) return false;
       var e = store.entity(c.entities[i]);
       if (!e) continue;
       var so = store.storyOrder(e);
@@ -266,6 +267,13 @@
     }
     return story > 0;
   }
+
+  // An entry about how the story ends: a note that links it is released by
+  // its own spoils_until or by finishing, never by the missions it links
+  // (grades 22). The endings entry is graded 2, so at limit 2 it held
+  // nothing, and notes on how the endings are reached opened once the
+  // missions they link were behind the reader, one mission before the end.
+  var ENDS_STORY = { 'system:endings': 1 };
 
   function entityPassed(e) {
     if (state.stage === 'finished') return true;
@@ -276,12 +284,29 @@
     // checking balance is lost at Tourist Trap") is passed once the reader
     // has played past that story mission (round seven). Grade 3 waits for
     // the end, as everything graded 3 does.
+    // A story trophy (grades 21) is passed once every story mission or
+    // chapter it requires is behind the reader: the game has awarded it, or
+    // shown what it is named for. A trophy that requires anything else, or
+    // nothing, is not; one graded 3 waits for the end.
+    if (e.type === 'trophy' && trophyPassed(e)) return true;
     var m = e.missable, cut = m && m.cutoff ? store.entity(m.cutoff) : null;
     if (cut && cut !== e && (e.spoiler || 0) <= 2) {
       var co = store.storyOrder(cut);
       if (co !== null) return co <= bookmarkOrder();
     }
     return false;
+  }
+
+  function trophyPassed(e) {
+    if ((e.spoiler || 0) > 2) return false;
+    var n = 0, out = e.out || [];
+    for (var i = 0; i < out.length; i++) {
+      if (out[i].relation !== 'requires') continue;
+      var t = store.entity(out[i].to);
+      if (!t || (t.type !== 'chapter' && store.storyOrder(t) === null) || !entityPassed(t)) return false;
+      n++;
+    }
+    return n > 0;
   }
 
   // Names of story beats that are still ahead are spoilers in themselves,
@@ -378,6 +403,7 @@
       var eg = effectiveSpoiler(e);
       if (eg <= g) continue;
       if (isNavigation(e) && standsIn(c, e)) continue;
+      if (nameAheadOnly(e) && standsIn(c, e)) { eg = e.spoiler || 0; if (eg <= g) continue; }
       g = eg;
     }
     return g;
@@ -395,9 +421,26 @@
       var eg = entityLimitGrade(e);
       if (eg <= g) continue;
       if (isNavigation(e) && standsIn(c, e)) continue;
+      if (nameAheadOnly(e) && standsIn(c, e)) { eg = limitGrade(e.spoiler || 0, chapterOf(e)); if (eg <= g) continue; }
       g = eg;
     }
     return g;
+  }
+
+  // A later chapter, or a story mission, is raised to grade 2 only because
+  // its title is ahead of the reader (effectiveSpoiler), and the redactor
+  // stands in for the title wherever the note prints it. A note that prints
+  // only the chapter's number gives away no more than its own chapter does
+  // (grades 21); one that links a mission but names none gives away no more
+  // than its own grade (sets 6 and 7: a grade-1 note from the next chapter
+  // was held at limit 1 for linking that chapter's mission). Such a link
+  // raises the note to the thing's own grade, not to 2. Only within the
+  // horizon the reader looks ahead to. A mission graded 2 or 3 of its own
+  // is a story event and still raises the note, named or not.
+  function nameAheadOnly(e) {
+    if (e.type === 'mission' ? sideStrand(e) : e.type !== 'chapter') return false;
+    var ch = chapterOf(e);
+    return !!ch && ch <= horizonLimit() && effectiveSpoiler(e) > (e.spoiler || 0);
   }
 
   // Which link names a thing whose name is all it gives away?
@@ -423,8 +466,10 @@
 
   function printsWithout(c, e) {
     ensure();
+    // A chapter's number is never a spoiler, its title is: "Chapter 3" in
+    // the text does not count as printing the chapter's name.
     var names = namesOf(e).map(function (n) { return (n || '').trim(); }).filter(function (n) {
-      return n.length >= 3 && !redactor.openNames[n.toLowerCase()];
+      return n.length >= 3 && !redactor.openNames[n.toLowerCase()] && !(e.type === 'chapter' && /^(?:chapter|ch\.?)\s*\d+$/i.test(n));
     });
     names = names.concat(names.map(bareOf).filter(function (n) { return n.split(/\s+/).length >= 2; }));
     // The note's key is printed in its address: it must not spell the name.
@@ -480,20 +525,23 @@
   function keySpellsHeld(c) {
     if (state.stage === 'finished') return false;
     if (keyCache.stamp !== stamp) keyCache = { stamp: stamp, map: Object.create(null) };
-    if (!(c.key in keyCache.map)) keyCache.map[c.key] = !!spellsHeld(String(c.key).replace(/^[^.]*\./, ''));
+    if (!(c.key in keyCache.map)) keyCache.map[c.key] = !!spellsHeld(String(c.key).replace(/^[^.]*\./, ''), function (word, ent) { return keyMeansWord(c, word, ent); });
     return keyCache.map[c.key];
   }
 
   // An action line that names two things still ahead of the reader would
   // print as a held line ("One sentence held back…"); a lone stand-in with
-  // nothing else is no instruction either. Such an action is not offered:
-  // the claim is held and counted like any other.
+  // nothing else is no instruction either. Nor is one whose mission is
+  // held ("Before you start a later mission, finish ..."): the reader cannot
+  // tell when to act, and learns only that something is lost (grades 22).
+  // Such an action is not offered: the claim is held and counted like any
+  // other.
   var actionCache = { stamp: -1, map: null };
   function actionReadable(c) {
     if (actionCache.stamp !== stamp) actionCache = { stamp: stamp, map: Object.create(null) };
     if (!(c.key in actionCache.map)) {
       var r = redactInfo(c.action);
-      actionCache.map[c.key] = !r.held && !r.onlyStandIns;
+      actionCache.map[c.key] = !r.held && !r.onlyStandIns && !r.spans.some(function (sp) { return /(^|\+)mission:/.test(sp.key); });
     }
     return actionCache.map[c.key];
   }
@@ -867,16 +915,22 @@
   }
   function buildRedactor() {
     var openNames = Object.create(null), openEnt = Object.create(null), veiled = Object.create(null), held = [];
+    var primary = Object.create(null), aliasOnly = Object.create(null);
+    var openName = function (n, e, i) {
+      var lc = n.toLowerCase();
+      openNames[lc] = n; openEnt[lc] = e;
+      if (i === 0) { primary[lc] = true; delete aliasOnly[lc]; } else if (!primary[lc]) aliasOnly[lc] = e;
+    };
     store.entities().forEach(function (e) {
       if (e.isStub) return;
       var isOpen = visEntity(e).open;
       // Concept names ("Cheats", "Switching") are ordinary words; only the
       // names of people, places, story beats and things are redacted in prose.
-      if (!redactsType(e.type)) { if (isOpen) namesOf(e).forEach(function (n) { if (n && nameLongEnough(n)) { openNames[n.toLowerCase()] = n; openEnt[n.toLowerCase()] = e; } }); return; }
+      if (!redactsType(e.type)) { if (isOpen) namesOf(e).forEach(function (n, i) { if (n && nameLongEnough(n)) openName(n, e, i); }); return; }
       namesOf(e).forEach(function (n, i) {
         n = (n || '').trim();
         if (!nameLongEnough(n)) return;
-        if (isOpen) { openNames[n.toLowerCase()] = n; openEnt[n.toLowerCase()] = e; return; }
+        if (isOpen) { openName(n, e, i); return; }
         // Every held thing that carries the name is kept; which one a match
         // stands for is settled below, never by entity order (ids change on
         // every build: round twenty, item B).
@@ -923,10 +977,49 @@
     var protect = Object.keys(openNames).filter(function (lc) {
       return list.some(function (f) { return f !== lc && lc.indexOf(f) >= 0; });
     }).sort(function (a, b) { return b.length - a.length; });
-    var slugs = [];
+    // Only a name protects. An alias is what a guide or an index calls a
+    // thing, and one that holds a held name ("<group> Compound" for an open
+    // junkyard, with the gang still held) would print that name whole
+    // (prebatch 7, S7). Such an alias is written as the open thing's own
+    // name instead: true, readable, and it gives nothing away.
+    // Only the name of a person, a group or a place is taken from an alias
+    // this way: an alias that is an ordinary word ("carjacking") keeps it.
+    // One whose held name the thing's own name also prints gains nothing by
+    // it and is left alone too.
+    var rewrite = protect.filter(function (lc) {
+      var own = aliasOnly[lc] && String(aliasOnly[lc].name || '').toLowerCase();
+      return own && list.some(function (f) {
+        var h = forms[f] && forms[f].held;
+        return f !== lc && lc.indexOf(f) >= 0 && own.indexOf(f) < 0 && h && ADJUNCT_TYPES[h.entity.type] && new RegExp('(^|[^a-z0-9])' + reEsc(f) + '(?![a-z0-9])').test(lc);
+      });
+    });
+    protect = protect.filter(function (lc) { return rewrite.indexOf(lc) < 0; });
+    redactor.aliasTo = Object.create(null);
+    rewrite.forEach(function (lc) { redactor.aliasTo[formKey(lc)] = aliasOnly[lc].name; });
+    // The thing's own name does not hold that held name, so a second pass
+    // changes nothing.
+    rewrite.sort(function (a, b) { return b.length - a.length; });
+    redactor.aliasRe = rewrite.length ? new RegExp('(^|[^A-Za-z0-9])(' + rewrite.map(formPat).join('|') + ')(?![A-Za-z0-9])', 'gi') : null;
+    // Phrases the editor has shown are not the person (vocab
+    // not_this_person, D-069): kept like an open name that holds a held one.
+    // A row speaks for its own entry only: a phrase that also holds another
+    // held name ("<name> <other held name>") stays held.
+    var keyOfId = Object.create(null);
+    store.rows('entity').forEach(function (r) { keyOfId[r.entity_id] = r.key; });
+    store.rows('not_person_phrase').forEach(function (r) {
+      var lc = String(r.phrase || '').toLowerCase(), own = keyOfId[r.entity_id];
+      if (!lc || protect.indexOf(lc) >= 0) return;
+      var inside = list.filter(function (f) { return new RegExp('(^|[^a-z0-9])' + reEsc(formKey(f)) + '(?![a-z0-9])').test(formKey(lc)); });
+      if (inside.length && inside.every(function (f) {
+        var fm = forms[formKey(f)];
+        return fm && fm.held.entity.key === own && !(fm.alts || []).some(function (a) { return a.entity.key !== own; });
+      })) protect.push(lc);
+    });
+    protect.sort(function (a, b) { return b.length - a.length; });
+    var slugs = [], slugOne = Object.create(null);
     held.forEach(function (h) {
       var w = wordsOf(bareOf(h.name));
-      if (slugCounts(w, h.entity.type)) slugs.push(w.map(reEsc).join('(?:[-_+ ]|%20)'));
+      if (slugCounts(w, h.entity.type)) { slugs.push(w.map(reEsc).join('(?:[-_+ ]|%20)')); if (w.length === 1) slugOne[w[0]] = h.entity; }
     });
     var labels = Object.keys(nameStandIns);
     redactor.stamp = stamp;
@@ -955,6 +1048,7 @@
     });
     redactor.streets = streets;
     redactor.streetRe = streets.length ? new RegExp('(^|[^A-Za-z0-9])(' + streets.map(reEsc).join('|') + ')(?![A-Za-z0-9])(?!\\.\\s+[A-Z])', 'gi') : null;
+    redactor.slugOne = slugOne;
     redactor.slugRe = slugs.length ? new RegExp('(^|[^a-z0-9])(' + slugs.join('|') + ')(?![a-z0-9])', 'i') : null;
     // An open entry whose name holds a held one keeps its own address too:
     // "#/e/location/lori-scott-hair-and-beauty" is the address of an open
@@ -963,6 +1057,23 @@
       var oe = openEnt[lc];
       return oe ? String(oe.slug || oe.key.slice(oe.key.indexOf(':') + 1)).toLowerCase() : null;
     }).filter(Boolean));
+  }
+
+  // A source's Author field (D-069): it goes through the redactor like any
+  // text, except that a reviewed byline (table author_byline: a source and
+  // the exact text of its Author field) prints as it is. → the text to
+  // print as it stands, or null (print it through the redactor).
+  var bylines = null, bylineN = -1;
+  function byline(src) {
+    var rows = store.rows('author_byline');
+    if (!src || !src.author || !rows.length) return null;
+    if (!bylines || bylineN !== rows.length) {
+      var keyOf = new Map(store.rows('source').map(function (r) { return [r.source_id, r.key]; }));
+      bylines = new Map(); bylineN = rows.length;
+      rows.forEach(function (r) { bylines.set(keyOf.get(r.source_id) || r.source_key, String(r.author)); });
+    }
+    var a = String(src.author).trim();
+    return bylines.get(src.key) === a ? a : null;
   }
 
   // Two held things with one name (round twenty, item B): which one a
@@ -1005,6 +1116,80 @@
     return redactor.siCache[e.key];
   }
 
+  // A one-word name of a person or a group (round twenty, item C): does
+  // this use mean them? Not when it is part of a longer name ("<Name> Harris",
+  // a capitalised word after it that is not one of their
+  // own names, and not a title such as "Uncle" or "Dr"); not after a kind word for something other than a
+  // person ("the sitcom X", "the magazine X"); not a person's name used
+  // with "the" and nothing after it ("in the <Name>:"); not a word the data
+  // also uses in lower case, at a sentence's start, before an object ("<Name>
+  // any store"). Lower case is never a name (accepts). Anything else, a
+  // bare capitalised use included, is the person: when unsure, hold.
+  var TITLE_WORD = /^(?:Mr|Mrs|Ms|Miss|Mx|Dr|Doc|Uncle|Aunt|Auntie|Cousin|Grandma|Grandpa|Mama|Papa|Officer|Agent|Detective|Det|Sheriff|Deputy|Sergeant|Sgt|Captain|Capt|Lieutenant|Lt|Chief|Judge|Coach|Senator|Mayor|Governor|Father|Brother|Sister|Saint|St|Big|Lil|Little|Old|Young|Baby|Lady|Lord|Sir|Don|Dona|King|Queen|Prince|Princess|DJ|MC|Professor|Prof|Boss|Señor|Senor|Señora|Senora)\.?$/;
+  var OTHER_KIND = /(?:^|[^A-Za-z0-9])(?:sitcom|show|series|film|movie|song|album|track|band|magazine|book|novel|comic|card|cards|brand|label|store|shop|boat|yacht|dog|cat|horse|bar|club|restaurant|station|channel|game|app|website|site|street|road)\s+$/i;
+  var BESIDE_PERSON = /^(?:Mission|Missions|Guide|Walkthrough|Location|Locations|Unlock|Unlocks|Quest|Questline|Story|Chapter|Contact|Character|Boss|Car|Cars|Requests?|Deliveries|Delivery|Jobs?|Side|Strand|Garage|House|Crew|Gang)$/;
+  function titleCase(text) {
+    var w = String(text).match(/[A-Za-z][A-Za-z'’]{3,}/g) || [];
+    if (w.length < 3) return false;
+    var up = w.filter(function (x) { return /^[A-Z]/.test(x); }).length;
+    return up / w.length >= 0.6;
+  }
+  var VERB_OBJECT =/^\s+(?:a|an|the|any|every|some|all|it|them|him|her|this|that|these|those|stores?|shops?|people|criminals?|banks?|someone|anyone|everyone|one|two|three|four|five|six|seven|eight|nine|ten|\d[\d,]*)\b/;
+  // A capitalised word beside a one-word name that can make a longer name
+  // with it: a plain word ("Harris", "Funny"), not a word of any entry's
+  // name or alias ("Jason" beside a held name is two people), not a title
+  // or a function word ("Isn't", "Who Is"), not an acronym or a hyphenated
+  // label ("SUV", "Drop-Offs"), not what belongs to a person ("Garage").
+  var FUNCTION_WORD = /^(?:The|And|Or|But|Nor|Not|Is|Isn|Are|Was|Were|Has|Have|Had|Does|Did|Will|Can|Could|Would|Should|May|Might|Must|Who|Whom|Whose|Why|What|Which|How|Where|When|Then|Than|That|This|These|Those|There|Here|Of|In|On|At|By|For|With|From|To|Into|Onto|Over|Under|After|Before|As|If|Vs|Versus|Plus|Also|Only|Just|Meet|Call|Find|Ask|Help|Follow|Talk|Visit|Join)$/;
+  var lowerCache = null;
+  // Does the data write this word in lower case somewhere (an ordinary word)?
+  function lowerWord(w) {
+    if (!lowerCache) {
+      lowerCache = Object.create(null);
+      var add = function (t) { (String(t || '').match(/(?:^|[^A-Za-z0-9])[a-z][a-z]+/g) || []).forEach(function (x) { lowerCache[x.replace(/^[^a-z]+/, '')] = true; }); };
+      store.claims().forEach(function (c) { add(c.text); add(c.detail); add(c.action); });
+      store.entities().forEach(function (e) { add(e.summary); });
+    }
+    return !!lowerCache[String(w).toLowerCase()];
+  }
+  var nameWordCache = null;
+  function plainNeighbour(w) {
+    if (!nameWordCache) {
+      nameWordCache = Object.create(null);
+      store.entities().forEach(function (e) { wordsOf([e.name].concat(e.aliases || []).join(' ')).forEach(function (x) { nameWordCache[x] = true; }); });
+    }
+    return !nameWordCache[w.toLowerCase()] && !TITLE_WORD.test(w) && !FUNCTION_WORD.test(w) && !ADJUNCT.test(' ' + w.toLowerCase());
+  }
+  function personMeant(text, start, end, e) {
+    var before = text.slice(0, start), after = text.slice(end), q;
+    if (/^['’]s\b/.test(after)) return true; // "X's garage": the person
+    // In title case ("Where to Find X Mission Walkthrough") a capital beside
+    // the name says nothing: the longer-name readings are not used there.
+    // Nor when the word beside it is what belongs to the person ("X Garage").
+    // Read on the clause the name is in, without the name: between the
+    // nearest line break, colon or semicolon on each side ("Vice Beach:
+    // ...", a list of names "A; B; C").
+    var ls = 0, le = text.length, di;
+    ['\n', ':', ';'].forEach(function (d) {
+      di = text.lastIndexOf(d, start - 1); if (di + 1 > ls) ls = di + 1;
+      di = text.indexOf(d, end); if (di >= 0 && di < le) le = di;
+    });
+    var titled = titleCase(text.slice(ls, start) + ' ' + text.slice(end, le));
+    // After the name, only a surname-like word: one the data never writes
+    // in lower case ("Harris", "Nelson"; not "Medium", "Very"), possessive
+    // or not ("Nelson's demo").
+    if (!titled && (q = /^ ([A-Z][a-z]{2,})(?:['’]s)?(?![A-Za-z'’-])/.exec(after)) && plainNeighbour(q[1]) && !BESIDE_PERSON.test(q[1]) && !lowerWord(q[1])) return false;
+    // A capitalised word before the name is not read as a longer name: an
+    // ordinary word there is as often a step or a title named for the person
+    // ("Defend <Name>") as another thing ("Funny <Name>"). Those that are not
+    // the person are listed, after reading, in vocab not_this_person.
+    if (OTHER_KIND.test(before)) return false;
+    if (e.type === 'character' && /(?:^|[^A-Za-z0-9])(?:the|a|an)\s+$/i.test(before) && /^\s*(?:[,.;:!?)\]"”’]|$)/.test(after)) return false;
+    // A verb: at a sentence's or a label's start ("Unlock: <Name> 50 stores").
+    if ((isSentenceStart(before) || /:\s*$/.test(before)) && lowerWord(text.slice(start, end)) && VERB_OBJECT.test(after)) return false;
+    return true;
+  }
+
   // Does this match count as the name? (Case and "longer name" rules.)
   function accepts(text, m, form) {
     var hit = m[2], start = m.index + m[1].length, end = start + hit.length;
@@ -1015,6 +1200,7 @@
       if (next && wordsOf(form.held.entity.name).indexOf(next[1].toLowerCase()) < 0 &&
           !(form.held.entity.aliases || []).some(function (a) { return wordsOf(a).indexOf(next[1].toLowerCase()) >= 0; })) return false;
     }
+    if (form.single && ONE_WORD_TYPES[form.held.entity.type] && !personMeant(text, start, end, form.held.entity)) return false;
     if (hit === form.held.name || hit === bareOf(form.held.name)) return true;
     if (form.single) return /^[A-Z]/.test(hit); // "pipework" is a word, not a mission
     // Two words or more, in any case, as long as it reads as a name: a
@@ -1350,7 +1536,24 @@
 
   function unitKey(u) { return u.fixed ? 'label:' + u.label : u.entity.key; }
 
+  // An alias that would print a held name whole becomes the open thing's
+  // own name (see buildRedactor), before anything else is read.
+  function unalias(text) {
+    if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 2) return text;
+    ensure();
+    if (!redactor.aliasRe) return text;
+    redactor.aliasRe.lastIndex = 0;
+    return text.replace(redactor.aliasRe, function (m, pre, a) { return pre + (redactor.aliasTo[formKey(a)] || a); });
+  }
+
   function redactInfo(text) {
+    var t = unalias(text);
+    var info = redactInfoOf(t);
+    if (t !== text) info.changed = true;
+    return info;
+  }
+
+  function redactInfoOf(text) {
     var info = { text: text, changed: false, standIns: 0, held: 0, sentences: 0, onlyStandIns: false, spans: [] };
     if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 2) return info;
     var units = [];
@@ -1449,7 +1652,9 @@
     return info;
   }
 
-  function redact(text) {
+  function redact(text) { return redactOf(unalias(text)); }
+
+  function redactOf(text) {
     if (revealDepth > 0 || state.stage === 'finished' || typeof text !== 'string' || text.length < 2) return text;
     ensure();
     if (!redactor.re && !redactor.nameRe) return inProse(text);
@@ -1490,8 +1695,27 @@
     return (redactor.protect ? redactor.protect.source.split('|').map(function (s) { return s.replace(/\\(.)/g, '$1'); }) : []).concat(redactor.streets);
   }
 
-  // Does this address or key spell a held name ("cartel-heist")?
-  function spellsHeld(s) {
+  // A note's key spells a one-word held name of a person or a group
+  // ("rob-almost-any-store"): does the key mean the person, or the word?
+  // Keys have no capitals, so the note's own words decide (round twenty,
+  // item C; tools/key_rule.py reads keys the same way). The word, when the
+  // note does not link the person, never writes the name with a capital,
+  // and does use it in lower case (its text, detail, action or the ways a
+  // reader asks for it). Otherwise the person: when unsure, hold.
+  function keyMeansWord(c, word, ent) {
+    if (!ent || !ONE_WORD_TYPES[ent.type]) return false;
+    if ((c.entities || []).indexOf(ent.key) >= 0) return false;
+    var prose = [c.text, c.detail, c.action].filter(Boolean).join(' \n ');
+    var w = reEsc(word);
+    if (new RegExp('(?:^|[^A-Za-z0-9])' + w + '(?![A-Za-z0-9])', 'i').test(prose) &&
+        new RegExp('(?:^|[^A-Za-z0-9])' + w.charAt(0).toUpperCase() + w.slice(1) + '(?![A-Za-z0-9])').test(prose)) return false;
+    var lower = new RegExp('(?:^|[^A-Za-z0-9])' + w + '(?![A-Za-z0-9])');
+    return lower.test(prose) || (c.asks || []).some(function (a) { return lower.test(String(a)); });
+  }
+
+  // Does this address or key spell a held name ("cartel-heist")? `asWord`,
+  // for a note's key, says when a one-word name there means the word.
+  function spellsHeld(s, asWord) {
     if (state.stage === 'finished' || !s) return false;
     ensure();
     if (!redactor.slugRe) return false;
@@ -1502,7 +1726,8 @@
     while ((m = re.exec(lc))) {
       // Not when the name only appears inside the name of something open.
       var found = m[2].replace(/(?:[-_+ ]|%20)/g, '-');
-      if (!redactor.openSlugs.some(function (o) { return o.indexOf(found) >= 0 && flat.indexOf(o) >= 0; })) return true;
+      if (!redactor.openSlugs.some(function (o) { return o.indexOf(found) >= 0 && flat.indexOf(o) >= 0; }) &&
+          !(asWord && found.indexOf('-') < 0 && asWord(found, redactor.slugOne[found]))) return true;
       re.lastIndex = m.index + m[1].length + 1; // overlapping names are tried too
     }
     return false;
@@ -1836,6 +2061,9 @@
     split: split,
     name: visName,
     redact: redact,
+    // The other names of an open entry that may be printed: those the
+    // redactor leaves as they are. One that holds a held name is left out.
+    aliases: function (e) { return ((e && e.aliases) || []).filter(function (a) { return redact(a) === a; }); },
     chapterBound: chapterBound,
     chapterShown: chapterShown,
     laterChapters: laterChapters,
@@ -1860,6 +2088,15 @@
     heldNames: heldNames,
     protectedNames: protectedNames,
     spellsHeld: spellsHeld,
+    keySpellsHeld: keySpellsHeld,
+    byline: byline,
+    // The reading of a one-word name (round twenty, item C), for the leak
+    // hunt: true when the use at [start, end) is read as another name or a
+    // word, not as the held person or group `key`.
+    otherName: function (text, start, end, key) {
+      var e = store.entity(key);
+      return !!(e && ONE_WORD_TYPES[e.type] && !personMeant(String(text), start, end, e));
+    },
     slugCounts: slugCounts,
     protectedSlugs: function () { ensure(); return redactor.openSlugs.slice(); },
     standInPattern: STAND_IN_PATTERN,

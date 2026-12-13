@@ -1,0 +1,179 @@
+{
+  "_about": "Uses of a held one-word name that the redactor reads as another person's name or as a word (js/profile.js, personMeant), reviewed one by one. Smoke's leak hunt passes such a use only when one of these phrases covers it; any other is a failure, with its text. A phrase that no longer occurs in the data is a note. Each entry: the phrase as the data writes it, where it is, and why it is not the held person. Add one only after reading the use and the evidence. Phrases are matched exactly as the page prints them: case, accents and apostrophes (straight or curly) must be as printed. A row with \"field\": \"source.author\" is scoped to that field: its phrase may be one word, \"sources\" lists the source keys whose Author field is exactly it, and only there does the redactor print it (table author_byline); prose readings never use such a row.",
+  "uses": [
+    {
+      "phrase": "Andrés Aquino",
+      "where": "sources: the author field of the Gfinity guides",
+      "why": "A byline. The writer of a guide, a real person; the held character's full name in the data has a different surname."
+    },
+    {
+      "phrase": "Santiago Lopez",
+      "where": "completion.cards-los-santos-panic-mariana (detail); a run's checks on that card set",
+      "why": "A collectible card's printed name, a first name and a surname. Weaker than the others: the held character is known in the data by a first name only, so nothing shows they are different people, only that the card carries a surname. Read as another name by the surname rule the overseer ruled for item C (the surname cards). If a source ever shows the card is that person, this line comes out and the card is held."
+    },
+    {
+      "phrase": "Billy Corben",
+      "where": "story-structure.politician-parody-claim (detail)",
+      "why": "A real filmmaker, named as the game's collaborator speaking to a newspaper. Not a game character. Smoke's leak hunt cannot meet it: at its twelve reader positions the note is open only where the first name is open too (Chapter 5 with every horizon, and finished). Kept for any position where both are true."
+    },
+    {
+      "phrase": "Billy Corben",
+      "where": "world-activities.on-demand-podcasts (text, detail)",
+      "why": "The same real filmmaker, as the narrator of an in-game podcast. The note is open at all twelve smoke positions and the first name is held at four of them (not started; no position set, ceiling 0; not started, ceiling 0; Chapter 1 start, ceiling 0), so a hunt can meet it there. No hunt meets it today: smoke does not render this note's page, the research-run page that quotes the note shows the phrase only where the name is open, and no search page of the question banks shows it at such a position (tools/ask.js on 7b65b50 data met none)."
+    },
+    {
+      "phrase": "Freddie Gibbs",
+      "where": "world-activities.on-demand-podcasts (text, detail)",
+      "why": "A real rapper, named as a host of an in-game podcast. The note is open at all twelve smoke positions and the first name is held at two of them (no position set, ceiling 0; not started, ceiling 0), so a hunt can meet it there. No hunt meets it today: smoke does not render this note's page, the research-run page that quotes the note shows the phrase only where the name is open, and no search page of the question banks shows it at such a position (tools/ask.js on 7b65b50 data met none)."
+    },
+    {
+      "phrase": "Andrés",
+      "field": "source.author",
+      "sources": [
+        "gamesfuze-gta-6-all-nightclub-locations-and-how",
+        "gamesfuze-gta-6-silenced-sniper-rifle-location"
+      ],
+      "where": "sources: the Author field of two GamesFuze guides",
+      "why": "The guide's writer, a first name only as the site gives it."
+    },
+    {
+      "phrase": "Andres Aquino",
+      "field": "source.author",
+      "sources": [
+        "gfinityesports-all-gangs-factions-in-gta-6-complete"
+      ],
+      "where": "sources: the Author field",
+      "why": "A byline: the writer of a Gfinity guide, spelled without the accent; the same writer as the reviewed byline Andrés Aquino. First name and surname; the held character is known in the data by a one-word name."
+    },
+    {
+      "phrase": "Andrew Highton",
+      "field": "source.author",
+      "sources": [
+        "insider-gaming-buildings-gta-6",
+        "insider-gaming-jason-lucia-relationship-max-gta-6"
+      ],
+      "where": "sources: the Author field",
+      "why": "A byline: the writer of two Insider Gaming articles. First name and surname; the held character is known in the data by a one-word name."
+    },
+    {
+      "phrase": "Andy Robinson",
+      "field": "source.author",
+      "sources": [
+        "videogameschronicle-gta-6-rating-pulled-after-revealing-sex"
+      ],
+      "where": "sources: the Author field",
+      "why": "A byline: the writer of a VGC article. First name and surname; the held character is known in the data by a one-word name."
+    },
+    {
+      "phrase": "Charles Harte",
+      "field": "source.author",
+      "sources": [
+        "gameinformer-rockstar-shows-off-six-major-areas-of"
+      ],
+      "where": "sources: the Author field",
+      "why": "A byline: the writer of a Game Informer article. First name and surname; the held character is known in the data by a one-word name."
+    },
+    {
+      "phrase": "Felix Levine",
+      "field": "source.author",
+      "sources": [
+        "helpergta6-gta-6-messages-in-a-bottle-guide"
+      ],
+      "where": "sources: the Author field",
+      "why": "A byline: the writer of a guide. First name and surname; the held character is known in the data by a one-word name."
+    },
+    {
+      "phrase": "Kyle Evans",
+      "field": "source.author",
+      "sources": [
+        "rockstarintel-rob-nelson-explains-why-tennis-theatres"
+      ],
+      "where": "sources: the Author field",
+      "why": "A byline: the writer of a Rockstar Intel article. First name and surname; the held character is known in the data by a one-word name."
+    },
+    {
+      "phrase": "Noah Bennett",
+      "field": "source.author",
+      "sources": [
+        "ezg-what-to-spend-money-on-after-beating"
+      ],
+      "where": "sources: the Author field",
+      "why": "A byline: the writer of an article. First name and surname; the held character is known in the data by a one-word name."
+    },
+    {
+      "phrase": "Tyler Colp",
+      "field": "source.author",
+      "sources": [
+        "pcgamer-new-gta-6-money-glitch-stash-bag-dupe",
+        "pcgamer-rockstar-completely-rewrote-gta-6s"
+      ],
+      "where": "sources: the Author field",
+      "why": "A byline: the writer of two PC Gamer articles. First name and surname; the held character is known in the data by a one-word name."
+    },
+    {
+      "phrase": "Rob Nelson",
+      "where": "claim:arsenal.suppressor-what-it-changes.detail; claim:meta-tech.player-three-files.detail; claim:story-structure.rockstar-80-hours.text; claim:vehicles-travel.muscle-throttle-control.text",
+      "why": "A Rockstar North developer, quoted in interviews before and after release. Not the held character (the held character is known in the data by a one-word name)."
+    },
+    {
+      "phrase": "Andrew Node",
+      "where": "claim:vehicles-travel.fastest-by-class.text; claim:vehicles-travel.fastest-by-class.detail; claim:vehicles-travel.fastest-standout-thrax.text; claim:vehicles-travel.fastest-standouts-where.detail",
+      "why": "The owner whose mansion garage holds the Thrax, named by the open entry vehicle:andrew-nodes-thrax; first name and surname. Not the held character (the held character is known in the data by a one-word name)."
+    },
+    {
+      "phrase": "Brian Hansbury",
+      "where": "claim:story-structure.judd-beavan-who.detail",
+      "why": "An actor: the voice credit of another character. Weaker: the held character is known in the data by a one-word name only, so nothing but the context shows they are different people."
+    },
+    {
+      "phrase": "Brian Posehn",
+      "where": "claim:world-activities.radio-the-chamber-106-6.detail; claim_check:5757.note",
+      "why": "A comedian, credited as a radio presenter. Weaker: the held character is known in the data by a one-word name only, so nothing but the context shows they are different people."
+    },
+    {
+      "phrase": "Mia Matthews",
+      "where": "claim:story-structure.celine-who.detail",
+      "why": "An actor: the voice credit of another character. Weaker: the held character is known in the data by a one-word name only, so nothing but the context shows they are different people."
+    },
+    {
+      "phrase": "Ian Harris",
+      "where": "claim:completion.cards-vice-city-club-de-futbol-vice-dale.detail",
+      "why": "A collectible card's printed name, first name and surname. Weaker: the held character is known in the data by a one-word name only, so nothing but the context shows they are different people."
+    },
+    {
+      "phrase": "Noah Marcus",
+      "where": "claim:completion.cards-liberty-city-penetrators-vice-dale.detail",
+      "why": "A collectible card's printed name, first name and surname. Weaker: the held character is known in the data by a one-word name only, so nothing but the context shows they are different people."
+    },
+    {
+      "phrase": "Ricardo Zamudio",
+      "where": "claim:completion.cards-liberty-city-swingers-vice-dale.detail",
+      "why": "A collectible card's printed name, first name and surname. Weaker: the held character is known in the data by a one-word name only, so nothing but the context shows they are different people."
+    },
+    {
+      "phrase": "Todd Lang",
+      "where": "claim:completion.cards-the-legends-of-ratface-leonard.detail; claim:completion.cards-the-legends-of-ratface-vice-dale.detail",
+      "why": "A collectible card's printed name, first name and surname. Weaker: the held character is known in the data by a one-word name only, so nothing but the context shows they are different people."
+    },
+    {
+      "phrase": "Kyle Lewicki",
+      "where": "claim:completion.cards-vice-city-narcos-kelly.detail; claim:completion.cards-vice-city-narcos-mariana.detail; claim:completion.cards-vice-city-narcos-vice-dale.detail",
+      "why": "A collectible card's printed name, first name and surname. Weaker: the held character is known in the data by a one-word name only, so nothing but the context shows they are different people."
+    },
+    {
+      "phrase": "Tyler Colp",
+      "where": "claim_check:4583.note; source:pcgamer-new-gta-6-money-glitch-stash-bag-dupe.author; source:pcgamer-rockstar-completely-rewrote-gta-6s.author",
+      "why": "A writer, named in a check as the author of the article it read (the same person as the byline). Weaker: the held character is known in the data by a one-word name only, so nothing but the context shows they are different people."
+    },
+    {
+      "phrase": "MID Dice Pullover Hoodie",
+      "where": "claim:world-activities.clothes-mid.detail",
+      "why": "An item of clothing's printed name in a shop's stock list. Not the held character (the held character is known in the data by a one-word name)."
+    },
+    {
+      "phrase": "Two Pricks in the Bush",
+      "where": "claim:completion.magazines-books-comics-mariana.detail",
+      "why": "A magazine's title. Not the held character (the held character is known in the data by a one-word name)."
+    }
+  ]
+}

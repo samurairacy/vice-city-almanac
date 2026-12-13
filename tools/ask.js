@@ -593,7 +593,10 @@ function huntSetup(VCA) {
     };
   });
   const protRe = prot.length ? new RegExp(prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|'), 'gi') : null;
-  const protSlugs = prot.map((p) => words(p).join('-'));
+  // As smoke reads them (round twenty-two): the open names and the open
+  // entries' own keys, so an alias the rule no longer protects (it holds a
+  // held name) leaves the entry's own address passed.
+  const protSlugs = VCA.vis.protectedSlugs ? VCA.vis.protectedSlugs() : prot.map((p) => words(p).join('-'));
   return { hunters, protRe, protSlugs };
 }
 
@@ -601,13 +604,71 @@ function huntDecode(html) {
   return html.replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 }
 
+// The page as the hunt reads it. A literal "<" or ">" in the text (sent as
+// &lt; or &gt;) is read as a look-alike, so every "<" and ">" left is a
+// tag's: the text between tags is then the string the redactor printed.
+function huntText(html) {
+  return huntDecode(String(html || '').replace(/&lt;/g, '\u2039').replace(/&gt;/g, '\u203a'));
+}
+
 // → [{ kind: 'text'|'address', name, key, at }]
+// The reviewed uses of a held one-word name read as another name (round
+// twenty, item C), shared with tools/smoke.js: a use the redactor reads that
+// way passes only when a phrase in tools/other-name-uses.json covers it.
+const OTHER_USES = (() => {
+  const file = path.join(ROOT, 'tools', 'other-name-uses.json');
+  if (!fs.existsSync(file)) return [];
+  try { return (JSON.parse(fs.readFileSync(file, 'utf8')).uses || []).filter((u) => u && typeof u.phrase === 'string' && u.phrase); }
+  catch (err) {
+    // Not zero phrases in silence: the run fails, as expect-absent.json does.
+    console.error('ask: tools/other-name-uses.json does not parse: ' + err.message);
+    process.exitCode = 1;
+    return [];
+  }
+})();
+const otherMet = new Map();
+// A byline row ("field": "source.author", D-069) passes a held one-word
+// name only as the whole Author field of a card for one of its sources.
+function authorUseAt(hay, start, end, uses, own, raw) {
+  const ls = hay.lastIndexOf('>', start - 1) + 1, lt = hay.indexOf('<', end), le = lt < 0 ? hay.length : lt;
+  if (!/<dt>Author<\/dt><dd>$/.test(hay.slice(Math.max(0, ls - 20), ls))) return -1;
+  const node = hay.slice(ls, le).trim();
+  const page = raw || hay, a0 = page.lastIndexOf('<article', start), a1 = page.indexOf('</article>', end);
+  const card = a0 >= 0 && a1 >= 0 ? page.slice(a0, a1) : '';
+  for (let i = 0; i < uses.length; i++) {
+    const u = uses[i];
+    if (u.field !== 'source.author' || node !== u.phrase) continue;
+    if ((u.sources || []).some((k) => card.indexOf('#/sources/' + k + '"') >= 0 || (own || []).indexOf(k) >= 0)) return i;
+  }
+  return -1;
+}
+// The redactor reads a one-word name inside the string it prints; on a page
+// that is the text between tags. → is the use at [start, end) of `hay` read
+// as another name or a word, not the held `key`?
+function otherNameAt(hay, start, end, key) {
+  if (!VCA.vis.otherName) return false;
+  const ls = hay.lastIndexOf('>', start - 1) + 1, lt = hay.indexOf('<', end), le = lt < 0 ? hay.length : lt;
+  return VCA.vis.otherName(hay.slice(ls, le), start - ls, end - ls, key);
+}
+function otherUseAt(hay, start, end) {
+  const u = OTHER_USES.find((x) => {
+    if (x.field) return false; // a byline row never covers prose
+    for (let at = hay.indexOf(x.phrase, Math.max(0, end - x.phrase.length)); at >= 0 && at <= start; at = hay.indexOf(x.phrase, at + 1)) if (at + x.phrase.length >= end) return true;
+    return false;
+  });
+  return u ? u.phrase : null;
+}
+
 function huntPage(hs, html, title, typed) {
   const out = [];
   const typedLc = String(typed || '').toLowerCase();
-  let hay = huntDecode(String(html || '')) + '\n' + String(title || '');
-  if (typed) hay = hay.split(typed).join(' ');
-  if (hs.protRe) hay = hay.replace(hs.protRe, ' ');
+  let hay = huntText(html) + '\n' + String(title || '');
+  // What the reader typed and the open names are blanked, not cut, so the
+  // page as rendered (`raw`) keeps the same positions: a byline row is
+  // checked against the card's links there ("sniper" is a word of a key).
+  const raw = hay, blank = (m) => ' '.repeat(m.length);
+  if (typed) hay = hay.split(typed).join(blank(typed));
+  if (hs.protRe) hay = hay.replace(hs.protRe, blank);
   const addrs = [];
   String(html || '').replace(/\s(?:href|src|action|id|data-[a-z-]+)="([^"]*)"/gi, (m, v) => { addrs.push(huntDecode(v).toLowerCase()); return m; });
   hs.hunters.forEach((x) => {
@@ -627,6 +688,18 @@ function huntPage(hs, html, title, typed) {
       if (isName && !x.multi && x.h.alias) {
         const next = /^\s+([A-Z][A-Za-z]+)/.exec(after);
         if (next && x.own.indexOf(next[1].toLowerCase()) < 0) isName = false;
+      }
+      if (isName && !x.multi) {
+        const ai = authorUseAt(hay, start, start + hit.length, OTHER_USES, [], raw);
+        if (ai >= 0) { const k = OTHER_USES[ai].phrase + ' (byline)'; otherMet.set(k, (otherMet.get(k) || 0) + 1); isName = false; }
+      }
+      if (isName && !x.multi && otherNameAt(hay, start, start + hit.length, x.h.key)) {
+        const ph = otherUseAt(hay, start, start + hit.length);
+        if (ph) { otherMet.set(ph, (otherMet.get(ph) || 0) + 1); isName = false; }
+        else {
+          out.push({ kind: 'other', name: x.h.name, key: x.h.key, at: '…' + hay.slice(Math.max(0, start - 40), start + hit.length + 30).replace(/\s+/g, ' ') + '…' });
+          break;
+        }
       }
       if (isName) {
         out.push({ kind: 'text', name: x.h.name, key: x.h.key, at: '…' + hay.slice(Math.max(0, start - 50), start + hit.length + 30).replace(/\s+/g, ' ') + '…' });
@@ -795,7 +868,8 @@ function leaksIn(html, typed) {
   const key = [p.stage, p.chapter, p.bookmark, p.ceiling, p.horizon, p.floor].join('|');
   if (huntCache.key !== key) huntCache = { key, hs: huntSetup(VCA), ahead: aheadActions(VCA), standIns: standInsAhead(VCA, profile), expect: expectAt(p) };
   const lc = huntDecode(String(html || ''));
-  return huntPage(huntCache.hs, html, '', typed).map((f) => f.kind === 'address' ? f.name + ' (in an address: ' + f.at + ')' : f.name)
+  return huntPage(huntCache.hs, html, '', typed).map((f) => f.kind === 'address' ? f.name + ' (in an address: ' + f.at + ')'
+    : f.kind === 'other' ? f.name + ' (read as another name, in no reviewed phrase of tools/other-name-uses.json: ' + f.at + ')' : f.name)
     .concat(huntCache.ahead.filter((a) => lc.indexOf(a.text) >= 0).map((a) => 'an action from Chapter ' + a.chapter + ', past the horizon (' + a.key + ')'))
     .concat(huntCache.standIns.filter((x) => lc.indexOf(x.label) >= 0).map((x) => 'a stand-in naming Chapter ' + x.chapter + ', ahead of the reader (' + x.key + ')'))
     .concat(expectHits(huntCache.expect, html));
@@ -918,26 +992,32 @@ function classify(q, hits) {
  * invisible to the ranks). So for every phrasing whose answer the store puts
  * in the first three the reader may see, the page as rendered must link that
  * answer. A note is linked as #/c/<key> or opened in an entry (?note=<key>);
- * an entry as #/e/<type>/<slug>; a note shown only in part, by the part it
- * shows. A group member answered by the group's list,
- * a page and a dispute are not checked here (counted as such).
+ * an entry as #/e/<type>/<slug>; a guide, checklist, dispute or page by the
+ * address VCA.href builds for it; a note shown only in part, by the part it
+ * shows. A group member is its own entry, which the group's list links.
+ * Anything else is counted as not checked.
  */
-function pageLinks(html, key) {
+function pageLinks(html, key, kind) {
   const i = key.indexOf(':');
-  if (i > 0 && store.entity(key)) {
+  if ((!kind || kind === 'entity') && i > 0 && store.entity(key)) {
     const h = '#/e/' + key.slice(0, i) + '/' + key.slice(i + 1);
     return html.indexOf('href="' + h + '"') >= 0 || html.indexOf('href="' + h + '?') >= 0;
   }
-  if (store.claim(key)) {
+  if ((!kind || kind === 'claim') && store.claim(key)) {
     return html.indexOf('href="#/c/' + key + '"') >= 0 || html.indexOf('href="#/c/' + key + '?') >= 0 ||
       new RegExp('[?&]note=' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=["&])').test(html);
   }
-  return null;
+  // A guide, checklist, dispute or page: the address the page builds for it.
+  const other = { guide: () => VCA.href('guide', key), checklist: () => VCA.href('checklist', key), dispute: () => VCA.href('dispute', key),
+    page: () => { const p = store.page ? store.page(key) : null; return p && p.route ? VCA.href.apply(null, p.route) : null; } };
+  const f = kind && other[kind], h = f ? f() : null;
+  if (!h) return null;
+  return html.indexOf('href="' + h + '"') >= 0 || html.indexOf('href="' + h + '?') >= 0;
 }
 function pageCheck(c, html) {
   if (c.outcome !== 'top3' || html === null) return undefined;
   const row = c.rows.find((r) => r.expected && r.shown);
-  if (!row || row.kind === 'page' || row.kind === 'dispute') return 'unchecked';
+  if (!row) return 'unchecked';
   // A note the reader may see only in part (its action) is a card without a
   // link: it is on the page when the page prints the part shown.
   if (row.partial) {
@@ -946,7 +1026,7 @@ function pageCheck(c, html) {
     const esc = VCA.ui && VCA.ui.esc ? VCA.ui.esc : (x) => x;
     return html.indexOf(esc(part)) >= 0 ? 'on' : 'off';
   }
-  const on = pageLinks(html, row.key);
+  const on = pageLinks(html, row.key, row.kind);
   return on === null ? 'unchecked' : on ? 'on' : 'off';
 }
 
@@ -1319,7 +1399,9 @@ function main() {
       return o;
     })() : undefined,
     timing: { coldMs: Math.round(cold * 100) / 100, p50: pct(0.5), p95: pct(0.95), max: pct(1) },
-    leaks: leaks.length
+    leaks: leaks.length,
+    // Uses of a held one-word name passed as reviewed (round twenty, item C).
+    otherUses: { phrases: OTHER_USES.length, met: Object.fromEntries([...otherMet].sort()) }
   };
   if (labelsFile) summary.d040 = d040(results, questions, leaks, posArg);
 
@@ -1404,8 +1486,9 @@ function main() {
     pc.off.slice(0, 20).forEach((r) => console.log('  OFF PAGE ' + r.position + ' ' + r.id + ' "' + r.phrasing + '": the store\'s answer at ' + r.answerRank + ' is not on the page'));
     console.log('ask: page check: ' + pc.off.length + ' answer(s) in the store\'s first three are not on the page (' + pc.on + ' are; ' + pc.unchecked + ' not checked)');
   } else {
-    console.log('ask: page check: all ' + pc.on + ' answers in the store\'s first three are on the page (' + pc.unchecked + ' groups, pages or disputes not checked)');
+    console.log('ask: page check: all ' + pc.on + ' answers in the store\'s first three are on the page (' + pc.unchecked + ' not checked)');
   }
+  console.log('ask: other-name uses: ' + OTHER_USES.length + ' reviewed phrase(s); met on search pages: ' + (otherMet.size ? [...otherMet].map(([k, v]) => k + ' ×' + v).join(', ') : 'none'));
   const floor = parseFloat(arg('--floor', 'NaN'));
   if (!isNaN(floor) && summary.main.pass !== null && summary.main.pass < floor) {
     console.log('ask: ' + (bankName ? bankName + ' ' : '') + 'main-phrasing pass rate ' + summary.main.pass + '% is below the floor of ' + floor + '%');

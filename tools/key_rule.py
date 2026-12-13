@@ -44,6 +44,12 @@ that is not a mission or chapter and is graded no higher than the note
 ("Ocean Beach", a region and a mission): the page prints it as that entry's.
 A dispute's floor grade and chapter are the lowest of its notes'.
 
+A one-word name of a person or a group means the ordinary word, and is
+not flagged, when every note behind the key leaves the person out: none
+links them, none writes the name with a capital, and each uses the word
+in lower case in its text, detail, action or asks ("rob-almost-any-store",
+"easter-egg-lucky-dog"; round twenty, item C). ONE_WORD_ALLOW stays for
+words no note writes out.
 One-word names (round thirteen) are judged the same way, with one narrowing:
 in (c), a grade 1 name with a chapter no later than the earliest chapter at
 which the note can pass is not "never passes": a reader past that point is
@@ -100,6 +106,32 @@ def spoilery_keys(model):
     for row in model.claim_entities:
         links.setdefault(row["claim"], []).append(row["entity"])
 
+    asks = {}
+    for row in getattr(model, "claim_asks", []) or []:
+        asks.setdefault(row["claim"], []).append(row.get("text") or "")
+
+    def means_word(note_keys, word, ek):
+        # Round twenty, item C (js/profile.js keyMeansWord reads keys the
+        # same way). A key has no capitals, so a one-word name of a person
+        # or a group in it means the ordinary word only when every note
+        # behind the key leaves the person out: none links them, none writes
+        # the name with a capital, and each uses it in lower case (text,
+        # detail, action, or the ways a reader asks). Otherwise the person.
+        if not note_keys:
+            return False
+        lower = re.compile(r"(?:^|[^A-Za-z0-9])" + re.escape(word) + r"(?![A-Za-z0-9])")
+        upper = re.compile(r"(?:^|[^A-Za-z0-9])" + re.escape(word[:1].upper() + word[1:]) + r"(?![A-Za-z0-9])")
+        for k in note_keys:
+            c = model.claims.get(k) or {}
+            if ek in links.get(k, []):
+                return False
+            prose = " \n ".join(x for x in (c.get("text"), c.get("detail"), c.get("action")) if x)
+            if upper.search(prose):
+                return False
+            if not (lower.search(prose) or any(lower.search(a) for a in asks.get(k, []))):
+                return False
+        return True
+
     def story_ordered(ek):
         sub = model.subtype.get(ek)
         return bool(sub and sub[0] == "mission" and sub[1].get("story_order") is not None)
@@ -135,7 +167,7 @@ def spoilery_keys(model):
                 chs.append(model.entities[x]["chapter"])
         return min(chs) if chs else None
 
-    def check(kind, key, tail, g, ch, claim_links, passes_base, pch=None, own=None, pass_ch=None):
+    def check(kind, key, tail, g, ch, claim_links, passes_base, pch=None, own=None, pass_ch=None, notes=()):
         # `own` is (grade, chapter) of the note itself, for one-word names.
         # D-043: a grade 1 note placed in a chapter shows at limit 0 there,
         # beside grade 1 things of that chapter or earlier; a grade 1 thing
@@ -162,6 +194,8 @@ def spoilery_keys(model):
             if not _spells(tail, s):
                 continue
             one = "-" not in s
+            if one and e["type"] in ONE_WORD_TYPES and means_word(notes, s, ek):
+                continue
             g, ch = own if (one and own) else (g_all, ch_all)
             lim = (0 if (g == 1 and pch) else g) if one else lim_all
             eg = e.get("spoiler") or 0
@@ -193,7 +227,7 @@ def spoilery_keys(model):
         g, ch = floor_of(c)
         passes_base = c.get("spoils_until_mission") is not None or c.get("spoils_until_chapter") is not None
         hits = check("claim", key, key.split(".", 1)[1] if "." in key else key, g, ch, links.get(key, []), passes_base,
-                     placed(c, key), None, pass_chapter(c, key))
+                     placed(c, key), None, pass_chapter(c, key), notes=(key,))
         if hits:
             out.append(("claim", key, hits))
     for key in sorted(model.disputes):
@@ -204,7 +238,52 @@ def spoilery_keys(model):
         pchs = [placed(c, c["_key"]) for c in cs if floor_of(c)[0] == 1 and c.get("_key")]
         pchs = [p for p in pchs if p]
         tail = key[len("dispute."):] if key.startswith("dispute.") else key
-        hits = check("dispute", key, tail, g, ch, [], False, min(pchs) if pchs else None)
+        hits = check("dispute", key, tail, g, ch, [], False, min(pchs) if pchs else None,
+                     notes=tuple(c["_key"] for c in cs if c.get("_key")))
         if hits:
             out.append(("dispute", key, hits))
+    return out
+
+
+def self_test(model):
+    """Round twenty, item C: the person-or-word reading, checked on this
+    build's own data. Takes the first one-word person with a grade (by key)
+    and the first grade 0 note with no action, and asks spoilery_keys about
+    four copies of the note whose keys spell the person's name:
+      a key the note means as the word (asked in lower case, never named,
+      not linked): not flagged;
+      the same key on a note that links the person, on a note that never
+      uses the word, and on a note that writes the name with a capital:
+      each flagged.
+    -> [failure, ...]; empty when the rule reads keys as it should."""
+    from types import SimpleNamespace
+    person = next((k for k in sorted(model.entities)
+                   if (model.entities[k].get("type") in ONE_WORD_TYPES and not model.entities[k].get("stub")
+                       and (model.entities[k].get("spoiler") or 0) >= 1
+                       and re.fullmatch(r"[a-z]{3,}", _slug(model.entities[k].get("name") or ""))
+                       and _slug(model.entities[k].get("name")) not in ONE_WORD_ALLOW)), None)
+    note = next((k for k in sorted(model.claims)
+                 if not (model.claims[k].get("spoiler") or model.claims[k].get("action") or model.claims[k].get("dispute")
+                         or model.claims[k].get("spoils_until_chapter") or model.claims[k].get("spoils_until_mission"))), None)
+    if not person or not note:
+        return ["key rule self-test: no graded one-word person or no grade 0 note in this build"]
+    e = dict(model.entities[person])
+    w = _slug(e["name"])
+    base = dict(model.claims[note], chapter_from=None)
+    text = re.sub(r"(?i)(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", "it", base.get("text") or "")
+    mk = lambda **kw: dict(base, text=text, detail=None, **kw)
+    k_word, k_link, k_none, k_cap = (f"x.{w}-almost-any-store", f"x.{w}-sells-cars", f"x.{w}-third-case", f"x.{w}-fourth-case")
+    shadow = SimpleNamespace(
+        entities={person: e},
+        claims={k_word: mk(), k_link: mk(), k_none: mk(), k_cap: dict(mk(), text=text + " " + e["name"] + " is there.")},
+        claim_entities=[{"claim": k_link, "entity": person, "ordinal": 1}],
+        claim_asks=[{"claim": k, "ordinal": 1, "text": f"can you {w} any store"} for k in (k_word, k_link, k_cap)],
+        subtype={}, disputes={})
+    flagged = {key for _, key, _ in spoilery_keys(shadow)}
+    out = []
+    if k_word in flagged:
+        out.append(f"key rule self-test: a key that means the word is refused (as {k_word})")
+    for k, why in ((k_link, "links the person"), (k_none, "never uses the word"), (k_cap, "writes the name with a capital")):
+        if k not in flagged:
+            out.append(f"key rule self-test: a key on a note that {why} is not refused (as {k})")
     return out

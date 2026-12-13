@@ -1659,10 +1659,12 @@ def check_slugs(model):
 def check_key_names(model):
     """A key is printed in addresses. It must not spell the name of a thing its note can be
     shown before (tools/key_rule.py has the rule). Fatal: rename the key."""
-    from key_rule import spoilery_keys
+    from key_rule import spoilery_keys, self_test
     for kind, key, hits in spoilery_keys(model):
         R.add("Fatal", f"{kind} `{key}` spells {'; '.join(hits)} in its key; rename it "
                        f"(python tools/rename_keys.py map.json, with --redirect once published)")
+    for failure in self_test(model):
+        R.add("Fatal", failure)
 
 
 def read_previous_keys():
@@ -1887,6 +1889,65 @@ def write_search_vocab(model, W):
                                "entity_type": g["type"], "kind": text_or_none(g.get("kind"))}, t)
 
 
+def write_not_person(model, W, ent_id, src_id):
+    """data/vocab.json "not_this_person" -> not_person_phrase (D-069).
+
+    Each row: phrase, entity (the person or group whose one-word name it
+    holds), source (the source key that shows the phrase is not them), why.
+    A row that does not fit is dropped and reported; it is never guessed."""
+    rows = model.vocab.get("not_this_person") or []
+    if not isinstance(rows, list):
+        R.add("Values not understood", "vocab.json not_this_person: a list of {phrase, entity, source, why}; ignored")
+        return
+    by_key = {s["key"]: u for u, s in model.sources.items()}
+    for i, r in enumerate(rows, 1):
+        r = r if isinstance(r, dict) else {}
+        ph, ek, sk, why = (str(r.get(f) or "").strip() for f in ("phrase", "entity", "source", "why"))
+        e = model.entities.get(ek)
+        names = [e["name"]] + list(e.get("aliases") or []) if e else []
+        one = [n for n in names if n and " " not in n.strip()]
+        fault = (not ph or " " not in ph) and "a phrase is two words or more" \
+            or not e and f"`{ek}` is not an entity" \
+            or e["type"] not in ("character", "faction") and f"`{ek}` is not a person or a group" \
+            or not any(re.search(r"(?<![A-Za-z0-9])" + re.escape(n) + r"(?![A-Za-z0-9])", ph, re.I) for n in one) \
+            and f"the phrase does not hold a one-word name of `{ek}`" \
+            or sk not in by_key and f"`{sk}` is not a source key" \
+            or not why and "why is empty"
+        if fault:
+            R.add("Values not understood", f"vocab.json not_this_person {i} `{ph}`: {fault}; dropped")
+            continue
+        W.ins("not_person_phrase", {"phrase": ph, "entity_id": ent_id[ek], "source_id": src_id[by_key[sk]], "why": why}, ph)
+
+
+def write_author_bylines(model, W, src_id):
+    """tools/other-name-uses.json rows with "field": "source.author" -> author_byline (D-069).
+
+    Each row names the sources whose Author field is the phrase. A source
+    that is unknown, or whose author is not exactly the phrase, is dropped
+    and reported."""
+    path = Path(ROOT) / "tools" / "other-name-uses.json"
+    if not path.exists():
+        return
+    try:
+        uses = json.loads(path.read_text(encoding="utf-8")).get("uses") or []
+    except ValueError as err:
+        R.add("Values not understood", f"tools/other-name-uses.json does not parse ({err}); no bylines")
+        return
+    by_key = {s["key"]: u for u, s in model.sources.items()}
+    for i, u in enumerate(uses, 1):
+        if not isinstance(u, dict) or u.get("field") != "source.author":
+            continue
+        ph, why = str(u.get("phrase") or "").strip(), str(u.get("why") or "").strip()
+        for k in u.get("sources") or []:
+            url = by_key.get(k)
+            fault = not ph and "no phrase" or not why and "why is empty" or not url and f"`{k}` is not a source key" \
+                or str(model.sources[url].get("author") or "").strip() != ph and f"`{k}`'s author is not `{ph}`"
+            if fault:
+                R.add("Values not understood", f"tools/other-name-uses.json {i} (source.author): {fault}; dropped")
+                continue
+            W.ins("author_byline", {"source_id": src_id[url], "author": ph, "why": why}, f"{k} byline")
+
+
 def write_db(model, db):
     W = Writer(db)
     ids = {}
@@ -1955,6 +2016,8 @@ def write_db(model, db):
                 W.ins("entity_source", {"entity_id": ent_id[k], "source_id": src_id[u]}, f"{k} <{u}>")
             else:
                 R.add("Bad source references", f"`{k}` cites <{u}>, which no sources file defines; dropped")
+    write_not_person(model, W, ent_id, src_id)
+    write_author_bylines(model, W, src_id)
     ref_cols = {"ends_with_mission_id", "giver_id", "parent_region_id", "region_id", "base_weapon_id", "base_vehicle_id", "set_id",
                 "location_id"}
     for k, (table, cols) in model.subtype.items():

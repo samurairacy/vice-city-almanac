@@ -2554,3 +2554,17 @@ and names it. On the tree with the withdrawn diff it fails with 51 and
 | Shelved | A rule that a price note does not lead its own entry (right, changes nothing now); a same-name rule (cost one answer, gained none) |
 | Taken | A typo rule for one doubled letter before an English ending ("corupted", "agressive"; "haunted" stays): one changed row in eight development sets, a gain. Six bank labels, each read from the texts |
 | Blind set 8 | Measures two engines in one opening, the shipped one and the one with the pretrained model beside it, read at page level as well as by rank. Before it: the movement of the four lines under data-only batches, per-position figures, a spread on the gain, and a timing of the first search under phone emulation, said to be an emulation |
+
+## D-077 · 2026-12-13 · The owner rules: an entry for every catalogue item, radio tracklists, the model on request
+
+Three questions that had been waiting were answered by the owner.
+
+| | |
+| :-- | :-- |
+| Catalogue items | Every garment, tattoo, haircut, mod part and the like gets its own entry. D-070 held them as notes first and deferred entries; the deferral ends. The notes stay: each is the sourced claim its items rest on |
+| How | An item entry is generated from its catalogue note, carries its price and where it is sold as facts, and links that note as its claim, so no entry is unsourced and no thin note is written per item. One catalogue goes first as a trial (tattoos, the smallest with prices) and is measured before the rest: the size of the export and the index, the first search's wait, the four lines, the page check, name clashes. The others follow only on those figures |
+| Radio | Station tracklists are wanted, as title and artist per station; no lyrics, no audio, no art. The reading tool declined to return the rows when first asked. It is asked again, plainly, one station page at a time; if it declines, that is reported to the owner and not routed round |
+| The model | Fetched only when the reader turns it on (about 25 MB, once), as recommended; the owner deferred. Nothing is fetched on a first visit. It ships only if blind set 8 shows the gain |
+| Stopping rule | The owner deferred it to the overseer. 95% and 85% in the first three on two fresh blind sets running, read at page level, stays as the bar at which search work stops and goes to upkeep. It is no longer when the project stops. Coverage is measured beside it: each kind of thing against its known total, with "no page gives it" recorded where that is the answer. Knowledge runs do not stop: a companion that is not re-checked goes stale |
+| dexerto.com | On hold at the owner's word. It is not opened in any browser or tool; its held notes stand as last read |
+| Still open | Whether the owner would weigh D-066 differently |

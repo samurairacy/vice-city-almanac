@@ -159,8 +159,14 @@ def check_questions(node: str) -> None:
             notices.append("question bank: " + msg + "; not yet fatal, see ASK_LEAKS_FATAL in tools/check.py")
     # The page holds what the store found (ask's page check): an answer the
     # store puts in the first three must be on the page the reader sees.
-    for x in off_page:
-        problem("question bank: " + x.replace("ask: ", "") + ":\n" + "\n".join(y for y in lines if y.strip().startswith("OFF PAGE"))[:1500])
+    # Each bank prints its OFF PAGE lines just before its own summary line.
+    start = 0
+    for i, x in enumerate(lines):
+        if x.startswith("ask: page check"):
+            if "not on the page" in x:
+                own = [y for y in lines[start:i] if y.strip().startswith("OFF PAGE")]
+                problem("question bank: " + x.replace("ask: ", "") + ":\n" + "\n".join(own)[:1500])
+            start = i + 1
     if r.returncode != 0 and not below and not leaks and not off_page:
         problem("question harness failed:\n" + "\n".join(lines[-15:]))
 
