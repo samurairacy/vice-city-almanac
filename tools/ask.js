@@ -1197,7 +1197,7 @@ function main() {
         if (pageHtml !== null) c.best = bestBlock(pageHtml);
         if (q.wantsEmpty) {
           // The honest answer is "nothing documented yet".
-          const said = pageRemarks(pageHtml || '').some((t) => /nothing documented|Nothing you can see mentions|held back by your settings/i.test(t));
+          const said = pageRemarks(pageHtml || '').some((t) => /nothing documented|matches all of that|is an open question|Nothing you can see mentions|held back by your settings/i.test(t));
           c.outcome = !c.visible || said ? 'honest' : 'noisy';
         }
         if (judging) {

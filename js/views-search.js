@@ -395,14 +395,14 @@
     var why = weakWhy(r, shownHits, grouped);
     if (!why && isOpenQuestion(lead)) {
       lines.push('<p class="search-note">' + typed(function () {
-        return 'Nothing documented yet answers this in full. The note below is an open question: what is known, and what no source read so far covers.';
+        return 'The first note below is an open question: what is known, and what no source read so far covers. Others may answer part of it.';
       }) + '</p>');
     } else if (why || (!grouped && shownHits.length && terms.length > 1 && !anyFull)) {
       lines.push('<p class="search-note">' + typed(function () {
         return (why === 'fault'
           ? 'Nothing documented yet describes that problem. These notes share some of its words; none is about it going wrong.'
           : why
-          ? 'Nothing documented yet answers all of that. These notes share some of its words; none is a direct answer.'
+          ? 'None of these notes matches all of that; each shares only some of its words.'
           : 'No single entry you can see matches every word, so these come closest.') +
           (absent.length ? ' Nothing documented that you can open mentions ' + absent.map(function (w) { return '“' + esc(w) + '”'; }).join(' or ') + '.' : '') +
           ' If something is not working, ' + link(href('page', 'stuck'), 'Stuck? lists known problems by symptom') + '.';
