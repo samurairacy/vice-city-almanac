@@ -1179,12 +1179,18 @@
     var claims = (d.claims || []).map(claimOf).filter(Boolean)
       .sort(function (a, b) { return (a.firstSeen || '9').localeCompare(b.firstSeen || '9') || a.key.localeCompare(b.key); });
     var resolved = !!d.resolvedOn;
-    var letters = 'ABCDEFGH';
     var held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
-    var positions = claims.map(function (c, i) {
-      var v = visClaim(c, { scope: scope, ignoreFloor: true });
-      var letter = letters.charAt(i) || String(i + 1);
+    // Notes that share one pattern of voices (the same publishers for and
+    // against, one status) are one position about many things: three or more
+    // print as one block, its two sides side by side, with the things listed
+    // once, each a link to its note. A held note never joins a group.
+    var groups = groupPositions(claims, scope);
+    var positions = groups.map(function (g, i) {
+      var c = g.claims[0];
+      var letter = positionLabel(i);
       var glyph = i % 2 === 0 ? 'm-pos-a' : 'm-pos-b';
+      if (g.claims.length > 1) return groupedPosition(g, letter, glyph, opts);
+      var v = visClaim(c, { scope: scope, ignoreFloor: true });
       if (!v.open) {
         held.total++; held[v.reason || 'spoiler'] = (held[v.reason || 'spoiler'] || 0) + 1; held.items.push(c);
         if (v.kind) { held.byKind = held.byKind || {}; held.byKind[v.kind] = (held.byKind[v.kind] || 0) + 1; }
@@ -1208,15 +1214,78 @@
     var allHeld = claims.length > 0 && held.total === claims.length;
     var q = allHeld ? 'A question about a part of the story you have not reached' : (d.question || 'Sources disagree');
     var head = '<div class="claim-head">' + statusChip(resolved ? 'confirmed' : 'disputed', { quiet: resolved }) +
-      (resolved ? '<span class="s-extra">Resolved ' + timeTag(d.resolvedOn) + '</span>' : '<span class="s-extra">' + plural(claims.length, 'position') + '</span>') + '</div>';
-    var body = '<div class="dpos" data-n="' + claims.length + '">' + positions.join('') + '</div>';
+      (resolved ? '<span class="s-extra">Resolved ' + timeTag(d.resolvedOn) + '</span>' : '<span class="s-extra">' + plural(groups.length, 'position') + '</span>') + '</div>';
+    var body = '<div class="dpos" data-n="' + groups.length + '">' + positions.join('') + '</div>';
     var settle = d.settleBy && !resolved && !allHeld ? '<div class="settle"><p class="plate">What would settle it</p><p>' + esc(d.settleBy) + '</p></div>' : '';
     var res = resolved && d.resolution && !allHeld ?'<div class="settle settle--done"><p class="plate">How it was settled</p><p>' + esc(d.resolution) + '</p></div>' : '';
-    var foot = '<div class="prov">' + (d.openedOn ? '<span><span class="prov-l">Open since</span> ' + timeTag(d.openedOn) + '</span>' : '') +
+    var foot = opts.full && !d.openedOn ? '' : '<div class="prov">' + (d.openedOn && !opts.full ? '<span><span class="prov-l">Open since</span> ' + timeTag(d.openedOn) + '</span>' : '') +
       (opts.full || allHeld ? '' : '<a class="prov-ev" href="' + esc(href('dispute', d.key)) + '">The whole question' + icon('chev') + '</a>') + '</div>';
     return '<article class="dispute' + (resolved ? ' is-resolved' : '') + '" data-s="' + (resolved ? 'confirmed' : 'disputed') + '">' +
       head + '<h3 class="dq">' + (opts.full || allHeld ? esc(q) : '<a href="' + esc(href('dispute', d.key)) + '">' + esc(q) + '</a>') + '</h3>' +
-      body + (held.total ? veil(held, scope) : '') + settle + res + foot + '</article>';
+      settle + body + (held.total ? veil(held, scope) : '') + res + foot + '</article>';
+  }
+
+  // Position labels: A to Z, then numbers, never both in one list.
+  function positionLabel(i) { return i < 26 ? String.fromCharCode(65 + i) : String(i + 1); }
+
+  // The voices of a note, for grouping: stance and publisher of each source
+  // that takes a side (two pages of one publisher are one voice).
+  function voicePattern(c) {
+    var seen = {};
+    (c.sources || []).forEach(function (s) {
+      if (s.stance === 'mentions') return;
+      var src = sourceOf(s.source);
+      seen[s.stance + ':' + (src ? (src.publisherKey || src.key) : s.source)] = true;
+    });
+    return c.status + '|' + Object.keys(seen).sort().join('|');
+  }
+  function groupPositions(claims, scope) {
+    var by = {}, order = [];
+    claims.forEach(function (c) {
+      var v = visClaim(c, { scope: scope, ignoreFloor: true });
+      var k = v.open ? voicePattern(c) : 'held:' + c.key;
+      if (!by[k]) { by[k] = { claims: [] }; order.push(k); }
+      by[k].claims.push(c);
+    });
+    var out = [];
+    order.forEach(function (k) {
+      var g = by[k];
+      if (g.claims.length >= 3) out.push(g);
+      else g.claims.forEach(function (c) { out.push({ claims: [c] }); });
+    });
+    return out;
+  }
+  function groupedPosition(g, letter, glyph, opts) {
+    var side = function (stance) {
+      var marks = {}, list = [];
+      g.claims.forEach(function (c) {
+        (c.sources || []).forEach(function (s) {
+          if (s.stance !== stance) return;
+          var src = sourceOf(s.source); var vk = src ? (src.publisherKey || src.key) : s.source;
+          if (!marks[vk]) { marks[vk] = 1; list.push(sourceMark(s.source, { access: s.access })); }
+        });
+      });
+      return list.join('');
+    };
+    var things = g.claims.map(function (c) {
+      var e = (c.entities || [])[0];
+      var name = e ? entityChipText(e, c) : c.key;
+      return '<li><a class="claim-link" href="' + esc(href('claim', c.key)) + '">' + name + '</a></li>';
+    }).join('');
+    var n = g.claims.length;
+    return '<section class="pos pos--group" aria-label="Position ' + letter + ', ' + n + ' notes">' +
+      '<p class="pos-lbl"><svg aria-hidden="true" focusable="false"><use href="#' + glyph + '"></use></svg>Position ' + letter + '</p>' +
+      '<p class="muted pos-sub">' + esc(plural(n, 'note')) + ', each with the same sources on each side</p>' +
+      '<div class="pos-sides"><div><p class="plate">For</p><div class="pos-src">' + (side('supports') || '<span class="muted">No source in support</span>') + '</div></div>' +
+      '<div><p class="plate">Against</p><div class="pos-src">' + (side('contradicts') || '<span class="muted">None</span>') + '</div></div></div>' +
+      '<p class="pos-txt"><span class="muted">For example: </span>' + esc(g.claims[0].text) + '</p>' +
+      '<p class="muted">The same is said of each of these (' + esc(String(n)) + '):</p><ul class="pos-things">' + things + '</ul></section>';
+  }
+  // A note's first entry as link text: its name if the reader may see it.
+  function entityChipText(key, c) {
+    var e = entityOf(key);
+    if (!e) return esc(c.key);
+    return esc(visName(e));
   }
 
   /* ================================================================

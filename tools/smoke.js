@@ -1321,13 +1321,23 @@ function sourceTitles() {
         if (vs.redacted && h.indexOf(vs.linkHeld ? 'Title and link held' : 'Title held') < 0) fail(tag + ': title held with no reason given');
       });
       if (vs.redacted) held++;
+      // An address graded apart from its title (round twenty-four) holds the
+      // links and prints the title. Worked out here from the row and the
+      // position, not asked of the rule: the grade, less a grade 1 from the
+      // reader's chapter or before; or a chapter past the reader's own.
+      const ag = src.addressSpoiler || 0, ac = src.addressChapter || null;
+      const addrHeld = ag > 0 && (((ag === 1 && ac && ac <= pos.chapter) ? 0 : ag) > pos.ceiling || (!!ac && ac > pos.chapter));
+      if (addrHeld && !vs.linkHeld) fail(tag + ': its address is graded ' + ag + (ac ? ' (Chapter ' + ac + ')' : '') + ', above this reader, and is still a link');
       if (vs.linkHeld) {
         linksHeld++;
-        if (!vs.redacted) fail(tag + ': a link is held but the title is not');
+        if (!vs.redacted && !addrHeld) fail(tag + ': a link is held but the title is not, and the address grade does not hold it');
         [['row', row], ['card', card], ['mark', mark]].forEach(([w, h]) => { if (sourceLinks(src, h).length) fail(tag + ': its address is a link on its ' + w + ', though it spells what the title held'); });
         if (recRoute) {
           const page = recRoute.handler({ key: src.key }, {}).html, text = huntDecode(page);
-          if (text.indexOf(src.title) >= 0 || text.indexOf(half) >= 0 || (src.url && text.indexOf(src.url) >= 0)) fail(tag + ': its record page prints its title or address');
+          // A held title is on the record page in no form; a held link only
+          // loses its address (the title it prints is open).
+          if (vs.redacted && (text.indexOf(src.title) >= 0 || text.indexOf(half) >= 0)) fail(tag + ': its record page prints its held title');
+          if (src.url && text.indexOf(src.url) >= 0) fail(tag + ': its record page prints its held address');
         }
       } else if (vs.redacted && src.url && !sourceLinks(src, row).length) fail(tag + ': the title is held but the link is gone, though the address does not spell it');
     });
@@ -1414,6 +1424,30 @@ function sourceTitles() {
       if (vis.source(src).linkHeld) fail(tag + ': held from a finished reader');
     } finally { src.addressSpoiler = was[0]; src.addressChapter = was[1]; profile.reset(); }
     notes.push('address grade: one source graded in memory, its links held at Chapter 1, ceiling 0, with its title printed; a same-titled source not held; shown in reach and when finished');
+  })();
+  // Both graded: the title and its links are held, with the one reason, and
+  // the record page shows neither; a finished reader sees both.
+  (function titleAndAddressGrade() {
+    profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0 });
+    const full = (x) => { const v = vis.source(x); return v.open && !v.redacted && !v.address && !v.linkHeld; };
+    const src = store.sources().find((x) => x.url && !x.titleSpoiler && !x.addressSpoiler && x.title && full(x));
+    if (!src) { fail('title and address grade: no source shown in full at Chapter 1, ceiling 0'); return; }
+    const tag = 'title and address grade [' + src.key + ']';
+    const was = [src.titleSpoiler, src.titleChapter, src.addressSpoiler, src.addressChapter];
+    try {
+      src.titleSpoiler = 2; src.titleChapter = 3; src.addressSpoiler = 2; src.addressChapter = 3;
+      const vs = vis.source(src), row = VCA.ui.sourceRow(src), card = VCA.ui.sourceCard(src), mark = VCA.ui.sourceMark(src);
+      if (!vs.redacted || !vs.linkHeld) fail(tag + ': graded 2 (Chapter 3) twice, not held whole at Chapter 1, ceiling 0');
+      if (huntDecode(row + card).indexOf(src.title) >= 0) fail(tag + ': the graded title is printed');
+      if (sourceLinks(src, row + card + mark).length) fail(tag + ': the graded address is still a link');
+      if (row.indexOf('Title and link held') < 0) fail(tag + ': held with no reason given');
+      const page = recRoute.handler({ key: src.key }, {}), text = huntDecode(page.html);
+      if (text.indexOf(src.title) >= 0 || String(page.title).indexOf(src.title) >= 0 || text.indexOf(src.url) >= 0) fail(tag + ': its record page prints the title or the address');
+      profile.reset(); profile.placeAt({ stage: 'finished' });
+      const fv = vis.source(src);
+      if (fv.redacted || fv.linkHeld) fail(tag + ': held from a finished reader, so the fixture cannot bite');
+    } finally { src.titleSpoiler = was[0]; src.titleChapter = was[1]; src.addressSpoiler = was[2]; src.addressChapter = was[3]; profile.reset(); }
+    notes.push('title and address grade: one source graded both ways in memory, held whole with one reason at Chapter 1, ceiling 0; shown once finished');
   })();
   // A reader who peeks on a held source's record has chosen to see it: the
   // full title and both links, and a way to hide it again.
@@ -1852,12 +1886,37 @@ expectAbsent();
 chapterGrammar();
 proseFixtures();
 grammarFixtures();
+/* ---------- a period after an abbreviation (round twenty-four) ----------
+ *
+ * "ft.", "Mr.", "No." and the like do not end a sentence: a held name after
+ * one is stood in mid-sentence, in small letters, and the words around it
+ * stay one sentence. Notes made here, never added.
+ */
+function abbrevFixture() {
+  const vis = VCA.vis;
+  profile.reset(); profile.set({ ceiling: 0 });
+  const h = vis.heldNames().filter((x) => x.type === 'character' && /^[A-Z][a-z]{3,}$/.test(x.name) && !x.alias).sort((a, b) => (a.key < b.key ? -1 : 1))[0];
+  if (!h) { fail('abbreviation fixture: no held one-word character at ceiling 0'); return; }
+  let n = 0;
+  ['Mr.', 'Dr.', 'ft.', 'feat.', 'vs.'].forEach((ab) => {
+    const t = 'A track by Kaidi ' + ab + ' ' + h.name + ' plays here.', r = vis.redact(t);
+    n++;
+    if (r.indexOf(h.name) >= 0) fail('abbreviation fixture: the held name prints after "' + ab + '"');
+    else if (!/^ [a-z]/.test(r.slice(r.indexOf(ab) + ab.length, r.indexOf(ab) + ab.length + 2))) fail('abbreviation fixture: after "' + ab + '" the stand-in reads as if a sentence began');
+  });
+  const end = vis.redact('It ends here. ' + h.name + ' is next.');
+  n++;
+  if (!/here\. [A-Z]/.test(end)) fail('abbreviation fixture: a real sentence end no longer capitalises the stand-in after it');
+  notes.push('abbreviation fixture: ' + n + ' check(s): a held name after "Mr.", "Dr.", "ft.", "feat." and "vs." is stood in mid-sentence; a real sentence end still opens one');
+}
+
 dataKindFixture();
 tieFixtures();
 oneWordFixture();
 notPersonPhrases();
 bylineFixture();
 actionMissionFixture();
+abbrevFixture();
 endingsFixture();
 aliasVeilFixture();
 searchHeldNameFixture();

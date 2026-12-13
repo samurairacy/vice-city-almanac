@@ -534,9 +534,9 @@
   }
 
   function sideCounts(claims) {
-    var letters = 'ABCDEFGH';
+    if (claims.length > 8) return '';   // a long list says nothing a reader can use; the positions above show their sides
     return '<p class="muted">' + esc(claims.map(function (c, i) {
-      return 'Position ' + (letters.charAt(i) || String(i + 1)) + ': ' + plural(c.supportCount, 'source') + ' for' +
+      return 'Position ' + (i < 26 ? String.fromCharCode(65 + i) : String(i + 1)) + ': ' + plural(c.supportCount, 'source') + ' for' +
         (c.contradictCount ? ', ' + num(c.contradictCount) + ' against' : '');
     }).join(' · ')) + '</p>';
   }
@@ -650,13 +650,14 @@
       kicker: resolved ? 'Settled question' : 'Open question', crumbs: crumbs,
       meta: d.openedOn ? '<span class="muted">Open since ' + esc(u.date(d.openedOn, 'long')) + '</span>' : null
     });
-    var body = u.disputeBlock(Object.assign({}, d, { question: 'The positions side by side' }), { full: true });
+    var body = u.disputeBlock(Object.assign({}, d, { question: 'What each side says' }), { full: true });
     body += sideCounts(claims);
     if (!resolved && !d.settleBy) {
       body += u.note('info', '<b>What would settle it.</b> Nobody has written that down for this question yet. As a rule, a statement from Rockstar, or a careful first-hand test on the current game version, would settle most of these.');
     }
-    body += section(u.sectionHead('Each position in full', { kicker: 'Evidence', count: claims.length }) +
-      claims.map(function (c) { return u.claimCard(c, { noDispute: true, scope: scope, showEntities: true }); }).join(''));
+    var cards = claims.map(function (c) { return u.claimCard(c, { noDispute: true, scope: scope, showEntities: true }); }).join('');
+    body += section(u.sectionHead('Each note in full', { kicker: 'Evidence', count: claims.length }) +
+      (claims.length > 8 ? '<details class="fold"><summary>Show all ' + esc(String(claims.length)) + ' notes</summary>' + cards + '</details>' : cards));
     body += u.note('info', '<b>Seen this first-hand?</b> Tell us what happened in your game, on which platform and version. ' +
       '<a href="' + esc(page('about/corrections', { d: d.key })) + '">Report what you saw</a>');
     return { title: vis().title(question, 70), html: wrap(head, body) };

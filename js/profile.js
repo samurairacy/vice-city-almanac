@@ -1210,15 +1210,23 @@
     return !(caps === 0 || (caps === 1 && atStart && /^[A-Z]/.test(hit)));
   }
 
+  // A period after one of these does not end a sentence: "Kaidi Tatham ft.
+  // Bembe Segue", "Mr. Groove", "Op. 27" (the radio lists, round twenty-four).
+  var ABBREV_END = /(?:^|[^A-Za-z0-9])(?:ft|feat|Mr|Mrs|Ms|Dr|St|No|Op|Pt|vs|Vol|Jr|Sr)\.$/;
+  function abbrevAt(text, i) { return text.charAt(i) === '.' && ABBREV_END.test(text.slice(Math.max(0, i - 6), i + 1)); }
   function sentenceBounds(text) {
     var out = [], re = /[.!?]["”’')\]]?\s+(?=["“'‘(\[]?[A-Z0-9$])/g, at = 0, m;
-    while ((m = re.exec(text))) { out.push([at, m.index + m[0].length]); at = m.index + m[0].length; }
+    while ((m = re.exec(text))) {
+      if (abbrevAt(text, m.index)) continue;
+      out.push([at, m.index + m[0].length]); at = m.index + m[0].length;
+    }
     out.push([at, text.length]);
     return out;
   }
 
   function isSentenceStart(out) {
-    return /^[\s"“'‘(\[]*$/.test(out) || /[.!?]["”’')\]]?\s+["“'‘(\[]?$/.test(out) || /\n\s*$/.test(out);
+    var m = /[.!?]["”’')\]]?\s+["“'‘(\[]?$/.exec(out);
+    return /^[\s"“'‘(\[]*$/.test(out) || (!!m && !abbrevAt(out, m.index)) || /\n\s*$/.test(out);
   }
 
   // Find every held name in the text, with the span it will replace.
