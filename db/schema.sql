@@ -472,7 +472,8 @@ INSERT INTO relation_type (code, label, inverse_label, sort_order, note) VALUES
   ('trains',          'trains',               'is trained by',        7, NULL),
   ('sold-at',         'is sold at',           'sells',                8, NULL),
   ('member-of',       'is a member of',       'has member',           9, NULL),
-  ('operates-in',     'operates in',          'is territory of',     10, NULL);
+  ('operates-in',     'operates in',          'is territory of',     10, NULL),
+  ('made-by',         'is made by',           'makes',               11, 'A vehicle and the maker whose name it carries (D-067)');
 
 -- Which entity types a relation may join. NULL type = any type.
 -- Enforced by triggers on entity_relation (section 5).
@@ -507,6 +508,8 @@ INSERT INTO relation_rule (relation_type, from_type, to_type) VALUES
   ('member-of',       NULL, 'collectible-set'),         -- any kind may belong to a set (D-067)
   ('operates-in',     'faction',   'region'),
   ('operates-in',     'faction',   'location');
+-- made-by (vehicle to manufacturer) is a rule in data/vocab.json relation_rule: its
+-- to-type is a kind declared in data, seeded after this table (D-067).
 
 -- Game-content vocabularies named by the research contract: seeded.
 CREATE TABLE mission_kind (

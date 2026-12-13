@@ -1821,6 +1821,13 @@ def seed_vocab(db, vocab):
             db.execute(f'INSERT INTO "{table}" ({", ".join(names)}) VALUES ({", ".join("?" * len(names))})',
                        [code, nxt] + [row[k] for k in sorted(row)])
             nxt += 1
+    # A relation rule that names a kind declared in data: seeded after the kinds, so the
+    # foreign key to entity_type holds (D-067). [relation, from_type, to_type]; null = any type.
+    for rr in vocab.get("relation_rule") or []:
+        try:
+            db.execute("INSERT OR IGNORE INTO relation_rule (relation_type, from_type, to_type) VALUES (?, ?, ?)", list(rr))
+        except (sqlite3.Error, TypeError, ValueError) as err:
+            R.add("Unknown vocabulary", f"vocab.json relation_rule {rr!r}: {err}; dropped")
     for i, fa in enumerate(vocab.get("fact_attribute") or [], 1):
         db.execute("INSERT INTO fact_attribute (code, label, sort_order, note, entity_type, value_type, unit) "
                    "VALUES (?, ?, ?, ?, ?, ?, ?)", (fa["code"], fa["label"], i, fa.get("note"),
