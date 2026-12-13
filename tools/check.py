@@ -141,6 +141,7 @@ def check_questions(node: str) -> None:
     below = [x for x in lines if "below the floor" in x]
     leaks = [x for x in lines if "print a name the reader may not see" in x]
     warnings = [x for x in lines if x.startswith("ask: warning")]
+    off_page = [x for x in lines if x.startswith("ask: page check") and "not on the page" in x]
     if not summary:
         problem("question harness did not run:\n" + "\n".join(lines[-15:]))
         return
@@ -156,7 +157,11 @@ def check_questions(node: str) -> None:
             problem("question bank: " + msg + ":\n" + "\n".join(x for x in lines if x.strip().startswith("LEAK"))[:1500])
         else:
             notices.append("question bank: " + msg + "; not yet fatal, see ASK_LEAKS_FATAL in tools/check.py")
-    elif r.returncode != 0 and not below:
+    # The page holds what the store found (ask's page check): an answer the
+    # store puts in the first three must be on the page the reader sees.
+    for x in off_page:
+        problem("question bank: " + x.replace("ask: ", "") + ":\n" + "\n".join(y for y in lines if y.strip().startswith("OFF PAGE"))[:1500])
+    if r.returncode != 0 and not below and not leaks and not off_page:
         problem("question harness failed:\n" + "\n".join(lines[-15:]))
 
 

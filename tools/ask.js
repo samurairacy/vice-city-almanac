@@ -911,6 +911,45 @@ function classify(q, hits) {
   return { outcome, rows, total: hits.length, visible: visibleRank, answerRank: firstVisible };
 }
 
+/* ---------- the page holds what the store found ----------
+ *
+ * The figures above rank store.query's hits; the reader sees the search page,
+ * which may drop or fold hits on its way (a filter in views-search.js is
+ * invisible to the ranks). So for every phrasing whose answer the store puts
+ * in the first three the reader may see, the page as rendered must link that
+ * answer. A note is linked as #/c/<key> or opened in an entry (?note=<key>);
+ * an entry as #/e/<type>/<slug>; a note shown only in part, by the part it
+ * shows. A group member answered by the group's list,
+ * a page and a dispute are not checked here (counted as such).
+ */
+function pageLinks(html, key) {
+  const i = key.indexOf(':');
+  if (i > 0 && store.entity(key)) {
+    const h = '#/e/' + key.slice(0, i) + '/' + key.slice(i + 1);
+    return html.indexOf('href="' + h + '"') >= 0 || html.indexOf('href="' + h + '?') >= 0;
+  }
+  if (store.claim(key)) {
+    return html.indexOf('href="#/c/' + key + '"') >= 0 || html.indexOf('href="#/c/' + key + '?') >= 0 ||
+      new RegExp('[?&]note=' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=["&])').test(html);
+  }
+  return null;
+}
+function pageCheck(c, html) {
+  if (c.outcome !== 'top3' || html === null) return undefined;
+  const row = c.rows.find((r) => r.expected && r.shown);
+  if (!row || row.kind === 'page' || row.kind === 'dispute') return 'unchecked';
+  // A note the reader may see only in part (its action) is a card without a
+  // link: it is on the page when the page prints the part shown.
+  if (row.partial) {
+    const part = String(row.text || '').replace(/^Do this:\s*/, '').slice(0, 60);
+    if (!part) return 'unchecked';
+    const esc = VCA.ui && VCA.ui.esc ? VCA.ui.esc : (x) => x;
+    return html.indexOf(esc(part)) >= 0 ? 'on' : 'off';
+  }
+  const on = pageLinks(html, row.key);
+  return on === null ? 'unchecked' : on ? 'on' : 'off';
+}
+
 /* ---------- the D-040 numbers, from the judges' labels ---------- */
 
 // The targets of decision D-040 (docs/qa/README.md), measured on labelled
@@ -1214,24 +1253,28 @@ function main() {
           }
           entry.pages.push(Object.assign({ phrasing: ph.text, variant: ph.variant }, judgePage(r.hits, r.meta, pageHtml)));
         }
-        let leak = [];
+        let leak = [], shownHtml = pageHtml;
         if (searchRoute && pos.stage !== 'finished') {
           try {
             wordingSink = [];
             const out = searchRoute.handler({}, { q: ph.text });
             pagesRendered++;
+            shownHtml = String(out.html || '');
             leak = leaksIn(String(out.html || '') + ' ' + String(out.title || ''), ph.text).concat(wordingSink);
             wordingSink = null;
           } catch (err) {
             leak = ['(page threw: ' + err.message + ')'];
           }
+        } else if (searchRoute && shownHtml === null && c.outcome === 'top3') {
+          try { shownHtml = String(searchRoute.handler({}, { q: ph.text }).html || ''); } catch (err) { shownHtml = ''; }
         }
+        const onPage = pageCheck(c, shownHtml);
         if (leak.length) leaks.push({ id: q.id, position: pos.name, phrasing: ph.text, names: leak });
         results.push({
           id: q.id, persona: q.persona || null, topic: q.topic || null, type: q.type || null,
           position: pos.name, variant: ph.variant, phrasing: ph.text, expect: q.expect || null,
           verdict: q.verdict || undefined, code: q.code || undefined, wantsEmpty: q.wantsEmpty || undefined,
-          outcome: c.outcome, saysNothing: c.saysNothing, best: c.best, answerRank: c.answerRank, total: c.total, visible: c.visible,
+          outcome: c.outcome, onPage: onPage, saysNothing: c.saysNothing, best: c.best, answerRank: c.answerRank, total: c.total, visible: c.visible,
           ms: Math.round(r.ms * 100) / 100, search: r.meta, leaks: leak, top: c.rows,
           cause: has('--why') ? (whyMissed(q, ph.text, c.outcome) || undefined) : undefined
         });
@@ -1351,6 +1394,17 @@ function main() {
     console.log('ask: ' + leaks.length + ' search page(s) print a name the reader may not see');
   } else {
     console.log('ask: leak hunt: ' + pagesRendered + ' search pages rendered, none prints a name the reader may not see');
+  }
+  // The page holds what the store found: an answer the store puts in the
+  // first three must be linked on the page the reader sees.
+  const pc = { on: 0, off: [], unchecked: 0 };
+  results.forEach((r) => { if (r.onPage === 'on') pc.on++; else if (r.onPage === 'off') pc.off.push(r); else if (r.onPage === 'unchecked') pc.unchecked++; });
+  if (pc.off.length) {
+    code = 1;
+    pc.off.slice(0, 20).forEach((r) => console.log('  OFF PAGE ' + r.position + ' ' + r.id + ' "' + r.phrasing + '": the store\'s answer at ' + r.answerRank + ' is not on the page'));
+    console.log('ask: page check: ' + pc.off.length + ' answer(s) in the store\'s first three are not on the page (' + pc.on + ' are; ' + pc.unchecked + ' not checked)');
+  } else {
+    console.log('ask: page check: all ' + pc.on + ' answers in the store\'s first three are on the page (' + pc.unchecked + ' groups, pages or disputes not checked)');
   }
   const floor = parseFloat(arg('--floor', 'NaN'));
   if (!isNaN(floor) && summary.main.pass !== null && summary.main.pass < floor) {

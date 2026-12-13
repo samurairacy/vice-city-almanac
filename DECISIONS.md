@@ -2535,3 +2535,22 @@ phrasing's page at four positions with and without it.
 | Gate | A page-level check goes into the gate: it fails if the page shows fewer answers than the engine returns. Until it is in, nothing that changes what a search page shows is gated without a page-level run |
 | Rule | For any change that holds more back, the test is what a reader who may see the answer has lost: the four lines, the wrongly-withheld count and the page itself. "No leaks" is half a result. The overseer read it as the whole |
 | Depth | A depth pass writes facts and links first; a new note only for what no held note states. A note whose only backing is one held note is that note said twice, and it outranked its source on five questions before it was cut |
+
+## D-076 · 2026-12-13 · The page check is in the gate; what the evening's batches settled
+
+The search engineer's check went into the question step: for every
+phrasing whose answer the engine puts in the first three a reader may
+see, the rendered search page must show that answer, or the gate fails
+and names it. On the tree with the withdrawn diff it fails with 51 and
+402 answers off the page; on live it passes. About 70 seconds a gate.
+
+| | |
+| :-- | :-- |
+| Order | The spoiler package is gated only after the check is live, so the check is the first thing that sees it. The narrow rewrite of the withdrawn diff gets a gate to itself: a change that removes links should be the only search-page change in its gate, so that whatever moves has one cause |
+| Seven answers | The package stops offering an action timed by a mission the reader has not reached. Seven bank answers go with it. Accepted: a later chapter's instruction with its mission names blanked is not an answer. The one worth keeping, the motel warning, was re-timed by the editor from the pages: the motel goes with Chapter 2's final mission, not with Chapter 1's end as the overseer had assumed |
+| Twin titles | A source row's address can spell an outcome, and the data holds an address only through the row's title grade. So the grade stays and an identical title on another row carries it. Cost: one walkthrough title hidden below the top setting. An address grade apart from the title grade is the proper fix, listed for the spoiler engineer |
+| Tests | A table of top-three changes cannot see an answer leaving the results altogether; one batch lost one that way and the bank's own counts gave it away. Every test now compares all four counts on both banks and names each phrasing that changes column |
+| Depth, again | A vehicle batch wrote 83 new notes where facts on the entries would do, and one outranked the entry it described. Sent back to be folded. A list of 321 notes that say only what a linked entry's summary says went to the editor; a ranking rule that would have made such notes wait was shelved, because it would hide the fault it routes round |
+| Shelved | A rule that a price note does not lead its own entry (right, changes nothing now); a same-name rule (cost one answer, gained none) |
+| Taken | A typo rule for one doubled letter before an English ending ("corupted", "agressive"; "haunted" stays): one changed row in eight development sets, a gain. Six bank labels, each read from the texts |
+| Blind set 8 | Measures two engines in one opening, the shipped one and the one with the pretrained model beside it, read at page level as well as by rank. Before it: the movement of the four lines under data-only batches, per-position figures, a spread on the gain, and a timing of the first search under phone emulation, said to be an emulation |
