@@ -12921,7 +12921,8 @@
       "region:kelly-county",
       "region:ambrosia",
       "location:thrillbilly-mud-club",
-      "region:moreau"
+      "region:moreau",
+      "location:leonida-state-prison"
     ],
     "sources": [
       {
@@ -12947,7 +12948,7 @@
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "patched_by": null,
     "dispute": null,
@@ -19237,7 +19238,8 @@
       "region:port-gellhorn",
       "region:salton",
       "region:tequesta",
-      "region:washington-island"
+      "region:washington-island",
+      "location:allied-crystal-sugar-refinery"
     ],
     "sources": [
       {
@@ -19260,7 +19262,7 @@
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -20008,7 +20010,8 @@
       "character:wyman",
       "region:grassrivers",
       "region:watson-bay",
-      "vehicle:wymans-67-dominator-buggy"
+      "vehicle:wymans-67-dominator-buggy",
+      "location:paradise-rv-park"
     ],
     "sources": [
       {
@@ -33852,7 +33855,7 @@
   {
     "id": "vehicles-travel.bravado-buffalo-07-price",
     "text": "The '07 Bravado Buffalo costs $8,000 to register and resells for $2,365 stolen; it has no tracker (gtadb.gg).",
-    "detail": "NiaMeowDB's best sale seen is $2,150; the two figures need not be the same kind.",
+    "detail": "NiaMeowDB's best sale seen is $2,150; the two figures need not be the same kind.\ngtaboss.gg's card gives $11,250 to register; gtadb.gg and NiaMeowDB both give $8,000, which is kept.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -33892,6 +33895,12 @@
         "access": "read",
         "basis": null,
         "note": "registration $8,000; best sale seen $2,150"
+      },
+      {
+        "url": "https://www.gtaboss.gg/gta-6/vehicles?page=7",
+        "stance": "contradicts",
+        "access": "read",
+        "note": "Card: register $11,250, sell $2,150 (read 14 Dec by the vehicle-prices researcher)."
       }
     ],
     "first_seen": "2026-11-19",
@@ -56345,8 +56354,8 @@
   },
   {
     "id": "vehicles-travel.sirius-axanthic-transgressor-price",
-    "text": "The Sirius Axanthic Transgressor costs $21,500 to register and resells for $6,060 stolen; it has no tracker (gtadb.gg).",
-    "detail": null,
+    "text": "The Sirius Axanthic Transgressor costs $100 to register and sells for $15,050 (gtaboss.gg); Push Square also gives $100 for registering a Wyman car.",
+    "detail": "gtadb.gg gives $21,500 and $6,060, the base '67 Transgressor's own figures, so they are not used here; it lists no tracker.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -56375,10 +56384,22 @@
     "sources": [
       {
         "url": "https://gtadb.gg/vehicles/sirius-axanthic-transgressor/",
-        "stance": "supports",
+        "stance": "contradicts",
         "access": "read",
         "basis": null,
-        "note": "Registration, resale value and tracker as given."
+        "note": "Registration $21,500 and resale $6,060: the base '67 Transgressor's figures; no tracker."
+      },
+      {
+        "url": "https://www.gtaboss.gg/gta-6/vehicles?page=8",
+        "stance": "supports",
+        "access": "read",
+        "note": "Card: register $100, sell $15,050 (read 14 Dec by the vehicle-prices researcher)."
+      },
+      {
+        "url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+        "stance": "supports",
+        "access": "read",
+        "note": "Registering a Wyman car at a Pay 'n' Spray costs $100."
       }
     ],
     "first_seen": "2026-11-19",
@@ -57538,8 +57559,8 @@
   },
   {
     "id": "vehicles-travel.albany-cuban-hermes-price",
-    "text": "The Albany Cuban Hermes costs $21,650 to register and resells for $5,850 stolen (gtadb.gg).",
-    "detail": null,
+    "text": "The Albany Cuban Hermes costs $6,500 to register and sells for $15,150 (gtaboss.gg).",
+    "detail": "gtadb.gg gives $21,650 and $5,850, which are the base '50 Hermes's own figures, so they are not used here.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -57567,10 +57588,16 @@
     "sources": [
       {
         "url": "https://gtadb.gg/vehicles/albany-cuban-hermes/",
-        "stance": "supports",
+        "stance": "contradicts",
         "access": "read",
         "basis": null,
-        "note": "Registration, resale value and tracker."
+        "note": "Registration $21,650 and resale $5,850: the base '50 Hermes's figures."
+      },
+      {
+        "url": "https://www.gtaboss.gg/gta-6/vehicles?page=7",
+        "stance": "supports",
+        "access": "read",
+        "note": "Card: register $6,500, sell $15,150 (read 14 Dec by the vehicle-prices researcher)."
       }
     ],
     "first_seen": "2026-11-19",
@@ -58873,7 +58900,7 @@
     "action_spoiler": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
     "chapter_to": null,
@@ -58934,7 +58961,7 @@
     "action_spoiler": null,
     "kind": "fact",
     "status": "reported",
-    "spoiler": 1,
+    "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
     "chapter_to": null,
@@ -61288,7 +61315,8 @@
       "albany narcos cavalcade standout location"
     ],
     "entities": [
-      "vehicle:albany-narcos-cavalcade"
+      "vehicle:albany-narcos-cavalcade",
+      "location:sahara-arena"
     ],
     "sources": [
       {
@@ -66747,7 +66775,8 @@
       "bravado king of swing youga standout location"
     ],
     "entities": [
-      "vehicle:bravado-king-of-swing-youga"
+      "vehicle:bravado-king-of-swing-youga",
+      "location:paradise-rv-park"
     ],
     "sources": [
       {
@@ -69824,7 +69853,8 @@
       "jobuilt phantom 1776 standout location"
     ],
     "entities": [
-      "vehicle:jobuilt-phantom-1776"
+      "vehicle:jobuilt-phantom-1776",
+      "location:allied-crystal-sugar-refinery"
     ],
     "sources": [
       {
@@ -78340,7 +78370,8 @@
       "vapid old glory caracara standout location"
     ],
     "entities": [
-      "vehicle:vapid-old-glory-caracara"
+      "vehicle:vapid-old-glory-caracara",
+      "location:allied-crystal-sugar-refinery"
     ],
     "sources": [
       {
@@ -91813,7 +91844,7 @@
     "detail": null,
     "kind": "fact",
     "status": "anecdotal",
-    "spoiler": 1,
+    "spoiler": 0,
     "spoils_until": null,
     "chapter_from": null,
     "chapter_to": null,

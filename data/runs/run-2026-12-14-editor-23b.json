@@ -1,0 +1,45 @@
+{
+ "run": {
+  "key": "run-2026-12-14-editor-23b",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "domains": [
+   "story-structure"
+  ],
+  "note": "editor-23b: a sweep of every source title and address against graded titles and outcome words (8 title grades); Jimmy De Santa's first appearance read on GTA6Info (read) and Fextralife (summary of the page's later part)."
+ },
+ "checks": [
+  {
+   "claim": "story-structure.jimmy-de-santa-who",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Grade 0 to 1 from Chapter 4. GTA6Info (re-read) and Fextralife (summary) put his one appearance in Headliners, Chapter 4, at a nightclub; Beebom's strip-club crowd added to the detail. first_seen set to 3 Dec, the earliest supporting page's date, as the gate requires."
+  },
+  {
+   "claim": "story-structure.cameos-earlier-games",
+   "checked_on": "2026-12-14",
+   "outcome": "weakened",
+   "status": "reported",
+   "note": "Jimmy De Santa taken out of the grade-0 list: his cameo is in a Chapter 4 mission and is held in his own note. The cast page now only mentions. Beebom alone now supports the list, so confirmed to reported.",
+   "was": "confirmed"
+  },
+  {
+   "claim": "community.evergreen-room-7304",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Grade 0 to 1 from Chapter 3: gtaside (in easter eggs b3) says the Evergreen room opens only once Chapter 2 is finished, so the room and what it holds are gameplay ahead before then. When unsure, higher. No page re-read here; the gate is from the activities researcher's read of gtaside."
+  },
+  {
+   "claim": "arsenal.tallaloko-knife-where",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "reported",
+   "note": "Grade 0 to 1 from Chapter 3: gtaside (in easter eggs b3) says the Evergreen room opens only once Chapter 2 is finished, so the room and what it holds are gameplay ahead before then. When unsure, higher. No page re-read here; the gate is from the activities researcher's read of gtaside."
+  }
+ ],
+ "retrievals": []
+}

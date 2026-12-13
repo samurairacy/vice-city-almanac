@@ -3457,7 +3457,8 @@
   ],
   "entities": [
    "chapter:chapter-1",
-   "location:jasons-house"
+   "location:jasons-house",
+   "activity:lethal-by-design-book"
   ],
   "sources": [
    {
@@ -3468,7 +3469,7 @@
    }
   ],
   "first_seen": "2026-12-05",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -8273,7 +8274,8 @@
    "mission:buy-lucia-a-necklace",
    "mission:get-the-chop",
    "mission:get-lucias-clothes",
-   "mission:coming-home"
+   "mission:coming-home",
+   "location:hamlet-correctional"
   ],
   "sources": [
    {
@@ -8296,7 +8298,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 3
@@ -8814,7 +8816,8 @@
    "mission:coming-home",
    "character:lucia-caminos",
    "mission:feng-shui",
-   "region:hamlet"
+   "region:hamlet",
+   "location:hamlet-correctional"
   ],
   "sources": [
    {
@@ -8838,7 +8841,7 @@
    }
   ],
   "first_seen": "2026-11-18",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -35516,7 +35519,8 @@
    "mission:downtown-memorial-bunker-trail",
    "character:downtown-memorial-old-man",
    "region:downtown",
-   "region:little-cuba"
+   "region:little-cuba",
+   "location:iaas-friends-of-freedom"
   ],
   "sources": [
    {
@@ -35539,7 +35543,7 @@
    }
   ],
   "first_seen": "2026-11-27",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 2
@@ -44791,11 +44795,11 @@
  },
  {
   "id": "story-structure.cameos-earlier-games",
-  "text": "Beebom lists nods to earlier games: Jimmy De Santa in a crowd outside a strip club, a cartoon that spoofs San Andreas's first mission, Wade Hebert and Dave Norton in a true-crime podcast, and a Phil Cassidy at an Ammu-Nation.",
+  "text": "Beebom lists nods to earlier games: a cartoon that spoofs San Andreas's first mission, Wade Hebert and Dave Norton in a true-crime podcast, and a Phil Cassidy at an Ammu-Nation.",
   "detail": "CJ and Big Smoke do not appear themselves: the cartoon, Macca and Friends, sends up the opening of San Andreas (Beebom). Beebom says the Ammu-Nation owner may be a different Phil Cassidy, and leaves a rumoured Tony Prince cameo unconfirmed.",
   "action": null,
   "kind": "fact",
-  "status": "confirmed",
+  "status": "reported",
   "spoiler": 0,
   "chapter_from": null,
   "chapter_to": null,
@@ -44815,17 +44819,15 @@
    "is cj in gta 6",
    "returning characters",
    "easter eggs from past games",
-   "jimmy de santa cameo",
    "phil cassidy gun shop",
    "tony prince cameo",
    "references to san andreas",
-   "dave norton podcast",
-   "michael's son in gta 6"
+   "dave norton podcast"
   ],
   "entities": [
    "location:phils-ammu-nation",
    "location:ammu-nation-stores",
-   "character:jimmy-de-santa"
+   "activity:jimmy-de-santa-cameo"
   ],
   "sources": [
    {
@@ -44837,14 +44839,14 @@
    },
    {
     "url": "https://screenrant.com/gta-6-cast-voice-actors/",
-    "stance": "supports",
+    "stance": "mentions",
     "access": "read",
     "basis": "assertion",
-    "note": "Jimmy De Santa in the credited cast."
+    "note": "The credited cast; it confirmed the Jimmy De Santa cameo, which this note no longer names."
    }
   ],
   "first_seen": "2026-11-19",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -44879,7 +44881,9 @@
    "do any old protagonists come back",
    "gta 4 crossover"
   ],
-  "entities": [],
+  "entities": [
+   "activity:niko-bellic-cameo"
+  ],
   "sources": [
    {
     "url": "https://beebom.com/gta-6-cameos/",
@@ -44897,7 +44901,7 @@
    }
   ],
   "first_seen": "2026-11-25",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,
   "impact": 1
@@ -49835,7 +49839,9 @@
    "easter eggs during missions",
    "niko cameo mission"
   ],
-  "entities": [],
+  "entities": [
+   "activity:niko-bellic-cameo"
+  ],
   "sources": [
    {
     "url": "https://www.gfinityesports.com/article/gta-6-roasts-one-of-gta-5s-worst-missions",
@@ -53488,12 +53494,12 @@
  {
   "id": "story-structure.jimmy-de-santa-who",
   "text": "Jimmy De Santa, Michael's son from GTA V, makes a short cameo as a self-styled crypto influencer, voiced again by his GTA V actor.",
-  "detail": "NiaMeowDB's credits give Danny Tamberelli as the voice. GTA6Info puts the cameo in one Chapter 4 mission and says he is not seen again.",
+  "detail": "NiaMeowDB's credits give Danny Tamberelli as the voice. GTA6Info and Fextralife put the cameo in the Chapter 4 mission Headliners, at a nightclub where he wants a VIP table, and GTA6Info says he is not seen again. Beebom has him in a crowd outside a strip club.",
   "action": null,
   "kind": "fact",
   "status": "anecdotal",
-  "spoiler": 0,
-  "chapter_from": null,
+  "spoiler": 1,
+  "chapter_from": 4,
   "chapter_to": null,
   "platform": null,
   "audience": [
@@ -53507,10 +53513,12 @@
    "is jimmy de santa in gta 6",
    "michael's son gta 6",
    "jimmy de santa gta 6",
-   "jimmy de santa character"
+   "jimmy de santa character",
+   "jimmy de santa cameo"
   ],
   "entities": [
-   "character:jimmy-de-santa"
+   "character:jimmy-de-santa",
+   "mission:headliners"
   ],
   "sources": [
    {
@@ -53518,7 +53526,7 @@
     "stance": "supports",
     "access": "read",
     "basis": "assertion",
-    "note": "Who the person is and where they are first met."
+    "note": "Who he is; first and only seen in Headliners, Chapter 4, at the Jack of Hearts (re-read 14 Dec)."
    },
    {
     "url": "https://meowdb.com/gta6/cast",
@@ -53526,9 +53534,23 @@
     "access": "read",
     "basis": "assertion",
     "note": "Credits Danny Tamberelli for the role."
+   },
+   {
+    "url": "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+    "stance": "supports",
+    "access": "snippet",
+    "basis": "assertion",
+    "note": "Easter-eggs page (edited 3 Dec): Jimmy De Santa in a nightclub during Headliners, after a VIP table; reached as a summary of the page's later part."
+   },
+   {
+    "url": "https://beebom.com/gta-6-cameos/",
+    "stance": "supports",
+    "access": "read",
+    "basis": "assertion",
+    "note": "Jimmy De Santa in a crowd outside a strip club."
    }
   ],
-  "first_seen": "2026-12-14",
+  "first_seen": "2026-12-03",
   "last_checked": "2026-12-14",
   "version": null,
   "dispute": null,

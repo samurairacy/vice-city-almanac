@@ -3282,6 +3282,10 @@
   "model": "Opus 5.5 (high), overseen by Fable 5.2",
   "domains": [
    "arsenal",
+   "community",
+   "completion",
+   "law-crime",
+   "story-structure",
    "world-activities"
   ],
   "note": "Entries 1 (activities) batch 1: race challenges, range courses, video games, race series, strip clubs."
@@ -3458,5 +3462,70 @@
    "world-activities"
   ],
   "note": "Activity depth 1: unlock, pay, place, repeatable and 100% for activities, from held notes; no new reads."
+ },
+ {
+  "key": "run-2026-12-14-editor-23b",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "domains": [
+   "story-structure"
+  ],
+  "note": "editor-23b: a sweep of every source title and address against graded titles and outcome words (8 title grades); Jimmy De Santa's first appearance read on GTA6Info (read) and Fextralife (summary of the page's later part)."
+ },
+ {
+  "key": "run-2026-12-14-words-10",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "domains": [
+   "completion",
+   "world-activities",
+   "community"
+  ],
+  "note": "Editor words-10: 13 'Rob' rewordings, five random-event notes re-led, two asks lines. No page re-read."
+ },
+ {
+  "key": "run-2026-12-14-editor-23",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "domains": [
+   "vehicles-travel",
+   "completion",
+   "world-activities",
+   "law-crime"
+  ],
+  "note": "Editor round 23: the overseer's list of 13 Dec (alias, grades, duplicates, three fee conflicts, Standout marks). No page re-read; gtaboss.gg figures as the vehicle-prices researcher read them on 14 Dec."
+ },
+ {
+  "key": "run-2026-12-14-credited-name",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "domains": [
+   "story-structure"
+  ],
+  "note": "Editor's read of the spoiler engineer's spoiler-r22: the credited role name Kevin Kueh added as an alias of the held Kevin Crumbles. No page re-read; the note's own detail gives the credits."
+ },
+ {
+  "key": "run-2026-12-14-entries-1-landmarks",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5 (high), overseen by Fable 5.2",
+  "domains": [
+   "arsenal",
+   "completion",
+   "law-crime",
+   "story-structure",
+   "vehicles-travel",
+   "world-activities"
+  ],
+  "note": "Entries 1 (landmarks) batch 1: WAiNK landmarks, places from theleonida.com's map cards, prisons, the Oceanarium."
  }
 ]

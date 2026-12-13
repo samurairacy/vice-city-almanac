@@ -780,12 +780,10 @@
     "id": "location:leaf-links",
     "type": "location",
     "name": "Leaf Links Golf Challenge",
-    "summary": "Full golf course at Leaf Links, Vice Beach.",
+    "summary": "Full golf course at Leaf Links, Vice Beach; the island of the same name has its own entry.",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [
-      "Leaf Links"
-    ],
+    "aliases": [],
     "attrs": {
       "region": "region:vice-beach",
       "kind": "poi",
@@ -805,7 +803,8 @@
     "spoiler": 0,
     "chapter": null,
     "aliases": [
-      "Mount Hailes"
+      "Mount Hailes",
+      "Mount Hailes Country Club"
     ],
     "attrs": {
       "region": "region:leonard-county",
@@ -843,7 +842,7 @@
     "id": "location:boone-speedway",
     "type": "location",
     "name": "Boone Speedway",
-    "summary": "Two-race track in the south-west corner of Hamlet.",
+    "summary": "Two-race track in the south-west corner of Hamlet; the area of the same name has its own entry.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -865,7 +864,9 @@
     "summary": "Two-race track in north Ambrosia, marked when you get close.",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "Ambrosia Raceway Park"
+    ],
     "attrs": {
       "region": "region:ambrosia",
       "kind": "poi",
@@ -3617,9 +3618,7 @@
     "summary": "San4San operation run from the Drip Drops sneaker shop in La Perle and an apartment across the alley.",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [
-      "Drip Drops"
-    ],
+    "aliases": [],
     "attrs": {
       "region": "region:la-perle",
       "kind": "hideout",
@@ -7601,7 +7600,10 @@
     "summary": "Unisex hair salon in Watson Bay (Mariana County).",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "Lori Scott Hair and Beauty",
+      "L. S. Hair & Beauty"
+    ],
     "attrs": {
       "region": "region:watson-bay",
       "kind": "shop",
@@ -10073,8 +10075,7 @@
     "spoiler": 0,
     "chapter": null,
     "aliases": [
-      "Dexter easter egg",
-      "Dexter kill room"
+      "Dexter easter egg"
     ],
     "attrs": {
       "kind": "easter-egg",
@@ -13516,7 +13517,7 @@
     "id": "region:boone-speedway",
     "type": "region",
     "name": "Boone Speedway",
-    "summary": "A racing venue in Hamlet, Vice-Dale County.",
+    "summary": "Area of Hamlet, Vice-Dale County, that the map names for its race track; the track has its own entry.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -13632,7 +13633,7 @@
     "id": "region:leaf-links",
     "type": "region",
     "name": "Leaf Links",
-    "summary": "An island in Vice City, Vice-Dale County.",
+    "summary": "An island in Vice City, Vice-Dale County; the golf course named for it has its own entry.",
     "spoiler": 0,
     "chapter": null,
     "aliases": [],
@@ -19897,7 +19898,9 @@
     "summary": "Marine park on Catalan Key, Vice City, with an orca tank and a dolphin tank.",
     "spoiler": 0,
     "chapter": null,
-    "aliases": [],
+    "aliases": [
+      "Oceanarium"
+    ],
     "attrs": {
       "region": "region:catalan-key",
       "kind": "poi",
@@ -20679,6 +20682,1669 @@
     },
     "sources": [
       "https://gta.wiki/w/Leonida"
+    ]
+  },
+  {
+    "id": "location:drip-drops",
+    "type": "location",
+    "name": "Drip Drops",
+    "summary": "One-off street clothing and sneaker store in La Perle, Vice City; the Illegal Sneaker Trade operation starts in its back room.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:la-perle",
+      "kind": "shop",
+      "services": [
+        "clothing",
+        "casual and street"
+      ]
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+      "https://www.keengamer.com/articles/guides/gta-6-all-clothing-and-shoe-store-locations/",
+      "https://meowdb.com/gta6/clothes"
+    ]
+  },
+  {
+    "id": "activity:grayson-pet-cemetery",
+    "type": "activity",
+    "name": "Grayson pet cemetery",
+    "summary": "A hidden pet cemetery in the Grayson woods, after Pet Sematary.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+      "https://gtaside.com/tips/gta6/easter-eggs/"
+    ]
+  },
+  {
+    "id": "activity:gliding-man-mystery",
+    "type": "activity",
+    "name": "The Gliding Man",
+    "summary": "An unsolved mystery around the Mount Kalaga fire-watch towers.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Gliding Man"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:key-lento-kill-room-garage",
+    "type": "activity",
+    "name": "Key Lento kill-room garage",
+    "summary": "A Dexter-style kill room in a garage on Surfside Drive, Key Lento.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Dexter kill-room garage"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:oceanarium-mermaid-tank",
+    "type": "activity",
+    "name": "Oceanarium mermaid tank",
+    "summary": "A mermaid display tank at the Vice City Oceanarium, Catalan Key.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Mermaid Display",
+      "Humanatee tank"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:starfish-island-vercetti-estate",
+    "type": "activity",
+    "name": "Vercetti Estate look-alike",
+    "summary": "A Starfish Island mansion modelled on the 2002 game's Vercetti Estate.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Vercetti Estate"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:sunlite-motel-chainsaw-scene",
+    "type": "activity",
+    "name": "Sunlite Motel chainsaw scene",
+    "summary": "Scarface's chainsaw scene, replayed at the Sunlite Motel, Ocean Beach.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Scarface motel",
+      "Apartment 3C"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Little Friend W-10"
+    },
+    "sources": [
+      "https://gtaside.com/tips/gta6/easter-eggs/",
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:jimmy-de-santa-cameo",
+    "type": "activity",
+    "name": "Jimmy De Santa cameo",
+    "summary": "GTA V's Jimmy De Santa among the crowd.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:niko-bellic-cameo",
+    "type": "activity",
+    "name": "Niko Bellic cameo",
+    "summary": "GTA IV's Niko Bellic in late story cutscenes.",
+    "spoiler": 2,
+    "chapter": 5,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:talking-parrot-stash",
+    "type": "activity",
+    "name": "Talking parrot",
+    "summary": "A parrot whose word gives away a cash stash at a Key Lento pet yard.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Tony the talking parrot",
+      "The Talking Parrot"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Cash in a vent and a safe"
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+      "https://gtaside.com/tips/gta6/easter-eggs/"
+    ]
+  },
+  {
+    "id": "activity:four-horsemen-ritual-room",
+    "type": "activity",
+    "name": "Four Horsemen ritual room",
+    "summary": "A locked ritual room in the Evergreen cabin on Lake Tallaloko.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Tallaloko Knife; a jewellery lockbox worth about $67,200"
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+      "https://gtaside.com/tips/gta6/easter-eggs/"
+    ]
+  },
+  {
+    "id": "activity:capri-warehouse-demon-ritual",
+    "type": "activity",
+    "name": "Demon ritual",
+    "summary": "A summoning ritual in an unmarked north Capri warehouse.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Demon Summoning Ritual",
+      "Capri satanic ritual"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+      "https://gtaside.com/tips/gta6/easter-eggs/"
+    ]
+  },
+  {
+    "id": "activity:mount-kalaga-glowing-meteorite",
+    "type": "activity",
+    "name": "Glowing meteorite",
+    "summary": "A meteorite in Mount Kalaga's summit crater that glows at night.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "A meteorite chunk to sell"
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:day-release-candlelit-room",
+    "type": "activity",
+    "name": "Candle-lit room",
+    "summary": "A quiet candle-lit room passed in a hotel corridor during a Chapter 1 mission.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:watson-bay-bird-cult",
+    "type": "activity",
+    "name": "Bird cult",
+    "summary": "A bird cult's ritual building and wall clue at Watson Bay.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:fisherwoman-and-python",
+    "type": "activity",
+    "name": "Fisherwoman and the python",
+    "summary": "A python scene on a Watson Bay riverbank.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:key-lento-hidden-playroom",
+    "type": "activity",
+    "name": "Key Lento hidden playroom",
+    "summary": "A hidden adult room in an unmarked house south of The Rusty Anchor, Key Lento.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:big-house-storage-drink",
+    "type": "activity",
+    "name": "Big House Storage drink",
+    "summary": "A prank cup under a Vice City storage door.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:frampton-islands-bunker",
+    "type": "activity",
+    "name": "Frampton Islands bunker",
+    "summary": "A keypad bunker on the Frampton Islands.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+      "https://gtaside.com/tips/gta6/easter-eggs/"
+    ]
+  },
+  {
+    "id": "activity:capri-fountain-of-youth",
+    "type": "activity",
+    "name": "Fountain of Youth",
+    "summary": "A stone fountain in a Capri gazebo that refills you.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Health, stamina and Focus refilled"
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:vice-beach-pout-magazine",
+    "type": "activity",
+    "name": "Pout magazine",
+    "summary": "A magazine on a Vice Beach rooftop that gives Lucia a new makeup style.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "A makeup style for Lucia"
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:watson-bay-narco-sub",
+    "type": "activity",
+    "name": "Narco semi-submersible",
+    "summary": "An abandoned drug sub on the Watson Bay shoals.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Contraband"
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:sos-island",
+    "type": "activity",
+    "name": "SOS island",
+    "summary": "A small island with an SOS on the sand and a phone of two vanished influencers.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "#SENDBEER island"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+      "https://gtaside.com/tips/gta6/easter-eggs/"
+    ]
+  },
+  {
+    "id": "activity:salton-domestobot",
+    "type": "activity",
+    "name": "Domestobot",
+    "summary": "A household robot in Salton, from Vice City Stories.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "About $1,400; a Crowex Submerge watch"
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+      "https://gtaside.com/tips/gta6/easter-eggs/"
+    ]
+  },
+  {
+    "id": "activity:arthur-morgan-hat",
+    "type": "activity",
+    "name": "Arthur Morgan's hat",
+    "summary": "A Red Dead Redemption 2 hat sold at a yard sale.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "A wearable hat ($35 or $5)"
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:tiny-arthur-chihuahua",
+    "type": "activity",
+    "name": "Tiny Arthur Morgan",
+    "summary": "A tiny Arthur Morgan riding a chihuahua at a Leonard County mini-golf.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:new-austin-western-novels",
+    "type": "activity",
+    "name": "New Austin western novels",
+    "summary": "Cowboy novels set in New Austin, from Red Dead Redemption.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+      "https://gtaside.com/tips/gta6/easter-eggs/"
+    ]
+  },
+  {
+    "id": "activity:lethal-by-design-book",
+    "type": "activity",
+    "name": "Lethal by Design",
+    "summary": "A Liberty City memoir on a table in Jason's house.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6",
+      "https://gtaside.com/tips/gta6/easter-eggs/"
+    ]
+  },
+  {
+    "id": "activity:jasons-house-michaels-yacht",
+    "type": "activity",
+    "name": "Michael's yacht nod",
+    "summary": "A boat at Jason's house whose screen shows Los Santos.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gtaside.com/tips/gta6/easter-eggs/",
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:tonys-convertible",
+    "type": "activity",
+    "name": "Tony's convertible",
+    "summary": "Tony Montana's convertible, on Waxman Island.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "A red Hawaiian shirt; an Albany Manana with no tracker"
+    },
+    "sources": [
+      "https://gtaside.com/tips/gta6/easter-eggs/",
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:ambrosia-roof-pizza",
+    "type": "activity",
+    "name": "Roof pizza",
+    "summary": "A pizza on a roof in Ambrosia, after Breaking Bad.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gtaside.com/tips/gta6/easter-eggs/",
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:capri-fumigated-house",
+    "type": "activity",
+    "name": "Fumigated house",
+    "summary": "A house under a fumigation tent in east Capri, after Breaking Bad.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gtaside.com/tips/gta6/easter-eggs/",
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:millport-rawwrr-tour-suv",
+    "type": "activity",
+    "name": "RAWWRR tour SUV",
+    "summary": "A Jurassic Park-style tour SUV parked in Millport.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "The SUV"
+    },
+    "sources": [
+      "https://gtaside.com/tips/gta6/easter-eggs/",
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:assman-plate",
+    "type": "activity",
+    "name": "ASSMAN plate",
+    "summary": "A Seinfeld licence plate on a car in an impound lot.",
+    "spoiler": 1,
+    "chapter": 1,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://gtaside.com/tips/gta6/easter-eggs/",
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:hamlet-backyard-wrestler",
+    "type": "activity",
+    "name": "The Gentrifier",
+    "summary": "A backyard wrestler behind a Hamlet trailer.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Backyard Wrestler"
+    ],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "A luchador mask; a collectible card"
+    },
+    "sources": [
+      "https://gtaside.com/tips/gta6/easter-eggs/",
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "activity:exploding-beached-whale",
+    "type": "activity",
+    "name": "Exploding beached whale",
+    "summary": "A beached whale north of Capri that bursts.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "kind": "easter-egg",
+      "repeatable": null,
+      "duo": false,
+      "trains": [],
+      "rewards": "Cocaine packets, sometimes a meteorite piece"
+    },
+    "sources": [
+      "https://gtaside.com/tips/gta6/easter-eggs/",
+      "https://gta6.wiki.fextralife.com/All_Secrets_and_Easter_Eggs_in_GTA_6"
+    ]
+  },
+  {
+    "id": "location:old-goliath",
+    "type": "location",
+    "name": "Old Goliath",
+    "summary": "Huge tree trunk west of Ambrosia, by a baseball field.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ambrosia",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:vice-city-sign",
+    "type": "location",
+    "name": "Vice City Sign",
+    "summary": "Big Vice City letters by the airport highway near Three Toe Lake, lit after dark.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:west-vice-dale-county",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:bonanza-giant",
+    "type": "location",
+    "name": "Bonanza Giant",
+    "summary": "Huge wooden statue on a wooded hill in the south of Bonanza.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:bonanza",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:bobcat-key-experimental-home",
+    "type": "location",
+    "name": "Bobcat Key Experimental Home",
+    "summary": "Sunken concrete ruin of a house in the water south of Bobcat Key, reached by boat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Experimental Dome"
+    ],
+    "attrs": {
+      "region": "region:bobcat-key",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:lawton-co-paper-mill",
+    "type": "location",
+    "name": "Lawton Co. Paper Mill",
+    "summary": "Ruined mill on Adler Creek in Moreau, with a floating box puzzle.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Lawton Paper Mill"
+    ],
+    "attrs": {
+      "region": "region:moreau",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:farmer-scrumpys-apple-orchard",
+    "type": "location",
+    "name": "Farmer Scrumpy's Apple Orchard",
+    "summary": "Hillside apple orchard with a big barn in Manifest Canyon, north of Rodgers Ranch.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Father Scrumpy's Red Apple Orchard"
+    ],
+    "attrs": {
+      "region": "region:manifest-canyon",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:iaas-friends-of-freedom",
+    "type": "location",
+    "name": "IAA's Friends of Freedom",
+    "summary": "Memorial plaque in a small Downtown park.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Friends of Freedom memorial"
+    ],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:unidentified-building",
+    "type": "location",
+    "name": "Unidentified Building",
+    "summary": "Fenced bunker door on a sandy islet south of Little Hardin Island, reached by boat.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:little-hardin-island",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:thicc-herbie",
+    "type": "location",
+    "name": "Thicc Herbie",
+    "summary": "Blimp floating over Maroon Key, scanned from the Sunbelt Highway.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:abismo-key",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:riquezas-keys-radome",
+    "type": "location",
+    "name": "Riquezas Keys Radome",
+    "summary": "Large dome on the biggest of the Riquezas Keys.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:riquezas-keys",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:gellhorn-fun-fair",
+    "type": "location",
+    "name": "Gellhorn Fun Fair",
+    "summary": "Derelict fair with a Ferris wheel on Shore Drive, Port Gellhorn.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:port-gellhorn",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:downtown-periscope",
+    "type": "location",
+    "name": "Downtown Periscope",
+    "summary": "Tall periscope-like structure in a park on Catalan Blvd, Downtown.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:st-lucia-lighthouse",
+    "type": "location",
+    "name": "St. Lucia Lighthouse",
+    "summary": "Lighthouse at the north end of Little Hardin Island, a WAiNK landmark to scan.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "St Lucia Lighthouse"
+    ],
+    "attrs": {
+      "region": "region:little-hardin-island",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:sky-ride",
+    "type": "location",
+    "name": "Sky Ride",
+    "summary": "Park ride beside the Emerald River in Emerald Springs.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:emerald-springs",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:pelican-valley-observation-tower",
+    "type": "location",
+    "name": "Pelican Valley Observation Tower",
+    "summary": "Ramped tower on the eastern edge of Grassrivers, off Sweetbay Road.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:grassrivers",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:outlaws-cabin",
+    "type": "location",
+    "name": "Outlaw's Cabin",
+    "summary": "Collapsing cabin off Rockledge Road in Moreau, with a unique weapon inside.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:moreau",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:belpoint-lighthouse",
+    "type": "location",
+    "name": "Belpoint Lighthouse",
+    "summary": "Lighthouse at the southern tip of Belpoint island, west of Capri.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:belpoint",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:kalaga-lookout",
+    "type": "location",
+    "name": "Kalaga Lookout",
+    "summary": "Mount Kalaga's peak, past an astronaut mural.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:mount-kalaga-national-park",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:grayson-cairns",
+    "type": "location",
+    "name": "Grayson Cairns",
+    "summary": "Pile of stacked rocks above a meeting of four tracks in Mount Kalaga National Park.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:mount-kalaga-national-park",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:dock-ring",
+    "type": "location",
+    "name": "Dock Ring",
+    "summary": "Ferris wheel on a Downtown pier by the Sahara Arena.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:grayson-assembly",
+    "type": "location",
+    "name": "Grayson Assembly",
+    "summary": "Building on SR-45 in Grayson, south of Ledford Motorcycle Workshop.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:grayson",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:wild-hog-point-radar-base",
+    "type": "location",
+    "name": "Wild Hog Point Radar Base",
+    "summary": "Radar tower with a broken dome by the airfield in western Wild Hog Point.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:wild-hog-point",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:howe-dairy-farms-big-udder",
+    "type": "location",
+    "name": "Howe Dairy Farm's Big Udder",
+    "summary": "Silo painted as a cow at Howe Dairy, south of CR 62 in Emerald Springs.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Big Udder",
+      "Howe Dairy"
+    ],
+    "attrs": {
+      "region": "region:emerald-springs",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:badger-r-and-d-tower",
+    "type": "location",
+    "name": "Badger R&D Tower",
+    "summary": "Tower on Sunset Drive in Key Lento where the Tommy Vercetti easter egg starts.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Badger R&D"
+    ],
+    "attrs": {
+      "region": "region:key-lento",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:aqua-stadium",
+    "type": "location",
+    "name": "Aqua Stadium",
+    "summary": "Stadium on Gloriana Key's southern shore.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:gloriana-key",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:tuckers-citrus-farms-water-tower",
+    "type": "location",
+    "name": "Tucker's Citrus Farms Water Tower",
+    "summary": "The citrus farm's water tower east of Port Gellhorn, in view of the road.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:emerald-springs",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:sahara-arena",
+    "type": "location",
+    "name": "Sahara Arena",
+    "summary": "Arena on Downtown's eastern waterfront, south of Bayside.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:downtown",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:fleeca-field",
+    "type": "location",
+    "name": "Fleeca Field",
+    "summary": "Large building in the north-west of Rockridge.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:rockridge",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:tallaloko-amphitheater",
+    "type": "location",
+    "name": "Tallaloko Amphitheater",
+    "summary": "Amphitheatre ruins with a bell frame by Lake Tallaloko.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Tallaloko Amphitheatre"
+    ],
+    "attrs": {
+      "region": "region:tallaloko",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:courtland-park-stadium",
+    "type": "location",
+    "name": "Courtland Park Stadium",
+    "summary": "Stadium on the north side of Catalan Key.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:catalan-key",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "https://game-checklists.com/gta6/waink-scans-checklist/"
+    ]
+  },
+  {
+    "id": "location:ocean-view-hotel",
+    "type": "location",
+    "name": "Ocean View Hotel",
+    "summary": "Art deco hotel in Vice City.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:dominion-hotel",
+    "type": "location",
+    "name": "Dominion Hotel",
+    "summary": "Art deco hotel in Vice City.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:hotel-dixon",
+    "type": "location",
+    "name": "Hotel Dixon",
+    "summary": "Vice City hotel with a blue neon sign.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:hotel-valetta",
+    "type": "location",
+    "name": "Hotel Valetta",
+    "summary": "White hotel in Vice City.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:vice-city-hospital",
+    "type": "location",
+    "name": "Vice City Hospital",
+    "summary": "Hospital of the Leonida Health System in Rockridge, Vice City.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:rockridge",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:tisha-wocka-flea-market",
+    "type": "location",
+    "name": "Tisha-Wocka flea market",
+    "summary": "Flea market in Vice City, west of Balsero.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Tisha-Wocka"
+    ],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:rivo-bridge",
+    "type": "location",
+    "name": "Rivo Bridge",
+    "summary": "Toll bridge to the Rialto Islands.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:rialto-islands",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:allied-crystal-sugar-refinery",
+    "type": "location",
+    "name": "Allied Crystal sugar refinery",
+    "summary": "Sugar refinery that Ambrosia grew up around.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Allied Crystal refinery"
+    ],
+    "attrs": {
+      "region": "region:ambrosia",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:ambrosia-county-sheriffs-office",
+    "type": "location",
+    "name": "Ambrosia County Sheriff's Office",
+    "summary": "Sheriff's office in Ambrosia.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:ambrosia",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:macalister-gold-mine",
+    "type": "location",
+    "name": "MacAlister Gold Mine",
+    "summary": "Gold mine in the western Moreau Mountains, south-west of Bonanza.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:moreau",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:tallaloko-lakeside-resort",
+    "type": "location",
+    "name": "Tallaloko Lakeside Resort",
+    "summary": "Resort by Lake Tallaloko in East Lummox County.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:tallaloko",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:grassrivers-visitor-center",
+    "type": "location",
+    "name": "Grassrivers Visitor Center",
+    "summary": "Visitor centre of Grassrivers National Park, with a café, rental lockers and a marina.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Grassrivers Visitor Centre"
+    ],
+    "attrs": {
+      "region": "region:grassrivers",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:ambrosia-rodeo-association",
+    "type": "location",
+    "name": "Ambrosia Rodeo Association",
+    "summary": "A rodeo marked north-west of Ambrosia, south of the raceway.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Ambrosia Rodeo"
+    ],
+    "attrs": {
+      "region": "region:ambrosia",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:sabal-palms",
+    "type": "location",
+    "name": "Sabal Palms",
+    "summary": "A place marked just west of Waning Sands; the card does not say what it is.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:leonard-county",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:evergreen-mall-of-waning-sands",
+    "type": "location",
+    "name": "Evergreen Mall of Waning Sands",
+    "summary": "Shopping mall at the south-west of Waning Sands.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Evergreen Mall"
+    ],
+    "attrs": {
+      "region": "region:waning-sands",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:cellerica",
+    "type": "location",
+    "name": "Cellerica",
+    "summary": "A place marked just south of Belville, apart from Chateau Cellerica; the card does not say what it is.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:leonard-county",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:flam",
+    "type": "location",
+    "name": "FLAM",
+    "summary": "A place on the Vice City waterfront north of the Sahara Arena; the card does not say what it is.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:vice-city",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:sahara-network-data-center",
+    "type": "location",
+    "name": "Sahara Network Data Center",
+    "summary": "Data centre south-east of Breakwater Quarry, east of Big Pine.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Sahara Network Data Centre"
+    ],
+    "attrs": {
+      "region": "region:leonida",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations"
+    ]
+  },
+  {
+    "id": "location:hamlet-correctional",
+    "type": "location",
+    "name": "Hamlet Correctional",
+    "summary": "Prison in Hamlet, Vice-Dale County, with basketball hoops in its yards.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [
+      "Hamlet Correctional Institution",
+      "Hamlet Prison",
+      "Leonida Penitentiary"
+    ],
+    "attrs": {
+      "region": "region:hamlet",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations",
+      "https://allthings.how/?p=363244",
+      "https://www.boostbasegg.com/gta-6/guides/can-you-go-to-jail-in-gta-6"
+    ]
+  },
+  {
+    "id": "location:leonida-state-prison",
+    "type": "location",
+    "name": "Leonida State Prison",
+    "summary": "State prison in Kelly County, east of Gellhorn, with an inmates' escape tunnel from a shed to its north.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:kelly-county",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations",
+      "https://allthings.how/?p=363244",
+      "https://www.boostbasegg.com/gta-6/guides/can-you-go-to-jail-in-gta-6"
+    ]
+  },
+  {
+    "id": "location:paradise-rv-park",
+    "type": "location",
+    "name": "Paradise RV Park",
+    "summary": "RV park at Watson Bay, Mariana County, home of Paradise Garage.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "region": "region:watson-bay",
+      "kind": "poi",
+      "services": []
+    },
+    "sources": [
+      "https://theleonida.com/locations",
+      "https://www.gta6pros.com/vehicles/standouts",
+      "https://www.powerpyx.com/gta-6-all-garage-locations/"
     ]
   }
 ]
