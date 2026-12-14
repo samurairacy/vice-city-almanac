@@ -1391,6 +1391,12 @@
       var kind = new RegExp('(^|[^A-Za-z0-9])((?:(?:the|a|an|this|that)\\s+)?(?:' + MODIFIERS + '\\s+)*(?:' + si.heads + ')\\s+)$', 'i').exec(before);
       if (kind) { u.s -= kind[2].length; u.mode = 'full'; return; }
       var det = DETERMINER.exec(before);
+      // "that" straight before a name is a relative or a conjunction ("the
+      // man that X hired", "that X was there"), not a determiner: a common
+      // stand-in keeps its own article, and "that" stays. A proper stand-in
+      // ("that mission") still takes the writer's word's place, and so does
+      // a capitalised "That" opening a sentence, which may be either.
+      if (det && !si.proper && det[2] === 'that' && /^\s+$/.test(det[3]) && /[A-Za-z,]\s+$/.test(before.slice(0, before.length - det[2].length - det[3].length))) det = null;
       if (det && !si.proper) {
         u.mode = 'bare';
         // "a"/"an" directly before: put it right for the stand-in.

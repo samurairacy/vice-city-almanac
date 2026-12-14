@@ -563,6 +563,18 @@ function grammarFixtures() {
   profile.reset(); profile.placeAt({ chapter: 1 }); profile.set({ ceiling: 0 });
   want('The trophy pops on Chapter 4 complete.', (g) => g === 'The trophy pops on finishing a later chapter.', '"on Chapter N complete"');
   want('Chapter 4 complete is the trigger.', (g) => !/finishing/.test(g), '"Chapter N complete" without "on" is left to the chapter rule');
+  // "that" before a held name is a relative or a conjunction: the stand-in
+  // keeps its article and "that" stays (round twenty-six).
+  profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 });
+  const who = store.entities('character').find((e) => !VCA.vis.entity(e).open && /^[A-Z][a-z]+$/.test(e.name) && VCA.vis.redact(e.name) !== e.name);
+  if (who) {
+    [['The man that ' + who.name + ' hired left.', /\bthat an? \S/], ['She said that ' + who.name + ' was there.', /\bthat an? \S/], ['The ' + who.name + ' file is gone.', /^The \S/], ['That ' + who.name + ' is here is known.', /^That (?!that |an? )\S/]].forEach(([t, want]) => {
+      checked++;
+      const r = VCA.vis.redact(t);
+      if (r.indexOf(who.name) >= 0 || !want.test(r)) fail('grammar fixture: ' + JSON.stringify(t) + ' reads ' + JSON.stringify(r));
+    });
+  }
+  profile.reset();
   notes.push('grammar fixture: ' + checked + ' sentence(s): owners before a noun, chapter titles mid-sentence, "on Chapter N complete"');
 }
 
@@ -586,7 +598,28 @@ function dataKindFixture() {
   // The name as printed, as a word: case kept and not inside a longer word,
   // so an ordinary word that spells a held name in lower case ("sandy
   // tracks") is not taken for it, on the note or on the page.
-  const nameIn = (t, w) => new RegExp('(^|[^A-Za-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])').test(String(t));
+  const wordRe = (w) => new RegExp('(^|[^A-Za-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])', 'g');
+  // Outside the span of any open name that holds it: the redactor leaves
+  // such a span alone by rule (profile.js, "Names the reader may see that
+  // contain a held name ... their spans are left alone"), so "Ernesto's
+  // Pawn", an open shop, prints whole with its namesake held. A longer name
+  // that is itself held gives no such span (round twenty-six).
+  const nameIn = (t, w) => {
+    t = String(t);
+    const lw = w.toLowerCase(), lt = t.toLowerCase(), spans = [];
+    store.entities().forEach((x) => {
+      const ln = name(x).toLowerCase();
+      if (ln.length <= lw.length || ln.indexOf(lw) < 0 || !vis.entity(x).open) return;
+      for (let i = lt.indexOf(ln); i >= 0; i = lt.indexOf(ln, i + 1)) spans.push([i, i + ln.length]);
+    });
+    const re = wordRe(w); let m;
+    while ((m = re.exec(t))) {
+      const s = m.index + m[1].length, e = s + w.length;
+      if (!spans.some((sp) => s >= sp[0] && e <= sp[1])) return true;
+      re.lastIndex = m.index + 1;
+    }
+    return false;
+  };
   const counts = {};
   store.entities().forEach((e) => { const k = name(e).toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
   const list = store.lookup('entity_type');
@@ -636,6 +669,32 @@ function dataKindFixture() {
     if (nameIn(seen()[1], n)) fail('data-kind fixture: a kind with no row at all prints a held name (' + pick.c.key + ')');
   } finally {
     pick.e.type = was; list.byCode.delete(CODE); const i = list.indexOf(row); if (i >= 0) list.splice(i, 1); place();
+  }
+  // Both directions of the longer-name rule, on a pair built in memory:
+  // a held entry, and an open one whose name holds it as its first word.
+  {
+    profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 });
+    const inner = store.entities().find((x) => !x.isStub && !vis.entity(x).open && /^[A-Z][a-z]{4,}$/.test(name(x)) && counts[name(x).toLowerCase()] === 1);
+    const outer = inner && store.entities().find((x) => !x.isStub && vis.entity(x).open && x.type === 'location' && (x.spoiler || 0) === 0);
+    if (!inner || !outer) fail('data-kind fixture: no held one-word name and open place to plant the longer-name pair with');
+    else {
+      const keep = outer.name; outer.name = name(inner) + "'s Fixture Shop";
+      // The redactor rebuilds its lists when the position changes: set it
+      // after each change to the pair.
+      const again = () => { profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 }); };
+      again();
+      try {
+        const line = 'They meet at ' + outer.name + ' at noon.';
+        if (nameIn(line, name(inner))) fail('data-kind fixture: a held name inside an open longer name (' + outer.name + ') is taken for the held entry, which the redactor leaves whole');
+        if (vis.redact(line) !== line) fail('data-kind fixture: the redactor no longer leaves an open longer name whole (' + JSON.stringify(vis.redact(line)) + ')');
+        const g = outer.spoiler; outer.spoiler = 3; again();
+        try {
+          if (!vis.entity(outer).open && !nameIn(line, name(inner))) fail('data-kind fixture: a held name inside a longer name that is itself held is not looked for');
+          if (vis.redact(line).indexOf(name(inner)) >= 0) fail('data-kind fixture: a held longer name prints the held name inside it (' + JSON.stringify(vis.redact(line)) + ')');
+        } finally { outer.spoiler = g; again(); }
+        if (!nameIn('They meet ' + name(inner) + ' at noon.', name(inner))) fail('data-kind fixture: a held name standing alone is not found');
+      } finally { outer.name = keep; profile.reset(); }
+    }
   }
   notes.push('data-kind fixture: ' + checked + ' check(s) on one held grade-' + at[2] + ' entry named in an open note at Chapter ' + at[0] + ', ceiling ' + at[1] + ', under a kind declared only in data');
 }

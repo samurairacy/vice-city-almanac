@@ -199,6 +199,11 @@ vis.redact(text)              → the text with names of veiled entries swapped 
 vis.reveal(fn)                → run fn with redaction off: wrap the rendering of content the reader has
                                  chosen to see (a peeked list, a peeked entry)
 vis.claimGrade(c)             → the claim's effective grade (its own, or that of a story beat it names)
+vis.edges(e, dir, code?, opts?) → the rows of e.out ('out') or e.in ('in'), of relation `code` or all,
+                                 whose own note is open; the array carries .held { total, spoiler,
+                                 horizon, floor, items } for the rows dropped for their note
+vis.relation(r, e, opts?)     → { open, reason, note? }   one row of e.out/e.in: open when both ends
+                                 and the row's note are open
 
 fresh.of(c)                   → { level: 'fresh'|'ageing'|'stale', days, sincePatch: bool, label }
 
@@ -355,6 +360,19 @@ An open entry renders, in order:
 - Every name goes through `ui.entityChip`, `ui.entityCard` or `vis.name`.
 - Every claim link is printed only when `vis.claim(c).open`.
 - Every list goes through one `vis.split` with one veil.
+- Every link between two entries is read through `vis.edges` (or tested with
+  `vis.relation`), never from `e.out` or `e.in`. A link carries the note that
+  makes it ("located in" a county, "sold at" a shop); while that note is held
+  the link is not drawn on either end's page, whatever the two ends' grades.
+  `vis.edges` tests only the note: the far end is still put through
+  `vis.split` or a chip, which veils a held entry as usual. A view that has a
+  veil adds `.held` to it, so the reader sees a count and a reason; a view
+  without one prints nothing in the link's place. A row, heading or count
+  that would be empty is left out, and a heading's count is the number of
+  rows it shows. The one reader outside the rule is store.cutoffOf, which runs
+  at load: cutoff links carry no note, and smoke fails if one gains one.
+  Smoke's relation fixture renders both ends with each held link and without
+  it at the twelve positions; the far end must not appear more often with it.
 - A figure read from a note (price, stat bars) is shown only from an open note naming that entry alone, and carries the note's status, linked.
 
 [[guide:<key>]] and [[guide:<key>|label]] in guide prose link one guide to another; the build checks the key, and a held guide prints as "a guide held back", never as a link.
