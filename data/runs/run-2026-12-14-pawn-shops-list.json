@@ -1,0 +1,36 @@
+{
+ "run": {
+  "key": "run-2026-12-14-pawn-shops-list",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5 (medium), overseen by Fable 5.2",
+  "domains": [
+   "economy"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "economy.pawn-shops-vice-dale",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded from PowerPyx's Smash 'n' Grab list, which tags these shops as pawn shops."
+  },
+  {
+   "claim": "economy.pawn-shops-mariana-kelly",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded from PowerPyx's Smash 'n' Grab list, which tags these shops as pawn shops."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://powerpyx.com/gta-6-all-smash-n-grabs-locations",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}
