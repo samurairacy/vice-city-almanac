@@ -2693,3 +2693,81 @@ tattoos and four search rules were being prepared.
 | Several places on one line | An entry in two or more open places says how many and the deepest region they share, and points to the list below. When the only shared region is the whole map, it names no region |
 | Scratch trees | Eight sessions share one scratch area. A name is listed before it is created or removed; a session removes only what it made |
 | Gates | Named by what they carry. The numbers had drifted between sessions |
+
+## D-084 · 2026-12-14 · Fan sites as image sources, and one site through the browser
+
+The publisher's own pages reach 32 of about 3,580 entries and can never
+reach more than about 35. The owner was shown the cost by kind (about
+2,600 entries no allowed source could picture) and decided.
+
+| | |
+| :-- | :-- |
+| The owner's words | "yes, use a fan site for images. expand range of sources." Then: "use GTABase also", "use google chrome brwoser" |
+| What changes | Fan and guide sites are image sources beside the publisher. The policy of D-078 is unchanged: one picture per entry, low resolution, credited, in the manifest, served from the site's own files, graded |
+| Each new site | Its robots file is read and obeyed for pages and for images, and its own notice on reuse is read and recorded. A site that forbids reuse or refuses the tool is out and is not asked another way. A licence is credited as it asks |
+| One site through the browser | GTABase refuses the reading tool and a script, and was on the refusing list. The owner named it and named the browser. In the browser it loads with no challenge and its robots file allows image files to every agent. It is read there, one page per entry at reading pace. A script is not disguised to reach it. A challenge page ends the use |
+| That site's notice | Its database page says browsing, quoting and linking are allowed and that copying or republishing all or a substantial part is prohibited. The overseer first bounded the use at 50 pictures and told the owner of the notice. The owner then decided, knowing it: the site comes last and fills whatever gaps remain after every other source has been tried, ten or a hundred. Each picture is credited to the site with a link. If the gaps come to several hundred, the owner is told the number before any are taken |
+| Who greenlights a site | The owner: "i'm authorising you to greenlight as many websites as necessary. get as many as you can, move heaven and earth." The overseer decides site by site on one test. In: the robots file allows the page and the picture to a general automated agent, the tool is served, and the site's notice grants reuse or is silent on a single picture (a silent site within 300 pictures). Out, for every tool and browser: a robots file that bars the agent making the request, by its name or by a general rule, or that bars the agents which fetch a page for a person as well as the training crawlers; a refusal; a challenge; or a notice asking tools not to collect. A file that names only training and archiving crawlers and rules on nothing else is read as written, as it was for the publisher's site. Out while not necessary: a site that says its own pictures may not be copied elsewhere; what each would have added is recorded |
+| Where the search goes | The publisher's whole site and the platforms' store and blog pages first; freely licensed collections; sites that grant reuse; the 229 publishers the Almanac already cites; the wider press and fan databases in any language. A publisher's picture found on a press page is the publisher's, credited by way of the page |
+| Who does the browser step | The image session declined to open the named site on a relayed instruction, since it reverses an earlier ruling. Accepted: the owner told the overseer, so the overseer does that step |
+| The other refusing sites | Unchanged. The owner named one site. None of the others is opened by any tool, script or browser; reddit.com and dexerto.com as before |
+| Watermarks | D-078 said nothing watermarked. Now: an unwatermarked picture is preferred; a watermarked one is used only when no allowed source has another, and the mark is never cropped, blurred or painted out. The credit says whose it is |
+| A site's own work | A map a site drew, a render it built, an infographic or a table as an image is that site's work and is not taken. Only pictures that are plainly the game's own imagery |
+| How | One table of sites with each one's robots result, notice, cap and count. Batches staged by kind and gated as they arrive, vehicles first; characters and anything tied to a mission last, graded with care |
+| A wiki's robots file | One wiki bars 42 named crawlers from the whole site, search agents among them as well as training crawlers, and does not name the agent a reader-directed fetch uses; its file pages are closed to every agent. Its article pages go on being read one at a time for the notes, as the file allows. Its pictures are not taken: a tool that collects pictures is the kind the file bars, and a picture's licence sits on a page no agent may read |
+
+## D-085 · 2026-12-14 · Reddit for every entry, and a site's notice before its table
+
+Fifteen notes on how to approach Illegal Operations were written from guide
+pages. The owner asked whether each had had Reddit research as well. They
+had not: 673 of 6,549 notes cited a thread, and 14 of 39 operations had one.
+
+| | |
+| :-- | :-- |
+| The owner's words | "have each of them had reddit research done as well? if not, we need that. we need that for all missions and collectibles and whatnot. grassroots info like trhat of reddit is inavaluable." |
+| The measure | Entries with at least one note citing a thread, by kind: missions 61 of 200, activities 50 of 196, collectible sets 23 of 52, collectibles 9 of 36, trophies 11 of 55, challenges 2 of 80, operations 14 of 39. Lower still for vehicles, weapons, places and animals |
+| What changes | Every operation, mission, collectible, set, activity, trophy and challenge with no such note is asked about. The list of gaps is made from the data, kept beside the questions, and made again at each knowledge run. The other kinds follow |
+| The route | Unchanged. The relay only; a new chat for each list of 15 to 28 names; nothing about the owner or the project in a question; reddit.com is opened by nothing here |
+| What is asked | For each name, what players report, each line with the thread's address, community, date, score, and whether the poster saw it. No story outcomes. "No thread found" rather than a guess |
+| What a relayed line may become | A note at `anecdotal` and no higher, each thread its own source, reached by relay. Where players disagree the note says both. A find near a place is a note about the place, not about what the place holds |
+| Nothing found | The entry gets no note and its page goes on saying none is documented. The name stays on the gap list for the next run |
+| A guide author's list posted in a thread | Leads only. It is one author's table and it advertises a guide; it may confirm what another source already gave and may say where to look. It is not restated |
+| Who writes what | The overseer asks, reads the answer in the page and writes the condensed record by hand. A helper that would have saved answers straight to files was refused by the app's safety check and was not tried another way. A researcher folds each record into notes with one ledger, and runs the seed bank before and after |
+| A site's notice before its table | Decided in the same week and written into the research contract as rule 10: before a whole table is restated from one site, that site's notice on reuse is read and recorded. Batches that restate one site's table are held until the owner answers on the site whose notice asks to be asked first |
+
+## D-086 · 2026-12-14 · The first Reddit round, and how the long lists are asked
+
+The owner said to keep going with the sweep of D-085. The first round is
+asked: every operation, mission, collectible, set, activity, trophy and
+challenge that had no note citing a thread, in twenty chats.
+
+| | |
+| :-- | :-- |
+| What came back | Something from players for 116 of 139 missions, 12 of 25 operations (5 more only named), 36 of 56 collectibles and sets, 114 of 146 activities, 23 of 44 trophies and 58 of 78 challenges. About 530 thread citations across twenty records. The relay declines the story trophies; those eleven stay on the gap list |
+| Our labels | One answer matched a label's word and not the thing: an entry named for a wrestler drew lines about a neighbour's taunt. From now a list sends, with each label of ours, a few words on what the thing is, and asks for a match on that. A record marks a doubtful match and the folding researcher checks it against our own notes before writing |
+| Links that arrive as chips | Some answers show a thread as a chip with no address. The format line now asks for each address written out. Where an answer still drops them, one follow-up in the same chat asks for the same lines with the addresses; a line that still has none is a lead |
+| One player's table | A single guide to all seventy challenges supplied most of the "what it needs" lines. It is a guide author's list in a thread: a lead under D-085. It checks a requirement the Almanac holds and writes none |
+| Counts from players | A count a player gives (hoops, scans, watches, fish, golds) checks ours and changes nothing. Where they differ it goes to the editor as a dispute candidate |
+| The kinds still unasked | Long catalogues: 572 vehicles, 502 places, 427 tattoos, 237 animals, 197 people, 162 weapons, 88 regions, 74 makers, 67 controls, 61 cheats, 58 settings. Name by name that is about 110 chats, most of them empty |
+| The rule for those | The owner left the stopping rule to the overseer. Asked by name: what players plausibly discuss as a single thing: unique weapons, standout and rare vehicles, legendary and rare animals, named strangers and side characters, towns and districts, safehouses, and shops with something to do. Asked by group: the rest, a class or a maker or a studio at a time, with the question "which of these do players single out, and for what". A grouped answer that singles an entry out becomes that entry's note; the others are marked asked-in-a-group on the gap list |
+| When a kind stops | Two lists running in which fewer than one name in five draws a thread: the rest of that kind is asked by group only. Tattoos, makers and cheats are by group from the start |
+| Folding | One researcher per kind, one run key per kind, as D-085. Nothing is folded by the overseer |
+
+## D-087 · 2026-12-14 · The second Reddit round: what each long catalogue gave, and where by-name asking stops
+
+Ten more chats under D-086: unique weapons (four), rare animals, contacts
+and vendors, map regions, Standout vehicles (two) and one chat of group
+questions for the kinds nobody discusses one by one.
+
+| | |
+| :-- | :-- |
+| What came back | Unique weapons: 96 asked by name, something for 55, a row in one player's master list and nothing else for 14, nothing for 27. Rare animals: 10 of 19. Contacts and vendors: 19 of 29. Regions: 23 of 32. Standout vehicles: 20 of 44 items by name. Twenty group questions on cheats, settings, controls, tattoos, radio, television, apps, gangs, consumables, gear, ammunition, Heat, fuel, photo mode and selling vehicles: all twenty answered. About 320 thread citations in ten records |
+| A master list is not a report | One player's list of every Standout vehicle and unique weapon supplied a row for dozens of names. From the third chat the question says so: a row in someone's list does not count, players describing getting or using the thing do. Such a row writes no note (D-085) |
+| What draws nothing | Things only bought: shop-stocked weapon variants, birds on the rare list, Standout vehicles known only as a variant parked at a place. These went into one group question each and are not asked again by name |
+| Standout vehicles stop here | Two by-name lists were the likeliest sixty of 266 and so passed the one-in-five test that D-086 set. The test that fits is the sets: asked whole, nine of 25 sets drew nothing and the others one or two vehicles. No third list. A Standout is asked by name later only when a relay for another kind names it |
+| Animals | The 218 animals not on the rare list are not asked by name. Hunting decks, fish and the encyclopedia were answered as groups in the same chat |
+| Makers | Not asked. A question about a fictional maker draws opinions on its cars, which the vehicle records hold |
+| Removed posts and odd boards | A thread the relay marks removed, or gives with a malformed address, writes nothing. A thread on a board outside the game's own (a pet-bird board, a board for blind players, a car maker's board) is usable as a thread; the researcher says how many notes rest on such a thread alone |
+| A modified console | One answer cited an unofficial patch running on a modified console. Not used: outside what the Almanac covers |
+| Still to ask | Places below the region: hideouts, points of interest, safehouses, gyms and garages by name where they have something to do; shops and services by chain. Cast members with no role, by chapter |
+| Folding | Weapons, animals, characters and regions are each with a researcher under their own run key. Vehicles and the group chat follow as researchers come free |

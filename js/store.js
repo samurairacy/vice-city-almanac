@@ -2401,6 +2401,7 @@
     return { terms: terms, ignored: ignored, intent: intent, natural: natural };
   }
 
+  var LISTS_BY = null;
   function query(q, opts) {
     var pluralAsked;
     opts = opts || {};
@@ -2747,7 +2748,11 @@
           break;
         }
       }
-      if (group.ranked && top) group = null;
+      // "cheapest garage", "most expensive tattoo": where the members carry what they cost, the list in that
+      // order answers it, below the notes that give prices. A price the reader may not see orders nothing (the page).
+      var sortBy = group.price ? priceSort(group) : null;
+      if (sortBy) { group.sort = sortBy; group.afterBest = true; }
+      else if (group.ranked && top) group = null;
       // "most expensive tattoo": a catalogue's list (D-077) has no field to rank its items by, so it does
       // not answer a question that ranks them; the notes that give prices do.
       else if (group.ranked && ITEM_KINDS[group.type]) group = null;
@@ -2848,6 +2853,65 @@
       for (var k = 0; k < n; k++) hits[k] = out[k];
     })();
 
+    // A list over its own members: a note about one member of a set does not stand above a
+    // list of that set when the question asks a word of the set's name and none of the member's own.
+    // Membership is the member-of link, counted only while the reader may see it (edgeOpen).
+    (function () {
+      if (!LISTS_BY) {
+        // A list is a note that links a set and at least three of the set's members (member-of links).
+        LISTS_BY = new Map();
+        claimList.forEach(function (c) {
+          c.entities.forEach(function (sk) {
+            var S = entByKey.get(sk); if (!S) return;
+            var mem = new Set(S.in.filter(function (r) { return r.relation === 'member-of'; }).map(function (r) { return r.from; }));
+            if (!mem.size) return;
+            var n = c.entities.filter(function (k) { return mem.has(k); });
+            if (n.length < 3) return;
+            var lc = { key: c.key, entities: [sk].concat(c.entities.filter(function (k) { return k !== sk; })), members: mem };
+            n.forEach(function (k) { (LISTS_BY.get(k) || LISTS_BY.set(k, []).get(k)).push(lc); });
+          });
+        });
+      }
+      var qs = new Set(); T.forEach(function (t) { t.alts.forEach(function (a) { qs.add(a.s); }); });
+      var stemsOf = function (k) { var e = entByKey.get(k); return e ? words(e.name).map(function (x) { return x.s; }).filter(function (x) { return !STOP[x]; }) : []; };
+      var n = Math.min(hits.length, NEW_KIND_DEPTH);
+      for (var i = 0; i < n; i++) {
+        var h = hits[i]; if (h.kind !== 'claim') continue;
+        var m = claimByKey.get(h.key); if (!m || !m.entities[0]) continue;
+        var ls = LISTS_BY.get(m.entities[0]); if (!ls) continue;
+        for (var j = i + 1; j < n; j++) {
+          var L = hits[j]; if (L.kind !== 'claim') continue;
+          var lc = ls.filter(function (x) { return x.key === L.key; })[0]; if (!lc) continue;
+          // A member note is about one member; a note on several members is a list of its own.
+          if (m.entities.filter(function (k) { return lc.members.has(k); }).length > 1) continue;
+          if (edgeOk) {
+            var me = entByKey.get(m.entities[0]), open = false;
+            if (me) me.out.forEach(function (r) { if (!open && r.relation === 'member-of' && r.to === lc.entities[0] && edgeOk(r, me)) open = true; });
+            if (!open) continue;
+          }
+          if (!stemsOf(lc.entities[0]).some(function (x) { return qs.has(x); })) continue;
+          var others = new Set(); lc.entities.forEach(function (k) { if (k !== m.entities[0]) stemsOf(k).forEach(function (x) { others.add(x); }); });
+          var own = stemsOf(m.entities[0]).filter(function (x) { return !others.has(x); });
+          if (own.some(function (x) { return qs.has(x); })) continue;
+          hits.splice(i, 0, hits.splice(j, 1)[0]); break;
+        }
+      }
+    })();
+    // Below the re-ranker's depth the order is the words' alone, and an exact tie fell to the alphabet.
+    // Within a run of equal scores there, an entry comes before a note, a note before anything else,
+    // then the key. Inside the depth the model's score sets the order; its position features are frozen.
+    (function () {
+      var from = RANK ? Math.min(hits.length, (RANK.model && RANK.model.depth) || RANK_DEPTH) : 0;
+      var rankOf = function (h) { return h.kind === 'entity' ? 0 : h.kind === 'claim' ? 1 : 2; };
+      for (var i = from; i < hits.length;) {
+        var j = i + 1; while (j < hits.length && hits[j].score === hits[i].score) j++;
+        if (j - i > 1) {
+          var run = hits.slice(i, j).sort(function (a, b) { return rankOf(a) - rankOf(b) || cmp(a.key, b.key); });
+          for (var r = 0; r < run.length; r++) hits[i + r] = run[r];
+        }
+        i = j;
+      }
+    })();
     var anyMatch = new Array(nT);
     scored.forEach(function (h) { h.matched.forEach(function (ti) { anyMatch[ti] = true; }); });
     return {
@@ -2964,7 +3028,7 @@
     if (/\b(when|why)\b|\bhow (do|does|did|can|long|soon|come)\b/.test(raw)) return null;
     var tries = [raw, text].map(function (t) { return words(t).map(function (x) { return x.s; }); });
     var extra = groupExtra();
-    var best = null, ranked = false, buying = false;
+    var best = null, ranked = false, buying = false, price = 0;
     tries.forEach(function (qs) {
       if (!qs.length) return;
       groups().forEach(function (g) {
@@ -2983,7 +3047,11 @@
         // A catalogue's list (D-077: hundreds of items, by name) is for a question that asks for the list
         // ("tattoos", "all tattoos", "which tattoos"); "where can i get a tattoo" asks for the studios.
         if (ITEM_KINDS[g.type] && (/\b(where|how)\b/.test(raw) || rest.some(function (s) { return !extra.list[s] && !extra.most[s]; }))) return;
-        if (!best || g.stems.length > best.stems.length) { best = g; ranked = sup; buying = buy; }
+        if (!best || g.stems.length > best.stems.length) {
+          best = g; ranked = sup; buying = buy;
+          // A question that ranks by what things cost: lowest first for "cheapest", highest for "most expensive".
+          price = rest.some(function (s) { return extra.dear[s]; }) ? -1 : rest.some(function (s) { return extra.cheap[s]; }) ? 1 : 0;
+        }
       });
     });
     // "which safehouses do I still have after the story": a question that
@@ -3005,7 +3073,7 @@
     if (!members.length) return null;
     return {
       term: best.term, label: best.label, type: best.type, kind: best.kind, param: best.param,
-      stems: best.stems, ranked: ranked, buying: buying || opened,
+      stems: best.stems, ranked: ranked, buying: buying || opened, price: ranked ? price : 0,
       keys: members.map(function (m) { return m.key; }), members: members
     };
   }
@@ -3017,8 +3085,31 @@
   function groupExtra() {
     if (extraStems) return extraStems;
     function st(list) { var o = Object.create(null); list.split(' ').forEach(function (w) { o[w] = true; o[stem(w)] = true; }); return o; }
-    extraStems = { list: st('all list every full complete whole which what every each'), plain: st(Object.keys(GROUP_EXTRA).join(' ')), most: st(SUPERLATIVES), buy: st(GROUP_BUY), weapon: st('weapon weapons gun guns'), vehicle: st('vehicle vehicles') };
+    extraStems = { list: st('all list every full complete whole which what every each'), plain: st(Object.keys(GROUP_EXTRA).join(' ')), most: st(SUPERLATIVES), buy: st(GROUP_BUY), weapon: st('weapon weapons gun guns'), vehicle: st('vehicle vehicles'),
+      cheap: st('cheapest cheap'), dear: st('expensive') };
     return extraStems;
+  }
+
+  // The fact a kind's price is kept in, where it answers "cheapest": what a garage is bought for (not the
+  // BuckMe Gold price), the lowest price a tattoo design is sold at. "Most expensive" reads `high` where
+  // the kind has one (a tattoo's dearest tier, price_to, stored only above price_from) and the price
+  // otherwise. A car's register fee and a pelt's sale value are not what it costs, so cars and animals have none.
+  var PRICE_SORTS = {
+    location: { attr: 'price', label: 'Price to buy', what: 'the price to buy each one' },
+    tattoo: { attr: 'price_from', label: 'Lowest price', what: 'the lowest price each design is sold at',
+      high: 'price_to', highLabel: 'Highest price', highWhat: 'the highest price a source shows for each design, or its only price' }
+  };
+  function priceSort(g) {
+    var d = PRICE_SORTS[g.type];
+    if (!d) return null;
+    var n = 0;
+    (g.members || []).forEach(function (m) {
+      var e = m.kind === 'entity' ? entByKey.get(m.key) : null;
+      if (e && (e.facts || []).some(function (f) { return f.attribute === d.attr && typeof f.value === 'number'; })) n++;
+    });
+    if (n < 2) return null;
+    var up = g.price < 0 && d.high;
+    return { attr: d.attr, high: up ? d.high : null, label: up ? d.highLabel : d.label, what: up ? d.highWhat : d.what, dir: g.price };
   }
 
   function groupMembers(g) {

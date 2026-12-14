@@ -25,7 +25,11 @@ Stdlib Python 3.14 only. No Node, no pip.
 `apply_patch.py` checks every patch before writing anything: every key it
 touches must exist (or be created earlier in the same run), unknown fields
 are refused, `set` on a claim's text, status or spoiler needs a `why`, and
-a retired key is refused with the live key named. If any check fails,
+a retired key is refused with the live key named. A claim edit's
+`entities_first: "<entity key>"` moves one of its links to the front: the
+first link names the entry the note is about, and that entry's page leads
+with it, so the move needs a `why` and the key must be linked already (or
+added by the same edit's `entities_add`). If any check fails,
 nothing is written. Applying a patch twice changes nothing. Files are
 rewritten in the canonical form below. The build remains the real gate.
 

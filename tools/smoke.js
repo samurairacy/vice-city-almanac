@@ -90,7 +90,7 @@ for (const rel of scriptOrder()) {
   } catch (err) {
     fail('script failed to load: ' + rel + ' — ' + (err && err.stack ? err.stack.split('\n').slice(0, 3).join(' | ') : err));
   }
-  if (/(^|\/)kb\.js$/.test(rel)) { addFixture(); addClipFixture(); addAheadFixture(); addKeptFixture(); }
+  if (/(^|\/)kb\.js$/.test(rel)) { addFixture(); addClipFixture(); addAheadFixture(); addKeptFixture(); addLeadFixture(); addMemberFixture(); addWhereFixture(); addPriceToFixture(); }
 }
 
 /* ---------- the held-with-an-action fixture (round thirteen) ----------
@@ -157,6 +157,207 @@ function addClipFixture() {
  * horizon is short of Chapter 5 its action must print nowhere (the check on
  * every page below); at Chapter 4 (horizon 5) it must be offered, so the
  * path is known to have been drawn. */
+/* ---------- the lead-note fixture ----------
+ * An entry's page leads with a note about the entry itself, even when that
+ * note falls in a later group than a list note that names it among others.
+ * One open place with two open notes: its own note (first link the place,
+ * a plain fact: Background) and a list note whose first link is another open
+ * place and whose wording puts it under "Where, how and what to do" ("is in").
+ * The first note drawn on the place's page must be its own. */
+var LEAD; // set by addLeadFixture(), while the scripts load
+function addLeadFixture() {
+  const t = win.VCA_KB && win.VCA_KB.tables;
+  if (!t || !t.claim || !t.entity || !t.claim_entity) { fail('lead fixture: the export lacks the tables it needs'); return; }
+  const col = (tb) => Object.fromEntries(tb.cols.map((c, i) => [c, i]));
+  const E = col(t.entity), C = col(t.claim), L = col(t.claim_entity);
+  const other = t.entity.rows.find((r) => r[E.entity_type] === 'region' && r[E.spoiler] === 0 && !r[E.is_stub]);
+  if (!other) { fail('lead fixture: no open region to name in the list note'); return; }
+  const place = t.entity.rows[0].slice().map(() => null);
+  place[E.entity_id] = Math.max.apply(null, t.entity.rows.map((r) => r[E.entity_id])) + 1; place[E.key] = 'location:smoke-lead-fixture';
+  place[E.entity_type] = 'location'; place[E.name] = 'Smoke Lead Fixture Plaza'; place[E.summary] = null; place[E.spoiler] = 0;
+  place[E.chapter_number] = null; place[E.domain] = 'world-activities'; place[E.is_stub] = 0;
+  t.entity.rows.push(place);
+  let id = Math.max.apply(null, t.claim.rows.map((r) => r[C.claim_id]));
+  const note = (key, text, links) => {
+    const row = t.claim.rows[0].slice();
+    const set = (k, v) => { if (k in C) row[C[k]] = v; };
+    set('claim_id', ++id); set('key', key); set('domain', 'world-activities'); set('text', text); set('detail', null); set('kind', 'fact');
+    set('status', 'confirmed'); set('spoiler', 0); set('chapter_from', null); set('chapter_to', null); set('platform', null); set('impact', null);
+    set('dispute_id', null); set('action', null); set('action_spoiler', null); set('spoils_until_chapter', null); set('spoils_until_mission_id', null);
+    t.claim.rows.push(row);
+    links.forEach((eid, i) => { const l = t.claim_entity.cols.map(() => null); l[L.claim_id] = id; l[L.entity_id] = eid; l[L.ordinal] = i; t.claim_entity.rows.push(l); });
+  };
+  note('world-activities.smoke-lead-fixture-list', 'Smoke lead fixture list: one place is in the north and the plaza is in the south.', [other[E.entity_id], place[E.entity_id]]);
+  note('world-activities.smoke-lead-fixture-own', 'Smoke lead fixture: the plaza is a public square with a fountain.', [place[E.entity_id]]);
+  LEAD = { own: 'world-activities.smoke-lead-fixture-own', list: 'world-activities.smoke-lead-fixture-list' };
+}
+function leadFixture() {
+  if (!LEAD) return;
+  profile.reset(); profile.placeAt({ stage: 'finished' });
+  const page = routes.find((r) => r.pattern === '/e/:type/:slug');
+  if (!page) { fail('lead fixture: no entry page route'); return; }
+  const html = page.handler({ type: 'location', slug: 'smoke-lead-fixture' }, {}).html || '';
+  const at = html.indexOf('What is known');
+  const first = at < 0 ? null : (/data-claim="([^"]+)"/.exec(html.slice(at)) || [])[1];
+  if (html.indexOf(LEAD.list) < 0) fail('lead fixture: the list note is not on the page, so the order was not tested');
+  else if (first !== LEAD.own) fail('lead fixture: the page leads with ' + JSON.stringify(first) + ', not its own note, while a list note in an earlier group names it');
+  else notes.push('lead fixture: the page leads with its own note ahead of a list note in an earlier group');
+}
+
+var MEMBER; // set by addMemberFixture(), while the scripts load
+// member-of reads by the set's kind (vocab relation rules): into a group of
+// people "Member of" / "Members", into any other set "Part of" / "Includes",
+// and a collectible set lists its members once, in its own list. The export
+// has no member-of link into a term, so the fixture adds one, weapon to term,
+// with no note; the people and set cases use links the data has.
+function addMemberFixture() {
+  const t = win.VCA_KB && win.VCA_KB.tables;
+  if (!t || !t.entity || !t.entity_relation) { fail('member fixture: the export lacks the tables it needs'); return; }
+  const E = Object.fromEntries(t.entity.cols.map((c, i) => [c, i])), R = Object.fromEntries(t.entity_relation.cols.map((c, i) => [c, i]));
+  const pick = (type) => t.entity.rows.find((r) => r[E.entity_type] === type && r[E.spoiler] === 0 && !r[E.is_stub]);
+  const w = pick('weapon'), term = pick('term');
+  if (!w || !term) { fail('member fixture: no open weapon and term to link'); return; }
+  const row = t.entity_relation.cols.map(() => null);
+  row[R.from_entity_id] = w[E.entity_id]; row[R.relation_type] = 'member-of'; row[R.to_entity_id] = term[E.entity_id];
+  t.entity_relation.rows.push(row);
+  MEMBER = { thing: w[E.key], set: term[E.key] };
+}
+function memberFixture() {
+  if (!MEMBER) return;
+  profile.reset(); profile.placeAt({ stage: 'finished' });
+  const page = routes.find((r) => r.pattern === '/e/:type/:slug');
+  if (!page) { fail('member fixture: no entry page route'); return; }
+  const render = (key) => { const [type, slug] = key.split(':'); return page.handler({ type, slug }, {}).html || ''; };
+  const ref = (key) => 'href="#/e/' + key.replace(':', '/') + '"';
+  const row = (html, label) => { const m = new RegExp('<dt>' + label + '</dt><dd>([\\s\\S]*?)</dd>').exec(html); return m ? m[1] : null; };
+  const check = (key, label, other, wrong) => {
+    const html = render(key), dd = row(html, label);
+    if (dd === null || dd.indexOf(ref(other)) < 0) fail('member fixture: ' + key + ' has no "' + label + '" row naming ' + other);
+    else if (wrong.some((x) => row(html, x) !== null)) fail('member fixture: ' + key + ' also prints a ' + wrong.join(' / ') + ' row');
+    else return true;
+    return false;
+  };
+  let ok = check(MEMBER.set, 'Includes', MEMBER.thing, ['Members']) & check(MEMBER.thing, 'Part of', MEMBER.set, ['Member of']);
+  // People: a faction's members, from the data.
+  const open = (e) => e && !e.isStub && vis.entity(e).open;
+  const fac = store.entities('faction').map((f) => [f, vis.edges(f, 'in', 'member-of').map((r) => store.entity(r.from)).find(open)]).find((x) => open(x[0]) && x[1]);
+  if (!fac) notes.push('member fixture: no open faction member in the data; the people wording went untested');
+  else ok &= check(fac[0].key, 'Members', fac[1].key, ['Includes']) & check(fac[1].key, 'Member of', fac[0].key, ['Part of']);
+  // A collectible set: its linked members are in "In this set", not a connected row.
+  const set = store.entities('collectible-set').map((c) => [c, vis.edges(c, 'in', 'member-of').map((r) => store.entity(r.from)).find(open)]).find((x) => open(x[0]) && x[1]);
+  if (!set) notes.push('member fixture: no open collectible set with a linked member; the set list went untested');
+  else {
+    const html = render(set[0].key), at = html.indexOf('In this set'), end = at < 0 ? -1 : html.indexOf('</section>', at);
+    if (at < 0 || html.slice(at, end < 0 ? undefined : end).indexOf(ref(set[1].key)) < 0) { fail('member fixture: ' + set[0].key + ' does not list ' + set[1].key + ' in its own list'); ok = 0; }
+    else if (['Members', 'Includes'].some((x) => row(html, x) !== null)) { fail('member fixture: ' + set[0].key + ' lists its members twice, in its list and a connected row'); ok = 0; }
+  }
+  if (ok) notes.push('member fixture: "Includes" / "Part of" for a term, "Members" / "Member of" for a faction, one list on a set page');
+}
+
+var WHERE; // set by addWhereFixture(), while the scripts load
+// An entry "located in" several places has no single "where": the row gives
+// the count and points at Connected, which lists them. The fixture links an
+// open activity that has no place of its own to two open locations.
+function addWhereFixture() {
+  const t = win.VCA_KB && win.VCA_KB.tables;
+  if (!t || !t.entity || !t.entity_relation) { fail('where fixture: the export lacks the tables it needs'); return; }
+  const E = Object.fromEntries(t.entity.cols.map((c, i) => [c, i])), R = Object.fromEntries(t.entity_relation.cols.map((c, i) => [c, i]));
+  const placed = new Set(t.entity_relation.rows.filter((r) => r[R.relation_type] === 'located-in').map((r) => r[R.from_entity_id]));
+  const act = t.entity.rows.find((r) => r[E.entity_type] === 'activity' && r[E.spoiler] === 0 && !r[E.is_stub] && !placed.has(r[E.entity_id]));
+  const locs = t.entity.rows.filter((r) => r[E.entity_type] === 'location' && r[E.spoiler] === 0 && !r[E.is_stub]).slice(0, 2);
+  if (!act || locs.length < 2) { fail('where fixture: no open activity without a place, or fewer than two open locations'); return; }
+  locs.forEach((l) => {
+    const row = t.entity_relation.cols.map(() => null);
+    row[R.from_entity_id] = act[E.entity_id]; row[R.relation_type] = 'located-in'; row[R.to_entity_id] = l[E.entity_id];
+    t.entity_relation.rows.push(row);
+  });
+  WHERE = { entry: act[E.key], places: locs.map((l) => l[E.key]) };
+}
+function whereFixture() {
+  if (!WHERE) return;
+  profile.reset(); profile.placeAt({ stage: 'finished' });
+  const page = routes.find((r) => r.pattern === '/e/:type/:slug');
+  if (!page) { fail('where fixture: no entry page route'); return; }
+  const [type, slug] = WHERE.entry.split(':');
+  const html = page.handler({ type, slug }, {}).html || '';
+  const row = (label) => { const m = new RegExp('<dt>' + label + '</dt><dd>([\\s\\S]*?)</dd>').exec(html); return m ? m[1] : null; };
+  const ref = (key) => 'href="#/e/' + key.replace(':', '/') + '"';
+  const where = row('Where'), found = row('Found at');
+  if (where === null) fail('where fixture: ' + WHERE.entry + ' has no "Where" row');
+  else if (WHERE.places.some((k) => where.indexOf(ref(k)) >= 0) || where.indexOf('2 places') < 0) fail('where fixture: the "Where" row names one place as if it were the only one: ' + JSON.stringify(where.replace(/<[^>]+>/g, '').slice(0, 120)));
+  else if (found === null || WHERE.places.some((k) => found.indexOf(ref(k)) < 0)) fail('where fixture: Connected does not list both places under "Found at"');
+  else notes.push('where fixture: two places give "2 places" in the row and both under Found at');
+}
+
+var PRICETO; // set by addPriceToFixture(), while the scripts load
+// A catalogue item's stock cell reads "$A to $B" only when price_to's own
+// note is open; held or absent, it reads "from $A". One shop sells three
+// items: both figures open; the upper figure on a held note; no upper figure.
+// The entry page prints "Up to" as its own fact row, held on its own note.
+function addPriceToFixture() {
+  const t = win.VCA_KB && win.VCA_KB.tables;
+  if (!t || !t.entity || !t.claim || !t.claim_entity || !t.entity_fact || !t.entity_relation || !t.fact_attribute) { fail('price-to fixture: the export lacks the tables it needs'); return; }
+  const col = (tb) => Object.fromEntries(tb.cols.map((c, i) => [c, i]));
+  const E = col(t.entity), C = col(t.claim), L = col(t.claim_entity), F = col(t.entity_fact), R = col(t.entity_relation), A = col(t.fact_attribute);
+  if (!t.fact_attribute.rows.some((r) => r[A.code] === 'price_to')) {
+    const a = t.fact_attribute.cols.map(() => null);
+    a[A.code] = 'price_to'; a[A.label] = 'Up to'; a[A.sort_order] = Math.max.apply(null, t.fact_attribute.rows.map((r) => r[A.sort_order])) + 1;
+    a[A.value_type] = 'number'; a[A.unit] = '$';
+    t.fact_attribute.rows.push(a);
+  }
+  let eid = Math.max.apply(null, t.entity.rows.map((r) => r[E.entity_id]));
+  const entity = (key, type, name) => {
+    const r = t.entity.rows[0].slice().map(() => null);
+    r[E.entity_id] = ++eid; r[E.key] = key; r[E.entity_type] = type; r[E.name] = name; r[E.spoiler] = 0; r[E.domain] = 'world-activities'; r[E.is_stub] = 0;
+    t.entity.rows.push(r);
+    return eid;
+  };
+  const shop = entity('location:smoke-price-to-studio', 'location', 'Smoke Price-To Studio');
+  const items = ['both', 'held', 'none'].map((k) => entity('item:smoke-price-to-' + k, 'item', 'Smoke Price-To Design ' + k.toUpperCase()));
+  let cid = Math.max.apply(null, t.claim.rows.map((r) => r[C.claim_id]));
+  const note = (key, text, spoiler, links) => {
+    const row = t.claim.rows[0].slice();
+    const set = (k, v) => { if (k in C) row[C[k]] = v; };
+    set('claim_id', ++cid); set('key', key); set('domain', 'world-activities'); set('text', text); set('detail', null); set('kind', 'fact');
+    set('status', 'confirmed'); set('spoiler', spoiler); set('chapter_from', null); set('chapter_to', null); set('platform', null); set('impact', null);
+    set('dispute_id', null); set('action', null); set('action_spoiler', null); set('spoils_until_chapter', null); set('spoils_until_mission_id', null);
+    t.claim.rows.push(row);
+    links.forEach((x, i) => { const l = t.claim_entity.cols.map(() => null); l[L.claim_id] = cid; l[L.entity_id] = x; l[L.ordinal] = i; t.claim_entity.rows.push(l); });
+    return cid;
+  };
+  const open = note('world-activities.smoke-price-to-open', 'Smoke price-to fixture: the three designs and their prices.', 0, items);
+  const held = note('world-activities.smoke-price-to-held', 'Smoke price-to fixture: the dearest placement of the second design.', 3, [items[1]]);
+  const fact = (x, attr, n, c) => { const r = t.entity_fact.cols.map(() => null); r[F.entity_id] = x; r[F.attribute] = attr; r[F.value_number] = n; r[F.claim_id] = c; t.entity_fact.rows.push(r); };
+  fact(items[0], 'price_from', 1975, open); fact(items[0], 'price_to', 6825, open);
+  fact(items[1], 'price_from', 2200, open); fact(items[1], 'price_to', 5100, held);
+  fact(items[2], 'price_from', 1500, open);
+  items.forEach((x) => { const r = t.entity_relation.cols.map(() => null); r[R.from_entity_id] = x; r[R.relation_type] = 'sold-at'; r[R.to_entity_id] = shop; t.entity_relation.rows.push(r); });
+  PRICETO = true;
+}
+function priceToFixture() {
+  if (!PRICETO) return;
+  profile.reset();
+  const page = routes.find((r) => r.pattern === '/e/:type/:slug');
+  if (!page) { fail('price-to fixture: no entry page route'); return; }
+  const render = (type, slug) => page.handler({ type, slug }, {}).html || '';
+  const shop = render('location', 'smoke-price-to-studio');
+  const cell = (k) => { const at = shop.indexOf('href="#/e/item/smoke-price-to-' + k + '"'); const end = at < 0 ? -1 : shop.indexOf('</tr>', at); return at < 0 ? null : shop.slice(at, end < 0 ? undefined : end).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); };
+  let ok = true;
+  const want = (k, has, hasnt) => {
+    const c = cell(k);
+    if (c === null) { fail('price-to fixture: the studio does not list design ' + k); ok = false; }
+    else if (c.indexOf(has) < 0 || (hasnt && c.indexOf(hasnt) >= 0)) { fail('price-to fixture: design ' + k + ' reads ' + JSON.stringify(c.slice(0, 120)) + ', want "' + has + '"' + (hasnt ? ' and no "' + hasnt + '"' : '')); ok = false; }
+  };
+  want('both', '$1,975 to $6,825');
+  want('held', 'from $2,200', '5,100');
+  want('none', 'from $1,500');
+  const row = (html, label) => { const m = new RegExp('<dt>' + label + '</dt><dd>([\\s\\S]*?)</dd>').exec(html); return m ? m[1].replace(/<[^>]+>/g, '') : null; };
+  const a = render('item', 'smoke-price-to-both'), b = render('item', 'smoke-price-to-held');
+  if (row(a, 'Up to') === null || row(a, 'Up to').indexOf('$6,825') < 0) { fail('price-to fixture: the open design has no "Up to $6,825" fact row'); ok = false; }
+  if (row(b, 'Up to') === null || row(b, 'Up to').indexOf('5,100') >= 0 || b.indexOf('5,100') >= 0) { fail('price-to fixture: the held figure is on the page or its row is missing'); ok = false; }
+  if (ok) notes.push('price-to fixture: a range when both notes are open, "from" when the upper is held or absent; "Up to" held on its own note');
+}
+
 var KEPT; // set by addKeptFixture(), while the scripts load
 // A held one-word mission title inside a longer capitalised name (a car,
 // "Gallivanter Pink Sunset Baller") is part of that name and is printed;
@@ -2300,6 +2501,10 @@ aliasVeilFixture();
 searchHeldNameFixture();
 storyTrophyFixture();
 chapterLinkFixture();
+leadFixture();
+memberFixture();
+whereFixture();
+priceToFixture();
 nameAheadFixture();
 keyChapters();
 sourceTitles();
@@ -2619,6 +2824,17 @@ wording.forEach((examples, id) => {
     if (c.absent) {
       const n = c.top || 3, there = shown.slice(0, n).filter((h) => c.absent.indexOf(h.key) >= 0);
       if (there.length) fail(tag + ': ' + there.map((h) => h.key).join(', ') + ' in the first ' + n + ', which the question does not ask for');
+    }
+    // `listOrder`: [a, b], entries the page's list puts in that order ("most expensive tattoo": the
+    // design with the dearest tier above a one-price design that costs less than it).
+    if (c.listOrder) {
+      const sr = routes.find((x) => x.pattern === '/search');
+      const o = sr.handler({}, { q: c.q, gn: '1000' }), html = typeof o === 'string' ? o : o.html;
+      const g = html.indexOf('search-group'), at = (k) => g < 0 ? -1 : html.indexOf('/e/' + k.replace(':', '/') + '"', g);
+      const [a, b] = c.listOrder.map(at);
+      if (g < 0) fail(tag + ': no list on the page');
+      else if (a < 0 || b < 0) fail(tag + ': ' + c.listOrder.filter((k, i) => [a, b][i] < 0).join(', ') + ' not in the list');
+      else if (a > b) fail(tag + ': ' + c.listOrder[1] + ' is listed above ' + c.listOrder[0]);
     }
   });
   profile.reset();

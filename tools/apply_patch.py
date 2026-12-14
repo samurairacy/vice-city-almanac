@@ -36,7 +36,7 @@ DISPUTE_FIELDS = {"key", "question", "settle_by", "opened_on"}
 CHECKLIST_EDIT_FIELDS = {"items", "why"}
 CHECKLIST_ITEM_SET_FIELDS = {"label", "note", "group"}
 CLAIM_EDIT_FIELDS = {"set", "audiences_add", "audiences_remove", "tags_add", "tags_remove",
-                     "entities_add", "entities_remove", "why"}
+                     "entities_add", "entities_remove", "entities_first", "why"}
 CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
                     "status", "dispute", "text", "detail", "kind", "first_seen", "last_checked", "patched_by", "version",
                     "related", "asks"}
@@ -574,6 +574,22 @@ class Patcher:
                 continue
             if not all(self.check_value(wi, f, v) for f, v in sets.items()):
                 continue
+            # entities_first: the entry the note is about, moved to the front of its links.
+            # The first link decides which page leads with the note, so the order needs a reason.
+            first = ed.get("entities_first")
+            if first is not None:
+                if not (isinstance(first, str) and first):
+                    self.err(wi, "entities_first must be one entity key")
+                    continue
+                if not (isinstance(ed.get("why"), str) and ed["why"].strip()):
+                    self.err(wi, "entities_first needs a `why`")
+                    continue
+                if first in (ed.get("entities_remove") or []):
+                    self.err(wi, f"entities_first {first!r} is also in entities_remove")
+                    continue
+                if first not in (c.get("entities") or []) and first not in (ed.get("entities_add") or []):
+                    self.err(wi, f"entities_first {first!r} is not linked to the claim (add it with entities_add)")
+                    continue
             before = json.dumps(c, sort_keys=True)
             for f, v in sets.items():
                 if v is None and f in ("action", "action_spoiler", "spoils_until"):
@@ -597,6 +613,9 @@ class Patcher:
                 for x in ed.get(rem) or []:
                     if x in cur:
                         cur.remove(x)
+                if field == "entities" and first in cur:
+                    cur.remove(first)
+                    cur.insert(0, first)
                 c[field] = cur
             if json.dumps(c, sort_keys=True) != before:
                 self.mark("claims", stem)

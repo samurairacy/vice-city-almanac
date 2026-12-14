@@ -473,7 +473,11 @@
         else { held.total++; held[v.reason || 'spoiler']++; held.items.push(o); }
       });
       var body = '', shown = 0;
-      if (ents.length) {
+      if (ents.length && g.sort) {
+        var sorted = priceRows(ents, g.sort, scope, n);
+        shown = sorted.shown;
+        body = sorted.html;
+      } else if (ents.length) {
         var p = paged(ents, scope, n);
         shown = p.shown.length + p.rest;
         body = (p.shown.length ? u.entityList(p.shown, { scope: scope }) : '') + u.veil(p.held, scope) +
@@ -484,11 +488,44 @@
       }
       var links = groupLinks(g);
       var html = '<section class="stack search-best search-group">' +
-        u.sectionHead(g.label, { kicker: 'The whole list', count: (g.members || []).length }) +
+        u.sectionHead(g.label, { kicker: g.sort ? (g.sort.dir > 0 ? 'Cheapest first' : 'Most expensive first') : 'The whole list', count: (g.members || []).length }) +
         (links ? '<div class="cluster">' + links + '</div>' : '') +
         '<div class="stack">' + body + '</div></section>';
       return { html: html, shown: shown };
     });
+  }
+
+  // "cheapest garage": the members the reader may see, in the order of what they cost. A price whose note
+  // is held orders nothing and says so; members without a price follow, A to Z; equal prices go by name.
+  function priceRows(ents, sort, scope, n) {
+    var u = ui(), s = store();
+    var split = vis().split(ents, { scope: scope });
+    var withV = [], without = [];
+    var factIn = function (e, attr) { return (e.facts || []).filter(function (x) { return x.attribute === attr; })[0] || null; };
+    split.shown.forEach(function (e) {
+      // "Most expensive": the dearest figure where the entry has one, else its price, under the same rule.
+      var hi = sort.high ? factIn(e, sort.high) : null;
+      var hc = hi && hi.claim ? s.claim(hi.claim) : null;
+      var f = hi && typeof hi.value === 'number' && (!hc || vis().claim(hc).open) ? hi : factIn(e, sort.attr);
+      var c = f && f.claim ? s.claim(f.claim) : null;
+      var open = f && typeof f.value === 'number' && (!c || vis().claim(c).open);
+      (open ? withV : without).push({ e: e, v: open ? f.value : null, held: !!f && !open });
+    });
+    withV.sort(function (a, b) { return sort.dir * (a.v - b.v) || (a.e.name < b.e.name ? -1 : a.e.name > b.e.name ? 1 : 0); });
+    without.sort(function (a, b) { return a.e.name < b.e.name ? -1 : a.e.name > b.e.name ? 1 : 0; });
+    var all = withV.concat(without), rows = all.slice(0, n).map(function (x) {
+      return {
+        e: u.entityChip(x.e, { scope: scope }),
+        v: x.v !== null ? esc('$' + fmt(x.v)) : x.held ? '<span class="muted">Held back at your place in the story</span>' : '<span class="muted">Not recorded</span>'
+      };
+    });
+    var line = 'Ordered by ' + sort.what + '. ' + (withV.length ? plural(withV.length, 'has', 'have') : 'None has') + ' it recorded where you can see it' +
+      (without.length ? '; ' + fmt(without.length) + ' without it follow, A to Z.' : '.');
+    return {
+      shown: all.length,
+      html: '<p class="muted">' + esc(line) + '</p><div class="hub-vals">' + u.table([{ key: 'e', label: 'Entry', html: true }, { key: 'v', label: sort.label, html: true }], rows) + '</div>' +
+        u.veil(split.held, scope) + moreControl(all.length - rows.length, 'gn', n + 24, 24, ['more entry', 'more entries'])
+    };
   }
 
   // A tag keeps only the notes that carry it (the results and the status line).

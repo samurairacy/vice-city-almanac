@@ -871,7 +871,7 @@
         var fixed = list.filter(function (c) { return c.status === 'patched'; }).length;
         return '<li><a href="' + esc(href('page', 'stuck', { see: sy.key })) + '" data-act="stuck-jump" data-see="' + esc(sy.key) + '" data-target="' + esc('stuck-' + sy.key) + '"' +
           (picked === sy.key ? ' aria-current="true"' : '') + '>' + esc(sy.title) + '</a> ' +
-          '<span class="muted">' + esc(plural(list.length, 'problem') + (fixed ? ', ' + fixed + ' fixed by an update' : '') + (helpN ? ', ' + helpN + ' that help' : '')) + '</span></li>';
+          '<span class="muted">' + esc(plural(list.length, 'problem') + (fixed ? ', ' + fixed + ' fixed by an update' : '') + (helpN ? ', ' + helpN + (helpN === 1 ? ' that helps' : ' that help') : '')) + '</span></li>';
       }).join('') +
       '<li><a href="' + esc(href('page', 'stuck')) + '" data-act="stuck-jump" data-target="stuck-not-fault">' + esc('A setting, a mission you keep failing, an update') + '</a> ' +
       '<span class="muted">' + esc('not a fault') + '</span></li></ul></nav>';
@@ -896,7 +896,7 @@
       if (openKeys.indexOf(sy.key) < 0) {
         // Folded: the heading and what it holds stay in view, the notes wait.
         var what = [still.length ? still.length + ' still reported' : 'none still reported'];
-        if (helps.length) what.push(helps.length + ' that help');
+        if (helps.length) what.push(helps.length + (helps.length === 1 ? ' that helps' : ' that help'));
         if (fixed.length) what.push(fixed.length + ' fixed by an update');
         body = u.fold('Show these notes: ' + what.join(', '), body);
       }

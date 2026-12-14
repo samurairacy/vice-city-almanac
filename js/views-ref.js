@@ -1267,10 +1267,15 @@
       // stay (folded away under each group). Each group keeps its order.
       var picked = {};
       NOTE_GROUPS.forEach(function (g) { groups[g[0]] = ownFirst(groups[g[0]], e.key); });
+      // The page leads with a note about this entry: a group holding one
+      // comes before a group of notes that only name it among others, so a
+      // place's own "where it is" note in Background is not put behind
+      // another place's list. Bugs and disputes stay last.
+      var order = groupOrder(groups, e.key);
       if (paged) {
         var room = NOTES_PAGE;
         [true, false].forEach(function (ownPass) {
-          NOTE_GROUPS.forEach(function (g) {
+          order.forEach(function (g) {
             groups[g[0]].forEach(function (c) {
               if (room <= 0 || picked[c.key] || c.status === 'lead') return;
               if (ownPass && (c.entities || [])[0] !== e.key) return;
@@ -1279,7 +1284,7 @@
           });
         });
       }
-      var out = NOTE_GROUPS.map(function (g) {
+      var out = order.map(function (g) {
         var items = groups[g[0]];
         if (!items.length) return '';
         var onFirst = paged ? items.filter(function (c) { return picked[c.key] || c.status === 'lead'; }) : items;
@@ -1319,6 +1324,16 @@
     });
   }
   var NOTE_GROUPS = [['act', 'Where, how and what to do'], ['context', 'Background'], ['trouble', 'Bugs and disputes']];
+  // The groups in print order for one entry: groups whose first note is
+  // about the entry (names it first) before those that only mention it;
+  // otherwise the fixed order. 'trouble' is always last.
+  function groupOrder(groups, key) {
+    function own(g) { var first = groups[g[0]][0]; return first && (first.entities || [])[0] === key ? 0 : 1; }
+    return NOTE_GROUPS.map(function (g, i) { return { g: g, i: i }; }).sort(function (a, b) {
+      var ta = a.g[0] === 'trouble' ? 1 : 0, tb = b.g[0] === 'trouble' ? 1 : 0;
+      return ta - tb || (ta ? 0 : own(a.g) - own(b.g)) || a.i - b.i;
+    }).map(function (x) { return x.g; });
+  }
   var ACT_KINDS = { tip: 1, strategy: 1, recommendation: 1, warning: 1, 'hidden-feature': 1, exploit: 1 };
   var ACT_WORDS = /\$\s?\d|\b\d{3,}\b|\bcodes?\b|\bprices?\b|\bcosts?\b|\b(north|south|east|west)(-?(east|west))?\b|\blocated\b|\b(is|are|lies|sits) (in|on|at|behind|beside|near|inside|under|upstairs|downstairs)\b|\bfound (in|on|at)\b|\b(press|hold|tap)\b|\bunlock/i;
   function noteGroup(c) {
@@ -1379,14 +1394,51 @@
   }
 
   // "Kingpin Bowling, in Port Gellhorn, in Kelly County, in Leonida".
+  // A place and the regions it lies in, nearest first.
+  function placeChain(key) {
+    var x = ent(key);
+    return x && x.type === 'location' ? [key].concat(x.sub && x.sub.region ? regionChain(x.sub.region) : []) : regionChain(key);
+  }
+
+  // The open places an entry is "located in", leaving out one that holds
+  // another of them (a shop and its county: the shop says where).
+  function placesOf(e, scope) {
+    var keys = [];
+    vis().edges(e, 'out', 'located-in', { scope: scope }).forEach(function (r) { if (keys.indexOf(r.to) < 0) keys.push(r.to); });
+    return keys.filter(function (a) {
+      return !keys.some(function (b) { return b !== a && placeChain(b).slice(1).indexOf(a) >= 0; });
+    });
+  }
+
+  // An entry at several places has no single "where": the row gives the
+  // count, the region they all lie in when they share one below the root of
+  // the map, and points at the
+  // list in Connected, which keeps the "Found at" row.
+  function manyWhereRow(e, h, word, keys) {
+    var common = null, first = placeChain(keys[0]);
+    for (var i = 0; i < first.length && !common; i++) {
+      if (keys.every(function (k) { return placeChain(k).indexOf(first[i]) >= 0; })) common = first[i];
+    }
+    // The top of the map ("in Leonida") tells the reader nothing: leave it out.
+    var chain = common ? placeChain(common) : [];
+    var c = chain.length > 1 ? h.chips(chain) : { shown: [] };
+    var u = ui();
+    var inWhat = c.shown.length ? ' <span class="muted">in</span> ' + c.shown.map(function (x) { return u.entityChip(x, { scope: h.scope }); }).join(' <span class="muted">in</span> ') : '';
+    return { k: word, v: esc(fmt(keys.length) + ' places') + inWhat + ' <span class="muted">' + esc('· listed under Connected, below') + '</span>' };
+  }
+
   function whereRow(e, h) {
+    var word = e.type === 'region' ? 'Part of' : e.type === 'mission' ? 'Starts at' : 'Where';
+    if (e.type !== 'location' && e.type !== 'region' && !(e.sub && e.sub.location)) {
+      var many = placesOf(e, h.scope);
+      if (many.length > 1) return manyWhereRow(e, h, word, many);
+    }
     var r = e.type === 'region' ? (e.sub && e.sub.parentRegion) : regionOf(e);
     var place = e.type !== 'location' && e.type !== 'region' ? placeKeyOf(e) : null;
     var keys = (place && place !== e.key ? [place] : []).concat(r ? regionChain(r) : []);
     if (!keys.length) return null;
     // One place: the row says it, so Connected need not say it again.
     if (place && relKeys(e, 'out', 'located-in').length <= 1) h.used['out:located-in'] = true;
-    var word = e.type === 'region' ? 'Part of' : e.type === 'mission' ? 'Starts at' : 'Where';
     var c = h.chips(keys);
     if (!c.shown.length) return c.held.total ? { k: word, v: '<span class="muted">' + esc(heldPhrase(c.held)) + '</span>' } : null;
     var u = ui();
@@ -1823,11 +1875,15 @@
 
   // A price declared as a fact (`price_from`, a starting price in whole
   // dollars: tattoos): used only when the reader may see the note behind it.
+  // `price_to`, the dearest figure a source shows, makes it a range, but only
+  // when its own note is open too: held or absent, the cell says "from $N".
   function factPrice(x, scope) {
     var v = factValue(x, 'price_from');
     if (v === null || !isFinite(Number(v))) return null;
     var f = factOf(x, 'price_from');
-    return { amount: Number(v), from: true, claim: f && f.claim ? openNote(f.claim, scope) : null };
+    var t = factValue(x, 'price_to');
+    var high = t !== null && isFinite(Number(t)) && Number(t) > Number(v) ? Number(t) : null;
+    return { amount: Number(v), from: high === null, high: high, claim: f && f.claim ? openNote(f.claim, scope) : null };
   }
   // A declared figure the reader may not see yet: say "Held back", not
   // "Not documented yet".
@@ -2396,15 +2452,26 @@
     });
   }
 
+  // The set's own list: its collectibles, then whatever else the data links
+  // into it (animals, landmarks), each link open only when its note is. The
+  // connected section leaves member-of out on this page so the list is drawn
+  // once.
   function setHub(e) {
     var s = store(), u = ui();
-    var members = s.entities('collectible').filter(function (c) { return c.sub && c.sub.set === e.key; });
-    var total = e.sub && e.sub.totalCount;
-    var line = total
-      ? (members.length ? fmt(members.length) + ' of the ' + fmt(total) + ' documented one by one so far.' : 'The set has ' + fmt(total) + '; none is documented one by one yet.')
-      : (members.length ? plural(members.length, 'member') + ' documented; how many the set has is not recorded.' : 'No members documented one by one yet.');
-    return section(u.sectionHead('In this set', { count: members.length }) + muted(line) +
-      (members.length ? entitiesPaged(members, sid('e', e.key) + ':members', 24, 24, { param: 'members' }) : ''));
+    var scope = sid('e', e.key) + ':members';
+    return openly(scope, function () {
+      var members = s.entities('collectible').filter(function (c) { return c.sub && c.sub.set === e.key; });
+      var seen = {};
+      members.forEach(function (c) { seen[c.key] = true; });
+      var linked = vis().edges(e, 'in', 'member-of', { scope: scope });
+      linked.forEach(function (r) { var x = ent(r.from); if (x && !seen[x.key]) { seen[x.key] = true; members.push(x); } });
+      var total = e.sub && e.sub.totalCount;
+      var line = total
+        ? (members.length ? fmt(members.length) + ' of the ' + fmt(total) + ' documented one by one so far.' : 'The set has ' + fmt(total) + '; none is documented one by one yet.')
+        : (members.length ? plural(members.length, 'member') + ' documented; how many the set has is not recorded.' : 'No members documented one by one yet.');
+      return section(u.sectionHead('In this set', { count: members.length }) + muted(line) +
+        (members.length ? entitiesPaged(members, scope, 24, 24, { param: 'members' }) : '') + u.veil(linked.held, scope));
+    });
   }
 
   function chapterHub(e) {
@@ -2417,6 +2484,34 @@
   }
 
   /* ---------- connected: links both ways, and entries that share notes ---------- */
+
+  // member-of reads two ways. Into a group of people (a faction) it is
+  // "Member of" / "Members"; into any other set (a collectible set, a
+  // catalogue, a term) its things are "Part of" it and it "Includes" them.
+  // Which is which comes from the vocab, not a list of keys: a kind holds
+  // people when its member-of rules let only characters in.
+  var peopleKinds = {};
+  function holdsPeople(type) {
+    if (!(type in peopleKinds)) {
+      var rules = store().lookup('relation_rule').filter(function (r) { return r.relation_type === 'member-of' && r.to_type === type; });
+      peopleKinds[type] = rules.length > 0 && rules.every(function (r) { return r.from_type === 'character'; });
+    }
+    return peopleKinds[type];
+  }
+
+  // The rows one relation gives, each with its label. An entry in sets of
+  // both sorts gets one row of each.
+  function relGroups(dir, rel, e, keys) {
+    var plain = REL_WORDS[dir][rel] || cap(rel);
+    if (rel !== 'member-of') return [{ k: plain, keys: keys }];
+    if (dir === 'in') return [{ k: holdsPeople(e.type) ? plain : 'Includes', keys: keys }];
+    var people = [], other = [];
+    keys.forEach(function (k) { var x = ent(k); (x && holdsPeople(x.type) ? people : other).push(k); });
+    var out = [];
+    if (people.length) out.push({ k: plain, keys: people });
+    if (other.length) out.push({ k: 'Part of', keys: other });
+    return out;
+  }
 
   var REL_WORDS = {
     out: {
@@ -2448,9 +2543,11 @@
           (byRel[r.relation] = byRel[r.relation] || []).push(k);
         });
         Object.keys(byRel).sort(function (a, b) { return codes.indexOf(a) - codes.indexOf(b); }).forEach(function (rel) {
-          var c = chipsVeiled(byRel[rel], scope);
-          addHeld(held, c.held);
-          if (c.shown.length) rows.push({ k: REL_WORDS[dir][rel] || cap(rel), v: c.html });
+          relGroups(dir, rel, e, byRel[rel]).forEach(function (g) {
+            var c = chipsVeiled(g.keys, scope);
+            addHeld(held, c.held);
+            if (c.shown.length) rows.push({ k: g.k, v: c.html });
+          });
         });
       });
       // Entries named in the same notes, most shared first. Only notes the
@@ -2551,7 +2648,7 @@
     if (e.type === 'collectible-set') rows.push(hundredRow(e, h.scope));
     if (e.type === 'weapon') { var wh = weaponHub(e, h); rows = rows.concat(wh.rows); hubHtml = wh.html; }
     if (e.type === 'trophy') rows.push(h.row('What it needs', relKeys(e, 'out', 'requires'), 'out:requires'));
-    if (e.type === 'collectible-set') hubHtml = districts + setHub(e);
+    if (e.type === 'collectible-set') { hubHtml = districts + setHub(e); h.used['in:member-of'] = true; }
     if (e.type === 'chapter') hubHtml = chapterHub(e);
     if (e.type === 'region') hubHtml = regionHub(e, query);
     var plain = e;

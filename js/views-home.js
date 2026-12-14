@@ -594,6 +594,9 @@
     trackedItems().forEach(function (it) {
       var st = track().state(it.key);
       if (st === 'missed' && RECOVERABLE[recoveryOf(it)]) recover.push(it);
+      // As Catch up counts them: a row that is probably not missable (D-043)
+      // is set apart there, so it is not counted here either.
+      else if (st !== 'missed' && u.unlikelyMissable && u.unlikelyMissable(it)) return;
       else if (st === 'unsure' || (st === 'open' && it.cutoff)) unanswered++;
     });
     var list = lists.slice(0, 2).map(function (cl, i) {
