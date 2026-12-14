@@ -1582,7 +1582,8 @@ def load_relations(model):
 INLINE_RE = re.compile(r"\[\[([a-z]+):([^\]|]*)(?:\|([^\]]*))?\]\]")
 GUIDE_FIELDS = {"key", "title", "summary", "spoiler", "chapter_from", "chapter_to", "audiences", "state",
                 "updated_on", "sections"}
-CHECKLIST_FIELDS = {"key", "title", "summary", "spoiler", "chapter_from", "chapter_to", "state", "updated_on", "items"}
+CHECKLIST_FIELDS = {"key", "title", "summary", "spoiler", "chapter_from", "chapter_to", "state", "updated_on", "items",
+                    "counted_by"}
 ITEM_FIELDS = {"key", "label", "entity", "claim", "cutoff", "missable", "chapter", "spoiler", "platform", "note", "group"}
 
 
@@ -1718,7 +1719,20 @@ def load_checklists(model):
                           "spoiler": sp, "platform": plat, "note": text_or_none(it.get("note")),
                           "group": text_or_none(it.get("group"))})
         row["items"] = items
+        cb = doc.get("counted_by")
+        row["counted_by"] = cb if isinstance(cb, str) and cb.strip() else None
+        if cb is not None and row["counted_by"] is None:
+            R.add("Values not understood", f"{rel}: counted_by must be a '<checklist>/<item>' key; ignored")
         model.checklists[row["key"]] = row
+    # counted_by names a row of another checklist; checked once all are read.
+    for ck, cl in model.checklists.items():
+        cb = cl.get("counted_by")
+        if cb is None:
+            continue
+        other, _, ik = cb.partition("/")
+        if other == ck or other not in model.checklists or ik not in {it["key"] for it in model.checklists[other]["items"]}:
+            R.add("Values not understood", f"checklists/{ck}.json: counted_by `{cb}` is not a row of another checklist; ignored")
+            cl["counted_by"] = None
 
 
 def check_guide_links(model):
@@ -2414,7 +2428,7 @@ def write_db(model, db):
     for ck in sorted(model.checklists):
         cl = model.checklists[ck]
         W.ins("checklist", {"checklist_id": cl_id[ck], **{c: cl[c] for c in ("key", "title", "summary", "spoiler",
-              "chapter_from", "chapter_to", "state", "updated_on")}}, ck)
+              "chapter_from", "chapter_to", "state", "updated_on", "counted_by")}}, ck)
         for n, it in enumerate(cl["items"], 1):
             W.ins("checklist_item", {"item_id": item_id[(ck, it["key"])], "checklist_id": cl_id[ck], "key": it["key"],
                                      "ordinal": n, "label": it["label"], "entity_id": ent_id.get(it["entity"]),

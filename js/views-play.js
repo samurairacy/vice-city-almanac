@@ -625,6 +625,29 @@
     return u.checkList(items, { scope: scope, next: nc ? nc.mission.key : null });
   }
 
+  // Any time, in the order a reader needs them: the hour-zero list, then the
+  // list that counts others, then what it counts in the order its own rows
+  // count them (a checklist's counted_by), then the rest as they come.
+  // "before-you-start" is named because it is the hour-zero list Today
+  // already names; no field says which list comes first in a playthrough.
+  function anytimeOrder(list) {
+    var s = store(), counters = {};
+    list.forEach(function (cl) { if (cl.countedBy) counters[cl.countedBy.split('/')[0]] = true; });
+    function rank(cl) {
+      if (cl.key === 'before-you-start') return [0, 0];
+      if (counters[cl.key]) return [1, 0];
+      if (cl.countedBy) {
+        var by = s.checklist(cl.countedBy.split('/')[0]);
+        var at = by ? by.items.map(function (it) { return it.key; }).indexOf(cl.countedBy) : -1;
+        if (at >= 0) return [2, at];
+      }
+      return [3, 0];
+    }
+    return list.map(function (cl, i) { return { cl: cl, r: rank(cl), i: i }; })
+      .sort(function (a, b) { return a.r[0] - b.r[0] || a.r[1] - b.r[1] || a.i - b.i; })
+      .map(function (x) { return x.cl; });
+  }
+
   function trackIndex() {
     var u = ui(), pr = profile(), s = store();
     var cls = s.checklists();
@@ -661,7 +684,7 @@
     }
     if (soon.length) out += section(u.sectionHead('Closing soon') + soon.map(card).join(''), 'Closing soon');
     Object.keys(byCh).sort().forEach(function (c) { out += section(u.sectionHead(chapterLabel(+c)) + byCh[c].map(card).join(''), 'Chapter ' + c); });
-    if (anytime.length) out += section(u.sectionHead('Any time') + anytime.map(card).join(''), 'Any time');
+    if (anytime.length) out += section(u.sectionHead('Any time') + anytimeOrder(anytime).map(card).join(''), 'Any time');
     out += u.veil(split.held, 'track-lists');
     var loose = trackedItems().filter(function (it) { return it.checklist === 'missable'; });
     // Folded (round five): ten and more full rows pushed the lists' own

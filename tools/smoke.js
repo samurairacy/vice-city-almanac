@@ -2877,6 +2877,33 @@ wording.forEach((examples, id) => {
   notes.push('search order: ' + ran + ' case(s) checked');
 })();
 
+/* ---------- Track's Any time order (round seven) ----------
+ * Under Any time a reader meets the hour-zero list, then the list that counts
+ * the others, then what it counts in the order its rows count them (each
+ * list's counted_by), then the rest. The order is read from data, so this
+ * works the expected order out from the store and reads it off the page. */
+(function anytimeOrder() {
+  const track = routes.find((r) => r.pattern === '/track');
+  if (!track) { fail('track order: no /track route'); return; }
+  profile.reset(); profile.placeAt({ stage: 'before' });
+  const html = String((track.handler({}, {}) || {}).html || '');
+  const m = html.match(/<section class="stack" aria-label="Any time">([\s\S]*?)<\/section>/);
+  if (!m) { fail('track order: no Any time section at "not started"'); return; }
+  const seen = [];
+  (m[1].match(/\/track\/[a-z0-9-]+/g) || []).forEach((h) => { const k = h.slice(7); if (seen.indexOf(k) < 0) seen.push(k); });
+  const lists = seen.map((k) => store.checklist(k)).filter(Boolean);
+  const counters = new Set(lists.filter((c) => c.countedBy).map((c) => c.countedBy.split('/')[0]));
+  const rowAt = (c) => { const by = store.checklist(c.countedBy.split('/')[0]); return by ? by.items.map((it) => it.key).indexOf(c.countedBy) : -1; };
+  const rank = (c) => c.key === 'before-you-start' ? 0 : counters.has(c.key) ? 1 : (c.countedBy && rowAt(c) >= 0) ? 2 : 3;
+  const want = lists.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) ||
+    (rank(a.c) === 2 ? rowAt(a.c) - rowAt(b.c) : 0) || a.i - b.i).map((x) => x.c.key);
+  if (want.join() !== seen.join()) fail('track order: Any time reads ' + seen.join(', ') + '; expected ' + want.join(', '));
+  if (seen[0] !== 'before-you-start' && store.checklist('before-you-start')) fail('track order: Before you start is not first under Any time');
+  const counted = lists.filter((c) => c.countedBy);
+  if (!counted.length) fail('track order: no list under Any time says which row counts it (counted_by)');
+  notes.push('track order: Any time at "not started" reads ' + seen.join(', ') + ' (' + counted.length + ' counted by another list)');
+})();
+
 const expected = ['/', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',
   '/e/:type/:slug', '/c/:key', '/topic/:domain', '/guides/:key?', '/track/:list?', '/pulse/:shelf?', '/disputes/:key?',
   '/changes/:run?', '/patches', '/search', '/sources/:key?', '/lab', '/about/:page?', '/glossary'];

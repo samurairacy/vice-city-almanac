@@ -311,9 +311,13 @@ is stored as NULL and listed under *Unknown vocabulary*.
 - `data/checklists/<key>.json`: `{key, title, summary, spoiler,
   chapter_from, chapter_to, state, updated_on, items: [{key, label?,
   entity?, claim?, cutoff?, missable?, chapter?, spoiler?, platform?,
-  note?}]}`. Item keys are kebab case, unique in the checklist and public
-  (`<checklist>/<item>` in saved progress). Each item needs a label, an
-  entity or a claim that resolves; `cutoff` is a mission key.
+  note?}], counted_by?}`. Item keys are kebab case, unique in the checklist
+  and public (`<checklist>/<item>` in saved progress). Each item needs a
+  label, an entity or a claim that resolves; `cutoff` is a mission key.
+  `counted_by` names the row of another checklist that counts this one,
+  the first when several do (`hundred-percent/challenges` on the
+  challenges list). Track lists the lists it counts right after it, in the
+  order of those rows; one that does not resolve is reported and ignored.
 - `data/guides/<key>.json`: `{key, title, summary, spoiler, chapter_from,
   chapter_to, audiences, state, updated_on, sections: [{key, heading,
   blocks: [{prose} | {claim} | {entity} | {checklist}]}]}`. A claim, entity

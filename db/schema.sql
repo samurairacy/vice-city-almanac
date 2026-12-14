@@ -64,7 +64,7 @@
 -- data/vocab.json (they are marked "seeded from data").
 -- =====================================================================
 
-PRAGMA user_version = 6;   -- schema version; bump on any DDL change
+PRAGMA user_version = 7;   -- schema version; bump on any DDL change
 
 CREATE TABLE schema_info (
   key   TEXT PRIMARY KEY,
@@ -1464,6 +1464,10 @@ CREATE TABLE checklist (
   chapter_to   INTEGER REFERENCES chapter (number),
   state        TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'published')),
   updated_on   TEXT NOT NULL CHECK (date(updated_on) IS updated_on),
+  -- The row of another checklist that counts this one, as its public
+  -- '<checklist>/<item>' key (the 100% list's challenges row counts the
+  -- challenges list). Track orders its lists by it; the build checks it.
+  counted_by   TEXT CHECK (counted_by IS NULL OR counted_by GLOB '?*/?*'),
   CHECK (chapter_from IS NULL OR chapter_to IS NULL OR chapter_from <= chapter_to)
 ) STRICT;
 

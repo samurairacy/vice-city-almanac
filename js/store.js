@@ -512,7 +512,7 @@
     var cl = {
       key: r.key, title: r.title, summary: r.summary || null, spoiler: r.spoiler || 0,
       chapterFrom: r.chapter_from, chapterTo: r.chapter_to, state: r.state || 'published',
-      updatedOn: r.updated_on || null, items: []
+      updatedOn: r.updated_on || null, countedBy: r.counted_by || null, items: []
     };
     checklistById.set(r.checklist_id, cl);
     checklistByKey.set(cl.key, cl);
