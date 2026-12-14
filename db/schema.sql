@@ -64,7 +64,7 @@
 -- data/vocab.json (they are marked "seeded from data").
 -- =====================================================================
 
-PRAGMA user_version = 5;   -- schema version; bump on any DDL change
+PRAGMA user_version = 6;   -- schema version; bump on any DDL change
 
 CREATE TABLE schema_info (
   key   TEXT PRIMARY KEY,
@@ -473,7 +473,8 @@ INSERT INTO relation_type (code, label, inverse_label, sort_order, note) VALUES
   ('sold-at',         'is sold at',           'sells',                8, NULL),
   ('member-of',       'is a member of',       'has member',           9, NULL),
   ('operates-in',     'operates in',          'is territory of',     10, NULL),
-  ('made-by',         'is made by',           'makes',               11, 'A vehicle and the maker whose name it carries (D-067)');
+  ('made-by',         'is made by',           'makes',               11, 'A vehicle and the maker whose name it carries (D-067)'),
+  ('played-on',       'is played on',         'plays',               12, 'A track and the radio station (or other media) that plays it');
 
 -- Which entity types a relation may join. NULL type = any type.
 -- Enforced by triggers on entity_relation (section 5).
@@ -1608,8 +1609,10 @@ CREATE INDEX checklist_item_entity   ON checklist_item (entity_id);
 -- =====================================================================
 
 -- One row per claim-source link with the key that decides independence:
--- tier 3 voices are independent per (original) source, everything else
--- per (original) publisher. Copies count as their original.
+-- a tier 3 forum thread or video is a person, independent per (original)
+-- source; everything else, a tier 3 wiki, guide or news page included, is
+-- independent per (original) publisher: one publisher is one witness, so
+-- two pages of one wiki count once. Copies count as their original.
 CREATE VIEW v_claim_support AS
 SELECT cs.claim_id,
        cs.source_id,
@@ -1623,7 +1626,7 @@ SELECT cs.claim_id,
        -- wiki (a post or a video is a person reporting their own play).
        CASE WHEN cs.basis IN ('observed', 'tested', 'testimony')
               OR (cs.basis IS NULL AND s.kind <> 'wiki') THEN 1 ELSE 0 END AS first_hand,
-       CASE WHEN s.tier = 3
+       CASE WHEN s.tier = 3 AND COALESCE(o.kind, s.kind) IN ('forum-thread', 'video')
             THEN 'source:'    || COALESCE(o.source_id, s.source_id)
             ELSE 'publisher:' || COALESCE(o.publisher_id, s.publisher_id)
        END AS independence_key

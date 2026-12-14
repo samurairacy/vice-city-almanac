@@ -347,8 +347,13 @@ def load_runs(model):
             model.run_domains[key].add(d)
 
 
-def run_for(model, domain, date, where):
-    """The run a v1 row belongs to: lists the domain and covers the date."""
+def run_for(model, domain, date, where, first_after=False):
+    """The run a v1 row belongs to: lists the domain and covers the date.
+
+    first_after: the date is when the row's subject was first seen, not when a run
+    touched it, so a date between runs, or before the domain's first run, belongs to
+    the first run that ends on or after it (the earliest that could have recorded it).
+    Only a date after every run listing the domain falls to the latest, with a finding."""
     cands = sorted(k for k, ds in model.run_domains.items() if domain in ds)
     if not cands:
         R.add("Fatal", f"no run in data/runs.json lists domain `{domain}` ({where})")
@@ -363,6 +368,13 @@ def run_for(model, domain, date, where):
             # explicitly through data/runs/<run>.json.
             cover.sort(key=lambda k: (model.runs[k]["started_on"], model.runs[k].get("kind") != "initial", k))
             return cover[0]
+        if first_after:
+            later = sorted((k for k in cands if model.runs[k]["ended_on"] >= date),
+                           key=lambda k: (model.runs[k]["ended_on"], model.runs[k]["started_on"],
+                                          model.runs[k].get("kind") != "initial", k))
+            if later:
+                R.count("notes first seen outside every run: recorded in the next run that lists their domain")
+                return later[0]
         R.add("Run attribution", f"{where}: date {date} is outside every run listing `{domain}`; attributed to {cands[-1]}")
     return cands[-1]
 
@@ -1158,6 +1170,13 @@ def load_claims(model, files):
             run = run_for(model, domain, c.get("last_checked"), where)
             if run is None:
                 continue
+            # The run a note was first recorded in, for its origin and its generated
+            # first-record row: the one covering its first_seen (an explicit `initial` in a
+            # ledger still wins, in load_run_files). Not last_checked: a re-check moves that
+            # date, and with it the row, to whatever run of the day sorts first. Links and
+            # patch effects keep `run`.
+            fs0 = c.get("first_seen") if is_date(c.get("first_seen")) else None
+            origin = run_for(model, domain, fs0, where, first_after=True) if fs0 else run
             dispute = c.get("dispute")
             if dispute is not None and not (isinstance(dispute, str) and DISPUTE_KEY_RE.match(dispute)):
                 R.add("Values not understood", f"{where}: dispute key {dispute!r} malformed; dropped")
@@ -1199,7 +1218,7 @@ def load_claims(model, files):
                 "kind": c["kind"], "status": c["status"], "spoiler": c["spoiler"],
                 "chapter_from": ch["chapter_from"], "chapter_to": ch["chapter_to"], "platform": platform,
                 "impact": c["impact"], "first_seen_on": first_seen, "version": version, "dispute": dispute,
-                "run": run, "action": action, "action_spoiler": action_spoiler,
+                "run": origin, "action": action, "action_spoiler": action_spoiler,
                 "spoils_until_chapter": su_ch, "spoils_until_mission": su_m,
             }
             seen = set()
@@ -1257,9 +1276,14 @@ def load_claims(model, files):
                 if a not in seen_a:
                     seen_a.add(a)
                     model.claim_audiences.append({"claim": key, "audience": a})
-            checked = c.get("last_checked") if is_date(c.get("last_checked")) else model.runs[run]["ended_on"]
-            model.checks[(key, run)] = {"checked_on": checked, "outcome": "initial", "status": c["status"],
-                                        "version": version, "note": None}
+            # Dated inside its run: first_seen where the run covers it, else the run's first day.
+            r0 = model.runs[origin]
+            if first_seen:
+                checked = min(max(first_seen, r0["started_on"]), r0["ended_on"])
+            else:
+                checked = c.get("last_checked") if is_date(c.get("last_checked")) else r0["ended_on"]
+            model.checks[(key, origin)] = {"checked_on": checked, "outcome": "initial", "status": c["status"],
+                                           "version": version, "note": None}
             for pb in as_list(c.get("patched_by")):
                 if isinstance(pb, str):
                     pb = {"patch": pb, "effect": "invalidates"}
@@ -1941,16 +1965,25 @@ def check_vanished_keys(prev, db):
 
 def load_run_files(model):
     """data/runs/<key>.json: re-check ledgers (tools/README.md, section 'Re-check runs')."""
+    was_at = defaultdict(list)          # claim -> [(started_on, checked_on, run, was)]
     for rkey in sorted(model.runs):
         doc = model.runs[rkey].get("doc")
         if not doc:
             continue
         w = f"runs/{rkey}.json"
+        listed = {}                     # claim -> index of its first row in this ledger
         for i, ch in enumerate(as_list(doc.get("checks"))):
             ck = ch.get("claim") if isinstance(ch, dict) else None
             if ck not in model.claims:
                 R.add("Bad run records", f"{w} checks[{i}]: unknown claim {ck!r}")
                 continue
+            if ck in listed:
+                # One row per claim per run. The first is kept, so a later row can
+                # never overwrite the run's `initial` (or any other row) unseen.
+                R.add("Bad run records", f"{w} checks[{i}]: claim `{ck}` is listed again; "
+                                         f"checks[{listed[ck]}] kept, this row dropped")
+                continue
+            listed[ck] = i
             if ch.get("outcome") not in model.lookups["check_outcome"] or ch.get("status") not in model.lookups["claim_status"]:
                 R.add("Bad run records", f"{w} checks[{i}]: outcome/status invalid")
                 continue
@@ -1966,11 +1999,9 @@ def load_run_files(model):
                     del model.checks[k]
                 model.claims[ck]["run"] = rkey
             elif ch.get("was") in model.lookups["claim_status"]:
-                # `was` is the status before this check. The generated first-record row
-                # was written from today's status, so it is put back to what it was.
-                for k in others:
-                    if model.runs[k[1]]["started_on"] <= model.runs[rkey]["started_on"]:
-                        model.checks[k]["status"] = ch["was"]
+                # `was` is the status before this check. Applied below, once every ledger
+                # is read: the first-record row takes the `was` of the earliest check after it.
+                was_at[ck].append((model.runs[rkey]["started_on"], model.checks[(ck, rkey)]["checked_on"], rkey, ch["was"]))
         for i, r in enumerate(as_list(doc.get("retrievals"))):
             u = norm_url(r.get("url")) if isinstance(r, dict) else None
             if u not in model.sources:
@@ -1988,6 +2019,15 @@ def load_run_files(model):
                 model.patch_effects[(ck, pk)] = {"effect": pe["effect"], "run": rkey, "note": text_or_none(pe.get("note"))}
             else:
                 R.add("Bad run records", f"{w} patch_effects[{i}]: unknown claim, patch or effect")
+    # A first-record row in another run (the generated one is written from today's status)
+    # is put back to what the note was before its first later check that records a `was`.
+    # Earliest by date, not the last run by key: with the generated row in the run of the
+    # note's first_seen, several later checks can each carry a `was`.
+    for ck, lst in was_at.items():
+        for k in [k for k in model.checks if k[0] == ck and model.checks[k]["outcome"] == "initial"]:
+            after = sorted(x for x in lst if x[2] != k[1] and x[0] >= model.runs[k[1]]["started_on"])
+            if after:
+                model.checks[k]["status"] = after[0][3]
 
 
 # ---------------------------------------------------------------------------

@@ -1819,7 +1819,22 @@
     return all;
   }
 
-  function priceText(p) { return p.high ? money(p.amount) + ' to ' + money(p.high) : money(p.amount); }
+  function priceText(p) { return p.from ? 'from ' + money(p.amount) : p.high ? money(p.amount) + ' to ' + money(p.high) : money(p.amount); }
+
+  // A price declared as a fact (`price_from`, a starting price in whole
+  // dollars: tattoos): used only when the reader may see the note behind it.
+  function factPrice(x, scope) {
+    var v = factValue(x, 'price_from');
+    if (v === null || !isFinite(Number(v))) return null;
+    var f = factOf(x, 'price_from');
+    return { amount: Number(v), from: true, claim: f && f.claim ? openNote(f.claim, scope) : null };
+  }
+  // A declared figure the reader may not see yet: say "Held back", not
+  // "Not documented yet".
+  function factHeld(x, attr) {
+    var f = factOf(x, attr);
+    return !!f && f.value !== null && f.value !== undefined && f.value !== '' && factValue(x, attr) === null;
+  }
 
   function weaponStats(w, scope) {
     var cs = (w.claims || []).map(function (k) { return openNote(k, scope); });
@@ -2340,16 +2355,25 @@
       var classes = (s.lookup('weapon_class') || []).map(function (c) { return c.code; });
       var rows = split.shown.map(function (x) {
         var r = rels.filter(function (y) { return y.from === x.key; })[0];
-        var priced = x.type === 'weapon' ? weaponPrice(x, scope) : null;
+        var priced = x.type === 'weapon' ? weaponPrice(x, scope) : factPrice(x, scope);
         // A note behind the link itself, when it gives the figure for this shop.
         var own = r && r.claim ? openNote(r.claim, scope) : null;
-        return { x: x, price: priced, claim: priced ? priced.claim : own, stats: x.type === 'weapon' ? weaponStats(x, scope) : null };
+        return { x: x, price: priced, claim: priced && priced.claim ? priced.claim : own, stats: x.type === 'weapon' ? weaponStats(x, scope) : null };
       }).sort(function (a, b) {
         var ca = classes.indexOf(a.x.sub && a.x.sub.weaponClass), cb = classes.indexOf(b.x.sub && b.x.sub.weaponClass);
         if (ca < 0) ca = 999; if (cb < 0) cb = 999; // gear and the rest after the guns
         return ca - cb || ((a.price ? a.price.amount : 1e9) - (b.price ? b.price.amount : 1e9)) || cmp(lc(a.x.name), lc(b.x.name));
       });
-      var cols = [{ key: 'w', label: 'What', html: true }, { key: 'c', label: 'Class', html: true }, { key: 'p', label: 'Price', html: true }, { key: 's', label: 'Stat bars', html: true }, { key: 'n', label: 'Note', html: true }];
+      // Stat bars are a weapon's; a shop that sells none has no such column.
+      // A class column is left out only for one kind with no classes of its
+      // own (every row would say "Tattoo").
+      var anyStats = rows.some(function (r) { return r.x.type === 'weapon'; });
+      var kinds = {}; rows.forEach(function (r) { kinds[r.x.type === 'weapon' ? 'w:' + (r.x.sub && r.x.sub.weaponClass) : r.x.type] = 1; });
+      var cols = [{ key: 'w', label: 'What', html: true }].concat(
+        anyStats || Object.keys(kinds).length > 1 ? [{ key: 'c', label: 'Class', html: true }] : [],
+        [{ key: 'p', label: 'Price', html: true }],
+        anyStats ? [{ key: 's', label: 'Stat bars', html: true }] : [],
+        [{ key: 'n', label: 'Note', html: true }]);
       var all = rows.length, showAll = (query && query.stock === 'all') || all <= STOCK_FIRST + 3;
       var more = showAll ? '' : '<div class="cluster">' + u.btn('Show all ' + fmt(all) + ' on sale', { act: 'ref-more', data: { param: 'stock', value: 'all' }, kind: 'ghost', icon: 'chev' }) + '</div>';
       var priced = rows.filter(function (r) { return r.price; }).length;
@@ -2359,13 +2383,13 @@
         return {
           w: u.entityChip(x, { scope: scope }),
           c: esc(x.type === 'weapon' && x.sub.weaponClass ? label('weapon_class', x.sub.weaponClass) : label('entity_type', x.type)),
-          p: r.price ? esc(priceText(r.price)) : '<span class="muted">' + (x.type === 'weapon' && priceHeld(x, scope) ? 'Held back' : 'Not documented yet') + '</span>',
+          p: r.price ? esc(priceText(r.price)) : '<span class="muted">' + ((x.type === 'weapon' ? priceHeld(x, scope) : factHeld(x, 'price_from')) ? 'Held back' : 'Not documented yet') + '</span>',
           s: r.stats ? statLine(r.stats) : '<span class="muted">' + (x.type === 'weapon' && statsHeld(x, scope) ? 'Held back' : 'Not documented yet') + '</span>',
           n: r.claim ? statusLink(r.claim) : '<span class="muted">No note yet</span>'
         };
       })) : '';
       var line = all
-        ? plural(all, 'item') + ' documented on sale here, ' + fmt(priced) + ' with a price. Cheapest first within each class' + (showAll ? '.' : '; the first ' + fmt(rows.length) + ' below.')
+        ? plural(all, 'item') + ' documented on sale here, ' + fmt(priced) + ' with a price. Cheapest first' + (anyStats || Object.keys(kinds).length > 1 ? ' within each class' : '') + (showAll ? '.' : '; the first ' + fmt(rows.length) + ' below.')
         : 'None of what is documented on sale here can be shown at your setting.';
       return section(u.sectionHead('What it stocks', { kicker: 'On sale here', count: items.length }) + muted(line) +
         (body ? '<div class="hub-vals">' + body + '</div>' : '') + more + u.veil(split.held, scope));
@@ -2398,12 +2422,12 @@
     out: {
       unlocks: 'Unlocks', requires: 'Needs', 'located-in': 'Found at', 'cutoff-before': 'Missable before',
       'available-after': 'Opens after', 'played-as': 'Played as', trains: 'Trains', 'sold-at': 'Sold at',
-      'member-of': 'Member of', 'operates-in': 'Operates in'
+      'member-of': 'Member of', 'operates-in': 'Operates in', 'made-by': 'Made by', 'played-on': 'Played on'
     },
     'in': {
       unlocks: 'Unlocked by', requires: 'Needed by', 'located-in': 'Found here', 'cutoff-before': 'Missable before this',
       'available-after': 'Opens up after this', 'played-as': 'Played in', trains: 'Trained by', 'sold-at': 'Sells',
-      'member-of': 'Members', 'operates-in': 'Groups operating here'
+      'member-of': 'Members', 'operates-in': 'Groups operating here', 'made-by': 'Makes', 'played-on': 'Plays'
     }
   };
 

@@ -816,6 +816,21 @@
   // Kinds the frozen re-ranker never saw (each added after it was trained), with the words that ask
   // for one; and, for a maker, the words that ask for its range rather than for one of its models.
   var NEW_KINDS = { challenge: ['challenge'], manufacturer: ['manufacturer', 'maker', 'brand'], animal: ['animal'] };
+  // Catalogue items (D-077): one row per catalogue, the kind (its keys' prefix) and the words that ask
+  // for one. An item's name is ordinary words ("Tiger", "Aim and Fire"), so only a kind word with a
+  // word of its name asks for it. Without the kind word, an item whose name of two words or more is typed whole and in order keeps its
+  // place but may not rise or lead; any other item goes behind the rest of the first twenty.
+  // A new catalogue is a row here and a search-order case.
+  // Not kind words: a garment's noun ("jacket") and a part's ("exhaust") are words of its name; "spoiler",
+  // "wrap" and "tint" mean other things here. Tracks: provisional, to be measured with the radio rows.
+  var ITEM_KINDS = {
+    tattoo: ['tattoo', 'ink', 'inked'],
+    garment: ['clothes', 'clothing', 'outfit', 'garment', 'wear'],
+    look: ['haircut', 'hairstyle', 'hair', 'beard', 'makeup', 'nails', 'dye'],
+    'mod-part': ['mod', 'upgrade', 'part'],
+    track: ['song', 'tune']
+  };
+  Object.keys(ITEM_KINDS).forEach(function (k) { NEW_KINDS[k] = ITEM_KINDS[k]; });
   var NEW_KIND_STEMS = null, MAKER_GENERIC = null, NEW_KIND_DEPTH = 20;
   var MAKER_WORDS = 'car cars vehicle vehicles model models make makes made range list all every which what manufacturer maker brand bike bikes boat boats truck trucks';
 
@@ -1456,9 +1471,13 @@
       var phrases = PHRASES.map(function (p) {
         return { words: words(p[0], true).map(function (x) { return x.w; }), alts: p[1].map(stem), text: p[0] };
       });
-      var df = new Map();
-      post.forEach(function (p, st) { var seen = new Set(), n = 0; for (var q = 0; q < p.length; q += 2) { var t = docs[p[q]].tpl; if (t) { if (seen.has(t)) continue; seen.add(t); } n++; } df.set(st, n); });
-      return { docs: docs, post: post, df: df, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, aliasOf: aliasOf, ms: 0, prebuilt: !!pre };
+      // Catalogue items (ITEM_KINDS) count neither in a word's document count nor in the total, so adding
+      // a catalogue leaves what every word weighs for the rest of the Almanac as it was.
+      var isItemDoc = function (d) { return d.kind === 'entity' && !!ITEM_KINDS[String(d.key).split(':')[0]]; };
+      var df = new Map(), nItems = 0;
+      docs.forEach(function (d) { if (isItemDoc(d)) nItems++; });
+      post.forEach(function (p, st) { var seen = new Set(), n = 0; for (var q = 0; q < p.length; q += 2) { var d = docs[p[q]]; if (isItemDoc(d)) continue; var t = d.tpl; if (t) { if (seen.has(t)) continue; seen.add(t); } n++; } df.set(st, n || 1); });
+      return { nDocs: docs.length - nItems, docs: docs, post: post, df: df, vocab: vocab, surface: surface, synonyms: synonyms, phrases: phrases, aliasOf: aliasOf, ms: 0, prebuilt: !!pre };
     }
 
     return {
@@ -1960,7 +1979,7 @@
 
   function idf(s) {
     var p = IX.post.get(s);
-    return p ? Math.log(1 + IX.docs.length / (IX.df ? IX.df.get(s) : p.length / 2)) : 0;
+    return p ? Math.log(1 + (IX.nDocs || IX.docs.length) / (IX.df ? IX.df.get(s) : p.length / 2)) : 0;
   }
 
   // Bounded edit distance with adjacent transpositions; > max returns max + 1.
@@ -2369,7 +2388,7 @@
         }
       }
       t.alts = alts;
-      t.imp = exact ? idf(alts[0].s) : (alts.length ? Math.max.apply(null, alts.map(function (a) { return idf(a.s) * a.q; })) : Math.log(1 + IX.docs.length));
+      t.imp = exact ? idf(alts[0].s) : (alts.length ? Math.max.apply(null, alts.map(function (a) { return idf(a.s) * a.q; })) : Math.log(1 + (IX.nDocs || IX.docs.length)));
       // A rare synonym must not outweigh the word the reader typed: no
       // alternative counts as rarer than the word itself.
       alts.forEach(function (a) { a.w = Math.min(idf(a.s), exact ? t.imp : idf(a.s)) * a.q; });
@@ -2383,6 +2402,7 @@
   }
 
   function query(q, opts) {
+    var pluralAsked;
     opts = opts || {};
     index();
     // The page's edge test (D-080): whether a link may be drawn for the reader. The store asks it and
@@ -2454,7 +2474,7 @@
     for (var d = 0; d < N; d++) {
       var doc = IX.docs[d];
       if (opts.kind && doc.kind !== opts.kind) continue;
-      var sum = 0, cov = 0, matched = [], vias = {};
+      var sum = 0, cov = 0, ownCov = 0, matched = [], vias = {};
       // A word it has only through links whose notes the page holds does not find it (D-080): every use
       // of the match below reads best[][], so the word is taken out there.
       if (edgeOk && doc.edgeOnly) for (var te = 0; te < nT; te++) {
@@ -2463,13 +2483,17 @@
       }
       for (var ti = 0; ti < nT; ti++) {
         var v = best[ti][d];
-        if (v > 0) { sum += v; cov += T[ti].cover; matched.push(ti); vias[ti] = how[ti][d]; }
+        if (v > 0) {
+          sum += v; cov += T[ti].cover; matched.push(ti); vias[ti] = how[ti][d];
+          if (!doc.edgeOnly || !doc.edgeOnly.has(stemOf[ti][d])) ownCov += T[ti].cover;
+        }
       }
       if (!matched.length) continue;
       // Matched only through the note's asks (its reader phrasings): the
       // page must not show or count it when it is held (round seven).
       var asked = !!doc.askOnly && matched.every(function (x) { return doc.askOnly.has(stemOf[x][d]); });
       cov = impTotal ? cov / impTotal : 1;
+      ownCov = impTotal ? ownCov / impTotal : 1;
       var score = sum * (0.15 + 0.85 * cov * cov);
       // One of the note's asks says what the reader said: that single ask
       // holds most of the question's weight and the question holds most of
@@ -2505,12 +2529,18 @@
       }
       // Exact names first; a name the question contains counts too.
       var exactName = false, namePrec = 0, named = 0;
+      if (pluralAsked === undefined) pluralAsked = T.some(function (t) { return !/^\d+$/.test(t.stem) && /s$/.test(t.surface) && t.surface !== t.stem; });
       for (var ni = 0; ni < doc.names.length; ni++) {
         var nm = doc.names[ni];
         if (!nm.s) continue;
         if (nm.s === queryName) { exactName = true; namePrec = 1; named = nm.n; break; }
         var toks = nm.s.split(' '), got = 0;
-        for (var tk = 0; tk < toks.length; tk++) if (altSet[toks[tk]]) got++;
+        // A number alone earns no part of a name when the question counts in the plural ("200 vehicles"
+        // asks how many, not for the DZY 200); beside another word of the name ("dzy 200"), or with no
+        // plural ("305", "305 store", a number read off a sign), it does. It still matches as text.
+        var gotWord = 0, gotNum = 0;
+        for (var tk = 0; tk < toks.length; tk++) if (altSet[toks[tk]]) { if (/^\d+$/.test(toks[tk])) gotNum++; else gotWord++; }
+        got = gotWord || !pluralAsked ? gotWord + gotNum : 0;
         if (got / nm.n > namePrec) namePrec = got / nm.n;
         if (toks.length === nm.n && (' ' + queryName + ' ').indexOf(' ' + nm.s + ' ') >= 0) {
           score += 2.5 * toks.length;
@@ -2558,7 +2588,10 @@
       } else if (doc.kind === 'source' && P.natural) {
         score *= 0.6;
       }
-      if (cov > maxCov) maxCov = cov;
+      // The floor is set by what a document covers in its own words: words it has only through the
+      // names at the far end of its links rank it, but do not show that the question has a full answer
+      // (an open link gave Key Lento "new" and emptied "lost my outfits new safehouse").
+      if (ownCov > maxCov) maxCov = ownCov;
       scored.push({ kind: doc.kind, key: doc.key, score: score, cov: cov, matched: nShown < nT ? matched.filter(function (x) { return x < nShown; }) : matched, via: vias, exact: exactName, named: named, asked: asked || undefined, fit: askFit || undefined,
         _d: d, _np: namePrec, _nm: matched.length });
     }
@@ -2715,6 +2748,9 @@
         }
       }
       if (group.ranked && top) group = null;
+      // "most expensive tattoo": a catalogue's list (D-077) has no field to rank its items by, so it does
+      // not answer a question that ranks them; the notes that give prices do.
+      else if (group.ranked && ITEM_KINDS[group.type]) group = null;
       // "best fence": the group's own entry leads, and the notes that rank
       // its members follow it; the whole list would push them down.
       else if (group.ranked && lead) group = null;
@@ -2724,7 +2760,7 @@
     // not ask for: it does not say the kind ("challenge", "maker"), and it lacks a word of the entry's
     // own name. A challenge named after an activity, a set or a hunt is then not the thing asked about.
     // A maker is not asked for beside a model's name ("albany emperor"): only with words for its range.
-    function newKindUnasked(h, qs, qs0) {
+    function newKindUnasked(h, qs, qs0, seq) {
       if (!NEW_KIND_STEMS) {
         NEW_KIND_STEMS = {}; Object.keys(NEW_KINDS).forEach(function (k) { NEW_KIND_STEMS[k] = NEW_KINDS[k].map(function (w) { return stem(w); }); });
         MAKER_GENERIC = MAKER_WORDS.split(' ').map(function (w) { return stem(w); });
@@ -2738,10 +2774,25 @@
       }
       if (!subj) return false;
       var kind = subj.split(':')[0]; if (!NEW_KINDS[kind]) return false;
-      if (NEW_KIND_STEMS[kind].some(function (x) { return qs.has(x); })) return false;
+      var kindTyped = NEW_KIND_STEMS[kind].some(function (x) { return qs.has(x); });
+      if (kindTyped && !ITEM_KINDS[kind]) return false;
       var e = entByKey.get(subj); if (!e) return false;
       var own = words(String(e.name || ''));
+      // The kind's own words ("Koi Tattoo") are not words of an item's name.
+      if (ITEM_KINDS[kind]) { var bare = own.filter(function (x) { return NEW_KIND_STEMS[kind].indexOf(x.s) < 0; }); if (bare.length) own = bare; }
+      // An item asks for itself with its kind word and a word of its own name ("skull tattoo"); the
+      // kind word alone ("where to get tattoos") asks for no one item of hundreds, nor does it with a word
+      // that ranks ("best tattoo" is not Reaper's Best Friend).
+      // A ranking word ("best tattoo") is not a word of the name, even where the name has it.
+      if (kindTyped) { var most = groupExtra().most; return !own.some(function (x) { return qs.has(x.s) && !most[x.s]; }); }
       if (!own.every(function (x) { return qs.has(x.s); })) return true;
+      if (ITEM_KINDS[kind]) {
+        var ns = own.filter(function (x) { return !STOP[x.w]; }).map(function (x) { return x.s; });
+        if (ns.length < 2) return true;
+        var at = seq.indexOf(ns[0]); if (at < 0) return true;
+        for (var j = 1; j < ns.length; j++) if (seq[at + j] !== ns[j]) return true;
+        return 'named';
+      }
       if (kind !== 'manufacturer') return false;
       var mine = {}; own.forEach(function (x) { mine[x.s] = 1; }); MAKER_GENERIC.forEach(function (x) { mine[x] = 1; });
       var other = false; qs0.forEach(function (x) { if (!mine[x]) other = true; }); return other;
@@ -2772,14 +2823,24 @@
     // The re-ranker may not lift such an item above what stood above it before, nor may it lead.
     var nkQs = new Set(); T.forEach(function (t) { t.alts.forEach(function (a) { nkQs.add(a.s); }); });
     var nkQs0 = new Set(); T.forEach(function (t) { if (t.stem) nkQs0.add(t.stem); });
+    var nkSeq = T.map(function (t) { return t.stem; });
     var lexOrder = hits.slice(0, NEW_KIND_DEPTH);
     // D-051: the re-ranker re-orders the first twenty, once its file is here.
     if (RANK) rankHits(q, P, T, nT, nShown, impTotal, hits, stemOf, opts);
     (function () {
-      var un = function (h) { return newKindUnasked(h, nkQs, nkQs0); };
+      var un = function (h) { return newKindUnasked(h, nkQs, nkQs0, nkSeq); };
+      // The subject's kind, as newKindUnasked reads it: is it a catalogue item?
+      var isItem = function (h) {
+        var k = h.kind === 'entity' ? h.key : null;
+        if (!k && h.kind === 'claim') { var c = claimByKey.get(h.key); k = c && c.entities && c.entities[0]; }
+        return !!(k && ITEM_KINDS[k.split(':')[0]]);
+      };
+      var parked = function (h) { return isItem(h) && un(h) === true; };
       var pos = new Map(); lexOrder.forEach(function (h, i) { pos.set(h, i); });
       var n = Math.min(hits.length, NEW_KIND_DEPTH), out = [], wait = [], done = new Set();
-      var ready = function (h) { var p = pos.get(h); for (var i = 0; i < p; i++) if (!done.has(lexOrder[i])) return false; return true; };
+      // What stood above it: a result tied with it at the same score did not (the order of a tie is the
+      // alphabet's; "where to find alligators" put the animal behind a one-note easter egg that way).
+      var ready = function (h) { if (parked(h)) return false; var p = pos.get(h); for (var i = 0; i < p; i++) if (!done.has(lexOrder[i]) && !parked(lexOrder[i]) && lexOrder[i].score !== h.score) return false; return true; };
       var flush = function () { for (var j = 0; j < wait.length; j++) if (ready(wait[j])) { out.push(wait[j]); done.add(wait[j]); wait.splice(j, 1); j = -1; } };
       for (var i = 0; i < n; i++) { var h = hits[i]; if (un(h) && !ready(h)) { wait.push(h); continue; } out.push(h); done.add(h); flush(); }
       out = out.concat(wait);
@@ -2919,6 +2980,9 @@
           if (extra.most[s]) { sup = true; return true; }
           return (g.field === 'weaponClass' && extra.weapon[s]) || (g.field === 'vehicleClass' && extra.vehicle[s]);
         })) return;
+        // A catalogue's list (D-077: hundreds of items, by name) is for a question that asks for the list
+        // ("tattoos", "all tattoos", "which tattoos"); "where can i get a tattoo" asks for the studios.
+        if (ITEM_KINDS[g.type] && (/\b(where|how)\b/.test(raw) || rest.some(function (s) { return !extra.list[s] && !extra.most[s]; }))) return;
         if (!best || g.stems.length > best.stems.length) { best = g; ranked = sup; buying = buy; }
       });
     });
@@ -2953,7 +3017,7 @@
   function groupExtra() {
     if (extraStems) return extraStems;
     function st(list) { var o = Object.create(null); list.split(' ').forEach(function (w) { o[w] = true; o[stem(w)] = true; }); return o; }
-    extraStems = { plain: st(Object.keys(GROUP_EXTRA).join(' ')), most: st(SUPERLATIVES), buy: st(GROUP_BUY), weapon: st('weapon weapons gun guns'), vehicle: st('vehicle vehicles') };
+    extraStems = { list: st('all list every full complete whole which what every each'), plain: st(Object.keys(GROUP_EXTRA).join(' ')), most: st(SUPERLATIVES), buy: st(GROUP_BUY), weapon: st('weapon weapons gun guns'), vehicle: st('vehicle vehicles') };
     return extraStems;
   }
 

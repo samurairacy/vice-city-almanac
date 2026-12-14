@@ -51,6 +51,12 @@ be recorded, how sure we are allowed to sound, and the exact files to write.
 | `patched` | was true, a named update changed it. Say which in `detail` |
 | `debunked` | checked and false. Keep it, people will arrive believing it |
 
+**What counts as independent.** A publisher is one witness, whatever its
+tier: two pages of one wiki, guide maker or outlet count once toward a
+status, and a page that copies another counts as the page it copies. A
+forum thread or a video is the exception. Each is a player's own account,
+so two of them count as two even when one site hosts both.
+
 **Relayed community sources (added 2026-12-06, D-009).** Reddit cannot be
 opened by our own tools, so Reddit threads reach us through ChatGPT, which can
 query Reddit. A thread relayed that way is recorded as a tier 3 source with
@@ -276,7 +282,10 @@ derive it from the in-game name in kebab case.
   (`null` for always). A tip only useful in Chapter 1 has both set to 1.
 - `platform`: `ps5`, `xbox`, or `null` for both.
 - `stance`: `supports`, `contradicts`, or `mentions`.
-- `first_seen`: earliest publication date among the sources.
+- `first_seen`: earliest publication date among the sources. Where no run's
+  record says which run first recorded the note, it is credited to the run
+  whose dates hold its `first_seen`, or else to the first run after that
+  date that covered the note's domain.
 - `version`: the game version the claim was observed on, if a source says.
 - `impact`: 1 nice to know, 2 useful, 3 changes how you play.
 - `dispute`: shared key (`dispute.<slug>`) on every claim in a disagreement.

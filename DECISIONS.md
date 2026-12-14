@@ -2665,3 +2665,31 @@ gates of data.
 | A ledger after a rename | Two run ledgers named notes by keys their patches had since renamed. The checks were dropped and the build covered for them with generated ones. A ledger is now checked against the built tree, the loader warns on any dropped check, and a report says "checks loaded N of N" from a build that read the run |
 | A run's model label | The loader stamped every run with one effort level. It now keeps what the ledger says. Earlier labels are left as they are: which level each run used cannot be verified now |
 | Indentation | Three data files had drifted from the patch tool's form, so a one-line change showed as a whole-file rewrite. They were rewritten in a commit of their own, with the export's tables shown identical |
+
+## D-083 · 2026-12-14 · What a line may say at its grade, one witness per publisher, and ties in search
+
+Rulings made across the gates after D-082, while characters, vehicles,
+tattoos and four search rules were being prepared.
+
+| | |
+| :-- | :-- |
+| A summary prints at its entry's grade | A summary or a fact on an entry is shown to anyone who may see the entry. It may not say what only a higher-graded note says. One vehicle's summary named a mission and a place from a grade 2 note: the entry keeps its grade and chapter, the summary is neutral, and the line on how to get it is empty |
+| A sentence says what a page says | A note's sentence states what the page states. What the researcher reads into a page's layout (a heading that seems to mean "outside the menu's classes") goes in the detail, marked as a reading |
+| One publisher is one witness | Two pages of one site are not two sources for independence. The page about the thing supports; the same site's list page mentions. Forum threads and videos count per thread and per video. The build now fails a status that rests on two pages of one publisher |
+| A source that repeats another | A page that only relays another's testing is marked as a copy, with the reason, and counts under its original. The patch tool accepts the mark; the build refuses a chain of copies |
+| A shop keeps its own name | A held name inside a longer open name ("Wheelchair Robbery", a shop named for a person) is protected by the redactor's own rule: the longer open name prints whole. A page check that flagged it was wrong, and the check was fixed, not the data |
+| No run for relations alone | A patch that only adds relations cites notes already checked. It gets no run record. A report says "no run file" |
+| The first record of a note | A note with no first record of its own was given one in whichever run sorted first by key. Options: rename runs so the order comes out right, or attribute by date. By date: the generated row goes to the run covering the note's first-seen date. A key is not renamed to steer a tool |
+| A note listed twice in one ledger | The second row replaced the first without a word. The build now reports it and keeps the first |
+| Several ledgers for one run | The loader writes one run file per ledger. Five ledgers naming one run were merged by hand before loading. One ledger per run from now on |
+| A run's effort, when nobody can say | The session says low, the app says high, the readers' effort is unknown. The label names the model and claims no effort. A label says only what can be shown |
+| Agents' effort | The owner asked for medium on every agent. Two sessions were found at high and set to medium |
+| A bare number in a question | A digit earns an entry no credit for its name unless another word of that name is asked, and only when the question has a plural word. "200 vehicle" in the singular is left alone |
+| A list against its members | The list outranks a member for a plural question when the member's own name is not asked. The rule rests on member-of relations, so every catalogue or depth batch adds them, each citing the list note that names the member. A member a list names only in its detail gets no row |
+| "Part of" and "Member of" | A set that is not a group of people prints "Part of" and "Includes"; a faction prints "Member of" and "Members". Decided from the vocabulary's rules, not by a list of kinds in a view |
+| Words borrowed through a relation | They count for ranking and not for the cut-off that decides how much of the page survives. Forty-seven place relations had emptied one page from 121 results to 17; the option of not counting borrowed words at all would have lost a hideout found through its bar's name |
+| A test is not loosened to pass | A page check failed on "where to find alligators". The first response widened the case to accept any of three notes. Refused: the entry had fallen from 2nd to 9th on the live site. The cause was an exact tie broken by the alphabet and then read as rank by the rule that holds new kinds back. The fix is at the cause; the strict case stands |
+| Ties | 813 of 2,976 bank phrasings have an exact tie touching the first three. A tie is to be broken by the model's score where one exists, then by something a reader would recognise, before the alphabet. Measured as a change of its own; the frozen features wait for a blind set |
+| Several places on one line | An entry in two or more open places says how many and the deepest region they share, and points to the list below. When the only shared region is the whole map, it names no region |
+| Scratch trees | Eight sessions share one scratch area. A name is listed before it is created or removed; a session removes only what it made |
+| Gates | Named by what they carry. The numbers had drifted between sessions |

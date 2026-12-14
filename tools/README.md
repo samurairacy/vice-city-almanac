@@ -100,7 +100,9 @@ and the hashes in `tools/build_rank.js` together, under a decision.
    build does not know is listed under *Unknown attrs (not loaded)*. It is
    not loaded: register it or promote it to a column.
 8. **Loads claims**, their links, entities, tags and audiences, and one
-   `claim_check` row (`initial`) per claim from `last_checked`; then
+   `claim_check` row (`initial`) per claim that no ledger gives one: in the
+   run that covers its `first_seen`, else the first later run that lists its
+   domain (by `last_checked` when there is no `first_seen`); then
    `data/disputes.json`, run ledgers, `data/relations.json`,
    `data/checklists/*.json` and `data/guides/*.json` (shapes below). Inline
    links in guide prose are resolved here.
@@ -221,16 +223,25 @@ and is append-only.
 
    Record **every claim looked at**, including those that held (`outcome:
    held`). A claim with no row keeps its older last-checked date, so its
-   staleness shows.
+   staleness shows. List each claim once: a second row for a claim in one
+   run file is a *Bad run records* finding, and the build keeps the first.
 
    `was` is the claim's status before this check; give it whenever the status
    changed, so the history shows what was believed before. A claim first
-   recorded by this run gets a row with `outcome: initial`.
+   recorded by this run gets a row with `outcome: initial`. Without one, the
+   build writes the first-record row itself (step 8 of the build), and the
+   `was` of the earliest later check that has one sets that row's status.
 
    - outcomes: `initial held strengthened weakened revised patched refuted
      unverifiable`;
    - retrieval outcomes: `ok changed moved gone paywalled blocked`;
    - patch effects: `introduces changes invalidates survives`.
+
+   A retrieval is a re-read of a page the Almanac already holds, so its `url`
+   must be a source row, written as that row has it: in `data/sources/`, or
+   added by the run's own patch before the run file is built. A page read for
+   the first time goes in as a source first. A retrieval whose `url` has no
+   row is a *Bad run records* finding ("unknown source"), and it is dropped.
 3. In the claim's domain file, change `status` if it changed, and add any
    new `sources` links.
 4. Build. `chk_status_vs_latest_check` fails if the claim's status and its
@@ -316,12 +327,12 @@ report.
 
 | view | means | usual fix |
 | :-- | :-- | :-- |
-| `chk_status_above_evidence` | status is higher than the contract's evidence rules allow (D-009: relayed tier 3 counts to anecdotal at most) | lower the status, or add and read a better source |
+| `chk_status_above_evidence` | status is higher than the contract's evidence rules allow (D-009: relayed tier 3 counts to anecdotal at most; pages of one publisher count once, except tier 3 forum threads and videos, one per source; a copy counts as its original) | lower the status, or add and read a better source |
 | `chk_claim_without_support` | no `supports` link (only `mentions` or `contradicts`), not debunked, and not a lead resting on a `mentions` link (that is a pointer, graded lead) | add the supporting source, or the claim is unsupported |
 | `chk_debunked_without_counterevidence` | debunked with no contradicting source and no `refuted` check | add the source that shows it false |
 | `chk_dispute_one_sided` | a dispute key on fewer than two claims | add the other side, or drop the key |
 | `chk_patched_without_patch` | `patched` with no patch effect (`changes`/`invalidates`) | add `patched_by` (v2) or a run-file `patch_effects` entry |
-| `chk_claim_without_check` | a claim with no history row | the build writes one from `last_checked`; a bug if it fires |
+| `chk_claim_without_check` | a claim with no history row | the build writes one (build step 8); a bug if it fires |
 | `chk_status_vs_latest_check` | current status differs from the latest check's | edit both the claim and the run file |
 | `chk_first_seen_after_sources` | `first_seen` later than the earliest supporting source's publication | set `first_seen` to that date |
 | `chk_date_sanity` | published after retrieved; retrieval or check outside its run; check before first seen; dates before 2022 or after the data horizon; a version released after the claim was last checked | fix the date |

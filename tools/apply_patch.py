@@ -808,7 +808,9 @@ def main(argv=None):
         if fa["code"] in ("territory", "giver_name"):      # filled by the build from other fields
             continue
         FACT_ATTRS[fa["code"]] = fa
-        for t in ([fa["entity_type"]] if fa.get("entity_type") else list(ATTRS)):
+        # An any-kind fact applies to every kind: the built-in ones and those declared in
+        # vocab (D-067), whether or not their own rows were read yet.
+        for t in ([fa["entity_type"]] if fa.get("entity_type") else set(ATTRS) | set((vfile.get("lookups") or {}).get("entity_type") or {})):
             ATTRS.setdefault(t, set()).add(fa["code"])
     data = Data()
     p = Patcher(data, vocab)
