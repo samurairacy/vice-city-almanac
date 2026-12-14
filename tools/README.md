@@ -179,7 +179,11 @@ and the source checks in step 5.
 through the real search and the real visibility rule at four reader
 positions (`tools/ask.js`). It fails when fewer than 90% of main phrasings
 or 80% of reader-worded variants put a held answer in the first three
-results. Every knowledge run adds questions; none may lower the rate.
+results. Every knowledge run adds questions; none may lower the rate. The seed
+bank is then asked once more with each question at its own position
+(`--positions own`: not started, limit 0 and the rest), and the gate fails
+on that run's leak hunt or page check only; its pass rates are printed and
+not held to the floor.
 
 ## Adding a domain
 

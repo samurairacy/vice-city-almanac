@@ -2356,6 +2356,7 @@ imageBeyondFixture();
 relationFixture();
 halfTitleFixture();
 priceCellFixture();
+groupHeadsFixture();
 notes.push('pictures: ' + IMAGE_BY_FILE.size + ' in the export, ' + imagesSeen + ' address(es) read on rendered pages');
 expectAbsent();
 chapterGrammar();
@@ -2463,6 +2464,41 @@ function relationFixture() {
  * "see How to get it" only on a weapon page that shows How to get it. At
  * every smoke position, over every open weapon.
  */
+// Checklist group headings (round thirty): several groups the reader may not
+// see yet all print as one stand-in. No list may print one heading twice, and
+// a numbered run ("(1 of 5)" ...) counts from 1 to n in page order.
+function groupHeadsFixture() {
+  const R = routes.find((r) => r.pattern === '/track/:list');
+  const lists = store.checklists ? store.checklists().map((c) => c.key) : [];
+  let pages = 0, numbered = 0, twice = 0;
+  STATES.forEach((st) => {
+    st.setup();
+    lists.forEach((k) => {
+      const h = String((R.handler({ list: k }, {}) || {}).html || '');
+      pages++;
+      const heads = [...h.matchAll(/<h3 class="shead-title"[^>]*>([\s\S]*?)<span class="shead-count">|<h3 class="shead-title"[^>]*>([^<]*)<\/h3>|<span class="fold-sum">([\s\S]*?)<\/span>/g)]
+        .map((m) => (m[1] || m[2] || m[3] || '').replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      const seen = new Set();
+      heads.forEach((t) => {
+        if (seen.has(t)) { twice++; fail('group headings [' + st.name + '] /track/' + k + ': "' + t + '" is printed twice'); }
+        seen.add(t);
+      });
+      const runs = new Map();
+      heads.forEach((t) => {
+        const m = t.match(/^(.*) \((\d+) of (\d+)\)$/);
+        if (!m) return;
+        numbered++;
+        const r = runs.get(m[1]) || { next: 1, of: +m[3] };
+        if (+m[2] !== r.next || +m[3] !== r.of) fail('group headings [' + st.name + '] /track/' + k + ': "' + t + '" out of order (expected ' + r.next + ' of ' + r.of + ')');
+        r.next = +m[2] + 1; runs.set(m[1], r);
+      });
+      runs.forEach((r, base) => { if (r.next - 1 !== r.of) fail('group headings [' + st.name + '] /track/' + k + ': "' + base + '" numbered to ' + (r.next - 1) + ' of ' + r.of); });
+    });
+  });
+  profile.reset();
+  notes.push('group headings: ' + pages + ' checklist page(s), ' + numbered + ' numbered heading(s), ' + (twice ? twice + ' printed twice' : 'none printed twice'));
+}
+
 function priceCellFixture() {
   const R = routes.find((r) => r.pattern === '/e/:type/:slug');
   let n = 0;

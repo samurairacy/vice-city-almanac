@@ -169,6 +169,37 @@ def check_questions(node: str) -> None:
             start = i + 1
     if r.returncode != 0 and not below and not leaks and not off_page:
         problem("question harness failed:\n" + "\n".join(lines[-15:]))
+    check_questions_own(node, ask)
+
+
+# The same seed bank once more, each question at its own position (not
+# started, limit 0 and the rest that std does not reach): a reader the std
+# run never is. Only its leak hunt and its page check fail the gate; its pass
+# rates are printed, not held to the floor, which was set at std.
+def check_questions_own(node: str, ask: Path) -> None:
+    r = subprocess.run([node, str(ask), "--seed", "--no-write", "--positions", "own"],
+                       cwd=ROOT, capture_output=True, text=True)
+    lines = (r.stdout + r.stderr).strip().splitlines()
+    summary = [x.strip() for x in lines if x.startswith(("main phrasing", "variants"))]
+    if not summary:
+        problem("question harness (own positions) did not run:\n" + "\n".join(lines[-15:]))
+        return
+    for x in summary:
+        print("questions (own positions): " + " ".join(x.split()))
+    leaks = [x for x in lines if "print a name the reader may not see" in x]
+    if leaks:
+        problem("question bank (own positions): " + leaks[0].replace("ask: ", "") + ":\n" +
+                "\n".join(x for x in lines if x.strip().startswith("LEAK"))[:1500])
+    start, off_page = 0, False
+    for i, x in enumerate(lines):
+        if x.startswith("ask: page check"):
+            if "not on the page" in x:
+                off_page = True
+                own = [y for y in lines[start:i] if y.strip().startswith("OFF PAGE")]
+                problem("question bank (own positions): " + x.replace("ask: ", "") + ":\n" + "\n".join(own)[:1500])
+            start = i + 1
+    if r.returncode != 0 and not leaks and not off_page:
+        problem("question harness (own positions) failed:\n" + "\n".join(lines[-15:]))
 
 
 # --------------------------------------------------------------------------

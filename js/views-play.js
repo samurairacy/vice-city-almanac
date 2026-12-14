@@ -717,13 +717,39 @@
     // groups) opens the groups holding a row that can still close, or the
     // first group when none does, and folds the rest under their names.
     // Short lists keep every group open.
+    // Groups the reader may not see yet all print as one stand-in ("A group
+    // you have not met"). When several share it, each is numbered, "(1 of
+    // 5)", so they can be told apart, and they go last, in the order they
+    // open: by chapter, then by grade, ties by how many rows they hold, then
+    // as the list has them. Never in an order taken from their names, and
+    // never in the slots their names would put them in.
+    var headOf = Object.create(null), byShown = Object.create(null);
+    groups.forEach(function (g) {
+      headOf[g] = g;
+      if (!g) return;
+      var shown = vis().redact(g);
+      if (shown !== g) (byShown[shown] = byShown[shown] || []).push(g);
+    });
+    var entityNamed = function (g) { return store().entities().find(function (e) { return e.name === g; }) || null; };
+    var opensAt = function (g) { var e = entityNamed(g); return e ? [e.chapter || 99, e.spoiler || 0] : [99, 99]; };
+    var veiledLast = [];
+    Object.keys(byShown).forEach(function (shown) {
+      var gs = byShown[shown];
+      if (gs.length < 2) return;
+      gs.sort(function (a, b) {
+        var oa = opensAt(a), ob = opensAt(b);
+        return oa[0] - ob[0] || oa[1] - ob[1] || byGroup[b].length - byGroup[a].length || groups.indexOf(a) - groups.indexOf(b);
+      });
+      gs.forEach(function (g, i) { headOf[g] = shown + ' (' + (i + 1) + ' of ' + gs.length + ')'; veiledLast.push(g); });
+    });
+    if (veiledLast.length) groups = groups.filter(function (g) { return veiledLast.indexOf(g) < 0; }).concat(veiledLast);
     var LONG = 40;
     var foldGroups = groups.length > 2 && todo.length > LONG;
     var urgent = groups.filter(function (g) { return byGroup[g].some(function (it) { return it.cutoff && it.isMissable; }); });
     if (!urgent.length) urgent = groups.slice(0, 1);
     var todoHtml = groups.map(function (g) {
-      if (foldGroups && g && urgent.indexOf(g) < 0) return u.fold(g, u.checkList(byGroup[g], opts), { count: byGroup[g].length });
-      return (g ? u.sectionHead(g, { level: 3, count: byGroup[g].length }) : '') + u.checkList(byGroup[g], opts);
+      if (foldGroups && g && urgent.indexOf(g) < 0) return u.fold(headOf[g], u.checkList(byGroup[g], opts), { count: byGroup[g].length });
+      return (g ? u.sectionHead(headOf[g], { level: 3, count: byGroup[g].length }) : '') + u.checkList(byGroup[g], opts);
     }).join('');
     out += section(u.sectionHead('To do', { count: todo.length || null }) +
       (todo.length ? todoHtml : u.empty('none', items.length ? 'Nothing left to do on this list.' : 'This list has no items yet.')), 'To do');
