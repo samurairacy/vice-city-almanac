@@ -40,7 +40,8 @@
     "faction": null,
     "challenge": "completion",
     "animal": "world-activities",
-    "manufacturer": "vehicles-travel"
+    "manufacturer": "vehicles-travel",
+    "tattoo": "world-activities"
   },
   "protagonist_map": {
     "jason": [
@@ -417,6 +418,14 @@
         "standin": "vehicle maker",
         "redact": 1,
         "about": "The makers whose names are on the vehicles, and what each one builds."
+      },
+      "tattoo": {
+        "label": "Tattoo",
+        "plural": "Tattoos",
+        "grp": "Kit",
+        "standin": "tattoo",
+        "redact": 1,
+        "about": "Tattoo designs: who can wear each, where on the body, what each tier costs and which studios ink it."
       }
     }
   },
@@ -639,6 +648,35 @@
       "entity_type": "animal",
       "value_type": "text",
       "note": "The Progress menu's group: Hunting, Fish, Mammals, Cats & Dogs, Reptiles & Amphibians, Birds, Aquatic or Other."
+    },
+    {
+      "code": "tattoo_zone",
+      "label": "Placement",
+      "entity_type": "tattoo",
+      "value_type": "text",
+      "note": "The menu's body zone, a closed list: Head & Neck, Torso, Back, Left Arm, Right Arm, Front Legs, Left Leg, Right Leg, Back Legs, Back Left Leg, Back Right Leg."
+    },
+    {
+      "code": "tattoo_tiers",
+      "label": "Prices",
+      "entity_type": "tattoo",
+      "value_type": "text",
+      "note": "Each tier the menus show, with its price."
+    },
+    {
+      "code": "wearer",
+      "label": "Worn by",
+      "entity_type": null,
+      "value_type": "text",
+      "note": "Who an item from a catalogue is for: Jason, Lucia, Jason and Lucia, or not shown (the menu does not say). One row for every catalogue kind (D-077)."
+    },
+    {
+      "code": "price_from",
+      "label": "From",
+      "entity_type": null,
+      "value_type": "number",
+      "unit": "$",
+      "note": "Any catalogue item: the lowest price, in whole dollars, that a source shows for it. No row when no price was read; never zero."
     }
   ],
   "search": {
@@ -2215,6 +2253,11 @@
       "made-by",
       "vehicle",
       "manufacturer"
+    ],
+    [
+      "sold-at",
+      "tattoo",
+      "location"
     ]
   ],
   "not_this_person": [
