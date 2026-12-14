@@ -141,7 +141,7 @@
         "activity:pool",
         "activity:fishing",
         "activity:basketball",
-        "activity:feed-dolores",
+        "activity:feed-the-pet-snake",
         "activity:pet-animals"
       ]
     },
@@ -520,13 +520,15 @@
     ]
   },
   {
-    "id": "activity:feed-dolores",
+    "id": "activity:feed-the-pet-snake",
     "type": "activity",
-    "name": "Feed Dolores",
+    "name": "Feeding the pet snake",
     "summary": "Feeding a mouse to Jason's pet corn snake at his Key Lento house, for a small Focus gain about once a day.",
-    "spoiler": 1,
+    "spoiler": 0,
     "chapter": 1,
-    "aliases": [],
+    "aliases": [
+      "Feed Dolores"
+    ],
     "attrs": {
       "kind": "interaction",
       "repeatable": true,

@@ -1,0 +1,38 @@
+{
+  "run": {
+    "key": "run-2026-12-14-neutral-names",
+    "kind": "recheck",
+    "started_on": "2026-12-14",
+    "ended_on": "2026-12-14",
+    "model": "Opus 5.5 (low), overseen by Fable 5.2",
+    "domains": [
+      "completion",
+      "progression",
+      "law-crime"
+    ],
+    "note": "Neutral names (round thirty-three, the spoiler-rule engineer): three entries whose own label carried a person's name get a neutral name and grade 0 again, so notes that list them are not held from a reader who may not see that person. The old names are kept as aliases. Notes read in the Almanac only; no page was read; no status changed."
+  },
+  "checks": [
+    {
+      "claim": "completion.checklist-dive-sets",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "note": "Read for the set's name and grade: the set now has a neutral name and grade 0, so this note is no longer held from a reader at limit 0. Status unchanged.",
+      "status": "reported"
+    },
+    {
+      "claim": "progression.feed-dolores-focus",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "note": "Read for the activity's name and grade: it now has a neutral name and grade 0. Status unchanged.",
+      "status": "anecdotal"
+    },
+    {
+      "claim": "law-crime.early-fences-brian-donnie",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "note": "Read for the fence's name and grade: it now has a neutral name and grade 0. Status unchanged.",
+      "status": "confirmed"
+    }
+  ]
+}
