@@ -1,0 +1,60 @@
+{
+  "run": {
+    "key": "run-2026-12-14-names-in-held-names",
+    "kind": "recheck",
+    "started_on": "2026-12-14",
+    "ended_on": "2026-12-14",
+    "model": "Opus 5.5 (low), overseen by Fable 5.2",
+    "domains": [
+      "progression",
+      "story-structure",
+      "law-crime",
+      "vehicles-travel"
+    ],
+    "note": "Names inside held names (round thirty, the spoiler-rule engineer): six entries whose name carries a held entry's name, and mean that same thing or carry a held mission's title, given that entry's grade and chapter. Notes read in the Almanac only; no page was read; no status changed."
+  },
+  "checks": [
+    {
+      "claim": "progression.feed-dolores-focus",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "anecdotal",
+      "note": "Read for the grade of the activity this note describes: its name carries the name of the pet it feeds, and it now carries the pet's grade. Status unchanged."
+    },
+    {
+      "claim": "story-structure.cameos-earlier-games",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "reported",
+      "note": "Read for the grade of a cameo entry: its name is the cameo's own person, and it now carries that person's grade and chapter. Status unchanged."
+    },
+    {
+      "claim": "story-structure.donatellos-assistant-who",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "anecdotal",
+      "note": "Read for the chapter of a cast entry whose name carries the person it assists: it now carries that person's chapter. Status unchanged."
+    },
+    {
+      "claim": "story-structure.ch1-key-lento-dive-strand-start",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "confirmed",
+      "note": "Read for the grade of a collectible set named for the person who gives its questline: it now carries that person's grade. Status unchanged."
+    },
+    {
+      "claim": "law-crime.early-fences-brian-donnie",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "confirmed",
+      "note": "Read for the grade of a fence named for the person who runs it: it now carries that person's grade. Status unchanged."
+    },
+    {
+      "claim": "vehicles-travel.port-gellhorn-youga-standout",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "anecdotal",
+      "note": "Read for the grade of a vehicle whose name carries a side mission's title: it now carries the mission's grade and chapter. Status unchanged."
+    }
+  ]
+}

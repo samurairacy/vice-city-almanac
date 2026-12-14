@@ -1885,7 +1885,13 @@
       "protagonist": "both",
       "giver": "character:randy",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": {
+        "cutoff": "mission:sunset",
+        "recovery": "unknown",
+        "stakes": "reward",
+        "claim": "story-structure.ch4-randy-last-cars-deadline",
+        "note": "Disputed: Beebom says Randy's last cars close when Sunset starts; another guide says his list stays open after the story."
+      },
       "unlocks": [
         "system:vehicle-trackers"
       ]
@@ -14439,8 +14445,8 @@
     "type": "vehicle",
     "name": "Bravado Circles of Hell Youga",
     "summary": "Standout vehicle. House on Gellhorn Avenue, Port Gellhorn.",
-    "spoiler": 0,
-    "chapter": null,
+    "spoiler": 1,
+    "chapter": 2,
     "aliases": [
       "Circles of Hell Youga"
     ],
@@ -14452,19 +14458,19 @@
       "acquisition": "House on Gellhorn Avenue, Port Gellhorn (gta6pros)",
       "register_price": {
         "value": 3200,
-        "claim": "vehicles-travel.bravado-circles-of-hell-youga-price"
+        "claim": "vehicles-travel.port-gellhorn-youga-price"
       },
       "sale_value": {
         "value": 2900,
-        "claim": "vehicles-travel.bravado-circles-of-hell-youga-price"
+        "claim": "vehicles-travel.port-gellhorn-youga-price"
       },
       "seats": {
         "value": 4,
-        "claim": "vehicles-travel.bravado-circles-of-hell-youga-standout"
+        "claim": "vehicles-travel.port-gellhorn-youga-standout"
       },
       "menu_class": {
         "value": "Vans",
-        "claim": "vehicles-travel.bravado-circles-of-hell-youga-standout"
+        "claim": "vehicles-travel.port-gellhorn-youga-standout"
       }
     },
     "sources": [

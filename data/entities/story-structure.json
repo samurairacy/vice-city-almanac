@@ -1441,7 +1441,7 @@
     "id": "mission:tyrone",
     "type": "mission",
     "name": "Tyrone",
-    "summary": "Chapter 3 visit to Tyrone's apartment complex in La Perle.",
+    "summary": "Chapter 3 visit, as Jason, to Tyrone's second-floor door in his La Perle apartment complex; it leads to Here, Kitty Kitty.",
     "spoiler": 1,
     "chapter": 3,
     "aliases": [
@@ -3060,7 +3060,7 @@
     "id": "mission:get-shirleys-rum",
     "type": "mission",
     "name": "Get Shirley's Rum",
-    "summary": "Strangers & Freaks style side mission available in Chapter 1.",
+    "summary": "Chapter 1 favour for Jason's neighbour Shirley: fetch her rum from Three Sheets Liquor. It gives a permanent Focus boost and closes for good when Tourist Trap starts.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
@@ -3089,7 +3089,7 @@
     "id": "mission:steal-the-scooter",
     "type": "mission",
     "name": "Steal the Scooter",
-    "summary": "Strangers & Freaks style side mission available in Chapter 1.",
+    "summary": "Shirley's second Chapter 1 favour: take the scooter of the neighbour whose house stands over the water behind hers. It pays nothing and closes for good when Tourist Trap starts.",
     "spoiler": 1,
     "chapter": 1,
     "aliases": [],
@@ -3454,7 +3454,7 @@
     "id": "mission:twist-wrist-smash-grab",
     "type": "mission",
     "name": "Twist Wrist, Smash, Grab",
-    "summary": "Strangers & Freaks style side mission available in Chapter 2.",
+    "summary": "One of Billy's Mud Club jobs, from Chapter 2: Jason and Billy's crew ambush an armoured van for a $2,000 cut. It stays open into Chapter 3.",
     "spoiler": 1,
     "chapter": 2,
     "aliases": [
@@ -3494,7 +3494,7 @@
       "protagonist": "both",
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": []
     },
     "sources": [
@@ -3563,7 +3563,7 @@
       "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": []
     },
     "sources": [
@@ -4354,7 +4354,13 @@
       "protagonist": "jason",
       "giver": "character:yago",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": {
+        "cutoff": "mission:race-against-yago",
+        "recovery": "never",
+        "stakes": "completion",
+        "claim": "story-structure.ch3-salton-race-expiry-blocks-next-part",
+        "note": "Opens only by winning Race Against Yago before its timer runs out; miss the race and this mission goes with it. The note behind this is disputed."
+      },
       "unlocks": []
     },
     "sources": [
@@ -4469,7 +4475,7 @@
       "protagonist": "jason",
       "giver": null,
       "point_of_no_return": null,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "activity:unique-races",
         "mission:ch3-little-cuba-race-mentoring"
@@ -4484,10 +4490,12 @@
     "id": "mission:maritime-dispute",
     "type": "mission",
     "name": "Maritime Dispute",
-    "summary": "Mission in Kenton's dive-site strand; the last two of his seven dive sites unlock after it.",
+    "summary": "Kenton's last mission, from Chapter 3: a dive to a sunken plane in Gambit Bay and a fight through a cargo ship to reach him. It marks his last two dive sites and earns This Was No Boat Accident.",
     "spoiler": 1,
     "chapter": 3,
-    "aliases": [],
+    "aliases": [
+      "Maritime Disputes"
+    ],
     "attrs": {
       "kind": "side",
       "order": null,
@@ -5196,7 +5204,7 @@
       "protagonist": "both",
       "giver": "character:grayson-roadside-medium",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": []
     },
     "sources": [
@@ -5218,7 +5226,7 @@
       "protagonist": "both",
       "giver": "character:kyle-mckittrick",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:hazardous-materials"
       ]
@@ -5292,7 +5300,7 @@
       "protagonist": "jason",
       "giver": "character:kenton-rees",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": []
     },
     "sources": [
@@ -5317,7 +5325,7 @@
       "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": []
     },
     "sources": [
@@ -5403,7 +5411,7 @@
       "protagonist": "jason",
       "giver": "character:yago",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:race-against-yago"
       ]
@@ -5692,7 +5700,7 @@
       "protagonist": "both",
       "giver": "character:noah",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:watson-bay-fracking-site"
       ]
@@ -5720,7 +5728,7 @@
       "protagonist": "both",
       "giver": "character:rosebud",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:watson-bay-fracking-site"
       ]
@@ -5747,7 +5755,7 @@
       "protagonist": null,
       "giver": "character:tyler",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:emerald-springs-zoo-egg"
       ]
@@ -5775,7 +5783,7 @@
       "protagonist": "lucia",
       "giver": "character:yvonne",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": []
     },
     "sources": [
@@ -5797,7 +5805,13 @@
       "protagonist": "both",
       "giver": "character:yasmani",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": {
+        "cutoff": "mission:thats-where-the-money-is",
+        "recovery": "unknown",
+        "stakes": "none",
+        "claim": "story-structure.ch4-yasmani-skippable-tips",
+        "note": "Yasmani may skip this tip once That's Where the Money Is is done; PowerPyx says skipping it costs nothing for completion."
+      },
       "unlocks": []
     },
     "sources": [
@@ -6229,7 +6243,7 @@
       "protagonist": "both",
       "giver": "character:ocean-beach-stuntman",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": []
     },
     "sources": [
@@ -6333,7 +6347,13 @@
       "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
-      "missable": null,
+      "missable": {
+        "cutoff": null,
+        "recovery": "unknown",
+        "stakes": "reward",
+        "claim": "story-structure.crosstown-night-police-standoff-lost-in-encounter",
+        "note": "Lost inside the encounter, not at a chapter end: guides say the police end it if you wait or leave, and none says he comes back."
+      },
       "unlocks": []
     },
     "sources": [
@@ -8129,7 +8149,7 @@
       "protagonist": "lucia",
       "giver": "character:nate",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:cash-injections"
       ],
@@ -8157,7 +8177,7 @@
       "protagonist": "lucia",
       "giver": "character:nate",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:power-play"
       ],
@@ -8185,7 +8205,7 @@
       "protagonist": "jason",
       "giver": "character:abe-gonzalez",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:childs-play"
       ],
@@ -9297,7 +9317,7 @@
     "name": "Donatello's Assistant",
     "summary": "Named in the cast; nothing else documented yet.",
     "spoiler": 1,
-    "chapter": null,
+    "chapter": 4,
     "aliases": [],
     "attrs": {
       "role": null,
