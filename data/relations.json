@@ -165,7 +165,7 @@
     "from": "faction:kolt-and-associates",
     "relation": "operates-in",
     "to": "location:kingpin-bowling",
-    "claim": "completion.kingpin-bowling-valuables"
+    "claim": "law-crime.kolt-territory"
   },
   {
     "from": "faction:kolt-and-associates",
@@ -633,7 +633,7 @@
     "from": "collectible:bg-ark-royal-ashore",
     "relation": "located-in",
     "to": "location:southside-trap-house",
-    "claim": "law-crime.saber-facility-valuables"
+    "claim": "law-crime.southside-trap-house-valuable"
   },
   {
     "from": "collectible:crowex-ambassador",
@@ -651,7 +651,7 @@
     "from": "mission:hit-kingpin-bowling",
     "relation": "located-in",
     "to": "location:kingpin-bowling",
-    "claim": "completion.kingpin-bowling-valuables"
+    "claim": "law-crime.kingpin-bowling-unlock"
   },
   {
     "from": "mission:hit-kingpin-bowling",
@@ -1770,13 +1770,6 @@
     "relation": "available-after",
     "to": "mission:here-kitty-kitty",
     "claim": "law-crime.kitty-litter-unlock"
-  },
-  {
-    "from": "collectible:bg-ark-royal-ashore",
-    "relation": "located-in",
-    "to": "location:saber-shipping-facility",
-    "claim": "law-crime.saber-facility-valuables",
-    "note": "The same watch model is also a key valuable at Southside Trap House."
   },
   {
     "from": "vehicle:hauners-rhino-tank",
@@ -15030,19 +15023,19 @@
     "from": "activity:unique-races",
     "relation": "located-in",
     "to": "location:thrillbilly-mud-club",
-    "claim": "completion.challenge-rally-winner"
+    "claim": "world-activities.mud-club-race-types"
   },
   {
     "from": "activity:unique-races",
     "relation": "located-in",
     "to": "location:gellhorn-international-raceway",
-    "claim": "completion.challenge-rally-winner"
+    "claim": "world-activities.gellhorn-raceway-series"
   },
   {
     "from": "activity:unique-races",
     "relation": "located-in",
     "to": "location:boone-speedway",
-    "claim": "completion.challenge-rally-winner"
+    "claim": "world-activities.boone-and-ambrosia-races"
   },
   {
     "from": "activity:grayson-pet-cemetery",
@@ -17977,5 +17970,305 @@
     "relation": "sold-at",
     "to": "location:the-inked-mermaid",
     "claim": "world-activities.tattoos-the-inked-mermaid-upper-body"
+  },
+  {
+    "from": "weapon:duval-signature-es9",
+    "relation": "member-of",
+    "to": "term:ue-personalised-sidearms",
+    "claim": "arsenal.ultimate-edition-unique-variants"
+  },
+  {
+    "from": "weapon:caminos-signature-k17",
+    "relation": "member-of",
+    "to": "term:ue-personalised-sidearms",
+    "claim": "arsenal.ultimate-edition-unique-variants"
+  },
+  {
+    "from": "vehicle:jasons-dinka-enduro",
+    "relation": "member-of",
+    "to": "term:jasons-safehouse-vehicles",
+    "claim": "meta-tech.ultimate-edition-contents"
+  },
+  {
+    "from": "vehicle:jasons-crest-kayak",
+    "relation": "member-of",
+    "to": "term:jasons-safehouse-vehicles",
+    "claim": "meta-tech.ultimate-edition-contents"
+  },
+  {
+    "from": "location:hoffman-observatory",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-kelly"
+  },
+  {
+    "from": "location:old-goliath",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-kelly"
+  },
+  {
+    "from": "location:farmer-scrumpys-apple-orchard",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-kelly"
+  },
+  {
+    "from": "location:gellhorn-fun-fair",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-kelly"
+  },
+  {
+    "from": "location:sky-ride",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-kelly"
+  },
+  {
+    "from": "location:wild-hog-point-radar-base",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-kelly"
+  },
+  {
+    "from": "location:howe-dairy-farms-big-udder",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-kelly"
+  },
+  {
+    "from": "location:tuckers-citrus-farms-water-tower",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-kelly"
+  },
+  {
+    "from": "location:unidentified-building",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-leonard"
+  },
+  {
+    "from": "location:st-lucia-lighthouse",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-leonard"
+  },
+  {
+    "from": "location:bonanza-giant",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-lummox"
+  },
+  {
+    "from": "location:lawton-co-paper-mill",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-lummox"
+  },
+  {
+    "from": "location:outlaws-cabin",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-lummox"
+  },
+  {
+    "from": "location:kalaga-lookout",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-lummox"
+  },
+  {
+    "from": "location:grayson-cairns",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-lummox"
+  },
+  {
+    "from": "location:grayson-assembly",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-lummox"
+  },
+  {
+    "from": "location:tallaloko-amphitheater",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-lummox"
+  },
+  {
+    "from": "location:bobcat-key-experimental-home",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-mariana"
+  },
+  {
+    "from": "location:thicc-herbie",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-mariana"
+  },
+  {
+    "from": "location:riquezas-keys-radome",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-mariana"
+  },
+  {
+    "from": "location:pelican-valley-observation-tower",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-mariana"
+  },
+  {
+    "from": "location:belpoint-lighthouse",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-mariana"
+  },
+  {
+    "from": "location:badger-r-and-d-tower",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-mariana"
+  },
+  {
+    "from": "location:vice-city-sign",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-vice-dale"
+  },
+  {
+    "from": "location:iaas-friends-of-freedom",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-vice-dale"
+  },
+  {
+    "from": "location:downtown-periscope",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-vice-dale"
+  },
+  {
+    "from": "location:dock-ring",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-vice-dale"
+  },
+  {
+    "from": "location:aqua-stadium",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-vice-dale"
+  },
+  {
+    "from": "location:sahara-arena",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-vice-dale"
+  },
+  {
+    "from": "location:fleeca-field",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-vice-dale"
+  },
+  {
+    "from": "location:courtland-park-stadium",
+    "relation": "member-of",
+    "to": "collectible-set:waink-landmarks",
+    "claim": "completion.waink-landmarks-vice-dale"
+  },
+  {
+    "from": "activity:status-auto-free-cars",
+    "relation": "located-in",
+    "to": "region:bayside",
+    "claim": "story-structure.ch4-m03-dealer-bayside"
+  },
+  {
+    "from": "activity:key-lento-kill-room-garage",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "world-activities.dexter-flat-and-kit"
+  },
+  {
+    "from": "activity:oceanarium-mermaid-tank",
+    "relation": "located-in",
+    "to": "location:vice-city-oceanarium",
+    "claim": "world-activities.oceanarium-mermaid-tank-what"
+  },
+  {
+    "from": "activity:starfish-island-vercetti-estate",
+    "relation": "located-in",
+    "to": "region:starfish-island",
+    "claim": "world-activities.vercetti-estate-starfish-island"
+  },
+  {
+    "from": "activity:talking-parrot-stash",
+    "relation": "located-in",
+    "to": "location:exotic-animals-front",
+    "claim": "law-crime.exotic-animals-front-parrot-stash"
+  },
+  {
+    "from": "activity:capri-warehouse-demon-ritual",
+    "relation": "located-in",
+    "to": "region:capri",
+    "claim": "world-activities.egg-capri-demon-ritual"
+  },
+  {
+    "from": "activity:key-lento-hidden-playroom",
+    "relation": "located-in",
+    "to": "region:key-lento",
+    "claim": "world-activities.egg-key-lento-hidden-playroom"
+  },
+  {
+    "from": "activity:big-house-storage-drink",
+    "relation": "located-in",
+    "to": "region:vice-city",
+    "claim": "world-activities.egg-big-house-storage-drink"
+  },
+  {
+    "from": "activity:capri-fountain-of-youth",
+    "relation": "located-in",
+    "to": "region:capri",
+    "claim": "world-activities.egg-capri-fountain-of-youth"
+  },
+  {
+    "from": "activity:vice-beach-pout-magazine",
+    "relation": "located-in",
+    "to": "region:vice-beach",
+    "claim": "world-activities.egg-vice-beach-pout-magazine"
+  },
+  {
+    "from": "activity:tiny-arthur-chihuahua",
+    "relation": "located-in",
+    "to": "region:leonard-county",
+    "claim": "world-activities.egg-tiny-arthur-chihuahua"
+  },
+  {
+    "from": "activity:capri-fumigated-house",
+    "relation": "located-in",
+    "to": "region:capri",
+    "claim": "world-activities.egg-capri-fumigated-house"
+  },
+  {
+    "from": "activity:hamlet-backyard-wrestler",
+    "relation": "located-in",
+    "to": "region:hamlet",
+    "claim": "world-activities.egg-hamlet-backyard-wrestler"
+  },
+  {
+    "from": "activity:fishing",
+    "relation": "located-in",
+    "to": "region:leonida",
+    "claim": "world-activities.fishing-hotspots-36"
+  },
+  {
+    "from": "activity:towable-atm",
+    "relation": "located-in",
+    "to": "region:leonida",
+    "claim": "law-crime.towable-atm-count-127"
   }
 ]

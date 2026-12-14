@@ -1,0 +1,68 @@
+{
+ "run": {
+  "key": "run-2026-12-14-characters-depth-1",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5 (medium), overseen by Fable 5.2; pages read by a fetch sub-agent at its default effort",
+  "domains": [
+   "story-structure"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "story-structure.cullen-who",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Re-written from one page that says who he is and where he is met (gta.wiki). Chapter: Sisters of the Sea is a Chapter 1 Dodos Rising job (the held mission entry). The status is unchanged: one tier 3 page and the cast credit."
+  },
+  {
+   "claim": "story-structure.dodo-jeremy-who",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Re-written from one page that says who he is and where he is met (gta.wiki). Chapter: Bring Out the Chimp is a Chapter 1 Dodos Rising job (the held mission entry). The status is unchanged: one tier 3 page and the cast credit."
+  },
+  {
+   "claim": "story-structure.doug-who",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Re-written from one page that says who he is and where he is met (gta.wiki). Chapter: Swamped is a Chapter 1 job (the held mission entry). The status is unchanged: one tier 3 page and the cast credit."
+  },
+  {
+   "claim": "story-structure.the-pianist-who",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Re-written from one page that says who he is and where he is met (gta.wiki). Chapter: no page gives a chapter; graded as a story person. The status is unchanged: one tier 3 page and the cast credit."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://gta.wiki/w/Dodo_Cullen",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Dodo_Jeremy",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Doug",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Scott_Storch",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

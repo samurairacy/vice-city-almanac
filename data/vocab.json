@@ -121,7 +121,7 @@
     "NeonLightsMedia": 4,
     "Nerds Chalk": 4,
     "Newsweek": 2,
-    "NiaDB (meowdb.com)": 4,
+    "NiaDB": 4,
     "NoobFeed": 4,
     "Notebookcheck": 2,
     "Of Zen And Computing": 4,
@@ -267,7 +267,6 @@
     "HotCars": 3,
     "Daily Downforce": 4,
     "GTA Intel": 4,
-    "NiaMeowDB": 4,
     "George In The Meta": 4,
     "GameSight": 4,
     "6cheats": 4,
@@ -677,6 +676,14 @@
       "value_type": "number",
       "unit": "$",
       "note": "Any catalogue item: the lowest price, in whole dollars, that a source shows for it. No row when no price was read; never zero."
+    },
+    {
+      "code": "price_to",
+      "label": "Up to",
+      "entity_type": null,
+      "value_type": "number",
+      "unit": "$",
+      "note": "Any catalogue item: the highest price, in whole dollars, that a source shows for it (the dearest tier, placement or wearer). Written only when it is above price_from; no row when no price was read; never zero."
     }
   ],
   "search": {
@@ -1648,18 +1655,15 @@
       ],
       "keep a car": [
         "register",
-        "registration",
-        "garage"
+        "registration"
       ],
       "keep cars": [
         "register",
-        "registration",
-        "garage"
+        "registration"
       ],
       "keep a vehicle": [
         "register",
-        "registration",
-        "garage"
+        "registration"
       ],
       "get them back": [
         "recover",
@@ -2258,6 +2262,16 @@
       "sold-at",
       "tattoo",
       "location"
+    ],
+    [
+      "member-of",
+      "weapon",
+      "term"
+    ],
+    [
+      "member-of",
+      "vehicle",
+      "term"
     ]
   ],
   "not_this_person": [
@@ -2362,6 +2376,24 @@
       "entity": "character:kai",
       "source": "meowdb-cast",
       "why": "The voice credited for Yolanda in NiaMeowDB's cast list; not the cast role called Kai."
+    },
+    {
+      "phrase": "Ayyoun Ali",
+      "entity": "character:ali",
+      "source": "gamerant-gta-6-use-phone-mobile",
+      "why": "The Game Rant writer of four guides; not the role in the cast."
+    },
+    {
+      "phrase": "Ali Hoffmann",
+      "entity": "character:ali",
+      "source": "meowdb-cast",
+      "why": "A voice actor NiaMeowDB credits for another role; not the role in the cast."
+    },
+    {
+      "phrase": "Pablo Torre",
+      "entity": "character:pablo",
+      "source": "notebookcheck-insider-hints-gta-6-story-or-map",
+      "why": "The sports journalist whose podcast Schreier spoke on; not the role in the cast."
     }
   ]
 }
