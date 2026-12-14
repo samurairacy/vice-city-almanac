@@ -1,0 +1,60 @@
+{
+  "run": {
+    "key": "run-2026-12-14-gang-names-held",
+    "kind": "recheck",
+    "started_on": "2026-12-14",
+    "ended_on": "2026-12-14",
+    "model": "Opus 5.5 (low), overseen by Fable 5.2",
+    "domains": [
+      "arsenal",
+      "law-crime",
+      "vehicles-travel",
+      "world-activities"
+    ],
+    "note": "Gang names in open names (round thirty, the spoiler-rule engineer): three entries whose name carries a held gang's name given the gang's grade and chapter. Notes read in the Almanac only; no page was read; no status changed."
+  },
+  "checks": [
+    {
+      "claim": "law-crime.m7-territory",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "confirmed",
+      "note": "Read for the grade of the site this note ties to a gang: the site now carries the gang's grade and chapter. Status unchanged."
+    },
+    {
+      "claim": "law-crime.gang-sites-chapter-unknown",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "reported",
+      "note": "Read for that site's chapter: still no guide names one, so the gang's chapter is used. Status unchanged."
+    },
+    {
+      "claim": "law-crime.ptt-youngins-sites-chapter-3",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "anecdotal",
+      "note": "Read for the chapter of a unique weapon found at this site: the site comes up in the chapter the note gives, and the weapon now carries it. Status unchanged."
+    },
+    {
+      "claim": "law-crime.kamar-devon-valuables",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "anecdotal",
+      "note": "Read for the same weapon: it is one of the site's two key valuables. Status unchanged."
+    },
+    {
+      "claim": "law-crime.final-chapter-territory",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "confirmed",
+      "note": "Read for the grade of a motorcycle named after this gang: it now carries the gang's grade and chapter. Status unchanged."
+    },
+    {
+      "claim": "vehicles-travel.ambrosia-avarus-standout",
+      "checked_on": "2026-12-14",
+      "outcome": "held",
+      "status": "anecdotal",
+      "note": "Read for the same motorcycle: the note holds, and the entry is now graded with its gang. Status unchanged."
+    }
+  ]
+}
