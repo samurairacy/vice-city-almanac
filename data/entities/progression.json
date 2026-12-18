@@ -939,11 +939,15 @@
     "attrs": {
       "kind": "side",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": "character:tequesta-diner-inventor",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A permanent stamina boost",
+        "claim": "progression.final-flush"
+      }
     },
     "sources": [
       "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
@@ -963,11 +967,16 @@
     "attrs": {
       "kind": "side",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A permanent stamina boost for whoever eats the package",
+        "claim": "progression.mushroom-trip"
+      },
+      "mission_start": "A package on a workbench in a shipping container"
     },
     "sources": [
       "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
@@ -987,13 +996,18 @@
     "attrs": {
       "kind": "side",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "weapon:hellspawn-comshot-12"
-      ]
+      ],
+      "mission_reward": {
+        "value": "Permanent health",
+        "claim": "progression.circles-of-hell"
+      },
+      "mission_start": "The metalheads at their house in North Port Gellhorn"
     },
     "sources": [
       "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
@@ -1018,7 +1032,11 @@
       "giver": null,
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Permanent health, stamina and Focus",
+        "claim": "progression.ufo-all-three-stats"
+      }
     },
     "sources": [
       "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",
@@ -1076,7 +1094,11 @@
       "giver": null,
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Permanent Focus, only if you accept and win the $250 wager",
+        "claim": "progression.iguana-wager-focus"
+      }
     },
     "sources": [
       "https://beebom.com/all-gta-6-permanent-stat-boost-missions/"
@@ -1097,7 +1119,13 @@
       "giver": null,
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [
+        "weapon:brainwasher-1922"
+      ],
+      "mission_reward": {
+        "value": "Permanent Focus; the Brainwasher 1922 is in the bunker",
+        "claim": "progression.project-rumba-focus"
+      }
     },
     "sources": [
       "https://beebom.com/all-gta-6-permanent-stat-boost-missions/",

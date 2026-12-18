@@ -1,0 +1,59 @@
+{
+ "run": {
+  "key": "run-2026-12-14-radio-counts",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5, overseen by Fable 5.2",
+  "domains": [
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "world-activities.radio-22-stations",
+   "checked_on": "2026-12-14",
+   "outcome": "revised",
+   "status": "confirmed",
+   "was": "reported",
+   "note": "Held text gave 22 stations (20 music, 2 talk) from VGC; GTAside and VICE count 21 music, the extra being The Vault Radio. Both stated; song counts added."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.vice.com/en/article/gta-6-radio-songs-list/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Fetch tool, one request."
+  },
+  {
+   "url": "https://gtaside.com/games/gta6/radio-stations/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Fetch tool, one request."
+  },
+  {
+   "url": "https://gta6radio.live/songs",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Fetch tool, one request."
+  },
+  {
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-radio-stations-and-full-soundtrack-list/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Fetch tool, one request."
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-radio-stations-songs/",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Fetch tool, one request."
+  }
+ ]
+}

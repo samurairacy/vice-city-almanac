@@ -676,6 +676,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Stolen military jet brings 5 stars and hostile jets; tier 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yfiaks/best_plane_for_revealing_the_map/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Second-hand: a small plane from a country airfield to reveal the map."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -2916,10 +2929,10 @@
   },
   {
     "id": "world-activities.radio-22-stations",
-    "text": "The radio has 22 stations: 20 music stations from Flash FM to V-Rock plus two talk stations, The Wipe and WKTT.",
-    "detail": "The 20 music stations, as each station's own note names them: AfroBank FM, Back Country Radio, CircoLoco Records Radio, Cocoteo FM, Dirty South Classics, Emotion 98.3, Flash FM, Gloriana Blues Radio, Honey FM, Kaleidoscope FM, Leonida Jazz Radio, Radio La Ola, Radio On-U, Stockyard FM, Symphony FM, The Chamber 106.6, V-Rock, VCRR, Vice City FM and Worldwide FM.",
+    "text": "The radio has 22 stations on VGC's list: 20 music and the talk stations The Wipe and WKTT. GTAside and VICE count 21 music stations; their extra one is The Vault Radio, which a poster unlocks.",
+    "detail": "Songs per music station, as GTAside and VICE both count them (the two agree on every station): Flash FM 80, Vice City FM 71, V-Rock 70, Honey FM 52, Worldwide FM 41, Dirty South Classics 39, Stockyard FM 37, Leonida Jazz Radio 36, Emotion 98.3 35, AfroBank FM 31, Cocoteo FM 30, CircoLoco Records Radio 27, Radio La Ola 25, VCRR 25, Back Country Radio 24, The Vault Radio 24, Gloriana Blues Radio 23, The Chamber 106.6 22, Kaleidoscope FM 18, Radio On-U 16, Symphony FM 16: 742 in all. Liquid City, a mix on Honey FM, has 8. GTAside counts 91 more in three DJ mixes (Bodega the DJ, DJ Stevie J, and The Sniper of La Perle with 22), 833 listings in all, which it says come from the game's credits. gta6radio.live counts 830 different songs, three of them on two stations. Totals elsewhere are lower: KeenGamer's station counts add up to 810, and Output Lag lists the 273 it had confirmed by 22 November.",
     "kind": "fact",
-    "status": "reported",
+    "status": "confirmed",
     "spoiler": 0,
     "chapter_from": null,
     "chapter_to": null,
@@ -2945,7 +2958,9 @@
       "in game radio lineup",
       "all radio stations",
       "every radio station in gta 6",
-      "complete radio list"
+      "complete radio list",
+      "how many songs in gta 6",
+      "how many songs per station"
     ],
     "entities": [
       "media:flash-fm",
@@ -2969,7 +2984,9 @@
       "media:symphony-fm",
       "media:the-chamber-106-6",
       "media:vcrr",
-      "media:worldwide-fm"
+      "media:worldwide-fm",
+      "media:the-vault-radio",
+      "media:the-sniper-of-la-perle"
     ],
     "sources": [
       {
@@ -2983,10 +3000,45 @@
         "stance": "supports",
         "access": "refused",
         "note": "Lists the same 20 music stations plus unique playlists."
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-radio-songs-list/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "21 music stations and the per-station counts."
+      },
+      {
+        "url": "https://gtaside.com/games/gta6/radio-stations/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Same counts; 91 in the mixes, 833 in all."
+      },
+      {
+        "url": "https://gta6radio.live/songs",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "830 different songs, three on two stations."
+      },
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-all-radio-stations-and-full-soundtrack-list/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Counts adding up to 810."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-radio-stations-songs/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Partial list of 273."
       }
     ],
     "first_seen": "2026-11-19",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "related": [
       {
@@ -3110,7 +3162,8 @@
       "d pad left radio"
     ],
     "entities": [
-      "media:flash-fm"
+      "media:flash-fm",
+      "control:radio-station-change"
     ],
     "sources": [
       {
@@ -5020,10 +5073,23 @@
         "access": "read",
         "basis": null,
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yhqrg4/maritime_disputes_is_the_best_mission_so_far/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: reached by going back to the Keys in Chapter 3."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f8e93-ada0-83ec-aa74-a1f3371b583a",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -5180,6 +5246,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Seven bar regulars; beat five of the seven for 100%."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yfi5lw/pool_tables_glitch/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A player counts 17 tables, as this note does; after playing all twice the counter stood at 15 of 17."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9100-4a14-83ec-93bd-56d4be3d0369",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -5780,10 +5859,23 @@
         "stance": "supports",
         "access": "read",
         "note": "Lists the 13 by venue; 10 golds for 100%."
+      },
+      {
+        "url": "https://www.reddit.com/r/Trophies/comments/1y9blhj/grand_theft_auto_vi_psa_you_dont_need_everything/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Second-hand (+692): 10 of 13 golds, and 30 of 40 race wins, as held."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f921f-9c58-83ec-ad8a-6c2b203adc8e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -7500,10 +7592,23 @@
         "stance": "supports",
         "access": "refused",
         "note": "Bring Out the Chimp, Sisters of the Sea, Twin Flames, Dodo Rise!"
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yizsru/rosebud_and_the_orca/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, 12 Dec: the oceanarium job involves a captive orca. Says nothing on the chapter."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f8d71-b02c-83ec-a4df-e8049fab351a",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": null,
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": "dispute.activist-strand-earliest-chapter",
     "impact": 1
@@ -14435,6 +14540,19 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1ygwuy1/hit_n_run_vc_street_racing_is_honestly_one_of_the/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Second-hand: nine races over four districts, as held."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f921f-9c58-83ec-ad8a-6c2b203adc8e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14870,6 +14988,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Where the run starts, and bronze 1,000, silver 2,000, gold 3,000. Tier 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ybrvp6/i_found_this_sick_bmx_route_somebody_set_up_on/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Second-hand (+56): the route found by its winding track marks on the map."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f921f-9c58-83ec-ad8a-6c2b203adc8e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -14982,6 +15113,19 @@
         "stance": "supports",
         "access": "read",
         "note": "South-eastern South Kelly County; gold 3:15, silver 3:45, bronze 4:15; Beau's introduction lap first."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yde4p3/gellhorn_raceway_raceway_trial/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Comments: gold said to be 3:15, as held; players' times ran from 3:10 to 3:19 in fast cars."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f921f-9c58-83ec-ad8a-6c2b203adc8e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -15147,6 +15291,19 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0vgkf/is_the_hillbilly_mud_club_air_time_stunt/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Comments: gold 1,600 points, as held, in 20 seconds."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f921f-9c58-83ec-ad8a-6c2b203adc8e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -15201,6 +15358,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Mud Club: gold 8 s, silver 10 s, bronze 12 s."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTACars/comments/1yg7wpz/the_sultan_is_goated/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: 5.957 seconds in a tuner saloon without nitrous, inside the held gold."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f921f-9c58-83ec-ad8a-6c2b203adc8e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-19",
@@ -15255,6 +15425,19 @@
         "stance": "supports",
         "access": "read",
         "note": null
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1yizryq/gta6_thrill_billy_mud_club_hill_climb_challenge/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: gold 20 seconds, as held; one best of 11.918 seconds."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f921f-9c58-83ec-ad8a-6c2b203adc8e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
@@ -16338,6 +16521,19 @@
         "stance": "mentions",
         "access": "read",
         "note": "Same weapons and tips; no gold marks."
+      },
+      {
+        "url": "https://www.reddit.com/r/Trophies/comments/1y7x2j9/gta_6_shooting_range_guide_all_42_gold_medals_the/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A player's guide post: careful sniper head shots on the robbers, leave the police; called the easiest."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f926e-8848-83ec-b710-41142ae5526e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-02",
@@ -16392,6 +16588,26 @@
         "stance": "mentions",
         "access": "read",
         "note": "Same weapons and tips; no gold marks."
+      },
+      {
+        "url": "https://www.reddit.com/r/Trophies/comments/1y7x2j9/gta_6_shooting_range_guide_all_42_gold_medals_the/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "A player's guide post: the big heads make the sets easy."
+      },
+      {
+        "url": "https://www.reddit.com/r/Trophies/comments/1y3wy0r/gta_6shooting_range_trophy/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: Master gold was a struggle."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f926e-8848-83ec-b710-41142ae5526e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-02",
@@ -16441,6 +16657,19 @@
         "stance": "supports",
         "access": "read",
         "note": "Wrap per course once every difficulty is done; tattoos for every gold at a range; Gold Plating for all 42."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1ygpw7a/this_is_your_sign_to_do_the_get_gold_in_all/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: all 42 golds together unlock a trophy, a rifle and a gold finish, as held."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f926e-8848-83ec-b710-41142ae5526e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-02",
@@ -17442,10 +17671,23 @@
         "stance": "supports",
         "access": "read",
         "note": "Cane field north of Belville, about 3:30 to 4:30 AM; a child's voice that turns hostile; no reward."
+      },
+      {
+        "url": "https://www.reddit.com/r/GirlsGTA/comments/1ycg5nb/has_anyone_else_discovered_the_creepy_childs/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a woman walking through a foggy cane field while an unseen child calls, about 4 am."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f926e-8848-83ec-b710-41142ae5526e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-04",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -17719,6 +17961,32 @@
         "stance": "supports",
         "access": "read",
         "note": "Abandoned research outpost in Gullet Marsh; the crab ambush; computer, safe and boathouse codes."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y7r45r/a_compilation_of_the_weirdest_stuff_ive_found_in/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a giant crab at an abandoned government site in the marshes."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9100-4a14-83ec-93bd-56d4be3d0369",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1ybgmib/a_secret_lab_with_10000_legendary_smg_in_gta_6/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, shown: power restored; computer CLEAVES, safe 0072, weapon room 0212, as held."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f98cb-0774-83ec-aead-b27165185720",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-21",
@@ -17867,6 +18135,19 @@
         "stance": "supports",
         "access": "read",
         "note": "A man on a house deck in south Key Lento who reacts when scoped; players say he survives killing shots; unconfirmed by Rockstar."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yk0a1b/invincible_man/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: climbed the tower, took the sniper rifle there and aimed at the man."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f926e-8848-83ec-b710-41142ae5526e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-22",
@@ -18027,10 +18308,30 @@
         "stance": "supports",
         "access": "read",
         "note": "An egg on top of a tall tower; throwing it splatters a passing car in a short scene."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y0x4uw/found_my_first_easter_egg/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Painted eggs in a nest on the top railing of a tall mast climbed by ladders; players say a daylight throw starts the scene."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yjjhbc/anyone_got_more_info_on_this_easter_egg/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Second-hand: the nest is at the Bluegrass mast."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9100-4a14-83ec-93bd-56d4be3d0369",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -18655,6 +18956,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Apt 3C, Sunlite Motel, Shore Dr, Ocean Beach: locked door 12 to 2 PM; Little Friend W-10 SMG."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y42sp9/gta_vi_little_friend_w10_micro_smg_at_sunlite/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: between noon and 1 pm, the locked upstairs door, down the far stairs and back to the front."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9100-4a14-83ec-93bd-56d4be3d0369",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -35059,9 +35373,22 @@
         "access": "read",
         "basis": "assertion",
         "note": "Plane crash with cocaine and a map, Hamlet area of Grassrivers."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y0gni7/npc_plane_crash/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+307): a low plane came down near a marsh on the road to Hamlet and hostile men arrived."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f926e-8848-83ec-b710-41142ae5526e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-24",
+    "first_seen": "2026-11-19",
     "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
@@ -35186,6 +35513,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Port Gellhorn bridge; a chase after the stolen car on motorbikes."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ybb629/playing_with_luciajason_a_lot_actually_makes_you/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: strangers jumping from a bridge dare the leads to jump, then take the car."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f926e-8848-83ec-b710-41142ae5526e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-24",
@@ -48736,6 +49076,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Places police pulling over a drag queen, in rows for both places in Vice City and Vice Beach."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y8pd5f/saved_an_npc_from_a_drug_charge_by_filming_the/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a drag queen dancing at a traffic stop until an officer starts flirting; may be the date scene."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9385-ab5c-83ec-83c7-f94ad475aa84",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-14",
@@ -55177,6 +55530,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Monument in Manifest Canyon, Kelly County; door in Evergreen Cabin, Lake Tallaloko; finish Chapter 2; 7304; knife and lockbox."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1yem4ly/easy_70000_legendary_knife_gta_6/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand, shown: the riddle email photographed at a Watson Bay store, then 7304 at the upstairs door."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f98cb-0774-83ec-aead-b27165185720",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -55276,6 +55642,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Demon Ritual: unmarked warehouse, north Capri near Tortoise Lake; only fire ends it."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1ydfein/i_got_possessed_by_a_demon_in_gta_6/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a possession encounter set off by putting a body in a ritual circle in a Capri warehouse."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -55452,6 +55831,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Giant Snake With a Body: a huge snake in the swamp with a dead body in its mouth; no place."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1swem/influencer_devoured_by_a_giant_snake_insane/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand footage of an influencer and a giant python; whether the player can step in is not settled."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-03",
@@ -55535,6 +55927,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Big House Storage mystery drink: west of Panos Plaza; drink the cup under the roller door; a forced parachute drop."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6_playbook/comments/1ygn17i/how_to_unlock_the_secret_red_jumpsuit_in_gta_6/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+716): drinking what is in the storage unit is followed by a parachute drop."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-03",
@@ -55759,6 +56164,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "SOS Island: south of the Leviathan, Leonida Bay; play the phone on the sand; two influencers' last video."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y1z6q6/mystery_of_the_island_beyond_leonida_bay/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: SOS spelt in rubbish; a hidden phone holding a video shows when the letters are examined."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -55808,6 +56226,26 @@
         "access": "read",
         "basis": "assertion",
         "note": "Domestobot: NW 17th Street, Salton; give it the middle finger; about $1,400 and a Crowex Submerge."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y898ht/found_this_little_poor_robot_in_this/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a watch from the robot after a rude gesture; second-hand: a nod to an older game."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y521qa/domestobot_gta6/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a damaged robot in a warehouse behind the city's customs building."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -55912,6 +56350,33 @@
         "access": "read",
         "basis": "assertion",
         "note": "Tiny Arthur Morgan on a chihuahua: Leonard County, Valentine Drive, mini-golf by Hot Skidz."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y14frx/found_a_familiar_friend_on_horseback/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+992): a tiny figure of a cowboy riding a dog."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6_playbook/comments/1yipt8n/new_arthur_morgan_easter_egg_in_gta_6/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: found at a miniature golf course."
+      },
+      {
+        "url": "https://www.reddit.com/r/rockstar/comments/1yfwvzy/another_life_arthur_morgan_gta_6/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Second-hand: at the western-themed course."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-03",
@@ -55962,6 +56427,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Western Novel: Jacob's Tavern; a cowboy novel set in New Austin."
+      },
+      {
+        "url": "https://www.reddit.com/r/reddeadmysteries/comments/1y9tmyu/easter_egg_referencing_red_dead_redemption_2_in/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+466): a readable western in a Millport bar naming five places from the publisher's western games."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -56010,6 +56488,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Lethal by Design: Jason's house; read in Chapter 1; a book about Liberty City."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1ygf5wm/have_you_guys_found_any_less_obvious_easter_eggs/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+127): a memoir readable in the first house in Chapter 1, naming a crime family from an earlier game."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -56059,9 +56550,29 @@
         "access": "read",
         "basis": "assertion",
         "note": "Michael's boat: the Marquis at Jason's Keys safehouse dock shows a Los Santos GPS map."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y0ht51/jason_stole_michaels_boat_confirmed/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: on the boat outside the house, binoculars on the navigation screen show part of another game's map."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y20z2g/what_is_this_link_between_gta_5_and_6/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a second player compared the two maps and agreed."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-11-20",
+    "first_seen": "2026-11-19",
     "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
@@ -56108,6 +56619,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Tony's convertible: an Albany Manana at SE Waxman Island by The Savannah; the trunk holds his red Hawaiian shirt."
+      },
+      {
+        "url": "https://www.reddit.com/r/Scarface/comments/1y7wxfh/scarface_shots_i_recreated_in_gta_6/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a blood-stained convertible with a film character's shirt in the trunk."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -56300,6 +56824,26 @@
         "access": "read",
         "basis": "assertion",
         "note": "ASSMAN plate: the target car stolen in Unwanted Attention wears Kramer's plate."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y00wxo/seinfeld_reference_i_saw_in_early_game_mission/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+25): the plate seen in an early mission."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1yf7tdr/went_license_plate_spotting/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Second-hand: a muscle car in Chapter 1 carries it."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -56349,6 +56893,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "The Gentrifier: a backyard wrestler in Hamlet, fought through button prompts."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yjw60y/wrestling/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: a knock on the trailer door starts it."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9385-ab5c-83ec-83c7-f94ad475aa84",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -56397,6 +56954,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "Exploding beached whale: Capri shore; walk close and it bursts; cocaine, a weapon, a wheelchair, a meteorite fragment."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y0sq8d/i_experienced_the_greatest_moment_in_gaming_ever/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+50): going up to a beached whale set off a blast; another met one just north of Port Gellhorn."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-20",
@@ -57052,6 +57622,19 @@
         "access": "read",
         "basis": "assertion",
         "note": "31 arcade cabinets around the world, one outside Bargain World in Port Gellhorn."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1yjvro9/im_officially_a_stick_fiddler/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: three stages, among the easiest games for the achievement."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f921f-9c58-83ec-ad8a-6c2b203adc8e",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-04",
@@ -58456,9 +59039,36 @@
         "access": "read",
         "basis": "assertion",
         "note": "Random encounter: a farmer's runaway cow in an orange orchard near McKittrick Farm, Kelly County; return her for up to $1,000, release her, or free her by knocking him out."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2jwlx/cow_tootsie/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: returning her to the farmer paid $1,000."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y1t1zy/is_it_that_good/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: setting her free angers the farmer, who drives off."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA6/comments/1y1yrg6/tootsie/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: met near a farm in the Gellhorn countryside at night, as the second lead."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9385-ab5c-83ec-83c7-f94ad475aa84",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-12-03",
+    "first_seen": "2026-11-21",
     "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
@@ -58624,9 +59234,22 @@
         "access": "read",
         "basis": "assertion",
         "note": "During a convenience store robbery the cashier asks to inspect your gun, returns it and still empties the register; no place given."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y295ib/breaking_news_man_robs_cashier_in_a_calm/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand (+86): during a robbery the cashier asks to look at the handgun, with a choice offered."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9193-0e50-83ec-9ec0-939fc05d7617",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
-    "first_seen": "2026-12-03",
+    "first_seen": "2026-11-22",
     "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,

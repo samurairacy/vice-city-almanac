@@ -941,7 +941,7 @@
     "attrs": {
       "menu_path": "Pause > Settings > Gameplay > Accessibility",
       "options": "0%-250% in 25% steps",
-      "default": null,
+      "default": "Off",
       "recommended": []
     },
     "sources": [
@@ -1443,7 +1443,7 @@
         "Large",
         "Extra Large"
       ],
-      "default": null,
+      "default": "Small",
       "recommended": [
         {
           "audience": "casual",
@@ -1528,7 +1528,7 @@
         "Environment",
         "On"
       ],
-      "default": null,
+      "default": "Off",
       "recommended": []
     },
     "sources": [
@@ -1815,7 +1815,7 @@
         "On",
         "Off"
       ],
-      "default": null,
+      "default": "On",
       "recommended": [
         {
           "audience": "optimiser",
@@ -1898,7 +1898,7 @@
         "On",
         "Off"
       ],
-      "default": null,
+      "default": "On",
       "recommended": []
     },
     "sources": [
@@ -4252,6 +4252,950 @@
     "sources": [
       "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout",
       "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/"
+    ]
+  },
+  {
+    "id": "setting:invert-movement",
+    "type": "setting",
+    "name": "Inverted Controls: Movement",
+    "summary": "Inverts the movement stick.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Controller > Inverted Controls",
+      "options": null,
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://beebom.com/gta-6-best-controller-settings/"
+    ]
+  },
+  {
+    "id": "setting:invert-3d-map-rotation",
+    "type": "setting",
+    "name": "Inverted Controls: 3D Map Rotation",
+    "summary": "Inverts how the 3D map turns.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Controller > Inverted Controls",
+      "options": null,
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://beebom.com/gta-6-best-controller-settings/"
+    ]
+  },
+  {
+    "id": "setting:safe-zone",
+    "type": "setting",
+    "name": "Safe Zone",
+    "summary": "Listed under Display; what it ranges over is not given in the guides read.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Display",
+      "options": null,
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:flashbang-effect",
+    "type": "setting",
+    "name": "Flashbang Screen Effect",
+    "summary": "Whether a flashbang whites out the screen or darkens it.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Display > Visual Effects",
+      "options": [
+        "Bright",
+        "Dark"
+      ],
+      "default": "Bright",
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "setting:language",
+    "type": "setting",
+    "name": "Language",
+    "summary": "The game's text language, from 12 choices.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI",
+      "options": [
+        "English",
+        "German",
+        "Spanish (Spain)",
+        "Spanish LATAM (Mexico)",
+        "French",
+        "Italian",
+        "Polish",
+        "Portuguese (Brazil)",
+        "Russian",
+        "Chinese (Traditional)",
+        "Chinese (Simplified)",
+        "Korean"
+      ],
+      "default": "English",
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "setting:map-blip-size",
+    "type": "setting",
+    "name": "Map Blip Size",
+    "summary": "Icon size on the full map.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI",
+      "options": [
+        "Default",
+        "Large"
+      ],
+      "default": "Default",
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "setting:minimap-blip-size",
+    "type": "setting",
+    "name": "Minimap Blip Size",
+    "summary": "Icon size on the minimap.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI",
+      "options": [
+        "Default",
+        "Large"
+      ],
+      "default": "Default",
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "setting:in-world-marker-size",
+    "type": "setting",
+    "name": "In-World Marker Size",
+    "summary": "Size of markers drawn in the world and of compass blips.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI",
+      "options": [
+        "Default",
+        "Large"
+      ],
+      "default": "Default",
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "setting:subtitle-appearance",
+    "type": "setting",
+    "name": "Subtitle Size, Speaker Names and Background",
+    "summary": "Subtitle text size (Small, Medium, Large), speaker names (Off at first) and a background (Off, Transparent or Solid; Off at first).",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Subtitles & Captions",
+      "options": null,
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "setting:in-world-markers",
+    "type": "setting",
+    "name": "In-World Markers",
+    "summary": "Which markers are drawn in the world: all, none, or objectives only.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Navigation",
+      "options": [
+        "On",
+        "Off",
+        "Objectives"
+      ],
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:door-markers",
+    "type": "setting",
+    "name": "Door Markers",
+    "summary": "Markers on doors you can use.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Navigation",
+      "options": [
+        "On",
+        "Dynamic",
+        "Off"
+      ],
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:interaction-markers",
+    "type": "setting",
+    "name": "Interaction Markers",
+    "summary": "Markers on things you can interact with.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Navigation",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:reticle-messages",
+    "type": "setting",
+    "name": "Reticle Messages",
+    "summary": "Short messages shown at the crosshair.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Reticle",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:combat-hud",
+    "type": "setting",
+    "name": "Combat HUD: Weapon Preview and Ammo",
+    "summary": "Two switches for the weapon preview and the ammo count.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Combat",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:threat-indicators",
+    "type": "setting",
+    "name": "Threat Indicators",
+    "summary": "Marks enemies close by or attacking you.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Combat",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": "On",
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "setting:damage-region-highlights",
+    "type": "setting",
+    "name": "Damage Region Highlights",
+    "summary": "Highlights the body area that took damage.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Combat",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": "On",
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "setting:player-vehicle-status-hud",
+    "type": "setting",
+    "name": "Player & Vehicle Status",
+    "summary": "Separate switches for vitals, wanted stars, heat, money and vehicle name.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Player & Vehicle Status",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:prompts",
+    "type": "setting",
+    "name": "Prompts",
+    "summary": "Which on-screen prompts appear, and how visible they are.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Prompts",
+      "options": null,
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:activity-hud",
+    "type": "setting",
+    "name": "Activities: Scoreboard, Messages, Timers",
+    "summary": "Switches for the HUD shown during activities.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > UI > Activities",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:camera-follow-speed-on-foot",
+    "type": "setting",
+    "name": "Horizontal / Vertical Follow Speed (On Foot)",
+    "summary": "How fast the on-foot camera swings back behind you.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Camera > On Foot",
+      "options": "1-10",
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:aircraft-camera-follow-speed",
+    "type": "setting",
+    "name": "Horizontal / Vertical Follow Speed (Aircraft)",
+    "summary": "How fast the aircraft camera follows.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Camera > Aircraft",
+      "options": "1-10",
+      "default": 5,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:underwater-camera-follow-speed",
+    "type": "setting",
+    "name": "Horizontal Follow Speed (Underwater)",
+    "summary": "How fast the camera follows sideways underwater.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Camera > Underwater",
+      "options": "1-10",
+      "default": 2,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:vehicle-radio",
+    "type": "setting",
+    "name": "Vehicle Radio",
+    "summary": "Whether the radio comes on by itself in a vehicle.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Audio > Setup",
+      "options": [
+        "Default",
+        "On",
+        "Off"
+      ],
+      "default": null,
+      "recommended": []
+    },
+    "sources": [
+      "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/"
+    ]
+  },
+  {
+    "id": "setting:controller-speaker",
+    "type": "setting",
+    "name": "Controller Speaker",
+    "summary": "Audio switch for the controller's speaker.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Audio",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": "On",
+      "recommended": []
+    },
+    "sources": [
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "setting:controller-cop-scanner",
+    "type": "setting",
+    "name": "Controller Cop Scanner",
+    "summary": "Audio switch for police scanner sound on the controller.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "menu_path": "Pause > Settings > Audio",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": "Off",
+      "recommended": []
+    },
+    "sources": [
+      "https://allthings.how/gta-6-accessibility-options/"
+    ]
+  },
+  {
+    "id": "control:move",
+    "type": "control",
+    "name": "Walk or run on foot",
+    "summary": "Walk or run on foot: Left stick on both.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "on-foot",
+      "action": "Walk or run on foot",
+      "bindings": [
+        {
+          "platform": null,
+          "input": "Left stick"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/",
+      "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+      "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+    ]
+  },
+  {
+    "id": "control:look-around",
+    "type": "control",
+    "name": "Look around (camera)",
+    "summary": "Look around (camera): Right stick on both.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "on-foot",
+      "action": "Look around (camera)",
+      "bindings": [
+        {
+          "platform": null,
+          "input": "Right stick"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/",
+      "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+      "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+    ]
+  },
+  {
+    "id": "control:steer",
+    "type": "control",
+    "name": "Steer a vehicle",
+    "summary": "Steer a vehicle: Left stick on both.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "vehicle",
+      "action": "Steer a vehicle",
+      "bindings": [
+        {
+          "platform": null,
+          "input": "Left stick"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/",
+      "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+      "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+    ]
+  },
+  {
+    "id": "control:aircraft-pitch",
+    "type": "control",
+    "name": "Pitch the nose (aircraft)",
+    "summary": "Pitch the nose (aircraft): Left stick on both.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "aircraft",
+      "action": "Pitch the nose (aircraft)",
+      "bindings": [
+        {
+          "platform": null,
+          "input": "Left stick"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/",
+      "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+    ]
+  },
+  {
+    "id": "control:strafe",
+    "type": "control",
+    "name": "Strafe, or swim backwards",
+    "summary": "Strafe, or swim backwards: Hold L2 on PS5; Hold LT on Xbox.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "swimming",
+      "action": "Strafe, or swim backwards",
+      "bindings": [
+        {
+          "platform": "ps5",
+          "input": "Hold L2"
+        },
+        {
+          "platform": "xbox",
+          "input": "Hold LT"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/",
+      "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+    ]
+  },
+  {
+    "id": "control:radio-station-change",
+    "type": "control",
+    "name": "Change radio station (station list open)",
+    "summary": "Change radio station (station list open): L1 / R1 on PS5; LB / RB on Xbox.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "vehicle",
+      "action": "Change radio station (station list open)",
+      "bindings": [
+        {
+          "platform": "ps5",
+          "input": "L1 / R1"
+        },
+        {
+          "platform": "xbox",
+          "input": "LB / RB"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/"
+    ]
+  },
+  {
+    "id": "control:camera-view",
+    "type": "control",
+    "name": "Camera distance (vehicle) or camera options (on foot)",
+    "summary": "Camera distance (vehicle) or camera options (on foot): Hold D-pad Down on both.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "vehicle",
+      "action": "Camera distance (vehicle) or camera options (on foot)",
+      "bindings": [
+        {
+          "platform": null,
+          "input": "Hold D-pad Down"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/"
+    ]
+  },
+  {
+    "id": "control:throw-arc-toggle",
+    "type": "control",
+    "name": "Show or hide the throw arc",
+    "summary": "Show or hide the throw arc: R3 on PS5; Click Right Stick on Xbox.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "aiming",
+      "action": "Show or hide the throw arc",
+      "bindings": [
+        {
+          "platform": "ps5",
+          "input": "R3"
+        },
+        {
+          "platform": "xbox",
+          "input": "Click Right Stick"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/",
+      "https://www.shacknews.com/article/151396/gta6-ps5-controls"
+    ]
+  },
+  {
+    "id": "control:lock-on-switch",
+    "type": "control",
+    "name": "Switch lock-on target",
+    "summary": "Switch lock-on target: Right stick on both.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "aiming",
+      "action": "Switch lock-on target",
+      "bindings": [
+        {
+          "platform": null,
+          "input": "Right stick"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/"
+    ]
+  },
+  {
+    "id": "control:cover-corner",
+    "type": "control",
+    "name": "Move round a corner in cover",
+    "summary": "Move round a corner in cover: Cross on PS5; A on Xbox.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "on-foot",
+      "action": "Move round a corner in cover",
+      "bindings": [
+        {
+          "platform": "ps5",
+          "input": "Cross"
+        },
+        {
+          "platform": "xbox",
+          "input": "A"
+        }
+      ]
+    },
+    "sources": [
+      "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/"
+    ]
+  },
+  {
+    "id": "control:police-siren",
+    "type": "control",
+    "name": "Siren and lights (police vehicle)",
+    "summary": "Siren and lights (police vehicle): Click L3 on PS5; Click Left Stick on Xbox.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "vehicle",
+      "action": "Siren and lights (police vehicle)",
+      "bindings": [
+        {
+          "platform": "ps5",
+          "input": "Click L3"
+        },
+        {
+          "platform": "xbox",
+          "input": "Click Left Stick"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/"
+    ]
+  },
+  {
+    "id": "control:manual-siren",
+    "type": "control",
+    "name": "Manual siren / horn tone (police vehicle)",
+    "summary": "Manual siren / horn tone (police vehicle): Left stick up / down on both.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "vehicle",
+      "action": "Manual siren / horn tone (police vehicle)",
+      "bindings": [
+        {
+          "platform": null,
+          "input": "Left stick up / down"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/"
+    ]
+  },
+  {
+    "id": "control:swap-hand-item",
+    "type": "control",
+    "name": "Swap the hand holding a drink or snack",
+    "summary": "Swap the hand holding a drink or snack: D-pad Left on both.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "on-foot",
+      "action": "Swap the hand holding a drink or snack",
+      "bindings": [
+        {
+          "platform": null,
+          "input": "D-pad Left"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/",
+      "https://beebom.com/gta-6-secret-controls/"
+    ]
+  },
+  {
+    "id": "control:boat-tight-turn",
+    "type": "control",
+    "name": "Tighter boat turn",
+    "summary": "Tighter boat turn: Hold Cross on PS5; Hold A on Xbox.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "boat",
+      "action": "Tighter boat turn",
+      "bindings": [
+        {
+          "platform": "ps5",
+          "input": "Hold Cross"
+        },
+        {
+          "platform": "xbox",
+          "input": "Hold A"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/"
+    ]
+  },
+  {
+    "id": "control:map-zoom",
+    "type": "control",
+    "name": "Zoom the map",
+    "summary": "Zoom the map: R2 / L2 on PS5; RT / LT on Xbox.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "menu",
+      "action": "Zoom the map",
+      "bindings": [
+        {
+          "platform": "ps5",
+          "input": "R2 / L2"
+        },
+        {
+          "platform": "xbox",
+          "input": "RT / LT"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/"
+    ]
+  },
+  {
+    "id": "control:phone-navigate",
+    "type": "control",
+    "name": "Move between phone apps / open one",
+    "summary": "Move between phone apps / open one: D-pad, then Cross on PS5; D-pad, then A on Xbox.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "phone",
+      "action": "Move between phone apps / open one",
+      "bindings": [
+        {
+          "platform": "ps5",
+          "input": "D-pad, then Cross"
+        },
+        {
+          "platform": "xbox",
+          "input": "D-pad, then A"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/"
+    ]
+  },
+  {
+    "id": "control:menu-tabs",
+    "type": "control",
+    "name": "Switch settings tabs",
+    "summary": "Switch settings tabs: L1 / R1 on PS5; LB / RB on Xbox.",
+    "spoiler": 0,
+    "chapter": null,
+    "aliases": [],
+    "attrs": {
+      "context": "menu",
+      "action": "Switch settings tabs",
+      "bindings": [
+        {
+          "platform": "ps5",
+          "input": "L1 / R1"
+        },
+        {
+          "platform": "xbox",
+          "input": "LB / RB"
+        }
+      ]
+    },
+    "sources": [
+      "https://outputlag.com/guides/gta-6-controls/"
     ]
   }
 ]

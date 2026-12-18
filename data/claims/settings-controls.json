@@ -809,7 +809,10 @@
       "setting:high-contrast-shaders",
       "setting:brightness-reduction",
       "setting:color-adjustments",
-      "setting:ui-text-size"
+      "setting:ui-text-size",
+      "setting:map-blip-size",
+      "setting:minimap-blip-size",
+      "setting:in-world-marker-size"
     ],
     "sources": [
       {
@@ -835,10 +838,23 @@
         "stance": "supports",
         "access": "read",
         "note": "Lists high-contrast shaders, brightness reduction, colourblind modes, text size and blip/minimap size; no filter names or size counts."
+      },
+      {
+        "url": "https://www.reddit.com/r/Blind/comments/1xzvaa6/to_the_former_gamers_gta_6_fomo/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: text and minimap icons enlarge; high contrast picks out vehicles at night, with adjustable strength."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f9cf5-bd94-83ec-8f90-375433b1dc16",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -1586,7 +1602,8 @@
       "should i invert flying"
     ],
     "entities": [
-      "setting:invert-aircraft-movement"
+      "setting:invert-aircraft-movement",
+      "control:aircraft-pitch"
     ],
     "sources": [
       {
@@ -6497,7 +6514,8 @@
     "entities": [
       "control:plane-yaw",
       "control:aircraft-throttle",
-      "control:undercarriage"
+      "control:undercarriage",
+      "control:aircraft-pitch"
     ],
     "sources": [
       {
@@ -6697,7 +6715,8 @@
     ],
     "entities": [
       "setting:visual-effect-intensities",
-      "setting:tinnitus-reduction"
+      "setting:tinnitus-reduction",
+      "setting:flashbang-effect"
     ],
     "sources": [
       {
@@ -6842,7 +6861,8 @@
     ],
     "entities": [
       "setting:subtitles",
-      "setting:closed-captions"
+      "setting:closed-captions",
+      "setting:subtitle-appearance"
     ],
     "sources": [
       {
@@ -6890,7 +6910,9 @@
     ],
     "entities": [
       "setting:invert-look",
-      "setting:invert-aircraft-movement"
+      "setting:invert-aircraft-movement",
+      "setting:invert-movement",
+      "setting:invert-3d-map-rotation"
     ],
     "sources": [
       {
@@ -9142,7 +9164,8 @@
       "radio remembers station"
     ],
     "entities": [
-      "control:radio-toggle"
+      "control:radio-toggle",
+      "setting:vehicle-radio"
     ],
     "sources": [
       {
@@ -9402,6 +9425,1728 @@
     "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.safe-zone-listed",
+    "text": "Safe Zone is listed under Display in PlayDay's full list of options; no guide read says what range it takes or what it is set to at first.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "display",
+      "settings"
+    ],
+    "asks": [
+      "safe zone setting",
+      "what is safe zone gta 6"
+    ],
+    "entities": [
+      "setting:safe-zone"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Listed under Display; no range or default given."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.language-choices",
+    "text": "Language offers 12 choices, English by default; PlayDay lists them, from German, French and both kinds of Spanish to Korean and both Chinese scripts.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "settings",
+      "accessibility"
+    ],
+    "asks": [
+      "change game language",
+      "what languages does gta 6 have",
+      "language setting options"
+    ],
+    "entities": [
+      "setting:language"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Lists the 12 languages."
+      },
+      {
+        "url": "https://allthings.how/gta-6-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "12 choices; English by default."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.blip-and-marker-size",
+    "text": "Map Blip Size, Minimap Blip Size and In-World Marker Size each go from Default to Large; All Things How says the marker one also enlarges the compass blips.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "curious"
+    ],
+    "tags": [
+      "hud",
+      "accessibility"
+    ],
+    "asks": [
+      "large map blips",
+      "make minimap icons larger",
+      "blip size setting"
+    ],
+    "entities": [
+      "setting:map-blip-size",
+      "setting:minimap-blip-size",
+      "setting:in-world-marker-size"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Three size options, Default or Large."
+      },
+      {
+        "url": "https://allthings.how/gta-6-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "All Default; marker size also covers compass blips."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.world-door-interaction-markers",
+    "text": "In-World Markers (On, Off or objectives only), Door Markers (On, Dynamic or Off) and Interaction Markers (On or Off) set which markers the game draws in the world.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "hud",
+      "navigation"
+    ],
+    "asks": [
+      "turn off door markers",
+      "hide in-world markers",
+      "interaction markers setting"
+    ],
+    "entities": [
+      "setting:in-world-markers",
+      "setting:door-markers",
+      "setting:interaction-markers"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Navigation block: the three options and their choices."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.reticle-messages",
+    "text": "Reticle Messages switches the short messages shown at the crosshair on or off.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "hud",
+      "aiming"
+    ],
+    "asks": [
+      "reticle messages setting",
+      "messages at crosshair"
+    ],
+    "entities": [
+      "setting:reticle-messages"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Reticle block: On or Off."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.combat-hud-threats-damage",
+    "text": "In the Combat block, Weapon Preview and Ammo show or hide those HUD items, Threat Indicators marks foes near or attacking you, and Damage Region Highlights shows where damage landed.",
+    "detail": "All Things How gives Threat Indicators and Damage Region Highlights as On by default.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "hud",
+      "combat"
+    ],
+    "asks": [
+      "hide ammo counter",
+      "threat indicators setting",
+      "damage direction indicator"
+    ],
+    "entities": [
+      "setting:combat-hud",
+      "setting:threat-indicators",
+      "setting:damage-region-highlights"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Combat HUD block: the four switches."
+      },
+      {
+        "url": "https://allthings.how/gta-6-accessibility-options/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Threat Indicators and Damage Region Highlights On by default."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.player-vehicle-status-switches",
+    "text": "Player & Vehicle Status has its own On/Off switch for Player Vitals, Wanted Stars, Heat Indicators, Money and Vehicle Name & Status, so each can leave the HUD separately.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious",
+      "optimiser"
+    ],
+    "tags": [
+      "hud"
+    ],
+    "asks": [
+      "hide wanted stars",
+      "hide money on hud",
+      "hide vehicle name"
+    ],
+    "entities": [
+      "setting:player-vehicle-status-hud"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Lists the five switches."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.prompts-block",
+    "text": "The Prompts block toggles In-World Prompts, Mini Game UI and Bottom Right Prompts, sets Vehicle Prompt to Off, Dynamic or On and Prompt Visibility from 1 to 10 (7 at first).",
+    "detail": "It also has a Prompt Pinning switch, which no guide read explains.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "hud"
+    ],
+    "asks": [
+      "hide button prompts",
+      "prompt visibility setting",
+      "prompt pinning"
+    ],
+    "entities": [
+      "setting:prompts"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Lists the six prompt options; Prompt Visibility 7 by default."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.activity-hud-switches",
+    "text": "The Activities block can hide the High Scoreboard, the Central Messages and the Activity Timers & Stats shown during side activities.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "hud"
+    ],
+    "asks": [
+      "hide activity timer",
+      "activity hud settings"
+    ],
+    "entities": [
+      "setting:activity-hud"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Activities block: three switches."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.camera-follow-speeds",
+    "text": "Follow Speed sliders (1 to 10) set how fast the camera swings back behind you: On Foot has horizontal and vertical ones, Aircraft both at 5 at first, Underwater one at 2.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "camera"
+    ],
+    "asks": [
+      "camera follow speed",
+      "camera recenter speed on foot",
+      "underwater camera speed"
+    ],
+    "entities": [
+      "setting:camera-follow-speed-on-foot",
+      "setting:aircraft-camera-follow-speed",
+      "setting:underwater-camera-follow-speed"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Follow speed sliders and the aircraft and underwater defaults."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.controller-speaker-cop-scanner",
+    "text": "The Audio tab has Controller Speaker (On at first) and Controller Cop Scanner (Off at first); no guide read says exactly which sounds each sends to the controller.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "audio",
+      "controller"
+    ],
+    "asks": [
+      "controller speaker setting",
+      "cop scanner through controller"
+    ],
+    "entities": [
+      "setting:controller-speaker",
+      "setting:controller-cop-scanner"
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/gta-6-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Both listed under Audio with their defaults."
+      }
+    ],
+    "first_seen": "2026-12-14",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.lock-on-time-tuning",
+    "text": "Lock-On Time sets how long the aim stays held on a target after it snaps to it; Beebom recommends 4, the value it gives as the default.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "aiming"
+    ],
+    "asks": [
+      "aim snap hold time",
+      "how long aim assist holds"
+    ],
+    "entities": [
+      "setting:lock-on-time"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "What the slider does; recommends 4."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Listed with the lock-on options."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.weapon-sway-default",
+    "text": "Weapon Sway sits under Camera > Comfort with the other motion options and is On at first.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "camera",
+      "aiming"
+    ],
+    "asks": [
+      "turn off weapon sway",
+      "weapon sway setting"
+    ],
+    "entities": [
+      "setting:weapon-sway"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Comfort block: On or Off."
+      },
+      {
+        "url": "https://allthings.how/gta-6-accessibility-options/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "On by default."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.idle-camera-switch",
+    "text": "Idle Camera, under Camera > Cinematic, switches the idle view on or off; no guide read gives its starting value.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "camera"
+    ],
+    "asks": [
+      "idle camera setting",
+      "turn off idle camera"
+    ],
+    "entities": [
+      "setting:idle-camera"
+    ],
+    "sources": [
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Cinematic block: On or Off."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.light-bar-police",
+    "text": "Light Bar Effect (PS5) flashes the DualSense light bar during police chases; Beebom suggests switching it Off to save controller battery.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": "ps5",
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controller"
+    ],
+    "asks": [
+      "light bar police flashing",
+      "dualsense light bar setting"
+    ],
+    "entities": [
+      "setting:light-bar-effect"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "What it does and the battery tip; On by default."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.cover-selection-movement-only",
+    "text": "Cover Selection starts at Camera & Movement; Beebom suggests Movement Only, so the way the camera faces stops pulling you onto the wrong wall.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "tip",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "optimiser"
+    ],
+    "tags": [
+      "combat"
+    ],
+    "asks": [
+      "cover selection setting",
+      "snapping to wrong cover"
+    ],
+    "entities": [
+      "setting:cover-selection"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Default and the advice."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "The two choices."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-14",
+    "impact": 2
+  },
+  {
+    "id": "settings-controls.holster-in-vehicle-auto",
+    "text": "Holster in Vehicle starts at Automatic, which puts your weapon away as you get in a vehicle; Manual leaves it out.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "combat",
+      "driving"
+    ],
+    "asks": [
+      "holster in vehicle setting",
+      "weapon put away in car"
+    ],
+    "entities": [
+      "setting:holster-in-vehicle"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Automatic by default; what it does."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Automatic or Manual."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.combat-movement-speed-default",
+    "text": "Combat Movement Speed sets your pace in a fight (Walk, Fast Walk or Jog); Beebom gives Fast Walk as the default, GTA BOOM says Walk and advises raising it.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "combat"
+    ],
+    "asks": [
+      "combat movement speed",
+      "move faster in combat"
+    ],
+    "entities": [
+      "setting:combat-movement-speed"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Fast Walk by default."
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-aiming-the-complete-guide-to-better-aim-on-ps5-and-xbox-19ba",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Walk by default; advises changing it."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "Walk, Fast Walk, Jog."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.stand-and-sprint-off",
+    "text": "Stand and Sprint is Off at first, so pressing sprint while crouched in stealth keeps you low instead of standing you up.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls"
+    ],
+    "asks": [
+      "stand and sprint setting",
+      "sprint stands me up from crouch"
+    ],
+    "entities": [
+      "setting:stand-and-sprint"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-best-controller-settings/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Off by default; what it does."
+      },
+      {
+        "url": "https://playday.one/2026/11/18/all-in-game-options-in-gta-6/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "On or Off; Off by default."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.move-look-steer",
+    "text": "The left stick moves you on foot and steers vehicles, and the right stick turns the camera, the same on PS5 and Xbox.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "controls"
+    ],
+    "asks": [
+      "how to move gta 6",
+      "camera controls",
+      "how to steer"
+    ],
+    "entities": [
+      "control:move",
+      "control:look-around",
+      "control:steer"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Left stick move and steer; right stick look."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Same."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Same, PS5."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.strafe-hold-l2",
+    "text": "Holding L2 (LT) while swimming lets you strafe, and Output Lag says it swims you backwards; Shacknews also lists the hold as a sidestep in melee.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls"
+    ],
+    "asks": [
+      "swim backwards",
+      "how to strafe"
+    ],
+    "entities": [
+      "control:strafe"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Swimming: strafe or swim backwards."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Strafe while swimming and in melee."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.camera-view-hold-dpad-down",
+    "text": "Holding D-pad Down changes the camera distance in a vehicle and opens camera options on foot, per Output Lag; Shacknews gives that hold on foot as Quick Navigation.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "camera"
+    ],
+    "asks": [
+      "camera distance d-pad down",
+      "camera options button"
+    ],
+    "entities": [
+      "control:camera-view"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Camera distance in vehicles, camera options on foot."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.throw-arc-r3",
+    "text": "Clicking R3 (right stick) while aiming a throwable shows or hides its throw arc; Shacknews labels the same click Zoom / Throw Path.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "aiming"
+    ],
+    "asks": [
+      "show grenade arc",
+      "throw arc button"
+    ],
+    "entities": [
+      "control:throw-arc-toggle",
+      "setting:projectile-arc"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "R3 toggles the arc."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "R3 labelled zoom or throw path."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.lock-on-switch-stick",
+    "text": "With Targeting set to Lock-On, flicking the right stick moves the lock to another target.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "aiming"
+    ],
+    "asks": [
+      "switch target while aiming",
+      "change locked target"
+    ],
+    "entities": [
+      "control:lock-on-switch"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Right stick switches target in lock-on."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.cover-corner-cross",
+    "text": "In cover at the end of a wall, Cross (A) moves you round the corner, per The Click; no other guide read lists it.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "combat"
+    ],
+    "asks": [
+      "move around corner in cover",
+      "cover corner button"
+    ],
+    "entities": [
+      "control:cover-corner"
+    ],
+    "sources": [
+      {
+        "url": "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Cover: Cross or A to move round a corner."
+      }
+    ],
+    "first_seen": "2026-12-05",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.police-siren-l3",
+    "text": "In a police vehicle, clicking L3 switches the siren and lights together, and the left stick gives a manual siren (up) or a horn tone (down), per Output Lag.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "driving"
+    ],
+    "asks": [
+      "turn on police siren",
+      "police car lights button"
+    ],
+    "entities": [
+      "control:police-siren",
+      "control:manual-siren"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Police vehicle: L3 siren and lights; stick up and down."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.swap-hand-dpad-left",
+    "text": "D-pad Left moves the drink you are holding to your other hand; Output Lag says snacks work the same way.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "hidden-control"
+    ],
+    "asks": [
+      "switch hand drink",
+      "swap hand snack"
+    ],
+    "entities": [
+      "control:swap-hand-item"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "D-pad Left swaps the drinking hand."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Drink or snack, D-pad Left."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.boat-tight-turn",
+    "text": "Output Lag says holding Cross (A) while steering a boat should tighten the turn, a binding it marks as not yet checked.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "driving"
+    ],
+    "asks": [
+      "boat sharper turn",
+      "tighter turn boat"
+    ],
+    "entities": [
+      "control:boat-tight-turn"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Boat: hold Cross or A, hedged."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.map-zoom-triggers",
+    "text": "On the map, R2 (RT) zooms in and L2 (LT) zooms out, according to Output Lag, which hedges the PS5 binding.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "navigation"
+    ],
+    "asks": [
+      "zoom map",
+      "map zoom button"
+    ],
+    "entities": [
+      "control:map-zoom"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Map zoom on the triggers, hedged on PS5."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.phone-navigate-dpad",
+    "text": "With the phone out, the D-pad moves between apps and Cross (A) opens the one highlighted.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "phone"
+    ],
+    "asks": [
+      "navigate phone apps",
+      "open app on phone"
+    ],
+    "entities": [
+      "control:phone-navigate"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Phone: D-pad to move, Cross or A to open."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.menu-tabs-bumpers",
+    "text": "In the settings menu, L1 and R1 (LB and RB) step between the tabs.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "menus"
+    ],
+    "asks": [
+      "switch settings tab",
+      "change menu tab"
+    ],
+    "entities": [
+      "control:menu-tabs"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Settings tabs on the bumpers."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.jump-climb-cross",
+    "text": "Cross (A) jumps on foot and climbs what you are against, on Output Lag, The Click and Shacknews alike; none of them describes a separate vault.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "controls"
+    ],
+    "asks": [
+      "how to climb",
+      "how to vault"
+    ],
+    "entities": [
+      "control:jump-climb"
+    ],
+    "sources": [
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Jump or climb."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Jump or climb."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Jump or climb, PS5."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.look-behind-r3",
+    "text": "Holding R3 (right stick) looks behind you on foot and at the wheel; Output Lag is unsure of the binding while driving.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "driving"
+    ],
+    "asks": [
+      "look behind button",
+      "rear view button"
+    ],
+    "entities": [
+      "control:look-behind"
+    ],
+    "sources": [
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Hold R3 to look behind."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "R3 looks behind in vehicles."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "R3; driving binding hedged."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.slide-over-hood-sprint",
+    "text": "Pressing Cross (A) while sprinting at a car slides you over its bonnet instead of running round it.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "hidden-control"
+    ],
+    "asks": [
+      "slide across car bonnet",
+      "vault over car"
+    ],
+    "entities": [
+      "control:slide-over-hood"
+    ],
+    "sources": [
+      {
+        "url": "https://beebom.com/gta-6-secret-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Sprint, then Cross or A at a car."
+      }
+    ],
+    "first_seen": "2026-11-25",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.scope-zoom-dpad",
+    "text": "With a scoped weapon raised, D-pad Up and Down change the magnification; Shacknews says to hold them, The Click to press.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "aiming"
+    ],
+    "asks": [
+      "scope magnification",
+      "sniper zoom button"
+    ],
+    "entities": [
+      "control:scope-zoom"
+    ],
+    "sources": [
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Hold D-pad Up or Down."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Press D-pad Up or Down."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.horn-nitrous-l3",
+    "text": "Clicking L3 (left stick) sounds the horn, or fires nitrous in a vehicle fitted with it; in a police vehicle the same click works the siren.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls",
+      "driving"
+    ],
+    "asks": [
+      "how to use nitrous",
+      "horn button"
+    ],
+    "entities": [
+      "control:horn-nitrous"
+    ],
+    "sources": [
+      {
+        "url": "https://www.theclick.gg/gta-6-ps5-and-xbox-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Horn or nitrous."
+      },
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Horn or boost."
+      },
+      {
+        "url": "https://outputlag.com/guides/gta-6-controls/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Siren and lights in police vehicles."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.bicycle-sprint-cross",
+    "text": "On a bicycle, Cross pedals harder than the ordinary pedalling on R2.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls"
+    ],
+    "asks": [
+      "pedal faster bike",
+      "bicycle sprint button"
+    ],
+    "entities": [
+      "control:bicycle-sprint"
+    ],
+    "sources": [
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Bicycle: Cross sprint, R2 pedal."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.bunnyhop-circle",
+    "text": "On a bicycle, Circle makes it hop.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls"
+    ],
+    "asks": [
+      "bunny hop bike",
+      "jump on bicycle"
+    ],
+    "entities": [
+      "control:bunnyhop"
+    ],
+    "sources": [
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Bicycle: Circle hops."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "impact": 1
+  },
+  {
+    "id": "settings-controls.parachute-detach-triangle",
+    "text": "While under a parachute, Triangle cuts it away.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "curious"
+    ],
+    "tags": [
+      "controls"
+    ],
+    "asks": [
+      "cut parachute",
+      "detach parachute button"
+    ],
+    "entities": [
+      "control:parachute-detach"
+    ],
+    "sources": [
+      {
+        "url": "https://www.shacknews.com/article/151396/gta6-ps5-controls",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Parachute: Triangle detaches."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
     "impact": 1
   }
 ]

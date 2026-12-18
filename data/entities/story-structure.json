@@ -178,7 +178,11 @@
       "giver": "character:ch1-key-lento-gun-shop-owner",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "The long gun you pick at the Key Lento store; pay is left in the mailbox at Jason's house",
+        "claim": "story-structure.gear-up-reward"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -260,7 +264,11 @@
       "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Pages differ: a box of cigars, one Macizo Cigar, or money",
+        "claim": "story-structure.ch1-pipework-tenant"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -522,7 +530,12 @@
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "None",
+        "claim": "story-structure.deposit-cash-into-buckme-unlocks"
+      },
+      "mission_start": "The BuckMe app"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -546,7 +559,12 @@
       "missable": false,
       "unlocks": [
         "system:family-savings"
-      ]
+      ],
+      "mission_reward": {
+        "value": "BuckMe perks that grow with each savings goal; $200,000 interest at the top goal",
+        "claim": "story-structure.save-for-the-future-reward"
+      },
+      "mission_start": "The BuckMe app"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -627,7 +645,8 @@
       "missable": false,
       "unlocks": [
         "mission:swamped"
-      ]
+      ],
+      "mission_start": "On its own; it cannot be skipped"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -845,7 +864,11 @@
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "None",
+        "claim": "story-structure.ambulance-chaser-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -871,7 +894,11 @@
       "giver": "character:jason-duval",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A better relationship with Jason",
+        "claim": "story-structure.play-nurse-reward"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/"
@@ -1012,7 +1039,11 @@
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "None",
+        "claim": "story-structure.new-look-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1034,7 +1065,11 @@
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "None",
+        "claim": "story-structure.new-look-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1113,7 +1148,8 @@
       "giver": "character:linda",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1251,7 +1287,11 @@
       "giver": "character:vicki",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$10,000 from Vicki through BuckMe the next in-game day",
+        "claim": "story-structure.afternoon-delight-reward"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1280,7 +1320,9 @@
       "unlocks": [
         "region:vice-city",
         "mission:welcome-to-vice-city"
-      ]
+      ],
+      "mission_reward": "No cash or vehicle (VGC)",
+      "mission_start": "The motel bathroom door"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1399,7 +1441,12 @@
         "mission:here-kitty-kitty",
         "mission:boobie-time",
         "activity:halifax-follow-ups"
-      ]
+      ],
+      "mission_reward": {
+        "value": "A Crowex Octane watch, about $2,500 in cash and jewellery, and a '32 Hustler to keep or sell",
+        "claim": "story-structure.dubious-provenance-reward"
+      },
+      "mission_start": "A bag in the Bayside apartment closet"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1480,7 +1527,11 @@
       "giver": "character:tyrone",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Tyrone as a fence; he pays best for narcotics",
+        "claim": "law-crime.fence-tyrone-narcotics"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1560,7 +1611,11 @@
       "giver": "character:lorena",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "None; it costs you $5,000",
+        "claim": "story-structure.send-more-money-to-lorena-start"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1584,7 +1639,11 @@
       "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "None",
+        "claim": "story-structure.top-billing-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1670,7 +1729,11 @@
       "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$3,000",
+        "claim": "story-structure.first-impressions-reward"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1694,7 +1757,12 @@
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "None",
+        "claim": "story-structure.caught-slipping-unlocks"
+      },
+      "mission_start": "On its own, at the Bayside apartment door"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1949,7 +2017,13 @@
       "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "weapon:montys-1992-pistol"
+      ],
+      "mission_reward": {
+        "value": "Monty's 1922 pistol, if you take it from the photo room",
+        "claim": "story-structure.ch3-monty-pistol"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -1975,7 +2049,13 @@
       "giver": "character:nicole-park",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "weapon:gils-kalinga-50"
+      ],
+      "mission_reward": {
+        "value": "$1,500 and Gil's Kalinga .50 from the practice safe",
+        "claim": "story-structure.ch3-gil-kalinga"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2029,7 +2109,11 @@
       "giver": "character:mia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$2,000 from Mia, many in-game days later",
+        "claim": "story-structure.south-leonida-real-estate-reward"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2084,7 +2168,11 @@
       "giver": "character:boobie-ike",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$3,500, only if you take the red bag from the first room",
+        "claim": "story-structure.ch3-boobies-bricks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2110,7 +2198,11 @@
       "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A large cash payout; the amount is disputed",
+        "claim": "story-structure.the-cartel-heist-payout-a"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2162,7 +2254,11 @@
       "missable": false,
       "unlocks": [
         "trophy:vice-city-baby"
-      ]
+      ],
+      "mission_reward": {
+        "value": "A BuckMe Black account with a $2,000,000 limit",
+        "claim": "story-structure.ch4-m02-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2387,7 +2483,8 @@
       "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2411,7 +2508,8 @@
       "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2437,7 +2535,11 @@
       "giver": "character:nate",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Guides differ: permanent health, stamina and Focus for Lucia, or none",
+        "claim": "story-structure.cash-injections-reward"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2461,7 +2563,11 @@
       "giver": "character:francisco",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$1,000",
+        "claim": "story-structure.ch4-m13-reward"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2485,7 +2591,8 @@
       "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2511,7 +2618,8 @@
       "giver": "character:andres",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2535,7 +2643,11 @@
       "giver": "character:dre-quan-priest",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$10,000",
+        "claim": "story-structure.ch4-m16-reward"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2561,7 +2673,11 @@
       "giver": "character:kordell",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$40,000",
+        "claim": "story-structure.ch4-m17-reward"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2582,12 +2698,13 @@
       "kind": "main",
       "order": 91,
       "protagonist": "both",
-      "giver": null,
+      "giver": "character:andres",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": [
         "trophy:family-matters"
-      ]
+      ],
+      "mission_reward": "$30,000 (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2642,7 +2759,8 @@
       "giver": "character:karim",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2666,7 +2784,8 @@
       "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2692,7 +2811,8 @@
       "giver": "character:kordell",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2719,7 +2839,8 @@
       "giver": "character:raul-bautista",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2777,7 +2898,8 @@
       "missable": false,
       "unlocks": [
         "mission:sunset"
-      ]
+      ],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2801,7 +2923,8 @@
       "giver": null,
       "point_of_no_return": true,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2822,7 +2945,7 @@
       "kind": "main",
       "order": 100,
       "protagonist": "both",
-      "giver": null,
+      "giver": "character:mattia",
       "point_of_no_return": false,
       "missable": false,
       "unlocks": [
@@ -2850,7 +2973,8 @@
       "giver": "character:giorgio-gallo",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2901,7 +3025,8 @@
       "giver": "character:vinny",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2926,7 +3051,8 @@
       "giver": "character:mattia",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -2999,7 +3125,8 @@
       "giver": "character:abe-gonzalez",
       "point_of_no_return": true,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3049,7 +3176,12 @@
       "missable": false,
       "unlocks": [
         "trophy:you-gotta-know-when-to-get-off"
-      ]
+      ],
+      "mission_reward": {
+        "value": "No cash; the 100% Checklist and cheats open",
+        "claim": "economy.finale-pays-no-cash"
+      },
+      "mission_start": "On its own, after the mission before it"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3077,7 +3209,11 @@
         "stakes": "reward",
         "note": "Gives a permanent Focus boost. Shirley's favours do not come back after the story and do not count for Strangers & Freaks."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A permanent Focus boost",
+        "claim": "progression.shirleys-rum-focus"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3106,7 +3242,8 @@
         "stakes": "story",
         "note": "Sources say Chapter 1 only; Tourist Trap is where free roam in Chapter 1 ends. Does not count for Strangers & Freaks."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3129,8 +3266,19 @@
       "protagonist": "jason",
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": {
+        "cutoff": "mission:coming-home",
+        "recovery": "unknown",
+        "claim": "story-structure.ch1-errands-before-pickup",
+        "stakes": "none",
+        "replaceable_by": "The relationship can be raised later through shared activities, gifts, texts and calls.",
+        "note": "Offered only until Lucia is collected; no page says whether it returns."
+      },
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A better relationship with Lucia; all five errands start it at three of four",
+        "claim": "story-structure.pick-up-groceries-errands-relationship"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3151,8 +3299,19 @@
       "protagonist": "jason",
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": {
+        "cutoff": "mission:coming-home",
+        "recovery": "unknown",
+        "claim": "story-structure.ch1-errands-before-pickup",
+        "stakes": "none",
+        "replaceable_by": "The relationship can be raised later through shared activities, gifts, texts and calls.",
+        "note": "Offered only until Lucia is collected; no page says whether it returns."
+      },
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A better relationship with Lucia; all five errands start it at three of four",
+        "claim": "story-structure.pick-up-groceries-errands-relationship"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3183,7 +3342,11 @@
         "replaceable_by": "The relationship can be raised at any time through shared activities, gifts, texts and calls.",
         "note": "Beebom calls it a Chapter 1 missable. What it gives is an early relationship boost, and the relationship has many other sources. It is also one of the errands offered before Coming Home."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A better relationship with Lucia; all five errands start it at three of four",
+        "claim": "story-structure.pick-up-groceries-errands-relationship"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3205,8 +3368,19 @@
       "protagonist": "jason",
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": {
+        "cutoff": "mission:coming-home",
+        "recovery": "unknown",
+        "claim": "story-structure.ch1-errands-before-pickup",
+        "stakes": "none",
+        "replaceable_by": "The relationship can be raised later through shared activities, gifts, texts and calls.",
+        "note": "Offered only until Lucia is collected; no page says whether it returns."
+      },
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A new haircut for Jason and a better relationship with Lucia",
+        "claim": "story-structure.pick-up-groceries-errands-relationship"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3235,7 +3409,11 @@
         "replaceable_by": "The 100% line asks for 100 optional tasks out of many more, so this one is not needed.",
         "note": "PowerPyx says this errand expires once Lucia is out; the errands are offered before Coming Home."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A better relationship with Lucia; all five errands start it at three of four",
+        "claim": "story-structure.pick-up-groceries-errands-relationship"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3256,8 +3434,9 @@
       "protagonist": "jason",
       "giver": "character:cal-hampton",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": "A Focus boost and the Baited My Tackle trophy (PowerPyx)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3308,7 +3487,7 @@
       "kind": "side",
       "order": null,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:donnie",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:tourist-trap",
@@ -3317,7 +3496,11 @@
         "stakes": "reward",
         "note": "Listed in Beebom's Chapter 1 missables guide; no source says when or whether it expires. The reward is fence money, which itself does not survive Chapter 1 unless banked in Family Savings."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "No pay; sell the packages to a fence",
+        "claim": "story-structure.find-the-lost-drugs-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3346,7 +3529,11 @@
         "stakes": "unknown",
         "note": "A relayed community report gives an in-game 16:00 deadline after Day Release; the tier 2 sources do not flag it as missable. Tourist Trap is only the outer bound."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A better relationship with Lucia; nothing unlocked",
+        "claim": "story-structure.clock-out-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3365,7 +3552,7 @@
       "kind": "side",
       "order": null,
       "protagonist": null,
-      "giver": null,
+      "giver": "character:cal-hampton",
       "point_of_no_return": false,
       "missable": {
         "cutoff": "mission:swamped",
@@ -3374,7 +3561,11 @@
         "stakes": "reward",
         "note": "Tier 2 sources say Chapter 1 only; the earlier deadline (before Swamped) comes from a single relayed community report. Rewards exclusive Rusty Anchor merchandise."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Rusty Anchor T-shirt and cap to buy at the bar",
+        "claim": "world-activities.mission-clothing-rewards"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3396,7 +3587,11 @@
       "giver": "character:brian-heder",
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$1,200 when you drop the bag at Brian's lockup",
+        "claim": "story-structure.donnies-lost-drugs-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3417,8 +3612,18 @@
       "protagonist": "lucia",
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": {
+        "cutoff": "mission:checking-out",
+        "recovery": "never",
+        "claim": "story-structure.ch2-errand-gun-cutoff",
+        "stakes": "none",
+        "note": "games.gg alone; gta.wiki's optional table may say the same, but its columns were unclear."
+      },
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A gun for Lucia",
+        "claim": "story-structure.pick-up-a-gun-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3439,10 +3644,11 @@
       "protagonist": null,
       "giver": "character:mud-club-biker-leader",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:twist-wrist-smash-grab"
-      ]
+      ],
+      "mission_reward": "not listed"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3463,13 +3669,17 @@
     "attrs": {
       "kind": "stranger",
       "order": null,
-      "protagonist": null,
+      "protagonist": "jason",
       "giver": "character:mud-club-biker-leader",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-ocean-beach-mall-job"
-      ]
+      ],
+      "mission_reward": {
+        "value": "$2,000 as Jason's cut",
+        "claim": "law-crime.armoured-van-story-job"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3495,7 +3705,11 @@
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Cash and jewellery from what you steal and fence; the back-office safe adds more",
+        "claim": "law-crime.avery-pawn-job"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3519,8 +3733,12 @@
       "protagonist": "both",
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Cash from what you steal and fence; three key valuables count toward Let's Go Bowling",
+        "claim": "completion.kingpin-bowling-valuables"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3542,7 +3760,11 @@
       "giver": "character:lucia-caminos",
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Lucia's car back; later impounds are recovered through Scooter Bros for a fee",
+        "claim": "story-structure.impounded-vehicle-unlocks"
+      }
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3564,7 +3786,12 @@
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Your personal car",
+        "claim": "story-structure.get-your-wheels-unlocks"
+      },
+      "mission_start": "A map task with a story icon"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3625,7 +3852,8 @@
         "stakes": "story",
         "note": "Time-limited, Lucia only; expires permanently if ignored. GTABase places it in Chapter 3, three other guides in Chapter 4 after Lawyer Up, and they may be two missions. Shayna's strand does not count for Strangers & Freaks. Sunset is only the outer bound."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "From about $1,200 to $6,500 in cash and goods"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3678,7 +3906,7 @@
     "attrs": {
       "kind": "stranger",
       "order": null,
-      "protagonist": null,
+      "protagonist": "both",
       "giver": "character:eddie-acosta",
       "point_of_no_return": false,
       "missable": {
@@ -3688,7 +3916,8 @@
         "stakes": "unknown",
         "note": "Only GTABase's mission index tags it missable; no deadline is given. Eddie Acosta's strand does not count for Strangers & Freaks."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "not listed"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3711,8 +3940,13 @@
       "protagonist": "both",
       "giver": null,
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A better relationship",
+        "claim": "story-structure.its-a-date-reward"
+      },
+      "mission_start": "Appears on the map by itself"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3732,7 +3966,7 @@
     "attrs": {
       "kind": "side",
       "order": null,
-      "protagonist": null,
+      "protagonist": "lucia",
       "giver": "character:andrea",
       "point_of_no_return": false,
       "missable": {
@@ -3742,7 +3976,8 @@
         "stakes": "reward",
         "note": "Pays either $20,000 or a free vehicle depending on a choice. Beebom lists it as permanently unavailable after its window."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "$20,000 or a free car (Beebom)"
     },
     "sources": [
       "https://www.gtabase.com/missions/gta-6/",
@@ -3768,7 +4003,7 @@
       "protagonist": "both",
       "giver": "character:yasmani",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "activity:large-bank-vaults"
       ]
@@ -4361,7 +4596,8 @@
         "claim": "story-structure.ch3-salton-race-expiry-blocks-next-part",
         "note": "Opens only by winning Race Against Yago before its timer runs out; miss the race and this mission goes with it. The note behind this is disputed."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "Yago's car, to keep in a garage or sell"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-full-walkthrough/"
@@ -4383,8 +4619,14 @@
       "protagonist": "jason",
       "giver": "character:bret-vogel",
       "point_of_no_return": null,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [
+        "weapon:killtelligence-sm-69"
+      ],
+      "mission_reward": {
+        "value": "The Killtelligence SM-69 rifle; hunting starts to pay",
+        "claim": "world-activities.hunting-unlock-veteran-hunted"
+      }
     },
     "sources": [
       "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/killtelligence-sm-69/",
@@ -4426,7 +4668,11 @@
       "giver": null,
       "point_of_no_return": null,
       "missable": null,
-      "unlocks": []
+      "unlocks": [
+        "weapon:cpd-moreland-850"
+      ],
+      "mission_reward": "The CPD Moreland 850 shotgun (VGC); another page calls it an optional pickup",
+      "mission_start": "Being arrested in Capri's central plaza"
     },
     "sources": [
       "https://www.reddit.com/r/GTAGameIntel/comments/1yc38fc/gta_6_has_unique_weapons_you_can_permanently_miss/"
@@ -4448,10 +4694,11 @@
       "protagonist": "both",
       "giver": "character:ch2-gellhorn-poster-contact",
       "point_of_no_return": null,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch2-gellhorn-warehouse-return"
-      ]
+      ],
+      "mission_reward": "No major reward (KeenGamer); counts toward Strangers & Freaks"
     },
     "sources": [
       "https://shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
@@ -4473,13 +4720,17 @@
       "kind": "stranger",
       "order": null,
       "protagonist": "jason",
-      "giver": null,
+      "giver": "character:yago",
       "point_of_no_return": null,
       "missable": false,
       "unlocks": [
         "activity:unique-races",
         "mission:ch3-little-cuba-race-mentoring"
-      ]
+      ],
+      "mission_reward": {
+        "value": "$3,000 for first place",
+        "claim": "story-structure.join-a-street-race-tip"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
@@ -4499,11 +4750,15 @@
     "attrs": {
       "kind": "side",
       "order": null,
-      "protagonist": null,
+      "protagonist": "jason",
       "giver": "character:kenton-rees",
       "point_of_no_return": null,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Kenton's next two dive sites",
+        "claim": "completion.kenton-staged-unlock"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/"
@@ -5103,10 +5358,14 @@
       "protagonist": "both",
       "giver": "character:ch1-cryptid-hunter",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch1-pelican-valley-tree-search"
-      ]
+      ],
+      "mission_reward": {
+        "value": "$1,000",
+        "claim": "story-structure.ch1-cryptid-first-pay"
+      }
     },
     "sources": [
       "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
@@ -5124,13 +5383,17 @@
     "attrs": {
       "kind": "stranger",
       "order": null,
-      "protagonist": null,
+      "protagonist": "jason",
       "giver": "character:ch1-cryptid-hunter",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch2-cottonmouth-lake-night-search"
-      ]
+      ],
+      "mission_reward": {
+        "value": "None",
+        "claim": "story-structure.ch1-effigy-search"
+      }
     },
     "sources": [
       "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
@@ -5154,8 +5417,11 @@
       "protagonist": null,
       "giver": "character:ch1-cryptid-hunter",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [
+        "weapon:mister-mangrove-laird-350"
+      ],
+      "mission_reward": "Up to $10,000, and the Mister Mangrove Laird 350 rifle"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
@@ -5178,8 +5444,12 @@
       "protagonist": "both",
       "giver": "character:lake-leonida-bunker-prepper",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$10,000; one page says $5,000",
+        "claim": "story-structure.lake-leonida-pay-10000"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/",
@@ -5205,7 +5475,11 @@
       "giver": "character:grayson-roadside-medium",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "None; about $30 in the tip jar",
+        "claim": "story-structure.grayson-reading-no-reward"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/?p=380594",
@@ -5229,7 +5503,11 @@
       "missable": false,
       "unlocks": [
         "mission:hazardous-materials"
-      ]
+      ],
+      "mission_reward": {
+        "value": "$400",
+        "claim": "story-structure.ch2-farm-first-job"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-check-out-mckittrick-farm-walkthrough/",
@@ -5253,8 +5531,9 @@
       "protagonist": "both",
       "giver": "character:kyle-mckittrick",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": "Up to $5,000"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/",
@@ -5278,8 +5557,9 @@
       "protagonist": "both",
       "giver": "character:ch2-gellhorn-poster-contact",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": "No cash (PowerPyx)"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-missing-person-return-to-the-trophy-room-walkthrough/",
@@ -5301,7 +5581,8 @@
       "giver": "character:kenton-rees",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "Kenton marks the next three dive sites (PowerPyx)"
     },
     "sources": [
       "https://www.powerpyx.com/?p=380983"
@@ -5327,7 +5608,11 @@
       "giver": null,
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [
+        "weapon:island-poacher-ff-50"
+      ],
+      "mission_reward": "Pages differ: about $15,000 or $30,000; also the Island Poacher FF-50 rifle",
+      "mission_start": "No marker; it happens on Hyde Island"
     },
     "sources": [
       "https://www.gtabase.com/gta-6/strangers/manhunt-hyde-island",
@@ -5415,7 +5700,11 @@
       "missable": false,
       "unlocks": [
         "mission:race-against-yago"
-      ]
+      ],
+      "mission_reward": {
+        "value": "Yago pays for a street-racing build and nitrous",
+        "claim": "story-structure.ch3-little-cuba-mentor-race-pay"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-bumper-to-bumper-mentor-yago-walkthrough/",
@@ -5455,10 +5744,14 @@
       "protagonist": "both",
       "giver": "character:mud-club-biker-leader",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-ambrosia-impound-theft"
-      ]
+      ],
+      "mission_reward": {
+        "value": "$12,000",
+        "claim": "story-structure.ch3-ocean-beach-mall-job-pay"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-mall-rats-walkthrough/",
@@ -5482,7 +5775,7 @@
       "protagonist": "both",
       "giver": "character:mud-club-biker-leader",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-mud-club-last-job"
       ]
@@ -5507,8 +5800,12 @@
       "protagonist": "both",
       "giver": "character:mud-club-biker-leader",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$10,000 and a bronze trophy",
+        "claim": "story-structure.ch3-mud-club-last-job-pay"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-hometown-heroes-walkthrough/",
@@ -5550,7 +5847,7 @@
       "protagonist": "lucia",
       "giver": "character:andy",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-belville-joining-fee"
       ]
@@ -5575,7 +5872,7 @@
       "protagonist": "lucia",
       "giver": "character:andy",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-belville-initiation"
       ]
@@ -5603,7 +5900,7 @@
       "protagonist": "lucia",
       "giver": "character:andy",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-north-vice-city-van-recovery"
       ]
@@ -5630,7 +5927,7 @@
       "protagonist": "lucia",
       "giver": "character:belville-vape-company-head",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-belville-warehouse-meeting"
       ]
@@ -5657,8 +5954,9 @@
       "protagonist": "lucia",
       "giver": "character:belville-vape-company-head",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": "$10,000 (PowerPyx, KeenGamer)"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-puff-puff-pass-meet-at-the-warehouse-walkthrough/",
@@ -5704,7 +6002,8 @@
       "missable": false,
       "unlocks": [
         "mission:watson-bay-fracking-site"
-      ]
+      ],
+      "mission_reward": "None (PowerPyx)"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-bring-out-the-chimp-help-save-the-chimps-walkthrough/",
@@ -5732,7 +6031,11 @@
       "missable": false,
       "unlocks": [
         "mission:watson-bay-fracking-site"
-      ]
+      ],
+      "mission_reward": {
+        "value": "No cash",
+        "claim": "story-structure.oceanarium-job-no-cash"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-sisters-of-the-sea-help-free-the-orca-walkthrough/",
@@ -5759,7 +6062,11 @@
       "missable": false,
       "unlocks": [
         "mission:emerald-springs-zoo-egg"
-      ]
+      ],
+      "mission_reward": {
+        "value": "None",
+        "claim": "story-structure.watson-bay-fracking-start"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-twin-flames-shut-down-the-fracking-site-walkthrough/",
@@ -5785,7 +6092,11 @@
       "giver": "character:yvonne",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$5,000, sent later",
+        "claim": "story-structure.emerald-springs-zoo-job"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-dodo-rise-meet-with-the-dodos-contact-walkthrough/",
@@ -5813,7 +6124,8 @@
         "claim": "story-structure.ch4-yasmani-skippable-tips",
         "note": "Yasmani may skip this tip once That's Where the Money Is is done; PowerPyx says skipping it costs nothing for completion."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "$15,000 when you sell the Gold Blammer to Yasmani (PowerPyx)"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-yasmani-steal-the-gold-blammer-walkthrough/",
@@ -5836,8 +6148,9 @@
       "protagonist": "jason",
       "giver": "character:tyrone",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": "$10,000 and the Spin On This! trophy (PowerPyx, Beebom)"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-spin-on-this-shut-down-the-labs-walkthrough/",
@@ -5886,7 +6199,8 @@
       "giver": "character:randy",
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": "$8,500 plus a condition bonus (PowerPyx)"
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-steal-the-coquette-d10-walkthrough/",
@@ -5962,7 +6276,11 @@
       "giver": "character:randy",
       "point_of_no_return": false,
       "missable": null,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A Pegassi Tempesta, registered to you, and a one-space garage at Domestic Timbers",
+        "claim": "story-structure.ch4-reward-car-separate-pickup"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/",
@@ -5985,7 +6303,7 @@
       "protagonist": "jason",
       "giver": "character:pete-wozniak",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch4-mariana-field-delivery-run",
         "mission:ch4-kelly-county-water-pickup-run"
@@ -6013,7 +6331,7 @@
       "protagonist": "jason",
       "giver": "character:pete-wozniak",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch4-leonard-county-final-run"
       ]
@@ -6041,7 +6359,7 @@
       "protagonist": "jason",
       "giver": "character:pete-wozniak",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch4-leonard-county-final-run"
       ]
@@ -6068,8 +6386,12 @@
       "protagonist": "jason",
       "giver": "character:pete-wozniak",
       "point_of_no_return": false,
-      "missable": null,
-      "unlocks": []
+      "missable": false,
+      "unlocks": [],
+      "mission_reward": {
+        "value": "$20,000 if every package arrives in time",
+        "claim": "economy.pilot-pete-deliveries"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/",
@@ -6111,7 +6433,7 @@
       "protagonist": "both",
       "giver": "character:ocean-beach-stuntman",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-la-perle-garage-bike-tests"
       ]
@@ -6138,7 +6460,7 @@
       "protagonist": "both",
       "giver": "character:ocean-beach-stuntman",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-condo-helipad-skydive"
       ]
@@ -6165,7 +6487,7 @@
       "protagonist": "both",
       "giver": "character:ocean-beach-stuntman",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-sponsored-stunt-events"
       ]
@@ -6192,7 +6514,7 @@
       "protagonist": "both",
       "giver": "character:ocean-beach-stuntman",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-sundown-airfield-flight"
       ]
@@ -6217,7 +6539,7 @@
       "protagonist": "both",
       "giver": "character:ocean-beach-stuntman",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:ch3-tequesta-launch-party"
       ]
@@ -6245,7 +6567,11 @@
       "giver": "character:ocean-beach-stuntman",
       "point_of_no_return": false,
       "missable": false,
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "Up to about $25,000 from selling DacityCoin, if you sell in time",
+        "claim": "story-structure.ch3-dacitycoin-sell-at-ramp"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-the-audacity-attend-the-launch-party-walkthrough/",
@@ -6352,7 +6678,11 @@
         "claim": "story-structure.crosstown-night-police-standoff-lost-in-encounter",
         "note": "Lost inside the encounter, not at a chapter end: guides say the police end it if you wait or leave, and none says he comes back."
       },
-      "unlocks": []
+      "unlocks": [],
+      "mission_reward": {
+        "value": "A choice of the Furry DW-9 or cash; sources give $12,500 or $15,000",
+        "claim": "story-structure.crosstown-standoff-cash-12500"
+      }
     },
     "sources": [
       "https://beebom.com/gta-6-furry-mission-location-furry-dw-9-reward/",

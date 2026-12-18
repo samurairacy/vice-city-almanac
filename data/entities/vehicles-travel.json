@@ -1836,10 +1836,14 @@
       "protagonist": "both",
       "giver": "character:moses",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "mission:collect-moses-gift"
-      ]
+      ],
+      "mission_reward": {
+        "value": "Pay per car, $1,400 to $6,310, plus a condition bonus",
+        "claim": "vehicles-travel.mechanic-requests-pay"
+      }
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/",
@@ -1860,7 +1864,7 @@
       "protagonist": "both",
       "giver": "character:moses",
       "point_of_no_return": false,
-      "missable": null,
+      "missable": false,
       "unlocks": [
         "vehicle:moses-sultan"
       ]
@@ -1894,7 +1898,11 @@
       },
       "unlocks": [
         "system:vehicle-trackers"
-      ]
+      ],
+      "mission_reward": {
+        "value": "$12,110 plus a condition bonus",
+        "claim": "story-structure.ch4-leaf-links-mansion-car-start"
+      }
     },
     "sources": [
       "https://www.vice.com/en/article/gta-6-advanced-tracker-removal/"
