@@ -2737,6 +2737,7 @@
     // The group's own entry ("Cheats" for "full cheat list") comes before
     // its members, and so does the best match when the reader asks for the
     // best or cheapest of a group.
+    var leadNote = null;
     if (group) {
       var lead = null;
       for (var gi = 0; gi < Math.min(hits.length, 3) && !lead; gi++) {
@@ -2745,6 +2746,21 @@
         var ge = entByKey.get(gh.key);
         var gn = ge ? words(ge.name).map(function (x) { return x.s; }) : [];
         if (gn.length && gn.every(function (x) { return group.stems.indexOf(x) >= 0; })) lead = gh;
+      }
+      // ...and so does the list's own note: one that is asked for as the list ("all muscle cars", "van
+      // list"), which gives the count and where the game keeps it. The list follows it.
+      var gx = groupExtra();
+      // Read in the first twenty, before the re-ranker: the note says what it answers.
+      // Not when the question ranks the members ("cheapest tattoo", "best smg"): the note that ranks them answers it.
+      for (var gj = 0; gj < Math.min(hits.length, RANK_DEPTH) && !lead && !group.ranked && !group.buying; gj++) {
+        var gc = hits[gj].kind === 'claim' ? claimByKey.get(hits[gj].key) : null;
+        if (gc && (gc.asks || []).some(function (a) {
+          // every word, the list words too (words() reads "all" and "list" as stop words)
+          var as = norm(a).split(' ').filter(Boolean).map(stem);
+          return group.stems.every(function (x) { return as.indexOf(x) >= 0; }) &&
+            as.some(function (x) { return gx.list[x]; }) &&
+            as.every(function (x) { return group.stems.indexOf(x) >= 0 || gx.list[x] || gx.plain[x] || (group.menu && (gx.vehicle[x] || gx.car[x])); });
+        })) { lead = hits[gj]; leadNote = lead; }
       }
       if (lead && hits[0] !== lead) {
         hits.splice(hits.indexOf(lead), 1);
@@ -2905,6 +2921,9 @@
       if (out.length > 1 && un(out[0])) { var f = 1; while (f < out.length && un(out[f])) f++; if (f < out.length) out.unshift(out.splice(f, 1)[0]); }
       for (var k = 0; k < n; k++) hits[k] = out[k];
     })();
+    // The list's own note stays first, where the re-ranker would read only its words ("vans" put a van
+    // with a tiger in it above the note that counts the vans).
+    if (leadNote && hits[0] !== leadNote && hits.indexOf(leadNote) > 0) { hits.splice(hits.indexOf(leadNote), 1); hits.unshift(leadNote); }
 
     // A list over its own members: a note about one member of a set does not stand above a
     // list of that set when the question asks a word of the set's name and none of the member's own.
@@ -3046,10 +3065,31 @@
       var lab = String(c.label || c.code);
       list.push({ term: lab.toLowerCase(), label: /craft$/i.test(lab) ? lab : pluralLabel(lab), type: 'vehicle', kind: c.code, param: 'class', field: 'vehicleClass' });
     });
+    // And each list a vehicle is filed under in the game's Progress menu below the classes ("vans",
+    // "sedans", "military vehicles"), from the menu_class fact: a reader asking "vans" wants the fourteen.
+    // Standouts are their own section of the menu, so they are not in these lists, and a menu that is a
+    // whole class already ("Bikes", "Watercraft") is that class's list. A menu named by a plain word
+    // ("Utility", "Transport", "Off-Road") is a list only beside a vehicle word ("utility vehicles", "off
+    // road cars"): alone it means other things. Browse has no filter by menu, so the link opens the cars
+    // when every member is a car, else every vehicle.
+    if (CLASS_GROUPS) {
+      var menus = Object.create(null);
+      (entsByType.get('vehicle') || []).forEach(function (e) {
+        var m = menuOf(e);
+        if (m) (menus[m] = menus[m] || Object.create(null))[e.sub.vehicleClass] = true;
+      });
+      var browseOne = function (cls) { return cls.length === 1 && cls[0] === 'car' ? 'car' : null; };
+      Object.keys(menus).sort().forEach(function (m) {
+        var cls = Object.keys(menus[m]);
+        if (cls.length === 1 && cls[0] !== 'car' && cls[0] !== 'other') return;
+        list.push({ term: m.toLowerCase(), label: /s$/.test(m) ? m : m + ' vehicles', type: 'vehicle', kind: m, param: browseOne(cls) ? 'class' : null, field: null, menu: true,
+          browse: browseOne(cls), needs: !/s$/.test(m) });
+      });
+    }
     var seen = Object.create(null);
     groupList = list.map(function (g) {
       var st = words(g.term).map(function (x) { return x.s; });
-      return { term: g.term, label: g.label, type: g.type, kind: g.kind, param: g.param || null, field: g.field || null, stems: st };
+      return { term: g.term, label: g.label, type: g.type, kind: g.kind, param: g.param || null, field: g.field || null, menu: !!g.menu, browse: g.browse || null, needs: !!g.needs, stems: st };
     }).filter(function (g) {
       var id = g.stems.join(' ');
       if (!g.stems.length || seen[id]) return false;
@@ -3057,6 +3097,12 @@
       return true;
     });
     return groupList;
+  }
+  // The Progress-menu list a vehicle is filed under, below its class; none for a Standout (its own section).
+  function menuOf(e) {
+    if (e.isStub || e.sub.isStandout) return null;
+    var f = (e.facts || []).filter(function (x) { return x.attribute === 'menu_class' && typeof x.value === 'string'; })[0];
+    return f ? f.value : null;
   }
   // "Sniper rifles", "SMGs", but "Melee weapons", "Throwable weapons".
   function classLabel(l) {
@@ -3095,8 +3141,9 @@
           if (extra.plain[s]) return true;
           if (extra.buy[s]) { buy = true; return true; }
           if (extra.most[s]) { sup = true; return true; }
-          return (g.field === 'weaponClass' && extra.weapon[s]) || (g.field === 'vehicleClass' && extra.vehicle[s]);
+          return (g.field === 'weaponClass' && extra.weapon[s]) || (g.field === 'vehicleClass' && extra.vehicle[s]) || (g.menu && (extra.vehicle[s] || extra.car[s]));
         })) return;
+        if (g.needs && !rest.some(function (s) { return extra.vehicle[s] || extra.car[s]; })) return;
         // A catalogue's list (D-077: hundreds of items, by name) is for a question that asks for the list
         // ("tattoos", "all tattoos", "which tattoos"); "where can i get a tattoo" asks for the studios.
         if (ITEM_KINDS[g.type] && (/\b(where|how)\b/.test(raw) || rest.some(function (s) { return !extra.list[s] && !extra.most[s]; }))) return;
@@ -3125,7 +3172,7 @@
     var members = groupMembers(best);
     if (!members.length) return null;
     return {
-      term: best.term, label: best.label, type: best.type, kind: best.kind, param: best.param,
+      term: best.term, label: best.label, type: best.type, kind: best.kind, param: best.param, browse: best.browse, menu: best.menu,
       stems: best.stems, ranked: ranked, buying: buying || opened, price: ranked ? price : 0,
       keys: members.map(function (m) { return m.key; }), members: members
     };
@@ -3138,7 +3185,7 @@
   function groupExtra() {
     if (extraStems) return extraStems;
     function st(list) { var o = Object.create(null); list.split(' ').forEach(function (w) { o[w] = true; o[stem(w)] = true; }); return o; }
-    extraStems = { list: st('all list every full complete whole which what every each'), plain: st(Object.keys(GROUP_EXTRA).join(' ')), most: st(SUPERLATIVES), buy: st(GROUP_BUY), weapon: st('weapon weapons gun guns'), vehicle: st('vehicle vehicles'),
+    extraStems = { list: st('all list every full complete whole which what every each'), plain: st(Object.keys(GROUP_EXTRA).join(' ')), most: st(SUPERLATIVES), buy: st(GROUP_BUY), weapon: st('weapon weapons gun guns'), vehicle: st('vehicle vehicles'), car: st('car cars'),
       cheap: st('cheapest cheap'), dear: st('expensive') };
     return extraStems;
   }
@@ -3175,6 +3222,7 @@
     return (entsByType.get(g.type) || []).filter(function (e) {
       if (e.isStub) return false;
       if (!want) return true;
+      if (g.menu) return menuOf(e) === g.kind;
       if (String(e.sub.kind || '').toLowerCase() === want) return true;
       if (g.field) return String(e.sub[g.field] || '') === g.kind;
       var sv = e.sub.services;
