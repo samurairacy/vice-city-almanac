@@ -99,7 +99,8 @@ Hash routes. Every page survives a reload and can be linked to.
 
 | Route | Page |
 | :-- | :-- |
-| `#/` | **Today.** The page built around the player's position |
+| `#/` | **The front page.** A wiki-style overview for every reader, leaning toward their place (D-091) |
+| `#/today` | **Today.** The page built around the player's position |
 | `#/start` | Setup: five short screens, each skippable |
 | `#/me` | Position, spoiler and evidence settings, lenses, export and reset |
 | `#/before` · `#/before/<mission>` | **Point of no return** assistant |
@@ -123,18 +124,39 @@ Hash routes. Every page survives a reload and can be linked to.
 | `#/glossary` | Terms |
 
 Navigation is a bottom dock on phones, a left rail from 960px:
-**Today · Browse · Search · Track · You**. Search sits in the centre. "You"
-is a tile showing chapter and spoiler ceiling; it opens position settings.
+**Home · Browse · Search · Track · You**. Search sits in the centre. "You"
+is a tile showing chapter and spoiler ceiling. It is the reader's own
+section: it opens Today once a place is set, and place and settings before
+that. Today (`#/today`), place and settings (`#/me`) and setup (`#/start`)
+all light it, and the first two share a two-link switch at the top (D-091).
 Pulse, Guides and Changes are first-row destinations on Today and Browse.
 
 ## 4. Signature behaviours
+
+**The front page.** One page for everyone, in the manner of a wiki's main
+page. In order: a welcome band (heading, two sentences, a search field,
+the edition's figures and date, and the reader's place as one line with
+one figure from Today); the quick row; the kinds of entry as even tiles,
+each with a picture or its icon, the pictures' credits on one line under
+the grid; a featured entry (picture, name, summary, three notes as plain
+lines) beside four "Did you know" notes; up to six guides beside the
+latest research run and three open disputes as question links; and how
+the Almanac grades what it knows. One column on a phone, two from about
+900px. The feature, the notes and the pictures rotate by the date, through
+one function, and each passes the visibility rule for this reader. Where a
+place is set the feature alternates by day between what is at or behind
+it and everything the reader may see, and "Did you know" prefers what is
+behind it; the reader's console decides which platform notes can appear,
+and the reader's lenses order the kinds. "Did you know" never gives a code,
+a cheat, an exploit or a glitch. No feed, no checklist rows and no next
+mission: those stay on Today (D-091).
 
 **Today.** Nameplate and edition line, then the position line. Three figures:
 missables still open in this chapter, cutoffs ahead, notes changed since the
 last visit. If a point of no return is next, its panel. Then: what matters
 where you are (highest-impact visible claims for the chapter and lenses),
 fresh from the community, changed since you last looked, guides for this
-stage. A reader who has not set a position gets a plain front page with a
+stage. A reader who has not set a position gets a short Today with a
 "Set your place" prompt and the spoiler-free essentials.
 
 **Setting a position.** The chapter is the position. Setup then asks one

@@ -581,6 +581,29 @@
       '<p><a href="' + esc(page('about/corrections')) + '">How to report a test</a></p>');
   }
 
+  // The disputes of ds this reader may see, each with its question filled
+  // in, and a veil count for the rest. A dispute is as spoilery as its most
+  // spoilery claim. The front page reads this too (D-091).
+  function shownDisputes(ds, scope) {
+    var held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
+    var shown = [];
+    ds.forEach(function (d) {
+      var claims = sortPositions(d);
+      var sp = vis().split(claims, { scope: scope, ignoreFloor: true });
+      if (sp.held.total) {
+        held.total++;
+        var r = sp.held.spoiler ? 'spoiler' : sp.held.horizon ? 'horizon' : 'floor';
+        held[r]++;
+        held.items.push(d);
+        return;
+      }
+      shown.push({ d: Object.assign({}, d, { question: d.question || fallbackQuestion(d, claims, scope) }), claims: claims });
+    });
+    return { shown: shown, held: held };
+  }
+  VCA.views = VCA.views || {};
+  VCA.views.shownDisputes = shownDisputes;
+
   function disputesIndex(query) {
     var u = ui();
     var all = store().disputes();
@@ -593,24 +616,9 @@
     if (!all.length) return { title: 'Disputes', html: wrap(head, u.empty('none', 'No disputes recorded yet.')) };
 
     function list(ds, scope, limit, param) {
-      var held = { total: 0, spoiler: 0, horizon: 0, floor: 0, items: [] };
-      var shown = [];
-      ds.forEach(function (d) {
-        var claims = sortPositions(d);
-        // A dispute is as spoilery as its most spoilery claim.
-        var sp = vis().split(claims, { scope: scope, ignoreFloor: true });
-        if (sp.held.total) {
-          held.total++;
-          var r = sp.held.spoiler ? 'spoiler' : sp.held.horizon ? 'horizon' : 'floor';
-          held[r]++;
-          held.items.push(d);
-          return;
-        }
-        shown.push({ d: d, claims: claims });
-      });
+      var sd = shownDisputes(ds, scope), shown = sd.shown, held = sd.held;
       var html = shown.slice(0, limit).map(function (x) {
-        var copy = Object.assign({}, x.d, { question: x.d.question || fallbackQuestion(x.d, x.claims, scope) });
-        return '<div>' + u.disputeBlock(copy) + sideCounts(x.claims) + '</div>';
+        return '<div>' + u.disputeBlock(x.d) + sideCounts(x.claims) + '</div>';
       }).join('');
       var rest = shown.length - Math.min(limit, shown.length);
       if (rest > 0) {

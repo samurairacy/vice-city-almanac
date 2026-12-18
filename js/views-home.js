@@ -253,7 +253,7 @@
     }
     if (!current) {
       out += u.note('info', esc(n < 5 ? 'That was the last story mission of the chapter.' : 'That was the last story mission.'));
-      out += '<div class="cluster">' + u.btn('Continue', { href: opts.doneHref || href('page', ''), kind: 'primary' }) + '</div>';
+      out += '<div class="cluster">' + u.btn('Continue', { href: opts.doneHref || href('page', 'today'), kind: 'primary' }) + '</div>';
       return out;
     }
     var open = vis().entity(current).open;
@@ -265,7 +265,7 @@
     }
     out += '<div class="cluster">' +
       (open ? u.btn('Yes, done', { act: 'step-yes', data: { mission: current.key }, kind: 'primary', icon: 'check' }) : '') +
-      u.btn('Not yet: I am here', { href: opts.doneHref || href('page', ''), kind: 'quiet' }) +
+      u.btn('Not yet: I am here', { href: opts.doneHref || href('page', 'today'), kind: 'quiet' }) +
       (p.canUndo() && lastMove && done.length ? u.btn('Undo last', { act: 'undo-move', kind: 'ghost' }) : '') +
       '</div>';
     return out;
@@ -377,15 +377,24 @@
     return section(ui().sectionHead('Before you press start', { kicker: 'New-player essentials' }) + essentials(scope, 6));
   }
 
-  function frontPage() {
-    var u = ui(), s = store();
-    var out = u.pageHead('Vice City Almanac', {
-      lede: 'A companion for Grand Theft Auto VI that keeps track of how well each thing is known. Tell it where you are and it shows what matters there, without spoiling what is ahead.'
-    });
+  // Today for a reader with no place set (#/today): set it, the quick row,
+  // and what to know before starting.
+  function todayUnset() {
+    var u = ui();
+    var out = u.pageHead('Today') + youSwitch('today');
     out += '<div class="cluster">' + u.btn('Set your place', { href: href('page', 'start'), kind: 'primary', icon: 'chev' }) + '</div>';
     out += firstRow();
     out += beforeYouStart('today-essentials');
     return { title: 'Today', html: page(out) };
+  }
+
+  // The You section's two pages (D-091): links, not script tabs.
+  function youSwitch(here) {
+    var items = [['today', 'Today'], ['me', 'Place and settings']];
+    return '<nav class="you-switch cluster" aria-label="Your section">' + items.map(function (it) {
+      return '<a class="btn btn-' + (it[0] === here ? 'you' : 'ghost') + '" href="' + esc(href('page', it[0])) + '"' +
+        (it[0] === here ? ' aria-current="page"' : '') + '><span>' + esc(it[1]) + '</span></a>';
+    }).join('') + '</nav>';
   }
 
   // Claims whose check history moved since the reader last looked.
@@ -647,8 +656,8 @@
 
   function today() {
     var u = ui(), pr = profile(), p = pr.get();
-    if (!pr.isSet()) return frontPage();
-    var out = u.pageHead('Today');
+    if (!pr.isSet()) return todayUnset();
+    var out = u.pageHead('Today') + youSwitch('today');
     out += positionLine(p);
     out += undoControl();
     if (p.stage === 'before') out += todayBefore(p);
@@ -686,7 +695,7 @@
     var u = ui();
     var head = u.pageHead(title, { kicker: stepKicker(step), lede: lede });
     var foot = '<div class="cluster">' +
-      (step > 1 ? u.btn('Back', { act: 'back', kind: 'ghost' }) : u.btn('Back to Today', { href: href('page', ''), kind: 'ghost' })) +
+      (step > 1 ? u.btn('Back', { act: 'back', kind: 'ghost' }) : u.btn('Back to Today', { href: href('page', 'today'), kind: 'ghost' })) +
       (nav || '') + '</div>';
     return { title: 'Set your place', html: page(head + body + foot) };
   }
@@ -788,7 +797,7 @@
         var t = LENS_TEXT[l] || [l, ''];
         return choice(t[0], 'setup-lens', { value: l }, p.lenses.indexOf(l) >= 0, t[1]);
       }).join('') + '</div>';
-    return setupChrome(5, 'Last two things', null, body, u.btn('Finish', { href: href('page', ''), kind: 'primary', icon: 'check' }));
+    return setupChrome(5, 'Last two things', null, body, u.btn('Finish', { href: href('page', 'today'), kind: 'primary', icon: 'check' }));
   }
 
   function setup(params, query) {
@@ -835,7 +844,7 @@
 
   function me() {
     var u = ui(), pr = profile(), p = pr.get(), s = store();
-    var out = u.pageHead('You', { lede: 'Your place in the game and what the Almanac shows you. All of it lives in this browser only.' });
+    var out = u.pageHead('You', { lede: 'Your place in the game and what the Almanac shows you. All of it lives in this browser only.' }) + youSwitch('me');
 
     if (!pr.isPersisted()) {
       out += u.note('warn', esc('This browser is not saving your progress (private browsing, or storage is full or blocked). It will be gone when you close the tab. Use “Back up” below to keep a copy.'));
@@ -1095,14 +1104,506 @@
     forgetMove();
     VCA.sheet.close();
     VCA.toast('Everything reset');
-    VCA.go(href('page', ''));
+    VCA.go(href('page', 'today'));
   });
+
+  /* ================================================================
+     The front page (#/), D-091: a wiki-style overview for every reader,
+     leaning toward the reader's place. Nothing here decides visibility:
+     names go through vis.name or the entity components, pictures through
+     vis.image (ui.entityPicture / entityFigure), lists through vis.split
+     and its veil. The daily choices go through frontChoice(date), one
+     function, so smoke can check every day the rotation can reach.
+     ================================================================ */
+
+  // Lines marked COPY come from the editor's draft (front-page-copy.md, 18
+  // Dec); lines marked PLACEHOLDER are the engineer's, until copy lands.
+
+  // Picture keys the image scout chose as featured-entry candidates and as
+  // the face of each kind (docs/images/FRONT-PAGE.md, 18 Dec). They come
+  // first in the rotation; every other entry that meets the rule follows.
+  var FEATURE_POOL = ['vice-city-3', 'grassrivers-2', 'leonida-keys-1', 'jasons-house-1', 'lucia-caminos-2',
+    'jason-duval-2', 'wyman-1', 'hauners-rhino-tank-2', 'hauners-p-996-lazer-3', 'wymans-67-dominator-buggy-1',
+    'deever-tech-glr40-1', 'hauners-h-at-1', 'shrewsbury-sm-69-1', 'one-eyed-willies-auto-shop-1', 'rideout-customs-1',
+    'back-country-radio-2', 'flash-fm-2', 'hogfish-1', 'bluegill-1', 'largemouth-bass-1'];
+  var FACES = {
+    vehicle: ['pegassi-tempesta-4', 'hauners-rhino-tank-2', 'albany-hermes-2', 'vapid-dominator-2', 'pegassi-infernus-2'],
+    weapon: ['duke-1922-1', 'duke-mustang-357-1', 'deever-tech-glr40-1', 'kozlov-kz-59-1', 'molotov-1'],
+    animal: ['american-black-bear-1', 'green-sea-turtle-1', 'northern-cardinal-1', 'green-iguana-3', 'hogfish-1'],
+    character: ['lucia-caminos-2', 'jason-duval-2', 'boobie-ike-1', 'raul-bautista-1', 'real-dimez-1'],
+    location: ['jasons-house-1', 'one-eyed-willies-auto-shop-1', 'rideout-customs-1'],
+    media: ['flash-fm-2', 'back-country-radio-2', 'afrobank-fm-2', 'cocoteo-fm-2', 'the-chamber-106-6-2'],
+    region: ['vice-city-3', 'leonida-keys-1', 'grassrivers-2', 'ambrosia-4']
+  };
+  // The editor's "Did you know" notes (COPY): the "Final list" at the foot
+  // of front-page-copy.md (19 Dec), in its order. Each still passes the rule
+  // below at every position; a note it refuses is skipped, not shown.
+  var DYK_POOL = ['world-activities.fog-does-not-lock-areas', 'law-crime.hollow-stars-unknown-suspect',
+    'law-crime.flashing-stars-line-of-sight-lost', 'law-crime.split-up-to-clear-couple-icon',
+    'settings-controls.no-difficulty-setting', 'economy.no-property-or-business-income',
+    'story-structure.hourglass-time-sensitive', 'arsenal.glr40-sunrise-motel',
+    'settings-controls.invert-swim-aircraft-map', 'arsenal.drug-mule-location', 'law-crime.six-star-maximum',
+    'world-activities.fog-clears-by-segment', 'arsenal.uniques-not-modifiable', 'settings-controls.photo-studio-access'];
+  // A mission's or a chapter's name ahead of the reader is a spoiler, and a
+  // feature should not lead with the story: neither is featured or a face.
+  var NOT_FEATURED = { mission: true, chapter: true };
+  // "Did you know" is for curiosities: a code, a cheat, an exploit or a
+  // glitch is an answer, and ages fastest (overseer's ruling, D-091).
+  var ANSWER_KINDS = { exploit: true, bug: true };
+  var ANSWER_TAG = /^(cheats?|exploits?|glitch(es)?|bugs?|codes?|safe-codes?|error-code)$/;
+  function isAnswer(c) {
+    if (ANSWER_KINDS[c.kind]) return true;
+    if (c.tags.some(function (t) { return ANSWER_TAG.test(t); })) return true;
+    if (c.entities.some(function (k) { var e = store().entity(k); return e && e.type === 'cheat'; })) return true;
+    // Fourth test. Most safe and door codes carry no tag yet, so the word
+    // decides; when the editor's `code` tag is live (the tag test above
+    // already reads it), this one line becomes `return false;`.
+    return /\bcodes?\b/i.test(c.text || '') || /(^|[.-])codes?($|-)/.test(c.key);
+  }
+
+  function localDate() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  // Days since 1970 for a YYYY-MM-DD date; 0 for anything else.
+  function dayNumber(date) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ''));
+    return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000) : 0;
+  }
+  function mod(n, len) { return ((n % len) + len) % len; }
+  // The reader's chapter for "at or behind": 0 with no place or not started,
+  // 6 once finished (behind every chapter).
+  function ownChapterNow() {
+    var pr = profile(), p = pr.get();
+    if (!pr.isSet() || p.stage === 'before') return 0;
+    return p.stage === 'finished' ? 6 : chapterNow();
+  }
+  function placedBehind(chapter, own) { return own > 0 && !!chapter && chapter <= own; }
+
+  function openNotes(e, scope) {
+    var s = store(), mine = profile().get().platform;
+    return (e.claims || []).map(function (k) { return s.claim(k); }).filter(function (c) {
+      return c && (!c.platform || c.platform === mine) && vis().claim(c, { scope: scope }).open;
+    });
+  }
+
+  // A feature should be an entry worth reading (overseer's ruling, D-091):
+  // its picture opens for this reader, it is not a mission or chapter, its
+  // summary is a sentence or more (ten words, at least sixty characters,
+  // ending as a sentence ends), and five notes or more are open to the
+  // reader, two of them confirmed or reported. The scout's twenty need only
+  // the picture, the vis rule and one line to show (exempt).
+  var SETTLED = { confirmed: 1, reported: 2 };
+  function summaryIsSentence(e) {
+    var t = String(e.summary || '').trim();
+    return t.length >= 60 && t.split(/\s+/).length >= 10 && /[.!?)\u201d"]$/.test(t);
+  }
+  // The lines a feature may show: never an answer (as "Did you know" refuses),
+  // never disputed or a lead; confirmed first, then reported, then anecdotal
+  // only to fill. Within a status, notes placed at or behind the reader first.
+  var LINE_ORDER = { confirmed: 0, reported: 1, anecdotal: 2 };
+  function featureLines(notes, own) {
+    var ranked = VCA.rank && VCA.rank.now ? VCA.rank.now(notes) : notes;
+    var ok = ranked.filter(function (c) { return LINE_ORDER[c.status] !== undefined && !isAnswer(c); });
+    var pos = {};
+    ok.forEach(function (c, i) { pos[c.key] = i; });
+    return ok.slice().sort(function (a, b) {
+      return LINE_ORDER[a.status] - LINE_ORDER[b.status] ||
+        (placedBehind(b.chapterFrom, own) - placedBehind(a.chapterFrom, own)) || pos[a.key] - pos[b.key];
+    });
+  }
+  function featureOf(im, scope, exempt) {
+    var e = im && store().entity(im.entity);
+    if (!e || e.isStub || NOT_FEATURED[e.type]) return null;
+    // The entry itself, not only its picture's grade (spoiler review, D-091).
+    if (!vis().entity(e, { scope: scope }).open) return null;
+    if (!vis().image(im, { scope: scope }).open) return null;
+    var notes = openNotes(e, scope);
+    if (!featureLines(notes, 0).length) return null;
+    if (!exempt) {
+      if (notes.length < 5 || !summaryIsSentence(e)) return null;
+      if (notes.filter(function (c) { return SETTLED[c.status]; }).length < 2) return null;
+    }
+    return { entity: e, image: im, notes: notes };
+  }
+
+  function imagesByKey() {
+    var m = {};
+    store().images().forEach(function (im) { m[im.key] = im; });
+    return m;
+  }
+
+  // Every feature this reader may get, one per entry: the scout's twenty
+  // first, then every other entry that meets the rule, most notes first.
+  function featureCandidates() {
+    var scope = 'front-feature', byKey = imagesByKey(), list = [], rest = [], seen = {};
+    FEATURE_POOL.forEach(function (k) {
+      var f = featureOf(byKey[k], scope, true);
+      if (f && !seen[f.entity.key]) { seen[f.entity.key] = true; list.push(f); }
+    });
+    store().images().forEach(function (im) {
+      if (seen[im.entity]) return;
+      var f = featureOf(im, scope);
+      if (f) { seen[im.entity] = true; rest.push(f); }
+    });
+    rest.sort(function (a, b) { return b.notes.length - a.notes.length || a.entity.key.localeCompare(b.entity.key); });
+    return list.concat(rest);
+  }
+
+  // "Did you know": confirmed or reported notes this reader may see, short,
+  // about an entry, for this reader's console, in no open dispute, and not
+  // an answer (above). Notes placed at or behind the reader come first; the
+  // editor's list follows.
+  function dykCandidates() {
+    var s = store(), own = ownChapterNow(), mine = profile().get().platform, scope = 'front-dyk';
+    function ok(c) {
+      return !!c && (c.status === 'confirmed' || c.status === 'reported') && !c.dispute && !c.community &&
+        (!c.platform || c.platform === mine) && c.entities.length > 0 && String(c.text || '').length <= 170 &&
+        !isAnswer(c) && vis().claim(c, { scope: scope }).open;
+    }
+    var behind = own > 0 ? s.claims().filter(function (c) { return placedBehind(c.chapterFrom, own) && ok(c); }) : [];
+    var inBehind = {};
+    behind.forEach(function (c) { inBehind[c.key] = true; });
+    var curated = DYK_POOL.map(function (k) { return s.claim(k); }).filter(function (c) { return ok(c) && !inBehind[c.key]; });
+    return { behind: behind, curated: curated };
+  }
+
+  // n items from list, spread across it, starting where the day decides:
+  // neighbours in the store's order tend to be about one thing.
+  function rotate(list, day, n) {
+    if (!list.length) return [];
+    var len = list.length, k = Math.min(n, len), step = Math.max(1, Math.floor(len / k));
+    var start = mod(day, len), out = [], seen = {};
+    for (var i = 0; out.length < k && i < len * 2; i++) {
+      var j = (start + i * step + Math.floor(i / k)) % len;
+      if (!seen[j]) { seen[j] = true; out.push(list[j]); }
+    }
+    return out;
+  }
+
+  // The pictures a kind may show as its face: the scout's that open, else,
+  // by rule, every picture of an entry of that kind that opens.
+  function facePicks(byKey) {
+    var scope = 'front-faces', ofType = {}, picks = {};
+    store().images().forEach(function (im) {
+      var e = store().entity(im.entity);
+      if (e) (ofType[e.type] = ofType[e.type] || []).push(im);
+    });
+    store().types().forEach(function (t) {
+      function opens(im) {
+        var e = im && store().entity(im.entity);
+        return !!e && e.type === t.code && !NOT_FEATURED[e.type] && vis().image(im, { scope: scope }).open;
+      }
+      var list = (FACES[t.code] || []).map(function (k) { return byKey[k]; }).filter(opens);
+      picks[t.code] = list.length ? list : (ofType[t.code] || []).filter(opens);
+    });
+    return picks;
+  }
+
+  // The candidates depend on the reader's settings, not on the day: worked
+  // out once per settings, so a new day (or smoke's every day) is cheap.
+  // The key is the profile and the edition, not a peek: a peek opened for
+  // this visit is not in it. That is safe only because every section asks
+  // vis again as it prints (the entry, its picture, each line through
+  // vis.split); a section added later must do the same, and never print a
+  // memo result unchecked.
+  var frontMemo = { key: null };
+  function frontPools() {
+    var key = JSON.stringify(profile().get()) + '|' + (store().meta.digest || '');
+    if (frontMemo.key !== key) {
+      var byKey = imagesByKey(), own = ownChapterNow(), feats = featureCandidates();
+      frontMemo = {
+        key: key, feats: feats, dyk: dykCandidates(), faces: facePicks(byKey),
+        behind: feats.filter(function (f) { return placedBehind(f.entity.chapter, own); })
+      };
+    }
+    return frontMemo;
+  }
+
+  // Everything the day decides, for this reader. date: YYYY-MM-DD.
+  // A placed reader's feature comes on alternate days from the entries at
+  // or behind their place and from everything they may see (overseer's
+  // ruling: weight, do not restrict).
+  function frontChoice(date) {
+    var day = dayNumber(date || (VCA.today ? VCA.today() : localDate()));
+    var pools = frontPools(), all = pools.feats, behind = pools.behind, feature = null;
+    if (behind.length && mod(day, 2) === 0) feature = behind[mod(Math.floor(day / 2), behind.length)];
+    else if (all.length) feature = all[mod(behind.length ? Math.floor(day / 2) : day, all.length)];
+    var d = pools.dyk;
+    var dyk = d.behind.length >= 4 ? rotate(d.behind, day, 4) : d.behind.concat(rotate(d.curated, day, 4 - d.behind.length));
+    var own = ownChapterNow();
+    if (feature) {
+      var notes = featureLines(feature.notes, own);
+      feature = { entity: feature.entity, image: feature.image, notes: notes.slice(0, 3) };
+    }
+    var faces = {};
+    Object.keys(pools.faces).forEach(function (t) {
+      var list = pools.faces[t];
+      if (list.length) faces[t] = list[mod(day, list.length)];
+    });
+    return { day: day, feature: feature, featureCount: all.length, behindCount: behind.length, dyk: dyk,
+      // The pool "Did you know" draws from: the notes behind the reader once
+      // there are four, else those and the editor's list.
+      dykCount: d.behind.length >= 4 ? d.behind.length : d.behind.length + d.curated.length, faces: faces };
+  }
+
+  // Which kinds the reader's lenses lean to: a kind whose notes carry a
+  // lens at one and a half times that lens's share of all notes, with ten
+  // notes or more. Counted once; the data does not change while the page runs.
+  var lensShares = null;
+  function kindLeans() {
+    if (lensShares) return lensShares;
+    var s = store(), byType = {}, all = { n: 0 };
+    s.claims().forEach(function (c) {
+      all.n++;
+      c.audiences.forEach(function (a) { all[a] = (all[a] || 0) + 1; });
+      var types = {};
+      c.entities.forEach(function (k) { var e = s.entity(k); if (e) types[e.type] = true; });
+      Object.keys(types).forEach(function (t) {
+        var r = byType[t] || (byType[t] = { n: 0 });
+        r.n++;
+        c.audiences.forEach(function (a) { r[a] = (r[a] || 0) + 1; });
+      });
+    });
+    lensShares = { byType: byType, all: all };
+    return lensShares;
+  }
+  function kindIsMine(type, lenses) {
+    var L = kindLeans(), r = L.byType[type];
+    if (!r || r.n < 10) return false;
+    return lenses.some(function (a) {
+      var overall = (L.all[a] || 0) / (L.all.n || 1);
+      return overall > 0 && (r[a] || 0) / r.n >= 1.5 * overall;
+    });
+  }
+
+  // One figure from Today, as text with its link: the open missables for
+  // the reader's chapter, the before-you-start list, or what is left at the end.
+  function personalFigure(p) {
+    var s = store(), ch = chapterNow();
+    var key = p.stage === 'before' ? 'before-you-start' : p.stage === 'finished' ? 'hundred-percent' : 'missables-chapter-' + ch;
+    var cl = s.checklist(key);
+    if (cl && !ui().splitGuides([cl], { scope: 'front-place' }).shown.length) cl = null;
+    if (!cl) return { text: 'Your checklists are on Today', href: href('page', 'today') };
+    var r = listOpen(cl);
+    var text = p.stage === 'before' ? r.open + ' of ' + r.total + ' before-you-start items still open'
+      : p.stage === 'finished' ? r.open + ' of ' + r.total + ' left on the 100% checklist'
+      : r.open + ' of ' + r.total + ' Chapter ' + ch + ' missables still open';
+    return { text: text, href: href('checklist', cl.key) };
+  }
+
+  // The reader's place as one line in the welcome band (D-091, second pass).
+  function frontPlace() {
+    var u = ui(), pr = profile(), p = pr.get();
+    if (!pr.isSet()) {
+      // PLACEHOLDER
+      return '<div class="fp-place cluster"><span>' + esc('Tell the Almanac where you are in the story and this page follows you, showing nothing ahead of you.') + '</span>' +
+        u.btn('Set your place', { href: href('page', 'start'), kind: 'primary', icon: 'chev' }) + '</div>';
+    }
+    var where;
+    if (p.stage === 'before') where = esc('You have not started yet.');
+    else if (p.stage === 'finished') where = esc('You have finished the story.');
+    else {
+      var bm = p.bookmark ? store().entity(p.bookmark) : null;
+      where = esc(chapterLabel(p.chapter)) + (bm ? esc(', after ') + u.entityChip(bm) : esc(', at its start')) + '.';
+    }
+    var f = personalFigure(p);
+    return '<p class="fp-place">' + where + ' <a href="' + esc(f.href) + '">' + esc(f.text) + '</a>. ' +
+      '<a href="' + esc(href('page', 'today')) + '">Open Today</a> · <a href="' + esc(href('page', 'me')) + '">Change</a></p>';
+  }
+
+  function frontWelcome() {
+    var u = ui(), m = store().meta, c = m.counts || {};
+    // COPY: the editor's welcome, first sentence and the alternative second.
+    var out = u.pageHead('Welcome to the Vice City Almanac', {
+      lede: 'A sourced guide to Grand Theft Auto VI: missions, places, vehicles, weapons, collectibles and the rest, every fact tied to the pages and player reports it comes from. Each note carries a grade for how well it is known, and nothing is shown that lies ahead of where you have told it you are.'
+    });
+    out += '<form role="search" class="fp-search" data-submit="search">' + u.field({
+      type: 'search', name: 'q', label: 'Search the Almanac',
+      placeholder: 'Ask a question, or name anything in the game' // COPY
+    }) + '<button type="submit" class="btn btn-primary fp-go">' + u.icon('search') + '<span>Search</span></button></form>';
+    out += figs([
+      { number: c.entities || 0, label: 'entries', href: href('page', 'browse'), none: 'None documented yet' },
+      { number: c.claims || 0, label: 'notes', none: 'None documented yet' },
+      { number: c.sources || 0, label: 'sources', href: href('page', 'sources'), none: 'None documented yet' }
+    ]);
+    out += '<p class="muted">' + esc(m.dataAsOf ? 'Edition of ' + u.date(m.dataAsOf, 'long') + '.' : 'Edition not built.') + '</p>';
+    return out + frontPlace();
+  }
+
+  // A note as one plain line: its status (mark and word), the sentence as a
+  // link to the note, where the sources are, and its entry's chip.
+  function noteLine(c, chip) {
+    var u = ui();
+    var ent = chip ? (c.entities || []).map(function (k) { return store().entity(k); }).filter(function (e) { return e && !NOT_FEATURED[e.type] && vis().entity(e).open; })[0] : null;
+    return '<li class="fp-line">' + u.statusChip(c.status, { quiet: true }) + ' <a href="' + esc(href('claim', c.key)) + '">' + esc(c.text) + '</a>' +
+      (ent ? ' ' + u.entityChip(ent) : '') + '</li>';
+  }
+  function noteLines(list, scope, chip) {
+    var sp = vis().split(list, { scope: scope, noActions: true });
+    return (sp.shown.length ? '<ul class="fp-lines">' + sp.shown.map(function (c) { return noteLine(c, chip); }).join('') + '</ul>' : '') + ui().veil(sp.held, scope);
+  }
+
+  function frontFeature(ch) {
+    var u = ui(), scope = 'front-feature', f = ch.feature;
+    var head = u.sectionHead('Featured entry', { level: 2 });
+    if (!f) {
+      return section(head + u.empty('gap', 'No featured entry for your place yet: no entry with a picture and three notes is open at your settings.'), 'Featured entry');
+    }
+    var e = f.entity;
+    // Asked again where its name and address are printed (spoiler review).
+    if (!vis().entity(e, { scope: scope }).open) {
+      return section(head + u.empty('gap', 'No featured entry for your place yet: no entry with a picture and three notes is open at your settings.'), 'Featured entry');
+    }
+    return section(head + '<article class="fp-feature">' +
+      u.entityFigure(e, { image: f.image.key, scope: scope, cls: 'fp-fig' }) +
+      '<div class="stack"><h3 class="fp-name"><a href="' + esc(href('entity', e.key)) + '">' + esc(vis().name(e, { scope: scope })) + '</a></h3>' +
+      (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '</div>' +
+      '<div class="fp-notes stack">' + noteLines(f.notes, scope, false) +
+      '<div class="cluster">' + u.btn('Read the entry', { href: href('entity', e.key), kind: 'quiet', icon: 'chev' }) + '</div></div>' +
+      '</article>', 'Featured entry');
+  }
+
+  function frontDyk(ch) {
+    var u = ui();
+    var head = u.sectionHead('Did you know', { level: 2 });
+    if (!ch.dyk.length) return section(head + u.empty('none', 'Nothing to show here yet for where you are.'), 'Did you know'); // COPY
+    return section(head + noteLines(ch.dyk, 'front-dyk', true), 'Did you know');
+  }
+
+  // The kinds as even tiles, grouped as Browse groups them (D-091, second
+  // pass). A tile is too small for a caption: the pictures' credits are one
+  // line under the grid, each linked as an entry page links it.
+  function frontBrowse(ch) {
+    var u = ui(), V = views(), p = profile().get(), scope = 'front-faces';
+    var head = u.sectionHead('Browse the Almanac', { level: 2, href: href('page', 'browse'), linkLabel: 'Browse' });
+    if (!V.kindGroups || !V.typeTile) return section(head + u.empty('gap', 'The index could not be loaded.'), 'Browse the Almanac');
+    var groups = V.kindGroups();
+    if (!groups.length) return section(head + u.empty('gap', 'No entries documented yet.'), 'Browse the Almanac');
+    var lenses = p.lenses || [], lede = '';
+    if (lenses.length) {
+      var mine = function (t) { return kindIsMine(t.code, lenses); };
+      groups = groups.map(function (g) { return [g[0], g[1].filter(mine).concat(g[1].filter(function (t) { return !mine(t); }))]; });
+      groups = groups.filter(function (g) { return g[1].some(mine); }).concat(groups.filter(function (g) { return !g[1].some(mine); }));
+      lede = '<p class="muted">' + esc('Ordered for your lenses (' + lenses.map(function (a) { return ui().label('audience', a); }).join(', ') +
+        '): the kinds they lean to come first. Nothing is left out.') + ' <a href="' + esc(href('page', 'me')) + '">Change</a></p>';
+    }
+    var credits = [];
+    var body = groups.map(function (g) {
+      return '<h3 class="fp-group">' + esc(g[0]) + '</h3><div class="fp-tiles">' + g[1].map(function (t) {
+        var im = ch.faces[t.code], e = im ? store().entity(im.entity) : null;
+        var pic = e ? u.entityPicture(e, { image: im.key, scope: scope, lazy: true }) : '';
+        if (pic) credits.push(esc(vis().name(e, { scope: scope })) + ': ' + u.pictureCredit(e, { image: im.key, scope: scope }));
+        return V.typeTile(t, { picture: pic });
+      }).join('') + '</div>';
+    }).join('');
+    return section(head + lede + body + (credits.length ? '<p class="fp-credits">Pictures: ' + credits.join('; ') + '.</p>' : ''), 'Browse the Almanac');
+  }
+
+  // Which guides fit the reader's place, as Today's tail chooses them.
+  function guidesFor(p, ch) {
+    if (!profile().isSet() || p.stage === 'before') return function (g) { return !g.chapterFrom && g.audiences.indexOf('beginner') >= 0; };
+    if (p.stage === 'finished') return function (g) { return (g.chapterTo === null || g.chapterTo === undefined || g.chapterTo >= 5) && g.audiences.indexOf('completionist') >= 0; };
+    return function (g) { return (g.chapterFrom || 1) <= ch && (g.chapterTo || 5) >= ch; };
+  }
+
+  function frontGuides() {
+    var u = ui(), s = store(), scope = 'front-guides', p = profile().get();
+    var fits = guidesFor(p, chapterNow());
+    // Those that fit the reader's place first, then the rest, six at most.
+    var all = s.guides(), ordered = all.filter(fits).concat(all.filter(function (g) { return !fits(g); }));
+    var sg = u.splitGuides(ordered, { scope: scope });
+    var head = u.sectionHead('Guides', { level: 2, count: sg.shown.length || null });
+    var body = sg.shown.length ? '<ul class="fp-guides">' + sg.shown.slice(0, 6).map(function (g) {
+      return '<li><a class="fp-guide" href="' + esc(href('guide', g.key)) + '"><b>' + esc(g.title) + '</b>' +
+        (g.summary ? '<span class="muted">' + esc(g.summary) + '</span>' : '') + '</a></li>';
+    }).join('') + '</ul>'
+      : u.empty(sg.held.total ? 'none' : 'gap', sg.held.total ? 'Every guide is held back at your settings.' : 'No guides written yet.');
+    var cls = s.checklists().length;
+    return section(head + body + u.veil(sg.held, scope) +
+      '<p><a href="' + esc(href('page', 'guides')) + '">All guides</a>' +
+      (cls ? esc(' · ' + plural(cls, 'checklist') + ' (missables, 100% and the rest) are on ') + '<a href="' + esc(href('page', 'track')) + '">Track</a>' : '') + '.</p>', 'Guides');
+  }
+
+  function frontChanges() {
+    var u = ui(), s = store(), run = s.runs()[0], out = '';
+    out += u.sectionHead('What changed', { level: 2, href: href('page', 'changes'), linkLabel: 'Changes' });
+    if (!run) out += u.empty('none', 'No research run is recorded yet.');
+    else {
+      var st = run.stats || {};
+      out += '<p>' + esc('Latest research run: ' + u.date(run.endedOn || run.startedOn, 'long') + ', ' + u.label('run_kind', run.kind).toLowerCase() + '. ' +
+        (st.added ? plural(st.added, 'note') + ' added' : 'No notes added') + ', ' + (st.changed ? st.changed + ' changed' : 'none changed') + '.') + '</p>';
+      if (run.domains && run.domains.length) {
+        out += '<p class="cluster"><span class="muted">Touched</span>' + run.domains.map(function (dm) {
+          return '<a href="' + esc(href('topic', dm)) + '">' + esc(u.label('domain', dm)) + '</a>';
+        }).join('') + '</p>';
+      }
+    }
+    var open = s.disputes().filter(function (d) { return !d.resolvedOn; });
+    out += '<h3 class="fp-sub">What players disagree about</h3>';
+    if (!open.length) out += u.empty('none', 'No open disputes documented yet.');
+    else if (!views().shownDisputes) out += u.empty('gap', 'The disputes could not be loaded.');
+    else {
+      var sd = views().shownDisputes(open, 'front-disputes');
+      // The three where most rides on the answer, as question links (the
+      // Disputes page's "test first" order).
+      var impact = function (x) { return x.claims.reduce(function (m, c) { return Math.max(m, c.impact || 1); }, 0); };
+      var top = sd.shown.slice().sort(function (a, b) { return impact(b) - impact(a) || a.d.key.localeCompare(b.d.key); }).slice(0, 3);
+      out += '<p>' + esc(plural(open.length, 'open question') + '.') + '</p>';
+      if (top.length) out += '<ul class="fp-lines">' + top.map(function (x) {
+        return '<li class="fp-line"><a href="' + esc(href('dispute', x.d.key)) + '">' + esc(x.d.question) + '</a></li>';
+      }).join('') + '</ul>';
+      else out += u.empty('none', 'Every open dispute is held back at your settings.');
+      out += u.veil(sd.held, 'front-disputes') + '<p><a href="' + esc(href('page', 'disputes')) + '">All disputes</a></p>';
+    }
+    return section(out, 'What changed');
+  }
+
+  function frontKnows() {
+    var u = ui(), s = store();
+    // COPY: the editor's lines under the grades key.
+    var lines = {
+      confirmed: 'Two established sources agree, or the game’s maker says so.',
+      reported: 'One established source.',
+      anecdotal: 'Players’ reports, not yet confirmed.',
+      lead: 'Worth checking, not yet worth believing.'
+    };
+    var rows = Object.keys(lines).map(function (st) {
+      var n = s.claims({ status: st }).length;
+      return '<div class="fact"><dt>' + u.statusChip(st) + '</dt><dd>' + esc((n ? plural(n, 'note') : 'None documented yet') + '. ' + lines[st]) + '</dd></div>';
+    }).join('');
+    // PLACEHOLDER: the spoiler rule in two sentences.
+    return section(u.sectionHead('How the Almanac knows', { level: 2 }) + '<dl class="facts">' + rows + '</dl>' +
+      '<p>' + esc('Every entry, note and picture has a spoiler grade and a place in the story. You see what is behind your place and what your spoiler level allows; the rest is counted and named only as held back.') + '</p>' +
+      '<p class="cluster"><a href="' + esc(href('page', 'about')) + '">About the Almanac</a><a href="' + esc(href('page', 'sources')) + '">Sources</a></p>', 'How the Almanac knows');
+  }
+
+  function frontPage(date) {
+    var ch = frontChoice(date);
+    var cell = function (html, wide) { return '<div class="fp-cell' + (wide ? ' fp-wide' : '') + '">' + html + '</div>'; };
+    var out = '<div class="fp-welcome stack">' + frontWelcome() + '</div>' + firstRow() + frontBrowse(ch) +
+      '<div class="fp-cols">' +
+      cell(frontFeature(ch)) + cell(frontDyk(ch)) +
+      cell(frontGuides()) + cell(frontChanges()) + cell(frontKnows(), true) +
+      '</div>';
+    return { title: 'Home', html: '<div class="page page-front stack">' + out + '</div>' };
+  }
+
+  function views() { return VCA.views || {}; }
+  VCA.views = VCA.views || {};
+  VCA.views.frontPage = frontPage;
+  VCA.views.frontChoice = frontChoice;
+  VCA.views.featureCandidates = featureCandidates;
+  // The parts the day decides, as printed: smoke hunts these for every day
+  // the rotation reaches (spoiler review, D-091).
+  VCA.views.frontDaily = function (ch) { return frontFeature(ch) + frontDyk(ch); };
 
   /* ================================================================
      Routes
      ================================================================ */
 
-  route('/', function () { return today(); });
+  route('/', function () { return frontPage(); });
+  route('/today', function () { return today(); });
   route('/start', setup);
   route('/me', function () { return me(); });
 })();

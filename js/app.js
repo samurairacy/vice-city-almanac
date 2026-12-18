@@ -68,10 +68,11 @@
   /* ---------- which dock place a path belongs to ---------- */
 
   var NAV = [
-    ['today', ['/', '/start']],
+    ['home', ['/']],
     ['search', ['/search']],
     ['track', ['/track', '/before', '/catch-up', '/chapter']],
-    ['you', ['/me']],
+    // The reader's own section (D-091): Today, place and settings, setup.
+    ['you', ['/today', '/me', '/start']],
     ['browse', ['/browse', '/stuck', '/e', '/c', '/topic', '/glossary', '/guides', '/pulse', '/disputes', '/changes', '/patches', '/sources', '/lab', '/about']]
   ];
 
@@ -98,8 +99,8 @@
     var ui = VCA.ui || {};
     var esc = ui.esc || function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
     var head = ui.pageHead ? ui.pageHead(title, {}) : '<h1>' + esc(title) + '</h1>';
-    var body = ui.empty ? ui.empty('none', message, { action: { label: 'Go to Today', href: '#/' } })
-      : '<p>' + esc(message) + '</p><p><a href="#/">Go to Today</a></p>';
+    var body = ui.empty ? ui.empty('none', message, { action: { label: 'Go to the front page', href: '#/' } })
+      : '<p>' + esc(message) + '</p><p><a href="#/">Go to the front page</a></p>';
     return { title: title, html: '<div class="page">' + head + body + '</div>' };
   }
 
@@ -282,6 +283,9 @@
       var k = el.getAttribute('data-bind-label');
       if (v[k] !== undefined) el.setAttribute('aria-label', v[k]);
     });
+    // You opens Today once a place is set, and place and settings before.
+    var you = doc.querySelector('[data-nav="you"]');
+    if (you && VCA.href) you.setAttribute('href', VCA.href('page', VCA.profile.isSet() ? 'today' : 'me'));
   }
 
   // "system" follows the device: light only when the device asks for light,

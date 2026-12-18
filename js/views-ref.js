@@ -522,15 +522,52 @@
      #/browse — the index
      ================================================================ */
 
-  function typeCard(t) {
+  // opts.face: a picture (trusted HTML from ui.entityFigure) the front page
+  // puts on the card; Browse passes none.
+  function typeCard(t, opts) {
     var u = ui(), info = typeInfo(t.code);
     var docs = store().entities(t.code).filter(function (e) { return !e.isStub; });
     var held = vis().split(docs).held;
     var line = plural(docs.length, info.one, info.many) + (held.total ? ' · ' + heldPhrase(held) : '');
-    return '<article class="stack">' +
-      u.sectionHead(info.title, { level: 3, href: href('type', t.code), linkLabel: 'Open' }) +
+    return '<article class="stack' + (opts && opts.face ? ' has-face' : '') + '">' +
+      u.sectionHead(info.title, { level: 3, href: href('type', t.code), linkLabel: 'Open' }) + (opts && opts.face ? opts.face : '') +
       (info.about ? '<p>' + esc(info.about) + '</p>' : '') + muted(line) + '</article>';
   }
+
+  // The kinds of entry, grouped as Browse groups them: [[group, [type]]],
+  // empty groups dropped. The front page reads the same groups (D-091).
+  function kindGroups() {
+    var types = store().types(), byCode = {}, used = {};
+    types.forEach(function (t) { byCode[t.code] = t; });
+    var codes = types.map(function (t) { return t.code; });
+    return GROUPS.map(function (g) {
+      return [g[0], g[1].concat(codes.filter(function (c) { return g[1].indexOf(c) < 0 && groupOf(c) === g[0]; }))];
+    }).concat([['Other', codes.filter(function (c) { return groupOf(c) === 'Other'; })]]).map(function (g) {
+      return [g[0], g[1].filter(function (c) { return byCode[c] && !used[c]; }).map(function (c) { used[c] = true; return byCode[c]; })];
+    }).filter(function (g) { return g[1].length; });
+  }
+  VCA.views = VCA.views || {};
+  VCA.views.kindGroups = kindGroups;
+  VCA.views.typeCard = typeCard;
+
+  // The front page's tile for a kind (D-091): a picture (trusted HTML from
+  // ui.entityPicture) or the kind's icon, the name, the count with what is
+  // held back, and the kind's one line (shown only on wide screens).
+  function typeTile(t, opts) {
+    var u = ui(), info = typeInfo(t.code);
+    var docs = store().entities(t.code).filter(function (e) { return !e.isStub; });
+    var held = vis().split(docs).held;
+    var line = (docs.length ? plural(docs.length, info.one, info.many) : 'None documented yet') + (held.total ? ' · ' + heldPhrase(held) : '');
+    var pic = opts && opts.picture ? '<span class="fp-tile-pic">' + opts.picture + '</span>'
+      : '<span class="fp-tile-pic is-icon">' + u.typeIcon(t.code) + '</span>';
+    return '<a class="fp-tile" href="' + esc(href('type', t.code)) + '">' + pic +
+      // Name, then the line about the kind, then the count, as Browse's card
+      // has them; the count is shown before the line by the style sheet.
+      '<span class="fp-tile-name">' + esc(info.title) + '</span>' +
+      (info.about ? '<span class="fp-tile-about">' + esc(info.about) + '</span>' : '') +
+      '<span class="fp-tile-n">' + esc(line) + '</span></a>';
+  }
+  VCA.views.typeTile = typeTile;
 
   function domainCard(d) {
     var u = ui(), info = domainInfo(d.code);
@@ -560,16 +597,8 @@
     dest('The Lab', 'lab', 'system', null);
     dest('About', 'about', 'info', null);
 
-    var types = s.types(), byCode = {}, used = {};
-    types.forEach(function (t) { byCode[t.code] = t; });
-    var codes = types.map(function (t) { return t.code; });
-    var groups = GROUPS.map(function (g) {
-      return [g[0], g[1].concat(codes.filter(function (c) { return g[1].indexOf(c) < 0 && groupOf(c) === g[0]; }))];
-    }).concat([['Other', codes.filter(function (c) { return groupOf(c) === 'Other'; })]]);
-    var typeHtml = groups.map(function (g) {
-      var cards = g[1].filter(function (c) { return byCode[c] && !used[c]; }).map(function (c) { used[c] = true; return typeCard(byCode[c]); });
-      if (!cards.length) return '';
-      return section(u.sectionHead(g[0], { kicker: 'Entries' }) + '<div class="grid">' + cards.join('') + '</div>');
+    var typeHtml = kindGroups().map(function (g) {
+      return section(u.sectionHead(g[0], { kicker: 'Entries' }) + '<div class="grid">' + g[1].map(function (t) { return typeCard(t); }).join('') + '</div>');
     }).join('');
 
     var domains = s.domains();

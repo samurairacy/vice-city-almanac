@@ -592,7 +592,10 @@ function huntSetup(VCA) {
       slugText: w.join('-'), own
     };
   });
-  const protRe = prot.length ? new RegExp(prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|'), 'gi') : null;
+  // Whole words, with a possessive or plural ending, as the redactor
+  // guards them: an open name is no blank on the start of a longer held
+  // one ("Brian" in "Briana").
+  const protRe = prot.length ? new RegExp('(^|[^A-Za-z0-9])((?:' + prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![A-Za-z0-9]))", 'gi') : null;
   // As smoke reads them (round twenty-two): the open names and the open
   // entries' own keys, so an alias the rule no longer protects (it holds a
   // held name) leaves the entry's own address passed.
@@ -668,7 +671,7 @@ function huntPage(hs, html, title, typed) {
   // checked against the card's links there ("sniper" is a word of a key).
   const raw = hay, blank = (m) => ' '.repeat(m.length);
   if (typed) hay = hay.split(typed).join(blank(typed));
-  if (hs.protRe) hay = hay.replace(hs.protRe, blank);
+  if (hs.protRe) hay = hay.replace(hs.protRe, (m, pre) => pre + blank(m.slice(pre.length)));
   const addrs = [];
   String(html || '').replace(/\s(?:href|src|action|id|data-[a-z-]+)="([^"]*)"/gi, (m, v) => { addrs.push(huntDecode(v).toLowerCase()); return m; });
   hs.hunters.forEach((x) => {

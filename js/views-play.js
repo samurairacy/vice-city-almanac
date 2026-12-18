@@ -378,7 +378,7 @@
     if (!pr.isSet()) return needsPosition('Catch up');
     if (p.stage === 'before') {
       return { title: 'Catch up', html: page(u.pageHead('Catch up') +
-        u.empty('none', 'Nothing has closed yet: you have not started. Today has what to know before you do.', { action: { label: 'Go to Today', href: href('page', '') } })) };
+        u.empty('none', 'Nothing has closed yet: you have not started. Today has what to know before you do.', { action: { label: 'Go to Today', href: href('page', 'today') } })) };
     }
     bulkSets = {};
     var at = pr.bookmarkOrder(), ch = pr.chapterNow();

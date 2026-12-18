@@ -286,6 +286,45 @@ VCA.toast(message, {undo: fn, ms})
 VCA.today()                     → 'YYYY-MM-DD' in the reader's time zone
 ```
 
+### Navigation (D-021, D-091)
+
+The dock's five places, by `data-nav`: `home` (`#/`), `browse`, `search`,
+`track`, `you`. Labels: Home, Browse, Search, Track, You. `app.js` lights a
+place from the path: `you` for `/today`, `/me` and `/start`; `home` for `/`
+only. It also points the You tile at `#/today` once a place is set and at
+`#/me` before. A link that means the reader's Today is `VCA.href('page',
+'today')`; a link that means home is `#/`.
+
+Shared from the views, for the front page (D-091):
+
+```
+VCA.views.frontPage(date?)      the front page; date 'YYYY-MM-DD', default today
+VCA.views.frontChoice(date)     → {day, feature, featureCount, behindCount, dyk, dykCount, faces}: all the day decides
+VCA.views.featureCandidates()   the features this reader may get, in rotation order
+VCA.views.frontDaily(choice)    the featured entry and "Did you know" as printed for one day (smoke hunts every day)
+VCA.views.kindGroups()          (views-ref) Browse's groups of kinds: [[group, [type]]]
+VCA.views.typeCard(t, {face})   (views-ref) Browse's card for a kind, with an optional picture
+VCA.views.typeTile(t, {picture}) (views-ref) the front page's tile for a kind: picture or icon, name, count
+VCA.views.shownDisputes(ds, scope) (views-know) → {shown: [{d, claims}], held}
+VCA.ui.entityPicture(e, opts)   the <img> entityFigure would show, without its caption ('' when none opens)
+VCA.ui.pictureCredit(e, opts)   that picture's credit, linked as entityFigure links it ('' when none opens)
+VCA.ui.typeIcon(type)           the icon for a kind
+```
+
+The front page's rules (D-091): the feature is never a mission or a
+chapter, and needs a picture that opens for the reader. By rule it also
+needs five notes the reader may see, two of them confirmed or reported, and
+a summary of a sentence or more (ten words, sixty characters, a closing
+stop); the image scout's twenty are exempt from those counts, not from the
+visibility rule. Its three lines are confirmed first, then reported,
+anecdotal only to fill, never disputed, a lead or an answer (below). A
+placed reader's feature comes on alternate days from the entries at or
+behind their place and from everything they may see. "Did you know"
+takes confirmed or reported notes only, and never one that gives a code, a
+cheat, an exploit or a glitch (by kind, tag, a cheat entry, or the word
+"code"). A tile too small for a caption gives its picture's credit on one
+line under the grid, drawn from the same pictures, held ones absent.
+
 A handler that cannot find its subject returns `VCA.ui.empty(...)` inside a
 normal page, never a blank screen. Titles become `document.title` as
 "<title> · Vice City Almanac"; a veiled subject's title uses `vis.name`.
@@ -396,7 +435,7 @@ An open entry renders, in order:
 | :-- | :-- |
 | `js/store.js`, `js/profile.js`, `js/app.js` | overseer |
 | `index.html`, `css/app.css`, `js/ui.js` | experience design |
-| `js/views-home.js` (`/`, `/start`, `/me`), `js/views-play.js` (`/before`, `/catch-up`, `/chapter`, `/track`) | product |
+| `js/views-home.js` (`/`, `/today`, `/start`, `/me`), `js/views-play.js` (`/before`, `/catch-up`, `/chapter`, `/track`) | product |
 | `js/views-ref.js` (`/browse`, `/e`, `/c`, `/topic`, `/glossary`) | reference build |
 | `js/views-search.js` (`/search`), the search section of `js/store.js`, `tools/ask.js` | search |
 | `js/views-know.js` (`/guides`, `/pulse`, `/disputes`, `/changes`, `/patches`, `/sources`, `/about`), `js/lab.js` (`/lab`) | knowledge build |

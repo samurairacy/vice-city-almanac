@@ -1778,7 +1778,10 @@ function huntSetup(VCA) {
       slugText: w.join('-'), own
     };
   });
-  const protRe = prot.length ? new RegExp(prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|'), 'gi') : null;
+  // Whole words, with a possessive or plural ending, as the redactor
+  // guards them: an open name is no blank on the start of a longer held
+  // one ("Brian" in "Briana").
+  const protRe = prot.length ? new RegExp('(^|[^A-Za-z0-9])((?:' + prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![A-Za-z0-9]))", 'gi') : null;
   // The engine's list also holds the slugs of open entries whose names hold a held one.
   const protSlugs = vis.protectedSlugs ? vis.protectedSlugs() : prot.map((p) => words(p).join('-'));
   return { hunters, protRe, protSlugs };
@@ -1889,7 +1892,7 @@ function huntPage(hs, html, title, typed, own) {
   // checked against the card's links there ("sniper" is a word of a key).
   const raw = hay, blank = (m) => ' '.repeat(m.length);
   if (typed) hay = hay.split(typed).join(blank(typed));
-  if (hs.protRe) hay = hay.replace(hs.protRe, blank);
+  if (hs.protRe) hay = hay.replace(hs.protRe, (m, pre) => pre + blank(m.slice(pre.length)));
   const addrs = [];
   String(html || '').replace(/\s(?:href|src|action|id|data-[a-z-]+)="([^"]*)"/gi, (m, v) => { addrs.push(huntDecode(v).toLowerCase()); return m; });
   hs.hunters.forEach((x) => {
@@ -2219,6 +2222,20 @@ function refusingHost(url) {
 /* ---------- run ---------- */
 
 let calls = 0;
+let frontRenders = 0;
+// Every day the front page's rotation can reach for the reader now set: as
+// many days as its longest pool (features, the editor's notes, a kind's
+// faces), from a fixed first day, so the run is the same on any date.
+// The days the front page is rendered on in full, hunts and all, at every
+// position: a fortnight from 1 January, so both halves of the feature's
+// alternation and several turns of "Did you know" are drawn. Every other
+// day the rotation can reach is checked through frontChoice below.
+function frontDays() {
+  const out = [];
+  for (let i = 0; i < 14; i++) out.push(dayFrom(i));
+  return out;
+}
+function dayFrom(i) { return new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10); }
 let imagesSeen = 0;
 let heldAlts = [];
 const IMAGE_BY_FILE = new Map((store.images ? store.images() : []).map((im) => [im.file, im]));
@@ -2271,15 +2288,20 @@ for (const st of STATES) {
   heldAlts = (store.images ? store.images() : []).filter((im) => heldNow.has(im.file)).map((im) => ({ file: im.file, held: true, text: huntDecode(im.alt) }));
   currentState = st.name;
   watching = !!hunt;
+  // The front page chooses by the day (D-091): it is rendered here for every
+  // day its rotation can reach at this position, not only today, and each
+  // day passes every check below.
+  const days = route0 => route0.pattern === '/' && VCA.views && VCA.views.frontPage ? frontDays() : [null];
   for (const route of routes) {
     if (route.pattern === '/lab' && !VCA.ui) continue;
     for (const params of paramSets(route)) {
-      for (const query of querySets(route)) {
+      for (const query of querySets(route)) for (const day of days(route)) {
         calls++;
-        const where = route.pattern + ' ' + JSON.stringify(params) + (Object.keys(query).length ? ' ?' + JSON.stringify(query) : '') + ' [' + st.name + ']';
+        if (day) frontRenders++;
+        const where = route.pattern + ' ' + JSON.stringify(params) + (Object.keys(query).length ? ' ?' + JSON.stringify(query) : '') + (day ? ' on ' + day : '') + ' [' + st.name + ']';
         let out;
         try {
-          out = route.handler(Object.assign({}, params), Object.assign({}, query));
+          out = day ? VCA.views.frontPage(day) : route.handler(Object.assign({}, params), Object.assign({}, query));
         } catch (err) {
           fail('threw: ' + where + ' — ' + (err && err.stack ? err.stack.split('\n').slice(0, 2).join(' | ') : err));
           continue;
@@ -2368,6 +2390,7 @@ halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
 heldSourceKeyFixture();
+guardBoundsFixture();
 notes.push('pictures: ' + IMAGE_BY_FILE.size + ' in the export, ' + imagesSeen + ' address(es) read on rendered pages');
 expectAbsent();
 chapterGrammar();
@@ -2528,6 +2551,43 @@ function heldSourceKeyFixture() {
   });
   profile.reset();
   notes.push('held source keys: ' + pages + ' held source page(s) rendered, ' + (carry ? carry + ' print their own key' : 'none prints its own key'));
+}
+
+// An open name guards only itself, as whole words: "Brian" is no guard on the
+// held "Briana", which once printed in any sentence because the guard matched
+// its first five letters. At every position, each held one-word person or
+// group whose name has an open name inside it (not as a whole word) is put in
+// a plain sentence; the redactor must not print it. Each open name the
+// guard covers must still be guarded with "'s" and with a plural "s".
+function guardBoundsFixture() {
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let tried = 0, printed = 0, ended = 0, lost = 0;
+  STATES.forEach((st) => {
+    st.setup();
+    const prot = vis.protectedNames().map((x) => x.toLowerCase());
+    vis.heldNames().forEach((h) => {
+      if (h.alias || !/^(character|faction)$/.test(h.type) || /\s/.test(h.name)) return;
+      const lc = h.name.toLowerCase();
+      if (prot.indexOf(lc) >= 0) return;
+      if (!prot.some((p) => lc.indexOf(p) >= 0 && !new RegExp('(^|[^a-z0-9])' + esc(p) + '(?![a-z0-9])').test(lc))) return;
+      tried++;
+      const out = vis.redact('Later that night ' + h.name + ' calls again.');
+      if (new RegExp('(^|[^A-Za-z0-9])' + esc(h.name) + '(?![A-Za-z0-9])').test(out)) { printed++; fail('guard bounds [' + st.name + ']: the held ' + h.key + ' prints in a plain sentence, guarded by an open name inside its own'); }
+    });
+    // The guard still covers an open name's possessive and plural.
+    const openForm = new Map();
+    store.entities().forEach((e) => { if (vis.entity(e).open) [e.name].concat(e.aliases || []).forEach((n) => { if (n && !openForm.has(n.toLowerCase())) openForm.set(n.toLowerCase(), n); }); });
+    prot.forEach((p) => {
+      const n = openForm.get(p);
+      if (!n || /[^A-Za-z0-9]$/.test(n)) return;
+      [['possessive', 'Later ' + n + '\'s car is gone.', n + '\'s'], ['plural', 'Two ' + n + 's were seen.', n + 's']].forEach(([kind, line, want]) => {
+        ended++;
+        if (vis.redact(line).indexOf(want) < 0) { lost++; fail('guard bounds [' + st.name + ']: the open name "' + n + '" is no longer guarded in its ' + kind + ' ("' + want + '")'); }
+      });
+    });
+  });
+  profile.reset();
+  notes.push('guard bounds: ' + tried + ' held name(s) with an open name inside them tried, ' + (printed ? printed + ' printed' : 'none printed') + '; ' + ended + ' possessive and plural line(s), ' + (lost ? lost + ' not guarded' : 'all guarded'));
 }
 
 function priceCellFixture() {
@@ -2940,7 +3000,7 @@ wording.forEach((examples, id) => {
  * Catch up, so the two must give one number. They drifted twice: rows set
  * apart as probably not missable, then cutoffs with no story order. */
 (function todayMatchesCatchUp() {
-  const today = routes.find((r) => r.pattern === '/'), cu = routes.find((r) => r.pattern === '/catch-up');
+  const today = routes.find((r) => r.pattern === '/today'), cu = routes.find((r) => r.pattern === '/catch-up');
   if (!today || !cu) { fail('today vs catch up: a route is missing'); return; }
   profile.reset(); profile.placeAt({ stage: 'finished' });
   const text = (r) => String((r.handler({}, {}) || {}).html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -2951,7 +3011,140 @@ wording.forEach((examples, id) => {
   notes.push('today vs catch up at "finished": ' + a + ' and ' + b);
 })();
 
-const expected = ['/', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',
+/* ---------- the front page's daily choice (D-091) ----------
+ * Everything the day decides comes from VCA.views.frontChoice(date). At
+ * every reader position and every day the rotation reaches: the featured
+ * entry is no mission or chapter, its picture opens, and it and its notes
+ * are open to this reader; each "Did you know" note is open and confirmed or
+ * reported; each kind's face opens. The same date gives the same choice.
+ * The page itself is rendered for each of these days in the main loop. */
+(function frontChoiceRule() {
+  if (!VCA.views || !VCA.views.frontChoice || !VCA.views.featureCandidates) { fail('front page: VCA.views.frontChoice or featureCandidates is missing'); return; }
+  // Written apart from the view's own test, so one cannot drift with the other.
+  const answerTag = /^(cheats?|exploits?|glitch(es)?|bugs?|codes?|safe-codes?|error-code)$/;
+  const isAnswer = (c) => c.kind === 'exploit' || c.kind === 'bug' || c.tags.some((t) => answerTag.test(t)) ||
+    c.entities.some((k) => { const e = store.entity(k); return e && e.type === 'cheat'; }) ||
+    // Fourth test, the word, until the `code` tag is live; then this line goes.
+    /\bcodes?\b/i.test(c.text || '') || /(^|[.-])codes?($|-)/.test(c.key);
+  const seen = [];
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const where0 = ' [' + st.name + ']';
+    // Every candidate, by rule: the plant is caught here whichever day it would fall on.
+    const cands = VCA.views.featureCandidates();
+    const thinFeatures = new Set();
+    const keys = new Set();
+    cands.forEach((f) => {
+      const e = f.entity, w = ' (' + e.key + ')' + where0;
+      keys.add(e.key);
+      if (e.type === 'mission' || e.type === 'chapter') fail('front page: a feature candidate is a ' + e.type + w);
+      if (!vis.entity(e).open) fail('front page: a feature candidate is held for this reader' + w);
+      if (!vis.image(f.image).open) fail('front page: a feature candidate\'s picture, ' + f.image.file + ', is held for this reader' + w);
+      if (!f.notes.length) fail('front page: a feature candidate has no open note' + w);
+      // Five open notes, two settled, unless it is one of the scout's picks (the view's list, shown here by count).
+      const settled = f.notes.filter((c) => c.status === 'confirmed' || c.status === 'reported').length;
+      if (f.notes.length < 5 || settled < 2) thinFeatures.add(e.key);
+      f.notes.forEach((c) => { if (!vis.claim(c).open) fail('front page: a feature candidate\'s note, ' + c.key + ', is held for this reader' + w); });
+    });
+    // Every day the rotation can reach: the feature alternates, so twice the
+    // pool and one more covers every candidate on both halves; "Did you know"
+    // starts one further along its pool each day, so its pool's length covers it.
+    // Each of those days, the feature and "Did you know" are drawn as printed
+    // and hunted as a page is (spoiler review): their notes reach far past the
+    // pages smoke samples.
+    const ch0 = VCA.views.frontChoice(dayFrom(0));
+    const reach = Math.max(2 * Math.max(cands.length, 2) + 1, ch0.dykCount || 0), feats = new Set(), dyks = new Set();
+    const hunt = st.name !== 'finished' && VCA.views.frontDaily ? huntSetup(VCA) : null;
+    const pageCtx = hunt ? pageContext(st) : null;
+    let hunted = 0, huntFails = 0;
+    for (let i = 0; i < reach; i++) {
+      const day = dayFrom(i), ch = VCA.views.frontChoice(day), where = ' on ' + day + where0;
+      if (i < 14) {
+        const again = VCA.views.frontChoice(day);
+        if ((ch.feature && ch.feature.entity.key) !== (again.feature && again.feature.entity.key) ||
+            ch.dyk.map((c) => c.key).join() !== again.dyk.map((c) => c.key).join()) fail('front page: the same date chose differently' + where);
+      }
+      if (ch.feature) {
+        const f = ch.feature;
+        feats.add(f.entity.key);
+        if (!keys.has(f.entity.key)) fail('front page: the feature ' + f.entity.key + ' is not a candidate' + where);
+        f.notes.forEach((c) => { if (!vis.claim(c).open) fail('front page: a featured note, ' + c.key + ', is held for this reader' + where); });
+        // Its lines: confirmed, then reported, anecdotal only to fill; never an answer, a dispute or a lead.
+        const rankOf = { confirmed: 0, reported: 1, anecdotal: 2 };
+        f.notes.forEach((c, k) => {
+          if (rankOf[c.status] === undefined) fail('front page: a featured line, ' + c.key + ', is ' + c.status + where);
+          if (isAnswer(c)) fail('front page: a featured line, ' + c.key + ', gives a code, a cheat, an exploit or a glitch' + where);
+          if (k && rankOf[c.status] < rankOf[f.notes[k - 1].status]) fail('front page: featured lines out of order at ' + c.key + where);
+        });
+      } else if (cands.length) fail('front page: no feature chosen though ' + cands.length + ' qualify' + where);
+      ch.dyk.forEach((c) => {
+        dyks.add(c.key);
+        if (!vis.claim(c).open) fail('front page: a "Did you know" note, ' + c.key + ', is held for this reader' + where);
+        if (c.status !== 'confirmed' && c.status !== 'reported') fail('front page: a "Did you know" note, ' + c.key + ', is ' + c.status + where);
+        if (isAnswer(c)) fail('front page: a "Did you know" note, ' + c.key + ', gives a code, a cheat, an exploit or a glitch' + where);
+      });
+      Object.keys(ch.faces).forEach((t) => { if (!vis.image(ch.faces[t]).open) fail('front page: the face of ' + t + ', ' + ch.faces[t].file + ', is held for this reader' + where); });
+      if (hunt) {
+        const html = VCA.views.frontDaily(ch);
+        hunted++;
+        huntPage(hunt, html, '', null, []).forEach((f) => {
+          if (huntFails++ < 10) fail('front page: leak hunt on the day\'s lines: ' + f.kind + ' ' + f.name + ' (' + f.key + ')' + (f.at ? ' ' + f.at : '') + where);
+        });
+        // The page checks too, failed here: the page faults are reported before this case runs.
+        if (pageCtx) {
+          laterNumbersIn(html, pageCtx.bound).forEach((at) => { if (huntFails++ < 10) fail('front page: a later chapter in the day\'s lines: ' + at + where); });
+          heldTitlesIn(html, pageCtx.held).forEach((x) => { if (huntFails++ < 10) fail('front page: a held ' + x.kind + ' in the day\'s lines: ' + x.key + ' (' + x.how + ')' + where); });
+        }
+      }
+    }
+    if (dyks.size < (ch0.dykCount || 0)) fail('front page: the rotation reaches ' + dyks.size + ' of ' + ch0.dykCount + ' "Did you know" notes' + where0);
+    // The scout's twenty are exempt from the count; no more than twenty may be thin.
+    if (thinFeatures.size > 20) fail('front page: ' + thinFeatures.size + ' feature candidates have fewer than five open notes or two settled ones' + where0);
+    if (feats.size !== cands.length) fail('front page: the rotation reaches ' + feats.size + ' of ' + cands.length + ' feature candidates' + where0);
+    seen.push(st.name + ' ' + cands.length + ' candidates (' + thinFeatures.size + ' exempt and thin), ' + feats.size + ' reached in ' + reach + ' days, ' + dyks.size + ' of ' + ch0.dykCount + ' "Did you know" notes, ' + hunted + ' days hunted');
+  }
+  notes.push('front page: ' + frontRenders + ' full renders over 14 days; ' + seen.join('; '));
+})();
+
+// The tile credits under Browse (D-078, D-091): one credit per tile picture,
+// drawn from the same pictures; a held picture takes its credit with it,
+// with no gap and no count. Each face in turn is held by force and the page
+// drawn again.
+(function frontTileCredits() {
+  if (!VCA.views || !VCA.views.frontPage) return;
+  const tileImgs = (html) => (html.match(/<span class="fp-tile-pic"><img [^>]*>/g) || []).length;
+  const creditLine = (html) => { const m = /<p class="fp-credits">([\s\S]*?)<\/p>/.exec(html); return m ? m[1] : ''; };
+  const creditCount = (line) => (line ? line.replace(/^Pictures: /, '').split('; ').length : 0);
+  let checked = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const day = '2026-01-01', ch = VCA.views.frontChoice(day), html = VCA.views.frontPage(day).html;
+    const n = tileImgs(html), line = creditLine(html);
+    if (n !== creditCount(line)) fail('front page: ' + n + ' tile picture(s) but ' + creditCount(line) + ' credit(s) [' + st.name + ']');
+    if (/;\s*;|: ;|Pictures: \./.test(line)) fail('front page: a gap in the tile credit line [' + st.name + ']');
+    const real = vis.image;
+    Object.keys(ch.faces).forEach((t) => {
+      const im = ch.faces[t];
+      vis.image = function (x, o) { return x && x.key === im.key ? { open: false, linkOpen: false } : real.call(vis, x, o); };
+      try {
+        const h2 = VCA.views.frontPage(day).html, l2 = creditLine(h2);
+        if (h2.indexOf(im.file) >= 0) fail('front page: the held face ' + im.file + ' is still drawn [' + st.name + ']');
+        // Its credit goes too, unless another picture of the same entry, drawn in its place, shares the page.
+        const sibling = (store.images() || []).some((o) => o.entity === im.entity && o.key !== im.key && h2.indexOf(o.file) >= 0);
+        // Credits are told apart by their entry's name: one source page may serve several pictures.
+        const named = VCA.ui.esc(vis.name(store.entity(im.entity))) + ': ';
+        const entries = l2.replace(/^Pictures: /, '').split('; ');
+        if (!sibling && entries.some((x) => x.indexOf(named) === 0)) fail('front page: the held face ' + im.key + ' still has its credit [' + st.name + ']');
+        if (tileImgs(h2) !== creditCount(l2)) fail('front page: with ' + im.key + ' held, ' + tileImgs(h2) + ' tile picture(s) but ' + creditCount(l2) + ' credit(s) [' + st.name + ']');
+        if (/;\s*;|: ;|Pictures: \./.test(l2)) fail('front page: a gap in the tile credit line with ' + im.key + ' held [' + st.name + ']');
+        checked++;
+      } finally { vis.image = real; }
+    });
+  }
+  notes.push('front page: tile credits checked with each face held in turn, ' + checked + ' page(s)');
+})();
+
+const expected = ['/', '/today', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',
   '/e/:type/:slug', '/c/:key', '/topic/:domain', '/guides/:key?', '/track/:list?', '/pulse/:shelf?', '/disputes/:key?',
   '/changes/:run?', '/patches', '/search', '/sources/:key?', '/lab', '/about/:page?', '/glossary'];
 const have = new Set(routes.map((r) => r.pattern));

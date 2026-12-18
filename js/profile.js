@@ -483,7 +483,7 @@
       if (!parts[i]) continue;
       var r = redactInfo(parts[i]);
       if (r.held || r.onlyStandIns) return false;
-      var t = redactor.protect ? r.text.replace(redactor.protect, ' ') : r.text;
+      var t = redactor.protect ? r.text.replace(redactor.protect, function (m, pre) { return pre + ' '; }) : r.text;
       for (var j = 0; j < names.length; j++) {
         if (new RegExp('(^|[^A-Za-z0-9])' + reEsc(names[j]) + '(?![A-Za-z0-9])').test(t)) return false;
       }
@@ -908,7 +908,7 @@
   // "a later weapon's variants" (round nineteen, item 4).
   var THING_ADJUNCT_TYPES = { weapon: 1, vehicle: 1, gear: 1 };
   var THING_ADJUNCT = /^\s+(?:variants|skins|liveries)\b/i; // plural: "the X variant" reads as it is
-  var redactor = { stamp: -1, re: null, forms: null, names: [], held: [], protect: null, streets: [], streetRe: null, slugRe: null, openSlugs: [], siCache: null, nameRe: null };
+  var redactor = { stamp: -1, re: null, forms: null, names: [], held: [], protect: null, protectList: [], streets: [], streetRe: null, slugRe: null, openSlugs: [], siCache: null, nameRe: null };
   var revealDepth = 0;
 
   function namesOf(e) {
@@ -1109,7 +1109,11 @@
     redactor.siCache = Object.create(null);
     redactor.re = list.length ? new RegExp('(^|[^A-Za-z0-9])(' + list.map(formPat).join('|') + ')(?![A-Za-z0-9])', 'gi') : null;
     redactor.nameRe = labels.length ? new RegExp('(^|[^A-Za-z0-9])(' + labels.map(reEsc).join('|') + ')(?![A-Za-z0-9])', 'g') : null;
-    redactor.protect = protect.length ? new RegExp(protect.map(reEsc).join('|'), 'gi') : null;
+    // Whole words only, with a possessive or plural ending: an open name
+    // guards itself ("Brian's", "Brians"), not the start of a longer held
+    // name ("Brian" is no guard on "Briana").
+    redactor.protectList = protect.slice();
+    redactor.protect = protect.length ? new RegExp('(^|[^A-Za-z0-9])((?:' + protect.map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![A-Za-z0-9]))", 'gi') : null;
     // A held one-word mission title used as a street name ("Sunset Dr",
     // round sixteen) is the street, not the mission: it is kept like an open
     // name that holds a held one. Only a name held as a mission (a name a
@@ -1313,7 +1317,7 @@
     var units = [], m, guard = [];
     if (redactor.protect) {
       redactor.protect.lastIndex = 0;
-      while ((m = redactor.protect.exec(text))) guard.push([m.index, m.index + m[0].length]);
+      while ((m = redactor.protect.exec(text))) guard.push([m.index + m[1].length, m.index + m[0].length]);
     }
     if (redactor.streetRe) {
       redactor.streetRe.lastIndex = 0;
@@ -1920,7 +1924,7 @@
   function protectedNames() {
     if (state.stage === 'finished') return [];
     ensure();
-    return (redactor.protect ? redactor.protect.source.split('|').map(function (s) { return s.replace(/\\(.)/g, '$1'); }) : []).concat(redactor.streets);
+    return (redactor.protect ? redactor.protectList.slice() : []).concat(redactor.streets);
   }
 
   // A note's key spells a one-word held name of a person or a group

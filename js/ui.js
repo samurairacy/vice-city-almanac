@@ -1401,23 +1401,44 @@
   // see (D-078), with its credit; '' when it has none, or none is open. A
   // held picture leaves nothing: no <img>, no address, no alt, no box.
   // The credit links the page the picture came from (a link, not a fetch).
-  function entityFigure(entity, opts) {
+  // opts.image: the picture key to try first (the front page's chosen face);
+  // opts.cls: a class on the figure; opts.lazy: below the fold.
+  // The picture and its credit, as one figure or (for a tile too small for a
+  // caption) apart: entityPicture gives the <img> alone, pictureCredit its
+  // credit for a line elsewhere on the page. All three choose the same way.
+  function openPicture(entity, opts) {
     var e = entityOf(entity);
-    if (!e || !e.images || !e.images.length) return '';
+    if (!e || !e.images || !e.images.length) return null;
     var vo = opts && opts.scope ? { scope: opts.scope } : undefined;
-    for (var i = 0; i < e.images.length; i++) {
-      var im = e.images[i];
-      var iv = VCA.vis.image(im, vo);
-      if (!iv.open) continue;
-      var credit = esc(String(im.credit));
-      // The link opens only when pressed: no request until then (D-078).
-      var by = iv.linkOpen ? '<a href="' + esc(im.sourcePage) + '" rel="noopener noreferrer nofollow">' + credit + '</a>' : credit;
-      // The header figure is above the fold: not lazy (editor's review).
-      return '<figure class="efig"><img src="' + esc(im.file) + '" width="' + (im.width | 0) + '" height="' + (im.height | 0) +
-        '" alt="' + esc(im.alt) + '" decoding="async">' +
-        '<figcaption class="efig-cap" data-file="' + esc(im.file) + '">Image: ' + by + '</figcaption></figure>';
+    var ims = e.images.slice();
+    if (opts && opts.image) ims.sort(function (a, b) { return (b.key === opts.image) - (a.key === opts.image); });
+    for (var i = 0; i < ims.length; i++) {
+      var iv = VCA.vis.image(ims[i], vo);
+      if (iv.open) return { im: ims[i], iv: iv };
     }
-    return '';
+    return null;
+  }
+  function pictureImg(im, opts) {
+    return '<img src="' + esc(im.file) + '" width="' + (im.width | 0) + '" height="' + (im.height | 0) +
+      '" alt="' + esc(im.alt) + '" decoding="async"' + (opts && opts.lazy ? ' loading="lazy"' : '') + '>';
+  }
+  function pictureCredit(entity, opts) {
+    var pk = openPicture(entity, opts);
+    if (!pk) return '';
+    var credit = esc(String(pk.im.credit));
+    // The link opens only when pressed: no request until then (D-078).
+    return pk.iv.linkOpen ? '<a href="' + esc(pk.im.sourcePage) + '" rel="noopener noreferrer nofollow">' + credit + '</a>' : credit;
+  }
+  function entityPicture(entity, opts) {
+    var pk = openPicture(entity, opts);
+    return pk ? pictureImg(pk.im, opts) : '';
+  }
+  function entityFigure(entity, opts) {
+    var pk = openPicture(entity, opts);
+    if (!pk) return '';
+    // The header figure is above the fold: not lazy (editor's review).
+    return '<figure class="efig' + (opts && opts.cls ? ' ' + esc(opts.cls) : '') + '">' + pictureImg(pk.im, opts) +
+      '<figcaption class="efig-cap" data-file="' + esc(pk.im.file) + '">Image: ' + pictureCredit(entity, opts) + '</figcaption></figure>';
   }
 
   // Which lookup table names each coded field, per entity type. Every shared
@@ -2182,7 +2203,7 @@
     keys: keys, binding: binding,
     claimCard: claimCard, claimList: claimList, claimFull: claimFull,
     veil: veil, disputeBlock: disputeBlock,
-    entityChip: entityChip, entityCard: entityCard, entityFigure: entityFigure, heldOne: heldOne, reasonShort: reasonShort, reasonWords: reasonWords, kindLabel: kindLabel, subLabel: subLabel, entityHeader: entityHeader, entityList: entityList,
+    entityChip: entityChip, entityCard: entityCard, entityFigure: entityFigure, entityPicture: entityPicture, pictureCredit: pictureCredit, typeIcon: typeIcon, heldOne: heldOne, reasonShort: reasonShort, reasonWords: reasonWords, kindLabel: kindLabel, subLabel: subLabel, entityHeader: entityHeader, entityList: entityList,
     factTable: factTable, levels: levels, relations: relations,
     sourceRow: sourceRow, sourceCard: sourceCard,
     checkItem: checkItem, checkList: checkList, progress: progress,
