@@ -992,6 +992,62 @@
     runCache.by[n] = Object.keys(found);
     return runCache.by[n];
   }
+  // Which held forms an open name or a not_this_person phrase contains
+  // depends on the strings alone, and the strings are fixed for a load: only
+  // which of them are held changes with the reader's position. So the
+  // containment is worked out once per string, against every form key the
+  // redactor can ever have, and a rebuild only asks which of those are held
+  // now. A rebuild with a form outside that set (it cannot happen while
+  // formKey and bareOf stay pure) takes the full comparison instead.
+  var formIndex = { ents: null, n: -1, all: null, set: null, protect: null, ntp: null };
+  function formUniverse() {
+    var ents = store.entities();
+    if (formIndex.ents === ents && formIndex.n === ents.length) return formIndex;
+    var set = Object.create(null);
+    ents.forEach(function (e) {
+      if (e.isStub || !redactsType(e.type)) return;
+      namesOf(e).forEach(function (n) {
+        n = (n || '').trim();
+        if (!nameLongEnough(n)) return;
+        set[formKey(n)] = true;
+        set[formKey(bareOf(n))] = true;
+      });
+    });
+    // Every form is two characters or more (nameLongEnough), so the forms
+    // are filed by their first two: a string holds a form only where those
+    // two characters occur in it.
+    var all = Object.keys(set), byTwo = Object.create(null);
+    all.forEach(function (f) { (byTwo[f.slice(0, 2)] = byTwo[f.slice(0, 2)] || []).push(f); });
+    formIndex = { ents: ents, n: ents.length, all: all, set: set, byTwo: byTwo, protect: Object.create(null), ntp: Object.create(null) };
+    return formIndex;
+  }
+  // The forms a string holds anywhere, each once, in no set order.
+  function substringForms(s, U) {
+    var seen = Object.create(null), out = [];
+    for (var i = 0; i + 1 < s.length; i++) {
+      var b = U.byTwo[s.slice(i, i + 2)];
+      if (!b) continue;
+      for (var j = 0; j < b.length; j++) {
+        var f = b[j];
+        if (!seen[f] && s.startsWith(f, i)) { seen[f] = true; out.push(f); }
+      }
+    }
+    return out;
+  }
+  function formsInside(lc, U) {
+    var c = U.protect[lc];
+    if (!c) c = U.protect[lc] = substringForms(lc, U).filter(function (f) { return f !== lc; });
+    return c;
+  }
+  function formsInPhrase(lc, U) {
+    var c = U.ntp[lc];
+    if (!c) {
+      var k = formKey(lc);
+      c = U.ntp[lc] = substringForms(k, U).filter(function (f) { return new RegExp('(^|[^a-z0-9])' + reEsc(formKey(f)) + '(?![a-z0-9])').test(k); });
+    }
+    return c;
+  }
+
   function buildRedactor() {
     var openNames = Object.create(null), openEnt = Object.create(null), veiled = Object.create(null), held = [];
     var primary = Object.create(null), aliasOnly = Object.create(null);
@@ -1051,9 +1107,14 @@
       if (c.length > 1) forms[k].alts = c.slice(1).map(function (x) { return x.held; });
     });
     var list = Object.keys(forms).sort(function (a, b) { return b.length - a.length; });
+    var U = formUniverse();
+    if (!list.every(function (f) { return U.set[f]; })) U = null;
+    var isForm = function (f) { return forms[f] !== undefined; };
     // Names the reader may see that contain a held name ("Ocean Beach Lab"
     // holds "Ocean Beach"): their spans are left alone.
-    var protect = Object.keys(openNames).filter(function (lc) {
+    var protect = Object.keys(openNames).filter(U ? function (lc) {
+      return formsInside(lc, U).some(isForm);
+    } : function (lc) {
       return list.some(function (f) { return f !== lc && lc.indexOf(f) >= 0; });
     }).sort(function (a, b) { return b.length - a.length; });
     // Only a name protects. An alias is what a guide or an index calls a
@@ -1088,7 +1149,8 @@
     store.rows('not_person_phrase').forEach(function (r) {
       var lc = String(r.phrase || '').toLowerCase(), own = keyOfId[r.entity_id];
       if (!lc || protect.indexOf(lc) >= 0) return;
-      var inside = list.filter(function (f) { return new RegExp('(^|[^a-z0-9])' + reEsc(formKey(f)) + '(?![a-z0-9])').test(formKey(lc)); });
+      var inside = U ? formsInPhrase(lc, U).filter(isForm)
+        : list.filter(function (f) { return new RegExp('(^|[^\\p{L}\\p{N}])' + reEsc(formKey(f)) + '(?![\\p{L}\\p{N}])', 'u').test(formKey(lc)); });
       if (inside.length && inside.every(function (f) {
         var fm = forms[formKey(f)];
         return fm && fm.held.entity.key === own && !(fm.alts || []).some(function (a) { return a.entity.key !== own; });
@@ -1107,13 +1169,15 @@
     redactor.names = held.map(function (h) { return h.name; });
     redactor.forms = forms;
     redactor.siCache = Object.create(null);
-    redactor.re = list.length ? new RegExp('(^|[^A-Za-z0-9])(' + list.map(formPat).join('|') + ')(?![A-Za-z0-9])', 'gi') : null;
-    redactor.nameRe = labels.length ? new RegExp('(^|[^A-Za-z0-9])(' + labels.map(reEsc).join('|') + ')(?![A-Za-z0-9])', 'g') : null;
-    // Whole words only, with a possessive or plural ending: an open name
-    // guards itself ("Brian's", "Brians"), not the start of a longer held
-    // name ("Brian" is no guard on "Briana").
+    // Held names and stand-ins are whole words in any alphabet, as the guard
+    // reads them: a held "Ali" is not redacted out of "Alié".
+    redactor.re = list.length ? new RegExp('(^|[^\\p{L}\\p{N}])(' + list.map(formPat).join('|') + ')(?![\\p{L}\\p{N}])', 'giu') : null;
+    redactor.nameRe = labels.length ? new RegExp('(^|[^\\p{L}\\p{N}])(' + labels.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}])', 'gu') : null;
+    // Whole words only, in any alphabet, with a possessive or plural ending:
+    // an open name guards itself ("Brian's", "Brians"), not the start of a
+    // longer held name ("Brian" is no guard on "Briana", "Jos" none on "José").
     redactor.protectList = protect.slice();
-    redactor.protect = protect.length ? new RegExp('(^|[^A-Za-z0-9])((?:' + protect.map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![A-Za-z0-9]))", 'gi') : null;
+    redactor.protect = protect.length ? new RegExp('(^|[^\\p{L}\\p{N}])((?:' + protect.map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![\\p{L}\\p{N}]))", 'giu') : null;
     // A held one-word mission title used as a street name ("Sunset Dr",
     // round sixteen) is the street, not the mission: it is kept like an open
     // name that holds a held one. Only a name held as a mission (a name a

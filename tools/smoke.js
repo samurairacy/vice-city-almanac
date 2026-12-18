@@ -1772,16 +1772,16 @@ function huntSetup(VCA) {
     const own = e ? [e.name].concat(e.aliases || []).map(words).reduce((a, b) => a.concat(b), []) : w;
     return {
       h, multi: h.name.split(/\s+/).length >= 2, exact: [h.name, bare],
-      re: new RegExp('(^|[^A-Za-z0-9])(' + alts.join('|') + ')(?![A-Za-z0-9])', 'gi'),
+      re: new RegExp('(^|[^\\p{L}\\p{N}])(' + alts.join('|') + ')(?![\\p{L}\\p{N}])', 'giu'),
       // One word counts for people and gangs (round thirteen), by the engine's list.
       slug: (vis.slugCounts ? vis.slugCounts(w, e && e.type) : w.length >= 2) ? new RegExp('(^|[^a-z0-9])' + w.map(reEsc).join('(?:[-_+ ]|%20)') + '(?![a-z0-9])') : null,
       slugText: w.join('-'), own
     };
   });
-  // Whole words, with a possessive or plural ending, as the redactor
-  // guards them: an open name is no blank on the start of a longer held
-  // one ("Brian" in "Briana").
-  const protRe = prot.length ? new RegExp('(^|[^A-Za-z0-9])((?:' + prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![A-Za-z0-9]))", 'gi') : null;
+  // Whole words in any alphabet, with a possessive or plural ending, as the
+  // redactor guards them: an open name is no blank on the start of a longer
+  // held one ("Brian" in "Briana", "Jos" in "José").
+  const protRe = prot.length ? new RegExp('(^|[^\\p{L}\\p{N}])((?:' + prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![\\p{L}\\p{N}]))", 'giu') : null;
   // The engine's list also holds the slugs of open entries whose names hold a held one.
   const protSlugs = vis.protectedSlugs ? vis.protectedSlugs() : prot.map((p) => words(p).join('-'));
   return { hunters, protRe, protSlugs };
@@ -2391,6 +2391,7 @@ priceCellFixture();
 groupHeadsFixture();
 heldSourceKeyFixture();
 guardBoundsFixture();
+nameInNameFixture();
 notes.push('pictures: ' + IMAGE_BY_FILE.size + ' in the export, ' + imagesSeen + ' address(es) read on rendered pages');
 expectAbsent();
 chapterGrammar();
@@ -2557,7 +2558,8 @@ function heldSourceKeyFixture() {
 // held "Briana", which once printed in any sentence because the guard matched
 // its first five letters. At every position, each held one-word person or
 // group whose name has an open name inside it (not as a whole word) is put in
-// a plain sentence; the redactor must not print it. Each open name the
+// a plain sentence; the redactor must not print it. "Inside" is read by
+// any alphabet, so a name cut off by an accented letter is tried too. Each open name the
 // guard covers must still be guarded with "'s" and with a plural "s".
 function guardBoundsFixture() {
   const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -2566,13 +2568,16 @@ function guardBoundsFixture() {
     st.setup();
     const prot = vis.protectedNames().map((x) => x.toLowerCase());
     vis.heldNames().forEach((h) => {
-      if (h.alias || !/^(character|faction)$/.test(h.type) || /\s/.test(h.name)) return;
+      // Every held name and alias, of any kind, where an open guarded name
+      // starts a word inside it and is cut off by a letter or digit of any
+      // alphabet: "Brian" in "Briana", "Jos" in "José". Only these pairs can
+      // slip past a guard bounded by A to Z; they are the ones tried.
       const lc = h.name.toLowerCase();
       if (prot.indexOf(lc) >= 0) return;
-      if (!prot.some((p) => lc.indexOf(p) >= 0 && !new RegExp('(^|[^a-z0-9])' + esc(p) + '(?![a-z0-9])').test(lc))) return;
+      if (!prot.some((p) => new RegExp('(^|[^\\p{L}\\p{N}])' + esc(p) + '[\\p{L}\\p{N}]', 'u').test(lc))) return;
       tried++;
       const out = vis.redact('Later that night ' + h.name + ' calls again.');
-      if (new RegExp('(^|[^A-Za-z0-9])' + esc(h.name) + '(?![A-Za-z0-9])').test(out)) { printed++; fail('guard bounds [' + st.name + ']: the held ' + h.key + ' prints in a plain sentence, guarded by an open name inside its own'); }
+      if (new RegExp('(^|[^A-Za-z0-9])' + esc(h.name) + '(?![A-Za-z0-9])').test(out)) { printed++; fail('guard bounds [' + st.name + ']: the held ' + h.key + (h.alias ? ' (its alias "' + h.name + '")' : '') + ' prints in a plain sentence, guarded by an open name inside its own'); }
     });
     // The guard still covers an open name's possessive and plural.
     const openForm = new Map();
@@ -2588,6 +2593,50 @@ function guardBoundsFixture() {
   });
   profile.reset();
   notes.push('guard bounds: ' + tried + ' held name(s) with an open name inside them tried, ' + (printed ? printed + ' printed' : 'none printed') + '; ' + ended + ' possessive and plural line(s), ' + (lost ? lost + ' not guarded' : 'all guarded'));
+}
+
+// An open entry whose own name contains, as whole words, the name of an entry
+// held at the same position prints that held name in every title, row and
+// result (titles go through vis.name, which asks only whether the entry itself
+// is open). Each such pair is graded, renamed, or reviewed in
+// tools/name-in-name-reviewed.json with a why.
+function nameInNameFixture() {
+  // Read here, not at the top level: the fixture is called before this point in the file.
+  const NIN_FILE = path.join(ROOT, 'tools', 'name-in-name-reviewed.json');
+  let reviewed = [];
+  try { reviewed = JSON.parse(fs.readFileSync(NIN_FILE, 'utf8')).pairs || []; } catch (err) { fail('names in names: tools/name-in-name-reviewed.json does not parse: ' + err.message); return; }
+  const ok = new Set(reviewed.map((r) => r.open + ' > ' + r.held)), met = new Set();
+  const ntp = new Set(store.rows('not_person_phrase').map((r) => String(r.phrase).toLowerCase()));
+  const words = (x) => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const namesOf = (e) => [e.name].concat(e.aliases || []).filter((n) => n && String(n).trim().length > 1);
+  // Smoke's own planted entries (the clip fixture's held name inside an open
+  // place, on purpose) are not the data under review.
+  const ents = store.entities().filter((e) => !/^[a-z-]+:smoke-/.test(e.key));
+  let pairs = 0, states = 0;
+  STATES.forEach((st) => {
+    st.setup(); states++;
+    const open = [], held = new Map(), openForms = new Set();
+    ents.forEach((e) => { if (vis.entity(e).open) { open.push(e); namesOf(e).forEach((n) => openForms.add(words(n).join(' '))); } });
+    ents.forEach((e) => { if (vis.entity(e).open) return; namesOf(e).forEach((n) => { const f = words(n).join(' '); if (f && !openForms.has(f)) { if (!held.has(f)) held.set(f, []); held.get(f).push(e.key); } }); });
+    open.forEach((o) => {
+      const w = words(o.name), whole = w.join(' ');
+      if (ntp.has(String(o.name).toLowerCase())) return;
+      const seen = new Set();
+      for (let i = 0; i < w.length; i++) for (let j = i + 1; j <= Math.min(w.length, i + 6); j++) {
+        const f = w.slice(i, j).join(' ');
+        if (f === whole || !held.has(f)) continue;
+        held.get(f).forEach((hk) => {
+          if (hk === o.key || seen.has(hk)) return; seen.add(hk);
+          const id = o.key + ' > ' + hk; pairs++;
+          if (ok.has(id)) { met.add(id); return; }
+          fail('names in names [' + st.name + '] ' + o.key + ': its name contains the name of ' + hk + ', held here; grade it, rename it, or review the pair in tools/name-in-name-reviewed.json');
+        });
+      }
+    });
+  });
+  profile.reset();
+  reviewed.forEach((r) => { const id = r.open + ' > ' + r.held; if (!met.has(id)) fail('names in names: ' + id + ' (tools/name-in-name-reviewed.json) no longer occurs at any position; take the row out'); if (!r.why) fail('names in names: ' + id + ' has no why'); });
+  notes.push('names in names: ' + states + ' position(s), ' + pairs + ' open name(s) containing a held one, ' + met.size + ' of ' + reviewed.length + ' reviewed pair(s) met');
 }
 
 function priceCellFixture() {

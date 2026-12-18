@@ -587,15 +587,15 @@ function huntSetup(VCA) {
     const own = e ? [e.name].concat(e.aliases || []).map(words).reduce((a, b) => a.concat(b), []) : w;
     return {
       h, multi: h.name.split(/\s+/).length >= 2, exact: [h.name, bare],
-      re: new RegExp('(^|[^A-Za-z0-9])(' + alts.join('|') + ')(?![A-Za-z0-9])', 'gi'),
+      re: new RegExp('(^|[^\\p{L}\\p{N}])(' + alts.join('|') + ')(?![\\p{L}\\p{N}])', 'giu'),
       slug: w.length >= 2 ? new RegExp('(^|[^a-z0-9])' + w.map(reEsc).join('(?:[-_+ ]|%20)') + '(?![a-z0-9])') : null,
       slugText: w.join('-'), own
     };
   });
-  // Whole words, with a possessive or plural ending, as the redactor
-  // guards them: an open name is no blank on the start of a longer held
-  // one ("Brian" in "Briana").
-  const protRe = prot.length ? new RegExp('(^|[^A-Za-z0-9])((?:' + prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![A-Za-z0-9]))", 'gi') : null;
+  // Whole words in any alphabet, with a possessive or plural ending, as the
+  // redactor guards them: an open name is no blank on the start of a longer
+  // held one ("Brian" in "Briana", "Jos" in "José").
+  const protRe = prot.length ? new RegExp('(^|[^\\p{L}\\p{N}])((?:' + prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![\\p{L}\\p{N}]))", 'giu') : null;
   // As smoke reads them (round twenty-two): the open names and the open
   // entries' own keys, so an alias the rule no longer protects (it holds a
   // held name) leaves the entry's own address passed.

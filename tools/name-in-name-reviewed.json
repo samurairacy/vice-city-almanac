@@ -1,0 +1,130 @@
+{
+  "_about": "Open names that contain a name the rule holds at the same reader position, reviewed one by one (D-089 follow-up, the spoiler-rule engineer). tools/smoke.js fails on any open entry whose own name contains, as whole words, the name of an entry held at that position, unless the held name is also the name of an entry open there, the open name is a not_this_person phrase, or the pair is listed here with a why. A listed pair that no longer occurs at any position also fails, so the list stays true. Aliases are not checked here: an alias prints only through the redactor.",
+  "pairs": [
+    {
+      "open": "vehicle:declasse-endurance-mamba-gt",
+      "held": "vehicle:declasse-mamba-gt",
+      "why": "A different car: a rebuilt edition of the same model, and its own summary says it is not the one held. The model name tells nothing of the held car's job."
+    },
+    {
+      "open": "tattoo:drama-masks-and-dice",
+      "held": "character:dice",
+      "why": "A tattoo design; dice are an ordinary picture, not the held person."
+    },
+    {
+      "open": "tattoo:flaming-dice",
+      "held": "character:dice",
+      "why": "A tattoo design; dice are an ordinary picture, not the held person."
+    },
+    {
+      "open": "tattoo:loaded-dice",
+      "held": "character:dice",
+      "why": "A tattoo design; dice are an ordinary picture, not the held person."
+    },
+    {
+      "open": "tattoo:smoking-revolver-and-dice",
+      "held": "character:dice",
+      "why": "A tattoo design; dice are an ordinary picture, not the held person."
+    },
+    {
+      "open": "location:ernestos-pawn",
+      "held": "character:ernesto",
+      "why": "The overseer's ruling (round twenty-seven): nothing in the data ties the shop to the held person; a shop's owner's first name, printed whole by the protect rule."
+    },
+    {
+      "open": "animal:indian-peacock",
+      "held": "location:peacock-jewelers",
+      "why": "A bird species; the held shop is a jeweller with the same word in its name."
+    },
+    {
+      "open": "region:peacock-bay",
+      "held": "location:peacock-jewelers",
+      "why": "A district of the map; the held shop is a jeweller elsewhere with the same word in its name."
+    },
+    {
+      "open": "region:peacock-estates",
+      "held": "location:peacock-jewelers",
+      "why": "A district of the map; the held shop is a jeweller elsewhere with the same word in its name."
+    },
+    {
+      "open": "tattoo:reaper-with-peacock",
+      "held": "location:peacock-jewelers",
+      "why": "A tattoo design showing the bird; not the held shop."
+    },
+    {
+      "open": "vehicle:western-peacock-sovereign",
+      "held": "location:peacock-jewelers",
+      "why": "A motorcycle edition; not the held shop."
+    },
+    {
+      "open": "location:vortex-and-percys-general-store",
+      "held": "character:percy",
+      "why": "A gas station in another county; the held entry is an animal at a mansion. Nothing ties them."
+    },
+    {
+      "open": "media:the-tyrone-show",
+      "held": "mission:tyrone",
+      "why": "A television sitcom; the held mission and person are a dealer in another part of the map. Nothing ties them."
+    },
+    {
+      "open": "location:randys-big-gas-mart",
+      "held": "character:randy",
+      "why": "A convenience store; the held person is a car fence. Nothing in the data ties them."
+    },
+    {
+      "open": "media:the-tyrone-show",
+      "held": "character:tyrone",
+      "why": "A television sitcom; the held person is a dealer. Nothing ties them."
+    },
+    {
+      "open": "vehicle:gallivanter-pink-sunset-baller",
+      "held": "mission:sunset",
+      "why": "A colour scheme's name, an ordinary word; the held mission's title is the same word."
+    },
+    {
+      "open": "vehicle:maibatsu-sunset-sanchez",
+      "held": "mission:sunset",
+      "why": "A colour scheme's name, an ordinary word; the held mission's title is the same word."
+    },
+    {
+      "open": "weapon:neon-sunset-type-9",
+      "held": "mission:sunset",
+      "why": "A weapon finish named for a colour, an ordinary word; the held mission's title is the same word."
+    },
+    {
+      "open": "tattoo:trust-me",
+      "held": "trophy:trust",
+      "why": "A tattoo design's two ordinary words; the held trophy's one-word title is not named by it."
+    },
+    {
+      "open": "tattoo:lucky-bird",
+      "held": "character:lucky",
+      "why": "A tattoo design; an ordinary word, not the held person."
+    },
+    {
+      "open": "character:sam-the-bookie",
+      "held": "character:sam-mud-club",
+      "why": "A different person: a voice-cast role with its own name; the held entry is another person with the same first name."
+    },
+    {
+      "open": "animal:scarlet-macaw",
+      "held": "character:grayson-roadside-medium",
+      "why": "A bird species; the held person's alias is the same word."
+    },
+    {
+      "open": "vehicle:andrew-nodes-thrax",
+      "held": "character:ch1-key-lento-gun-shop-owner",
+      "why": "A different person, named with a surname as a mansion's owner; the held entry is a shop worker known by a first name only."
+    },
+    {
+      "open": "vehicle:mammoth-dodo",
+      "held": "animal:dodo",
+      "why": "An aircraft model's name; the held entry is a bird."
+    },
+    {
+      "open": "activity:wheelchair-robbery",
+      "held": "vehicle:wheelchair",
+      "why": "A robbery event named for an ordinary object; it says nothing of the held entry, an unlisted vehicle."
+    }
+  ]
+}

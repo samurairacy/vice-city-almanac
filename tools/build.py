@@ -1372,6 +1372,26 @@ def webp_size(data):
 
 
 _HELD_NAMES = {}
+_REVIEWED_PAIRS = None
+
+
+def reviewed_name_pairs():
+    """(open entry, held entry) pairs in tools/name-in-name-reviewed.json: an
+    open name that contains a held one, read one by one as a look-alike."""
+    global _REVIEWED_PAIRS
+    if _REVIEWED_PAIRS is None:
+        _REVIEWED_PAIRS = set()
+        path = Path(ROOT) / "tools" / "name-in-name-reviewed.json"
+        if path.exists():
+            try:
+                doc = json.loads(path.read_text(encoding="utf-8"))
+            except ValueError as err:
+                R.add("Values not understood", f"tools/name-in-name-reviewed.json does not parse ({err}); no reviewed pairs")
+                doc = {}
+            for p in doc.get("pairs") or []:
+                if isinstance(p, dict) and isinstance(p.get("open"), str) and isinstance(p.get("held"), str) and p.get("why"):
+                    _REVIEWED_PAIRS.add((p["open"], p["held"]))
+    return _REVIEWED_PAIRS
 
 
 def held_names(model, grade):
@@ -1498,7 +1518,20 @@ def load_images(model):
         # this tracked file: none may name an entry graded above the picture
         # (D-079; the page would hold the picture, and the file would name it).
         said = " " + " ".join([r["alt"], r["publisher"], r["shows"], r["rationale"]]).lower() + " "
-        named = sorted(k for k, n in held_names(model, spoiler) if re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", said))
+        # The entry's own name prints in its title wherever it is open. A held
+        # name that is exactly that name is printed there too, as the redactor
+        # reads it (js/profile.js); one it merely contains passes only as a
+        # reviewed look-alike (tools/name-in-name-reviewed.json). Either way
+        # the entry's own names are taken out first, so a held name said
+        # anywhere else still refuses the picture.
+        bound = lambda n: r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])"
+        own = sorted({n.strip().lower() for n in [e.get("name")] + list(e.get("aliases") or []) if isinstance(n, str) and n.strip()}, key=len, reverse=True)
+        bare = said
+        for n in own:  # whole phrases, with a possessive or plural ending (as js/profile.js guards)
+            bare = re.sub(r"(?<![a-z0-9])" + re.escape(n) + r"(?:['\u2019]s|e?s)?(?![a-z0-9])", " ", bare)
+        pairs = reviewed_name_pairs()
+        named = sorted({k for k, n in held_names(model, spoiler)
+                        if n not in own and re.search(bound(n), bare if (ent_key, k) in pairs else said)})
         if named:
             R.add("Fatal", f"{where}: its alt, credit, shows or rationale names entries graded above the picture: {', '.join(named[:5])}")
             continue
