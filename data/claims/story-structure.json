@@ -49297,7 +49297,32 @@
       "most side content after credits",
       "who still has missions after the credits"
     ],
-    "entities": [],
+    "entities": [
+      "mission:ch1-hamlet-flyer-night-hunt",
+      "mission:ch1-key-lento-shop-check-in",
+      "mission:ch1-pelican-valley-tree-search",
+      "mission:ch2-cottonmouth-lake-night-search",
+      "mission:ch3-belville-initiation",
+      "mission:ch3-belville-joining-fee",
+      "mission:ch3-belville-new-house-deliveries",
+      "mission:ch3-belville-warehouse-meeting",
+      "mission:ch3-condo-helipad-skydive",
+      "mission:ch3-la-perle-garage-bike-tests",
+      "mission:ch3-north-vice-city-van-recovery",
+      "mission:ch3-sundown-airfield-flight",
+      "mission:ch4-balsero-export-convoy",
+      "mission:ch4-dalton-island-club-car",
+      "mission:ch4-kelly-county-water-pickup-run",
+      "mission:ch4-leonard-county-final-run",
+      "mission:ch4-mariana-field-delivery-run",
+      "mission:ch4-waxman-island-yard-car",
+      "mission:ch4-wild-hog-seaplane-run",
+      "mission:collect-moses-gift",
+      "mission:lake-leonida-bunker-retest",
+      "mission:southside-river-boat-sanctuary-raid",
+      "mission:veteran-hunted",
+      "mission:watson-bay-fracking-site"
+    ],
     "sources": [
       {
         "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/",
@@ -58923,5 +58948,65 @@
     "version": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "story-structure.main-missions-no-missable-listed",
+    "text": "No missables list read names a main story mission as one you can miss: Game Rant's and PowerPyx's lists tie missables to optional missions, chapter-only items, cars and collectibles, and name main missions only as cut-offs.",
+    "detail": "No source read says outright that no main mission can be missed. PowerPyx's 100% guide says nothing on its checklist is missable and that a few optional missions are; Game Rant calls its list short and still being tested. One mission the Almanac files as main is tagged optional by GTABase and reported missed by players; its page says so.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "confirmed",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "beginner"
+    ],
+    "tags": [
+      "missables",
+      "story",
+      "completion"
+    ],
+    "asks": [
+      "can you miss story missions",
+      "are main missions missable",
+      "can i miss a main mission",
+      "missable story missions"
+    ],
+    "entities": [
+      "system:completion-checklist"
+    ],
+    "sources": [
+      {
+        "url": "https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Missables are side missions, items, collectibles, cars, money; main missions named only as cut-offs and points of no return."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Nothing on the checklist is missable; a few optional missions are; says nothing on main missions."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-18",
+    "version": null,
+    "patched_by": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "story-structure.lost-for-good-overview"
+      }
+    ],
+    "dispute": null,
+    "impact": 2
   }
 ]

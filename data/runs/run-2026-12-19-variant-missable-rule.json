@@ -1,0 +1,37 @@
+{
+ "run": {
+  "key": "run-2026-12-19-variant-missable-rule",
+  "kind": "sweep",
+  "started_on": "2026-12-19",
+  "ended_on": "2026-12-19",
+  "model": "Opus 5.5, overseen by Fable 5.2",
+  "domains": [
+   "arsenal"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "arsenal.variants-which-can-be-missed",
+   "checked_on": "2026-12-19",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run. One tier-2 source states the rule; the tier-4 table agrees row by row."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://screenrant.com/gta-6-unique-weapons-locations",
+   "retrieved_on": "2026-12-19",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in full."
+  },
+  {
+   "url": "https://outputlag.com/guides/gta-6-unique-weapons-locations",
+   "retrieved_on": "2026-12-19",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read; the first three quarters verbatim, the tail summarised."
+  }
+ ]
+}

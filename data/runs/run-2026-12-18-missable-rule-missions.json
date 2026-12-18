@@ -1,0 +1,51 @@
+{
+ "run": {
+  "key": "run-2026-12-18-missable-rule-missions",
+  "kind": "sweep",
+  "started_on": "2026-12-18",
+  "ended_on": "2026-12-18",
+  "model": "Opus 5.5, overseen by Fable 5.2",
+  "domains": [
+   "story-structure"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "story-structure.main-missions-no-missable-listed",
+   "checked_on": "2026-12-18",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run. Says what the lists read show; no source says in terms that no main mission can be missed."
+  },
+  {
+   "claim": "story-structure.side-strands-longest",
+   "checked_on": "2026-12-18",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx's Strangers & Freaks page read again: unmarked questlines stay after the story; five missions carry the mark, none of those tied here. Three unmarked missions left untied where a player report says otherwise, and one graded above the note."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6",
+   "retrieved_on": "2026-12-18",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in full."
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide",
+   "retrieved_on": "2026-12-18",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read; the article verbatim, the tail summarised."
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions",
+   "retrieved_on": "2026-12-18",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read; the article verbatim, the tail summarised."
+  }
+ ]
+}
