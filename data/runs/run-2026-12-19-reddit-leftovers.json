@@ -1,0 +1,69 @@
+{
+ "run": {
+  "key": "run-2026-12-19-reddit-leftovers",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-19",
+  "model": "Opus 5.5, overseen by Fable 5.2",
+  "domains": [
+   "community"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "community.police-ram-motorbikes",
+   "checked_on": "2026-12-19",
+   "outcome": "initial",
+   "status": "lead",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "community.dr-froogal-back-room",
+   "checked_on": "2026-12-19",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "community.bargain-world-sale-rack",
+   "checked_on": "2026-12-19",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "community.partner-fence-waypoint",
+   "checked_on": "2026-12-19",
+   "outcome": "strengthened",
+   "status": "anecdotal",
+   "was": "lead",
+   "note": "Raised from lead to anecdotal: a second thread (relay record 72) joins the first, in which one player tested it and it worked and another's attempt did not, as the note says."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://chatgpt.com/c/6b1f9cce-e904-83ec-ade2-2b560776778b",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://chatgpt.com/c/6b1f9f89-c330-83ec-8b56-2d45a0e1543a",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA6/comments/1ycf6a4/its_insane_how_good_the_clothing_stores_are/",
+   "retrieved_on": "2026-12-14",
+   "access": "relay",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTAVI/comments/1ybf9rb/gta_6_motorcycle_tier_list_all_55_bikes_ranked/",
+   "retrieved_on": "2026-12-14",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}

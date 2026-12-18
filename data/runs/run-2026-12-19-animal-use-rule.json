@@ -1,0 +1,59 @@
+{
+ "run": {
+  "key": "run-2026-12-19-animal-use-rule",
+  "kind": "sweep",
+  "started_on": "2026-12-19",
+  "ended_on": "2026-12-19",
+  "model": "Opus 5.5, overseen by Fable 5.2",
+  "domains": [
+   "progression",
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "world-activities.animal-study-binoculars",
+   "checked_on": "2026-12-19",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Red Bull and The Click: study logs an animal in the Progress index; 100 of 255 needed."
+  },
+  {
+   "claim": "progression.ch2-motel-outdoor-gym",
+   "checked_on": "2026-12-19",
+   "outcome": "revised",
+   "status": "anecdotal",
+   "note": "Grade lowered from 2 to 1 on review: the text says only that the Port Gellhorn motel has a small free outdoor gym, which the grade-1 entries already say; at grade 2 a reader at Chapter 1 or 2 with ceiling 1 saw the gym's page without its only note. Status unchanged."
+  },
+  {
+   "claim": "world-activities.hunting-sell-to-bret",
+   "checked_on": "2026-12-19",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "PowerPyx and Red Bull: huntable animals delivered to Bret as Jason after Veteran Hunted; good or pristine only."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.redbull.com/int-en/gta-6-wildlife",
+   "retrieved_on": "2026-12-19",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in full."
+  },
+  {
+   "url": "https://www.theclick.gg/gta-6-all-animal-locations",
+   "retrieved_on": "2026-12-19",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in full."
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-hunting-animals",
+   "retrieved_on": "2026-12-19",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read; the list verbatim, the tail summarised."
+  }
+ ]
+}
