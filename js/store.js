@@ -2751,8 +2751,12 @@
       // list"), which gives the count and where the game keeps it. The list follows it.
       var gx = groupExtra();
       // Read in the first twenty, before the re-ranker: the note says what it answers.
+      // And in whatever ties with the twentieth: a tie is ordered by key, so a cut inside one would turn on
+      // how a note is named ("aircraft": the list's note sat twenty-first of a tie once four settings were added).
       // Not when the question ranks the members ("cheapest tattoo", "best smg"): the note that ranks them answers it.
-      for (var gj = 0; gj < Math.min(hits.length, RANK_DEPTH) && !lead && !group.ranked && !group.buying; gj++) {
+      var gd = Math.min(hits.length, RANK_DEPTH);
+      while (gd > 0 && gd < hits.length && hits[gd].score === hits[gd - 1].score) gd++;
+      for (var gj = 0; gj < gd && !lead && !group.ranked && !group.buying; gj++) {
         var gc = hits[gj].kind === 'claim' ? claimByKey.get(hits[gj].key) : null;
         if (gc && (gc.asks || []).some(function (a) {
           // every word, the list words too (words() reads "all" and "list" as stop words)
