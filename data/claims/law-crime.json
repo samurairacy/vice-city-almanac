@@ -2954,7 +2954,9 @@
       "after getting busted location"
     ],
     "entities": [
-      "system:busted-and-wasted"
+      "system:busted-and-wasted",
+      "term:police-stations",
+      "term:hospitals"
     ],
     "sources": [
       {
@@ -3021,7 +3023,9 @@
       "spawn point after death"
     ],
     "entities": [
-      "system:busted-and-wasted"
+      "system:busted-and-wasted",
+      "term:police-stations",
+      "term:hospitals"
     ],
     "sources": [
       {
@@ -36426,5 +36430,168 @@
     "version": null,
     "dispute": null,
     "impact": 1
+  },
+  {
+    "id": "law-crime.robbery-venues-not-missable",
+    "text": "Robbery venues are not missable: PowerPyx's 100% checklist counts stick-ups, smash 'n' grabs, Payday Loans, bank jobs, vaults and gang operations, and says nothing on it is missable, as all of it can be done after the story.",
+    "detail": "Red Bull lists bank jobs and vaults as after-story work and says a gang operation can be finished once it reopens; GAMES.GG says vault jobs stay available after the story. What you take is another matter: held notes say standout cars, weapon variants, watches and cards do not come back.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "beginner"
+    ],
+    "tags": [
+      "robberies",
+      "missables",
+      "completion"
+    ],
+    "asks": [
+      "can you miss robberies",
+      "are robberies missable",
+      "do robberies stay after the story",
+      "can i rob banks after the story",
+      "missable robbery locations"
+    ],
+    "entities": [
+      "activity:store-robbery",
+      "activity:smash-n-grab",
+      "activity:payday-loans",
+      "activity:small-bank-jobs",
+      "activity:bank-robbery",
+      "activity:large-bank-vaults",
+      "activity:illegal-operation-raid",
+      "system:completion-checklist"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-100-completion-checklist",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Nothing on the 100% list is missable; robbery lines on the list; operations respawn."
+      },
+      {
+        "url": "https://www.redbull.com/gb-en/gta-6-things-to-do-after-main-story",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Bank jobs and vaults as after-story work; operations reopen."
+      },
+      {
+        "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-bank-heists-guide-vault-access-clean-getaways",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Vault jobs remain available after the story."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "patched_by": null,
+    "related": [],
+    "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "law-crime.safes-count",
+    "text": "The fan map gta6-maps.net lists 324 safes: 202 in Vice City, 54 around Port Gellhorn, 43 in Ambrosia, 24 in the Keys and one in Grassrivers. It adds more as players find them.",
+    "detail": "Other fan maps give other totals, and every count is still growing; none is from Rockstar.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "safes"
+    ],
+    "asks": [
+      "how many safes are there",
+      "all safe locations",
+      "safe codes gta 6",
+      "number of safes"
+    ],
+    "entities": [
+      "term:safes"
+    ],
+    "sources": [
+      {
+        "url": "https://gta6-maps.net/categories/safes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Count and the split by region; FAQ says spots are added as found."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "patched_by": null,
+    "related": [],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "law-crime.safes-how-they-open",
+    "text": "Safes with a keypad open with a code found nearby (a note, a screen, a wall map) or a sticky bomb; safes without one are opened by turning the lock with the right stick, a fan map says.",
+    "detail": "It adds that gang and story safes keep fixed codes while store, pawn-shop and bank safes get a new one in each save.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "optimiser"
+    ],
+    "tags": [
+      "robberies",
+      "safes"
+    ],
+    "asks": [
+      "how to open a safe",
+      "safe code not working",
+      "open safe without code"
+    ],
+    "entities": [
+      "term:safes"
+    ],
+    "sources": [
+      {
+        "url": "https://gta6-maps.net/categories/safes",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "How keypad and dial safes open; which codes are fixed."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "patched_by": null,
+    "related": [],
+    "dispute": null,
+    "impact": 2
   }
 ]

@@ -1311,7 +1311,9 @@
       "region:leonida",
       "location:pay-n-spray",
       "location:ammu-nation-stores",
-      "location:gas-station"
+      "location:gas-station",
+      "term:street-food-vendors",
+      "term:cafes"
     ],
     "sources": [
       {
@@ -59874,7 +59876,8 @@
     ],
     "entities": [
       "location:rivo-bridge",
-      "region:rialto-islands"
+      "region:rialto-islands",
+      "term:tolls"
     ],
     "sources": [
       {
@@ -60632,6 +60635,97 @@
     "version": null,
     "patched_by": null,
     "related": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.fire-stations-count",
+    "text": "The fan map gta6-maps.net lists 17 fire stations: 11 in Vice City and two each around Port Gellhorn, the Keys and Ambrosia; Belville Fire Department and Key Lento Fire Dept are among them.",
+    "detail": "The map says nothing of anything to do at a station.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "places"
+    ],
+    "asks": [
+      "fire station locations",
+      "where are the fire stations",
+      "how many fire stations"
+    ],
+    "entities": [
+      "term:fire-stations"
+    ],
+    "sources": [
+      {
+        "url": "https://gta6-maps.net/categories/fire-stations",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Count, split by region and five named stations."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "patched_by": null,
+    "related": [],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.ghost-of-rockledge-rd-listed",
+    "text": "gta6-maps.net lists a random event called The Ghost of Rockledge Rd in Vice City, about 590 m from a place it calls Main Gate, with no description.",
+    "detail": "Whether it is the ghost met on night roads who haunts your car is not known.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "easter-eggs",
+      "random-events"
+    ],
+    "asks": [
+      "ghost of rockledge rd",
+      "rockledge road ghost",
+      "ghost random event vice city"
+    ],
+    "entities": [
+      "activity:ghost-of-rockledge-rd"
+    ],
+    "sources": [
+      {
+        "url": "https://gta6-maps.net/categories/random-events",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "The entry, its region and distance; no description."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "patched_by": null,
+    "related": [],
     "dispute": null,
     "impact": 1
   }

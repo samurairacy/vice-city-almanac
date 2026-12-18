@@ -1,0 +1,44 @@
+{
+ "run": {
+  "key": "run-2026-12-14-robbery-missable",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5, overseen by Fable 5.2",
+  "domains": [
+   "law-crime"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "law-crime.robbery-venues-not-missable",
+   "checked_on": "2026-12-14",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run. Kept at reported: one source (PowerPyx) states it for every kind of robbery and the second (Red Bull) supports only part, so the whole claim has one source."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://www.powerpyx.com/gta-6-100-completion-checklist",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read; the guide part verbatim, the tail summarised."
+  },
+  {
+   "url": "https://www.redbull.com/gb-en/gta-6-things-to-do-after-main-story",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in full."
+  },
+  {
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-bank-heists-guide-vault-access-clean-getaways",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok",
+   "note": "Read in full."
+  }
+ ]
+}

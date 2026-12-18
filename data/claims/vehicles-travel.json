@@ -3751,7 +3751,8 @@
       "system:vehicle-impound",
       "region:key-lento",
       "region:hamlet",
-      "region:ocean-beach"
+      "region:ocean-beach",
+      "term:police-stations"
     ],
     "sources": [
       {
@@ -4286,7 +4287,8 @@
       "fuel system electric"
     ],
     "entities": [
-      "system:fuel"
+      "system:fuel",
+      "term:ev-chargers"
     ],
     "sources": [
       {
@@ -9160,7 +9162,7 @@
   {
     "id": "vehicles-travel.class-emergency-vehicles",
     "text": "PowerPyx lists 7 emergency vehicles (Progress > Vehicles > Service > Emergency Vehicles), among them Declasse Ambulance, Hauners Brigade, MTL Pumper, Dingus Garda. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 7, in menu order: Declasse Ambulance, an unnamed second, Hauners Brigade, MTL Pumper, Dingus Garda, Brute Police Riot, ’99 Interstate Stockade. Where: PowerPyx's emergency page says they turn up at random around the map; its vehicles hub says nothing about where emergency vehicles are found.\nDexerto has pages for 5 of the 7.",
+    "detail": "PowerPyx's 7, in menu order: Declasse Ambulance, Interstate Ambulance, Hauners Brigade, MTL Pumper, Dingus Garda, Brute Police Riot, ’99 Interstate Stockade. Where: PowerPyx's emergency page says they turn up at random around the map; its vehicles hub says nothing about where emergency vehicles are found.\nDexerto has pages for 5 of the 7.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -9364,7 +9366,7 @@
   {
     "id": "vehicles-travel.class-transport-vehicles",
     "text": "PowerPyx lists 6 transport vehicles (Progress > Vehicles > Service > Transport Vehicles), among them Whiffler Bus, Whiffler Dashound, Brute Rental Bus, Hulls Seacab. Scan one with WAiNK or drive it to log it.",
-    "detail": "PowerPyx's 6, in menu order: 1 not yet named, then Whiffler Bus, Whiffler Dashound, Brute Rental Bus, Hulls Seacab and Taxi.\nDexerto has pages for 5 of the 6. PowerPyx's transport vehicles page says they turn up at random, with no fixed spot.",
+    "detail": "PowerPyx's 6, in menu order: Whiffler Airport Bus, Whiffler Bus, Whiffler Dashound, Brute Rental Bus, Hulls Seacab and Taxi; it gives the taxi no model, so no taxi here carries the class.\nDexerto has pages for 5 of the 6. PowerPyx's transport vehicles page says they turn up at random, with no fixed spot.",
     "action": null,
     "action_spoiler": null,
     "kind": "fact",
@@ -16578,7 +16580,8 @@
     ],
     "entities": [
       "mission:thrillbillies",
-      "location:thrillbilly-mud-club"
+      "location:thrillbilly-mud-club",
+      "term:vehicle-rentals"
     ],
     "sources": [
       {
@@ -80048,7 +80051,8 @@
       "western blood fever sovereign standout location"
     ],
     "entities": [
-      "vehicle:western-blood-fever-sovereign"
+      "vehicle:western-blood-fever-sovereign",
+      "term:fire-stations"
     ],
     "sources": [
       {
@@ -95236,7 +95240,7 @@
   {
     "id": "vehicles-travel.audacity-sandking-price",
     "text": "The AudaCity Sandking costs $4,400 to register and sells for $10,350 (gtaboss.gg).",
-    "detail": "Seats: 4 (gtadb.gg's vehicle list). Progress-menu class: Pickups (its own gtaboss.gg listing).",
+    "detail": "Seats: 4 (gtadb.gg's vehicle list). gtaboss.gg files it under Pickups, but PowerPyx's Progress-menu list of 17 pickups does not include it, so no menu class is given here.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -109836,6 +109840,191 @@
     "version": null,
     "patched_by": null,
     "related": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.tolls-how-they-work",
+    "text": "Tolls are taken automatically: How To Video Game drove through the Route 1 north plaza out of the Keys toward Hamlet and lost $5 from cash, no button pressed.",
+    "detail": "Its lanes read Vice Pass Only (the prepaid scheme) and Change, Receipts; drivers without a pass are billed by plate. It names no other plaza.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "mechanic",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "beginner",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "money"
+    ],
+    "asks": [
+      "how do tolls work",
+      "toll cost gta 6",
+      "where are the toll booths",
+      "vice pass"
+    ],
+    "entities": [
+      "term:tolls"
+    ],
+    "sources": [
+      {
+        "url": "https://howtovideogame.com/gta-6-toll-booths/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "First-hand test on PS5: $5, automatic, lane signs, Vice Pass."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "patched_by": null,
+    "related": [],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.ev-chargers-count",
+    "text": "The fan map gta6-maps.net lists 126 electric-vehicle chargers: 71 in Vice City, 20 each around Ambrosia and Port Gellhorn, 14 in the Keys and one in Grassrivers.",
+    "detail": null,
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "places"
+    ],
+    "asks": [
+      "where to charge an electric car",
+      "ev charger locations",
+      "charging stations"
+    ],
+    "entities": [
+      "term:ev-chargers"
+    ],
+    "sources": [
+      {
+        "url": "https://gta6-maps.net/categories/ev-chargers",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Count and the split by region."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "patched_by": null,
+    "related": [],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.vehicle-rentals-count",
+    "text": "gta6-maps.net lists eight places to rent a vehicle, seven in Vice City and one in Ambrosia, among them LomBike bicycle rentals, Stockyard Speedshop Rentals, Y Hotel Rentals and the Thrillbilly Mud Club's.",
+    "detail": "It lists no boat rental.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "places"
+    ],
+    "asks": [
+      "where to rent a car",
+      "vehicle rental locations",
+      "rent a bike gta 6"
+    ],
+    "entities": [
+      "term:vehicle-rentals"
+    ],
+    "sources": [
+      {
+        "url": "https://gta6-maps.net/categories/vehicle-rentals",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Count, split by region and five named."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "patched_by": null,
+    "related": [],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "vehicles-travel.car-dealerships-count",
+    "text": "gta6-maps.net lists five car dealerships, all in Vice City, among them Marlin Motors, Sunrise Premium Autos, the Übermacht Showroom and a Vapid dealership.",
+    "detail": "The page read does not settle whether you can buy a car at one.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "completionist",
+      "curious"
+    ],
+    "tags": [
+      "vehicles",
+      "places"
+    ],
+    "asks": [
+      "car dealership locations",
+      "can you buy cars from a dealership",
+      "where are the car dealers"
+    ],
+    "entities": [
+      "term:car-dealerships"
+    ],
+    "sources": [
+      {
+        "url": "https://gta6-maps.net/categories/car-dealers",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Count and the names."
+      }
+    ],
+    "first_seen": "2026-11-19",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "patched_by": null,
+    "related": [],
     "dispute": null,
     "impact": 1
   }

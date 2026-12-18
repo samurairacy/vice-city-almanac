@@ -5317,7 +5317,8 @@
     "aliases": [
       "Manhunt (Hyde Island)",
       "Hyde Island hunt",
-      "Hyde Island mission"
+      "Hyde Island mission",
+      "Hyde Island kidnapping"
     ],
     "attrs": {
       "kind": "stranger",
@@ -6275,10 +6276,7 @@
         "value": 4,
         "claim": "vehicles-travel.audacity-sandking-price"
       },
-      "menu_class": {
-        "value": "Pickups",
-        "claim": "vehicles-travel.audacity-sandking-price"
-      }
+      "menu_class": null
     },
     "sources": [
       "https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/",
@@ -9503,6 +9501,48 @@
     },
     "sources": [
       "https://meowdb.com/gta6/cast"
+    ]
+  },
+  {
+    "id": "mission:collect-tyrones-gift",
+    "type": "mission",
+    "name": "Collect Tyrone's Gift",
+    "summary": "Optional mission to pick up a gift from Tyrone at his place in La Perle.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [],
+    "attrs": {
+      "kind": "side",
+      "order": null,
+      "protagonist": null,
+      "giver": "character:tyrone",
+      "point_of_no_return": false,
+      "missable": null,
+      "unlocks": []
+    },
+    "sources": [
+      "https://www.gtabase.com/gta-6/strangers/collect-tyrones-gift"
+    ]
+  },
+  {
+    "id": "activity:tyrone-robbery-tips",
+    "type": "activity",
+    "name": "Tyrone's Robbery Tips",
+    "summary": "Leads on narcotics to steal around Vice City that Tyrone sends; they show under Robberies.",
+    "spoiler": 1,
+    "chapter": 3,
+    "aliases": [
+      "Tyrone robbery tips"
+    ],
+    "attrs": {
+      "kind": "robbery",
+      "repeatable": null,
+      "duo": null,
+      "trains": [],
+      "rewards": null
+    },
+    "sources": [
+      "https://www.gtabase.com/gta-6/strangers/tyrones-robbery-tips"
     ]
   }
 ]
