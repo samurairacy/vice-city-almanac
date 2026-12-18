@@ -2796,3 +2796,15 @@ questions for the kinds nobody discusses one by one.
 | A file reported by hash is frozen | A patch, ledger or diff reported to the overseer by hash is not rewritten without a new message. Files are written with plain line endings and hashed as written. The overseer compares the hash as its own step before applying, and reads the build's findings as well as its warnings |
 | The studio vehicle pictures | Three fan sites carry one studio picture per vehicle on the same pale backdrop. They are copies: the same picture is the lead image on another site's own vehicle pages, with that site's badge. They are not taken from the copiers under any credit. They can come in only through the step the owner set for that site, credited to it, and that step waits for the owner's word on the number |
 | What the wide search for vehicle pictures gave | About sixty sites read; 29 vehicles pictured; 542 at grade 0 and 40 graded without one |
+
+## D-090 · 2026-12-18 · The vehicle pictures come from the one site that made them, at the owner's word; how a refusing site can be credited for a picture
+
+| | |
+| :-- | :-- |
+| The owner's words | Told that 582 vehicles had no picture after the wide search, that the studio pictures on fan sites are copies of one site's own, and that the site's pages say all rights reserved: "yes go ahead, 582 it is then" |
+| What was taken | The site's vehicle list page was opened once in the owner's browser by the overseer and scrolled to its end. The list shows one small picture per vehicle, 320 by 180, which is already within the picture policy's size. Those were captured as shown. No vehicle's own page was opened, and no script or fetch tool requested anything from the site |
+| What it gave | 536 of the 582 entries matched a listed vehicle with a picture. 24 are listed without one and 22 are not listed. Sixteen are held back: fifteen are scenes from the game with people or places in frame, to be judged one by one under the picture policy, and one is damaged as served |
+| The browser's own limit | The browser let the page save one file and then asked its user whether the site may save more. That question is the user's. It was not answered and not worked around; the pictures were captured from the page as displayed instead |
+| The credit | Each picture credits the site by name and links the vehicle's page there, with the game named as its publisher's. This is the first credit to a site on the list of those that refuse automated reads (D-050) |
+| The rule in the build | A picture may credit a refusing site only where the owner ruled on that site by name, and the row must say so (`owner_ruling`, the number of this decision). The build fails a row from such a site without it, and fails the field on any other row. The list of ruled sites has one entry and one home, beside the list of refusing sites. Notes and source links from refusing sites stay refused as before |
+| What this does not cover | Other kinds of entry from the same site, and any other refusing site: each needs the owner's word again, with the number first |

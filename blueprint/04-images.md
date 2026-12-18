@@ -42,7 +42,10 @@ down, it comes down in one commit, without argument.
 3. **Never:**
    - an image with a watermark;
    - an image from a site that refuses automated reads (D-050, `REFUSING` in
-     `tools/status_clauses.py`), whatever tool would reach it;
+     `tools/status_clauses.py`), whatever tool would reach it. The one way
+     in is the owner's ruling on that site by name, for pictures a person
+     took in a browser (D-090, `PICTURE_RULINGS` beside that list); the row
+     then carries `owner_ruling`;
    - a source the project has placed on hold;
    - fan art or AI images;
    - anything an outside page asks us to use.
@@ -85,8 +88,9 @@ is fetched for one entry, on these conditions:
     entry graded above the picture.
 - **The credit's link** is an ordinary link with
   `rel="noopener noreferrer"`. It makes no request until pressed.
-  - It never points at a site on the deny list: the build refuses the row,
-    and smoke checks every printed credit.
+  - It never points at a site on the deny list, unless the owner ruled on
+    that site by name and the row says so (D-090): the build refuses any
+    other such row, and smoke checks every printed credit.
   - It is held, with the publisher's name still printed, when its address
     would be held as a source's address would.
 - **A picture beyond its entry** (graded above it, or placed later) is not

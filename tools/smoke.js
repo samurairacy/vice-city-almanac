@@ -1721,9 +1721,12 @@ function sourceTitles() {
     const src = store.source(f.source), tag = 'source peek [' + f.source + ' @ chapter ' + f.pos.chapter + ', ceiling ' + f.pos.ceiling + ']';
     if (!src || !recRoute) { fail(tag + ': no such source or no record route'); return; }
     profile.reset(); profile.placeAt({ chapter: f.pos.chapter }); profile.set({ ceiling: f.pos.ceiling });
-    const scope = 'source:' + src.key;
     const before = recRoute.handler({ key: src.key }, {}).html;
     if (huntDecode(before).indexOf(src.title) >= 0 || sourceLinks(src, before).length) { fail(tag + ': title or link shown before the peek, so the fixture cannot bite'); return; }
+    // The scope the reader's button carries (an opaque token, D-089), read from the page.
+    const sm = /data-act="peek" data-scope="(source:[^":]+)"/.exec(before);
+    if (!sm) { fail(tag + ': the held record has no peek button'); return; }
+    const scope = sm[1];
     vis.peek(scope);
     try {
       const after = recRoute.handler({ key: src.key }, {}).html;
@@ -2191,6 +2194,13 @@ const REFUSING = (() => {
   if (!m) { fail('smoke: tools/status_clauses.py has no REFUSING tuple'); return []; }
   return (m[1].match(/"([^"]+)"|'([^']+)'/g) || []).map((x) => x.slice(1, -1).toLowerCase());
 })();
+// D-090: a refusing site the owner ruled on by name, for pictures only.
+const PICTURE_RULED = (() => {
+  const src = fs.readFileSync(path.join(ROOT, 'tools', 'status_clauses.py'), 'utf8');
+  const m = /^PICTURE_RULINGS\s*=\s*\{([\s\S]*?)\}/m.exec(src);
+  if (!m) { fail('smoke: tools/status_clauses.py has no PICTURE_RULINGS'); return []; }
+  return (m[1].match(/"([^"]+)"\s*:/g) || []).map((x) => x.replace(/"\s*:$/, '').slice(1).toLowerCase());
+})();
 function creditLinks(html) {
   const out = [], re = /<figcaption class="efig-cap"[^>]*>([\s\S]*?)<\/figcaption>/g;
   let m;
@@ -2297,7 +2307,7 @@ for (const st of STATES) {
           if (!im) fail('image: a page prints ' + file + ', which no row of data/images.json names: ' + where);
           else if (heldNow.has(file)) fail('image leak [' + st.name + ']: ' + file + ' (' + im.entity + ', grade ' + im.spoiler + ') is in the page at ' + where);
         });
-        creditLinks(out.html).forEach((u) => { const h = refusingHost(u); if (h) fail('image credit [' + st.name + ']: a credit links ' + h + ', a site that refuses automated reads (D-050), at ' + where); });
+        creditLinks(out.html).forEach((u) => { const h = refusingHost(u); if (h && PICTURE_RULED.indexOf(h) < 0) fail('image credit [' + st.name + ']: a credit links ' + h + ', a site that refuses automated reads (D-050), at ' + where); });
         if (/\son[a-z]+\s*=/i.test(out.html.replace(/>[^<]*</g, '><'))) fail('emits an inline event handler: ' + where);
         if (ahead.length) {
           const lc = huntDecode(out.html);
@@ -2357,6 +2367,7 @@ relationFixture();
 halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
+heldSourceKeyFixture();
 notes.push('pictures: ' + IMAGE_BY_FILE.size + ' in the export, ' + imagesSeen + ' address(es) read on rendered pages');
 expectAbsent();
 chapterGrammar();
@@ -2497,6 +2508,26 @@ function groupHeadsFixture() {
   });
   profile.reset();
   notes.push('group headings: ' + pages + ' checklist page(s), ' + numbered + ' numbered heading(s), ' + (twice ? twice + ' printed twice' : 'none printed twice'));
+}
+
+// A source held because its key or address spells a held name (D-089): its
+// own page is reached only by its address, and must not print the key in any
+// form, attributes included (the peek scope is an opaque token).
+function heldSourceKeyFixture() {
+  const R = routes.find((r) => r.pattern === '/sources/:key?');
+  let pages = 0, carry = 0;
+  STATES.forEach((st) => {
+    st.setup();
+    store.sources().forEach((src) => {
+      const vs = vis.source(src);
+      if (vs.open || !vs.address) return;
+      pages++;
+      const h = String((R.handler({ key: src.key }, {}) || {}).html || '');
+      if (h.indexOf(src.key) >= 0) carry++, fail('held source key [' + st.name + '] /sources/' + src.key + ': the page prints its own key');
+    });
+  });
+  profile.reset();
+  notes.push('held source keys: ' + pages + ' held source page(s) rendered, ' + (carry ? carry + ' print their own key' : 'none prints its own key'));
 }
 
 function priceCellFixture() {

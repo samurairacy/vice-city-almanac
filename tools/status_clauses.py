@@ -58,6 +58,10 @@ UNREADABLE = ("gtabase.com", "alcasthq.com", "dotesports.com", "gamewith")
 REFUSING = ("gtabase.com", "alcasthq.com", "dotesports.com", "trueachievements.com", "rockstarintel.com",
             "tweaktown.com", "playnews.gg", "esports.gg", "insider-gaming.com", "gamewith.jp", "gamewith.net",
             "libertycity.net")
+# D-090: a picture may credit a refusing site only where the owner ruled on
+# that site by name, and only when a person took it in a browser. The row
+# states the ruling (`owner_ruling`). Notes and source links stay refused.
+PICTURE_RULINGS = {"gtabase.com": "D-090"}
 LADDER = ["lead", "anecdotal", "reported", "confirmed"]
 
 # Words in a supporting link's note that say it backs part of the note.

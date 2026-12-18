@@ -1055,12 +1055,21 @@
     return { title: 'Sources', html: wrap(head, body) };
   }
 
+  function scopeToken(k) {
+    var h = 2166136261;
+    for (var i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return 's' + h.toString(36);
+  }
+
   function sourcePage(key) {
     var u = ui(), s = store();
     var crumbs = [BROWSE, { label: 'Sources', href: page('sources') }];
     var src = s.source(key);
     if (!src) return notFound('Source not found', 'Source', 'There is no source at this address.', crumbs, { label: 'All sources', href: page('sources') });
-    var scope = 'source:' + src.key;
+    // The peek scope is printed in the page (data-scope). A source held for
+    // its key must not print that key, so the scope is an opaque token made
+    // from it: the same for the whole visit, and naming nothing (D-089).
+    var scope = 'source:' + scopeToken(src.key);
     var open = sourceOpen(src, scope);
     // The heading and the tab title are printed text: through the rule, as a
     // note's are. A name the redactor would change stands in as publisher and

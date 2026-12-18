@@ -1451,9 +1451,17 @@ def load_images(model):
             continue
         # The credit links this page: never a site that refuses automated
         # reads (D-050; the list has one home, tools/status_clauses.py).
-        from status_clauses import refusing_host
-        if refusing_host(str(r["source_page"])):
-            R.add("Fatal", f"{where}: source_page is on {refusing_host(str(r['source_page']))}, a site that refuses automated reads (D-050)")
+        from status_clauses import refusing_host, PICTURE_RULINGS
+        host = refusing_host(str(r["source_page"]))
+        ruling = PICTURE_RULINGS.get(host) if host else None
+        if host and not ruling:
+            R.add("Fatal", f"{where}: source_page is on {host}, a site that refuses automated reads (D-050)")
+            continue
+        # The one way in (D-090): the owner ruled on the site by name, and
+        # the row says so. A ruling on any other row is a mistake.
+        if r.get("owner_ruling") != ruling:
+            R.add("Fatal", f"{where}: owner_ruling must be `{ruling}` for a picture from {host}" if host
+                  else f"{where}: owner_ruling is only for a picture from a site the owner ruled on by name (D-090)")
             continue
         # No intermediary in the credit: one would need its own review.
         if r.get("via") not in (None, ""):
