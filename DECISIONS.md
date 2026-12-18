@@ -2808,3 +2808,14 @@ questions for the kinds nobody discusses one by one.
 | The credit | Each picture credits the site by name and links the vehicle's page there, with the game named as its publisher's. This is the first credit to a site on the list of those that refuse automated reads (D-050) |
 | The rule in the build | A picture may credit a refusing site only where the owner ruled on that site by name, and the row must say so (`owner_ruling`, the number of this decision). The build fails a row from such a site without it, and fails the field on any other row. The list of ruled sites has one entry and one home, beside the list of refusing sites. Notes and source links from refusing sites stay refused as before |
 | What this does not cover | Other kinds of entry from the same site, and any other refusing site: each needs the owner's word again, with the number first |
+
+## D-091 · 2026-12-18 · The home page becomes a front page in the manner of a wiki; Today moves into the reader's own section
+
+| | |
+| :-- | :-- |
+| The owner's words | Shown the home page as a reader with no place set sees it: the present page is to become part of a personal section, and in its place something new, a broad overview in the manner of a wiki's main page |
+| What the home page is now | One page for every reader, place set or not: a welcome with a search field and the edition's figures; a featured entry with its picture, changing each day; a few short notes under "Did you know"; the kinds of entry with their counts; the guides; what the last run changed and what players disagree about; how the Almanac grades what is known. D-021's first dock item is renamed Home |
+| Where Today went | Unchanged in what it does, at its own address, inside the section the dock calls You, beside the reader's place and settings. A reader with no place set finds the invitation to set one there, and a short strip on the front page says the same |
+| Options weighed | (a) Keep Today as home and add an overview page elsewhere: the first screen stays a prompt to set a place, which the owner asked to change. (b) Put the overview above Today on one page: long, and the personal feed would push the overview down for returning readers. (c) Two pages, the overview at home and Today under You: chosen |
+| The featured entry and the daily notes | Chosen from the date, from what this reader may see: a picture that opens for them and notes they may read. Two readers at different places may see different features. Never a mission. The choice is one function of a date so the leak hunt can render every candidate at every position, not only today's |
+| Rules that do not bend for it | Every name, picture and list on the front page comes through the visibility rule and the shared components; no third-party request; an empty box says why it is empty |

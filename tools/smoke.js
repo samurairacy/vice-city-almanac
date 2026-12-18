@@ -2858,7 +2858,7 @@ wording.forEach((examples, id) => {
     vm.runInContext(fs.readFileSync(rankFile, 'utf8'), ctx, { filename: 'js/kb-rank.js' });
     if (!store.adoptRank()) { fail('search order: the re-ranker was not adopted (' + store.rankInfo().why + ')'); return; }
   }
-  const has = (k) => !!(store.claim(k) || store.entity(k));
+  const has = (k) => !!(store.claim(k) || store.entity(k) || (store.checklist && store.checklist(k)));
   const at = { first: () => profile.placeAt({ stage: 'before' }), finished: () => profile.placeAt({ stage: 'finished' }) };
   let ran = 0;
   JSON.parse(fs.readFileSync(file, 'utf8')).cases.forEach((c) => {
@@ -2933,6 +2933,22 @@ wording.forEach((examples, id) => {
   const counted = lists.filter((c) => c.countedBy);
   if (!counted.length) fail('track order: no list under Any time says which row counts it (counted_by)');
   notes.push('track order: Any time at "not started" reads ' + seen.join(', ') + ' (' + counted.length + ' counted by another list)');
+})();
+
+/* ---------- Today and Catch up count the same rows (round seven) ----------
+ * At the end of the story Today's "closed and not answered yet" links to
+ * Catch up, so the two must give one number. They drifted twice: rows set
+ * apart as probably not missable, then cutoffs with no story order. */
+(function todayMatchesCatchUp() {
+  const today = routes.find((r) => r.pattern === '/'), cu = routes.find((r) => r.pattern === '/catch-up');
+  if (!today || !cu) { fail('today vs catch up: a route is missing'); return; }
+  profile.reset(); profile.placeAt({ stage: 'finished' });
+  const text = (r) => String((r.handler({}, {}) || {}).html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const a = (text(today).match(/(\d+|None) closed and not answered yet/) || [])[1];
+  const b = (text(cu).match(/(\d+|None) not sure or unanswered/) || [])[1];
+  if (a === undefined || b === undefined) fail('today vs catch up: a count is missing (Today ' + a + ', Catch up ' + b + ')');
+  else if (a !== b) fail('today vs catch up: Today says ' + a + ' closed and not answered, Catch up says ' + b + ' not sure or unanswered');
+  notes.push('today vs catch up at "finished": ' + a + ' and ' + b);
 })();
 
 const expected = ['/', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',

@@ -2239,6 +2239,25 @@
     return prev[b.length];
   }
 
+  var GAME_NAME = '(?:grand theft auto|gta)(?: ?(?:vi|6))?', GAME_HEAD = new RegExp('^ ' + GAME_NAME + ' (?!(?:iv|iii|ii|sa|vc|\\d+)\\b)'), GAME_TAIL = new RegExp(' ' + GAME_NAME + ' $');
+  var GAME_NAMED = null;
+  function gameNameOff(text) {
+    if (!GAME_HEAD.test(text) && !GAME_TAIL.test(text)) return null;
+    if (!GAME_NAMED) {
+      GAME_NAMED = [];
+      entList.forEach(function (e) {
+        [e.name].concat(e.aliases || []).forEach(function (n) {
+          if (/\bgta\b|grand theft auto/i.test(n)) GAME_NAMED.push(norm(n).split(' ').filter(Boolean));
+        });
+      });
+    }
+    var have = {}; text.split(' ').forEach(function (w) { if (w) have[w] = true; });
+    if (GAME_NAMED.some(function (ws) { return ws.length > 1 && ws.every(function (w) { return have[w]; }); })) return null;
+    var out = text, prev;
+    do { prev = out; out = out.replace(GAME_HEAD, ' ').replace(GAME_TAIL, ' '); } while (out !== prev);
+    return out.trim() ? out : null;
+  }
+
   // The reader's words, as terms. Each term has alternatives: the word
   // itself, words it is the start of, synonyms, and (only when nothing else
   // matches) the nearest spelling in the index.
@@ -2406,6 +2425,13 @@
     var pluralAsked;
     opts = opts || {};
     index();
+    // The game's own name at the start or end of a question ("sedans gta 6", "gta 6 heists") says nothing
+    // a page does not: every page is about the game. Its words were already no terms, but the re-ranker
+    // read them in the question's text, and the per-car notes whose asks end in it won their ties
+    // ("sedans gta 6" put the Albany Emperor above the Sedans note). Never the digit alone, never when it
+    // is the whole question, never when it is part of a name the Almanac holds ("GTA Online", "GTA+").
+    var bare = gameNameOff(' ' + norm(q) + ' ');
+    if (bare !== null) q = bare.trim();
     // The page's edge test (D-080): whether a link may be drawn for the reader. The store asks it and
     // knows nothing of the reader itself. Asked once a link, for this query.
     var edgeOk = typeof opts.edgeOpen === 'function' ? opts.edgeOpen : null, edgeSeen = Object.create(null);
@@ -2829,6 +2855,33 @@
     var nkQs = new Set(); T.forEach(function (t) { t.alts.forEach(function (a) { nkQs.add(a.s); }); });
     var nkQs0 = new Set(); T.forEach(function (t) { if (t.stem) nkQs0.add(t.stem); });
     var nkSeq = T.map(function (t) { return t.stem; });
+    // A checklist enters the re-ranker's twenty only when the question asks for that list: it has a word
+    // of the checklist's title, and either no word of one of its lines' own names ("golf rookie challenge"
+    // asks for one challenge, not the eighty) or a word that asks for a list. Otherwise it keeps its
+    // lexical order just below the twenty ("how do i register 10 vehicles" matched one word of the
+    // challenges' summary, and the re-ranker put the list of eighty first).
+    if (RANK) (function () {
+      var depth = Math.min(hits.length, (RANK.model && RANK.model.depth) || RANK_DEPTH);
+      // The title may be named by a word's other forms; a line only by the reader's own word.
+      var qs = new Set(), own = new Set();
+      T.forEach(function (t) { if (t.stem) { qs.add(t.stem); own.add(t.stem); } t.alts.forEach(function (a) { qs.add(a.s); }); });
+      var listy = ['all', 'list', 'every', 'full', 'complete', 'whole', 'each', 'checklist'].some(function (w) { return qs.has(stem(w)); });
+      var held = [];
+      for (var i = 0; i < depth; i++) {
+        var h = hits[i]; if (h.kind !== 'checklist') continue;
+        var cl = checklistByKey.get(h.key); if (!cl) continue;
+        var tw = words(cl.title).map(function (x) { return x.s; }).filter(function (x) { return !STOP[x]; });
+        var named = tw.some(function (x) { return qs.has(x); });
+        var member = !listy && (cl.items || []).some(function (it) {
+          return words(it.label || '').some(function (x) { return !STOP[x.w] && tw.indexOf(x.s) < 0 && own.has(x.s); });
+        });
+        if (!named || member) held.push(h);
+      }
+      if (!held.length) return;
+      var rest = hits.filter(function (h) { return held.indexOf(h) < 0; });
+      Array.prototype.splice.apply(rest, [Math.min(rest.length, depth), 0].concat(held));
+      hits.length = 0; Array.prototype.push.apply(hits, rest);
+    })();
     var lexOrder = hits.slice(0, NEW_KIND_DEPTH);
     // D-051: the re-ranker re-orders the first twenty, once its file is here.
     if (RANK) rankHits(q, P, T, nT, nShown, impTotal, hits, stemOf, opts);

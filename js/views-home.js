@@ -587,6 +587,11 @@
     return e && e.missable ? e.missable.recovery || 'unknown' : 'unknown';
   }
 
+  function closedBehind(it) {
+    var cut = it.cutoff ? store().entity(it.cutoff) : null, co = cut ? orderOf(cut) : null;
+    return co !== null && co <= profile().bookmarkOrder();
+  }
+
   function todayFinished(p) {
     var u = ui(), s = store(), out = '';
     var lists = ['hundred-percent', 'trophies', 'collectible-sets', 'unique-weapons'].map(function (k) { return s.checklist(k); }).filter(Boolean);
@@ -597,7 +602,11 @@
       // As Catch up counts them: a row that is probably not missable (D-043)
       // is set apart there, so it is not counted here either.
       else if (st !== 'missed' && u.unlikelyMissable && u.unlikelyMissable(it)) return;
-      else if (st === 'unsure' || (st === 'open' && it.cutoff)) unanswered++;
+      else if (st === 'missed') { if (recoveryOf(it) !== 'never') unanswered++; }
+      // Closed as Catch up decides it: the cutoff has a place in the story and
+      // the reader is past it. A cutoff with no story order (a Strangers and
+      // Freaks mission) may never have been played, so it is not counted.
+      else if (st === 'unsure' || (st === 'open' && closedBehind(it))) unanswered++;
     });
     var list = lists.slice(0, 2).map(function (cl, i) {
       var r = track().progress(cl);
