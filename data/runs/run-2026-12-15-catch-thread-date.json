@@ -1,0 +1,21 @@
+{
+ "run": {
+  "key": "run-2026-12-15-catch-thread-date",
+  "kind": "recheck",
+  "started_on": "2026-12-15",
+  "ended_on": "2026-12-15",
+  "model": "Opus 5.5, overseen by Fable 5.2",
+  "domains": [
+   "community"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "community.catch-of-the-day-not-unlocking",
+   "checked_on": "2026-12-15",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "Its thread's date corrected from 11 Dec to 10 Dec, the day it was posted (relay record 65); 11 Dec was a reply's date. The note's first seen, 10 Dec, now matches its source."
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "run": {
+  "key": "run-2026-12-14-reddit-pilot-contact",
+  "kind": "sweep",
+  "started_on": "2026-12-14",
+  "ended_on": "2026-12-14",
+  "model": "Opus 5.5, overseen by Fable 5.2",
+  "domains": [
+   "community"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "community.petes-kz59-chapter4",
+   "checked_on": "2026-12-14",
+   "outcome": "held",
+   "status": "lead",
+   "note": "Relay record 64: one relayed comment read two ways (the pilot contact's rifle or DWNPLY's K17); not settled, so linked as a mention and the lead stands."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://chatgpt.com/c/6b1f9950-f4a0-83ec-9a8c-9814fd32b595",
+   "retrieved_on": "2026-12-14",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.reddit.com/r/GTA/comments/1y93e67/i_have_116130_variants_but_missed_one_in_a/",
+   "retrieved_on": "2026-12-14",
+   "access": "relay",
+   "outcome": "ok"
+  }
+ ]
+}
