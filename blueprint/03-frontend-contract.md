@@ -119,6 +119,7 @@ VCA.href(kind, key, query?) → the address of a thing. kind: claim | entity | s
   facts: [{ attribute, label, value, unit, claim }],
   levels: [{ ordinal, name, threshold, effect }],
   missable: { recovery, recoverHow, stakes, replaceableBy, cutoff: missionKey|null, cutoffChapter, claim, note } | null,
+  notMissable: claimKey | null,   // schema 8: authored missable {"never": claimKey}; the note that says it cannot be missed
       // recovery: never | later-chapter | post-story | reload-only | unknown
       // stakes:   trophy | completion | reward | story | none | unknown   (what is lost if missed)
   out: [{ relation, label, to: entityKey, claim }],
@@ -380,6 +381,8 @@ An open entry renders, in order:
    | collectible-set | Members, M of N. |
    | chapter | Its story missions. |
    | other types | The shared layout. |
+
+   "Cannot be missed" (schema 8). An entry whose data reads `"missable": {"never": "<claim key>"}` (tools/README.md has the rules the build applies) shows one line in the missable block's place: "Cannot be missed." with an Evidence link to that note. It is printed only where the note opens for the reader (`vis.claim`, in the notes section's scope, so one Peek opens both). A held note leaves no line, no link and no count of its own: the entry's notes veil already counts it. A bare `missable: false` prints nothing.
 
 4. **Notes,** in three groups when more than four are shown:
    - **"Where, how and what to do":** the kinds tip, strategy, recommendation, warning, hidden-feature and exploit; or an `action`; or a fact or mechanic naming a place, price, code or button.

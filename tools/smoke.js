@@ -3060,6 +3060,116 @@ wording.forEach((examples, id) => {
   notes.push('today vs catch up at "finished": ' + a + ' and ' + b);
 })();
 
+/* ---------- Today's "What is left" at the end (checklist audiences, round seven) ----------
+ * A finished reader's Today lists the list the others are counted by, then
+ * every list it counts (counted_by), in the order of its rows; then, under
+ * their own heading, the completionist lists it does not count that close at
+ * no chapter. Worked out from the store and read off the page, so a counted
+ * list missing from the first group, or an uncounted one in it, fails. */
+(function whatIsLeft() {
+  const today = routes.find((r) => r.pattern === '/today');
+  if (!today) { fail('what is left: no /today route'); return; }
+  profile.reset(); profile.placeAt({ stage: 'finished' });
+  const html = String((today.handler({}, {}) || {}).html || '');
+  const keysIn = (label) => {
+    const m = html.match(new RegExp('<section class="stack" aria-label="' + label + '">([\\s\\S]*?)</section>'));
+    if (!m) return null;
+    const seen = [];
+    (m[1].match(/\/track\/[a-z0-9-]+/g) || []).forEach((h) => { const k = h.slice(7); if (seen.indexOf(k) < 0) seen.push(k); });
+    return seen;
+  };
+  const lists = store.checklists();
+  const counterKeys = new Set(lists.filter((c) => c.countedBy).map((c) => c.countedBy.split('/')[0]));
+  const rowAt = (c) => { const by = c.countedBy && store.checklist(c.countedBy.split('/')[0]); return by ? by.items.map((it) => it.key).indexOf(c.countedBy) : -1; };
+  const counter = lists.filter((c) => counterKeys.has(c.key)).map((c) => c.key);
+  const counted = lists.filter((c) => rowAt(c) >= 0).sort((a, b) => rowAt(a) - rowAt(b)).map((c) => c.key);
+  const open = lists.filter((c) => !counterKeys.has(c.key) && rowAt(c) < 0 && !c.chapterTo && (c.audiences || []).indexOf('completionist') >= 0).map((c) => c.key);
+  const first = keysIn('What is left'), second = keysIn('Not counted toward 100%');
+  if (!first) { fail('what is left: no "What is left" section at "finished"'); return; }
+  const want1 = counter.concat(counted);
+  want1.filter((k) => first.indexOf(k) < 0).forEach((k) => fail('what is left: ' + k + ' is counted toward 100% but missing from "What is left"'));
+  first.filter((k) => want1.indexOf(k) < 0).forEach((k) => fail('what is left: ' + k + ' is not counted toward 100% but is in "What is left"'));
+  if (want1.join() !== first.join() && want1.length === first.length) fail('what is left: reads ' + first.join(', ') + '; expected ' + want1.join(', '));
+  const got2 = second || [];
+  open.filter((k) => got2.indexOf(k) < 0).forEach((k) => fail('what is left: ' + k + ' is open after the story and not counted, but missing from its own group'));
+  got2.filter((k) => open.indexOf(k) < 0).forEach((k) => fail('what is left: ' + k + ' is in the not-counted group but the data does not put it there'));
+  lists.forEach((c) => { if (!(c.audiences || []).length) fail('what is left: checklist ' + c.key + ' has no audience'); });
+  notes.push('what is left: ' + first.join(', ') + ' | not counted: ' + (got2.join(', ') || 'none'));
+})();
+
+/* ---------- "Cannot be missed" (schema 8) ----------
+ * An entry with missable {"never": <claim>} prints the line only where that
+ * note opens for the reader, linked to it. Where the note is held there is
+ * no line and no link, and the entry's notes veil counts it: the reader never
+ * sees fewer held notes counted than the rule holds. Each note is also held
+ * by force (its grade raised for one render) wherever it opens, and a bare
+ * `missable: false` prints nothing. */
+(function cannotBeMissed() {
+  const entRoute = routes.find((r) => r.pattern === '/e/:type/:slug');
+  if (!entRoute) { fail('cannot be missed: no entry route'); return; }
+  const draw = (e) => String((entRoute.handler({ type: e.type, slug: e.slug }, {}) || {}).html || '');
+  const heldShown = (html) => { const m = html.match(/<b>(\d+) held back<\/b>/g) || []; return m.map((x) => parseInt(x.replace(/\D+/g, ''), 10)); };
+  const nm = store.entities().filter((e) => e.notMissable);
+  if (!nm.length) notes.push('cannot be missed: no entry carries the form yet');
+  let lines = 0, held = 0, planted = 0;
+  const check = (e, c, where) => {
+    const html = draw(e), link = VCA.href('claim', c.key);
+    if (vis.claim(c).open) {
+      if (html.indexOf('Cannot be missed') < 0) fail('cannot be missed: ' + e.key + ' has an open note but no line' + where);
+      else lines++;
+      return;
+    }
+    held++;
+    if (html.indexOf('Cannot be missed') >= 0) fail('cannot be missed: ' + e.key + ' prints the line though ' + c.key + ' is held' + where);
+    if (html.indexOf('href="' + link + '"') >= 0) fail('cannot be missed: ' + e.key + ' links the held note ' + c.key + where);
+    const want = vis.split(e.claims.map((k) => store.claim(k)).filter(Boolean)).held.total;
+    const got = heldShown(html);
+    if (!got.some((n) => n >= want)) fail('cannot be missed: ' + e.key + ' counts ' + (got.join('+') || 'no') + ' held note(s); the rule holds ' + want + where);
+  };
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    nm.forEach((e) => {
+      if (!vis.entity(e).open) return;   // the whole page is veiled; the page hunts cover it
+      const c = store.claim(e.notMissable);
+      if (!c) { fail('cannot be missed: ' + e.key + ' names a note the store lacks'); return; }
+      check(e, c, ' [' + st.name + ']');
+      if (vis.claim(c).open) {
+        const was = c.spoiler;
+        c.spoiler = 3;
+        try { if (!vis.claim(c).open) { planted++; check(e, c, ' [' + st.name + ', note held by force]'); } } finally { c.spoiler = was; }
+      }
+    });
+  }
+  // A bare `missable: false` is not the form: it says nothing.
+  profile.reset(); profile.set({ ceiling: 3 }); profile.placeAt({ stage: 'finished' });
+  const bare = store.entities('mission').filter((e) => !e.notMissable && !e.missable && vis.entity(e).open).slice(0, 25);
+  bare.forEach((e) => { if (draw(e).indexOf('Cannot be missed') >= 0) fail('cannot be missed: ' + e.key + ' prints the line without the form'); });
+  notes.push('cannot be missed: ' + nm.length + ' entries; ' + lines + ' line(s) printed, ' + held + ' held (no line, counted), ' + planted + ' held by force; ' + bare.length + ' bare entries silent');
+})();
+
+/* ---------- Track's total counts a shared row once (round seven) ----------
+ * A row on two lists is counted on each list's own line, but Track's
+ * total across all lists counts it once, as Catch up does. */
+(function trackTotalOnce() {
+  const track = routes.find((r) => r.pattern === '/track'), cu = routes.find((r) => r.pattern === '/catch-up');
+  if (!track || !cu) { fail('track total: a route is missing'); return; }
+  const text = (r) => String((r.handler({}, {}) || {}).html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const seen = [];
+  [['chapter 3', () => { profile.reset(); profile.placeAt({ chapter: 3 }); }],
+   ['chapter 4', () => { profile.reset(); profile.placeAt({ chapter: 4 }); }],
+   ['finished', () => { profile.reset(); profile.placeAt({ stage: 'finished' }); }]].forEach(([name, setup]) => {
+    setup();
+    const t = text(track), c = text(cu);
+    const total = (t.match(/(\d+) closed and not answered across all lists/) || [])[1] || '0';
+    const want = (c.match(/(\d+|None) not sure or unanswered/) || [])[1];
+    const perList = (t.match(/(\d+) closed, unanswered/g) || []).reduce((a, m) => a + parseInt(m, 10), 0);
+    if (want === undefined) { fail('track total [' + name + ']: Catch up gives no count'); return; }
+    if ((want === 'None' ? '0' : want) !== total) fail('track total [' + name + ']: Track says ' + total + ' across all lists, Catch up says ' + want);
+    seen.push(name + ' ' + total + ' (lists add to ' + perList + ')');
+  });
+  notes.push('track total, each row once: ' + seen.join('; '));
+})();
+
 /* ---------- the front page's daily choice (D-091) ----------
  * Everything the day decides comes from VCA.views.frontChoice(date). At
  * every reader position and every day the rotation reaches: the featured
@@ -3076,6 +3186,7 @@ wording.forEach((examples, id) => {
     // Fourth test, the word, until the `code` tag is live; then this line goes.
     /\bcodes?\b/i.test(c.text || '') || /(^|[.-])codes?($|-)/.test(c.key);
   const seen = [];
+  let huntedAll = 0, huntFailsAll = 0;
   for (const st of STATES) {
     try { st.setup(); } catch (err) { continue; }
     const where0 = ' [' + st.name + ']';
@@ -3105,7 +3216,7 @@ wording.forEach((examples, id) => {
     const reach = Math.max(2 * Math.max(cands.length, 2) + 1, ch0.dykCount || 0), feats = new Set(), dyks = new Set();
     const hunt = st.name !== 'finished' && VCA.views.frontDaily ? huntSetup(VCA) : null;
     const pageCtx = hunt ? pageContext(st) : null;
-    let hunted = 0, huntFails = 0;
+    let hunted = 0, huntFails = 0;  // huntFails counts every finding; only the first ten a position are failed by name
     for (let i = 0; i < reach; i++) {
       const day = dayFrom(i), ch = VCA.views.frontChoice(day), where = ' on ' + day + where0;
       if (i < 14) {
@@ -3150,8 +3261,10 @@ wording.forEach((examples, id) => {
     // The scout's twenty are exempt from the count; no more than twenty may be thin.
     if (thinFeatures.size > 20) fail('front page: ' + thinFeatures.size + ' feature candidates have fewer than five open notes or two settled ones' + where0);
     if (feats.size !== cands.length) fail('front page: the rotation reaches ' + feats.size + ' of ' + cands.length + ' feature candidates' + where0);
-    seen.push(st.name + ' ' + cands.length + ' candidates (' + thinFeatures.size + ' exempt and thin), ' + feats.size + ' reached in ' + reach + ' days, ' + dyks.size + ' of ' + ch0.dykCount + ' "Did you know" notes, ' + hunted + ' days hunted');
+    seen.push(st.name + ' ' + cands.length + ' candidates (' + thinFeatures.size + ' exempt and thin), ' + feats.size + ' reached in ' + reach + ' days, ' + dyks.size + ' of ' + ch0.dykCount + ' "Did you know" notes, ' + hunted + ' days hunted, ' + huntFails + ' finding(s)' + (huntFails > 10 ? ' (first 10 failed above)' : ''));
+    huntedAll += hunted; huntFailsAll += huntFails;
   }
+  notes.push('front page: day lines hunted on ' + huntedAll + ' day(s) across all positions, ' + huntFailsAll + ' finding(s) in all');
   notes.push('front page: ' + frontRenders + ' full renders over 14 days; ' + seen.join('; '));
 })();
 

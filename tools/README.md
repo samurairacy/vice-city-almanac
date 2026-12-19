@@ -282,7 +282,7 @@ is stored as NULL and listed under *Unknown vocabulary*.
 
 | field | v1 | v2 |
 | :-- | :-- | :-- |
-| missable (any entity) | `true`/`false` | `{"cutoff": id or [ids], "available_after": …, "recovery": "never/later-chapter/post-story/reload-only/unknown", "recover_how": "…", "stakes": "trophy/completion/reward/story/none/unknown", "replaceable_by": "…", "claim": key}`. `stakes` (lookup `miss_stakes`, default unknown) says what missing it costs; `replaceable_by` says where an equivalent can be had |
+| missable (any entity) | `true`/`false` | `{"cutoff": id or [ids], "available_after": …, "recovery": "never/later-chapter/post-story/reload-only/unknown", "recover_how": "…", "stakes": "trophy/completion/reward/story/none/unknown", "replaceable_by": "…", "claim": key}`. `stakes` (lookup `miss_stakes`, default unknown) says what missing it costs; `replaceable_by` says where an equivalent can be had. **Cannot be missed** (schema 8): `{"never": "<claim key>"}` and nothing else, naming a note tied to this entry that says in terms it cannot be missed; the entry page then prints "Cannot be missed" with that note as its evidence, only where the note opens for the reader. The build fails the row, naming the entry, the claim and the rule, unless the claim (1) exists, (2) lists this entry among its entities, (3) is confirmed or reported and (4) is graded no higher than the entry (spoiler, and chapter where both have one); `never` with any other field fails too. A bare `false` says nothing and is not stored |
 | control | `platform` + `input` | `bindings: [{"platform": "ps5"/"xbox"/null, "input": "…"}]` |
 | mission protagonist | `jason`/`lucia`/`both` | character id or list of ids |
 | claim version | `"01.002.002"` | `"ps5 1.02"` or `{"label", "platform"}` |
@@ -311,13 +311,20 @@ is stored as NULL and listed under *Unknown vocabulary*.
 - `data/checklists/<key>.json`: `{key, title, summary, spoiler,
   chapter_from, chapter_to, state, updated_on, items: [{key, label?,
   entity?, claim?, cutoff?, missable?, chapter?, spoiler?, platform?,
-  note?}], counted_by?}`. Item keys are kebab case, unique in the checklist
+  note?}], audiences, counted_by?}`. Item keys are kebab case, unique in the checklist
   and public (`<checklist>/<item>` in saved progress). Each item needs a
   label, an entity or a claim that resolves; `cutoff` is a mission key.
   `counted_by` names the row of another checklist that counts this one,
   the first when several do (`hundred-percent/challenges` on the
   challenges list). Track lists the lists it counts right after it, in the
   order of those rows; one that does not resolve is reported and ignored.
+  `audiences` says who the list is for, in the claims' and guides'
+  vocabulary (`beginner`, `casual`, `optimiser`, `completionist`,
+  `curious`). It is required: the build fails a checklist without one, so a
+  new list cannot be left out by accident. A finished reader's Today lists
+  the lists the 100% list counts, then the `completionist` lists it does
+  not count that close at no chapter (no `chapter_to`). Nothing else reads
+  it yet: it filters no search and no other page.
 - `data/guides/<key>.json`: `{key, title, summary, spoiler, chapter_from,
   chapter_to, audiences, state, updated_on, sections: [{key, heading,
   blocks: [{prose} | {claim} | {entity} | {checklist}]}]}`. A claim, entity

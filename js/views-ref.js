@@ -1216,7 +1216,7 @@
 
   function missableBlock(e) {
     var m = e.missable;
-    if (!m) return '';
+    if (!m) return notMissableLine(e);
     var u = ui(), s = store();
     var cut = m.cutoff ? s.entity(m.cutoff) : null;
     var when = cut ? 'Closes when ' + u.entityChip(cut) + ' starts.'
@@ -1252,6 +1252,17 @@
     return section(out);
   }
 
+
+  // "Cannot be missed" (schema 8): printed only where the note that says so
+  // opens for the reader, linked to it. A held note leaves nothing here, no
+  // line, no link and no count: the notes section below already counts it in
+  // its veil (same scope, so one Peek opens both).
+  function notMissableLine(e) {
+    if (!e.notMissable) return '';
+    var s = store(), c = s.claim(e.notMissable);
+    if (!c || !vis().claim(c, { scope: sid('e', e.key) }).open) return '';
+    return section(ui().note('info', '<b>Cannot be missed.</b> <a href="' + esc(href('claim', c.key)) + '">Evidence</a>'));
+  }
 
   function claimsSection(e, query) {
     var u = ui(), s = store();

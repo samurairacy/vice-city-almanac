@@ -222,6 +222,7 @@ class Model:
         self.children = defaultdict(list)    # table -> [dict with *_key fields]
         self.relations = {}                  # (from, rel, to) -> claim_key
         self.missable = {}                   # key -> dict
+        self.not_missable = {}               # key -> {"claim": key, "where": str}: missable {"never": claim}
         self.facts = {}                      # (key, attr) -> dict
         self.refs = Counter()                # entity key -> references
         self.ref_where = defaultdict(set)
@@ -728,6 +729,15 @@ def map_entity(model, e):
             return
         if not isinstance(spec, dict):
             R.add("Values not understood", f"{w}.missable: {spec!r} is not true/false or an object")
+            return
+        # "Cannot be missed" (schema 8): {"never": "<claim key>"}, a note tied to
+        # this entry that says so in terms. Checked once the claims are read.
+        if "never" in spec:
+            others = sorted(set(spec) - {"never"})
+            if others:
+                R.add("Fatal", f"`{key}` missable.never: takes no other fields, found {others} (an entry is either missable or cannot be missed, not both)")
+                return
+            model.not_missable[key] = {"claim": spec["never"], "where": f"{w}.missable.never"}
             return
         rec = spec.get("recovery") or spec.get("recoverable") or "unknown"
         rec = RECOVERY_SYNONYMS.get(rec, rec)
@@ -1624,7 +1634,7 @@ INLINE_RE = re.compile(r"\[\[([a-z]+):([^\]|]*)(?:\|([^\]]*))?\]\]")
 GUIDE_FIELDS = {"key", "title", "summary", "spoiler", "chapter_from", "chapter_to", "audiences", "state",
                 "updated_on", "sections"}
 CHECKLIST_FIELDS = {"key", "title", "summary", "spoiler", "chapter_from", "chapter_to", "state", "updated_on", "items",
-                    "counted_by"}
+                    "counted_by", "audiences"}
 ITEM_FIELDS = {"key", "label", "entity", "claim", "cutoff", "missable", "chapter", "spoiler", "platform", "note", "group"}
 
 
@@ -1760,6 +1770,15 @@ def load_checklists(model):
                           "spoiler": sp, "platform": plat, "note": text_or_none(it.get("note")),
                           "group": text_or_none(it.get("group"))})
         row["items"] = items
+        row["audiences"] = []
+        for a in as_list(doc.get("audiences")):
+            if a in model.lookups["audience"] and a not in row["audiences"]:
+                row["audiences"].append(a)
+            elif a not in model.lookups["audience"]:
+                R.add("Unknown vocabulary", f"{rel}: audience {a!r}; dropped")
+        if not row["audiences"]:
+            R.add("Fatal", f"{rel}: a checklist needs at least one audience (who it is for: {', '.join(sorted(model.lookups['audience']))})")
+            continue
         cb = doc.get("counted_by")
         row["counted_by"] = cb if isinstance(cb, str) and cb.strip() else None
         if cb is not None and row["counted_by"] is None:
@@ -2250,6 +2269,50 @@ def write_author_bylines(model, W, src_id):
             W.ins("author_byline", {"source_id": src_id[url], "author": ph, "why": why}, f"{k} byline")
 
 
+
+NOT_MISSABLE_STATUSES = ("confirmed", "reported")
+
+
+def check_not_missable(model):
+    """`missable: {"never": "<claim key>"}` (schema 8). An entry prints "Cannot
+    be missed" only where a note tied to it says so in terms. Four rules, each
+    fatal, each message naming the entry, the claim and the rule:
+      1. the claim exists;  2. it is tied to the entry (lists it in its
+      entities);  3. it is confirmed or reported;  4. it is graded no higher
+      than the entry (spoiler grade, and chapter where both have one).
+    A bare `missable: false` is not this form: it stays silent, as before.
+    Returns {entry key: claim key} for the rows that pass."""
+    tied = {(ce["claim"], ce["entity"]) for ce in model.claim_entities}
+    out = {}
+    for k in sorted(model.not_missable):
+        nm = model.not_missable[k]
+        raw = nm["claim"]
+        if not isinstance(raw, str) or not raw.strip():
+            R.add("Fatal", f"`{k}` missable.never: {raw!r} is not a claim key (rule 1 of 4: the note must exist)")
+            continue
+        ck = raw.strip()
+        if ck in model.claim_redirects:
+            R.add("References to retired keys", f"{nm['where']}: claim `{ck}` is retired; followed the redirect to `{model.claim_redirects[ck]['new']}`")
+            ck = model.claim_redirects[ck]["new"]
+        c = model.claims.get(ck)
+        if c is None:
+            R.add("Fatal", f"`{k}` missable.never: claim `{ck}` does not exist (rule 1 of 4: the note must exist)")
+            continue
+        if (ck, k) not in tied:
+            R.add("Fatal", f"`{k}` missable.never: claim `{ck}` is not tied to `{k}` (rule 2 of 4: the note must list the entry among its entities)")
+            continue
+        if c["status"] not in NOT_MISSABLE_STATUSES:
+            R.add("Fatal", f"`{k}` missable.never: claim `{ck}` is {c['status']} (rule 3 of 4: the note must be confirmed or reported)")
+            continue
+        e = model.entities.get(k) or {}
+        es, ech, cs, cch = e.get("spoiler") or 0, e.get("chapter"), c["spoiler"] or 0, c["chapter_from"]
+        if cs > es or (cch is not None and ech is not None and cch > ech):
+            R.add("Fatal", f"`{k}` missable.never: claim `{ck}` is graded above the entry: spoiler {cs} against {es}, "
+                           f"chapter {cch} against {ech} (rule 4 of 4: the note may not be graded above the entry)")
+            continue
+        out[k] = ck
+    return out
+
 def write_db(model, db):
     W = Writer(db)
     ids = {}
@@ -2304,6 +2367,8 @@ def write_db(model, db):
                                 "score": m["score"], "comment_count": m["comment_count"]}, u)
     # entities
     ent_id = assign("entity", model.entities)
+    claim_id = assign("claim", model.claims)   # here, for entity.not_missable_claim_id
+    not_missable = check_not_missable(model)
     for k, e in model.entities.items():
         stub = e.get("stub", False)
         ch = e["chapter"] if e["chapter"] in set(model.chapter_numbers.values()) else None
@@ -2311,7 +2376,8 @@ def write_db(model, db):
             R.add("Values not understood", f"`{k}`: chapter {e['chapter']!r} is not a known chapter; stored as unknown")
         W.ins("entity", {"entity_id": ent_id[k], "key": k, "entity_type": e["type"], "name": e["name"],
                          "summary": e["summary"], "spoiler": e["spoiler"], "chapter_number": ch,
-                         "domain": e["domain"], "is_stub": int(stub)}, k)
+                         "domain": e["domain"], "is_stub": int(stub),
+                         "not_missable_claim_id": claim_id.get(not_missable.get(k))}, k)
         for a in e["aliases"]:
             W.ins("entity_alias", {"entity_id": ent_id[k], "alias": a, "kind": "alternate"}, f"{k} alias {a!r}")
         for u in e["sources"]:
@@ -2334,7 +2400,6 @@ def write_db(model, db):
                   "setting_option": ("setting", "setting_id"), "setting_recommendation": ("setting", "setting_id"),
                   "control_binding": ("control", "control_id"), "cheat_input": ("cheat", "cheat_id"),
                   "patch_highlight": ("patch", "patch_id")}
-    claim_id = assign("claim", model.claims)
     for table in sorted(model.children):
         rows = model.children[table]
         fk, col = child_keys[table]
@@ -2470,6 +2535,8 @@ def write_db(model, db):
         cl = model.checklists[ck]
         W.ins("checklist", {"checklist_id": cl_id[ck], **{c: cl[c] for c in ("key", "title", "summary", "spoiler",
               "chapter_from", "chapter_to", "state", "updated_on", "counted_by")}}, ck)
+        for a in cl["audiences"]:
+            W.ins("checklist_audience", {"checklist_id": cl_id[ck], "audience": a}, ck)
         for n, it in enumerate(cl["items"], 1):
             W.ins("checklist_item", {"item_id": item_id[(ck, it["key"])], "checklist_id": cl_id[ck], "key": it["key"],
                                      "ordinal": n, "label": it["label"], "entity_id": ent_id.get(it["entity"]),

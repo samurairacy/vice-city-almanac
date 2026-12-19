@@ -114,6 +114,8 @@
       name: r.name, summary: r.summary || null, spoiler: r.spoiler || 0,
       chapter: r.chapter_number, domain: r.domain || null, isStub: !!r.is_stub,
       aliases: [], sub: {}, facts: [], levels: [], missable: null,
+      // "Cannot be missed" (schema 8): the claim key that says so, or null.
+      notMissable: r.not_missable_claim_id ? claimKeyOf(r.not_missable_claim_id) : null,
       out: [], in: [], claims: [], sources: [], images: []
     };
     entById.set(r.entity_id, e);
@@ -512,11 +514,16 @@
     var cl = {
       key: r.key, title: r.title, summary: r.summary || null, spoiler: r.spoiler || 0,
       chapterFrom: r.chapter_from, chapterTo: r.chapter_to, state: r.state || 'published',
-      updatedOn: r.updated_on || null, countedBy: r.counted_by || null, items: []
+      updatedOn: r.updated_on || null, countedBy: r.counted_by || null, audiences: [], items: []
     };
     checklistById.set(r.checklist_id, cl);
     checklistByKey.set(cl.key, cl);
     checklistList.push(cl);
+  });
+
+  rows('checklist_audience').forEach(function (r) {
+    var cl = checklistById.get(r.checklist_id);
+    if (cl) cl.audiences.push(r.audience);
   });
 
   var itemByKey = new Map();

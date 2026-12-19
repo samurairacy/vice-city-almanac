@@ -596,6 +596,29 @@
     return e && e.missable ? e.missable.recovery || 'unknown' : 'unknown';
   }
 
+  // What is left at the end, read from data (checklist audiences, round
+  // seven): the list the others are counted by, then what it counts in the
+  // order its rows count them (each list's counted_by); then, apart, the
+  // completionist lists it does not count that close at no chapter. No list
+  // is named here.
+  function leftLists() {
+    var s = store(), cls = ui().splitGuides(s.checklists(), { scope: 'today-left' }).shown;
+    var counters = {};
+    cls.forEach(function (cl) { if (cl.countedBy) counters[cl.countedBy.split('/')[0]] = true; });
+    var counter = cls.filter(function (cl) { return counters[cl.key]; })[0] || null;
+    function rowAt(cl) {
+      var by = cl.countedBy ? s.checklist(cl.countedBy.split('/')[0]) : null;
+      return by ? by.items.map(function (it) { return it.key; }).indexOf(cl.countedBy) : -1;
+    }
+    var counted = cls.filter(function (cl) { return rowAt(cl) >= 0; })
+      .sort(function (a, b) { return rowAt(a) - rowAt(b); });
+    var open = cls.filter(function (cl) {
+      return cl !== counter && counted.indexOf(cl) < 0 && !cl.chapterTo &&
+        (cl.audiences || []).indexOf('completionist') >= 0;
+    });
+    return { counter: counter, counted: counted, open: open };
+  }
+
   function closedBehind(it) {
     var cut = it.cutoff ? store().entity(it.cutoff) : null, co = cut ? orderOf(cut) : null;
     return co !== null && co <= profile().bookmarkOrder();
@@ -603,7 +626,9 @@
 
   function todayFinished(p) {
     var u = ui(), s = store(), out = '';
-    var lists = ['hundred-percent', 'trophies', 'collectible-sets', 'unique-weapons'].map(function (k) { return s.checklist(k); }).filter(Boolean);
+    var left = leftLists();
+    var lists = (left.counter ? [left.counter] : []).concat(left.counted);
+    var figLists = [left.counter, left.open[0]].filter(Boolean);
     var recover = [], unanswered = 0;
     trackedItems().forEach(function (it) {
       var st = track().state(it.key);
@@ -617,7 +642,7 @@
       // Freaks mission) may never have been played, so it is not counted.
       else if (st === 'unsure' || (st === 'open' && closedBehind(it))) unanswered++;
     });
-    var list = lists.slice(0, 2).map(function (cl, i) {
+    var list = figLists.map(function (cl, i) {
       var r = track().progress(cl);
       return { number: r.total - r.done, label: 'left of ' + r.total + ' on ' + cl.title, href: href('checklist', cl.key), accent: i === 0, none: 'None left' };
     });
@@ -628,6 +653,8 @@
 
     out += section(u.sectionHead('What is left', { href: href('page', 'track'), linkLabel: 'All checklists' }) +
       (lists.length ? lists.map(function (cl) { return u.checklistRow(cl); }).join('') : u.empty('gap', 'The completion checklists are not compiled yet.')), 'What is left');
+    if (left.open.length) out += section(u.sectionHead('Not counted toward 100%, still open') +
+      left.open.map(function (cl) { return u.checklistRow(cl); }).join(''), 'Not counted toward 100%');
 
     out += section(u.sectionHead('Missed, but you can still get it', { count: recover.length || null, href: href('page', 'catch-up'), linkLabel: 'Catch up' }) +
       (recover.length ? u.checkList(recover, { scope: 'today-recover', foldDone: false })

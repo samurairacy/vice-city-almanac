@@ -373,14 +373,11 @@
     VCA.rerender({ keepScroll: true });
   });
 
-  function catchUp() {
-    var u = ui(), pr = profile(), p = pr.get(), s = store();
-    if (!pr.isSet()) return needsPosition('Catch up');
-    if (p.stage === 'before') {
-      return { title: 'Catch up', html: page(u.pageHead('Catch up') +
-        u.empty('none', 'Nothing has closed yet: you have not started. Today has what to know before you do.', { action: { label: 'Go to Today', href: href('page', 'today') } })) };
-    }
-    bulkSets = {};
+  // Every tracked row, sorted into Catch up's piles. Each row once: tracked
+  // items are de-duplicated by tick identity, so a row on two lists is one
+  // row here. Track's total reads the same piles (round seven).
+  function catchUpPiles() {
+    var u = ui(), pr = profile(), s = store();
     var at = pr.bookmarkOrder(), ch = pr.chapterNow();
     var nc = views().nextClosing ? views().nextClosing() : null;
     var piles = { soon: [], recover: [], gone: [], unsure: [], nocut: [], calm: [] };
@@ -414,7 +411,20 @@
         piles.unsure.push(it); // ticked "not sure", or closed and not answered yet
       }
     });
+    piles.done = done;
+    return piles;
+  }
 
+  function catchUp() {
+    var u = ui(), pr = profile(), p = pr.get(), s = store();
+    if (!pr.isSet()) return needsPosition('Catch up');
+    if (p.stage === 'before') {
+      return { title: 'Catch up', html: page(u.pageHead('Catch up') +
+        u.empty('none', 'Nothing has closed yet: you have not started. Today has what to know before you do.', { action: { label: 'Go to Today', href: href('page', 'today') } })) };
+    }
+    bulkSets = {};
+    var piles = catchUpPiles(), done = piles.done, ch = pr.chapterNow();
+    var nc = views().nextClosing ? views().nextClosing() : null;
     var out = u.pageHead('Catch up', {
       lede: 'Everything that has closed behind you, sorted by what you can still do about it. Answer a whole group at once, or one row at a time; “Not sure” is an honest answer.'
     });
@@ -654,6 +664,13 @@
     var out = u.pageHead('Track', { lede: 'Checklists that survive between sessions, in this browser.' });
     if (pr.isSet()) out += '<div class="cluster">' + u.btn('Catch up', { href: href('page', 'catch-up'), kind: 'quiet' }) +
       (views().nextClosing && views().nextClosing() ? u.btn('Where things close next', { href: href('before'), kind: 'quiet', icon: 'chev' }) : '') + '</div>';
+    // Across all lists, each row once: a row on two lists is counted on each
+    // list below, but once here, as Catch up counts it (round seven).
+    if (pr.isSet() && pr.get().stage !== 'before' && cls.length) {
+      var unanswered = catchUpPiles().unsure.length;
+      if (unanswered) out += '<p><a href="' + esc(href('page', 'catch-up')) + '">' + esc(unanswered + ' closed and not answered') + '</a>' +
+        esc(' across all lists, each row counted once. A row on two lists counts on each list below.') + '</p>';
+    }
 
     if (!cls.length) {
       out += u.note('info', esc('Checklists are being compiled. Until they land, the missables we have documented are below and can be ticked now.'));
