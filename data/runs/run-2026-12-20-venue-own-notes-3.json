@@ -1,0 +1,142 @@
+{
+ "run": {
+  "key": "run-2026-12-20-venue-own-notes-3",
+  "kind": "sweep",
+  "started_on": "2026-12-20",
+  "ended_on": "2026-12-20",
+  "model": "Opus 5.5, overseen by Fable 5.2",
+  "domains": [
+   "progression",
+   "vehicles-travel",
+   "world-activities"
+  ]
+ },
+ "checks": [
+  {
+   "claim": "vehicles-travel.persistence-road-garage-where",
+   "checked_on": "2026-12-20",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "vehicles-travel.wyatt-motors-where",
+   "checked_on": "2026-12-20",
+   "outcome": "initial",
+   "status": "confirmed",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "vehicles-travel.vice-city-parking-department-where",
+   "checked_on": "2026-12-20",
+   "outcome": "initial",
+   "status": "reported",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.venus-fitness-what",
+   "checked_on": "2026-12-20",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "world-activities.vice-seven-gym-what",
+   "checked_on": "2026-12-20",
+   "outcome": "initial",
+   "status": "anecdotal",
+   "note": "First recorded by this run."
+  },
+  {
+   "claim": "vehicles-travel.bought-garage-places",
+   "checked_on": "2026-12-20",
+   "outcome": "held",
+   "status": "confirmed",
+   "note": "Beebom re-read in full, Red Bull and VICE agreeing: Persistence Road in west Belville and Wyatt Motors on Route 35 by the Pay 'n' Spray hold."
+  },
+  {
+   "claim": "vehicles-travel.impound-lots",
+   "checked_on": "2026-12-20",
+   "outcome": "held",
+   "status": "reported",
+   "note": "Beebom re-read in full: the four lots hold."
+  },
+  {
+   "claim": "vehicles-travel.car-washes-6",
+   "checked_on": "2026-12-20",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx re-read in full: six washes, all in Vice City; Park N Glow is still a list row with no district."
+  },
+  {
+   "claim": "world-activities.gyms-nine",
+   "checked_on": "2026-12-20",
+   "outcome": "held",
+   "status": "reported",
+   "note": "PowerPyx re-read in full: nine gyms and their prices hold."
+  },
+  {
+   "claim": "progression.gym-list-and-prices",
+   "checked_on": "2026-12-20",
+   "outcome": "held",
+   "status": "anecdotal",
+   "note": "NeonLightsMedia and gta.wiki re-read in full; prices hold, Zenith still $900 on gta.wiki. Its equipment table has rows with fewer cells than gyms, so per-gym marks are hard to read."
+  }
+ ],
+ "retrievals": [
+  {
+   "url": "https://beebom.com/gta-6-garage-locations/",
+   "retrieved_on": "2026-12-20",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://beebom.com/gta-6-get-car-back-from-impound/",
+   "retrieved_on": "2026-12-20",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://gta.wiki/w/Weightlifting",
+   "retrieved_on": "2026-12-20",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide",
+   "retrieved_on": "2026-12-20",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.ofzenandcomputing.com/all-gta-6-gym-locations/",
+   "retrieved_on": "2026-12-20",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-car-washes-locations/",
+   "retrieved_on": "2026-12-20",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/",
+   "retrieved_on": "2026-12-20",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.redbull.com/int-en/gta-6-garages",
+   "retrieved_on": "2026-12-20",
+   "access": "read",
+   "outcome": "ok"
+  },
+  {
+   "url": "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/",
+   "retrieved_on": "2026-12-20",
+   "access": "read",
+   "outcome": "ok"
+  }
+ ]
+}

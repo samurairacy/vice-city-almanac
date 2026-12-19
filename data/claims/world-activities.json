@@ -6664,7 +6664,7 @@
       }
     ],
     "first_seen": "2026-11-18",
-    "last_checked": "2026-12-19",
+    "last_checked": "2026-12-20",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -57649,8 +57649,8 @@
   },
   {
     "id": "world-activities.casinos-cannot-be-entered",
-    "text": "Leonida's three casinos, the Vice City Casino by its racetrack east of Belville, Merlin's Palace in Balsero and a casino in Ambrosia south of Buckskin Swamp, can be seen but not entered.",
-    "detail": "LootMapped writes the Ambrosia one in lower case, as the Buckskin casino; the capital in its entry's name, Buckskin Casino, is ours.",
+    "text": "Leonida's casinos, among them the Vice City Casino, Merlin's Palace in Balsero and the Kowaachobee Hotel casino south of Buckskin Swamp, cannot be explored and have no gambling.",
+    "detail": "Kowaachobee Hotel casino is gta6.house's name for the one in Ambrosia, and no other page read names it; LootMapped only places it, as a casino south of Buckskin Swamp. gta6.house says one room by its entrance opens. LootMapped lists three casinos and gta6.house four, the fourth a large casino east of Belville. Where the Vice City Casino itself stands is disputed.",
     "action": null,
     "kind": "fact",
     "status": "anecdotal",
@@ -57667,8 +57667,10 @@
     "asks": [
       "vice city casino",
       "buckskin casino",
+      "kowaachobee hotel casino",
       "can you go in the casino",
-      "casino doors locked"
+      "casino doors locked",
+      "can you gamble in gta 6"
     ],
     "entities": [
       "location:vice-city-casino",
@@ -57676,7 +57678,8 @@
       "location:buckskin-casino",
       "region:balsero",
       "region:ambrosia",
-      "region:belville"
+      "region:belville",
+      "region:waning-sands"
     ],
     "sources": [
       {
@@ -57706,10 +57709,17 @@
         "access": "relay",
         "basis": "testimony",
         "note": "First-hand: a casino that cannot be entered."
+      },
+      {
+        "url": "https://gta6.house/library/activities/casino",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Its casinos are locked and none has gambling; names the Ambrosia one the Kowaachobee Hotel casino, where one room by the entrance opens."
       }
     ],
     "first_seen": "2026-11-25",
-    "last_checked": "2026-12-14",
+    "last_checked": "2026-12-20",
     "version": null,
     "dispute": null,
     "impact": 1
@@ -61813,6 +61823,217 @@
     "last_checked": "2026-12-19",
     "version": null,
     "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.venus-fitness-what",
+    "text": "Venus Fitness is a gym for women on the main road through central Ocean Beach, near the police office, Food & Pharmacy and Sixth & Harper Mall. The one-time membership is $600, the same as Dynamix Fitness.",
+    "detail": "The price is on three pages and the description on gta.wiki's copy of the map card. Where it stands, and its neighbours, rest on Of Zen and Computing alone, which puts it in Vice Beach's Ocean Beach.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "gym"
+    ],
+    "asks": [
+      "where is venus fitness",
+      "womens gym in ocean beach",
+      "venus fitness membership cost",
+      "gym near sixth and harper mall"
+    ],
+    "entities": [
+      "location:venus-fitness",
+      "region:ocean-beach"
+    ],
+    "sources": [
+      {
+        "url": "https://gta.wiki/w/Weightlifting",
+        "stance": "supports",
+        "access": "read",
+        "note": "Venus, $600; the map card calls it a gym tailored for women, with the latest strength and cardio equipment."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Venus Fitness, $600, one of nine gyms, all in Vice City."
+      },
+      {
+        "url": "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Venus Fitness, $600."
+      },
+      {
+        "url": "https://www.ofzenandcomputing.com/all-gta-6-gym-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Central Ocean Beach on the main road, near the police office, Food & Pharmacy and Sixth & Harper Mall; changing room; $600."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-20",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.vice-seven-gym-what",
+    "text": "Vice Seven Condominiums Gym is a condo gym in Tequesta Retreat, and hard to find: take the lift inside Vice Seven Condominiums to the Bar floor, cross the balcony, and look for a glass door with red hanging lamps. Membership is $450.",
+    "detail": "The price is on three pages and the description on gta.wiki's copy of the map card. The district and the way in rest on Of Zen and Computing alone. It is the second-cheapest paid gym, after Grand Majestic at $250.",
+    "kind": "fact",
+    "status": "anecdotal",
+    "spoiler": 0,
+    "chapter_from": 3,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "gym"
+    ],
+    "asks": [
+      "where is the vice seven gym",
+      "how to get into vice seven condominiums gym",
+      "gym in tequesta retreat",
+      "vice seven gym cost"
+    ],
+    "entities": [
+      "location:vice-seven-condominiums-gym",
+      "region:tequesta-retreat"
+    ],
+    "sources": [
+      {
+        "url": "https://gta.wiki/w/Weightlifting",
+        "stance": "supports",
+        "access": "read",
+        "note": "Vice Seven Condominiums Gym, $450; the map card calls it a condo gym with strength and cardio equipment."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Vice Seven Condominiums Gym, $450, one of nine gyms, all in Vice City."
+      },
+      {
+        "url": "https://www.neonlightsmedia.com/blog/gta-6-strength-cardio-gym-guide",
+        "stance": "supports",
+        "access": "read",
+        "note": "Vice Seven Condominiums Gym, $450."
+      },
+      {
+        "url": "https://www.ofzenandcomputing.com/all-gta-6-gym-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Tequesta Retreat; lift to the Bar floor, then the balcony and a glass door with red hanging lamps; changing room; $450."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-20",
+    "version": null,
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.vice-city-casino-east-of-belville",
+    "text": "The Vice City Casino stands beside the Vice City Casino Racetrack, east of Belville.",
+    "detail": "LootMapped's account. gta6.house puts it south of Waning Sands and lists a separate casino east of Belville.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "casinos"
+    ],
+    "asks": [
+      "where is the vice city casino",
+      "vice city casino location",
+      "vice city casino belville",
+      "vice city casino racetrack"
+    ],
+    "entities": [
+      "location:vice-city-casino",
+      "region:belville"
+    ],
+    "sources": [
+      {
+        "url": "https://lootmapped.com/gta-6/activities/",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Vice City Casino by its racetrack east of Belville."
+      },
+      {
+        "url": "https://gta6.house/library/activities/casino",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Vice City Casino south of Waning Sands, with a separate large casino east of Belville."
+      }
+    ],
+    "first_seen": "2026-11-30",
+    "last_checked": "2026-12-20",
+    "version": null,
+    "dispute": "dispute.vice-city-casino-place",
+    "impact": 1
+  },
+  {
+    "id": "world-activities.vice-city-casino-south-of-waning-sands",
+    "text": "The Vice City Casino stands south of Waning Sands, apart from a separate large casino east of Belville.",
+    "detail": "gta6.house's account, from a page written by a model. LootMapped puts the Vice City Casino by its racetrack east of Belville.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual"
+    ],
+    "tags": [
+      "casinos"
+    ],
+    "asks": [
+      "vice city casino waning sands",
+      "casino near waning sands"
+    ],
+    "entities": [
+      "location:vice-city-casino",
+      "region:waning-sands",
+      "region:belville"
+    ],
+    "sources": [
+      {
+        "url": "https://gta6.house/library/activities/casino",
+        "stance": "supports",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Vice City Casino south of Waning Sands; a separate large casino east of Belville."
+      },
+      {
+        "url": "https://lootmapped.com/gta-6/activities/",
+        "stance": "contradicts",
+        "access": "read",
+        "basis": "assertion",
+        "note": "Puts the Vice City Casino by its racetrack east of Belville."
+      }
+    ],
+    "first_seen": "2026-12-17",
+    "last_checked": "2026-12-20",
+    "version": null,
+    "dispute": "dispute.vice-city-casino-place",
     "impact": 1
   }
 ]
