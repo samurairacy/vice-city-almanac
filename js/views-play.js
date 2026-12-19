@@ -36,11 +36,11 @@
   function trackedItems() { return views().trackedItems ? views().trackedItems() : []; }
   function topVisible(list, n, scope) { return views().topVisible ? views().topVisible(list, n, scope) : list.slice(0, n); }
 
-  function needsPosition(title) {
+  function needsPosition(title, crumbs) {
     var u = ui();
     return {
       title: title,
-      html: page(u.pageHead(title) + u.empty('none', 'This page works from your place in the game, and that is not set yet.',
+      html: page(u.pageHead(title, crumbs ? { crumbs: crumbs } : undefined) + u.empty('none', 'This page works from your place in the game, and that is not set yet.',
         { action: { label: 'Set your place', href: href('page', 'start'), kind: 'primary' } }))
     };
   }
@@ -415,17 +415,29 @@
     return piles;
   }
 
+  // UX-012: a group over CATCH_FOLD rows starts closed. Closed, it prints its
+  // heading, count and whole-group answer and no rows; "Show the rows" opens
+  // it for this visit (and a tick keeps it open). Smaller groups show their
+  // rows: folding them would save nothing.
+  var CATCH_FOLD = 5, catchOpen = Object.create(null);
+  act('catchup-open', function (el, ev, d) {
+    if (!d.group) return;
+    if (catchOpen[d.group]) delete catchOpen[d.group]; else catchOpen[d.group] = true;
+    VCA.rerender({ keepScroll: true });
+  });
+
   function catchUp() {
     var u = ui(), pr = profile(), p = pr.get(), s = store();
-    if (!pr.isSet()) return needsPosition('Catch up');
+    if (!pr.isSet()) return needsPosition('Catch up', [{ label: 'Track', href: href('page', 'track') }, { label: 'Catch up' }]);
     if (p.stage === 'before') {
-      return { title: 'Catch up', html: page(u.pageHead('Catch up') +
+      return { title: 'Catch up', html: page(u.pageHead('Catch up', { crumbs: [{ label: 'Track', href: href('page', 'track') }, { label: 'Catch up' }] }) +
         u.empty('none', 'Nothing has closed yet: you have not started. Today has what to know before you do.', { action: { label: 'Go to Today', href: href('page', 'today') } })) };
     }
     bulkSets = {};
     var piles = catchUpPiles(), done = piles.done, ch = pr.chapterNow();
     var nc = views().nextClosing ? views().nextClosing() : null;
     var out = u.pageHead('Catch up', {
+      crumbs: [{ label: 'Track', href: href('page', 'track') }, { label: 'Catch up' }],
       lede: 'Everything that has closed behind you, sorted by what you can still do about it. Answer a whole group at once, or one row at a time; “Not sure” is an honest answer.'
     });
     out += '<div class="figs">' +
@@ -437,9 +449,17 @@
 
     var nextKey = nc ? nc.mission.key : null;
     function list(items, scope) { return u.checkList(items, { scope: scope, next: nextKey, foldDone: false }); }
+    // The rows of a group, or, for a closed group over CATCH_FOLD rows, the
+    // control that shows them. `bulk` (the whole-group answer) shows either way.
+    function rowsOr(id, items, scope, bulk) {
+      var big = items.length > CATCH_FOLD, open = !big || catchOpen[id];
+      var ctl = big ? '<div class="cluster">' + u.btn(open ? 'Hide the rows' : 'Show the ' + items.length + ' rows',
+        { act: 'catchup-open', data: { group: id }, kind: 'ghost', icon: 'chev', pressed: !!open }) + '</div>' : '';
+      return (bulk || '') + ctl + (open ? list(items, scope) : '');
+    }
     function pile(title, lede, items, scope, emptyMsg, extra) {
       return section(u.sectionHead(title, { count: items.length || null }) + (lede ? '<p class="muted">' + esc(lede) + '</p>' : '') +
-        (items.length ? (extra || '') + list(items, scope) : u.empty('none', emptyMsg)), title);
+        (items.length ? rowsOr(scope, items, scope, extra || '') : u.empty('none', emptyMsg)), title);
     }
 
     // Not sure: grouped by the mission where each closed, each group
@@ -458,21 +478,15 @@
       groups.sort(function (a, b) { return a.order - b.order; });
       var body = '<p class="muted">' + esc('Closed and not answered, or answered “Not sure”. Grouped by the story mission where each one closed.') + '</p>';
       if (groups.length > 1) body += '<p>' + esc('All ' + items.length + ' at once:') + '</p>' + bulkButtons(items, 'Answer all ' + items.length);
-      // Groups that closed in the reader's own chapter are open; older ones
-      // are folded so a long pile (a finished reader can have 50 and more)
-      // stays one screen of choices (round five). With nothing from this
-      // chapter, the most recent group is open.
-      var mineN = groups.filter(function (g) { return g.cut && g.cut.chapter === ch; }).length;
-      var lastCut = groups.map(function (g) { return !!g.cut; }).lastIndexOf(true);
-      if (lastCut < 0) lastCut = groups.length - 1;
-      function isOpen(g, i) { return mineN ? !!(g.cut && g.cut.chapter === ch) : i === lastCut; }
+      // Each group: its heading, count and whole-group answer; its rows when
+      // small or opened (UX-012, replacing round five's folds, which printed
+      // every row inside them).
       body += groups.map(function (g, i) {
         var head = g.cut ? 'Closed at ' + u.cutoffPhrase(g.cut) : 'No recorded closing mission';
         head = head.charAt(0).toUpperCase() + head.slice(1);
         var scope = 'catchup-unsure:' + i;
-        if (!isOpen(g, i)) return u.fold(head, bulkButtons(g.items, head) + list(g.items, scope), { count: g.items.length });
         return '<div class="stack">' + u.sectionHead(head, { level: 3, count: g.items.length }) +
-          bulkButtons(g.items, head) + list(g.items, scope) + '</div>';
+          rowsOr('unsure:' + (g.cut ? g.cut.key : '-'), g.items, scope, bulkButtons(g.items, head)) + '</div>';
       }).join('');
       return section(u.sectionHead(title, { count: items.length }) + body, title);
     }
@@ -484,15 +498,15 @@
     out += pile('Missed for good', 'Gone for this save. Worth knowing, not worth worrying about.', piles.gone, 'catchup-gone', 'Nothing marked missed for good.');
 
     if (piles.calm.length) {
-      out += section(u.fold('Probably done in the story already',
+      out += section(u.sectionHead('Probably done in the story already', { count: piles.calm.length }) +
         '<p class="muted">' + esc('Some guides list these as missable, but the story most likely gave them to you. Tick them if you can, or leave them: nothing here is a warning.') + '</p>' +
-        bulkButtons(piles.calm, 'Answer these ' + piles.calm.length) + list(piles.calm, 'catchup-calm'), { count: piles.calm.length }), 'Probably done in the story');
+        rowsOr('catchup-calm', piles.calm, 'catchup-calm', bulkButtons(piles.calm, 'Answer these ' + piles.calm.length)), 'Probably done in the story');
     }
 
     if (piles.nocut.length) {
       out += section(u.sectionHead('Missables with no recorded cutoff', { count: piles.nocut.length }) +
         '<p class="muted">' + esc('We know these can be missed but not yet when they close. Tick them as you go.') + '</p>' +
-        u.fold('Show all ' + piles.nocut.length, list(piles.nocut, 'catchup-nocut')), 'Missables with no recorded cutoff');
+        rowsOr('catchup-nocut', piles.nocut, 'catchup-nocut', ''), 'Missables with no recorded cutoff');
     }
 
     var notes = s.claims().filter(function (c) {
@@ -524,7 +538,8 @@
     var rel = you === null ? null : you === n ? 'You are here' : you > n ? 'Behind you' : 'Ahead of you';
     var tabs = [];
     for (var i = 1; i <= 5; i++) tabs.push({ key: i, label: 'Ch ' + i, href: href('chapter', i) });
-    var out = u.tabs(tabs, n) + u.pageHead(title, { kicker: rel || 'Chapter ' + n + ' of 5' });
+    var out = u.tabs(tabs, n) + u.pageHead(title, { kicker: rel || 'Chapter ' + n + ' of 5',
+      crumbs: [{ label: 'Browse', href: href('page', 'browse') }, { label: 'Chapters', href: href('type', 'chapter') }, { label: title }] });
     // The chapter's own entry holds the notes about the chapter as a whole
     // (round five: "how many missions until the end" had no path from here).
     var ce = s.entity('chapter:chapter-' + n);
@@ -555,9 +570,11 @@
     var mHtml = '';
     if (!missions.length) mHtml = u.empty('gap', 'The story missions of this chapter are not documented yet.');
     else {
+      // UX-025: at a narrow width each mission is one line (number, chip,
+      // state), not two labelled rows: the .ms-line wrapper's own CSS.
       if (doneRows.length) mHtml += '<p>' + esc(plural(doneRows.length, 'story mission') + ' done in this chapter.') + '</p>' +
-        (doneRows.length > 3 ? u.table(cols, doneRows.slice(-3), { caption: 'The last three you finished' }) : u.table(cols, doneRows, { caption: 'Done' }));
-      if (restRows.length) mHtml += u.table(cols, restRows, { caption: doneRows.length ? 'Still to come' : 'Story missions in order' });
+        '<div class="ms-line">' + (doneRows.length > 3 ? u.table(cols, doneRows.slice(-3), { caption: 'The last three you finished' }) : u.table(cols, doneRows, { caption: 'Done' })) + '</div>';
+      if (restRows.length) mHtml += '<div class="ms-line">' + u.table(cols, restRows, { caption: doneRows.length ? 'Still to come' : 'Story missions in order' }) + '</div>';
       mHtml += u.veil(split.held, scope);
       if (next && next.chapter === n) {
         mHtml += '<div class="cluster">' + u.btn('Mark the next one done', { act: 'advance', kind: 'you', icon: 'check' }) +
@@ -694,10 +711,27 @@
       else if (cl.chapterFrom) (byCh[cl.chapterFrom] = byCh[cl.chapterFrom] || []).push(cl);
       else anytime.push(cl);
     });
+    // UX-026: one row a list: its name, its progress and what closes next.
+    // The description is the list page's own lede, so it is read on opening.
+    function nextOn(cl) {
+      var best = null, bo = Infinity;
+      cl.items.forEach(function (it) {
+        if (it.isMissable === false || track().state(it.key) !== 'open') return;
+        var m = it.cutoff ? s.entity(it.cutoff) : null, o = orderOf(m);
+        if (o !== null && o > at && o < bo) { bo = o; best = m; }
+      });
+      return best;
+    }
     function card(cl) {
-      var r = track().progress(cl);
-      return '<div class="stack"><a href="' + esc(href('checklist', cl.key)) + '">' + esc(cl.title) + '</a>' +
-        (cl.summary ? '<p class="muted">' + esc(cl.summary) + '</p>' : '') + u.progress(r) + countsPara(r) + '</div>';
+      var r = track().progress(cl), nx = nextOn(cl);
+      var bits = [r.done + ' of ' + r.total + ' done'];
+      var counts = countsLine(r);
+      if (counts) bits.push(counts);
+      return '<div class="track-row"><a class="track-row-name" href="' + esc(href('checklist', cl.key)) + '">' + esc(cl.title) + '</a>' +
+        '<span class="track-row-meta">' + esc(bits.join(' · ')) +
+        (nx ? '<span class="track-row-next"> · ' + esc('next closes at ' + u.cutoffPhrase(nx, 'track-lists')) + '</span>' : '') + '</span>' +
+        (r.total ? '<span class="prog-bar track-row-bar" aria-hidden="true"><i class="on" style="width:' + (r.done / r.total * 100).toFixed(2) + '%"></i><i class="miss" style="width:' + (r.missed / r.total * 100).toFixed(2) + '%"></i></span>' : '') +
+        '</div>';
     }
     if (soon.length) out += section(u.sectionHead('Closing soon') + soon.map(card).join(''), 'Closing soon');
     Object.keys(byCh).sort().forEach(function (c) { out += section(u.sectionHead(chapterLabel(+c)) + byCh[c].map(card).join(''), 'Chapter ' + c); });
@@ -711,6 +745,42 @@
       u.fold('Show all ' + loose.length, documentedMissables('track-missables')), 'Other missables');
     return { title: 'Track', html: page(out) };
   }
+
+  // UX-017: a find box on a checklist over FIND_AT rows. It narrows the
+  // rows already printed, by their printed words (redacted like the rest of
+  // the page, so it cannot match what is held back), and opens a folded
+  // group holding a match. The words are kept per list, so a tick (which
+  // redraws the page) keeps the list narrowed.
+  var FIND_AT = 30, trackFinds = Object.create(null);
+  function foldText(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function applyTrackFind(root, q) {
+    var box = root && root.querySelector ? root.querySelector('#track-list') : null;
+    if (!box) return;
+    var want = foldText(q), n = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('li.check'), function (li) {
+      var hit = !want || foldText(li.textContent).indexOf(want) >= 0;
+      li.hidden = !hit;
+      if (hit) n++;
+    });
+    if (want) Array.prototype.forEach.call(box.querySelectorAll('details'), function (d) { if (d.querySelector('li.check:not([hidden])')) d.open = true; });
+    // A group, or a section (Missed, Done), with no row left hides whole.
+    Array.prototype.forEach.call(box.querySelectorAll('.track-group, section'), function (g) {
+      if (!g.querySelector('li.check')) return;
+      g.hidden = !!want && !g.querySelector('li.check:not([hidden])');
+    });
+    var say = root.querySelector('#track-find-n');
+    if (say) say.textContent = want ? (n ? n + (n === 1 ? ' row matches.' : ' rows match.') : 'No row on this list matches.') : '';
+  }
+  var trackFindTimer = null;
+  act('track-find', function (el) {
+    window.clearTimeout(trackFindTimer);
+    trackFindTimer = window.setTimeout(function () {
+      var list = el.getAttribute('data-list') || '';
+      var v = String(el.value || '');
+      if (v.trim()) trackFinds[list] = v; else delete trackFinds[list];
+      applyTrackFind(document, v);
+    }, 120);
+  });
 
   function trackList(params) {
     var u = ui(), pr = profile();
@@ -753,6 +823,24 @@
       if (!byGroup[g]) { byGroup[g] = []; groups.push(g); }
       byGroup[g].push(it);
     });
+    // UX-010: within each group, To do runs in the order the rows close,
+    // soonest first, by the story order of the mission that closes each one
+    // (a row already past its point sorts first: it is asking what happened).
+    // Rows that never close, or are probably not missable, follow in the
+    // list's own order. The groups keep their order.
+    var closingAt = function (it) {
+      var m = it.cutoff && it.isMissable !== false ? store().entity(it.cutoff) : null;
+      var o = m ? store().storyOrder(m) : null;
+      return o === null || o === undefined ? Infinity : o;
+    };
+    var closers = 0;
+    groups.forEach(function (g) {
+      var rows = byGroup[g], at = rows.map(closingAt);
+      closers += at.filter(isFinite).length;
+      byGroup[g] = rows.map(function (it, i) { return i; })
+        .sort(function (a, b) { return (at[a] - at[b]) || (a - b); })
+        .map(function (i) { return rows[i]; });
+    });
     // A long list (round six: unique weapons grew to 135 rows in eight
     // groups) opens the groups holding a row that can still close, or the
     // first group when none does, and folds the rest under their names.
@@ -788,14 +876,26 @@
     var urgent = groups.filter(function (g) { return byGroup[g].some(function (it) { return it.cutoff && it.isMissable; }); });
     if (!urgent.length) urgent = groups.slice(0, 1);
     var todoHtml = groups.map(function (g) {
-      if (foldGroups && g && urgent.indexOf(g) < 0) return u.fold(headOf[g], u.checkList(byGroup[g], opts), { count: byGroup[g].length });
-      return (g ? u.sectionHead(headOf[g], { level: 3, count: byGroup[g].length }) : '') + u.checkList(byGroup[g], opts);
+      if (foldGroups && g && urgent.indexOf(g) < 0) return '<div class="track-group">' + u.fold(headOf[g], u.checkList(byGroup[g], opts), { count: byGroup[g].length }) + '</div>';
+      return '<div class="track-group">' + (g ? u.sectionHead(headOf[g], { level: 3, count: byGroup[g].length }) : '') + u.checkList(byGroup[g], opts) + '</div>';
     }).join('');
-    out += section(u.sectionHead('To do', { count: todo.length || null }) +
+    var orderLine = closers > 1 ? '<p class="muted">' + esc('In the order they close, soonest first. Rows that do not close come after.') + '</p>' : '';
+    out += section(u.sectionHead('To do', { count: todo.length || null }) + orderLine +
       (todo.length ? todoHtml : u.empty('none', items.length ? 'Nothing left to do on this list.' : 'This list has no items yet.')), 'To do');
     if (missed.length) out += section(u.sectionHead('Missed', { count: missed.length }) + u.checkList(missed, opts), 'Missed');
     if (done.length) out += section(u.checkList(done, Object.assign({}, opts, { foldDone: true })), 'Done');
     out += u.veil(split.held, scope);
+    if (split.shown.length > FIND_AT && typeof u.field === 'function') {
+      var findVal = trackFinds[cl.key] || '';
+      var findBox = '<div role="search" class="track-find">' + u.field({
+        type: 'search', name: 'find', label: 'Find on this list', value: findVal,
+        placeholder: 'Type part of a name', input: 'track-find'
+      }).replace('data-input="track-find"', 'data-input="track-find" data-list="' + esc(cl.key) + '"') +
+        '<p class="muted" id="track-find-n" aria-live="polite"></p></div>';
+      var at = out.indexOf('<section');
+      out = (at >= 0 ? out.slice(0, at) + findBox + '<div id="track-list">' + out.slice(at) : out + findBox + '<div id="track-list">') + '</div>';
+      return { title: title, html: page(out), after: function (root) { if (findVal) applyTrackFind(root, findVal); } };
+    }
     return { title: title, html: page(out) };
   }
 
@@ -840,6 +940,15 @@
       return c.tags.some(function (t) { return STUCK_TAGS.indexOf(t) >= 0; });
     });
   }
+
+  // The known problems recorded for a mission (or several), still-live ones
+  // first. Not filtered by the rule: pass them to ui.claimList or vis.split.
+  function problemsFor(keys) {
+    keys = [].concat(keys || []);
+    if (!keys.length) return [];
+    return stuckClaims().filter(function (c) { return c.entities.some(function (k) { return keys.indexOf(k) >= 0; }); }).sort(stillFirst);
+  }
+  VCA.views.problemsFor = problemsFor;
 
   // A workaround is a note that says what to do about a problem: one linked
   // to it as "works-around" (preferred), or a non-bug note tagged
@@ -908,6 +1017,7 @@
   // query.see names the symptom the reader picked (round five): that group is
   // open and the others are folded; with no pick, the first two are open.
   // The pick is in the address, so a reload keeps it.
+  var STUCK_FIRST_HERE = 5;
   function stuck(query) {
     var u = ui(), s = store();
     query = query || {};
@@ -927,6 +1037,22 @@
       out += u.empty('gap', 'No known problems are documented yet. If something is wrong in your game, search for what you see.', { action: { label: 'Search', href: href('page', 'search'), kind: 'quiet' } });
       return { title: 'Stuck? Known problems', html: page(out) };
     }
+    // UX-011: "Where you are" first: the problems recorded for the reader's
+    // last story mission and the next one. The rule decides every card
+    // (claimList), and the missions are chips, which veil a held name.
+    var pr = profile(), here = [];
+    if (pr.isSet() && pr.get().stage === 'playing') {
+      var bm = pr.get().bookmark ? s.entity(pr.get().bookmark) : null;
+      var nx = pr.nextMission ? pr.nextMission() : null;
+      [bm, nx].forEach(function (m) { if (m && here.indexOf(m) < 0) here.push(m); });
+    }
+    var hereKeys = here.map(function (m) { return m.key; });
+    var hereNotes = problemsFor(hereKeys);
+    if (hereNotes.length) {
+      out += section(u.sectionHead('Where you are', { id: 'stuck-here', count: hereNotes.length }) +
+        '<p class="muted">' + esc('Problems recorded for ') + here.map(function (m) { return u.entityChip(m, { scope: 'stuck-here' }); }).join(esc(' and ')) + '.</p>' +
+        u.claimList(hereNotes, Object.assign({ scope: 'stuck-here', sort: 'none', compact: true }, query.all === 'here' ? {} : { limit: STUCK_FIRST_HERE, moreHref: href('page', 'stuck', { all: 'here' }) })), 'Where you are');
+    }
     var picked = present.some(function (sy) { return sy.key === query.see; }) ? query.see : null;
     var openKeys = picked ? [picked] : present.slice(0, 2).map(function (sy) { return sy.key; });
     out += '<nav aria-label="Symptoms" class="stack">' + u.sectionHead('What are you seeing?', { level: 2 }) + '<ul class="stack">' +
@@ -942,6 +1068,12 @@
       '<li><a href="' + esc(href('page', 'stuck')) + '" data-act="stuck-jump" data-target="stuck-not-fault">' + esc('A setting, a mission you keep failing, an update') + '</a> ' +
       '<span class="muted">' + esc('not a fault') + '</span></li></ul></nav>';
     out += notAFault();
+    // UX-011: each list in a group prints its first STUCK_FIRST notes and a
+    // link to the rest (?all=<symptom>, so a reload keeps it open).
+    var STUCK_FIRST = 5;
+    var cap = function (key, n) {
+      return query.all === key ? {} : { limit: STUCK_FIRST, moreHref: href('page', 'stuck', { see: key, all: key }) };
+    };
     present.forEach(function (sy) {
       var all = groups[sy.key].slice().sort(stillFirst);
       var helps = all.filter(isWorkaround);
@@ -950,14 +1082,14 @@
       var fixed = list.filter(function (c) { return c.status === 'patched'; });
       var head = u.sectionHead(sy.title, { id: 'stuck-' + sy.key, count: list.length }) + '<p class="muted">' + esc(sy.lede) + '</p>';
       var body = u.sectionHead('Still reported', { level: 3, count: still.length || null }) +
-        u.claimList(still, { scope: 'stuck-still:' + sy.key, sort: 'none', compact: true,
-          empty: 'Nothing here is reported as still happening. Everything recorded was fixed by an update (below).' });
+        u.claimList(still, Object.assign({ scope: 'stuck-still:' + sy.key, sort: 'none', compact: true,
+          empty: 'Nothing here is reported as still happening. Everything recorded was fixed by an update (below).' }, cap(sy.key)));
       if (helps.length) {
         body += u.sectionHead('What helps', { level: 3, count: helps.length }) +
-          u.claimList(helps, { scope: 'stuck-helps:' + sy.key, sort: 'none', compact: true });
+          u.claimList(helps, Object.assign({ scope: 'stuck-helps:' + sy.key, sort: 'none', compact: true }, cap(sy.key)));
       }
       if (fixed.length) {
-        body += u.fold('Fixed by an update', u.claimList(fixed, { scope: 'stuck-fixed:' + sy.key, sort: 'none', compact: true }), { count: fixed.length });
+        body += u.fold('Fixed by an update', u.claimList(fixed, Object.assign({ scope: 'stuck-fixed:' + sy.key, sort: 'none', compact: true }, cap(sy.key))), { count: fixed.length });
       }
       if (openKeys.indexOf(sy.key) < 0) {
         // Folded: the heading and what it holds stay in view, the notes wait.

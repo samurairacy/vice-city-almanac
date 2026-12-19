@@ -2058,9 +2058,19 @@ function titleCheck(out, state, where) {
   const t = String((out && out.title) || '');
   if (t && realRedact(t) !== t) pageFault('tab title', state, 'the redactor would change it', where);
 }
+// The two chapter pickers (setup step 2, the select on You) print every
+// chapter's bare number, ahead of the reader too: the control picks one of
+// five (overseer's ruling, 20 Dec; chapterPickersNumbered checks them). Only a
+// bare "Chapter N" label of those two controls is passed over here; a named
+// label, and every other place on the page, is read as before.
+function pickerNumbersOut(html) {
+  return String(html || '')
+    .replace(/(<button\b[^>]*\bdata-act="setup-chapter"[^>]*>(?:<span>)?)Chapter [1-5]((?:<\/span>)?<\/button>)/g, '$1$2')
+    .replace(/<select data-change="me-chapter">[\s\S]*?<\/select>/g, (sel) => sel.replace(/(<option value="[1-5]"[^>]*>)Chapter [1-5](<\/option>)/g, '$1$2'));
+}
 function pageChecks(ctx, html, state, where) {
   if (!ctx) return;
-  laterNumbersIn(html, ctx.bound).forEach((at) => pageFault('later chapter', state, at, where));
+  laterNumbersIn(pickerNumbersOut(html), ctx.bound).forEach((at) => pageFault('later chapter', state, at, where));
   heldTitlesIn(html, ctx.held).forEach((f) => pageFault('held ' + f.kind, state, f.key + ' (' + f.how + ')', where));
 }
 // A position the two checks apply at: ceiling 0 or 1, not finished.
@@ -2820,14 +2830,16 @@ function interfaceRules() {
  * notes first recorded after the reader's last visit that the reader may
  * open, never a held one: with a last visit before every note, the figure
  * must equal the open notes that carry a first-seen date (a note without
- * one is never called new). A reader on a first visit sees no "new". The Topic chips on Disputes narrow the list to that topic.
+ * one is never called new). A reader on a first visit sees no "new". A
+ * card says "N new" and no date: since when is said once, in the line
+ * above the list, with the number of cards that say it. The Topic chips on Disputes narrow the list to that topic.
  */
 function listViewRules() {
   const vis = VCA.vis, R = (p) => routes.find((r) => r.pattern === p);
   const html = (p, params, q) => { const o = R(p).handler(params || {}, q || {}); return String((o && o.html) || ''); };
   const cards = (h) => { const out = [], re = /class="ecard[^"]*" href="#\/e\/([^"]+)"/g; let m; while ((m = re.exec(h))) out.push(m[1]); return out.join(' '); };
   const forget = () => { if (VCA.views && VCA.views.standingReset) VCA.views.standingReset(); };
-  let lists = 0, figures = 0;
+  let lists = 0, figures = 0, newLines = 0;
   // Stacked on a phone, a table cell is a grid of its label and its value,
   // so a value in several pieces must be one element or the pieces land in
   // the label's column.
@@ -2849,17 +2861,24 @@ function listViewRules() {
       if (/ new( since|<)/.test(a.replace(/<[^>]+>/g, '<'))) fail('list views [' + st.name + ']: a card says "new" to a reader with no last visit');
     });
     profile.set({ lastVisit: '1999-01-01' }); forget(); // before every note, the smoke fixtures' included
-    const h = html('/browse/:type', { type: 'character' });
+    const h = html('/browse/:type', { type: 'character' }, { n: 5000 });
+    let saying = 0;
     const re = /class="ecard[^"]*" href="#\/e\/character\/([^"]+)"[\s\S]*?class="ecard-meta">([^<]*)</g; let m;
     while ((m = re.exec(h))) {
       const e = store.entity('character:' + m[1]); if (!e) continue;
       const mine = (e.claims || []).map((k) => store.claim(k)).filter((c) => c && vis.claim(c).open);
       const open = mine.length, dated = mine.filter((c) => c.firstSeen).length;
-      const fig = /^([\d,]+) notes?(?: · ([\d,]+) new since )?/.exec(m[2]);
+      const fig = /^([\d,]+) notes?(?: · ([\d,]+) new)?$/.exec(m[2]);
       figures++;
+      if (/ new/.test(m[2])) saying++;
+      if (/since/.test(m[2])) fail('list views [' + st.name + ']: the card of ' + e.key + ' repeats since when ("' + m[2] + '"); the line above the list says it once');
       if (open && (!fig || Number(fig[1].replace(/,/g, '')) !== open || Number((fig[2] || '0').replace(/,/g, '')) !== dated)) fail('list views [' + st.name + ']: ' + e.key + ' has ' + open + ' open note(s), ' + dated + ' of them dated and after the last visit, and its card says "' + m[2] + '"');
       if (!open && / new/.test(m[2])) fail('list views [' + st.name + ']: ' + e.key + ' has no open note and its card says "' + m[2] + '"');
     }
+    const said = /<p class="muted" role="status"[^>]*>[^<]*· ([\d,]+) ha(?:s|ve) notes new since your visit on ([^<]+)</.exec(h);
+    if (saying && (!said || Number(said[1].replace(/,/g, '')) !== saying)) fail('list views [' + st.name + ']: ' + saying + ' character card(s) say "new" and the line above the list says ' + (said ? said[1] : 'nothing'));
+    if (!saying && said) fail('list views [' + st.name + ']: the line above the character list says ' + said[1] + ' have new notes and no card does');
+    newLines += said ? 1 : 0;
     profile.set({ lastVisit: null }); forget();
   });
   // The filter text is read from the address: ?find= fills the box and
@@ -2894,7 +2913,8 @@ function listViewRules() {
     const n = (one.match(/class="shead-count">([\d,]+)</g) || []).reduce((a, x) => a + Number(x.replace(/\D/g, '')), 0);
     if (n !== c[1]) fail('list views: the Disputes chip for ' + c[0] + ' says ' + c[1] + ' and the page lists ' + n);
   });
-  notes.push('list views: ' + lists + ' list(s) hold the same entries in the same order one line each; ' + figures + ' card(s) count as new only notes the reader may open; ' + chips.length + ' Disputes topic chip(s), three checked against their lists; ?find= narrows ' + finds + ' list(s) to cards already in them; a table cell of several pieces stays one value');
+  if (!newLines) fail('list views: no list said how many of its cards have new notes, so that line was not tested');
+  notes.push('list views: ' + lists + ' list(s) hold the same entries in the same order one line each; ' + figures + ' card(s) count as new only notes the reader may open, and ' + newLines + ' list(s) say once since when; ' + chips.length + ' Disputes topic chip(s), three checked against their lists; ?find= narrows ' + finds + ' list(s) to cards already in them; a table cell of several pieces stays one value');
 }
 
 /* ---------- page tools: find boxes on Sources and the glossary, topic filters, shelf order ----------
@@ -3680,6 +3700,54 @@ wording.forEach((examples, id) => {
   notes.push('what is left: ' + first.join(', ') + ' | not counted: ' + (got2.join(', ') || 'none'));
 })();
 
+/* ---------- The chapter pickers number every chapter (ruling, 20 Dec) ----------
+ * Setup step 2 and the Position select on #/me: at every position each of
+ * the five chapter choices has a distinct label that starts with its own
+ * number, and no held chapter's name (or alias) is in either control. */
+(function chapterPickersNumbered() {
+  const rStart = routes.find((r) => r.pattern === '/start'), rMe = routes.find((r) => r.pattern === '/me');
+  if (!rStart || !rMe) { fail('chapter pickers: /start or /me route missing'); return; }
+  const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+  let read = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const where = ' [' + st.name + ']';
+    const held = [];
+    store.chapters().forEach((ch) => { if (!vis.entity(ch).open) [ch.name].concat(ch.aliases || []).forEach((n) => { if (n && !/^chapter\s*\d+$/i.test(n)) held.push(n); }); });
+    const step2 = String((rStart.handler({}, { step: '2' }) || {}).html || '');
+    const btns = [...step2.matchAll(/<button[^>]*data-act="setup-chapter"([^>]*)>([\s\S]*?)<\/button>/g)].filter((m) => !/data-unsure/.test(m[1]));
+    const me = String((rMe.handler({}, {}) || {}).html || '');
+    const sel = (me.match(/<select data-change="me-chapter">([\s\S]*?)<\/select>/) || [])[1] || '';
+    const opts = [...sel.matchAll(/<option value="([1-5])"[^>]*>([^<]*)<\/option>/g)];
+    [['setup step 2', btns.map((m) => text(m[2]))], ['#/me Position', opts.map((m) => text(m[2]))]].forEach(([name, labels]) => {
+      if (labels.length !== 5) { fail('chapter pickers: ' + name + ' shows ' + labels.length + ' chapter choices, not 5' + where); return; }
+      labels.forEach((l, i) => { if (!new RegExp('^Chapter ' + (i + 1) + '(:|$)').test(l)) fail('chapter pickers: ' + name + ' choice ' + (i + 1) + ' reads "' + l + '"' + where); });
+      if (new Set(labels).size !== 5) fail('chapter pickers: ' + name + ' has repeated labels: ' + labels.join(' / ') + where);
+      read++;
+    });
+    const both = text(step2) + ' ' + text(sel);
+    held.forEach((n) => { if (both.indexOf(n) >= 0) fail('chapter pickers: the held chapter name "' + n + '" is printed' + where); });
+    // Setup step 3 by a typed address (#/start?step=3&ch=N): the heading, the
+    // picker's label and its "None yet" option carry the number, never a held
+    // name, and no held mission of that chapter is named on the page.
+    for (let n = 1; n <= 5; n++) {
+      const h3 = String((rStart.handler({}, { step: '3', ch: String(n) }) || {}).html || '');
+      if (!/data-submit="pick-mission"/.test(h3)) continue;   // a saved chapter that differs asks for the chapter first
+      const head = text((h3.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
+      const lab = text((h3.match(/<label class="stack" for="pick-[^"]*"><span><b>([\s\S]*?)<\/b>/) || [])[1] || '');
+      const start = text((h3.match(/<option value=""[^>]*>([^<]*)<\/option>/) || [])[1] || '');
+      [['heading', head, 'Your last story mission in Chapter ' + n], ['label', lab, 'Last story mission you finished in Chapter ' + n], ['start option', start, 'None yet: I am at the start of Chapter ' + n]].forEach(([what, got, want]) => {
+        if (got.indexOf(want) !== 0) fail('chapter pickers: setup step 3 ch=' + n + ' ' + what + ' reads "' + got + '"' + where);
+      });
+      const page3 = text(h3);
+      held.forEach((nm) => { if (page3.indexOf(nm) >= 0) fail('chapter pickers: setup step 3 ch=' + n + ' prints the held chapter name "' + nm + '"' + where); });
+      store.missions(n).forEach((m) => { if (!vis.entity(m).open && m.name && page3.indexOf(m.name) >= 0) fail('chapter pickers: setup step 3 ch=' + n + ' names the held mission ' + m.key + where); });
+      read++;
+    }
+  }
+  notes.push('chapter pickers: ' + read + ' picker(s) read across positions, each chapter numbered (setup step 3 by typed address included)');
+})();
+
 /* ---------- An unnumbered mission says why, as a sentence ----------
  * "This one is a stranger mission, so it does not move it": the kind's own
  * label with its article, for every kind an unnumbered mission has. */
@@ -3751,6 +3819,177 @@ wording.forEach((examples, id) => {
   const bare = store.entities('mission').filter((e) => !e.notMissable && !e.missable && vis.entity(e).open).slice(0, 25);
   bare.forEach((e) => { if (draw(e).indexOf('Cannot be missed') >= 0) fail('cannot be missed: ' + e.key + ' prints the line without the form'); });
   notes.push('cannot be missed: ' + nm.length + ' entries; ' + lines + ' line(s) printed, ' + held + ' held (no line, counted), ' + planted + ' held by force; ' + bare.length + ' bare entries silent');
+})();
+
+/* ---------- UX-029: a trail on the play pages ----------
+ * #/today, #/me, #/start (every step), #/catch-up and #/chapter/<n> print a
+ * breadcrumb at every position, and no trail names a held chapter. */
+(function playTrails() {
+  const pages = [['/today', {}, {}], ['/me', {}, {}], ['/catch-up', {}, {}]];
+  for (let k = 1; k <= 5; k++) pages.push(['/start', {}, { step: String(k) }]);
+  for (let n = 1; n <= 5; n++) pages.push(['/chapter/:n', { n: String(n) }, {}]);
+  let read = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const heldNames = store.chapters().filter((ch) => !vis.entity(ch).open).map((ch) => ch.name).filter(Boolean);
+    pages.forEach(([pat, params, query]) => {
+      const r = routes.find((x) => x.pattern === pat);
+      if (!r) { fail('trails: ' + pat + ' missing'); return; }
+      const html = String((r.handler(params, query) || {}).html || '');
+      const nav = (html.match(/<nav class="crumbs" aria-label="Breadcrumb">([\s\S]*?)<\/nav>/) || [])[1];
+      if (!nav) { fail('trails: ' + pat + ' ' + JSON.stringify(params) + JSON.stringify(query) + ' has no trail [' + st.name + ']'); return; }
+      const plain = nav.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+      heldNames.forEach((nm) => { if (plain.indexOf(nm) >= 0) fail('trails: ' + pat + ' trail names a held chapter [' + st.name + ']'); });
+      read++;
+    });
+  }
+  notes.push('trails: ' + read + ' play page render(s) with a trail');
+})();
+
+/* ---------- UX-025: a chapter's missions are one line each ----------
+ * Every missions table on #/chapter/<n> sits in .ms-line (number, chip,
+ * state on one line), at every position. The look is checked by eye. */
+(function chapterMissionLines() {
+  const r = routes.find((x) => x.pattern === '/chapter/:n');
+  if (!r) { fail('mission lines: /chapter/:n missing'); return; }
+  let tables = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    for (let n = 1; n <= 5; n++) {
+      const html = String((r.handler({ n: String(n) }, {}) || {}).html || '');
+      const sec = (html.match(/<section class="stack" aria-label="Story missions">([\s\S]*?)<\/section>/) || [])[1] || '';
+      const all = (sec.match(/<div class="tbl">/g) || []).length, lined = (sec.match(/<div class="ms-line"><div class="tbl">/g) || []).length;
+      if (all !== lined) fail('mission lines: chapter ' + n + ' has ' + (all - lined) + ' missions table(s) outside .ms-line [' + st.name + ']');
+      tables += lined;
+    }
+  }
+  notes.push('mission lines: ' + tables + ' chapter missions table(s) one line a mission');
+})();
+
+/* ---------- UX-026: the Track index is one row a list ----------
+ * At every position each list the reader may see is one row: its name as a
+ * link, "n of m done" with the counts, no description (that is the list's
+ * own lede), and "next closes at" only with a closing point ahead. */
+(function trackIndexRows() {
+  const r = routes.find((x) => x.pattern === '/track');
+  if (!r) { fail('track rows: /track missing'); return; }
+  let rows = 0, nexts = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const html = String((r.handler({}, {}) || {}).html || '');
+    const shown = VCA.ui.splitGuides(store.checklists(), { scope: 'track-lists' }).shown;
+    shown.forEach((cl) => {
+      const link = 'href="' + VCA.href('checklist', cl.key) + '"';
+      const at = html.indexOf('<a class="track-row-name" ' + link);
+      if (at < 0) { fail('track rows: ' + cl.key + ' has no row [' + st.name + ']'); return; }
+      const row = html.slice(html.lastIndexOf('<div class="track-row">', at), html.indexOf('</div>', at));
+      if (!/\d+ of \d+ done/.test(row)) fail('track rows: ' + cl.key + ' row has no progress [' + st.name + ']');
+      if (cl.summary && row.indexOf(VCA.ui.esc(cl.summary)) >= 0) fail('track rows: ' + cl.key + ' prints its description on the index [' + st.name + ']');
+      if (/next closes at/.test(row)) nexts++;
+      rows++;
+    });
+  }
+  notes.push('track rows: ' + rows + ' list row(s) across positions, ' + nexts + ' with a next closing point');
+})();
+
+/* ---------- UX-012: closed Catch up groups print no rows ----------
+ * At every position: a group with a "Show the n rows" control prints none
+ * of its rows, and a group of 5 rows or fewer has no such control. */
+(function catchUpFolded() {
+  const r = routes.find((x) => x.pattern === '/catch-up');
+  if (!r) { fail('catch up folds: /catch-up missing'); return; }
+  let closed = 0, most = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const html = String((r.handler({}, {}) || {}).html || '');
+    most = Math.max(most, (html.match(/data-act="tick"/g) || []).length);
+    html.split(/<section|<div class="stack"><header class="shead">/).forEach((chunk) => {
+      const m = chunk.match(/data-act="catchup-open"[^>]*>(?:<[^>]+>)*Show the (\d+) rows/);
+      if (!m) return;
+      closed++;
+      if (/<li class="check"/.test(chunk)) fail('catch up folds: a closed group of ' + m[1] + ' prints rows [' + st.name + ']');
+      if (+m[1] <= 5) fail('catch up folds: a group of ' + m[1] + ' rows is folded [' + st.name + ']');
+    });
+  }
+  notes.push('catch up folds: ' + closed + ' closed group(s) across positions print no rows; at most ' + most + ' tick controls on one page');
+})();
+
+/* ---------- UX-011: #/stuck pages its groups; "Where you are" first ----------
+ * At every position: no list of notes prints more than 5 cards before its
+ * "more" link (leads, folded apart, aside); with a bookmark, the problems
+ * the rule opens for the last and the next story mission lead the page. */
+(function stuckPaged() {
+  const r = routes.find((x) => x.pattern === '/stuck');
+  if (!r) { fail('stuck paging: /stuck missing'); return; }
+  let lists = 0, here = 0, biggest = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const html = String((r.handler({}, {}) || {}).html || '');
+    html.split('<div class="claims">').slice(1).forEach((chunk) => {
+      const body = chunk.split('<details class="leads">')[0];
+      const n = (body.match(/<article class="claim/g) || []).length;
+      biggest = Math.max(biggest, n);
+      if (n > 5 && !/class="more"/.test(chunk.split('<div class="claims">')[0])) fail('stuck paging: a list prints ' + n + ' notes with no "more" link [' + st.name + ']');
+      lists++;
+    });
+    const p = profile.get();
+    if (profile.isSet() && p.stage === 'playing') {
+      const ks = [p.bookmark, profile.nextMission() && profile.nextMission().key].filter(Boolean);
+      const open = store.claims().filter((c) => c.entities.some((k) => ks.indexOf(k) >= 0) && vis.claim(c).open &&
+        (c.kind === 'bug' || c.tags.some((t) => /^symptom-/.test(t) || ['bug', 'bugs', 'softlock', 'progress-blocker', 'crash', 'character-lock', 'workaround'].indexOf(t) >= 0)) && c.status !== 'debunked');
+      const at = html.indexOf('id="stuck-here"'), nav = html.indexOf('aria-label="Symptoms"');
+      if (open.length && at < 0) fail('stuck paging: ' + open.length + ' open problem(s) for the reader\'s missions but no "Where you are" [' + st.name + ']');
+      if (at >= 0 && nav >= 0 && at > nav) fail('stuck paging: "Where you are" is not first [' + st.name + ']');
+      if (at >= 0) here++;
+    }
+  }
+  notes.push('stuck paging: ' + lists + ' note list(s) read, largest prints ' + biggest + '; "Where you are" at ' + here + ' position(s)');
+})();
+
+/* ---------- UX-010: To do runs in closing order ----------
+ * On every checklist the reader may open, at every position: within each
+ * group the To do rows close in non-decreasing story order, rows that never
+ * close (or are probably not missable) after them; the list says so. */
+(function todoClosingOrder() {
+  const r = routes.find((x) => x.pattern === '/track/:list');
+  if (!r || !VCA.ui.itemFromToken) { fail('closing order: /track/:list or ui.itemFromToken missing'); return; }
+  const at = (it) => { const m = it.cutoff && it.isMissable !== false ? store.entity(it.cutoff) : null; const o = m ? store.storyOrder(m) : null; return o === null || o === undefined ? Infinity : o; };
+  let lists = 0, rows = 0, finds = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    store.checklists().forEach((cl) => {
+      if (!VCA.ui.visGuide(cl, {}).open) return;
+      const html = String((r.handler({ list: cl.key }, {}) || {}).html || '');
+      const todoPart = html;
+      const byKey = new Map(cl.items.map((it) => [(it.key.indexOf('/') >= 0 ? it.key : cl.key + '/' + it.key), it]));
+      const seenG = new Map();
+      let closers = 0;
+      const read = new Set();   // a row past its point carries a second Done button (Done / Missed / Not sure)
+      for (const m of todoPart.matchAll(/data-item="([^"]+)" data-state="done"/g)) {
+        if (read.has(m[1])) continue;
+        read.add(m[1]);
+        const key = VCA.ui.itemFromToken(m[1]);
+        const it = byKey.get(key) || cl.items.find((x) => x.key === key);
+        if (!it) continue;
+        const stNow = VCA.ui.placeState ? VCA.ui.placeState(key) : VCA.track.state(key);
+        if (stNow === 'done' || stNow === 'missed') continue;   // the Missed and Done sections keep their own order
+        const o = at(it), g = it.group || '';
+        if (isFinite(o)) closers++;
+        if (seenG.has(g) && o < seenG.get(g)) { fail('closing order: ' + cl.key + ' row ' + it.key + ' (closes at ' + o + ') after a later one (' + seenG.get(g) + ') [' + st.name + ']'); }
+        seenG.set(g, Math.max(o, seenG.get(g) === undefined ? -Infinity : seenG.get(g)));
+        rows++;
+      }
+      if (closers > 1 && !/In the order they close, soonest first/.test(html)) fail('closing order: ' + cl.key + ' does not say its order [' + st.name + ']');
+      // UX-017: a list over 30 shown rows has a find box; a shorter one has none.
+      const shownRows = (html.match(/<li class="check"/g) || []).length;
+      const hasFind = /data-input="track-find"/.test(html);
+      if (shownRows > 30 && !hasFind) fail('find box: ' + cl.key + ' shows ' + shownRows + ' rows and no find box [' + st.name + ']');
+      if (shownRows <= 30 && hasFind) fail('find box: ' + cl.key + ' shows only ' + shownRows + ' rows but has a find box [' + st.name + ']');
+      if (hasFind) finds++;
+      lists++;
+    });
+  }
+  notes.push('closing order: ' + lists + ' list render(s), ' + rows + ' To do row(s) read in order; ' + finds + ' with a find box');
 })();
 
 /* ---------- Track's total counts a shared row once (round seven) ----------

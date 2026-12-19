@@ -855,7 +855,7 @@
   }
 
   function trophiesBody(list, scope, query, find, order) {
-    var u = ui(), meta = cardFigure(order.key, query.view === 'compact');
+    var u = ui(), meta = cardFigure(order.key);
     if (order.cmp || find) {
       return entitiesPaged(order.cmp ? list.slice().sort(order.cmp) : list, scope, int(query.n, 60), 60, { find: find, meta: meta });
     }
@@ -998,7 +998,7 @@
       case 'term': return termsBody(t.list, scope, find, order);
       default:
         return entitiesPaged(order.cmp ? t.list.slice().sort(order.cmp) : t.list, scope, int(query.n, 60), 60, {
-          find: find, empty: filtered ? filteredEmpty(t, info) : 'No ' + info.many + ' documented yet.', meta: cardFigure(order.key, query.view === 'compact')
+          find: find, empty: filtered ? filteredEmpty(t, info) : 'No ' + info.many + ' documented yet.', meta: cardFigure(order.key)
         });
     }
   }
@@ -1188,14 +1188,25 @@
 
   // The figure on a card's right: what the order counted, so the order can
   // be checked by eye. Notes are the ones this reader may open.
-  function cardFigure(key, short) {
+  function cardFigure(key) {
     return function (e) {
       var st = standing(e);
       if (key === 'new') return st.newest ? ui().date(st.newest, 'short') : '';
-      // "3 new since 14 Dec": notes first recorded after the reader's last visit.
-      return st.open ? plural(st.open, 'note') + (st.fresh ? ' · ' + fmt(st.fresh) + ' new' + (short ? '' : ' since ' + ui().date(st.since, 'short')) : '')
+      // "3 new": notes first recorded after the reader's last visit. Since
+      // when is said once, in the line above the list (newLine), not on
+      // every card.
+      return st.open ? plural(st.open, 'note') + (st.fresh ? ' · ' + fmt(st.fresh) + ' new' : '')
         : (e.claims || []).length ? 'none open' : '';
     };
+  }
+
+  // "8 have notes new since your visit on 19 Dec": said once for the list,
+  // so a card needs only "1 new". Counts the entries given, which are the
+  // open ones; empty on a first visit and when nothing is new.
+  function newLine(entries) {
+    var n = 0, since = null;
+    entries.forEach(function (e) { var st = standing(e); if (st.fresh) { n++; since = st.since; } });
+    return n ? fmt(n) + (n === 1 ? ' has' : ' have') + ' notes new since your visit on ' + ui().date(since, 'short') : '';
   }
 
   // One sentence on how the list is ordered, for the orders that need one.
@@ -1268,6 +1279,12 @@
       line += by;
       var heldN = vis().split(list, { scope: scope }).held.total;
       if (heldN) line += ' (' + fmt(heldN) + ' held back, counted below)';
+    }
+    // The lists drawn as cards carry "N new" on a card; the tables do not.
+    if (!order.fact && ['control', 'setting', 'cheat', 'term'].indexOf(type) < 0) {
+      var cards = vis().split(list, { scope: scope }).shown;
+      var fresh = newLine(find ? cards.filter(matcher(find)) : cards);
+      if (fresh) line += ' · ' + fresh;
     }
     var why = by ? orderWhy(type, order, info) : '';
     if (query.view === 'compact') body = '<div class="is-compact">' + body + '</div>';

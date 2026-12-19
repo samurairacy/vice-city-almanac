@@ -44,6 +44,17 @@
   }
 
   // "Chapter 3" plus its title, the title only when the chapter may be named.
+  // The two chapter pickers (setup step 2, the Position select on #/me):
+  // every choice carries its number, even a chapter ahead of the reader,
+  // because the control exists to pick one of five and the five are already
+  // shown (overseer's ruling, 20 Dec). Only the bare "Chapter N" is printed
+  // past the redactor; a held chapter's name never reaches the label, since
+  // chapterLabel names only a chapter vis opens. Nothing else D-059 hides
+  // changes: this is for these two controls alone.
+  function pickerNumber(text, fn) {
+    return /^Chapter [1-5]$/.test(text) && vis().reveal ? vis().reveal(fn) : fn();
+  }
+
   function chapterLabel(n) {
     var ch = store().chapters()[n - 1];
     if (ch && vis().entity(ch).open && ch.name) {
@@ -175,10 +186,14 @@
       return '<option value="' + esc(o) + '"' + (pr.isSet() && p.bookmark === m.key ? ' selected' : '') + '>' + esc(text) + '</option>';
     });
     var id = 'pick-' + n + (opts.id ? '-' + opts.id : '');
-    var startOpt = '<option value=""' + (chosen ? '' : ' selected') + '>' + esc('None yet: I am at the start of Chapter ' + n) + '</option>';
+    // In setup (opts.numbered) the chapter's bare number is printed, as on the
+    // chapter pickers: a typed address (#/start?step=3&ch=4) is a way in too.
+    // These two lines carry the number and fixed words, never a name.
+    var chText = function (t) { return opts.numbered ? pickerNumber('Chapter ' + n, esc.bind(null, t)) : esc(t); };
+    var startOpt = '<option value=""' + (chosen ? '' : ' selected') + '>' + chText('None yet: I am at the start of Chapter ' + n) + '</option>';
     var done = missions.filter(function (m) { return orderOf(m) <= at; }).length;
     return '<form class="stack picker" data-submit="pick-mission" data-chapter="' + esc(n) + '"' + (opts.doneHref ? ' data-done="' + esc(opts.doneHref) + '"' : '') + (opts.bell ? ' data-bell="1"' : '') + '>' +
-      '<label class="stack" for="' + esc(id) + '"><span><b>' + esc('Last story mission you finished in Chapter ' + n) + '</b></span>' +
+      '<label class="stack" for="' + esc(id) + '"><span><b>' + chText('Last story mission you finished in Chapter ' + n) + '</b></span>' +
       '<span class="muted">' + esc(missions.length + ' story missions, in order. The pause menu’s story list shows the last one you finished.') + '</span></label>' +
       '<select id="' + esc(id) + '" name="mission">' + startOpt + options.join('') + '</select>' +
       (held ? '<p class="muted">' + esc(plural(held, 'name is', 'names are') + ' held back by your spoiler setting and listed by number.') + '</p>' : '') +
@@ -276,7 +291,7 @@
   function exactPlace(n, opts) {
     opts = opts || {};
     var u = ui();
-    return missionPicker(n, { doneHref: opts.doneHref, bell: opts.bell, id: opts.id }) +
+    return missionPicker(n, { doneHref: opts.doneHref, bell: opts.bell, id: opts.id, numbered: opts.numbered }) +
       u.fold('Not sure which it was? Go one mission at a time', '<div class="stack">' + missionStepper(n, opts) + '</div>', { open: !!opts.stepOpen || stepping });
   }
   VCA.views = VCA.views || {};
@@ -292,6 +307,7 @@
   VCA.views.closingPoints = closingPoints;
   VCA.views.closingAhead = closingAhead;
   VCA.views.nextClosing = nextClosing;
+  VCA.views.missionsUntil = missionsUntil;
   VCA.views.openAt = openAt;
   VCA.views.whenPhrase = whenPhrase;
   VCA.views.closingTitle = closingTitle;
@@ -381,7 +397,7 @@
   // and what to know before starting.
   function todayUnset() {
     var u = ui();
-    var out = u.pageHead('Today') + youSwitch('today');
+    var out = u.pageHead('Today', { crumbs: [{ label: 'Home', href: href('page', '') }, { label: 'Today' }] }) + youSwitch('today');
     out += '<div class="cluster">' + u.btn('Set your place', { href: href('page', 'start'), kind: 'primary', icon: 'chev' }) + '</div>';
     out += firstRow();
     out += beforeYouStart('today-essentials');
@@ -684,7 +700,7 @@
   function today() {
     var u = ui(), pr = profile(), p = pr.get();
     if (!pr.isSet()) return todayUnset();
-    var out = u.pageHead('Today') + youSwitch('today');
+    var out = u.pageHead('Today', { crumbs: [{ label: 'Home', href: href('page', '') }, { label: 'Today' }] }) + youSwitch('today');
     out += positionLine(p);
     out += undoControl();
     if (p.stage === 'before') out += todayBefore(p);
@@ -720,7 +736,7 @@
 
   function setupChrome(step, title, lede, body, nav) {
     var u = ui();
-    var head = u.pageHead(title, { kicker: stepKicker(step), lede: lede });
+    var head = u.pageHead(title, { kicker: stepKicker(step), lede: lede, crumbs: [{ label: 'You', href: href('page', 'me') }, { label: 'Set your place' }] });
     var foot = '<div class="cluster">' +
       (step > 1 ? u.btn('Back', { act: 'back', kind: 'ghost' }) : u.btn('Back to Today', { href: href('page', 'today'), kind: 'ghost' })) +
       (nav || '') + '</div>';
@@ -751,7 +767,7 @@
     for (var n = 1; n <= 5; n++) {
       // Titles only for chapters at or before the chosen one, and only when vis allows.
       var text = n <= Math.max(chosen, 1) ? chapterLabel(n) : 'Chapter ' + n;
-      body += choice(text, 'setup-chapter', { value: n }, chosen === n);
+      body += pickerNumber(text, choice.bind(null, text, 'setup-chapter', { value: n }, chosen === n));
     }
     body += choice('Not sure: start from Chapter 1', 'setup-chapter', { value: 1, unsure: 1 }, false,
       'The next step lets you pick the last story mission you finished, or go one mission at a time.');
@@ -773,10 +789,15 @@
         '<div class="cluster">' + u.btn('Choose your chapter', { href: stepHref(2), kind: 'primary' }) + '</div>';
       return setupChrome(3, 'Your last story mission', null, body, next);
     }
-    body = exactPlace(ch, { doneHref: stepHref(4), id: 'setup', stepOpen: !!query.exact });
-    return setupChrome(3, 'Your last story mission in ' + chapterLabel(ch),
+    body = exactPlace(ch, { doneHref: stepHref(4), id: 'setup', stepOpen: !!query.exact, numbered: true });
+    // The heading carries the chapter's number, never a held name (chapterLabel
+    // names only a chapter vis opens): as on the pickers, a bare "Chapter N"
+    // is printed past the redactor. The body is built already; only the head
+    // and the fixed buttons are rendered inside the reveal.
+    var label = chapterLabel(ch);
+    return pickerNumber(label, setupChrome.bind(null, 3, 'Your last story mission in ' + label,
       'Pick the last story mission you finished: one choice, saved when you press the button. Points of no return and what closes there follow from it.',
-      body, next);
+      body, next));
   }
 
   var GRADES = [
@@ -857,7 +878,7 @@
     }
     opts.push(['finished', 'Finished the story']);
     var out = '<label class="stack"><span>Where you are</span><select data-change="me-chapter">' + opts.map(function (o) {
-      return '<option value="' + esc(o[0]) + '"' + (o[0] === stageVal ? ' selected' : '') + (o[0] === '' ? ' disabled' : '') + '>' + esc(o[1]) + '</option>';
+      return '<option value="' + esc(o[0]) + '"' + (o[0] === stageVal ? ' selected' : '') + (o[0] === '' ? ' disabled' : '') + '>' + pickerNumber(o[1], esc.bind(null, o[1])) + '</option>';
     }).join('') + '</select></label>';
     if (pr.isSet() && p.stage === 'playing') {
       // Every story mission of the chapter, named as vis allows; a held-back
@@ -871,7 +892,8 @@
 
   function me() {
     var u = ui(), pr = profile(), p = pr.get(), s = store();
-    var out = u.pageHead('You', { lede: 'Your place in the game and what the Almanac shows you. All of it lives in this browser only.' }) + youSwitch('me');
+    var out = u.pageHead('You', { lede: 'Your place in the game and what the Almanac shows you. All of it lives in this browser only.',
+      crumbs: [{ label: 'Home', href: href('page', '') }, { label: 'You' }] }) + youSwitch('me');
 
     if (!pr.isPersisted()) {
       out += u.note('warn', esc('This browser is not saving your progress (private browsing, or storage is full or blocked). It will be gone when you close the tab. Use “Back up” below to keep a copy.'));
