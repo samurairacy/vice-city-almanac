@@ -893,7 +893,7 @@
       "protagonist": "lucia",
       "giver": "character:jason-duval",
       "point_of_no_return": false,
-      "missable": false,
+      "missable": {"never": "story-structure.play-nurse-reward"},
       "unlocks": [],
       "mission_reward": {
         "value": "A better relationship with Jason",
@@ -4753,7 +4753,7 @@
       "protagonist": "jason",
       "giver": "character:kenton-rees",
       "point_of_no_return": null,
-      "missable": false,
+      "missable": {"never": "world-activities.kenton-maritime-dispute"},
       "unlocks": [],
       "mission_reward": {
         "value": "Kenton's next two dive sites",
