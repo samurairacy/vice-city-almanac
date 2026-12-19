@@ -197,7 +197,9 @@ function leadFixture() {
   const page = routes.find((r) => r.pattern === '/e/:type/:slug');
   if (!page) { fail('lead fixture: no entry page route'); return; }
   const html = page.handler({ type: 'location', slug: 'smoke-lead-fixture' }, {}).html || '';
-  const at = html.indexOf('What is known');
+  // By its heading: a page of four sections or more repeats every section
+  // name in its "On this page" row, above the sections.
+  const at = html.search(/<h2 class="shead-title"[^>]*>What is known/);
   const first = at < 0 ? null : (/data-claim="([^"]+)"/.exec(html.slice(at)) || [])[1];
   if (html.indexOf(LEAD.list) < 0) fail('lead fixture: the list note is not on the page, so the order was not tested');
   else if (first !== LEAD.own) fail('lead fixture: the page leads with ' + JSON.stringify(first) + ', not its own note, while a list note in an earlier group names it');
@@ -2392,6 +2394,7 @@ openCountRules();
 interfaceRules();
 listViewRules();
 pageToolRules();
+editionRules();
 halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
@@ -2487,16 +2490,24 @@ function relationFixture() {
   }));
   // A district table's heading counts only the rows it shows.
   profile.reset(); profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 });
+  // The heading is found by its tag: the "On this page" row prints the same
+  // words first, and from there the next </h2> belongs to another section
+  // (which is how this check came to compare nothing for a while).
+  let districts = 0, counted = 0;
   store.entities('collectible-set').forEach((x) => {
     if (!vis.entity(x).open) return;
-    const h = page(x), m = /By district[\s\S]*?<\/h2>/.exec(h);
+    const h = page(x), m = /<h2 class="shead-title"[^>]*>By district[\s\S]*?<\/h2>/.exec(h);
+    if (h.indexOf('By district') >= 0) districts++;
     if (!m) return;
     const n = /(\d+)\s*<\/span>\s*<\/h2>|class="count"[^>]*>(\d+)/.exec(m[0]);
     const tbl = h.slice(m.index).split('</table>')[0];
     const rows = (tbl.match(/<tr/g) || []).length - 1;
     const said = n ? Number(n[1] || n[2]) : null;
+    if (said !== null) counted++;
     if (said !== null && rows >= 0 && said !== rows) fail('relation fixture [not started c0]: ' + x.key + ' "By district" says ' + said + ' and lists ' + rows);
   });
+  if (districts && !counted) fail('relation fixture [not started c0]: ' + districts + ' page(s) print "By district" and the check read a count on none of them, so it tested nothing');
+  notes.push('relation fixture: ' + counted + ' "By district" heading(s) count the rows their table shows');
   profile.reset();
   notes.push('relation fixture: ' + checked + ' link(s) held by their note between open ends, at ' + STATES.length + ' positions: neither end draws the other through them; a planted one is absent while its note is held and drawn once finished');
 }
@@ -2560,7 +2571,17 @@ function orderFixture() {
     forget();
     return { n: done.length, undo: () => { done.forEach((c) => c.entities.splice(c.entities.indexOf(other.key), 1)); forget(); } };
   };
-  let planted = 0, skipped = 0, shared = 0;
+  // Give `e` a place on the publisher's cast page, said by the note `key`;
+  // returns the undo.
+  const bill = (e, n, key) => {
+    const f = { attribute: 'billing', label: 'Place in the publisher\'s cast', value: n, unit: null, claim: key, order: 99 };
+    (e.facts = e.facts || []).push(f); forget();
+    return () => { e.facts.splice(e.facts.indexOf(f), 1); forget(); };
+  };
+  // The entries the data itself bills keep their places whatever their
+  // scores, so a test that moves a card by its score takes one of the others.
+  const isBilled = (e) => (e.facts || []).some((f) => f.attribute === 'billing');
+  let planted = 0, skipped = 0, shared = 0, billed = 0;
   ['character', 'weapon'].forEach((type) => {
     STATES.forEach((st) => {
       st.setup(); forget();
@@ -2583,10 +2604,22 @@ function orderFixture() {
             ' moved a card in the ' + type + ' list sorted by "' + (k || 'default') + '": an order must read only what the reader may open');
         }
       });
+      // A place in the cast said by a note the reader may not open bills
+      // nobody: the last card stays last.
+      const heldNote = held[0];
+      if (target && heldNote) {
+        const unbill = bill(target, 1, heldNote);
+        let after2;
+        try { after2 = orders(type); } finally { unbill(); }
+        billed++;
+        SORTS.forEach((k, i) => {
+          if (before[i] !== after2[i]) fail('order fixture [' + st.name + ']: a billing place whose note is held back moved ' + target.key + ' in the ' + type + ' list sorted by "' + (k || 'default') + '"');
+        });
+      }
       // A held entry of the same kind, named in the open notes of an entry
       // high in the list: the entry's share of each note must not thin.
       const hidden = store.entities(type).find((x) => !x.isStub && !vis.entity(x).open);
-      const high = shown.filter((e) => !e.isStub && openNote(e))[2];
+      const high = shown.filter((e) => !e.isStub && openNote(e) && !isBilled(e))[2];
       if (hidden && high) {
         const sh = share(high, hidden);
         let moved;
@@ -2616,9 +2649,23 @@ function orderFixture() {
     try { now = { rel: place('rel'), notes: place('notes') }; } finally { undo(); }
     if (!(now.rel >= 0 && now.rel < was.rel)) fail('order fixture [finished]: open notes, a link and a mission did not lift ' + target.key + ' by relevance (' + was.rel + ' to ' + now.rel + '), so the test cannot bite');
     if (!(now.notes >= 0 && now.notes < was.notes)) fail('order fixture [finished]: open notes did not lift ' + target.key + ' by most notes (' + was.notes + ' to ' + now.notes + '), so the test cannot bite');
+    // Billing bites: with its note open, the last two cards, given the two
+    // places ahead of every place in the data (a half and a quarter: the
+    // data's start at 1), become the second and the first, whatever their
+    // scores; and nothing else moves among the rest.
+    const last2 = all.filter((e) => !e.isStub && openNote(e)).slice(-2);
+    const ownNote = (e) => (e.claims || []).find((k) => { const c = store.claim(k); return c && vis.claim(c).open; });
+    if (last2.length === 2) {
+      const rest = cards(list(type, 'rel')).filter((k) => k !== last2[0].type + '/' + last2[0].slug && k !== last2[1].type + '/' + last2[1].slug).join(' ');
+      const u1 = bill(last2[0], 0.5, ownNote(last2[0])), u2 = bill(last2[1], 0.25, ownNote(last2[1]));
+      let top;
+      try { top = cards(list(type, 'rel')); } finally { u2(); u1(); }
+      if (top[0] !== last2[1].type + '/' + last2[1].slug || top[1] !== last2[0].type + '/' + last2[0].slug) fail('order fixture [finished]: two ' + type + ' entries billed ahead of every other are not the first two by relevance (' + top.slice(0, 2).join(', ') + ')');
+      if (top.slice(2).join(' ') !== rest) fail('order fixture [finished]: billing two ' + type + ' entries moved other cards');
+    }
     // The share plant bites: an open entry named in the same notes thins the
     // share and the entry falls.
-    const high = all.filter((e) => !e.isStub && openNote(e))[2];
+    const high = all.filter((e) => !e.isStub && openNote(e) && !isBilled(e))[2];
     const other = all[all.length - 1];
     if (high && other && other !== high) {
       const hslug = high.type + '/' + high.slug, at = cards(list(type, 'rel')).indexOf(hslug);
@@ -2666,7 +2713,7 @@ function orderFixture() {
   profile.reset(); forget();
   notes.push('order fixture: ' + old + ' old ?sort= address(es) keep their order; "Your chapter first" only for a reader who is playing');
   notes.push('order fixture: held notes, a held link and a held mission planted on the last open entry with a note, ' + planted + ' time(s) over 2 kinds (' + skipped +
-    ' position(s) with nothing held to plant), and a held entry of the same kind named in an entry\'s open notes ' + shared + ' time(s); no card moved in any of ' + SORTS.length + ' orders; open, the same plant lifts the entry; ' + lists + ' long list(s) offer "Sort by" and name their order');
+    ' position(s) with nothing held to plant), and a held entry of the same kind named in an entry\'s open notes ' + shared + ' time(s), and a billing place with a held note ' + billed + ' time(s); no card moved in any of ' + SORTS.length + ' orders; open, the same plant lifts the entry; ' + lists + ' long list(s) offer "Sort by" and name their order');
 }
 
 /* ---------- a figure counts what the reader may open ----------
@@ -2781,6 +2828,16 @@ function listViewRules() {
   const cards = (h) => { const out = [], re = /class="ecard[^"]*" href="#\/e\/([^"]+)"/g; let m; while ((m = re.exec(h))) out.push(m[1]); return out.join(' '); };
   const forget = () => { if (VCA.views && VCA.views.standingReset) VCA.views.standingReset(); };
   let lists = 0, figures = 0;
+  // Stacked on a phone, a table cell is a grid of its label and its value,
+  // so a value in several pieces must be one element or the pieces land in
+  // the label's column.
+  const cellOf = VCA.ui.table([{ key: 'a', label: 'A' }, { key: 'b', label: 'B', html: true }], [{ a: 'x', b: '<b>Lead:</b> text<br><b>Other:</b> more' }]);
+  if (!/<td data-label="B"><span class="tbl-v"><b>Lead:<\/b> text<br><b>Other:<\/b> more<\/span><\/td>/.test(cellOf)) fail('list views: ui.table does not keep a cell value of several pieces as one element');
+  STATES[STATES.length - 1].setup();
+  ['setting', 'control', 'cheat'].forEach((type) => {
+    const loose = html('/browse/:type', { type: type }).match(/<td[^>]*>(?!<span class="tbl-v">)[^<]*<(?!\/td>)[^>]*>/);
+    if (loose) fail('list views: a cell of the ' + type + ' table holds loose pieces (' + loose[0].slice(0, 80) + ')');
+  });
   [STATES[0], STATES[STATES.length - 1]].forEach((st) => {
     st.setup(); forget();
     ['character', 'vehicle', 'location'].forEach((type) => {
@@ -2837,7 +2894,7 @@ function listViewRules() {
     const n = (one.match(/class="shead-count">([\d,]+)</g) || []).reduce((a, x) => a + Number(x.replace(/\D/g, '')), 0);
     if (n !== c[1]) fail('list views: the Disputes chip for ' + c[0] + ' says ' + c[1] + ' and the page lists ' + n);
   });
-  notes.push('list views: ' + lists + ' list(s) hold the same entries in the same order one line each; ' + figures + ' card(s) count as new only notes the reader may open; ' + chips.length + ' Disputes topic chip(s), three checked against their lists; ?find= narrows ' + finds + ' list(s) to cards already in them');
+  notes.push('list views: ' + lists + ' list(s) hold the same entries in the same order one line each; ' + figures + ' card(s) count as new only notes the reader may open; ' + chips.length + ' Disputes topic chip(s), three checked against their lists; ?find= narrows ' + finds + ' list(s) to cards already in them; a table cell of several pieces stays one value');
 }
 
 /* ---------- page tools: find boxes on Sources and the glossary, topic filters, shelf order ----------
@@ -2914,6 +2971,66 @@ function pageToolRules() {
     if (!/data-act="know-view"/.test(a)) fail('page tools: ' + p[0] + ' has no way to show both positions');
   });
   notes.push('page tools: ' + hidden + ' word(s) from held source titles find nothing; find boxes on Sources and the glossary narrow to what was already shown and leave the veils as they were; topic filters folded, open when one is on; at ' + positions + ' positions');
+}
+
+/* ---------- a newer edition ----------
+   A page left open reads edition.json and says when the site has moved on.
+   The line must appear for a changed digest and for nothing else: not for
+   an equal reading, and not for a read that failed or came back broken
+   (the page then says nothing). And the file the build wrote must name the
+   data this page loaded, or every reader would be told to reload at once. */
+function editionRules() {
+  const ed = VCA.edition;
+  if (!ed || !ed.newer || !ed.seen || !ed.reset) { fail('edition: js/app.js does not expose the compare the notice uses'); return; }
+  const digest = store.meta.digest;
+  if (!digest) { fail('edition: the store carries no data digest, so a page cannot tell its own edition'); return; }
+  const same = (site) => ({ data: digest, site: site });
+  const runs = [
+    ['an equal reading', [same('s1'), same('s1')], false],
+    ['a changed site digest', [same('s1'), same('s2')], true],
+    ['a changed data digest', [same('s1'), { data: digest + 'x', site: 's1' }], true],
+    ['a data digest that differs at the first reading', [{ data: digest + 'x', site: 's1' }], true],
+    ['a read that failed', [same('s1'), null], false],
+    ['a failed first read, then an equal one', [null, same('s1'), same('s1')], false],
+    ['a failed first read, then a change', [null, same('s1'), same('s2')], true],
+    ['a reading that is not an object', [same('s1'), 'edition'], false],
+    ['a reading without digests', [same('s1'), {}], false],
+    ['empty digests', [same('s1'), { data: '', site: '' }], false]
+  ];
+  runs.forEach(([name, readings, want]) => {
+    ed.reset();
+    let got = false;
+    readings.forEach((r) => { got = ed.seen(r); });
+    if (got !== want) fail('edition: ' + name + (want ? ' did not show' : ' showed') + ' the newer-edition line');
+  });
+  // A page that carries its own edition (the meta tag the build writes)
+  // needs no first reading to learn it.
+  ed.reset('s1');
+  if (ed.seen(same('s1'))) fail('edition: a page that carries its edition calls an equal first reading newer');
+  ed.reset('s1');
+  if (!ed.seen(same('s2'))) fail('edition: a page that carries its edition misses a site digest that differs at the first reading');
+  ed.reset();
+  let stamp = null;
+  try { stamp = JSON.parse(fs.readFileSync(path.join(ROOT, 'edition.json'), 'utf8')); } catch (e) { stamp = null; }
+  if (!stamp) fail('edition: edition.json is missing or does not parse: run python tools/build.py');
+  else {
+    if (stamp.data !== digest) fail('edition: edition.json names another data digest than the export, so every page would be told a newer edition is out');
+    if (!/^[0-9a-f]{40}$/.test(String(stamp.site))) fail('edition: edition.json carries no site digest');
+    // The page and the file are written by one build: the page carries the
+    // same digest, and every script and style address on it is stamped.
+    const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const own = (page.match(/<meta name="vca-edition" content="([^"]*)"/) || [])[1];
+    if (own !== stamp.site) fail('edition: index.html carries the edition ' + JSON.stringify(own) + ', edition.json ' + JSON.stringify(stamp.site) + ': run python tools/build.py');
+    const bare = (page.match(/(?:src|href|content)="(?:js|css)\/[A-Za-z0-9._-]+\.(?:js|css)"/g) || []);
+    if (bare.length) fail('edition: ' + bare.length + ' script or style address(es) in index.html carry no stamp (' + bare[0] + '): run python tools/build.py');
+    ['js/kb-index.js', 'js/kb-rank.js', 'js/kb-schema.js'].forEach((f) => {
+      if (page.indexOf('<meta name="vca-file" content="' + f + '?v=') < 0) fail('edition: index.html does not name ' + f + ' with its stamp, so the page would ask for it bare');
+    });
+    if (VCA.stamped('js/kb-index.js') !== 'js/kb-index.js') fail('edition: without a page, a file asked for later should keep its bare path');
+    if (ed.seen(stamp) || ed.seen(stamp)) fail('edition: the page calls its own edition newer');
+    ed.reset();
+  }
+  notes.push('edition: the newer-edition line shows for a changed data or site digest (4 cases) and not for an equal, failed or broken reading (6); a page that carries its edition needs no first reading; edition.json names the data this page loaded and index.html the same edition, with every script and style address stamped');
 }
 
 /* ---------- the Price cell points only at a section that prints ----------

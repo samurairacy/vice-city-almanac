@@ -333,6 +333,14 @@ code { background: var(--surface-2); padding: .05em .35em; border-radius: var(--
 }
 .np-alm { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: var(--t-xl); letter-spacing: -.01em; }
 .np-edition { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; }
+/* The newer-edition line stands where the date stood and is no taller: its
+   reach for a thumb is a pseudo-element, which takes no room. */
+.np-new {
+  position: relative; font: inherit; letter-spacing: inherit; text-transform: inherit;
+  color: var(--accent); background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.np-new::after { content: ""; position: absolute; inset: -.9rem -.5rem; }
 .eyebrow {
   flex-basis: 100%; height: 7px; margin-top: var(--s-2);
   border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-2);
@@ -1173,6 +1181,7 @@ a.ecard:hover .ecard-name { text-decoration: underline; }
 .tbl tbody th { font-weight: 700; grid-template-columns: minmax(0, 1fr); }
 .tbl td::before { content: attr(data-label); font-size: var(--t-sm); color: var(--ink-3); font-weight: 600; }
 .tbl .num { font-variant-numeric: tabular-nums; }
+.tbl-v { display: block; min-width: 0; }
 @container (min-width: 32.5em) {
   .tbl table { display: table; }
   .tbl thead { position: static; width: auto; height: auto; overflow: visible; clip-path: none; display: table-header-group; }

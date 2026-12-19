@@ -1513,6 +1513,17 @@
   // is built in idle slices as before. Postings, aliases, synonyms and
   // phrases are always made here from the documents. The file is local: no
   // request leaves the site, and a script tag works from file://.
+  // A file the page asks for later is named in index.html with the stamp the
+  // build gave it (a `vca-file` meta tag), so that it comes from the same
+  // build as the scripts that ask for it. Without a page, or without the
+  // tag, the bare path.
+  function stamped(path) {
+    var doc = window.document, m = null;
+    try { m = doc && doc.querySelector ? doc.querySelector('meta[name="vca-file"][content^="' + path + '"]') : null; } catch (err) { m = null; }
+    return (m && m.getAttribute && m.getAttribute('content')) || path;
+  }
+  VCA.stamped = stamped;
+
   var TPL_KEEP = 0, TPL_TOP = 10, TPL_COMMON = null;
   var GROUP_LOOK = 6;
   var INDEX_FILE = 'js/kb-index.js', INDEX_FORMAT = 2, INDEX_SAMPLE = 64;
@@ -1628,7 +1639,7 @@
     if (window.VCA_KB_INDEX || !doc || !doc.createElement || !doc.head) { finish(); return; }
     try {
       var el = doc.createElement('script');
-      el.src = INDEX_FILE;
+      el.src = stamped(INDEX_FILE);
       el.async = true;
       el.onload = function () { finish(); };
       el.onerror = function () { finish('built here: the file is missing or failed to load'); };
@@ -1677,7 +1688,7 @@
     RANKING.why = 'on its way';
     try {
       var el = doc.createElement('script');
-      el.src = RANK_FILE;
+      el.src = stamped(RANK_FILE);
       el.async = true;
       el.onload = function () { adoptRank(); };
       el.onerror = function () { RANKING.state = 'failed'; RANKING.why = 'the file is missing or failed to load: search ranks by its words'; rankWaiters = []; };

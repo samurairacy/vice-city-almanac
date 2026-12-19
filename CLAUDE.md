@@ -22,6 +22,9 @@ js/kb.js                GENERATED database export. Never edit by hand
 js/kb-schema.js         GENERATED table definitions. Never edit by hand
 js/kb-index.js          GENERATED search index, built by the page's own search code. Never edit by hand
 js/kb-rank.js           GENERATED search re-ranker (D-051; 8-bit vectors, D-057), fetched when search starts. Never edit by hand
+edition.json            GENERATED edition stamp: the data digest and a digest of index.html, css/ and js/. A page left open reads it to notice a newer edition. Never edit by hand
+                        (the build also writes three kinds of value into index.html: the ?v= stamp on each script and
+                        style address, the vca-file addresses and the vca-edition digest. Never edit those by hand)
 js/store.js             export → objects and indexes; routes; registries
 js/profile.js           the reader's position; the visibility rule; freshness; ticks
 js/ui.js                every shared component, as functions returning HTML
@@ -84,6 +87,11 @@ The page works from `file://` except the SQL console.
 - Edit authoring files under `data/`, then build. Never edit `js/kb.js`.
   Commit `js/kb-index.js` with it: a change to data or to `js/store.js` makes
   the index stale, and the gate fails a stale one.
+- `edition.json` and the stamps in `index.html` go stale with any change to
+  data, `index.html`, `css/` or `js/`. Run `python tools/build.py` after the
+  last edit and commit both with the change; the gate fails a stale one. A
+  script or style is named in `index.html` by its bare path (`js/ui.js`); the
+  build adds the stamp.
 
 **Spoilers**
 

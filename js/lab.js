@@ -64,7 +64,7 @@
     if (!schemaLoad) {
       schemaLoad = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = 'js/kb-schema.js';
+        s.src = VCA.stamped ? VCA.stamped('js/kb-schema.js') : 'js/kb-schema.js';
         s.async = true;
         s.onload = function () { schemaCache = null; if (schemaReady()) resolve(); else { schemaLoad = null; reject({ kind: 'schema' }); } };
         s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); schemaLoad = null; reject({ kind: 'schema' }); };

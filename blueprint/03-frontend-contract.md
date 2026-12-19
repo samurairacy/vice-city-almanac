@@ -14,6 +14,21 @@ Read [`02-blueprint.md`](02-blueprint.md) first.
   `views-play.js`, `views-ref.js`, `views-search.js`, `views-know.js`,
   `lab.js`, `app.js`.
 - No framework, no modules, no build step, no dependencies. ES2020 is fine.
+- Generated, never edited by hand: `js/kb.js`, `js/kb-schema.js`,
+  `js/kb-index.js`, `js/kb-rank.js` and `edition.json` (all written by
+  `tools/build.py`; `--check` fails a stale one). In `index.html` the build
+  writes three kinds of value and nothing else: the `?v=` stamp on every
+  script and style address, the `vca-file` addresses and the `vca-edition`
+  digest.
+- **One build a page.** Every script and style address in `index.html`
+  carries the first eight hex digits of that file's own sha1
+  (`js/ui.js?v=1a2b3c4d`), so a changed file has a new address and a browser
+  cannot pair an old copy of it with a new neighbour; an unchanged file keeps
+  its address. A file the page asks for later (`js/kb-index.js`,
+  `js/kb-rank.js`, `js/kb-schema.js`) is named with its stamp in a
+  `<meta name="vca-file">` tag and asked for through `VCA.stamped(path)`
+  (js/store.js), which gives the bare path where there is no page. Tools
+  that read the script tags drop the query.
 - Views return **HTML strings**. Every piece of data that reaches HTML goes
   through `VCA.ui.esc()`. Component functions escape their own inputs, so a
   view passes raw values to components and escapes only what it writes itself.
@@ -35,7 +50,7 @@ Read [`02-blueprint.md`](02-blueprint.md) first.
   registry. Facet chips write their state to the address query
   (`VCA.setQuery`), and a view reads it from the handler's `query`.
 - Built-in acts (app.js): `peek`, `tick`, `star`, `facet`, `find-text`, `theme`, `back`,
-  `copy`, `sheet-close`, `toast-undo`. A view may register `sheet-redraw`
+  `copy`, `sheet-close`, `toast-undo`, `edition-reload`. A view may register `sheet-redraw`
   to redraw the open sheet after a tick or peek inside it.
 - Shell bindings: any element with `data-bind="you-chapter | you-ceiling |
   edition | data-as-of"` gets its text from app.js; `data-bind-label="you-label"`
@@ -284,9 +299,32 @@ VCA.rerender({keepScroll})      render the current route again
 VCA.act(name, fn)               fn(el, event, data)   data = el.dataset
 VCA.sheet.open({title, html, onClose, redraw}) / VCA.sheet.close()
                                 redraw(bodyEl): called after a tick, star or peek inside the open sheet
-VCA.toast(message, {undo: fn, ms})
+VCA.toast(message, {undo: fn, undoLabel, ms})
+VCA.edition.newer(mine, theirs) whether a reading of edition.json is news for a page that is `mine`
 VCA.today()                     → 'YYYY-MM-DD' in the reader's time zone
 ```
+
+### A newer edition
+
+- `edition.json` at the site root is `{generated, dataAsOf, data, site}`:
+  `data` is the digest of the authoring files, the one the export carries as
+  `store.meta.digest`; `site` is a sha1 over `index.html` and every `.css`
+  under `css/` and `.js` under `js/`, generated files included, with carriage
+  returns dropped so that a CRLF checkout stamps the same.
+- `index.html` carries the same `site` digest in `<meta name="vca-edition">`
+  (the digest is taken with that one value left out), so the page knows which
+  edition it is: its data from the export, the rest from the tag.
+- The page reads `edition.json` at boot, when the tab is seen again and when
+  the reader moves to another page, at most once in ten minutes: same origin,
+  `cache: 'no-store'`, nothing stored.
+- When either digest differs, the edition line of the nameplate becomes one
+  button, "New edition · Reload", the same height as the date it replaces,
+  so nothing on the page moves; if that line is out of sight a toast says it
+  once, with the same control. The reload brings one whole edition, because
+  the page is asked for afresh and names each file by its stamp.
+- From `file://`, with no `fetch`, on a failed read or a reading that does
+  not parse, the page does nothing and says nothing. The line claims a newer
+  edition only when one was seen.
 
 ### Navigation (D-021, D-091)
 
@@ -363,7 +401,7 @@ On location, the Kind chips are the `location_kind` codes. The Services chips ar
 
 - **One function:** list, heading count, chip counts and the region select's counts all come from `browseSet(type, query)`. A chip's count is what the list would hold with that chip chosen and the other filters kept.
 - **Order ("Sort by"):** one select, shown when the type has more than five entries; its choice is `?sort=` and choosing drops `?n=`. The default is Relevance, except where a type's own order is the information: mission and chapter (story order), patch (newest first), control (by situation), setting (by menu), cheat (by kind), trophy (by grade), challenge (menu order), term (A to Z). The table `OWN_ORDER` in `js/views-ref.js` is the whole of that choice. Addresses from before the select (`?sort=name` on trophies; `price`, `membership`, `slots`, `sale`, `register`) keep their meaning. The count line names the order the list is in, and a card's right-hand figure is the one the order used (open notes, or the newest open note's date).
-- **An order reads only what is open.** Relevance is, for one entry: each note the reader may open counts 1, shared between the entries of that type it names; each link whose note and far end are open counts a half, up to ten; a character adds 3 for each story mission given and 1 for any other, counting only missions the reader may see, and the two leads come first; ties A to Z. Every term is read through `VCA.vis` (`vis.claim`, `vis.edges`, `vis.entity`); none reads a grade, a chapter or a limit, and a peek changes nothing. Most notes, newest notes and the fact orders follow the same rule. So an order cannot tell a reader what lies ahead: remove everything held and no card moves. Smoke's order fixture plants held notes, a held link and a held mission on an open entry at every position and fails any order that moves.
+- **An order reads only what is open.** Relevance is, for one entry: each note the reader may open counts 1, shared between the entries of that type it names; each link whose note and far end are open counts a half, up to ten; a character adds 3 for each story mission given and 1 for any other, counting only missions the reader may see; ties A to Z. An entry with a `billing` fact (its place on the publisher's own cast page) comes before every entry without one, in that order; the fact is read with `factValue`, so a place whose note the reader may not open bills nobody. Every term is read through `VCA.vis` (`vis.claim`, `vis.edges`, `vis.entity`); none reads a grade, a chapter or a limit, and a peek changes nothing. Most notes, newest notes and the fact orders follow the same rule. So an order cannot tell a reader what lies ahead: remove everything held and no card moves. Smoke's order fixture plants held notes, a held link, a held mission, a held entry named in open notes and a billing place whose note is held, at every position, and fails any order that moves.
 - **Empty:** an empty result names the filter in words and gives the type's total, with a Clear filters button:
 
   > “Gyms in Leonida Keys”: none documented yet. The Almanac has 216 locations in all.

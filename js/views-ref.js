@@ -1020,7 +1020,11 @@
   //   links   half a point for each link whose note and far end are open,
   //           up to ten links
   //   a character: 3 for each story mission they give and 1 for any other
-  //           (missions the reader may see); the leads come first
+  //           (missions the reader may see)
+  //   billing an entry with a `billing` fact (its place on the publisher's
+  //           own cast page) comes before every entry without one, in that
+  //           order; the fact is read through the rule (factValue), so a
+  //           place whose note is held back bills nobody
   // Ties fall in A to Z order. Smoke plants a quiet and a loud character
   // and fails any order that lets what is held move a card.
   var standings = { sig: null, map: null, givers: null };
@@ -1066,7 +1070,7 @@
       if ((c.firstSeen || '') > newest) newest = c.firstSeen;
       if (since && (c.firstSeen || '') > since) fresh++;
     });
-    var links = 0, main = 0, side = 0, lead = 0;
+    var links = 0, main = 0, side = 0;
     ['out', 'in'].forEach(function (dir) {
       v.edges(e, dir).forEach(function (r) { var far = ent(r.to || r.from); if (far && v.entity(far).open) links++; });
     });
@@ -1075,11 +1079,10 @@
         if (!v.entity(m).open) return;
         if (isStoryMission(m)) main++; else side++;
       });
-      // The links of a lead are the missions played as them: the lead term.
-      if (e.sub && e.sub.role === 'protagonist') { lead = 1; links = 0; }
     }
     var score = Math.round((notes + 3 * main + side + 0.5 * Math.min(links, 10)) * 1e6) / 1e6;
-    return (standings.map[e.key] = { lead: lead, score: score, open: open, newest: newest, fresh: fresh, since: since });
+    var billed = factValue(e, 'billing');
+    return (standings.map[e.key] = { billed: typeof billed === 'number' ? billed : 0, score: score, open: open, newest: newest, fresh: fresh, since: since });
   }
   VCA.views.standing = standing;
   VCA.views.standingReset = function () { standings.sig = null; standings.givers = null; };
@@ -1131,7 +1134,10 @@
 
   function orderCmp(key) {
     switch (key) {
-      case 'rel': return function (a, b) { var x = standing(a), y = standing(b); return y.lead - x.lead || y.score - x.score || byName(a, b); };
+      case 'rel': return function (a, b) {
+        var x = standing(a), y = standing(b);
+        return (x.billed || Infinity) - (y.billed || Infinity) || y.score - x.score || byName(a, b);
+      };
       case 'notes': return function (a, b) { return standing(b).open - standing(a).open || byName(a, b); };
       case 'new': return function (a, b) { return cmp(standing(b).newest, standing(a).newest) || byName(a, b); };
       case 'name': return byName;
@@ -1197,7 +1203,7 @@
     if (order.key === 'rel') {
       return 'By how much there is to read about each one from where you are. Every note you can open counts one, shared between the ' +
         info.many + ' it names; a link to another entry you can open counts a half, up to ten links.' +
-        (type === 'character' ? ' A story mission a character gives counts three and any other mission one, and the two leads come first.' : '') +
+        (type === 'character' ? ' A story mission a character gives counts three and any other mission one. The characters Rockstar lists on its own cast page come first, in that page’s order.' : '') +
         ' Ties are in A to Z order. Nothing held back is counted, so the order says nothing about what lies ahead of you.';
     }
     if (order.key === 'notes') return 'By the number of notes you can open on each one. Notes held back are not counted.';

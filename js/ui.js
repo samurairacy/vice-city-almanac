@@ -2070,6 +2070,10 @@
         var v = r[c.key];
         var cell = c.html ? (v === null || v === undefined ? '' : String(v)) : esc(fmtNum(v));
         var tag = i === 0 ? 'th scope="row"' : 'td';
+        // Stacked, a cell is a grid of its label and its value: a value made
+        // of several pieces (a lead-in and its text, two lines) is wrapped
+        // so that it stays one value, not one grid cell a piece.
+        if (i > 0 && c.html && cell) cell = '<span class="tbl-v">' + cell + '</span>';
         return '<' + tag + ' data-label="' + esc(c.label) + '"' + (c.num ? ' class="num"' : '') + '>' + cell + '</' + (i === 0 ? 'th' : 'td') + '>';
       }).join('') + '</tr>';
     }).join('') + '</tbody>';
