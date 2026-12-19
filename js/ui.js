@@ -1966,7 +1966,9 @@
     var isPonr = !!(m.sub && m.sub.isPointOfNoReturn);
     // opts.items: the tracked rows that close here, already de-duplicated by the view.
     var closing = opts.items || call(T(), 'closingAt', m.key) || [];
-    var open = closing.filter(function (it) { return (call(T(), 'state', it.key) || 'open') === 'open'; });
+    // UX-045: a row marked unlikely to be missed is not counted as open, as
+    // openAt (Track, the brief) leaves it out: one count everywhere.
+    var open = closing.filter(function (it) { return (call(T(), 'state', it.key) || 'open') === 'open' && !unlikelyMissable(it); });
     // UX-039: rows had only inside the mission do not close when it starts.
     // "risk" rows (schema 10) are not closed by starting it either: they can be lost inside it.
     var openDuring = open.filter(function (it) { return it.window === 'during'; });

@@ -3251,13 +3251,12 @@ function frontBriefRules() {
           if (n[w.code]) { saidOf[w.code]++; kindsHere++; }
         });
         if (kindsHere > 1) mixedSaid++;
-        // The panel also counts a row marked as unlikely to be missed, which
-        // openAt (and so the brief) leaves out: that difference is the play
-        // pages' own, allowed here to the row and reported in the note.
+        // UX-045: the panel leaves out a row marked unlikely to be missed, as
+        // openAt (and so the brief) does: one count, so a difference fails.
         const unlikely = point.items.filter((it) => VCA.ui.unlikelyMissable && VCA.ui.unlikelyMissable(it) && !WINDOWS.some((w) => w.code === it.window) && VCA.track.state(it.key) === 'open').length;
         if (tAny) {
           todays++;
-          if (num(tBefore) !== nBefore && num(tBefore) === nBefore + unlikely) todayMore++;
+          if (num(tBefore) !== nBefore && num(tBefore) === nBefore + unlikely) { todayMore++; fail(tag + 'the Today panel counts ' + num(tBefore) + ' row(s) closing when the mission starts, the brief ' + nBefore + ': the panel counts ' + unlikely + ' row(s) marked unlikely to be missed (UX-045)'); }
           else if (num(tBefore) !== nBefore) fail(tag + 'the brief says ' + nBefore + ' row(s) close when the mission starts; the Today page says ' + num(tBefore) + ' (' + unlikely + ' unlikely row(s) there)');
         }
       }
@@ -3422,11 +3421,6 @@ function pageTrailRules() {
   const TOP = { '/': 1, '/browse': 1, '/search': 1, '/track': 1 };
   const isTop = (r, params) => TOP[r.pattern] || (r.pattern === '/about/:page?' && !params.page);
   const WAITING = {
-    '/before/:mission? {"mission":null}': 'no trail when no place is set or the story is finished',
-    '/before/:mission? {"mission":"no-such-mission"}': 'the not-found page has no trail',
-    '/chapter/:n {"n":"9"}': 'the not-found page has no trail',
-    '/track/:list {"list":null}': 'the not-found page has no trail',
-    '/track/:list {"list":"no-such-list"}': 'the not-found page has no trail'
   };
   const without = {}; let pages = 0, waiting = 0;
   eachRender((r, params, html, st) => {
@@ -4351,6 +4345,10 @@ caseOf(function catchUpFolded() {
     }
     html.split(/<section|<div class="stack"><header class="shead">/).forEach((chunk) => {
       const m = chunk.match(/data-act="catchup-open"[^>]*>(?:<[^>]+>)*Show the (\d+) rows/);
+      // A closed group (it has a whole-group answer) of more than five rows
+      // is folded; one printed open is the fault this case is for.
+      const printed = (chunk.match(/<li class="check"/g) || []).length;
+      if (!m && /class="cluster bulk"/.test(chunk) && printed > 5 && !/data-act="catchup-open"/.test(chunk)) fail('catch up folds: a closed group prints its ' + printed + ' rows with no fold [' + st.name + ']');
       if (!m) return;
       closed++;
       if (/<li class="check"/.test(chunk)) fail('catch up folds: a closed group of ' + m[1] + ' prints rows [' + st.name + ']');
@@ -4358,6 +4356,7 @@ caseOf(function catchUpFolded() {
     });
   }
   if (!bulks) fail('catch up bulk: no whole-group answer was read');
+  if (!closed) fail('catch up folds: no folded group was read at any position');
   notes.push('catch up folds: ' + closed + ' closed group(s) across positions print no rows; at most ' + most + ' tick controls on one page; ' + bulks + ' whole-group answer(s) read');
 })();
 

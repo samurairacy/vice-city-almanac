@@ -347,27 +347,29 @@
 
   function before(params) {
     var u = ui(), pr = profile(), s = store();
+    // UX-044: every state of this page prints a trail, back to Track.
+    var trail = [{ label: 'Track', href: href('page', 'track') }, { label: 'Where things close' }];
     if (params.mission) {
       var m = s.entity('mission:' + params.mission);
       if (!m || m.type !== 'mission') {
-        return { title: 'Where things close', html: page(u.pageHead('Where things close') +
+        return { title: 'Where things close', html: page(u.pageHead('Where things close', { crumbs: [{ label: 'Track', href: href('page', 'track') }, { label: 'Where things close', href: href('before') }, { label: 'Not found' }] }) +
           u.empty('none', 'There is no mission at this address. It may have been renamed.', { action: { label: 'Every closing point', href: href('before') } })) };
       }
       return { title: beforeTitle(m), html: page(assistant(m) + section(u.sectionHead('Every place things close') + closingList(m.key))) };
     }
     if (!pr.isSet()) {
-      return { title: 'Where things close', html: page(u.pageHead('Where things close', { lede: 'Story missions after which things close for good: points of no return, and the missions that end a missable.' }) +
+      return { title: 'Where things close', html: page(u.pageHead('Where things close', { lede: 'Story missions after which things close for good: points of no return, and the missions that end a missable.', crumbs: trail }) +
         u.note('info', esc('Set your place and this page prepares you for the next one.') + ' <a href="' + esc(href('page', 'start')) + '">Set your place</a>') +
         closingList()) };
     }
     if (pr.get().stage === 'finished') {
-      return { title: 'Where things close', html: page(u.pageHead('Where things close') +
+      return { title: 'Where things close', html: page(u.pageHead('Where things close', { crumbs: trail }) +
         u.note('info', esc('You have finished the story, so nothing more closes. What you missed, and what you can still get, is on Catch up.')) +
         '<div class="cluster">' + u.btn('Catch up', { href: href('page', 'catch-up'), kind: 'you', icon: 'chev' }) + '</div>' + closingList()) };
     }
     var nc = views().nextClosing ? views().nextClosing() : null;
     if (nc) return { title: beforeTitle(nc.mission), html: page(assistant(nc.mission) + section(u.sectionHead('Later places where things close') + closingList(nc.mission.key))) };
-    return { title: 'Where things close', html: page(u.pageHead('Where things close') +
+    return { title: 'Where things close', html: page(u.pageHead('Where things close', { crumbs: trail }) +
       u.note('info', esc('Nothing tracked closes ahead of you, and you are past every documented point of no return.')) + closingList()) };
   }
 
@@ -570,7 +572,7 @@
     var u = ui(), pr = profile(), s = store();
     var n = parseInt(params.n, 10);
     if (!(n >= 1 && n <= 5)) {
-      return { title: 'Chapter', html: page(u.pageHead('No such chapter') + u.empty('none', 'The game has five chapters.', { action: { label: 'Chapter 1', href: href('chapter', 1) } })) };
+      return { title: 'Chapter', html: page(u.pageHead('No such chapter', { crumbs: [{ label: 'Browse', href: href('page', 'browse') }, { label: 'Chapters', href: href('type', 'chapter') }, { label: 'Not found' }] }) + u.empty('none', 'The game has five chapters.', { action: { label: 'Chapter 1', href: href('chapter', 1) } })) };
     }
     var title = chapterLabel(n);
     var you = pr.isSet() ? pr.chapterNow() : null;
@@ -807,7 +809,7 @@
     var u = ui(), pr = profile();
     var cl = store().checklist(params.list);
     if (!cl) {
-      return { title: 'Checklist', html: page(u.pageHead('Checklist') +
+      return { title: 'Checklist', html: page(u.pageHead('Checklist', { crumbs: [{ label: 'Track', href: href('page', 'track') }, { label: 'Not found' }] }) +
         u.empty('none', 'There is no checklist at this address. It may have been renamed.', { action: { label: 'All checklists', href: href('page', 'track') } })) };
     }
     var lv = ui().visGuide(cl, { scope: 'list:' + cl.key });
