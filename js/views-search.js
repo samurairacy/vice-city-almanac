@@ -249,6 +249,7 @@
   // A page as a result: its title, linking to its address, and how many
   // notes it lists that this reader may open (D-094; a count only, so nothing held is named).
   function pageRow(p) {
+    // Dormant: no page registers itself today, and a stand-in prints no count.
     var keys = typeof p.claims === 'function' ? p.claims() : p.claims || [];
     var s = store(), v = vis();
     var n = keys.filter(function (k) { var c = s.claim(k); return c && v.claim(c).open; }).length;
@@ -580,11 +581,15 @@
     SEARCH_KINDS.forEach(function (k) { by[k[0]] = []; });
     var total = 0;
     views.forEach(function (x) { if (by[x.h.kind]) { by[x.h.kind].push(x.h.key); total++; } });
-    // total is keptCount(hits, r.terms): the status line says the same.
+    // total is keptCount(hits, r.terms), held results included; the tabs and the status line count what may be opened.
 
-    var tabItems = [{ key: 'all', label: 'All', count: total, href: href('search', q, { tag: tag }) }];
+    // A tab counts what this reader may open (D-094); a section whose results are all held has no tab,
+    // and the All view's groups still give it its veil, so it is counted, not hidden.
+    var openBy = {}, openTotal = 0;
+    shownHits.forEach(function (x) { if (by[x.h.kind]) { openBy[x.h.kind] = (openBy[x.h.kind] || 0) + 1; openTotal++; } });
+    var tabItems = [{ key: 'all', label: 'All', count: openTotal, href: href('search', q, { tag: tag }) }];
     SEARCH_KINDS.forEach(function (k) {
-      if (by[k[0]].length) tabItems.push({ key: k[0], label: k[1], count: by[k[0]].length, href: href('search', q, { tag: tag, kind: k[0] }) });
+      if (openBy[k[0]] || k[0] === kind) tabItems.push({ key: k[0], label: k[1], count: openBy[k[0]] || 0, href: href('search', q, { tag: tag, kind: k[0] }) });
     });
 
     // The best match, chosen as below, so the remarks can name an open question.
@@ -612,7 +617,8 @@
         { action: { label: 'Change what I see', href: href('page', 'me'), kind: 'ghost' } });
     }
 
-    if (tabItems.length > 1) out += u.tabs(tabItems, kind || 'all');
+    // On a narrow screen All, Entries, Notes and Guides stay and the rest fold under More.
+    if (tabItems.length > 1) out += u.tabs(tabItems, kind || 'all', { keep: ['all', 'entity', 'claim', 'guide'], over: 4 });
 
     if (kind) {
       if (!by[kind].length) return out + u.empty('none', 'None of that kind match.');
@@ -691,12 +697,17 @@
     return searchLanding();
   }
 
-  // How many results the page lists: the hits hitView keeps, of the kinds
-  // the tabs count.
+  // How many results the page lists: the hits hitView keeps that the reader
+  // may open, of the kinds the tabs count (the All tab's figure).
   function keptCount(hits, terms) {
     var kinds = {};
     SEARCH_KINDS.forEach(function (k) { kinds[k[0]] = true; });
-    return hits.filter(function (h) { return kinds[h.kind] && hitView(h, terms); }).length;
+    return hits.filter(function (h) { var v = kinds[h.kind] && hitView(h, terms); return v && (v.open || v.partial); }).length;
+  }
+  function heldCount(hits, terms) {
+    var kinds = {};
+    SEARCH_KINDS.forEach(function (k) { kinds[k[0]] = true; });
+    return hits.filter(function (h) { var v = kinds[h.kind] && hitView(h, terms); return v && !v.open && !v.partial; }).length;
   }
 
   function statusText(q, query) {
@@ -705,7 +716,9 @@
     // The count the tabs give (All): a hit the held-name rule takes off the
     // page is not counted here either.
     var r = runQuery(q), n = keptCount(tagged(r.hits || [], query.tag || null), r.terms || []);
-    return n ? plural(n, 'result') + ' for ' + q : 'Nothing documented yet for ' + q;
+    if (n) return plural(n, 'result') + ' for ' + q;
+    var held = heldCount(tagged(r.hits || [], query.tag || null), r.terms || []);
+    return held ? 'Everything for ' + q + ' is held back by your settings (' + plural(held, 'result') + ')' : 'Nothing documented yet for ' + q;
   }
 
   function searchPage(params, query) {

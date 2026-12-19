@@ -1150,6 +1150,17 @@ a.ecard:hover .ecard-name { text-decoration: underline; }
 .tab:hover { color: var(--ink); }
 .tab[aria-current="page"], .tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .tab-n { font-family: var(--font-mono); font-size: .78em; color: var(--ink-3); }
+/* The More fold (ui.tabs keep/over): only on a narrow screen, where it stands in for the tabs it holds. */
+.tab-more { display: none; }
+.tabs-more > summary { cursor: pointer; list-style: none; }
+.tabs-more > summary::-webkit-details-marker { display: none; }
+.tabs-more[open] > summary { color: var(--ink); }
+.tabs-more > ul { border-bottom: 0; }
+@media (max-width: 32.49em) {
+  .tabs .tab-extra { display: none; }
+  .tabs .tab-more { display: block; }
+  .tabs .tab-more:has(details[open]) { flex-basis: 100%; }
+}
 
 /* tables: stacked rows by default, a real table when the container has room */
 .tbl { container-type: inline-size; min-width: 0; }

@@ -3453,6 +3453,36 @@ wording.forEach((examples, id) => {
   if (!/class="lede"/.test(head(empty)) || empty.indexOf('page-asked') >= 0) fail('search head: the empty search page lost its lede or took the asked class');
 })();
 
+/* ---------- search tabs (D-094) ----------
+ * A tab counts what the reader may open: no tab prints a 0 (bar the one asked for), and a section whose
+ * results are all held has no tab while the All view still veils them ("where is the gold blammer" before
+ * the story: its notes are held). With more than four tabs, All, Entries, Notes and Guides stay in the row
+ * and the rest also sit under one More fold (shown on a narrow screen only). */
+(function searchTabs() {
+  const sr = routes.find((r) => r.pattern === '/search');
+  if (!sr) { fail('search tabs: no /search route'); return; }
+  const nav = (h) => (h.match(/<nav class="tabs"[\s\S]*?<\/nav>/) || [''])[0];
+  const row = (n) => n.replace(/<li class="tab-more">[\s\S]*$/, '');
+  profile.reset(); profile.placeAt({ stage: 'before' });
+  ['best car', 'golf', 'how do i make money', 'where is the gold blammer'].forEach((q) => {
+    const n = row(nav(String((sr.handler({}, { q }) || {}).html || '')));
+    if (/<span class="tab-n">0<\/span>/.test(n)) fail('search tabs [before]: "' + q + '": a tab counts 0, so it lists nothing the reader may open');
+  });
+  const gb = String((sr.handler({}, { q: 'where is the gold blammer' }) || {}).html || '');
+  const held = store.claim('community.gold-blammer-not-found') && !vis.claim(store.claim('community.gold-blammer-not-found')).open;
+  if (!held) notes.push('search tabs: the gold blammer case skipped, its note is open before the story');
+  else if (/kind=claim/.test(row(nav(gb)))) fail('search tabs [before]: "where is the gold blammer": a Notes tab for notes that are all held');
+  else if (gb.indexOf('data-scope="search:claim"') < 0) fail('search tabs [before]: "where is the gold blammer": the held notes have no tab and no veil, so they are hidden silently');
+  const bc = nav(String((sr.handler({}, { q: 'best car' }) || {}).html || ''));
+  const extras = (bc.match(/<li class="tab-extra">/g) || []).length;
+  const fold = (bc.match(/<li class="tab-more">([\s\S]*)<\/ul><\/details>/) || [])[1] || '';
+  if (!extras || !fold) fail('search tabs [before]: "best car" has more than four tabs and no More fold');
+  else if (/kind=(entity|claim|guide)"/.test(fold) || (fold.match(/<li>/g) || []).length !== extras) fail('search tabs [before]: "best car": the More fold holds a kept tab, or not exactly the tabs it stands in for');
+  const zs = nav(String((sr.handler({}, { q: 'zoom scope' }) || {}).html || ''));
+  if (/tab-more/.test(zs)) fail('search tabs [before]: "zoom scope" has four tabs or fewer and still folds some under More');
+  profile.reset();
+})();
+
 /* ---------- Track's Any time order (round seven) ----------
  * Under Any time a reader meets the hour-zero list, then the list that counts
  * the others, then what it counts in the order its rows count them (each

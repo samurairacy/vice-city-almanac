@@ -2034,14 +2034,28 @@
 
   // tabs(items, active) items: [{ key, label, href, count }]. Links when they
   // have an href (aria-current), otherwise buttons with data-act="tab" data-key.
-  function tabs(items, active) {
-    return '<nav class="tabs" aria-label="Sections"><ul>' + (items || []).map(function (t) {
+  // tabs(items, active, {keep, over}) — with `keep` (keys) and more than `over` items, the others also sit
+  // under one "More" fold that opens in place; on a narrow screen the fold stands in for them, on a wide
+  // one the row is whole and the fold is not shown. The active tab always stays in the row.
+  function tabs(items, active, opts) {
+    opts = opts || {};
+    var list = items || [];
+    var one = function (t, cls) {
       var on = String(t.key) === String(active);
       var inner = '<span>' + esc(t.label) + '</span>' + (t.count === null || t.count === undefined ? '' : '<span class="tab-n">' + esc(fmtNum(t.count)) + '</span>');
-      return '<li>' + (t.href
+      return '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + (t.href
         ? '<a class="tab" href="' + esc(t.href) + '"' + (on ? ' aria-current="page"' : '') + '>' + inner + '</a>'
         : '<button type="button" class="tab" data-act="tab" data-key="' + esc(t.key) + '" aria-pressed="' + on + '">' + inner + '</button>') + '</li>';
-    }).join('') + '</ul></nav>';
+    };
+    var extra = opts.keep && list.length > (opts.over || 4) ? list.filter(function (t) {
+      return opts.keep.indexOf(t.key) < 0 && String(t.key) !== String(active);
+    }) : [];
+    var fold = extra.length ? '<li class="tab-more"><details class="tabs-more"><summary class="tab"><span>More</span>' +
+      '<span class="tab-n">' + esc(fmtNum(extra.length)) + '</span></summary><ul>' +
+      extra.map(function (t) { return one(t); }).join('') + '</ul></details></li>' : '';
+    return '<nav class="tabs" aria-label="Sections"><ul>' + list.map(function (t) {
+      return one(t, extra.indexOf(t) >= 0 ? 'tab-extra' : '');
+    }).join('') + fold + '</ul></nav>';
   }
 
   // table(columns, rows, {caption}) — reflows to stacked rows in narrow containers.
