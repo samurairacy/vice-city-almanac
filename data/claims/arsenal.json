@@ -2360,7 +2360,7 @@
   {
     "id": "arsenal.cruel-huntsman-location",
     "text": "Out in the Pelican Valley marsh, a hunter's cabin has the Cruel Huntsman's SM-69 lying on its boardwalk, among dead alligators.",
-    "detail": "KeenGamer says the back porch; FandomWire puts it inside the cabin. The Swamp Bait Akulus is in the same cabin.",
+    "detail": "KeenGamer says the back porch; FandomWire puts it inside the cabin. Where the Swamp Bait Akulus lies is disputed: KeenGamer, Screen Rant and GTA 6 Player Tools put it in this cabin, Dexerto in a shack south-west of Hamlet.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -2416,7 +2416,7 @@
         "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "On the boardwalk of the hunter's cabin in Pelican Valley (read 14 Dec)."
       },
       {
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
@@ -2428,7 +2428,7 @@
         "url": "https://gta6playertools.com/locations/unique-weapons",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "On the boardwalk between the camp's two buildings, by the dead alligators (read 14 Dec)."
       },
       {
         "url": "https://fandomwire.com/best-gold-weapons-in-gta-6-ranked/",
@@ -2459,9 +2459,9 @@
   {
     "id": "arsenal.swamp-bait-location",
     "text": "In the marsh south-west of Hamlet, a shack sits at the water's edge; the Swamp Bait Akulus .44 revolver lies on its floor.",
-    "detail": null,
+    "detail": "Dexerto and Detonated give this shack, and put the Cruel Huntsman's SM-69 at a different cabin in Pelican Valley. KeenGamer, Screen Rant and GTA 6 Player Tools put the revolver in that cabin instead: see the other side of this dispute. AlcastHQ refused our reader.",
     "kind": "fact",
-    "status": "reported",
+    "status": "disputed",
     "spoiler": 0,
     "chapter_from": 1,
     "chapter_to": null,
@@ -2501,9 +2501,9 @@
       },
       {
         "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
-        "stance": "supports",
+        "stance": "contradicts",
         "access": "read",
-        "note": "Same cabin stop as the Cruel Huntsman's SM-69, Chapter 1."
+        "note": "Puts it at the Pelican Valley cabin with the Cruel Huntsman's SM-69, not a separate shack."
       },
       {
         "url": "https://alcasthq.com/gta-6-weapons-list/",
@@ -2513,27 +2513,27 @@
       },
       {
         "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
-        "stance": "supports",
+        "stance": "contradicts",
         "access": "read",
-        "note": null
+        "note": "Puts it inside the Pelican Valley hunter's cabin (read 14 Dec)."
       },
       {
         "url": "https://detonated.com/gta-6-weapon-variant-locations",
         "stance": "supports",
         "access": "read",
-        "note": null
+        "note": "A waterfront shack in the marsh south-west of Hamlet; the SM-69 at a Pelican Valley cabin (read 14 Dec)."
       },
       {
         "url": "https://gta6playertools.com/locations/unique-weapons",
-        "stance": "supports",
+        "stance": "contradicts",
         "access": "read",
-        "note": null
+        "note": "Puts it inside the main cabin of the Pelican Valley hunters' camp (read 14 Dec)."
       }
     ],
     "first_seen": "2026-11-20",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
-    "dispute": null,
+    "dispute": "dispute.swamp-bait-akulus-place",
     "impact": 2
   },
   {
@@ -17126,7 +17126,7 @@
   {
     "id": "arsenal.low-point-nipper-38-where",
     "text": "The Low Point Nipper .38 is on a round metal roof vent on the flat roof beside the payday-loan shop in Little Cuba, reached as Lucia in Chapter 3.",
-    "detail": "Only Space4Games gives a spot; Detonated lists it as not found and Output Lag among guns with no confirmed pickup spot.",
+    "detail": "Only Space4Games gives a spot; Detonated lists it as not found and Output Lag among guns with no confirmed pickup spot. One player's second-hand line ties it to a roof from the game's opening, without naming the roof.",
     "kind": "fact",
     "status": "anecdotal",
     "spoiler": 1,
@@ -17179,10 +17179,23 @@
         "access": "read",
         "basis": "assertion",
         "note": "Among guns with no confirmed pickup spot."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTA/comments/1y2viod/there_is_a_hipoint_in_the_game_lol/",
+        "stance": "mentions",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Second-hand (28 Nov, +2): said to come from a roof tied to the game's opening; no roof named."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f97f0-4ecc-83ec-b16d-45040b229c26",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-11-21",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -20961,7 +20974,8 @@
       "curious"
     ],
     "tags": [
-      "unique-weapons"
+      "unique-weapons",
+      "code"
     ],
     "asks": [
       "cold war 556 location",
@@ -27644,6 +27658,67 @@
       }
     ],
     "dispute": null,
+    "impact": 2
+  },
+  {
+    "id": "arsenal.swamp-bait-huntsman-cabin",
+    "text": "The Swamp Bait Akulus .44 revolver lies inside the hunter's cabin in the Pelican Valley marsh, the same cabin whose boardwalk holds the Cruel Huntsman's SM-69.",
+    "detail": "KeenGamer, Screen Rant and GTA 6 Player Tools give this cabin, and a player found it there on the floor. Dexerto and Detonated give a waterfront shack south-west of Hamlet instead: see the other side of this dispute.",
+    "kind": "fact",
+    "status": "disputed",
+    "spoiler": 0,
+    "chapter_from": 1,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "optimiser"
+    ],
+    "tags": [
+      "unique-weapons",
+      "early-game",
+      "free"
+    ],
+    "entities": [
+      "weapon:swamp-bait-akulus",
+      "region:pelican-valley"
+    ],
+    "sources": [
+      {
+        "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Same cabin stop as the Cruel Huntsman's SM-69, Chapter 1."
+      },
+      {
+        "url": "https://screenrant.com/gta-6-unique-weapons-locations/",
+        "stance": "supports",
+        "access": "read",
+        "note": "Inside the hunter's cabin in Pelican Valley, Mariana County, among the clutter near a body; its SM-69 entry gives the same cabin (read 14 Dec)."
+      },
+      {
+        "url": "https://gta6playertools.com/locations/unique-weapons",
+        "stance": "supports",
+        "access": "read",
+        "note": "Inside the main cabin of the hunters' camp in the Pelican Valley marsh; the SM-69 on the boardwalk outside (read 14 Dec)."
+      },
+      {
+        "url": "https://www.reddit.com/r/Aiming4Gaming/comments/1y81yor/how_to_get_the_best_early_legendary_revolver_in/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "First-hand: on the cabin floor on a small island in Pelican Valley, at the cabin with the SM-69."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f98cb-0774-83ec-aead-b27165185720",
+        "stance": "mentions",
+        "access": "read",
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      }
+    ],
+    "first_seen": "2026-11-20",
+    "last_checked": "2026-12-14",
+    "version": null,
+    "dispute": "dispute.swamp-bait-akulus-place",
     "impact": 2
   }
 ]

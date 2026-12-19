@@ -2969,7 +2969,8 @@
     ],
     "tags": [
       "mystery",
-      "puzzle"
+      "puzzle",
+      "code"
     ],
     "asks": [
       "evergreen hidden room",
@@ -16034,7 +16035,8 @@
     ],
     "tags": [
       "robberies",
-      "safe-codes"
+      "safe-codes",
+      "code"
     ],
     "asks": [
       "country club safe",
@@ -16152,7 +16154,8 @@
     ],
     "tags": [
       "robberies",
-      "safe-codes"
+      "safe-codes",
+      "code"
     ],
     "asks": [
       "what is the bowling alley safe number",
@@ -19198,8 +19201,8 @@
   },
   {
     "id": "community.underwater-treasures-challenge-not-unlocking",
-    "text": "One player says Underwater Treasures stayed locked after 51 of Kenton's treasure items and 41 Gold Doubloons, and three others reply that theirs is stuck too; whether it is a fault or only one kind counts is not settled.",
-    "detail": "A commenter puts the requirement at 85; nobody shows the counter. 51 and 41 make 92, so if both kinds counted it should have unlocked. The player contacted Rockstar Support three times without a fix; another commenter guesses only doubloons count, untested.\nNobody reports what finally made it tick, or whether the 30 November update touched it.",
+    "text": "One player says Underwater Treasures stayed locked after 51 of Kenton's treasure items and 41 Gold Doubloons, and others report the same; whether it is a fault or only some kinds count is not settled.",
+    "detail": "A commenter puts the requirement at 85; nobody shows the counter. 51 and 41 make 92, so if both kinds counted it should have unlocked. The player contacted Rockstar Support three times without a fix.\nIn a second thread a player is stuck after 51 treasures and 35 coins with all 33 underwater discoveries found. Players' guesses, none of them tested: only doubloons count; only 85 of the 99 coins count; 41 treasures and 44 loose coins; meteorites and the ten coins on one named wreck do not count. The Almanac holds the requirement as 85 underwater treasures.\nNobody reports what finally made it tick, or whether the 30 November update touched it.",
     "kind": "bug",
     "status": "anecdotal",
     "spoiler": 0,
@@ -19212,10 +19215,14 @@
     "tags": [
       "collectibles",
       "challenges",
-      "symptom-other"
+      "symptom-other",
+      "community",
+      "bug"
     ],
     "asks": [
       "underwater treasures challenge stuck",
+      "underwater treasures challenge not completing",
+      "what counts for underwater treasures",
       "doubloons challenge not unlocking",
       "treasure challenge bug",
       "85 underwater treasures",
@@ -19229,7 +19236,8 @@
     ],
     "entities": [
       "collectible-set:doubloons",
-      "collectible-set:dive-site-treasures"
+      "collectible-set:dive-site-treasures",
+      "challenge:underwater-treasures"
     ],
     "sources": [
       {
@@ -19250,10 +19258,31 @@
         "stance": "mentions",
         "access": "read",
         "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://www.reddit.com/r/GTAVI/comments/1yeale0/issue_with_underwater_treasures_challenge/",
+        "stance": "supports",
+        "access": "relay",
+        "basis": "testimony",
+        "note": "Stuck after 51 treasures and 35 coins; all 33 discoveries found, still not done."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f95a2-a28c-83ec-87b5-ef97cbc2da0c",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
+      },
+      {
+        "url": "https://chatgpt.com/c/6b1f95c3-c870-83ec-ad48-0b7bbb1069a0",
+        "stance": "mentions",
+        "access": "read",
+        "basis": null,
+        "note": "ChatGPT relay that surfaced the thread(s)."
       }
     ],
     "first_seen": "2026-12-03",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-15",
     "version": null,
     "dispute": null,
     "impact": 2
@@ -24176,7 +24205,8 @@
     ],
     "tags": [
       "community",
-      "lead"
+      "lead",
+      "code"
     ],
     "asks": [
       "grassrivers bunker code",
@@ -28769,72 +28799,6 @@
     "impact": 1
   },
   {
-    "id": "community.underwater-treasures-what-counts",
-    "text": "Players do not agree what counts for Underwater Treasures. Three are stuck: one with all 51 of the diver's treasures, 41 coins and meteorites, one with 33 discoveries. Guesses: only 85 of 99 coins count, or 41 treasures and 44 loose coins.",
-    "detail": "None of the guesses is a test. Another player says meteorites and the ten coins on one named wreck do not count. The Almanac holds the requirement as 85 underwater treasures.",
-    "action": null,
-    "action_spoiler": null,
-    "kind": "sentiment",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "spoils_until": null,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "completionist"
-    ],
-    "tags": [
-      "community",
-      "bug"
-    ],
-    "asks": [
-      "underwater treasures challenge not completing",
-      "what counts for underwater treasures",
-      "85 underwater treasures"
-    ],
-    "entities": [
-      "challenge:underwater-treasures"
-    ],
-    "sources": [
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yc45hw/underwater_treasures_challenge/",
-        "stance": "supports",
-        "access": "relay",
-        "basis": "testimony",
-        "note": "Stuck after 51 treasures and 41 more coins; two rival guesses."
-      },
-      {
-        "url": "https://www.reddit.com/r/GTAVI/comments/1yeale0/issue_with_underwater_treasures_challenge/",
-        "stance": "supports",
-        "access": "relay",
-        "basis": "testimony",
-        "note": "Stuck after 51 treasures and 35 coins; all 33 discoveries found, still not done."
-      },
-      {
-        "url": "https://chatgpt.com/c/6b1f95a2-a28c-83ec-87b5-ef97cbc2da0c",
-        "stance": "mentions",
-        "access": "read",
-        "basis": null,
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      },
-      {
-        "url": "https://chatgpt.com/c/6b1f95c3-c870-83ec-ad48-0b7bbb1069a0",
-        "stance": "mentions",
-        "access": "read",
-        "basis": null,
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      }
-    ],
-    "first_seen": "2026-12-03",
-    "last_checked": "2026-12-14",
-    "version": null,
-    "patched_by": null,
-    "related": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
     "id": "community.gym-membership-shared",
     "text": "Players say one gym chain's membership can be bought before Chapter 4 and both leads can use it; another says all memberships together cost $5,650, with no recurring fee.",
     "detail": null,
@@ -29063,7 +29027,7 @@
   {
     "id": "community.balanced-workout-tyre-flip",
     "text": "One player says the tyre flip Balanced Workout needs is at the Chapter 5 penthouse, and that leaving it out blocks completion (25 Nov). Another did it with a penthouse's gear and one gym.",
-    "detail": null,
+    "detail": "Another player finished the challenge at two gyms without saying in which chapter; the guides we hold list no kinds of equipment for it.",
     "action": null,
     "action_spoiler": null,
     "kind": "bug",
@@ -30886,110 +30850,6 @@
     "impact": 1
   },
   {
-    "id": "community.portal-egg-power-station-end",
-    "text": "The portal of the Vice City easter egg opens in a reactor hall of the Turtle Head Power Station, at night, once the puzzle that starts at the Badger R&D Tower is done, a player says.",
-    "detail": null,
-    "action": null,
-    "action_spoiler": null,
-    "kind": "easter-egg",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "spoils_until": null,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "curious"
-    ],
-    "tags": [
-      "community"
-    ],
-    "asks": [
-      "turtle head power station portal",
-      "where is the portal"
-    ],
-    "entities": [
-      "location:turtle-head-power-station",
-      "activity:tommy-vercetti-easter-egg",
-      "location:badger-r-and-d-tower"
-    ],
-    "sources": [
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3e1f1/hidden_vice_city_portal_in_gta_6_full_steps/",
-        "stance": "supports",
-        "access": "relay",
-        "basis": "testimony",
-        "note": "First-hand."
-      },
-      {
-        "url": "https://chatgpt.com/c/6b1f9f5e-f738-83ec-b562-0194347db3de",
-        "stance": "mentions",
-        "access": "read",
-        "basis": null,
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      }
-    ],
-    "first_seen": "2026-11-23",
-    "last_checked": "2026-12-14",
-    "version": null,
-    "patched_by": null,
-    "related": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
-    "id": "community.portal-egg-badger-tower-start",
-    "text": "Upstairs in the Badger R&D Tower, a lever and a button make the television show a nightclub reference and play a sound from an earlier game: the start of the puzzle that ends at the Turtle Head Power Station, a player says.",
-    "detail": null,
-    "action": null,
-    "action_spoiler": null,
-    "kind": "easter-egg",
-    "status": "anecdotal",
-    "spoiler": 0,
-    "spoils_until": null,
-    "chapter_from": null,
-    "chapter_to": null,
-    "platform": null,
-    "audience": [
-      "curious"
-    ],
-    "tags": [
-      "community"
-    ],
-    "asks": [
-      "badger tower lever button",
-      "badger r and d tower tv"
-    ],
-    "entities": [
-      "location:badger-r-and-d-tower",
-      "activity:tommy-vercetti-easter-egg",
-      "location:turtle-head-power-station"
-    ],
-    "sources": [
-      {
-        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y3e1f1/hidden_vice_city_portal_in_gta_6_full_steps/",
-        "stance": "supports",
-        "access": "relay",
-        "basis": "testimony",
-        "note": "First-hand."
-      },
-      {
-        "url": "https://chatgpt.com/c/6b1f9f5e-f738-83ec-b562-0194347db3de",
-        "stance": "mentions",
-        "access": "read",
-        "basis": null,
-        "note": "ChatGPT relay that surfaced the thread(s)."
-      }
-    ],
-    "first_seen": "2026-11-23",
-    "last_checked": "2026-12-14",
-    "version": null,
-    "patched_by": null,
-    "related": null,
-    "dispute": null,
-    "impact": 1
-  },
-  {
     "id": "community.portal-egg-crash-on-restart",
     "text": "One player got the text that starts the portal puzzle, then lost the prompt; restarting the puzzle crashed the game (8 Dec). No fix reported.",
     "detail": null,
@@ -31266,7 +31126,8 @@
       "curious"
     ],
     "tags": [
-      "community"
+      "community",
+      "code"
     ],
     "asks": [
       "prison tunnel garage code",
@@ -34849,7 +34710,8 @@
     ],
     "tags": [
       "community",
-      "vehicles"
+      "vehicles",
+      "code"
     ],
     "asks": [
       "nancy garage code",
@@ -40425,7 +40287,7 @@
   {
     "id": "community.scooter-robber-robs-you-too",
     "text": "Players met an old woman on a mobility scooter robbing someone in the Keys, who then turned on the second lead too; met as the first lead, she has extra lines once a weapon is drawn.",
-    "detail": "Whether this is the same scene as Grandma Robbing a Tourist is not settled.",
+    "detail": "It matches Vice City Times' Grandma Robbing a Tourist, an older woman on a mobility scooter robbing a tourist, which Dexerto lists as Mobility Scooter Robber. Whether ToGame's Wheelchair Robbery is the same event is not settled.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -40444,6 +40306,7 @@
       "mobility scooter robber"
     ],
     "entities": [
+      "activity:grandma-robbing-a-tourist",
       "activity:wheelchair-robbery"
     ],
     "sources": [
@@ -40769,7 +40632,7 @@
   {
     "id": "community.cop-date-follow-and-bump",
     "text": "Follow the officer and the driver he asked out: one player bumped their car and he called backup and turned hostile; for another they just drove on to nowhere in particular.",
-    "detail": "Players also describe a drag queen at a traffic stop whom an officer flirts with; the two scenes may be one.",
+    "detail": "Players also describe a drag queen at a traffic stop whom an officer flirts with. gta.wiki lists the drag-queen sobriety test and the flirty breathalyser test as two events, so they are kept apart.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -40873,7 +40736,7 @@
   {
     "id": "community.polar-bear-sold-and-respawning",
     "text": "One player killed the loose polar bear and sold it to a buyer for $18,000; another killed it still in the truck and could not finish the reward step. It kept coming back for a player who drove past.",
-    "detail": "The $18,000 is one player's sale, not a figure from a guide.",
+    "detail": "The $18,000 is one player's sale, not a figure from a guide, and the thread does not say who bought it. The range we hold tops out at $17,250, which another player's pristine sale matched.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,
@@ -41960,7 +41823,7 @@
   {
     "id": "community.island-poacher-second-try",
     "text": "Players disagree on whether the Island Poacher FF-50 can be missed: one failed the island encounter, went back and got the rifle the second time; another lists it as possibly missable, without a reason.",
-    "detail": "One player's encounter began after helping a woman load a couch into a truck.",
+    "detail": "One player's encounter began after helping a woman load a couch into a truck. The guides' warning is about leaving the island without taking the rifle from the body; failing the encounter and coming back does not test that.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 2,
@@ -42522,7 +42385,7 @@
   {
     "id": "community.swamp-bait-which-cabin",
     "text": "Where is the Swamp Bait Akulus? Our sources split: a waterfront shack south-west of Hamlet, or the Pelican Valley island cabin that holds the Cruel Huntsman's SM-69, where one player found it on the floor.",
-    "detail": "The shack is the held place note's wording, from Dexerto; KeenGamer and the player put it in the same cabin as the Cruel Huntsman's SM-69. The Almanac takes no side until a page settles it. The same player finds one shot from it puts enemies down without killing them, better than a shotgun for that.",
+    "detail": "The shack is Dexerto's and Detonated's place; KeenGamer, Screen Rant, GTA 6 Player Tools and the player put it in the same cabin as the Cruel Huntsman's SM-69. The two places are an open dispute. The same player finds one shot from it puts enemies down without killing them, better than a shotgun for that.",
     "kind": "tip",
     "status": "anecdotal",
     "spoiler": 0,

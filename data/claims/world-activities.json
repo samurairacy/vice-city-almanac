@@ -15247,7 +15247,7 @@
   {
     "id": "world-activities.race-challenge-mud-club-air-time",
     "text": "Mud Club Air Time Stunt Run, at Thrillbilly Mud Club: gold is 1,600 stunt points. Do full flips and four jumps over the middle ramp, with nitrous.",
-    "detail": "Bronze and silver marks are from one guide (GAMES.GG): bronze 400, silver 800 points.\nPowerPyx gives 30 seconds to score them.",
+    "detail": "Bronze and silver marks are from one guide (GAMES.GG): bronze 400, silver 800 points.\nPowerPyx gives 30 seconds to score them; one player's thread gives 20.",
     "kind": "fact",
     "status": "reported",
     "spoiler": 0,
@@ -29832,7 +29832,8 @@
     "tags": [
       "explore",
       "place",
-      "open-question"
+      "open-question",
+      "code"
     ],
     "asks": [
       "get into leonida state prison",
@@ -30062,7 +30063,8 @@
     ],
     "tags": [
       "mystery",
-      "open-question"
+      "open-question",
+      "code"
     ],
     "asks": [
       "who is the gliding man",
@@ -55502,7 +55504,8 @@
       "casual"
     ],
     "tags": [
-      "easter-eggs"
+      "easter-eggs",
+      "code"
     ],
     "asks": [
       "four horsemen room",
@@ -55963,7 +55966,8 @@
       "casual"
     ],
     "tags": [
-      "easter-eggs"
+      "easter-eggs",
+      "code"
     ],
     "asks": [
       "frampton islands bunker",
@@ -58499,7 +58503,8 @@
     ],
     "tags": [
       "mystery",
-      "open-question"
+      "open-question",
+      "code"
     ],
     "asks": [
       "stone hills shed code",
@@ -61422,6 +61427,112 @@
     "version": null,
     "patched_by": null,
     "related": [],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.boone-speedway-elimination-races",
+    "text": "Boone Speedway, in the south-west corner of Hamlet, holds two elimination races. PowerPyx gives no unlock, vehicle class or prize for them.",
+    "detail": "Like other track races they charge an entry fee and a rental fee, which PowerPyx says a win more than covers.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 0,
+    "spoils_until": null,
+    "chapter_from": null,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "races"
+    ],
+    "asks": [
+      "boone speedway elimination races",
+      "elimination races",
+      "how many elimination races",
+      "boone speedway races"
+    ],
+    "entities": [
+      "activity:boone-speedway-elimination-races",
+      "location:boone-speedway",
+      "region:hamlet"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Boone Speedway group: two unique races, named Elimination Races; no unlock or reward given."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-19",
+    "version": null,
+    "patched_by": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.boone-and-ambrosia-races"
+      }
+    ],
+    "dispute": null,
+    "impact": 1
+  },
+  {
+    "id": "world-activities.mud-club-oval-races",
+    "text": "Two of the Thrillbilly Mud Club's eight races run on its oval track. Like the dirt-track six, they open in Chapter 2 through Billy's optional mission there.",
+    "detail": "PowerPyx gives no vehicle class, prize or separate start point for the two oval races.",
+    "action": null,
+    "action_spoiler": null,
+    "kind": "fact",
+    "status": "reported",
+    "spoiler": 1,
+    "spoils_until": null,
+    "chapter_from": 2,
+    "chapter_to": null,
+    "platform": null,
+    "audience": [
+      "casual",
+      "completionist"
+    ],
+    "tags": [
+      "races"
+    ],
+    "asks": [
+      "mud club oval races",
+      "oval track races",
+      "how many oval races",
+      "thrillbilly oval"
+    ],
+    "entities": [
+      "activity:mud-club-oval-races",
+      "location:thrillbilly-mud-club",
+      "region:kelly-county"
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
+        "stance": "supports",
+        "access": "read",
+        "basis": null,
+        "note": "Thrillbilly Mud Club: eight races, Dirt Track 6 and Oval Track 2; introduced in Chapter 2 by Billy's optional mission."
+      }
+    ],
+    "first_seen": "2026-11-18",
+    "last_checked": "2026-12-19",
+    "version": null,
+    "patched_by": null,
+    "related": [
+      {
+        "type": "refines",
+        "claim": "world-activities.mud-club-race-types"
+      }
+    ],
     "dispute": null,
     "impact": 1
   }
