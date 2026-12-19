@@ -1182,10 +1182,9 @@
     if (ANSWER_KINDS[c.kind]) return true;
     if (c.tags.some(function (t) { return ANSWER_TAG.test(t); })) return true;
     if (c.entities.some(function (k) { var e = store().entity(k); return e && e.type === 'cheat'; })) return true;
-    // Fourth test. Most safe and door codes carry no tag yet, so the word
-    // decides; when the editor's `code` tag is live (the tag test above
-    // already reads it), this one line becomes `return false;`.
-    return /\bcodes?\b/i.test(c.text || '') || /(^|[.-])codes?($|-)/.test(c.key);
+    // A safe or door code is an answer by the editor's `code` tag (the tag
+    // test above), not by the word: "a safe with no code" is not one.
+    return false;
   }
 
   function localDate() {
@@ -1441,13 +1440,17 @@
 
   function frontWelcome() {
     var u = ui(), m = store().meta, c = m.counts || {};
+    // A reader who has said where they are has read the welcome: their own
+    // line leads, then the search box, and the paragraph is left out.
+    var set = profile().isSet();
     // COPY: the editor's welcome, first sentence and the alternative second.
-    var out = u.pageHead('Welcome to the Vice City Almanac', {
+    var out = u.pageHead('Welcome to the Vice City Almanac', set ? {} : {
       lede: 'A sourced guide to Grand Theft Auto VI: missions, places, vehicles, weapons, collectibles and the rest, every fact tied to the pages and player reports it comes from. Each note carries a grade for how well it is known, and nothing is shown that lies ahead of where you have told it you are.'
     });
+    if (set) out += frontPlace();
     out += '<form role="search" class="fp-search" data-submit="search">' + u.field({
       type: 'search', name: 'q', label: 'Search the Almanac',
-      placeholder: 'Ask a question, or name anything in the game' // COPY
+      placeholder: 'Ask a question or type a name' // COPY (fits a 320 px screen)
     }) + '<button type="submit" class="btn btn-primary fp-go">' + u.icon('search') + '<span>Search</span></button></form>';
     out += figs([
       { number: c.entities || 0, label: 'entries', href: href('page', 'browse'), none: 'None documented yet' },
@@ -1455,7 +1458,7 @@
       { number: c.sources || 0, label: 'sources', href: href('page', 'sources'), none: 'None documented yet' }
     ]);
     out += '<p class="muted">' + esc(m.dataAsOf ? 'Edition of ' + u.date(m.dataAsOf, 'long') + '.' : 'Edition not built.') + '</p>';
-    return out + frontPlace();
+    return out + (set ? '' : frontPlace());
   }
 
   // A note as one plain line: its status (mark and word), the sentence as a

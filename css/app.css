@@ -555,7 +555,7 @@ code { background: var(--surface-2); padding: .05em .35em; border-radius: var(--
 
 /* freshness: quiet when fresh; a three-bar tide gauge when ageing or stale */
 .fresh { display: inline-flex; align-items: center; gap: .35em; font-size: var(--t-sm); color: var(--ink-3); min-width: 0; }
-.fresh-w { font-weight: 700; color: var(--ink-2); }
+.fresh-w { font-weight: 700; color: var(--ink-2); white-space: nowrap; flex: none; }
 .tide { display: inline-flex; align-items: flex-end; gap: 2px; height: .85em; }
 .tide i { width: 3px; border-radius: 1px; background: var(--rule-2); }
 .tide i:nth-child(1) { height: 40%; } .tide i:nth-child(2) { height: 70%; } .tide i:nth-child(3) { height: 100%; }
@@ -681,6 +681,8 @@ code { background: var(--surface-2); padding: .05em .35em; border-radius: var(--
 
 .phead { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
 .phead-title { font-size: var(--t-3xl); font-weight: 800; letter-spacing: -.015em; }
+/* a heading that labels the page while the page's own first sentence leads (a note page) */
+.phead-title.is-quiet { font-size: var(--t-lg); font-weight: 700; letter-spacing: 0; }
 .phead-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; color: var(--ink-3); font-size: var(--t-sm); }
 .crumbs ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 .5em; font-size: var(--t-sm); color: var(--ink-3); }
 .crumbs li { display: inline-flex; align-items: center; gap: .5em; min-width: 0; }
@@ -1424,9 +1426,43 @@ textarea.field-ctl { resize: vertical; font-family: var(--font-mono); font-size:
 .hub-tree .hub-tree { margin-top: var(--s-2); padding-left: var(--s-4); border-left: 1px solid var(--rule); }
 .hub-tree li { min-width: 0; overflow-wrap: anywhere; }
 
-/* the region filter on a type list */
-.hub-region { max-width: 24rem; }
-.hub-region select { width: 100%; min-width: 0; }
+/* a type list shown one line an entry ("Show as") */
+.is-compact .ecard { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2); padding-block: var(--s-2); align-items: baseline; min-height: var(--tap); }
+.is-compact .ecard-ico, .is-compact .ecard-kick, .is-compact .ecard-sum { display: none; }
+.is-compact .ecard-name { font-family: inherit; font-size: var(--t-md); font-weight: 600; }
+.is-compact .ecard-meta { grid-column: 2; white-space: nowrap; }
+.is-compact .ecard.is-veiled { grid-template-columns: minmax(0, 1fr); }
+
+/* "On this page": the sections of a long entry page, each one press away */
+.jump { display: grid; gap: var(--s-2); min-width: 0; }
+.page .shead { scroll-margin-top: var(--s-4); }
+.jump-row { display: flex; flex-wrap: wrap; gap: var(--s-2); min-width: 0; }
+.jump-b { min-height: 2.25rem; padding: .25rem .7rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink-2);
+  font: inherit; font-size: var(--t-sm); font-weight: 600; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.jump-b:hover { color: var(--ink); border-color: var(--ink-3); }
+.jump-n { font-family: var(--font-mono); font-weight: 600; color: var(--ink-3); }
+/* From 1280 wide the row leaves the column: it stands in the empty margin on
+   the right, from the top of the page, and stays in view while the page
+   scrolls. It takes no height in the column (the negative margin gives back
+   the one gap of .stack it would add). */
+@media (min-width: 80em) {
+  .page > .jump {
+    order: -1; position: sticky; top: var(--s-4); z-index: 1; display: block;
+    align-self: flex-end; width: 12rem; height: 0; margin: 0 -13rem calc(-1 * var(--s-4)) 0; overflow: visible;
+  }
+  .page > .jump .jump-row { flex-direction: column; flex-wrap: nowrap; align-items: stretch; margin-top: var(--s-2); max-height: calc(100vh - 5rem); overflow-y: auto; }
+  .page > .jump .jump-b { display: flex; justify-content: space-between; gap: var(--s-2); width: 100%; text-align: left; border-radius: var(--r-2); }
+}
+
+/* the region filter and "Sort by" on a type list: side by side where there
+   is room, one under the other on a phone */
+.hub-pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--s-3); align-items: end; }
+.hub-pickers > * { min-width: 0; }
+.hub-region, .hub-sort { max-width: 24rem; }
+.hub-region select, .hub-sort select { width: 100%; min-width: 0; }
+.hub-pickers .field { flex-direction: row; align-items: center; gap: var(--s-2); }
+.hub-pickers .field-lbl { flex: none; white-space: nowrap; }
+.hub-pickers .field-ctl { flex: 1 1 0; width: auto; }
 
 @media (forced-colors: active) {
   .hub-key { forced-color-adjust: none; background: Highlight; color: HighlightText; }
@@ -1500,6 +1536,8 @@ div.claim-detail > p { margin: 0; }
    main page is. One column on a phone; from about 900px the feature and
    "Did you know" side by side, then guides and what changed. */
 .page.page-front { max-width: min(100%, 72rem); }
+/* A search page with a question asked: the heading steps back for the answer (UX-019). */
+.page-asked .phead-title { font-size: var(--t-xl); }
 /* On a phone the welcome should leave room for the search field. */
 @media (max-width: 32.49em) {
   .page-front .phead-title { font-size: var(--t-2xl); }

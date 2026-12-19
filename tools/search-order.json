@@ -71,6 +71,9 @@
     {"position": "finished", "q": "vans", "expect": ["vehicles-travel.class-vans"], "top": 1, "when": ["vehicles-travel.class-vans"], "why": "a list for each Progress-menu class, its own note leading it (D-091); the note that counts the vans, not a van with a tiger in it"},
     {"position": "finished", "q": "list of muscle cars", "expect": ["vehicles-travel.class-muscle-cars"], "top": 1, "when": ["vehicles-travel.class-muscle-cars"], "why": "a list for each Progress-menu class, its own note leading it (D-091); the list's own note above its members"},
     {"position": "finished", "q": "aircraft", "expect": ["vehicles-travel.class-aircraft"], "top": 1, "when": ["vehicles-travel.class-aircraft"], "why": "a list for each Progress-menu class, its own note leading it (D-091); the rule holds for every list, the classes' too"},
-    {"position": "finished", "q": "transport", "expect": ["system:public-transport"], "top": 1, "when": ["system:public-transport"], "why": "a list for each Progress-menu class, its own note leading it (D-091); a menu named by a plain word is a list only beside a vehicle word"}
+    {"position": "finished", "q": "transport", "expect": ["system:public-transport"], "top": 1, "when": ["system:public-transport"], "why": "a list for each Progress-menu class, its own note leading it (D-091); a menu named by a plain word is a list only beside a vehicle word"},
+    {"position": "first", "q": "how do i make money", "expect": ["money"], "top": 1, "why": "a guide whose subject is the question comes first (UX-020): the Money guide sat 79th below a racing trophy"},
+    {"position": "first", "q": "money", "expect": ["money"], "top": 1, "why": "a guide whose subject is the question comes first (UX-020)"},
+    {"position": "first", "q": "money cheat", "absent": ["money"], "top": 1, "why": "the guide rule needs the question's subject to be the guide's whole subject: a money cheat is not the Money guide (UX-020)"}
   ]
 }

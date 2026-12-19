@@ -3,7 +3,13 @@
 
 Run from the repository root before every push:
 
-    python tools/check.py
+    python tools/check.py --quick     the push check: everything but the question bank
+    python tools/check.py             the full gate, question bank included
+
+The site is worked on live (decision D-095): a push needs the quick check.
+The full gate takes over an hour, nearly all of it the question bank, and is
+run afterwards on the pushed commit, in a copy, so the next change is not
+held up; what it finds is fixed in the next push.
 
 It runs, in order:
 
@@ -45,6 +51,9 @@ ALLOWED_URLS = [
 
 problems: list[str] = []
 notices: list[str] = []
+
+# --quick: the push check. Everything but the question bank (decision D-095).
+QUICK = "--quick" in sys.argv[1:]
 
 
 def problem(msg: str) -> None:
@@ -116,6 +125,9 @@ def check_scripts() -> None:
     else:
         print(out.splitlines()[0] if out else "smoke: ok")
         print("smoke: ok")
+    if QUICK:
+        notices.append("quick check: the question bank was NOT asked; run the full gate on this commit afterwards")
+        return
     check_questions(node)
 
 
@@ -374,7 +386,7 @@ def main() -> int:
             print("FAIL " + p)
         print(f"\ngate: {len(problems)} problem(s)")
         return 1
-    print("gate: ok")
+    print("gate: ok (quick: build, scripts, leak hunt, house rules)" if QUICK else "gate: ok")
     return 0
 
 

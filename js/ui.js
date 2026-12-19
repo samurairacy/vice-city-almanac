@@ -637,7 +637,7 @@
       return '<li>' + (c.href ? '<a href="' + esc(c.href) + '">' + esc(c.label) + '</a>' : '<span>' + esc(c.label) + '</span>') + '</li>';
     }).join('') + '</ol></nav>' : '';
     return '<header class="phead">' + nav + (opts.kicker ? '<p class="plate">' + esc(opts.kicker) + '</p>' : '') +
-      '<h1 class="phead-title">' + esc(title) + '</h1>' +
+      '<h1 class="phead-title' + (opts.quiet ? ' is-quiet' : '') + '">' + esc(title) + '</h1>' +
       (opts.lede ? '<p class="lede">' + esc(opts.lede) + '</p>' : '') +
       (opts.meta ? '<div class="phead-meta">' + opts.meta + '</div>' : '') + '</header>';
   }
@@ -952,7 +952,7 @@
     var s = normStatus(c.status);
     if (s === 'disputed' && c.dispute && !opts.noDispute) {
       var d = call(S(), 'dispute', c.dispute);
-      if (d) return disputeBlock(d, { highlight: c.key, compact: opts.compact });
+      if (d) return disputeBlock(d, { highlight: c.key, compact: opts.compact, brief: opts.brief });
     }
     var compact = !!opts.compact;
     // Open only because the reader peeked: say so, so it is not mistaken for
@@ -1168,7 +1168,10 @@
      8. Disputes
      ================================================================ */
 
-  // disputeBlock(dispute, {full, highlight, compact})
+  // disputeBlock(dispute, {full, highlight, compact, brief})
+  // brief: for a list a reader scans. The question (a link to the whole
+  // question), its status and how many positions; the positions themselves
+  // are not printed. Held positions are still counted by the veil.
   // Positions sit side by side from 520px of container width and stack below.
   // Order is by first-seen date, never by tier, so the layout does not judge.
   function disputeBlock(dispute, opts) {
@@ -1215,9 +1218,10 @@
     var q = allHeld ? 'A question about a part of the story you have not reached' : (d.question || 'Sources disagree');
     var head = '<div class="claim-head">' + statusChip(resolved ? 'confirmed' : 'disputed', { quiet: resolved }) +
       (resolved ? '<span class="s-extra">Resolved ' + timeTag(d.resolvedOn) + '</span>' : '<span class="s-extra">' + plural(groups.length, 'position') + '</span>') + '</div>';
-    var body = '<div class="dpos" data-n="' + groups.length + '">' + positions.join('') + '</div>';
-    var settle = d.settleBy && !resolved && !allHeld ? '<div class="settle"><p class="plate">What would settle it</p><p>' + esc(d.settleBy) + '</p></div>' : '';
-    var res = resolved && d.resolution && !allHeld ?'<div class="settle settle--done"><p class="plate">How it was settled</p><p>' + esc(d.resolution) + '</p></div>' : '';
+    var brief = !!opts.brief && !opts.full;
+    var body = brief ? '' : '<div class="dpos" data-n="' + groups.length + '">' + positions.join('') + '</div>';
+    var settle = d.settleBy && !resolved && !allHeld && !brief ? '<div class="settle"><p class="plate">What would settle it</p><p>' + esc(d.settleBy) + '</p></div>' : '';
+    var res = resolved && d.resolution && !allHeld && !brief ?'<div class="settle settle--done"><p class="plate">How it was settled</p><p>' + esc(d.resolution) + '</p></div>' : '';
     var foot = opts.full && !d.openedOn ? '' : '<div class="prov">' + (d.openedOn && !opts.full ? '<span><span class="prov-l">Open since</span> ' + timeTag(d.openedOn) + '</span>' : '') +
       (opts.full || allHeld ? '' : '<a class="prov-ev" href="' + esc(href('dispute', d.key)) + '">The whole question' + icon('chev') + '</a>') + '</div>';
     return '<article class="dispute' + (resolved ? ' is-resolved' : '') + '" data-s="' + (resolved ? 'confirmed' : 'disputed') + '">' +
@@ -1311,12 +1315,21 @@
       typeIcon(e.type) + '<span>' + esc(e.name) + '</span>' + monogramsOf(e) + '</a>';
   }
 
+  // The notes on an entry that this reader may open. A card and a header
+  // count these, not every note: "31 notes" over a page that opens none of
+  // them is a promise the page does not keep. The veil counts the rest.
+  function openNotes(e) {
+    return (e.claims || []).map(claimOf).filter(function (c) { return c && visClaim(c).open; });
+  }
   function claimCounts(e) {
-    var n = (e.claims || []).length;
-    return n ? plural(n, 'note') : '';
+    if (!(e.claims || []).length) return '';
+    var n = openNotes(e).length;
+    return n ? plural(n, 'note') : 'none open';
   }
 
-  // entityCard(entity) — one row in a list of entries.
+  // entityCard(entity, {scope, meta}) — one row in a list of entries. meta:
+  // the figure on the right in place of the count of notes (a list that is
+  // sorted prints the figure it was sorted by).
   function entityCard(entity, opts) {
     var e = entityOf(entity);
     if (!e) return '';
@@ -1339,23 +1352,24 @@
       (e.sub && e.sub.isPointOfNoReturn ? '<span class="ponr-flag">' + icon('noreturn') + '<span class="sr-only">Point of no return</span></span>' : '') +
       (e.missable ? '<span class="miss-flag">Missable</span>' : '') + '</span>' +
       (summary ? '<span class="ecard-sum">' + esc(summary) + '</span>' : '') + '</span>' +
-      '<span class="ecard-meta">' + esc(claimCounts(e)) + icon('chev') + '</span></a>';
+      '<span class="ecard-meta">' + esc(opts && opts.meta !== undefined && opts.meta !== null ? opts.meta : claimCounts(e)) + icon('chev') + '</span></a>';
   }
 
-  // entityList(entities, {scope, empty})
+  // entityList(entities, {scope, empty, meta}) — meta(entity) gives a card's figure
   function entityList(entities, opts) {
     opts = opts || {};
     var scope = opts.scope || 'entities';
     var list = (entities || []).map(entityOf).filter(Boolean);
     var split = visSplit(list, { scope: scope });
     if (!split.shown.length && !split.held.total) return empty('none', opts.empty || 'No entries here yet.');
-    return '<div class="elist">' + split.shown.map(function (e) { return entityCard(e, { scope: scope }); }).join('') + '</div>' + veil(split.held, scope) +
+    var meta = typeof opts.meta === 'function' ? opts.meta : null;
+    return '<div class="elist">' + split.shown.map(function (e) { return entityCard(e, { scope: scope, meta: meta ? meta(e) : undefined }); }).join('') + '</div>' + veil(split.held, scope) +
       peekedLine(list, scope, 'entry');
   }
 
   function statusSummary(e) {
     var counts = {};
-    (e.claims || []).forEach(function (k) { var c = claimOf(k); if (c) counts[c.status] = (counts[c.status] || 0) + 1; });
+    openNotes(e).forEach(function (c) { counts[c.status] = (counts[c.status] || 0) + 1; });
     var parts = STATUSES.filter(function (s) { return counts[s]; }).map(function (s) {
       return '<span class="ssum" data-s="' + s + '">' + statusMark(s) + '<b>' + counts[s] + '</b><span class="ssum-w">' + esc(label('claim_status', s).toLowerCase()) + '</span></span>';
     });

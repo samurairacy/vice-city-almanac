@@ -162,9 +162,10 @@
     };
   }
 
-  // Filter text per type list, for this visit only. Kept out of the address
-  // so a facet chip (which rewrites the query) never resurrects old text.
-  var finds = {};
+  // Filter text on a type list lives in the address (?find=), written as the
+  // reader types (VCA.noteQuery), so the box and the address never differ: a
+  // reload, a shared link and Back keep it, and a chip pressed next keeps it too.
+  function findOf(query) { return String((query && query.find) || '').trim().slice(0, 80); }
 
   function moreControl(rest, param, next, step, noun) {
     if (rest <= 0) return '';
@@ -194,7 +195,7 @@
     var p = paged(list, scope, n, opts.find);
     var none = opts.find && !p.matched ? u.empty('none', 'Nothing here matches “' + opts.find + '”.') : '';
     if (!p.shown.length && !p.held.total) return none || u.empty('none', opts.empty || 'None documented yet.');
-    return none + (p.shown.length ? u.entityList(p.shown, { scope: scope }) : '') +
+    return none + (p.shown.length ? u.entityList(p.shown, { scope: scope, meta: opts.meta }) : '') +
       u.veil(p.held, scope) + moreControl(p.rest, opts.param || 'n', n + step, step, ['more entry', 'more entries']);
   }
 
@@ -658,6 +659,7 @@
       { group: 'chapter', label: 'Chapter', get: function (e) { return e.chapter; }, name: function (v) { return vis().chapterShown(v) ? 'Ch ' + v : 'Later'; } },
       { group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'mission_kind' }
     ],
+    character: [{ group: 'role', label: 'Role', get: function (e) { return e.sub.role; }, table: 'character_role', openOnly: true }],
     weapon: [{ group: 'class', label: 'Class', get: function (e) { return e.sub.weaponClass; }, table: 'weapon_class' }],
     vehicle: [
       { group: 'class', label: 'Class', get: function (e) { return e.sub.vehicleClass; }, table: 'vehicle_class' },
@@ -694,6 +696,13 @@
         var n = base.filter(function (e) { return viaKind ? kindMatch(e, v) : String(d.get(e)) === String(v); }).length;
         return { value: v, label: d.name ? d.name(v) : d.table ? label(d.table, v) : v, count: n };
       }).filter(function (o) { return o.count || lc(q[d.group]) === lc(o.value); });
+      // A facet marked openOnly offers a value only when the reader can open
+      // an entry that has it: a role held by nobody they have met is not a chip.
+      if (d.openOnly) {
+        options = options.filter(function (o) {
+          return lc(q[d.group]) === lc(o.value) || docs.some(function (e) { return String(d.get(e)) === String(o.value) && vis().entity(e).open; });
+        });
+      }
       return { group: d.group, label: d.fact ? factLabel(d.fact) : d.label, options: options };
     }).filter(function (g) { return g.options.length > 1 || q[g.group]; });
   }
@@ -749,7 +758,15 @@
     return k ? html + '<br><span class="muted">' + k + '</span>' : html;
   }
 
-  function controlsBody(list, scope, find) {
+  // The groups of a grouped table, or one unnamed group in the order the
+  // reader chose ("Sort by").
+  function groupsOrFlat(shown, order, keyOf, table, labelOf) {
+    if (order && order.cmp) return shown.length ? [{ key: 'all', label: null, items: shown.slice().sort(order.cmp) }] : [];
+    return groupEntities(shown, keyOf, table, labelOf);
+  }
+  function groupHead(g) { return g.label ? ui().sectionHead(g.label, { level: 3, count: g.items.length }) : ''; }
+
+  function controlsBody(list, scope, find, order) {
     var u = ui(), p = platform();
     // Two data shapes: one entry per console, or one entry with a binding per
     // console (platform null = the same on both). Keep entries that have a
@@ -764,8 +781,8 @@
       { key: 'a', label: 'Action', html: true },
       { key: 'b', label: 'Input', html: true }
     ];
-    var html = groupEntities(shown, function (e) { return e.sub.context; }, 'control_context').map(function (g) {
-      return section(u.sectionHead(g.label, { level: 3, count: g.items.length }) +
+    var html = groupsOrFlat(shown, order, function (e) { return e.sub.context; }, 'control_context').map(function (g) {
+      return section(groupHead(g) +
         u.table(cols, g.items.map(function (e) {
           return { a: withKnow(entLink(e, e.sub.action, scope), e, scope), b: u.binding(e) };
         })));
@@ -783,7 +800,7 @@
     return recs.map(function (r) { return '<b>' + esc(label('audience', r.audience)) + ':</b> ' + esc(r.value); }).join('<br>');
   }
 
-  function settingsBody(list, scope, find) {
+  function settingsBody(list, scope, find, order) {
     var u = ui();
     var split = vis().split(list, { scope: scope });
     var shown = find ? split.shown.filter(matcher(find)) : split.shown;
@@ -791,8 +808,8 @@
       { key: 's', label: 'Setting', html: true }, { key: 'd', label: 'Default' },
       { key: 'r', label: 'Recommended', html: true }
     ];
-    var html = groupEntities(shown, settingPath, null).map(function (g) {
-      return section(u.sectionHead(g.label, { level: 3, count: g.items.length }) +
+    var html = groupsOrFlat(shown, order, settingPath, null).map(function (g) {
+      return section(groupHead(g) +
         u.table(cols, g.items.map(function (e) {
           return { s: withKnow(u.entityChip(e, { scope: scope }), e, scope), d: e.sub.defaultValue || 'Not recorded', r: recommendCell(e) };
         })));
@@ -814,7 +831,7 @@
     }).join('<br>');
   }
 
-  function cheatsBody(list, scope, find) {
+  function cheatsBody(list, scope, find, order) {
     var u = ui();
     var split = vis().split(list, { scope: scope });
     var shown = find ? split.shown.filter(matcher(find)) : split.shown;
@@ -823,8 +840,8 @@
     var cols = [{ key: 'e', label: 'Effect', html: true }, { key: 'i', label: 'Input', html: true }, { key: 'u', label: 'Unlocked by' }];
     if (!allBlock && blocking) cols.push({ key: 't', label: 'Blocks trophies' });
     var intro = allBlock ? u.note('warn', 'Every cheat listed here is recorded as <b>blocking trophies</b>. Check the entry before you use one on a save you care about.') : '';
-    var html = groupEntities(shown, cheatKind, null, function (k) { return k + ' cheats'; }).map(function (g) {
-      return section(u.sectionHead(g.label, { level: 3, count: g.items.length }) +
+    var html = groupsOrFlat(shown, order, cheatKind, null, function (k) { return k + ' cheats'; }).map(function (g) {
+      return section(groupHead(g) +
         u.table(cols, g.items.map(function (e) {
           return {
             e: entLink(e, e.sub.effect, scope), i: cheatInputs(e), u: cheatUnlock(e) || 'Not recorded',
@@ -837,19 +854,16 @@
     return intro + html + u.veil(split.held, scope);
   }
 
-  function trophiesBody(list, scope, query, find) {
-    var u = ui();
-    var sort = query.sort === 'name' ? 'name' : 'grade';
-    var tabs = u.tabs([
-      { key: 'grade', label: 'By grade', href: href('type', 'trophy', withQ(query, { sort: null, n: null })) },
-      { key: 'name', label: 'A to Z', href: href('type', 'trophy', withQ(query, { sort: 'name', n: null })) }
-    ], sort);
-    if (sort === 'name' || find) return tabs + entitiesPaged(list, scope, int(query.n, 60), 60, { find: find });
+  function trophiesBody(list, scope, query, find, order) {
+    var u = ui(), meta = cardFigure(order.key, query.view === 'compact');
+    if (order.cmp || find) {
+      return entitiesPaged(order.cmp ? list.slice().sort(order.cmp) : list, scope, int(query.n, 60), 60, { find: find, meta: meta });
+    }
     var html = groupEntities(list, function (e) { return e.sub.grade; }, 'trophy_grade').map(function (g) {
       return section(u.sectionHead(g.label, { level: 3, count: g.items.length }) +
-        openly(scope + ':' + g.key, function () { return u.entityList(g.items, { scope: scope + ':' + g.key }); }));
+        openly(scope + ':' + g.key, function () { return u.entityList(g.items, { scope: scope + ':' + g.key, meta: meta }); }));
     }).join('');
-    return tabs + (html || u.empty('none', 'No trophies documented yet.'));
+    return html || u.empty('none', 'No trophies documented yet.');
   }
 
   // A definition list of glossary terms already through the veil.
@@ -862,10 +876,11 @@
     }).join('') + '</dl>';
   }
 
-  function termsBody(list, scope, find) {
+  function termsBody(list, scope, find, order) {
     var u = ui();
     var split = vis().split(list, { scope: scope });
     var shown = find ? split.shown.filter(matcher(find)) : split.shown;
+    if (order && order.cmp) shown = shown.slice().sort(order.cmp);
     var body = termList(shown, scope);
     if (find && !shown.length) body = noMatch(find);
     else if (!body && !split.held.total) body = u.empty('none', 'No terms documented yet.');
@@ -972,65 +987,253 @@
       ' The Almanac has ' + plural(t.docs.length, info.one, info.many) + ' in all.';
   }
 
-  function typeSwitch(type, t, scope, query, find, filtered, info) {
+  function typeSwitch(type, t, scope, query, find, filtered, info, order) {
     if (filtered && !t.list.length) return ui().empty('gap', filteredEmpty(t, info), { action: { label: 'Clear filters', href: listHref(type, {}) } });
+    if (order.fact) return factSorted(t.list, scope, find, order.fact);
     switch (type) {
-      case 'control': return controlsBody(t.list, scope, find);
-      case 'setting': return settingsBody(t.list, scope, find);
-      case 'cheat': return cheatsBody(t.list, scope, find);
-      case 'trophy': return trophiesBody(t.list, scope, query, find);
-      case 'term': return termsBody(t.list, scope, find);
-      case 'location':
-      case 'vehicle': {
-        var fs = factSorted(type, t.list, scope, query, find);
-        if (fs) return fs;
-      }
-      // falls through
+      case 'control': return controlsBody(t.list, scope, find, order);
+      case 'setting': return settingsBody(t.list, scope, find, order);
+      case 'cheat': return cheatsBody(t.list, scope, find, order);
+      case 'trophy': return trophiesBody(t.list, scope, query, find, order);
+      case 'term': return termsBody(t.list, scope, find, order);
       default:
-        return entitiesPaged(t.list, scope, int(query.n, 60), 60, {
-          find: find, empty: filtered ? filteredEmpty(t, info) : 'No ' + info.many + ' documented yet.'
+        return entitiesPaged(order.cmp ? t.list.slice().sort(order.cmp) : t.list, scope, int(query.n, 60), 60, {
+          find: find, empty: filtered ? filteredEmpty(t, info) : 'No ' + info.many + ' documented yet.', meta: cardFigure(order.key, query.view === 'compact')
         });
     }
   }
 
-  // Sorting a list by a declared fact (price, slots, sale value). The tabs
-  // appear only when two or more entries in the list carry the fact where
-  // the reader may see it; a held fact never orders a list. Entries without
-  // the fact follow, in name order, and the line says how many.
+  /* ================================================================
+     Order: "Sort by" on a type list
+     ================================================================ */
+
+  // How much there is to read about an entry from where this reader is.
+  // Every term is read through the visibility rule and none reads a grade,
+  // a chapter or a limit: a held note, a held mission and a link whose note
+  // is held count nothing. So an order tells a reader only what they could
+  // count for themselves on the pages they may open, and a minor early
+  // character does not rise on what they do later. A peek does not change
+  // it: an entry shown only because the list was peeked stands on what was
+  // open before.
+  //   notes   each note the reader may open counts 1, shared between the
+  //           entries of this kind that it names
+  //   links   half a point for each link whose note and far end are open,
+  //           up to ten links
+  //   a character: 3 for each story mission they give and 1 for any other
+  //           (missions the reader may see); the leads come first
+  // Ties fall in A to Z order. Smoke plants a quiet and a loud character
+  // and fails any order that lets what is held move a card.
+  var standings = { sig: null, map: null, givers: null };
+
+  function standingSig() {
+    var p = (VCA.profile && VCA.profile.get()) || {};
+    return [p.set, p.stage, p.chapter, p.bookmark, p.ceiling, p.horizon, p.floor, p.lastVisit].join('|');
+  }
+
+  function missionsGivenBy(key) {
+    if (!standings.givers) {
+      var map = standings.givers = Object.create(null);
+      store().entities('mission').forEach(function (m) {
+        var g = m.sub && m.sub.giver;
+        if (g) (map[g] = map[g] || []).push(m);
+      });
+    }
+    return standings.givers[key] || [];
+  }
+
+  function isStoryMission(m) {
+    return store().storyOrder(m) !== null && (!m.sub.kind || m.sub.kind === 'main' || m.sub.kind === 'intro');
+  }
+
+  function standing(e) {
+    var sig = standingSig();
+    if (standings.sig !== sig) { standings.sig = sig; standings.map = Object.create(null); }
+    if (standings.map[e.key]) return standings.map[e.key];
+    var s = store(), v = vis();
+    var notes = 0, open = 0, newest = '', fresh = 0;
+    // The day of the reader's visit before this one (null on a first visit).
+    var since = ((VCA.profile && VCA.profile.get()) || {}).lastVisit || null;
+    (e.claims || []).forEach(function (k) {
+      var c = s.claim(k);
+      if (!c || !v.claim(c).open) return;
+      // The share is taken among the entries of this kind the reader may
+      // open: a held entry named by the same note must not thin it, or its
+      // existence would move a card.
+      var same = 0;
+      (c.entities || []).forEach(function (x) { var y = s.entity(x); if (y && y.type === e.type && v.entity(y).open) same++; });
+      open++;
+      notes += 1 / (same || 1);
+      if ((c.firstSeen || '') > newest) newest = c.firstSeen;
+      if (since && (c.firstSeen || '') > since) fresh++;
+    });
+    var links = 0, main = 0, side = 0, lead = 0;
+    ['out', 'in'].forEach(function (dir) {
+      v.edges(e, dir).forEach(function (r) { var far = ent(r.to || r.from); if (far && v.entity(far).open) links++; });
+    });
+    if (e.type === 'character') {
+      missionsGivenBy(e.key).forEach(function (m) {
+        if (!v.entity(m).open) return;
+        if (isStoryMission(m)) main++; else side++;
+      });
+      // The links of a lead are the missions played as them: the lead term.
+      if (e.sub && e.sub.role === 'protagonist') { lead = 1; links = 0; }
+    }
+    var score = Math.round((notes + 3 * main + side + 0.5 * Math.min(links, 10)) * 1e6) / 1e6;
+    return (standings.map[e.key] = { lead: lead, score: score, open: open, newest: newest, fresh: fresh, since: since });
+  }
+  VCA.views.standing = standing;
+  VCA.views.standingReset = function () { standings.sig = null; standings.givers = null; };
+
+  function byName(a, b) { return cmp(lc(a.name), lc(b.name)); }
+
+  // Kinds printed as tables, which have no card to shrink.
+  var GROUPED_TABLE = { control: 1, setting: 1, cheat: 1, term: 1 };
+
+  // [option label, words for the count line]
+  var ORDERS = {
+    rel: ['Relevance', 'by relevance'],
+    name: ['A to Z', 'A to Z'],
+    notes: ['Most notes', 'most notes first'],
+    'new': ['Newest notes', 'newest notes first'],
+    chapter: ['Your chapter first', 'your chapter first']
+  };
+  // Kinds whose own order is the information: it stays the default, and
+  // Relevance is an option. Everything else opens by relevance. This table
+  // is the whole of the choice: take a line out and that kind opens by
+  // relevance.
+  var OWN_ORDER = {
+    mission: ['Story order', 'in story order'],
+    chapter: ['Story order', 'in story order'],
+    patch: ['Newest first', 'newest first'],
+    control: ['By situation', 'by situation'],
+    setting: ['By menu', 'by menu'],
+    cheat: ['By kind', 'by kind'],
+    trophy: ['By grade', 'by grade'],
+    challenge: ['Menu order', 'in menu order']
+  };
+
+  // A challenge's place in the game's own menu: its category, then its
+  // place within it (two declared facts; see factValue for a held one).
+  function challengeCmp(a, b) {
+    var ca = factValue(a, 'challenge_category'), cb = factValue(b, 'challenge_category');
+    var na = factValue(a, 'challenge_menu_order'), nb = factValue(b, 'challenge_menu_order');
+    return cmp(lc(ca === null ? '~' : ca), lc(cb === null ? '~' : cb)) ||
+      (typeof na === 'number' ? na : 1e9) - (typeof nb === 'number' ? nb : 1e9) || byName(a, b);
+  }
+
+  // "Your chapter first": for a reader who is playing, the entries of the
+  // chapter they are in, then the rest, each by relevance. It reads the
+  // reader's own chapter and the chapter of entries they may already see.
+  function readerChapter() {
+    var pr = VCA.profile, p = pr && pr.get();
+    return p && pr.isSet() && p.stage === 'playing' && p.chapter ? Number(p.chapter) : null;
+  }
+
+  function orderCmp(key) {
+    switch (key) {
+      case 'rel': return function (a, b) { var x = standing(a), y = standing(b); return y.lead - x.lead || y.score - x.score || byName(a, b); };
+      case 'notes': return function (a, b) { return standing(b).open - standing(a).open || byName(a, b); };
+      case 'new': return function (a, b) { return cmp(standing(b).newest, standing(a).newest) || byName(a, b); };
+      case 'name': return byName;
+      case 'chapter':
+        var here = readerChapter(), rel = orderCmp('rel');
+        return function (a, b) { return (Number(b.chapter) === here) - (Number(a.chapter) === here) || rel(a, b); };
+      default: return null;
+    }
+  }
+
+  // Sorting a list by a declared fact (price, slots, sale value). The
+  // option appears only when two or more entries in the list carry the fact
+  // where the reader may see it; a held fact never orders a list. Entries
+  // without the fact follow, in name order, and the line says how many.
   var FACT_SORTS = {
     location: [{ key: 'price', label: 'Cheapest first', attr: 'price', dir: 1 }, { key: 'membership', label: 'Cheapest membership', attr: 'membership', dir: 1 },
       { key: 'slots', label: 'Most slots', attr: 'slots', dir: -1 }],
-    vehicle: [{ key: 'sale', label: 'Best sale value', attr: 'sale_value', dir: -1 }, { key: 'register', label: 'Cheapest to register', attr: 'register_price', dir: 1 }]
+    vehicle: [{ key: 'sale', label: 'Best sale value', attr: 'sale_value', dir: -1 }, { key: 'register', label: 'Cheapest to register', attr: 'register_price', dir: 1 },
+      { key: 'seats', label: 'Most seats', attr: 'seats', dir: -1 }],
+    tattoo: [{ key: 'price', label: 'Cheapest first', attr: 'price_from', dir: 1 }],
+    animal: [{ key: 'pelt', label: 'Most valuable pelt', attr: 'pelt_value', dir: -1 }],
+    media: [{ key: 'tracks', label: 'Most tracks', attr: 'track_count', dir: -1 }]
   };
-  function factSorted(type, list, scope, query, find) {
-    var u = ui();
-    var avail = (FACT_SORTS[type] || []).filter(function (d) {
-      return list.filter(function (e) { return typeof factValue(e, d.attr) === 'number'; }).length >= 2;
+
+  // The order of a type list: what the address asks for, or the kind's
+  // default (no ?sort=). { key, isDefault, cmp, fact, label, words, options }
+  function orderOf(type, query, list) {
+    var own = OWN_ORDER[type] || null;
+    var def = own ? 'own' : type === 'term' ? 'name' : 'rel';
+    var names = function (k) { return k === 'own' ? own : ORDERS[k]; };
+    var plain = [def].concat(['rel', 'name', 'notes', 'new'].filter(function (k) { return k !== def; }));
+    var here = readerChapter();
+    if (here && (list || []).some(function (e) { return Number(e.chapter) === here; }) && type !== 'chapter') plain.splice(plain.indexOf('rel') + 1, 0, 'chapter');
+    var facts = (FACT_SORTS[type] || []).filter(function (d) {
+      return (list || []).filter(function (e) { return typeof factValue(e, d.attr) === 'number'; }).length >= 2;
     });
-    if (!avail.length) return '';
-    var cur = avail.filter(function (d) { return d.key === query.sort; })[0] || null;
-    var tabs = u.tabs([{ key: 'list', label: 'As listed', href: href('type', type, withQ(query, { sort: null, n: null })) }].concat(avail.map(function (d) {
-      return { key: d.key, label: d.label, href: href('type', type, withQ(query, { sort: d.key, n: null })) };
-    })), cur ? cur.key : 'list');
-    if (!cur || find) return tabs + entitiesPaged(list, scope, int(query.n, 60), 60, { find: find });
-    return tabs + openly(scope + ':sort', function () {
+    var want = query && query.sort ? String(query.sort) : '';
+    var fact = facts.filter(function (d) { return d.key === want; })[0] || null;
+    var key = fact ? fact.key : plain.indexOf(want) >= 0 && want !== 'own' ? want : def;
+    var options = plain.map(function (k) { return { value: k === def ? '' : k, label: names(k)[0] }; })
+      .concat(facts.map(function (d) { return { value: d.key, label: d.label }; }));
+    return {
+      key: key, isDefault: key === def, cmp: fact ? null : key === 'own' && type === 'challenge' ? challengeCmp : orderCmp(key), fact: fact,
+      label: fact ? fact.label : names(key)[0], words: fact ? lc(fact.label) : names(key)[1],
+      value: key === def ? '' : key, options: options
+    };
+  }
+
+  // The figure on a card's right: what the order counted, so the order can
+  // be checked by eye. Notes are the ones this reader may open.
+  function cardFigure(key, short) {
+    return function (e) {
+      var st = standing(e);
+      if (key === 'new') return st.newest ? ui().date(st.newest, 'short') : '';
+      // "3 new since 14 Dec": notes first recorded after the reader's last visit.
+      return st.open ? plural(st.open, 'note') + (st.fresh ? ' · ' + fmt(st.fresh) + ' new' + (short ? '' : ' since ' + ui().date(st.since, 'short')) : '')
+        : (e.claims || []).length ? 'none open' : '';
+    };
+  }
+
+  // One sentence on how the list is ordered, for the orders that need one.
+  function orderWhy(type, order, info) {
+    if (order.key === 'rel') {
+      return 'By how much there is to read about each one from where you are. Every note you can open counts one, shared between the ' +
+        info.many + ' it names; a link to another entry you can open counts a half, up to ten links.' +
+        (type === 'character' ? ' A story mission a character gives counts three and any other mission one, and the two leads come first.' : '') +
+        ' Ties are in A to Z order. Nothing held back is counted, so the order says nothing about what lies ahead of you.';
+    }
+    if (order.key === 'notes') return 'By the number of notes you can open on each one. Notes held back are not counted.';
+    if (order.key === 'new') return 'By the date the newest note you can open on each one was first recorded.';
+    if (order.key === 'chapter') return 'The ' + info.many + ' of the chapter you are in come first, then the rest; each part is by relevance.';
+    return '';
+  }
+
+  function factSorted(list, scope, find, cur) {
+    var u = ui();
+    return openly(scope + ':sort', function () {
       var split = vis().split(list, { scope: scope });
+      var shown = find ? split.shown.filter(matcher(find)) : split.shown;
+      if (find && !shown.length) return noMatch(find) + u.veil(split.held, scope);
       var withV = [], without = [];
-      split.shown.forEach(function (e) { var v = factValue(e, cur.attr); (typeof v === 'number' ? withV : without).push({ e: e, v: v }); });
+      shown.forEach(function (e) { var v = factValue(e, cur.attr); (typeof v === 'number' ? withV : without).push({ e: e, v: v }); });
       withV.sort(function (a, b) { return cur.dir * (a.v - b.v) || cmp(a.e.name, b.e.name); });
       without.sort(function (a, b) { return cmp(a.e.name, b.e.name); });
       var f0 = withV[0] && factOf(withV[0].e, cur.attr);
       var money$ = f0 && f0.unit === '$';
       var colLabel = f0 ? f0.label : cur.label;
-      var rows = withV.concat(without).map(function (x) {
+      var row = function (x) {
         return {
           e: u.entityChip(x.e, { scope: scope }),
           v: x.v !== null && x.v !== undefined ? (money$ && x.v === 0 ? 'Free' : esc(money$ ? money(x.v) : fmt(x.v)))
             : hasFact(x.e, cur.attr) ? '<span class="muted">Held back at your place in the story</span>' : '<span class="muted">Not recorded</span>'
         };
-      });
-      var line = plural(withV.length, 'entry has', 'entries have') + ' this recorded where you can see it' + (without.length ? '; ' + fmt(without.length) + ' without it follow, A to Z.' : '.');
-      return muted(line) + '<div class="hub-vals">' + u.table([{ key: 'e', label: 'Entry', html: true }, { key: 'v', label: colLabel, html: true }], rows) + '</div>' +
+      };
+      var cols = [{ key: 'e', label: 'Entry', html: true }, { key: 'v', label: colLabel, html: true }];
+      var table = function (xs) { return '<div class="hub-vals">' + u.table(cols, xs.map(row)) + '</div>'; };
+      // The entries that have the figure are the list. The rest have nothing
+      // to sort by: they wait in a fold, A to Z, so 500 of them do not bury
+      // the 80 that answer the question.
+      var line = plural(withV.length, 'entry has', 'entries have') + ' this recorded where you can see it' + (without.length ? '; the ' + fmt(without.length) + ' without it are listed below, A to Z.' : '.');
+      return muted(line) + (withV.length ? table(withV) : '') +
+        (without.length ? (without.length > 12 && withV.length ? u.fold('Without it recorded', table(without), { count: without.length }) : table(without)) : '') +
         u.veil(split.held, scope);
     });
   }
@@ -1041,22 +1244,29 @@
     var t = typeLists(type, query);
     var scope = 'type:' + type;
     var filtered = t.list.length !== t.docs.length;
-    var body = openly(scope, function () { return typeSwitch(type, t, scope, query, find, filtered, info); });
+    var order = orderOf(type, query, t.list);
+    var body = openly(scope, function () { return typeSwitch(type, t, scope, query, find, filtered, info, order); });
     // Controls count what exists for the reader's console.
     var docs = type === 'control' ? forConsole(t.docs) : t.docs;
     var list = type === 'control' ? forConsole(t.list) : t.list;
     var line;
+    // Every list says its order (a list of one has none to say).
+    var by = list.length > 1 ? ', ' + order.words : '';
     if (find) {
       var open = vis().split(list, { scope: scope }).shown.filter(matcher(find)).length;
-      line = (open ? plural(open, info.one, info.many) : 'None') + ' match “' + find + '”';
+      line = (open ? plural(open, info.one, info.many) : 'None') + ' match “' + find + '”' + (open > 1 ? by : '');
     } else {
       var words = filterWords(t);
       line = filtered ? (list.length ? plural(list.length, info.one, info.many) : 'None') + (words ? ': ' + words : ' match') + ', of ' + fmt(docs.length) : plural(docs.length, info.one, info.many);
       if (type === 'control') line += ' for ' + label('platform', platform());
+      line += by;
       var heldN = vis().split(list, { scope: scope }).held.total;
       if (heldN) line += ' (' + fmt(heldN) + ' held back, counted below)';
     }
-    return '<p class="muted" role="status">' + esc(line) + '</p>' + body;
+    var why = by ? orderWhy(type, order, info) : '';
+    if (query.view === 'compact') body = '<div class="is-compact">' + body + '</div>';
+    return '<p class="muted" role="status" data-order="' + esc(order.key) + '">' + esc(line) + '</p>' +
+      (why ? ui().fold('How is this ordered?', '<p>' + esc(why) + '</p>') : '') + body;
   }
 
   var FIND_HINT = {
@@ -1080,7 +1290,7 @@
           u.empty('gap', 'No ' + info.many + ' documented yet.'))
       };
     }
-    var find = finds[type] || '';
+    var find = findOf(query);
     var filterBox = t.docs.length > 15 && typeof u.field === 'function'
       ? '<div role="search">' + typed(function () {
           return u.field({
@@ -1100,11 +1310,27 @@
         }) + '</div>';
       }
     }
+    // "Sort by": one select, its choice in the address; the kind's default
+    // order leaves the address bare.
+    var sortBox = '';
+    if (t.docs.length > 5 && typeof u.field === 'function') {
+      var order = orderOf(type, query, t.list);
+      sortBox = '<div class="hub-sort">' + u.field({
+        type: 'select', name: 'sort', label: 'Sort by', change: 'ref-sort', value: order.value, options: order.options
+      }) + '</div>';
+      // "Show as": cards, or one line an entry for scanning a long list.
+      if (t.docs.length > 30 && !GROUPED_TABLE[type]) {
+        sortBox += '<div class="hub-sort">' + u.field({
+          type: 'select', name: 'view', label: 'Show as', change: 'ref-view', value: query.view === 'compact' ? 'compact' : '',
+          options: [{ value: '', label: 'Cards' }, { value: 'compact', label: 'One line each' }]
+        }) + '</div>';
+      }
+    }
     var clear = (t.query.kind || t.region)
       ? '<div class="cluster">' + u.btn('Clear filters', { href: listHref(type, {}), kind: 'ghost', icon: 'cross' }) + '</div>'
       : '';
     var html = u.pageHead(info.title, { kicker: groupOf(type), lede: info.about || null, crumbs: [browseCrumb()] }) +
-      filterBox + regionBox +
+      filterBox + (regionBox || sortBox ? '<div class="hub-pickers">' + regionBox + sortBox + '</div>' : '') +
       (t.groups.length ? u.facets(t.groups, t.active) : '') + clear +
       '<div id="ref-list" class="stack">' + typeBody(type, query, find) + '</div>' +
       stubsSection(t.stubs, 'type:' + type + ':stubs');
@@ -1363,6 +1589,21 @@
         (y.lastChecked || '').localeCompare(x.lastChecked || '');
     });
   }
+  // "On this page": one button for each section of a long entry page, with
+  // its count, so the last section is one press away and the reader sees
+  // what the page holds before scrolling it. Read from the sections' own
+  // headings (already escaped by ui.sectionHead), so the row can name
+  // nothing the page does not print. Shown from four sections up.
+  function jumpRow(body) {
+    var re = /<h2 class="shead-title"[^>]*>([\s\S]*?)<\/h2>/g, m, items = [];
+    while ((m = re.exec(body))) {
+      var parts = m[1].split('<span class="shead-count">');
+      items.push('<button type="button" class="jump-b" data-act="ref-jump-n" data-n="' + items.length + '">' + parts[0] +
+        (parts[1] ? ' <span class="jump-n">' + parts[1].replace('</span>', '') + '</span>' : '') + '</button>');
+    }
+    return items.length >= 4 ? '<nav class="jump" aria-label="On this page"><span class="plate">On this page</span><div class="jump-row">' + items.join('') + '</div></nav>' : '';
+  }
+
   var NOTE_GROUPS = [['act', 'Where, how and what to do'], ['context', 'Background'], ['trouble', 'Bugs and disputes']];
   // The groups in print order for one entry: groups whose first note is
   // about the entry (names it first) before those that only mention it;
@@ -1608,12 +1849,21 @@
     return '<span>' + esc(word) + '</span>' + u.veil({ total: 1, spoiler: v.reason === 'spoiler' ? 1 : 0, horizon: v.reason === 'horizon' ? 1 : 0, floor: v.reason === 'floor' ? 1 : 0, items: [m] }, scope);
   }
 
+  // Why a mission does not move the reader's place, as a sentence, in the
+  // kind's own label: "This one is a stranger mission", "an optional mission".
+  function notNumbered(e) {
+    var kind = e.sub && e.sub.kind;
+    if (!kind) return 'This one is not one of them';
+    var word = label('mission_kind', kind).toLowerCase();
+    var phrase = (/^[aeiou]/.test(word) ? 'an ' : 'a ') + word + ' mission';
+    return kind === 'main' ? 'This one is ' + phrase + ' with no number in that order yet' : 'This one is ' + phrase;
+  }
+
   function hereControl(e) {
     var s = store(), u = ui(), pr = VCA.profile;
     var order = s.storyOrder(e);
     if (order === null || !e.chapter) {
-      return muted('Your place in the story is kept by the numbered story missions. This one is ' +
-        (e.sub && e.sub.kind ? label('mission_kind', e.sub.kind).toLowerCase() : 'not one of them') + ', so it does not move it.') +
+      return muted('Your place in the story is kept by the numbered story missions. ' + notNumbered(e) + ', so it does not move it.') +
         (e.chapter ? '<p>' + link(href('chapter', e.chapter), 'Set your place on the Chapter ' + esc(e.chapter) + ' page') + '</p>' : '');
     }
     var ms = s.missions(e.chapter);
@@ -2718,7 +2968,7 @@
     parts.push('<p class="muted">' + link(href('page', 'about/corrections', { e: e.key }), 'Something wrong? Report it') +
       ' · Something missing? ' + missingLink(vis().name(e, { scope: scope }), 'Tell us') + '</p>');
 
-    return page(parts.join(''));
+    return page(parts[0] + jumpRow(parts.slice(1).join('')) + parts.slice(1).join(''));
     }
     var out = { title: vis().title(vis().name(e, { scope: scope })), html: v.peeked && vis().reveal ? vis().reveal(render) : render() };
     if (query.note) out.after = function (root) { return landOnNote(root, query.note); };
@@ -2799,7 +3049,8 @@
     var domain = domainInfo(c.domain);
     var crumbs = [browseCrumb()];
     if (domain) crumbs.push({ label: domain.label, href: href('topic', c.domain) });
-    var head = u.pageHead(label('claim_kind', c.kind) || 'Note', { kicker: 'Note' + (domain ? ' · ' + domain.label : ''), crumbs: crumbs });
+    // The sentence is what the reader came for: the kind is a small heading over it.
+    var head = u.pageHead(label('claim_kind', c.kind) || 'Note', { kicker: 'Note' + (domain ? ' · ' + domain.label : ''), crumbs: crumbs, quiet: true });
 
     var extra = '';
     // claimFull already folds in the dispute of a disputed claim; a claim
@@ -2885,7 +3136,9 @@
       : '';
 
     var html = u.pageHead(d.label, { kicker: 'Subject', lede: d.about, crumbs: [browseCrumb()] }) +
-      muted(line) + (groups.length ? u.facets(groups, active) : '') + sortTabs +
+      muted(line) + (groups.length ? u.fold('Filter these notes', u.facets(groups, active), {
+        open: !!(query.status || query.kind || query.chapter || query.audience)
+      }) : '') + sortTabs +
       section(list) + entHtml;
     return { title: d.label, html: page(html) };
   }
@@ -2982,8 +3235,9 @@
 
   var GLOSSARY_TYPES = ['term', 'system', 'app', 'stat'];
 
-  function glossary() {
+  function glossary(params, query) {
     var u = ui(), s = store();
+    var find = findOf(query);
     // The game's words, its systems, its phone apps and its stats: the plain
     // mechanics a reader meets first, whatever their spoiler setting.
     var terms = GLOSSARY_TYPES.reduce(function (acc, t) { return acc.concat(s.entities(t)); }, [])
@@ -2992,7 +3246,10 @@
     var scope = 'glossary';
     var split = vis().split(terms, { scope: scope });
     var letters = {}, order = [];
-    split.shown.forEach(function (e) {
+    // The find box narrows the words the reader may already see; the veil
+    // below still counts everything held, whatever is typed.
+    var words = find ? split.shown.filter(matcher(find)) : split.shown;
+    words.forEach(function (e) {
       var first = String(vis().name(e, { scope: scope }) || '').charAt(0).toUpperCase();
       var L = /[A-Z]/.test(first) ? first : '#';
       if (!letters[L]) { letters[L] = []; order.push(L); }
@@ -3009,7 +3266,12 @@
         return section(u.sectionHead(L === '#' ? '0–9' : L, { level: 3, id: idOf(L) }) + termList(letters[L], scope));
       }).join('');
     });
-    if (!termHtml && !split.held.total) termHtml = u.empty('gap', 'No game terms documented yet.');
+    if (find && !words.length) termHtml = noMatch(find);
+    else if (!termHtml && !split.held.total) termHtml = u.empty('gap', 'No game terms documented yet.');
+    var findBox = split.shown.length > 15 && typeof u.field === 'function'
+      ? '<div role="search">' + u.field({ type: 'search', name: 'find', label: 'Find a word', value: find, placeholder: 'A word, an app, a stat', input: 'find-text' }) + '</div>' +
+        (find && words.length ? '<p class="muted" role="status">' + esc(plural(words.length, 'word') + (words.length === 1 ? ' matches' : ' match') + ' “' + find + '”') + '</p>' : '')
+      : '';
 
     var html = u.pageHead('Glossary', {
       kicker: 'Words and marks', crumbs: [browseCrumb()],
@@ -3017,7 +3279,7 @@
     }) + jumps +
       '<p class="muted">' + esc('Terms, game systems, phone apps and stats, ' + fmt(terms.length) + ' in all. Each links to its entry.') + ' ' +
         GLOSSARY_TYPES.map(function (t) { return link(href('type', t), esc(typeInfo(t).title)); }).join(' · ') + '</p>' +
-      section(u.sectionHead('Words and systems', { kicker: 'A to Z', count: terms.length || null }) + termHtml + u.veil(split.held, scope)) +
+      section(u.sectionHead('Words and systems', { kicker: 'A to Z', count: terms.length || null }) + findBox + termHtml + u.veil(split.held, scope)) +
       section(u.sectionHead('The Almanac’s marks', { kicker: 'Legend', id: 'gl-marks' }) + legend());
     return { title: 'Glossary', html: page(html) };
   }
@@ -3053,11 +3315,35 @@
     replaceQuery({ region: el.value || null, n: null });
   });
 
+  // "Show as" on a type list: the choice goes into the address.
+  act('ref-view', function (el) {
+    replaceQuery({ view: el.value || null });
+  });
+
+  // "Sort by" on a type list: the choice goes into the address, and the
+  // list starts again from its first page.
+  act('ref-sort', function (el) {
+    replaceQuery({ sort: el.value || null, n: null });
+  });
+
   act('ref-jump', function (el, ev, d) {
     var t = d.target ? document.getElementById(d.target) : null;
     if (!t) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     t.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  // "On this page": scroll to the nth section heading of the page.
+  act('ref-jump-n', function (el, ev, d) {
+    var root = el.closest('.jump');
+    var heads = root && root.parentNode ? root.parentNode.querySelectorAll('h2.shead-title') : [];
+    var t = heads[Number(d.n)];
+    if (!t) return;
+    var to = t.closest('.shead') || t;
+    // A long way is a jump, not a three-second glide.
+    var far = Math.abs(to.getBoundingClientRect().top) > 2 * window.innerHeight;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    to.scrollIntoView({ block: 'start', behavior: reduce || far ? 'auto' : 'smooth' });
   });
 
   // The filter box on a type list: redraw only the list as the reader types.
@@ -3071,9 +3357,9 @@
       var m = /^\/browse\/([^/]+)$/.exec(cur.path || '');
       if (!m) return;
       var type = decodeURIComponent(m[1]);
-      var v = String(el.value || '').trim();
-      if (v) finds[type] = v; else delete finds[type];
-      region.innerHTML = typeBody(type, withQ(cur.query, { n: null }), v);
+      var v = findOf({ find: el.value });
+      if (VCA.noteQuery) VCA.noteQuery({ find: v || null, n: null });
+      region.innerHTML = typeBody(type, withQ(cur.query, { find: v || null, n: null }), v);
     }, 150);
   });
 

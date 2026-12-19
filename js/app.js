@@ -237,6 +237,19 @@
     render(opts || { keepScroll: true });
   };
 
+  // Record a change to the query that the page has already drawn for itself
+  // (a find box that redraws its own list): the address changes and nothing
+  // renders. The router's memory moves with it, so a chip pressed next starts
+  // from the same query, and Back returns to the same scroll.
+  VCA.noteQuery = function (patch) {
+    var live = parseHash(window.location.hash);
+    if (live.path !== current.path) return;
+    var hash = buildHash(current.path, Object.assign({}, live.query, patch || {}));
+    try { window.history.replaceState(null, '', hash); } catch (err) { return; }
+    if (current.hash && scrollMemory[current.hash] !== undefined) scrollMemory[hash] = scrollMemory[current.hash];
+    current = { path: current.path, query: parseHash(hash).query, hash: window.location.hash };
+  };
+
   /* ---------- the shell: dock, position tile, edition line, theme ---------- */
 
   function setNav(place) {
@@ -256,12 +269,14 @@
 
   function shellValues() {
     var p = VCA.profile.get(), set = VCA.profile.isSet();
-    var chapter = !set ? '–' : p.stage === 'before' ? '0' : p.stage === 'finished' ? '✓' : String(p.chapter);
+    // With no place set the tile says what pressing it does, not "Ch –".
+    var chapter = !set ? 'Start' : p.stage === 'before' ? '0' : p.stage === 'finished' ? '✓' : String(p.chapter);
     var chapterLabel = !set ? 'Position not set' : p.stage === 'before' ? 'Not started yet'
       : p.stage === 'finished' ? 'Story finished' : 'Chapter ' + p.chapter + ' of 5';
     var meta = VCA.store ? VCA.store.meta : {};
     return {
       'you-chapter': chapter,
+      'you-chapter-word': set ? 'Ch' : '',
       'you-chapter-label': chapterLabel,
       'you-ceiling': '≤' + p.ceiling,
       'you-ceiling-label': 'Spoilers ahead of you up to grade ' + p.ceiling,
@@ -446,6 +461,26 @@
       patch[d.group] = current.query[d.group] === d.value ? null : d.value;
     }
     VCA.setQuery(patch);
+  });
+
+  // A find box that narrows its whole page (Sources, the glossary): the text
+  // goes to ?find= and the page is drawn again in place, the caret where it
+  // was. A type list redraws only its list instead (ref-find, views-ref.js).
+  var findTimer = null;
+  VCA.act('find-text', function (el) {
+    window.clearTimeout(findTimer);
+    findTimer = window.setTimeout(function () {
+      if (!doc.body.contains(el)) return;
+      var v = String(el.value || '').trim().slice(0, 80);
+      if (v === String(current.query.find || '')) return;
+      var at = el.selectionStart;
+      VCA.setQuery({ find: v || null, n: null });
+      var again = el.id ? doc.getElementById(el.id) : null;
+      if (again && again !== el) {
+        again.focus({ preventScroll: true });
+        try { again.setSelectionRange(at, at); } catch (err) { /* not a text field */ }
+      }
+    }, 200);
   });
 
   VCA.act('theme', function (el, ev, d) {

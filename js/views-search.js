@@ -247,15 +247,18 @@
   function hubAfter(scope) { return function (c) { return onHub(c, scope); }; }
 
   // A page as a result: its title, linking to its address, and how many
-  // notes it lists (a count only, so nothing held is named).
+  // notes it lists that this reader may open (D-094; a count only, so nothing held is named).
   function pageRow(p) {
-    var n = (typeof p.claims === 'function' ? p.claims() : p.claims || []).length;
+    var keys = typeof p.claims === 'function' ? p.claims() : p.claims || [];
+    var s = store(), v = vis();
+    var n = keys.filter(function (k) { var c = s.claim(k); return c && v.claim(c).open; }).length;
+    var count = n ? plural(n, 'note') + ' on this page' : keys.length ? 'none open on this page' : 'none documented yet';
     return '<a class="lrow" href="' + esc(VCA.href.apply(null, p.route)) + '">' +
       '<span class="lrow-body"><span class="lrow-title">' + esc(p.title) + '</span>' +
       (p.lede ? '<span class="lrow-sum">' + esc(p.lede) + '</span>' : '') +
       // A stand-in (search's own copy of a page) may count differently from
       // the page itself, so only a page that registered itself gives a count.
-      (p.standIn ? '' : '<span class="lrow-meta"><span>' + esc(plural(n, 'note')) + ' on this page</span></span>') + '</span>' +
+      (p.standIn ? '' : '<span class="lrow-meta"><span>' + esc(count) + '</span></span>') + '</span>' +
       ui().icon('chev', { cls: 'lrow-chev' }) + '</a>';
   }
 
@@ -716,12 +719,14 @@
       });
     }) + '</form>';
     var title = q ? 'Search: ' + q : query.tag ? 'Tag: #' + query.tag : 'Search';
-    var html = u.pageHead('Search', { kicker: 'Find', lede: 'Ask the way you would ask a friend. Anything held back by your settings is counted, not shown.' }) +
+    // Once there is a question the answer is what the reader came for: no lede and a smaller heading, so the
+    // box and the first result are in the first screen at 320 (UX-019). The lede is for the empty page.
+    var html = (q ? u.pageHead('Search') : u.pageHead('Search', { kicker: 'Find', lede: 'Ask the way you would ask a friend. Anything held back by your settings is counted, not shown.' })) +
       form + '<p id="search-status" class="sr-only" aria-live="polite">' + esc(statusText(q, query)) + '</p>' +
       '<div id="search-results" class="stack">' + resultsFor(q, query) + '</div>';
     return {
       title: title,
-      html: page(html),
+      html: q ? '<div class="page page-asked stack">' + html + '</div>' : page(html),
       after: function (root) {
         var s = store();
         if (typeof s.searchIntent === 'function') s.searchIntent();

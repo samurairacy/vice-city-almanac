@@ -141,7 +141,7 @@
     if (!shown.length && !split.held.total) return u.empty('none', opts.empty || 'Nothing here yet.');
     var limit = opts.limit || 30, step = opts.step || 30;
     var html = shown.slice(0, limit).map(function (c) {
-      return '<div>' + u.claimCard(c, { scope: scope, compact: !!opts.compact }) + (opts.heat ? heatLine(c) : '') + '</div>';
+      return '<div>' + u.claimCard(c, { scope: scope, compact: !!opts.compact, brief: !!opts.brief }) + (opts.heat ? heatLine(c) : '') + '</div>';
     }).join('');
     var rest = shown.length - Math.min(limit, shown.length);
     if (rest > 0) {
@@ -161,6 +161,21 @@
     patch[d.param || 'n'] = d.n || null;
     VCA.setQuery(patch);
   });
+
+  // "Sort by" as a select (Sources): the choice goes into the address.
+  act('know-order', function (el) {
+    VCA.setQuery({ sort: el.value || null, n: null });
+  });
+
+  // Disputes in a list: the questions alone, or each with both positions.
+  act('know-view', function (el, ev, d) {
+    VCA.setQuery({ view: d.value === 'full' ? 'full' : null });
+  });
+  function disputeView(query) {
+    var brief = query.view !== 'full';
+    return { brief: brief, html: ui().choice ? ui().choice([{ value: 'brief', label: 'Questions' }, { value: 'full', label: 'With both positions' }],
+      { act: 'know-view', value: brief ? 'brief' : 'full', label: 'Show' }) : '' };
+  }
 
   act('know-sort', function (el, ev, d) {
     VCA.setQuery({ sort: d.value === 'heat' ? null : d.value, n: null });
@@ -485,9 +500,11 @@
     if (!sh) return notFound('No such shelf', 'Pulse', 'Pulse has four shelves: discoveries, debates, myths and mood.', crumbs, { label: 'Back to Pulse', href: page('pulse') });
     var counts = shelfCounts();
     var list = sh.pick();
-    var body = relayExplainer() + shelfTabs(key, counts);
+    // The front of Pulse carries the note on where this comes from in full;
+    // a shelf starts with its notes and keeps the same words one press away.
+    var body = shelfTabs(key, counts) + (u.fold ? u.fold('Where these notes come from', relayExplainer()) : relayExplainer());
+    var newest = query.sort === 'new';
     if (key === 'discoveries') {
-      var newest = query.sort === 'new';
       list = newest ? newestSort(list) : blendSort(list);
       var opts = [{ value: 'heat', label: 'Discussion and impact' }, { value: 'new', label: 'Newest first' }];
       body += (u.choice ? u.choice(opts, { act: 'know-sort', value: newest ? 'new' : 'heat', label: 'Order' })
@@ -497,9 +514,17 @@
         para(newest ? 'Ordered by when a source first reported each find.'
                     : 'Ordered by a blend of how much each find has been discussed (the upvotes on its busiest thread, as relayed and approximate) and how much it changes how you play.', 'muted');
     } else {
-      list = sh.sort(list);
+      // Every shelf can be read newest first; its own order is the default.
+      list = newest ? newestSort(list) : sh.sort(list);
+      if (itemCount(list) > 10 && u.choice) {
+        body += u.choice([{ value: 'heat', label: 'Shelf order' }, { value: 'new', label: 'Newest first' }],
+          { act: 'know-sort', value: newest ? 'new' : 'heat', label: 'Order' }) +
+          (newest ? para('Ordered by when a source first reported each one.', 'muted') : '');
+      }
     }
-    body += cards(list, { scope: 'pulse:' + key, limit: intParam(query.n, 30, 1, 5000), step: 30, heat: sh.heat, empty: sh.empty });
+    var dview = key === 'debates' ? disputeView(query) : null;
+    if (dview) body += dview.html;
+    body += cards(list, { scope: 'pulse:' + key, limit: intParam(query.n, 30, 1, 5000), step: 30, heat: sh.heat, empty: sh.empty, brief: !!(dview && dview.brief) });
     return { title: sh.title + ' · Pulse', html: wrap(u.pageHead(sh.title, { kicker: 'Pulse', crumbs: crumbs, lede: sh.lede }), body) };
   }
 
@@ -607,18 +632,29 @@
   function disputesIndex(query) {
     var u = ui();
     var all = store().disputes();
-    var open = all.filter(function (d) { return !d.resolvedOn; });
-    var closed = all.filter(function (d) { return !!d.resolvedOn; });
+    // A dispute's topic is the topic of its notes (the first one's). The
+    // Topic chips narrow both lists; their counts are of every dispute, held
+    // ones included, as the veil's are.
+    var topicOf = function (d) { var c = (d.claims || []).map(function (k) { return store().claim(k); }).filter(Boolean)[0]; return c ? c.domain : null; };
+    var topicN = {};
+    all.forEach(function (d) { var t = topicOf(d); if (t) topicN[t] = (topicN[t] || 0) + 1; });
+    var topic = query.topic && topicN[query.topic] ? String(query.topic) : null;
+    var topicChips = Object.keys(topicN).length > 1 ? u.facets([{ group: 'topic', label: 'Topic', options: Object.keys(topicN)
+      .sort(function (a, b) { return topicN[b] - topicN[a] || a.localeCompare(b); })
+      .map(function (t) { return { value: t, label: label('domain', t), count: topicN[t] }; }) }], { topic: topic }) : '';
+    var inTopic = function (d) { return !topic || topicOf(d) === topic; };
+    var open = all.filter(function (d) { return !d.resolvedOn && inTopic(d); });
+    var closed = all.filter(function (d) { return !!d.resolvedOn && inTopic(d); });
     var head = u.pageHead('Disputes', {
       kicker: 'Open questions', crumbs: [BROWSE],
-      lede: 'Where credible sources disagree. Both positions are shown with who holds each. Nothing is averaged away.'
+      lede: 'Where credible sources disagree. Each question keeps both positions and who holds each. Nothing is averaged away.'
     });
     if (!all.length) return { title: 'Disputes', html: wrap(head, u.empty('none', 'No disputes recorded yet.')) };
 
     function list(ds, scope, limit, param) {
       var sd = shownDisputes(ds, scope), shown = sd.shown, held = sd.held;
       var html = shown.slice(0, limit).map(function (x) {
-        return '<div>' + u.disputeBlock(x.d) + sideCounts(x.claims) + '</div>';
+        return '<div>' + u.disputeBlock(x.d, { brief: view.brief }) + sideCounts(x.claims) + '</div>';
       }).join('');
       var rest = shown.length - Math.min(limit, shown.length);
       if (rest > 0) {
@@ -632,9 +668,13 @@
       { number: open.length || 'None', label: open.length === 1 ? 'open question' : 'open questions' },
       { number: closed.length || 'None', label: 'settled' }
     ]) : '';
-    if (open.length) body += testFirst(open);
+    body += topicChips;
+    var view = disputeView(query);
+    if (open.length && !topic) body += testFirst(open);
+    body += view.html;
     body += section(u.sectionHead('Open', { count: open.length || null }) +
-      (open.length ? list(open, 'disputes', intParam(query.n, 15, 1, 1000), 'n') : u.empty('none', 'No open disputes. Every recorded disagreement has been settled.')));
+      (open.length ? list(open, 'disputes', intParam(query.n, 15, 1, 1000), 'n')
+        : u.empty('none', topic ? 'No open dispute on ' + label('domain', topic) + '.' : 'No open disputes. Every recorded disagreement has been settled.')));
     if (closed.length) {
       body += section(u.sectionHead('Settled', { count: closed.length }) + list(closed, 'disputes:settled', intParam(query.s, 10, 1, 1000), 's'));
     }
@@ -788,8 +828,10 @@
       u.claimList(top.map(function (x) { return x.c; }), { scope: 'stale', sort: 'none', compact: true, empty: 'Nothing to re-check.' }));
   }
 
-  function changesIndex() {
+  var RUNS_PAGE = 20;
+  function changesIndex(query) {
     var u = ui();
+    query = query || {};
     var runs = store().runs();
     var head = u.pageHead('Changes', {
       kicker: 'Research runs', crumbs: [BROWSE],
@@ -813,12 +855,17 @@
           changed: r.stats.changed ? num(r.stats.changed) : 'none'
         };
       });
+      // The newest run is what a returning reader came for: it leads, and
+      // the table of every run follows, twenty at a time.
+      body += section(u.sectionHead('Latest: ' + runTitle(newest), { href: href('run', newest.key), linkLabel: 'The run' }) +
+        runSummary(newest) + u.sectionHead('Status changes', { level: 3, count: newest.changes.length || null }) + changeTable(newest));
+      var allRuns = query.runs === 'all' || rows.length <= RUNS_PAGE + 5;
       body += section(u.sectionHead('Runs', { count: runs.length }) + u.table([
         { key: 'run', label: 'Run', html: true }, { key: 'kind', label: 'Kind', html: true },
         { key: 'added', label: 'Added', num: true }, { key: 'changed', label: 'Changed', num: true }
-      ], rows));
-      body += section(u.sectionHead('Latest: ' + runTitle(newest), { href: href('run', newest.key), linkLabel: 'The run' }) +
-        runSummary(newest) + u.sectionHead('Status changes', { level: 3, count: newest.changes.length || null }) + changeTable(newest));
+      ], allRuns ? rows : rows.slice(0, RUNS_PAGE)) +
+        (allRuns ? '' : '<div class="cluster">' + u.btn('Show all ' + num(rows.length) + ' runs', { act: 'ref-more', data: { param: 'runs', value: 'all' }, kind: 'ghost', icon: 'chev' }) +
+          '<span class="muted">' + esc('The newest ' + RUNS_PAGE + ' are shown.') + '</span></div>'));
     }
     body += stalestSection();
     return { title: 'Changes', html: wrap(head, body) };
@@ -839,8 +886,8 @@
     return { title: runTitle(run), html: wrap(u.pageHead(runTitle(run), { kicker: label('run_kind', run.kind), crumbs: crumbs }), body) };
   }
 
-  route('/changes/:run?', function (params) {
-    return params.run ? runPage(params.run) : changesIndex();
+  route('/changes/:run?', function (params, query) {
+    return params.run ? runPage(params.run) : changesIndex(query);
   });
 
   /* ================================================================
@@ -1043,6 +1090,31 @@
     var scope = 'sources';
     var shown = [], heldList = [];
     list.forEach(function (x) { (sourceOpen(x, scope) ? shown : heldList).push(x); });
+    // The find box reads what a card prints and nothing else: the publisher,
+    // and the title only where the rule prints it (not a held or redacted
+    // one), so typing a guess cannot show whether a hidden title matches.
+    // Held sources stay in the veil's count whatever is typed.
+    var find = String(query.find || '').trim().slice(0, 80);
+    var openCount = shown.length;
+    if (find) {
+      var words = find.toLowerCase().split(/\s+/).filter(Boolean);
+      shown = shown.filter(function (x) {
+        var v = vis().source(x);
+        var hay = (sourceName(x) + ' ' + (v.open && !v.redacted ? (x.title || '') : '')).toLowerCase();
+        return words.every(function (w) { return hay.indexOf(w) >= 0; });
+      });
+    }
+    var order = { cited: 1, 'new': 1 }[query.sort] ? query.sort : '';
+    if (order === 'cited') shown = shown.slice().sort(function (a, b) { return (b.claims || []).length - (a.claims || []).length || sourceName(a).localeCompare(sourceName(b)); });
+    if (order === 'new') shown = shown.slice().sort(function (a, b) { return String(b.published || b.retrieved || '').localeCompare(String(a.published || a.retrieved || '')) || sourceName(a).localeCompare(sourceName(b)); });
+    var tools = u.field ? '<div class="hub-pickers">' +
+      '<div role="search">' + u.field({ type: 'search', name: 'find', label: 'Find a source', value: find, placeholder: 'Publisher or title', input: 'find-text' }) + '</div>' +
+      '<div class="hub-sort">' + u.field({ type: 'select', name: 'sort', label: 'Sort by', change: 'know-order', value: order,
+        options: [{ value: '', label: 'As recorded' }, { value: 'cited', label: 'Most notes rest on it' }, { value: 'new', label: 'Newest' }] }) + '</div></div>' : '';
+    var orderWords = order === 'cited' ? ', most cited first' : order === 'new' ? ', newest first' : '';
+    var findLine = find || order ? '<p class="muted" role="status">' + esc((find
+      ? (shown.length ? plural(shown.length, 'source') + ' you can open ' + (shown.length === 1 ? 'matches' : 'match') : 'None you can open match') + ' “' + find + '”'
+      : plural(openCount, 'source')) + orderWords) + '</p>' : '';
     var limit = intParam(query.n, 30, 1, 5000);
     var filtered = active.tier || active.kind || active.pub || active.access;
     var listHtml = shown.length
@@ -1059,7 +1131,7 @@
         para('Headlines held back, from: ' + Object.keys(pubsHeld).sort().map(function (n) { return n + (pubsHeld[n] > 1 ? ' (' + pubsHeld[n] + ')' : ''); }).join(', ') + '.', 'muted');
     }
     if (!list.length) listHtml = u.empty('none', 'No source matches these filters.', filtered ? { action: { label: 'Show every source', href: page('sources') } } : undefined);
-    body += section(u.sectionHead(filtered ? 'Matching sources' : 'Every source', { count: list.length }) + u.facets(groups, active) + listHtml);
+    body += section(u.sectionHead(filtered ? 'Matching sources' : 'Every source', { count: list.length }) + tools + u.facets(groups, active) + findLine + listHtml);
     return { title: 'Sources', html: wrap(head, body) };
   }
 

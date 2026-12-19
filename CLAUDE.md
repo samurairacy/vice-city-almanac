@@ -50,7 +50,8 @@ docs/                   working notes, raw research, transcripts (git-ignored)
 ```
 python tools/build.py            build the database and regenerate js/kb.js
 python tools/build.py --check    verify generated files are current; writes nothing
-python tools/check.py            the full gate
+python tools/check.py --quick    the push check: build, scripts, leak hunt, house rules (minutes)
+python tools/check.py            the full gate: the push check plus the question bank (over an hour)
 node tools/ask.js --seed --no-write --positions std     the question bank alone
 python -m http.server 8741 --bind 127.0.0.1     local preview (or the "site" launch config)
 ```
@@ -117,7 +118,12 @@ The page works from `file://` except the SQL console.
 - `docs/` is ignored on purpose: raw research and transcripts stay local.
 - Pushing to `main` publishes. GitHub Pages caches scripts and styles for
   about ten minutes; a hard reload shows a new build sooner.
-- Run `python tools/check.py` before every push.
+- The site is worked on live (D-095). Run `python tools/check.py --quick`
+  before every push: a spoiler shown to a reader cannot be taken back, so the
+  leak hunt is never skipped. Run the full gate afterwards on the pushed
+  commit, in a copy outside the working tree, and fix what it finds in the
+  next push. A change to search or `js/store.js` gets the question bank
+  before its push.
 
 ## A knowledge run
 

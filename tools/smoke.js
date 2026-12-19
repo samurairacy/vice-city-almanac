@@ -247,7 +247,8 @@ function memberFixture() {
   const set = store.entities('collectible-set').map((c) => [c, vis.edges(c, 'in', 'member-of').map((r) => store.entity(r.from)).find(open)]).find((x) => open(x[0]) && x[1]);
   if (!set) notes.push('member fixture: no open collectible set with a linked member; the set list went untested');
   else {
-    const html = render(set[0].key), at = html.indexOf('In this set'), end = at < 0 ? -1 : html.indexOf('</section>', at);
+    // The section's own heading, not the "On this page" chip of the same name above it.
+    const html = render(set[0].key), at = html.indexOf('shead-title">In this set'), end = at < 0 ? -1 : html.indexOf('</section>', at);
     if (at < 0 || html.slice(at, end < 0 ? undefined : end).indexOf(ref(set[1].key)) < 0) { fail('member fixture: ' + set[0].key + ' does not list ' + set[1].key + ' in its own list'); ok = 0; }
     else if (['Members', 'Includes'].some((x) => row(html, x) !== null)) { fail('member fixture: ' + set[0].key + ' lists its members twice, in its list and a connected row'); ok = 0; }
   }
@@ -2386,6 +2387,11 @@ watching = false;
 imageFixture();
 imageBeyondFixture();
 relationFixture();
+orderFixture();
+openCountRules();
+interfaceRules();
+listViewRules();
+pageToolRules();
 halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
@@ -2493,6 +2499,421 @@ function relationFixture() {
   });
   profile.reset();
   notes.push('relation fixture: ' + checked + ' link(s) held by their note between open ends, at ' + STATES.length + ' positions: neither end draws the other through them; a planted one is absent while its note is held and drawn once finished');
+}
+
+/* ---------- the order of a list says nothing about what is held ----------
+ *
+ * "Sort by" on a type list (views-ref.js). An order that counted everything
+ * would put a minor early character near the top for what they do later,
+ * and a reader would learn that from the order alone. So an order may read
+ * only what the reader may open. Tested without asking the order how it
+ * counts: at every position, held notes, a link whose note is held and a
+ * held mission given are hung on the open entry that stands last among
+ * those with a note open, and the list is rendered again in every order it
+ * offers. No card may move. At "finished" the same plant is open, and the
+ * entry must rise by relevance and by most notes, which proves the plant
+ * bites. Characters carry the mission term; weapons stand for the kinds
+ * that have none.
+ * Also here, for every kind at three positions: a list of more than fifteen
+ * entries offers "Sort by", its default order is the bare address, and its
+ * count line names the order it is in.
+ */
+function orderFixture() {
+  const vis = VCA.vis, R = routes.find((r) => r.pattern === '/browse/:type');
+  if (!R) { fail('order fixture: no /browse/:type route'); return; }
+  const forget = () => { if (VCA.views && VCA.views.standingReset) VCA.views.standingReset(); };
+  const list = (type, sort) => {
+    const q = { n: '5000' }; if (sort) q.sort = sort;
+    const o = R.handler({ type: type }, q);
+    return String((o && o.html) || '');
+  };
+  const cards = (html) => { const out = [], re = /class="ecard[^"]*" href="#\/e\/([^"]+)"/g; let m; while ((m = re.exec(html))) out.push(m[1]); return out; };
+  const SORTS = ['', 'rel', 'notes', 'new', 'name', 'chapter'];
+  const orders = (type) => SORTS.map((k) => cards(list(type, k)).join(' '));
+  const openNote = (e) => (e.claims || []).some((k) => { const c = store.claim(k); return c && vis.claim(c).open; });
+  // Hang notes, a link and (for a character) a mission on `e`; returns the undo.
+  const plant = (e, noteKeys, far, mission) => {
+    const added = noteKeys.filter((k) => e.claims.indexOf(k) < 0);
+    added.forEach((k) => e.claims.push(k));
+    const r = far && noteKeys.length ? { relation: 'member-of', label: 'is a member of', to: far.key, claim: noteKeys[0], note: null } : null;
+    if (r) e.out.push(r);
+    const was = mission ? mission.sub.giver : null;
+    if (mission) mission.sub.giver = e.key;
+    forget();
+    return () => {
+      added.forEach((k) => e.claims.splice(e.claims.indexOf(k), 1));
+      if (r) e.out.splice(e.out.indexOf(r), 1);
+      if (mission) mission.sub.giver = was;
+      forget();
+    };
+  };
+  // Name `other` (an entry of the same kind) in every open note of `e`;
+  // returns the undo. A note the rule then holds back is left as it was.
+  const share = (e, other) => {
+    const done = [];
+    (e.claims || []).forEach((k) => {
+      const c = store.claim(k);
+      if (!c || !vis.claim(c).open || (c.entities || []).indexOf(other.key) >= 0) return;
+      c.entities.push(other.key);
+      if (vis.claim(c).open) done.push(c); else c.entities.pop();
+    });
+    forget();
+    return { n: done.length, undo: () => { done.forEach((c) => c.entities.splice(c.entities.indexOf(other.key), 1)); forget(); } };
+  };
+  let planted = 0, skipped = 0, shared = 0;
+  ['character', 'weapon'].forEach((type) => {
+    STATES.forEach((st) => {
+      st.setup(); forget();
+      if (profile.get().stage === 'finished') return;
+      const shown = cards(list(type, 'rel')).map((k) => store.entity(type + ':' + k.split('/').pop())).filter(Boolean);
+      const target = shown.filter((e) => !e.isStub && openNote(e)).pop();
+      const held = store.claims().filter((c) => !vis.claim(c).open && !vis.claim(c).action && (c.spoiler || 0) >= 2)
+        .sort((a, b) => String(b.firstSeen || '').localeCompare(String(a.firstSeen || ''))).slice(0, 12).map((c) => c.key);
+      const far = store.entities('region').find((x) => vis.entity(x).open && !x.isStub);
+      const mission = type === 'character' ? store.entities('mission').find((m) => !vis.entity(m).open) : null;
+      if (!target || !held.length || !far) { skipped++; return; }
+      const before = orders(type);
+      const undo = plant(target, held, far, mission);
+      let after;
+      try { after = orders(type); } finally { undo(); }
+      planted++;
+      SORTS.forEach((k, i) => {
+        if (before[i] !== after[i]) {
+          fail('order fixture [' + st.name + ']: ' + held.length + ' held note(s), a held link' + (mission ? ' and a held mission given' : '') +
+            ' moved a card in the ' + type + ' list sorted by "' + (k || 'default') + '": an order must read only what the reader may open');
+        }
+      });
+      // A held entry of the same kind, named in the open notes of an entry
+      // high in the list: the entry's share of each note must not thin.
+      const hidden = store.entities(type).find((x) => !x.isStub && !vis.entity(x).open);
+      const high = shown.filter((e) => !e.isStub && openNote(e))[2];
+      if (hidden && high) {
+        const sh = share(high, hidden);
+        let moved;
+        try { moved = sh.n ? orders(type) : null; } finally { sh.undo(); }
+        if (moved) {
+          shared++;
+          SORTS.forEach((k, i) => {
+            if (before[i] !== moved[i]) fail('order fixture [' + st.name + ']: a held ' + type + ' named in ' + sh.n + ' open note(s) of ' + high.key +
+              ' moved a card in the list sorted by "' + (k || 'default') + '": a note is shared among the entries the reader may open, not among all it names');
+          });
+        }
+      }
+    });
+    // The plant bites: with everything open, the same weight lifts the entry.
+    profile.reset(); profile.placeAt({ stage: 'finished' }); forget();
+    const all = cards(list(type, 'rel')).map((k) => store.entity(type + ':' + k.split('/').pop())).filter(Boolean);
+    const target = all.filter((e) => !e.isStub && openNote(e)).pop();
+    const extra = target ? store.claims().filter((c) => (c.spoiler || 0) >= 2 && target.claims.indexOf(c.key) < 0).slice(0, 12).map((c) => c.key) : [];
+    const far = store.entities('region').find((x) => !x.isStub);
+    const mission = type === 'character' ? store.entities('mission').find((m) => m.sub && m.sub.giver !== (target && target.key)) : null;
+    if (!target || extra.length < 2 || !far) { fail('order fixture: nothing to plant on a ' + type + ' at "finished", so the test cannot bite'); profile.reset(); return; }
+    const slug = target.type + '/' + target.slug;
+    const place = (k) => cards(list(type, k)).indexOf(slug);
+    const was = { rel: place('rel'), notes: place('notes') };
+    const undo = plant(target, extra, far, mission);
+    let now;
+    try { now = { rel: place('rel'), notes: place('notes') }; } finally { undo(); }
+    if (!(now.rel >= 0 && now.rel < was.rel)) fail('order fixture [finished]: open notes, a link and a mission did not lift ' + target.key + ' by relevance (' + was.rel + ' to ' + now.rel + '), so the test cannot bite');
+    if (!(now.notes >= 0 && now.notes < was.notes)) fail('order fixture [finished]: open notes did not lift ' + target.key + ' by most notes (' + was.notes + ' to ' + now.notes + '), so the test cannot bite');
+    // The share plant bites: an open entry named in the same notes thins the
+    // share and the entry falls.
+    const high = all.filter((e) => !e.isStub && openNote(e))[2];
+    const other = all[all.length - 1];
+    if (high && other && other !== high) {
+      const hslug = high.type + '/' + high.slug, at = cards(list(type, 'rel')).indexOf(hslug);
+      const sh = share(high, other);
+      let then;
+      try { then = cards(list(type, 'rel')).indexOf(hslug); } finally { sh.undo(); }
+      if (!(sh.n && then > at)) fail('order fixture [finished]: naming an open ' + type + ' in ' + sh.n + ' note(s) of ' + high.key + ' did not lower it by relevance (' + at + ' to ' + then + '), so the share test cannot bite');
+    }
+    profile.reset(); forget();
+  });
+  // Every long list offers "Sort by" and says its order.
+  let lists = 0;
+  [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
+    st.setup(); forget();
+    store.types().forEach((t) => {
+      const docs = store.entities(t.code).filter((e) => !e.isStub);
+      if (docs.length <= 15) return;
+      lists++;
+      const html = list(t.code, '');
+      if (!/<select[^>]*name="sort"[^>]*data-change="ref-sort"/.test(html)) fail('order fixture [' + st.name + ']: the ' + t.code + ' list (' + docs.length + ' entries) offers no "Sort by"');
+      else if (!/<option value="" selected>/.test(html.slice(html.indexOf('name="sort"')).split('</select>')[0])) fail('order fixture [' + st.name + ']: the ' + t.code + " list's default order is not the bare address");
+      const m = /role="status" data-order="([^"]+)">([^<]*)</.exec(html);
+      if (!m) fail('order fixture [' + st.name + ']: the ' + t.code + ' list does not name its order in its count line');
+      else if (!/, (?:by |in |A to Z|most |newest |cheapest |best )/.test(m[2])) fail('order fixture [' + st.name + ']: the ' + t.code + ' list\'s count line does not say its order: "' + m[2] + '"');
+      const bad = list(t.code, 'no-such-order');
+      if (cards(bad).join(' ') !== cards(html).join(' ')) fail('order fixture [' + st.name + ']: an unknown ?sort= on the ' + t.code + ' list does not fall back to the default order');
+    });
+  });
+  // Addresses from before the select keep their meaning: each old ?sort=
+  // still gives the order it named, with everything open.
+  profile.reset(); profile.placeAt({ stage: 'finished' }); forget();
+  let old = 0;
+  [['trophy', 'name'], ['location', 'price'], ['location', 'membership'], ['location', 'slots'], ['vehicle', 'sale'], ['vehicle', 'register']].forEach((p) => {
+    const m = /role="status" data-order="([^"]+)"/.exec(list(p[0], p[1]));
+    old++;
+    if (!m || m[1] !== p[1]) fail('order fixture [finished]: the old address ?sort=' + p[1] + ' on the ' + p[0] + ' list gives the order "' + (m ? m[1] : 'none') + '"');
+  });
+  // "Your chapter first" is offered to a reader who is playing, and to no other.
+  const offers = () => /<option value="chapter"/.test(list('mission', ''));
+  if (offers()) fail('order fixture [finished]: "Your chapter first" is offered to a reader who is not playing');
+  profile.reset(); forget();
+  if (offers()) fail('order fixture [nothing set]: "Your chapter first" is offered to a reader with no place');
+  profile.placeAt({ chapter: 1 }); forget();
+  if (!offers()) fail('order fixture [chapter 1]: "Your chapter first" is not offered to a reader who is playing');
+  profile.reset(); forget();
+  notes.push('order fixture: ' + old + ' old ?sort= address(es) keep their order; "Your chapter first" only for a reader who is playing');
+  notes.push('order fixture: held notes, a held link and a held mission planted on the last open entry with a note, ' + planted + ' time(s) over 2 kinds (' + skipped +
+    ' position(s) with nothing held to plant), and a held entry of the same kind named in an entry\'s open notes ' + shared + ' time(s); no card moved in any of ' + SORTS.length + ' orders; open, the same plant lifts the entry; ' + lists + ' long list(s) offer "Sort by" and name their order');
+}
+
+/* ---------- a figure counts what the reader may open ----------
+ *
+ * A card's figure (ui.entityCard) and an entry header's status counts
+ * (ui.entityHeader) are of the notes this reader may open, never of all
+ * notes: "31 notes" over a page that opens none is a promise the page does
+ * not keep, and a status count of held notes says more than a veil does.
+ * The veil alone counts what is held. Decided here through vis.claim, at
+ * three positions (nothing set, the middle one, the last), over every
+ * ninth open entry of every kind for cards and every fortieth for headers.
+ */
+function openCountRules() {
+  const vis = VCA.vis, ui = VCA.ui;
+  const R = routes.find((r) => r.pattern === '/e/:type/:slug');
+  const openOf = (e) => (e.claims || []).map((k) => store.claim(k)).filter((c) => c && vis.claim(c).open).length;
+  let cards = 0, heads = 0, less = 0;
+  [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
+    st.setup();
+    store.types().forEach((t) => {
+      const open = store.entities(t.code).filter((e) => !e.isStub && vis.entity(e).open);
+      open.filter((e, i) => i % 9 === 0).forEach((e) => {
+        const n = openOf(e);
+        const want = !(e.claims || []).length ? '' : n ? n + (n === 1 ? ' note' : ' notes') : 'none open';
+        const m = /class="ecard-meta">([^<]*)</.exec(ui.entityCard(e));
+        cards++; if (n < (e.claims || []).length) less++;
+        if (!m || m[1].replace(/,/g, '') !== want) fail('open counts [' + st.name + ']: the card of ' + e.key + ' says "' + (m ? m[1] : '') + '" and the reader may open ' + n + ' of its notes');
+      });
+      open.filter((e, i) => i % 40 === 0 && (e.claims || []).length).forEach((e) => {
+        const o = R.handler({ type: e.type, slug: e.slug }, {}), page = String((o && o.html) || '');
+        const sums = /class="ssums"[^>]*>([\s\S]*?)<\/p>/.exec(page);
+        const total = sums ? (sums[1].match(/<b>(\d+)<\/b>/g) || []).reduce((a, b) => a + Number(b.replace(/\D/g, '')), 0) : 0;
+        heads++;
+        if (total !== openOf(e)) fail('open counts [' + st.name + ']: the header of ' + e.key + ' counts ' + total + ' notes by status and the reader may open ' + openOf(e));
+      });
+    });
+  });
+  profile.reset();
+  if (!less) fail('open counts: no sampled entry has a held note, so the test cannot bite');
+  notes.push('open counts: ' + cards + ' card figure(s) and ' + heads + ' entry header(s) count only the notes the reader may open, at 3 positions; ' + less + ' of the cards have held notes they do not count');
+}
+
+/* ---------- interface rules (docs: the interface contract) ----------
+ *
+ * Rules a reader's task depends on, each from a finding of the interface
+ * review. At three positions (nothing set, the middle one, the last):
+ *  - no two options of one "Sort by" or "Where" select share a label;
+ *  - a note page's heading is quiet, so its sentence leads;
+ *  - the front page of a reader with a place prints the place before the
+ *    search box and leaves the welcome paragraph out; with nothing set the
+ *    paragraph is there;
+ *  - an entry page of four or more sections has an "On this page" row with
+ *    one button for each;
+ *  - the Changes page prints the latest run before the table of runs, and
+ *    no more than 25 runs before a control.
+ */
+function interfaceRules() {
+  const vis = VCA.vis;
+  const R = (p) => routes.find((r) => r.pattern === p);
+  const html = (p, params, q) => { const o = R(p).handler(params || {}, q || {}); return String((o && o.html) || ''); };
+  let selects = 0, jumps = 0;
+  [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
+    st.setup();
+    const set = profile.isSet();
+    store.types().forEach((t) => {
+      const open = store.entities(t.code).filter((e) => !e.isStub && vis.entity(e).open);
+      open.filter((e, i) => i % 40 === 0 && (e.claims || []).length).forEach((e) => {
+        const page = html('/e/:type/:slug', { type: e.type, slug: e.slug });
+        const h2 = (page.match(/<h2 class="shead-title"/g) || []).length, row = (page.match(/data-act="ref-jump-n"/g) || []).length;
+        if (h2 >= 4) { jumps++; if (row !== h2) fail('interface rules [' + st.name + ']: ' + e.key + ' has ' + h2 + ' sections and an "On this page" row of ' + row); }
+        else if (row) fail('interface rules [' + st.name + ']: ' + e.key + ' has an "On this page" row for ' + h2 + ' section(s)');
+      });
+      const list = html('/browse/:type', { type: t.code });
+      (list.match(/<select[\s\S]*?<\/select>/g) || []).forEach((sel) => {
+        const labels = (sel.match(/<option[^>]*>([^<]*)</g) || []).map((o) => o.replace(/<option[^>]*>/, '').replace(/<$/, '').replace(/\s*\(\d[\d,]*\)\s*$/, ''));
+        selects++;
+        const twice = labels.filter((l, i) => labels.indexOf(l) !== i);
+        if (twice.length) fail('interface rules [' + st.name + ']: a select on the ' + t.code + ' list has two options named "' + twice[0] + '"');
+      });
+    });
+    const front = html('/');
+    const place = front.indexOf('class="fp-place'), search = front.indexOf('class="fp-search"'), lede = /<p class="lede">/.test(front.split('class="fp-search"')[0]);
+    if (place < 0 || search < 0) fail('interface rules [' + st.name + ']: the front page has no place line or no search box');
+    else if (set && (place > search || lede)) fail('interface rules [' + st.name + ']: with a place set the front page must print the place before the search box, without the welcome paragraph');
+    else if (!set && !lede) fail('interface rules [' + st.name + ']: with nothing set the front page has lost its welcome paragraph');
+    const c = store.claims().find((x) => vis.claim(x).open && x.status !== 'lead');
+    if (c && !/<h1 class="phead-title is-quiet">/.test(html('/c/:key', { key: c.key }))) fail('interface rules [' + st.name + ']: the heading of a note page is not quiet, so the kind outranks the sentence (' + c.key + ')');
+    const ch = html('/changes/:run?');
+    const runsAt = ch.indexOf('>Runs<'), latestAt = ch.indexOf('>Latest: ');
+    if (runsAt >= 0 && latestAt >= 0) {
+      if (latestAt > runsAt) fail('interface rules [' + st.name + ']: the Changes page prints the table of runs before the latest run');
+      const rows = (ch.slice(runsAt).split('</table>')[0].match(/<tr/g) || []).length - 1;
+      if (rows > 25) fail('interface rules [' + st.name + ']: the Changes page prints ' + rows + ' runs before a control');
+    }
+  });
+  profile.reset();
+  notes.push('interface rules: ' + selects + ' select(s) with no repeated label; ' + jumps + ' long entry page(s) with a full "On this page" row; front page, note page and Changes page as ruled, at 3 positions');
+}
+
+/* ---------- list views: one line each, new since the last visit, disputes by topic ----------
+ *
+ * "Show as: one line each" changes how a type list is drawn and nothing
+ * else: the same entries in the same order. "N new" on a card counts the
+ * notes first recorded after the reader's last visit that the reader may
+ * open, never a held one: with a last visit before every note, the figure
+ * must equal the open notes that carry a first-seen date (a note without
+ * one is never called new). A reader on a first visit sees no "new". The Topic chips on Disputes narrow the list to that topic.
+ */
+function listViewRules() {
+  const vis = VCA.vis, R = (p) => routes.find((r) => r.pattern === p);
+  const html = (p, params, q) => { const o = R(p).handler(params || {}, q || {}); return String((o && o.html) || ''); };
+  const cards = (h) => { const out = [], re = /class="ecard[^"]*" href="#\/e\/([^"]+)"/g; let m; while ((m = re.exec(h))) out.push(m[1]); return out.join(' '); };
+  const forget = () => { if (VCA.views && VCA.views.standingReset) VCA.views.standingReset(); };
+  let lists = 0, figures = 0;
+  [STATES[0], STATES[STATES.length - 1]].forEach((st) => {
+    st.setup(); forget();
+    ['character', 'vehicle', 'location'].forEach((type) => {
+      const a = html('/browse/:type', { type: type }), b = html('/browse/:type', { type: type }, { view: 'compact' });
+      lists++;
+      if (!/name="view"[^>]*data-change="ref-view"/.test(a)) fail('list views [' + st.name + ']: the ' + type + ' list does not offer "Show as"');
+      if (!/class="is-compact"/.test(b)) fail('list views [' + st.name + ']: ?view=compact does not draw the ' + type + ' list one line each');
+      if (cards(a) !== cards(b)) fail('list views [' + st.name + ']: the ' + type + ' list holds other entries, or another order, one line each');
+      if (/ new( since|<)/.test(a.replace(/<[^>]+>/g, '<'))) fail('list views [' + st.name + ']: a card says "new" to a reader with no last visit');
+    });
+    profile.set({ lastVisit: '1999-01-01' }); forget(); // before every note, the smoke fixtures' included
+    const h = html('/browse/:type', { type: 'character' });
+    const re = /class="ecard[^"]*" href="#\/e\/character\/([^"]+)"[\s\S]*?class="ecard-meta">([^<]*)</g; let m;
+    while ((m = re.exec(h))) {
+      const e = store.entity('character:' + m[1]); if (!e) continue;
+      const mine = (e.claims || []).map((k) => store.claim(k)).filter((c) => c && vis.claim(c).open);
+      const open = mine.length, dated = mine.filter((c) => c.firstSeen).length;
+      const fig = /^([\d,]+) notes?(?: · ([\d,]+) new since )?/.exec(m[2]);
+      figures++;
+      if (open && (!fig || Number(fig[1].replace(/,/g, '')) !== open || Number((fig[2] || '0').replace(/,/g, '')) !== dated)) fail('list views [' + st.name + ']: ' + e.key + ' has ' + open + ' open note(s), ' + dated + ' of them dated and after the last visit, and its card says "' + m[2] + '"');
+      if (!open && / new/.test(m[2])) fail('list views [' + st.name + ']: ' + e.key + ' has no open note and its card says "' + m[2] + '"');
+    }
+    profile.set({ lastVisit: null }); forget();
+  });
+  // The filter text is read from the address: ?find= fills the box and
+  // narrows the list to cards that were already in it, and to no other.
+  profile.reset(); forget();
+  let finds = 0;
+  ['character', 'vehicle', 'location', 'weapon'].forEach((type) => {
+    const full = html('/browse/:type', { type: type }, { n: 5000 });
+    const first = (/class="ecard-name">([A-Za-z]{4,})/.exec(full) || [])[1];
+    if (!first) return;
+    const some = html('/browse/:type', { type: type }, { find: first, n: 5000 });
+    const inFull = new Set(cards(full).split(' ')), got = cards(some).split(' ').filter(Boolean);
+    finds++;
+    if (!new RegExp('name="find"[^>]*value="' + first + '"').test(some) && !new RegExp('value="' + first + '"[^>]*name="find"').test(some)) fail('list views: ?find=' + first + ' does not fill the filter box on the ' + type + ' list');
+    if (!got.length || got.length >= inFull.size) fail('list views: ?find=' + first + ' leaves ' + got.length + ' of ' + inFull.size + ' card(s) on the ' + type + ' list');
+    got.forEach((k) => { if (!inFull.has(k)) fail('list views: ?find=' + first + ' on the ' + type + ' list shows ' + k + ', which the unfiltered list does not'); });
+    if ((some.match(/class="veil[ "]/g) || []).length !== (full.match(/class="veil[ "]/g) || []).length) fail('list views: ?find=' + first + ' changes how many veils the ' + type + ' list prints');
+  });
+  // A list sorted by a figure leads with the entries that have it: the ones
+  // without it wait in a fold and do not stand between the reader and the list.
+  [['location', 'price'], ['vehicle', 'sale']].forEach((p) => {
+    const h = html('/browse/:type', { type: p[0] }, { sort: p[1] });
+    const lead = h.split('<details')[0];
+    if (/Without it recorded/.test(h) && />Not recorded</.test(lead)) fail('list views: the ' + p[0] + ' list sorted by ' + p[1] + ' prints entries without the figure above the fold');
+  });
+  const all = html('/disputes/:key?');
+  const chips = []; const cre = /data-group="topic" data-value="([^"]+)"[\s\S]*?class="facet-n">([\d,]+)</g; let cm;
+  while ((cm = cre.exec(all))) chips.push([cm[1], Number(cm[2].replace(/,/g, ''))]);
+  if (store.disputes().length > 1 && !chips.length) fail('list views: the Disputes page has no Topic chips');
+  chips.slice(0, 3).forEach((c) => {
+    const one = html('/disputes/:key?', {}, { topic: c[0] });
+    const n = (one.match(/class="shead-count">([\d,]+)</g) || []).reduce((a, x) => a + Number(x.replace(/\D/g, '')), 0);
+    if (n !== c[1]) fail('list views: the Disputes chip for ' + c[0] + ' says ' + c[1] + ' and the page lists ' + n);
+  });
+  notes.push('list views: ' + lists + ' list(s) hold the same entries in the same order one line each; ' + figures + ' card(s) count as new only notes the reader may open; ' + chips.length + ' Disputes topic chip(s), three checked against their lists; ?find= narrows ' + finds + ' list(s) to cards already in them');
+}
+
+/* ---------- page tools: find boxes on Sources and the glossary, topic filters, shelf order ----------
+ *
+ * A find box narrows what the reader may already see and nothing else. On
+ * Sources it reads the publisher and the title a card prints: a word that
+ * stands only in titles the rule holds back or redacts must find nothing,
+ * or typing a guess would show that a hidden title holds it. The veils
+ * print the same counts whatever is typed.
+ */
+function pageToolRules() {
+  const vis = VCA.vis, R = (p) => routes.find((r) => r.pattern === p);
+  const html = (p, params, q) => { const o = R(p).handler(params || {}, q || {}); return String((o && o.html) || ''); };
+  const count = (h, re) => (h.match(re) || []).length;
+  const veils = (h) => (h.match(/class="veil[ "][\s\S]*?<\/(?:div|section|p)>/g) || []).map((v) => v.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).join('|');
+  let hidden = 0, positions = 0;
+  [STATES[0], STATES[Math.floor(STATES.length / 2)]].forEach((st) => {
+    st.setup(); positions++;
+    const full = html('/sources/:key?', {}, { n: 100000 });
+    if (!/name="find"[^>]*data-input="find-text"|data-input="find-text"[^>]*name="find"/.test(full)) fail('page tools [' + st.name + ']: the Sources page has no find box');
+    const printed = [], held = [];
+    store.sources().forEach((x) => {
+      const v = vis.source(x);
+      const pub = String(x.publisher || '').toLowerCase();
+      if (v.open && !v.redacted) printed.push(pub + ' ' + String(x.title || '').toLowerCase());
+      else { printed.push(pub); held.push(String(x.title || '').toLowerCase()); }
+    });
+    const all = printed.join(' \n ');
+    // Up to three words that stand only in a title the reader is not shown.
+    const only = [];
+    held.some((t) => { (t.match(/[a-z]{6,}/g) || []).some((w) => { if (all.indexOf(w) < 0 && only.indexOf(w) < 0) { only.push(w); return true; } return false; }); return only.length >= 3; });
+    only.forEach((w) => {
+      const h = html('/sources/:key?', {}, { find: w, n: 100000 });
+      hidden++;
+      if (count(h, /class="scard"/g)) fail('page tools [' + st.name + ']: the Sources find box shows ' + count(h, /class="scard"/g) + ' card(s) for a word that stands only in a title held back');
+      if (!/None you can open match/.test(h)) fail('page tools [' + st.name + ']: the Sources find box does not say that nothing the reader can open matches a word from a held title');
+      if (veils(h) !== veils(full)) fail('page tools [' + st.name + ']: typing in the Sources find box changes what the veil prints');
+    });
+    const pub = (store.sources().find((x) => vis.source(x).open && /^[A-Za-z]{4,}$/.test(String(x.publisher || ''))) || {}).publisher;
+    if (pub) {
+      const h = html('/sources/:key?', {}, { find: pub, n: 100000 });
+      const n = count(h, /class="scard"/g);
+      if (!n || n >= count(full, /class="scard"/g)) fail('page tools [' + st.name + ']: finding "' + pub + '" on Sources leaves ' + n + ' of ' + count(full, /class="scard"/g) + ' cards');
+      ['cited', 'new'].forEach((k) => { if (count(html('/sources/:key?', {}, { find: pub, sort: k, n: 100000 }), /class="scard"/g) !== n) fail('page tools [' + st.name + ']: Sort by ' + k + ' changes how many sources match "' + pub + '"'); });
+    }
+    const g = html('/glossary'), links = (h) => (h.match(/href="#\/e\/[^"]+"/g) || []);
+    const word = (/href="#\/e\/[^"]+"[^>]*>(?:<[^>]+>)*([A-Za-z]{5,})/.exec(g) || [])[1];
+    if (!/data-input="find-text"/.test(g)) fail('page tools [' + st.name + ']: the glossary has no find box');
+    if (word) {
+      const some = html('/glossary', {}, { find: word }), inFull = new Set(links(g)), got = links(some);
+      if (!got.length || got.length >= inFull.size) fail('page tools [' + st.name + ']: finding "' + word + '" in the glossary leaves ' + got.length + ' of ' + inFull.size + ' links');
+      got.forEach((k) => { if (!inFull.has(k)) fail('page tools [' + st.name + ']: finding "' + word + '" in the glossary shows ' + k + ', which the whole glossary does not'); });
+      if (veils(some) !== veils(g)) fail('page tools [' + st.name + ']: typing in the glossary find box changes what the veil prints');
+    }
+    store.domains().slice(0, 4).forEach((d) => {
+      const plain = html('/topic/:domain', { domain: d.code });
+      if (!/data-act="facet"/.test(plain)) return;
+      if (!/<details class="fold">(?:(?!<\/details>)[\s\S])*data-act="facet"/.test(plain)) fail('page tools [' + st.name + ']: the filters of the topic page ' + d.code + ' are not folded');
+      const st1 = (/data-group="status" data-value="([a-z-]+)"/.exec(plain) || [])[1];
+      if (st1 && !/<details class="fold" open>(?:(?!<\/details>)[\s\S])*data-act="facet"/.test(html('/topic/:domain', { domain: d.code }, { status: st1 }))) fail('page tools [' + st.name + ']: the topic page ' + d.code + ' closes its filters while one is on');
+    });
+  });
+  // A list of disputes prints questions; the positions print on asking
+  // (?view=full) and on each question's own page. Both views list the same
+  // questions.
+  profile.reset();
+  [['/disputes/:key?', {}], ['/pulse/:shelf?', { shelf: 'debates' }]].forEach((p) => {
+    const qs = (h) => (h.match(/class="dq"><a href="[^"]+"/g) || []).join(' ');
+    const a = html(p[0], p[1]), b = html(p[0], p[1], { view: 'full' });
+    if (!qs(a)) return;
+    if (/class="pos[ "]/.test(a.split('class="dq"').slice(1).join(''))) fail('page tools: ' + p[0] + ' prints positions in its list of questions');
+    if (!/class="pos[ "]/.test(b)) fail('page tools: ' + p[0] + '?view=full prints no position');
+    if (qs(a) !== qs(b)) fail('page tools: ' + p[0] + ' lists other questions with ?view=full');
+    if (!/data-act="know-view"/.test(a)) fail('page tools: ' + p[0] + ' has no way to show both positions');
+  });
+  notes.push('page tools: ' + hidden + ' word(s) from held source titles find nothing; find boxes on Sources and the glossary narrow to what was already shown and leave the veils as they were; topic filters folded, open when one is on; at ' + positions + ' positions');
 }
 
 /* ---------- the Price cell points only at a section that prints ----------
@@ -2967,7 +3388,7 @@ wording.forEach((examples, id) => {
     vm.runInContext(fs.readFileSync(rankFile, 'utf8'), ctx, { filename: 'js/kb-rank.js' });
     if (!store.adoptRank()) { fail('search order: the re-ranker was not adopted (' + store.rankInfo().why + ')'); return; }
   }
-  const has = (k) => !!(store.claim(k) || store.entity(k) || (store.checklist && store.checklist(k)));
+  const has = (k) => !!(store.claim(k) || store.entity(k) || (store.checklist && store.checklist(k)) || (store.guide && store.guide(k)));
   const at = { first: () => profile.placeAt({ stage: 'before' }), finished: () => profile.placeAt({ stage: 'finished' }) };
   let ran = 0;
   JSON.parse(fs.readFileSync(file, 'utf8')).cases.forEach((c) => {
@@ -3015,6 +3436,21 @@ wording.forEach((examples, id) => {
   });
   profile.reset();
   notes.push('search order: ' + ran + ' case(s) checked');
+})();
+
+/* ---------- search head once asked (UX-019) ----------
+ * With a question the head is the heading alone, under the page-asked class that makes it small, so the
+ * box and the first result are in a phone's first screen; the empty page keeps its kicker and lede. */
+(function searchHeadAsked() {
+  const sr = routes.find((r) => r.pattern === '/search');
+  if (!sr) { fail('search head: no /search route'); return; }
+  profile.reset();
+  const asked = String((sr.handler({}, { q: 'best car' }) || {}).html || '');
+  const empty = String((sr.handler({}, {}) || {}).html || '');
+  const head = (h) => (h.match(/<header class="phead">[\s\S]*?<\/header>/) || [''])[0];
+  if (asked.indexOf('page-asked') < 0) fail('search head: a page with a question lacks the page-asked class');
+  if (/class="lede"|class="plate"/.test(head(asked))) fail('search head: a page with a question still prints the kicker or lede above the box');
+  if (!/class="lede"/.test(head(empty)) || empty.indexOf('page-asked') >= 0) fail('search head: the empty search page lost its lede or took the asked class');
 })();
 
 /* ---------- Track's Any time order (round seven) ----------
@@ -3095,6 +3531,29 @@ wording.forEach((examples, id) => {
   got2.filter((k) => open.indexOf(k) < 0).forEach((k) => fail('what is left: ' + k + ' is in the not-counted group but the data does not put it there'));
   lists.forEach((c) => { if (!(c.audiences || []).length) fail('what is left: checklist ' + c.key + ' has no audience'); });
   notes.push('what is left: ' + first.join(', ') + ' | not counted: ' + (got2.join(', ') || 'none'));
+})();
+
+/* ---------- An unnumbered mission says why, as a sentence ----------
+ * "This one is a stranger mission, so it does not move it": the kind's own
+ * label with its article, for every kind an unnumbered mission has. */
+(function unnumberedMissionSentence() {
+  const entRoute = routes.find((r) => r.pattern === '/e/:type/:slug');
+  if (!entRoute) return;
+  profile.reset(); profile.set({ ceiling: 3 }); profile.placeAt({ stage: 'finished' });
+  const done = {};
+  store.entities('mission').filter((e) => store.storyOrder(e) === null || !e.chapter).forEach((e) => {
+    const kind = (e.sub && e.sub.kind) || '';
+    if (done[kind] || !vis.entity(e).open) return;
+    done[kind] = true;
+    const html = String((entRoute.handler({ type: e.type, slug: e.slug }, {}) || {}).html || '');
+    const m = html.match(/Your place in the story is kept by the numbered story missions\. ([^<]*)/);
+    if (!m) { fail('unnumbered mission: ' + e.key + ' (' + (kind || 'no kind') + ') does not say why it does not move the place'); return; }
+    const row = kind ? store.lookup('mission_kind').byCode.get(kind) : null;
+    const word = row ? String(row.label).toLowerCase() : '';
+    const want = kind ? 'This one is ' + (/^[aeiou]/.test(word) ? 'an ' : 'a ') + word + ' mission' : 'This one is not one of them';
+    if (m[1].indexOf(want) !== 0 || !/, so it does not move it\.$/.test(m[1].trim())) fail('unnumbered mission: ' + e.key + ' reads "' + m[1].trim() + '"');
+  });
+  notes.push('unnumbered mission sentence: ' + Object.keys(done).length + ' kind(s) read (' + Object.keys(done).map((k) => k || 'none').join(', ') + ')');
 })();
 
 /* ---------- "Cannot be missed" (schema 8) ----------
@@ -3182,9 +3641,7 @@ wording.forEach((examples, id) => {
   // Written apart from the view's own test, so one cannot drift with the other.
   const answerTag = /^(cheats?|exploits?|glitch(es)?|bugs?|codes?|safe-codes?|error-code)$/;
   const isAnswer = (c) => c.kind === 'exploit' || c.kind === 'bug' || c.tags.some((t) => answerTag.test(t)) ||
-    c.entities.some((k) => { const e = store.entity(k); return e && e.type === 'cheat'; }) ||
-    // Fourth test, the word, until the `code` tag is live; then this line goes.
-    /\bcodes?\b/i.test(c.text || '') || /(^|[.-])codes?($|-)/.test(c.key);
+    c.entities.some((k) => { const e = store.entity(k); return e && e.type === 'cheat'; });
   const seen = [];
   let huntedAll = 0, huntFailsAll = 0;
   for (const st of STATES) {

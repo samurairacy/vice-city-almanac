@@ -2932,6 +2932,18 @@
       if (out.length > 1 && un(out[0])) { var f = 1; while (f < out.length && un(out[f])) f++; if (f < out.length) out.unshift(out.splice(f, 1)[0]); }
       for (var k = 0; k < n; k++) hits[k] = out[k];
     })();
+    // A guide whose subject is the question comes first: its title's words, less the weak ones, are the
+    // question's own, less the weak ones ("how do i make money" is the Money guide, which sat 79th; UX-020).
+    // The sets must be equal, so "money cheat" keeps its notes. The list's own note still leads it.
+    (function () {
+      var subj = function (t) { var o = {}; words(t).forEach(function (x) { if (!WEAK[x.w]) o[x.s] = 1; }); return Object.keys(o).sort().join(' '); };
+      var qs = subj(q); if (!qs) return;
+      for (var i = 1; i < hits.length; i++) {
+        if (hits[i].kind !== 'guide') continue;
+        var g = guideByKey.get(hits[i].key);
+        if (g && subj(g.title) === qs) { hits.unshift(hits.splice(i, 1)[0]); return; }
+      }
+    })();
     // The list's own note stays first, where the re-ranker would read only its words ("vans" put a van
     // with a tiger in it above the note that counts the vans).
     if (leadNote && hits[0] !== leadNote && hits.indexOf(leadNote) > 0) { hits.splice(hits.indexOf(leadNote), 1); hits.unshift(leadNote); }

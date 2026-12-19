@@ -34,7 +34,7 @@ Read [`02-blueprint.md`](02-blueprint.md) first.
   (input) and `<form data-submit="name">` dispatch to the same `VCA.act`
   registry. Facet chips write their state to the address query
   (`VCA.setQuery`), and a view reads it from the handler's `query`.
-- Built-in acts (app.js): `peek`, `tick`, `star`, `facet`, `theme`, `back`,
+- Built-in acts (app.js): `peek`, `tick`, `star`, `facet`, `find-text`, `theme`, `back`,
   `copy`, `sheet-close`, `toast-undo`. A view may register `sheet-redraw`
   to redraw the open sheet after a tick or peek inside it.
 - Shell bindings: any element with `data-bind="you-chapter | you-ceiling |
@@ -241,11 +241,11 @@ ui.claimCard(claim, {compact, showEntities, context})   one claim, in the treatm
 ui.claimList(claims, {scope, sort, limit, empty, compact})   applies vis.split, renders cards then the veil line
 ui.claimFull(claim)               the claim page body: evidence, check history, patch effects, related
 ui.veil(held, scope)              the "N held back" line with a Peek control
-ui.disputeBlock(dispute, {full})
+ui.disputeBlock(dispute, {full, brief})   brief: the question, status and count for a list; positions not printed
 ui.entityChip(entity)             inline link with type glyph; respects vis.name
-ui.entityCard(entity)             list row / card
+ui.entityCard(entity, {scope, meta})   list row / card; meta replaces the count of notes on the right
 ui.entityHeader(entity)           page header for an entry
-ui.entityList(entities, {scope, empty})   applies vis.split
+ui.entityList(entities, {scope, empty, meta})   applies vis.split; meta(entity) gives each card's figure
 ui.factTable(entity)              ui.levels(entity)              ui.relations(entity)
 ui.sourceRow(source, {stance, access, note})                    ui.sourceCard(source)
 ui.checkItem(item, {checklist})   one tickable row: Done · Missed · Not sure
@@ -279,6 +279,7 @@ VCA.route(pattern, handler)     (defined in store.js so views can register while
                                 pattern like '/e/:type/:slug' or '/disputes/:key?'
                                 handler(params, query) → { title, html, crumb?, after?(root) }
 VCA.go(hash, {replace})         navigate
+VCA.noteQuery(patch)            change the address's query without rendering (a find box that redrew its own list)
 VCA.rerender({keepScroll})      render the current route again
 VCA.act(name, fn)               fn(el, event, data)   data = el.dataset
 VCA.sheet.open({title, html, onClose, redraw}) / VCA.sheet.close()
@@ -347,16 +348,22 @@ What the browse and entry pages promise. A change to an address or to the order 
 | `?region=region:<slug>` | any type whose entries have a region or a place (mission, region, location, weapon, vehicle, collectible) | The region and every region inside it. |
 | `?chapter=<n>` | mission | |
 | `?class=<code>` | weapon, vehicle | |
+| `?role=<code>` | character | |
 | `?context=<code>` | control | |
 | `?grade=<code>` | trophy | |
 | `?category=<code>` | gear, item | |
 | `?menu=<code>` | setting | |
 | `?missable=1` | all | Missable entries only. |
 | `?n=<count>` | all | Page size. |
+| `?find=<text>` | all | The text in the filter box. Written as the reader types, with `VCA.noteQuery` (the address changes, nothing renders). It narrows only what the reader may already see. |
+| `?view=compact` | all but the table kinds | One line an entry: name and figure. Absent: cards. |
+| `?sort=<key>` | all | The order. Absent: the type's default order. `rel` relevance, `name` A to Z, `notes` most notes, `new` newest notes, `chapter` the reader's own chapter first (offered only to a reader who is playing); and a fact where two or more listed entries carry it openly: `price`, `membership`, `slots` (location), `sale`, `register`, `seats` (vehicle), `price` (tattoo), `pelt` (animal), `tracks` (media). An unknown key is the default. |
 
 On location, the Kind chips are the `location_kind` codes. The Services chips are the search group words whose kind is not a location kind. Both set `?kind=`.
 
 - **One function:** list, heading count, chip counts and the region select's counts all come from `browseSet(type, query)`. A chip's count is what the list would hold with that chip chosen and the other filters kept.
+- **Order ("Sort by"):** one select, shown when the type has more than five entries; its choice is `?sort=` and choosing drops `?n=`. The default is Relevance, except where a type's own order is the information: mission and chapter (story order), patch (newest first), control (by situation), setting (by menu), cheat (by kind), trophy (by grade), challenge (menu order), term (A to Z). The table `OWN_ORDER` in `js/views-ref.js` is the whole of that choice. Addresses from before the select (`?sort=name` on trophies; `price`, `membership`, `slots`, `sale`, `register`) keep their meaning. The count line names the order the list is in, and a card's right-hand figure is the one the order used (open notes, or the newest open note's date).
+- **An order reads only what is open.** Relevance is, for one entry: each note the reader may open counts 1, shared between the entries of that type it names; each link whose note and far end are open counts a half, up to ten; a character adds 3 for each story mission given and 1 for any other, counting only missions the reader may see, and the two leads come first; ties A to Z. Every term is read through `VCA.vis` (`vis.claim`, `vis.edges`, `vis.entity`); none reads a grade, a chapter or a limit, and a peek changes nothing. Most notes, newest notes and the fact orders follow the same rule. So an order cannot tell a reader what lies ahead: remove everything held and no card moves. Smoke's order fixture plants held notes, a held link and a held mission on an open entry at every position and fails any order that moves.
 - **Empty:** an empty result names the filter in words and gives the type's total, with a Clear filters button:
 
   > “Gyms in Leonida Keys”: none documented yet. The Almanac has 216 locations in all.
