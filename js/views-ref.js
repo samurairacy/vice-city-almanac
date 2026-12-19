@@ -656,7 +656,11 @@
 
   var FACETS = {
     mission: [
-      { group: 'chapter', label: 'Chapter', get: function (e) { return e.chapter; }, name: function (v) { return vis().chapterShown(v) ? 'Ch ' + v : 'Later'; } },
+      // The chapters past the reader's reach are one chip, "Later": a chip
+      // for each would be several chips of one name (C1), and would sort the
+      // missions ahead into chapters, which their cards do not say.
+      { group: 'chapter', label: 'Chapter', get: function (e) { return !e.chapter || vis().chapterShown(e.chapter) ? e.chapter : 'later'; },
+        name: function (v) { return v === 'later' ? 'Later' : 'Ch ' + v; } },
       { group: 'kind', label: 'Kind', get: function (e) { return e.sub.kind; }, table: 'mission_kind' }
     ],
     character: [{ group: 'role', label: 'Role', get: function (e) { return e.sub.role; }, table: 'character_role', openOnly: true }],
@@ -1468,7 +1472,8 @@
     if (!m) return notMissableLine(e);
     var u = ui(), s = store();
     var cut = m.cutoff ? s.entity(m.cutoff) : null;
-    var when = cut ? 'Closes when ' + u.entityChip(cut) + ' starts.'
+    var when = cut ? (m.window === 'during' ? 'Can only be had during ' + u.entityChip(cut) + '; gone once it is over.'
+      : m.window === 'risk' ? 'Can be lost during ' + u.entityChip(cut) + ', by what happens inside it.' : 'Closes when ' + u.entityChip(cut) + ' starts.')
       : m.cutoffChapter ? 'Closes ' + (m.endOfChapter ? 'at the end of' : 'during') + ' chapter ' + esc(m.cutoffChapter) + '.'
       : 'When it closes is not documented yet.';
     var recNote = (s.lookup('miss_recovery').byCode.get(String(m.recovery)) || {}).note;
@@ -1931,16 +1936,38 @@
     rows.push(h.row('Unlocks', relKeys(e, 'out', 'unlocks'), 'out:unlocks'));
     rows.push(h.row('Opens up', relKeys(e, 'in', 'available-after'), 'in:available-after'));
     rows.push({ k: 'Point of no return', v: sub.isPointOfNoReturn ? '<b>Yes.</b> ' + link(href('before', e.key), 'What closes and how to get ready') : 'No' });
-    var cut = h.row('Missable before it', relKeys(e, 'in', 'cutoff-before'), 'in:cutoff-before');
-    var closing = VCA.track && VCA.track.closingAt ? VCA.track.closingAt(e.key) : [];
+    // UX-039: entries had only inside this mission (missable.window "during")
+    // are listed apart from those that close when it starts.
+    var winOf = function (k) { var x = s.entity(k); return x && x.missable && x.missable.cutoff === e.key ? x.missable.window : 'before'; };
+    var isDuring = function (k) { return winOf(k) === 'during'; };
+    var isRisk = function (k) { return winOf(k) === 'risk'; };
+    var cutKeys = relKeys(e, 'in', 'cutoff-before');
+    var cut = h.row('Missable before it', cutKeys.filter(function (k) { return !isDuring(k) && !isRisk(k); }), 'in:cutoff-before');
+    var closingAll = VCA.track && VCA.track.closingAt ? VCA.track.closingAt(e.key) : [];
+    var closing = closingAll.filter(function (it) { return it.window !== 'during' && it.window !== 'risk'; });
+    var closingRisk = closingAll.filter(function (it) { return it.window === 'risk'; });
+    var closingDuring = closingAll.filter(function (it) { return it.window === 'during'; });
     if (cut || closing.length) {
       var v = cut ? cut.v : '';
       if (closing.length) v += (v ? '<br>' : '') + link(href('before', e.key), esc(plural(closing.length, 'checklist item closes', 'checklist items close') + ' when it starts'));
       rows.push({ k: 'Missable before it', v: v });
     }
+    var only = h.row('Only during it', cutKeys.filter(isDuring), 'in:cutoff-before');
+    if (only || closingDuring.length) {
+      var ov = only ? only.v : '';
+      if (closingDuring.length) ov += (ov ? '<br>' : '') + link(href('before', e.key), esc(plural(closingDuring.length, 'checklist item', 'checklist items') + ' can only be had during it'));
+      rows.push({ k: 'Only during it', v: ov });
+    }
+    // Schema 10: entries that can be lost by what happens inside it.
+    var lost = h.row('Can be lost during it', cutKeys.filter(isRisk), 'in:cutoff-before');
+    if (lost || closingRisk.length) {
+      var lv = lost ? lost.v : '';
+      if (closingRisk.length) lv += (lv ? '<br>' : '') + link(href('before', e.key), esc(plural(closingRisk.length, 'checklist item', 'checklist items') + ' can be lost during it'));
+      rows.push({ k: 'Can be lost during it', v: lv });
+    }
     // Missed inside it: entries with a missable record that a visible note
-    // names together with this mission. The data has no "during" field yet,
-    // so this reads the notes; what closes before it is listed above.
+    // names together with this mission. Entries marked "during" are listed
+    // above; this reads the notes for the rest.
     var before = relKeys(e, 'in', 'cutoff-before');
     var during = namedWith([e.key], ['weapon', 'item', 'gear', 'collectible', 'vehicle', 'trophy', 'mission', 'activity', 'character'])
       .filter(function (x) { return x.missable && before.indexOf(x.key) < 0; }).map(function (x) { return x.key; });
@@ -3109,10 +3136,17 @@
 
     var all = s.claims({ domain: d.code });
     var chapter = int(query.chapter, 0);
+    // The chapters past the reader's reach are one choice, "Later" (C1), in
+    // the chips and in the address: a number past the reach is read as it.
+    var laterNs = [1, 2, 3, 4, 5].filter(function (n) { return !vis().chapterShown(n); });
+    var inChapter = function (c, n) { return (c.chapterFrom || 1) <= n && (c.chapterTo || c.chapterFrom || 5) >= n; };
+    var isLater = function (c) { return laterNs.some(function (n) { return inChapter(c, n); }); };
+    var later = laterNs.length > 0 && (query.chapter === 'later' || laterNs.indexOf(chapter) >= 0);
     var filtered = s.claims({
       domain: d.code, kind: query.kind || null, status: query.status || null,
-      audience: query.audience || null, chapter: chapter || null
+      audience: query.audience || null, chapter: later ? null : chapter || null
     });
+    if (later) filtered = filtered.filter(isLater);
     if (query.sort === 'recent') {
       filtered = filtered.slice().sort(function (a, b) { return cmp(b.lastChecked || '', a.lastChecked || '') || (b.impact - a.impact); });
     }
@@ -3121,17 +3155,17 @@
     var byKind = countBy(all, function (c) { return c.kind; });
     var byAud = {};
     all.forEach(function (c) { c.audiences.forEach(function (a) { byAud[a] = (byAud[a] || 0) + 1; }); });
-    var chOpts = [1, 2, 3, 4, 5].map(function (n) {
-      var k = all.filter(function (c) { return (c.chapterFrom || 1) <= n && (c.chapterTo || c.chapterFrom || 5) >= n; }).length;
-      return { value: String(n), label: 'Ch ' + n, count: k };
+    var chOpts = [1, 2, 3, 4, 5].filter(function (n) { return laterNs.indexOf(n) < 0; }).map(function (n) {
+      return { value: String(n), label: 'Ch ' + n, count: all.filter(function (c) { return inChapter(c, n); }).length };
     });
+    if (laterNs.length) chOpts.push({ value: 'later', label: 'Later', count: all.filter(isLater).length });
     var groups = [
       { group: 'status', label: 'Status', options: s.lookup('claim_status').filter(function (r) { return byStatus[r.code]; }).map(function (r) { return { value: r.code, label: r.label, count: byStatus[r.code], status: r.code }; }) },
       { group: 'kind', label: 'Kind', options: s.lookup('claim_kind').filter(function (r) { return byKind[r.code]; }).map(function (r) { return { value: r.code, label: r.label, count: byKind[r.code] }; }) },
       { group: 'chapter', label: 'Chapter', options: chOpts },
       { group: 'audience', label: 'For', options: s.lookup('audience').filter(function (r) { return byAud[r.code]; }).map(function (r) { return { value: r.code, label: r.label, count: byAud[r.code] }; }) }
     ].filter(function (g) { return g.options.length > 1; });
-    var active = { status: query.status, kind: query.kind, chapter: query.chapter, audience: query.audience };
+    var active = { status: query.status, kind: query.kind, chapter: later ? 'later' : chapter ? String(chapter) : null, audience: query.audience };
 
     var sortTabs = u.tabs([
       { key: 'strength', label: 'Strongest first', href: href('topic', d.code, withQ(query, { sort: null, n: null })) },

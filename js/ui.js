@@ -1400,7 +1400,7 @@
     if (e.sub && e.sub.isPointOfNoReturn) flags += '<span class="flag flag--you">' + icon('noreturn') + 'Point of no return</span>';
     if (e.missable) {
       var cut = e.missable.cutoff ? entityOf(e.missable.cutoff) : null;
-      flags += '<span class="flag">' + icon('warn') + 'Missable' + (cut ? ' before ' + esc(visName(cut)) : e.missable.cutoffChapter ? ' by the end of chapter ' + esc(e.missable.cutoffChapter) : '') +
+      flags += '<span class="flag">' + icon('warn') + 'Missable' + (cut ? (e.missable.window === 'during' ? ' only during ' : e.missable.window === 'risk' ? ': can be lost during ' : ' before ') + esc(visName(cut)) : e.missable.cutoffChapter ? ' by the end of chapter ' + esc(e.missable.cutoffChapter) : '') +
         ' · ' + esc(label('miss_recovery', e.missable.recovery)) + '</span>';
     }
     if (e.isStub) flags += '<span class="flag">' + icon('gap') + 'Named in notes, not yet described</span>';
@@ -1865,7 +1865,9 @@
     if (calm && state === 'open') {
       tags += '<span class="due is-calm">' + icon('info') + (closed ? 'Probably done in the story already. Did you get it?' : 'Probably not missable') + '</span>';
     } else if (cut && state === 'open' && !closed) {
-      tags += '<span class="due' + (isNext ? ' is-next' : '') + '">' + icon('noreturn') + 'Gone once you start ' + esc(cutoffPhrase(cut, opts.scope)) + '</span>';
+      // UX-039: a row had only inside its cutoff mission says so; the rest
+      // close when the mission starts.
+      tags += '<span class="due' + (isNext ? ' is-next' : '') + '">' + icon('noreturn') + (item.window === 'during' ? 'Only during ' : item.window === 'risk' ? 'Can be lost during ' : 'Gone once you start ') + esc(cutoffPhrase(cut, opts.scope)) + '</span>';
     }
     if (closed && state === 'open' && !calm) tags += '<span class="due is-closed">' + icon('warn') + 'Closed' + (cut ? ' at ' + esc(cutoffPhrase(cut, opts.scope)) : '') + '. What happened?</span>';
     if (state === 'missed') {
@@ -1965,6 +1967,12 @@
     // opts.items: the tracked rows that close here, already de-duplicated by the view.
     var closing = opts.items || call(T(), 'closingAt', m.key) || [];
     var open = closing.filter(function (it) { return (call(T(), 'state', it.key) || 'open') === 'open'; });
+    // UX-039: rows had only inside the mission do not close when it starts.
+    // "risk" rows (schema 10) are not closed by starting it either: they can be lost inside it.
+    var openDuring = open.filter(function (it) { return it.window === 'during'; });
+    var openRisk = open.filter(function (it) { return it.window === 'risk'; });
+    var openBefore = open.filter(function (it) { return it.window !== 'during' && it.window !== 'risk'; });
+    var duringOnly = !isPonr && closing.length > 0 && closing.every(function (it) { return it.window === 'during' || it.window === 'risk'; });
     var doFirst = [];
     if (!opts.compact) {
       var cands = (m.claims || []).map(claimOf).filter(function (c) {
@@ -1978,7 +1986,9 @@
       });
     }
     var steps = '<li><span><b>Make a manual save in a new slot</b> before you start it.</span></li>';
-    if (open.length) steps += '<li><span><b>' + esc(plural(open.length, 'tracked item')) + ' still open</b> that ' + (open.length === 1 ? 'closes' : 'close') + ' here.</span></li>';
+    if (openBefore.length) steps += '<li><span><b>' + esc(plural(openBefore.length, 'tracked item')) + ' still open</b> that ' + (openBefore.length === 1 ? 'closes' : 'close') + ' when it starts.</span></li>';
+    if (openDuring.length) steps += '<li><span><b>' + esc(plural(openDuring.length, 'tracked item')) + ' still open</b> that ' + 'can only be had during it.</span></li>';
+    if (openRisk.length) steps += '<li><span><b>' + esc(plural(openRisk.length, 'tracked item')) + ' still open</b> that can be lost during it.</span></li>';
     steps += doFirst.join('');
     var named = visEntity(m).open;
     var acts = '<div class="cluster ponr-acts">' +
@@ -1987,13 +1997,23 @@
       // A held-back mission's key stays out of the page: "closing" means "the next closing point".
       btn('I’m past it', { act: 'advance', data: named ? { mission: m.key } : { closing: 1 }, kind: 'you', icon: 'chev' }) + '</div>';
     var band = isPonr ? 'Point of no return' : 'Things close here';
-    var title = named ? 'Before you start “' + name + '”' : 'Before you start ' + name;
+    var title = duringOnly ? (named ? 'During “' + name + '”' : 'During ' + name) : named ? 'Before you start “' + name + '”' : 'Before you start ' + name;
+    var compactLede = function () {
+      var parts = [];
+      if (openBefore.length) parts.push(plural(openBefore.length, 'tracked item') + ' still open ' + (openBefore.length === 1 ? 'closes' : 'close') + ' when it starts.');
+      if (openDuring.length) parts.push((openBefore.length ? (openDuring.length === 1 ? '1 more' : openDuring.length + ' more') : plural(openDuring.length, 'tracked item') + ' still open') + ' can only be had during it.');
+      if (openRisk.length) parts.push((parts.length ? (openRisk.length === 1 ? '1 more' : openRisk.length + ' more') : plural(openRisk.length, 'tracked item') + ' still open') + ' can be lost during it.');
+      if (parts.length) return esc(parts.join(' '));
+      return duringOnly ? 'Things close for good inside it.' : 'Things close for good when it starts.';
+    };
+    var fullLede = duringOnly ? 'What is listed here is had, or can be lost, inside this mission. There is no mission replay, so what you leave behind stays missed.'
+      : 'Starting this mission closes things for good. There is no mission replay, so what you leave behind stays missed.';
     return '<section class="ponr' + (opts.compact ? ' ponr--compact' : '') + '" aria-label="' + esc(band + ': ' + name) + '">' +
       '<p class="ponr-band">' + icon('noreturn') + '<span>' + esc(band) + '</span><span class="ponr-chev" aria-hidden="true">›››</span></p>' +
       '<h2 class="ponr-title">' + esc(title) + '</h2>' +
       (opts.when ? '<p class="ponr-lede">' + esc(opts.when) + '</p>' : '') +
-      (opts.compact ? '<p class="ponr-lede">' + (open.length ? esc(plural(open.length, 'tracked item') + ' still open ' + (open.length === 1 ? 'closes' : 'close') + ' when it starts.') : 'Things close for good when it starts.') + '</p>'
-                    : '<p class="ponr-lede">Starting this mission closes things for good. There is no mission replay, so what you leave behind stays missed.</p><ol class="todo">' + steps + '</ol>') +
+      (opts.compact ? '<p class="ponr-lede">' + compactLede() + '</p>'
+                    : '<p class="ponr-lede">' + esc(fullLede) + '</p><ol class="todo">' + steps + '</ol>') +
       acts + '</section>';
   }
 

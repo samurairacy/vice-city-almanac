@@ -343,8 +343,11 @@ out when it has nothing to say: what closes next (the play pages' `nextClosing`,
 `closingTitle`), what the story mission just finished opened (its "unlocks" links through `vis.edges`, the far
 ends through `vis.split`, as chips), and how many known problems are recorded for the last and the next story
 mission (`VCA.views.problemsFor` through `vis.split`). It reads the reader's own place and nothing else, compares
-no grade, and writes no name itself. It says where things close, never what to do first: a thing may be had
-inside the mission that closes it.
+no grade, and writes no name itself. It says where things close, never what to do first. The closing line counts
+the open rows by their window: the ones that close when the mission starts are "not ticked"; a row had only
+inside the mission ("during") or one that can be lost inside it ("risk") is said in those words and never
+counted among the others, and with only such rows the line reads "Coming up", not "Closes next". A window the
+brief has no words for is counted as closing at the start; its words are one line in `BRIEF_WINDOWS`.
 
 Shared from the views, for the front page (D-091):
 
@@ -354,7 +357,8 @@ VCA.views.frontChoice(date)     → {day, feature, featureCount, behindCount, dy
 VCA.views.featureCandidates()   the features this reader may get, in rotation order
 VCA.views.frontDaily(choice)    the featured entry and "Did you know" as printed for one day (smoke hunts every day)
 VCA.views.frontBrief()          the brief of the next hour, for a reader who is playing ('' for any other)
-VCA.views.briefLines()          → [{key: 'closes'|'opened'|'stuck', icon, count, html}]: the brief's lines
+VCA.views.briefLines()          → [{key: 'closes'|'coming'|'opened'|'stuck', icon, count, html}]: the brief's lines;
+                                the closing line also has windows: {during: n, risk: n}, and its count leaves those rows out
 VCA.views.kindGroups()          (views-ref) Browse's groups of kinds: [[group, [type]]]
 VCA.views.typeCard(t, {face})   (views-ref) Browse's card for a kind, with an optional picture
 VCA.views.typeTile(t, {picture}) (views-ref) the front page's tile for a kind: picture or icon, name, count

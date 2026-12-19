@@ -150,6 +150,16 @@
 
   // A veiled mission's stand-in makes a poor title ("Before A later mission"):
   // name it by position instead ("Before the last story mission of Chapter 3").
+  // The Before page's sentence for rows inside the mission: "during" rows are
+  // had only inside it, "risk" rows can be lost inside it (UX-039, schema 10).
+  // first: the sentence opens the lede; otherwise it follows "closes N" and
+  // counts "more".
+  function insideWords(had, lost, first) {
+    var parts = [];
+    if (had) parts.push((first ? plural(had, 'tracked thing') : plural(had, 'more', 'more')) + ' can only be had during ' + (first ? 'this mission' : 'it') + '.');
+    if (lost) parts.push((first && !parts.length ? plural(lost, 'tracked thing') : plural(lost, 'more', 'more')) + ' can be lost during ' + (first && !parts.length ? 'this mission' : 'it') + '.');
+    return parts.join(' ');
+  }
   function beforeTitle(m) {
     return vis().title(views().closingTitle ? views().closingTitle(pointFor(m)) : (vis().entity(m).open ? 'Before ' + vis().name(m) : 'Before your next closing point'));
   }
@@ -179,14 +189,26 @@
     var where;
     if (past) where = 'You are past this one.';
     else where = (isNext ? 'This is the next place where things close for you. ' : '') + (views().whenPhrase ? views().whenPhrase(point) : '');
-    var nItems = point.items.length;
+    // UX-039: rows had only inside this mission are not closed by starting
+    // it: they are listed under "During this mission", and the lede counts
+    // only what starting it closes.
+    // "risk" rows (schema 10) are listed with them: not closed by starting it,
+    // but can be lost by what happens inside it.
+    var during = point.items.filter(function (it) { return it.window === 'during' || it.window === 'risk'; });
+    var hadIn = during.filter(function (it) { return it.window === 'during'; }).length;
+    var lostIn = during.length - hadIn;
+    var beforeItems = point.items.filter(function (it) { return it.window !== 'during' && it.window !== 'risk'; });
+    var nItems = beforeItems.length;
+    var duringOnly = !point.ponr && !nItems && during.length > 0;
     // Scopes travel in data-scope; a held mission's key would spell its name
     // there, so they use the story number (spoiler-rule report, 1).
     var sid = order !== null ? 'm' + order : 'm';
     out += u.pageHead(beforeTitle(m), {
       kicker: point.ponr ? 'Point of no return' : 'Things close here',
-      lede: point.ponr ? 'Starting this mission closes things for good. There is no mission replay.'
-        : 'Starting this mission closes ' + plural(nItems, 'tracked thing') + ' for good. There is no mission replay.',
+      lede: (point.ponr ? 'Starting this mission closes things for good.'
+        : duringOnly ? insideWords(hadIn, lostIn, true)
+        : 'Starting this mission closes ' + plural(nItems, 'tracked thing') + ' for good.' + (during.length ? ' ' + insideWords(hadIn, lostIn, false) : '')) +
+        ' There is no mission replay.',
       crumbs: [{ label: 'Where things close', href: href('before') }, { label: name }]
     });
     // The "when" phrase names the chapter already; add it only when it does not.
@@ -195,11 +217,16 @@
 
     // Do first.
     var related = aboutMission(m, '*').concat(aboutMission(m, 'point-of-no-return'));
-    var seen = {}, act = [];
+    var seen = {}, act = [], duringNotes = [];
+    // A note about a row had only inside this mission is not a step to take
+    // before it: it goes with that row under "During this mission".
+    var duringClaims = {}, duringEnts = {};
+    during.forEach(function (it) { if (it.claim) duringClaims[it.claim] = true; if (it.entity) duringEnts[it.entity] = true; });
     related.forEach(function (c) {
       if (seen[c.key] || !ACTION_KINDS[c.kind]) return;
       seen[c.key] = true;
-      act.push(c);
+      if (duringClaims[c.key] || c.entities.some(function (k) { return duringEnts[k]; })) duringNotes.push(c);
+      else act.push(c);
     });
     // Only confirmed or reported notes are instructions. Weaker ones are listed
     // separately, never dropped.
@@ -210,13 +237,23 @@
       u.claimList(firm, { scope: 'before-do:' + sid, sort: 'impact', empty: 'No further confirmed steps are recorded for this one.' }) +
       (soft.length ? u.sectionHead('Some players also report', { level: 3 }) + u.claimList(soft, { scope: 'before-soft:' + sid, sort: 'status', compact: true }) : ''), 'Do first');
 
+    // During this mission (UX-039): what is had only inside it, with its notes.
+    if (during.length) {
+      out += section(u.sectionHead('During this mission', { count: during.filter(function (it) { return track().state(it.key) === 'open'; }).length || null }) +
+        '<p class="muted">' + esc(lostIn && !hadIn ? 'Starting the mission does not close these: they can be lost by what happens inside it.'
+          : lostIn ? 'Starting the mission does not close these: they are had inside it, or can be lost by what happens inside it.'
+          : 'Starting the mission does not close these: they are had inside it, and gone once it is over.') + '</p>' +
+        u.checkList(during, { scope: 'before-during:' + sid, next: m.key }) +
+        (duringNotes.length ? u.claimList(duringNotes, { scope: 'before-during-notes:' + sid, sort: 'impact', compact: true }) : ''), 'During this mission');
+    }
+
     // Still open: one row per thing, however many lists it is on.
-    var items = point.items;
+    var items = beforeItems;
     var still = '';
     if (items.length) {
       still += u.checkList(items, { scope: 'before-open:' + sid, next: m.key });
     } else {
-      still += u.empty('gap', 'No tracked missables are recorded as closing here yet.');
+      still += u.empty('gap', during.length ? 'Nothing tracked closes when this mission starts; what closes here is ' + (lostIn && !hadIn ? 'lost' : hadIn && !lostIn ? 'had' : 'had or lost') + ' during it (above).' : 'No tracked missables are recorded as closing here yet.');
     }
     // Notes already under "Do first" are not repeated here (round three, 6).
     var missNotes = store().claims().filter(function (c) {
@@ -287,7 +324,7 @@
       return {
         mission: (open ? u.entityChip(m) : esc(cap(u.cutoffPhrase(m)))) +
           (open && p.order > at ? ' <a href="' + esc(href('before', m.key)) + '">' + esc('Prepare') + '</a>' : ''),
-        what: esc(p.ponr ? 'Point of no return' : 'Things close') + '<br><span class="muted">' +
+        what: esc(p.ponr ? 'Point of no return' : views().duringOnly && views().duringOnly(p) ? (p.items.every(function (it) { return it.window === 'risk'; }) ? 'Can be lost during it' : p.items.some(function (it) { return it.window === 'risk'; }) ? 'Had or lost during it' : 'Had only during it') : 'Things close') + '<br><span class="muted">' +
           esc(p.items.length ? plural(p.items.length, 'tracked thing') + (set && p.order > at ? ', ' + openN + ' open' + (calmN ? ', ' + calmN + ' probably not missable' : '') : '') : 'nothing tracked yet') + '</span>',
         chapter: m.chapter ? 'Chapter ' + m.chapter : '',
         state: state
@@ -350,7 +387,9 @@
   var bulkSets = {}, bulkSeq = 0;
   function bulkId(keys) { var id = 'g' + (++bulkSeq); bulkSets[id] = keys.slice(); return id; }
 
-  var BULK_WORDS = { done: 'I got all of these', missed: 'I missed all of these', unsure: 'Not sure about any' };
+  // UX-041: short words, one row of three at 320 px; the group's label says
+  // what "all" means.
+  var BULK_WORDS = { done: 'Got all', missed: 'Missed all', unsure: 'Not sure' };
   function bulkButtons(items, label) {
     var u = ui();
     if (items.length < 2) return '';
@@ -750,43 +789,21 @@
     return { title: 'Track', html: page(out) };
   }
 
-  // UX-017: a find box on a checklist over FIND_AT rows. It narrows the
-  // rows already printed, by their printed words (redacted like the rest of
-  // the page, so it cannot match what is held back), and opens a folded
-  // group holding a match. The words are kept per list, so a tick (which
-  // redraws the page) keeps the list narrowed.
-  var FIND_AT = 30, trackFinds = Object.create(null);
+  // UX-017 / UX-042: a find box on a checklist over FIND_AT rows. The words
+  // live in the address (?find=), so reload, Back and a shared link keep
+  // them; typing goes through the app's find-text act, as on the reference
+  // lists. Rows are matched on their printed words (redacted like the rest of
+  // the page, so a find cannot match what is held back); the headings count
+  // what the find leaves ("To do 4 of 135"), and no group is folded while a
+  // find is on.
+  var FIND_AT = 30;
   function foldText(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
-  function applyTrackFind(root, q) {
-    var box = root && root.querySelector ? root.querySelector('#track-list') : null;
-    if (!box) return;
-    var want = foldText(q), n = 0;
-    Array.prototype.forEach.call(box.querySelectorAll('li.check'), function (li) {
-      var hit = !want || foldText(li.textContent).indexOf(want) >= 0;
-      li.hidden = !hit;
-      if (hit) n++;
-    });
-    if (want) Array.prototype.forEach.call(box.querySelectorAll('details'), function (d) { if (d.querySelector('li.check:not([hidden])')) d.open = true; });
-    // A group, or a section (Missed, Done), with no row left hides whole.
-    Array.prototype.forEach.call(box.querySelectorAll('.track-group, section'), function (g) {
-      if (!g.querySelector('li.check')) return;
-      g.hidden = !!want && !g.querySelector('li.check:not([hidden])');
-    });
-    var say = root.querySelector('#track-find-n');
-    if (say) say.textContent = want ? (n ? n + (n === 1 ? ' row matches.' : ' rows match.') : 'No row on this list matches.') : '';
+  function printedText(html) {
+    return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   }
-  var trackFindTimer = null;
-  act('track-find', function (el) {
-    window.clearTimeout(trackFindTimer);
-    trackFindTimer = window.setTimeout(function () {
-      var list = el.getAttribute('data-list') || '';
-      var v = String(el.value || '');
-      if (v.trim()) trackFinds[list] = v; else delete trackFinds[list];
-      applyTrackFind(document, v);
-    }, 120);
-  });
+  function ofCount(n, all, want) { return want ? n + ' of ' + all : n; }
 
-  function trackList(params) {
+  function trackList(params, query) {
     var u = ui(), pr = profile();
     var cl = store().checklist(params.list);
     if (!cl) {
@@ -820,6 +837,12 @@
       (st === 'done' ? done : st === 'missed' ? missed : todo).push(it);
     });
     var opts = { checklist: cl, scope: scope, next: next ? next.key : null, foldDone: false };
+    var hasFind = split.shown.length > FIND_AT;
+    var find = hasFind ? String((query && query.find) || '').trim().slice(0, 80) : '';
+    var want = foldText(find);
+    var matches = function (it) { return !want || foldText(printedText(u.checkItem(it, opts))).indexOf(want) >= 0; };
+    var todoAll = todo.length, missedAll = missed.length, doneAll = done.length;
+    if (want) { missed = missed.filter(matches); done = done.filter(matches); }
     // Items may sit under a heading of their own ("Often called missable, but not").
     var groups = [], byGroup = {};
     todo.forEach(function (it) {
@@ -832,10 +855,12 @@
     // (a row already past its point sorts first: it is asking what happened).
     // Rows that never close, or are probably not missable, follow in the
     // list's own order. The groups keep their order.
+    // A row had only during its mission (UX-039) sorts at that mission, after
+    // the rows that close when it starts.
     var closingAt = function (it) {
       var m = it.cutoff && it.isMissable !== false ? store().entity(it.cutoff) : null;
       var o = m ? store().storyOrder(m) : null;
-      return o === null || o === undefined ? Infinity : o;
+      return o === null || o === undefined ? Infinity : o + (it.window === 'during' || it.window === 'risk' ? 0.5 : 0);
     };
     var closers = 0;
     groups.forEach(function (g) {
@@ -875,31 +900,42 @@
       gs.forEach(function (g, i) { headOf[g] = shown + ' (' + (i + 1) + ' of ' + gs.length + ')'; veiledLast.push(g); });
     });
     if (veiledLast.length) groups = groups.filter(function (g) { return veiledLast.indexOf(g) < 0; }).concat(veiledLast);
+    // A find keeps, in each group, the rows it matches; a group it empties goes.
+    var groupAll = {};
+    groups.forEach(function (g) { groupAll[g] = byGroup[g].length; });
+    if (want) {
+      groups.forEach(function (g) { byGroup[g] = byGroup[g].filter(matches); });
+      groups = groups.filter(function (g) { return byGroup[g].length; });
+      todo = todo.filter(matches);
+    }
     var LONG = 40;
-    var foldGroups = groups.length > 2 && todo.length > LONG;
+    var foldGroups = !want && groups.length > 2 && todo.length > LONG;
     var urgent = groups.filter(function (g) { return byGroup[g].some(function (it) { return it.cutoff && it.isMissable; }); });
     if (!urgent.length) urgent = groups.slice(0, 1);
     var todoHtml = groups.map(function (g) {
       if (foldGroups && g && urgent.indexOf(g) < 0) return '<div class="track-group">' + u.fold(headOf[g], u.checkList(byGroup[g], opts), { count: byGroup[g].length }) + '</div>';
-      return '<div class="track-group">' + (g ? u.sectionHead(headOf[g], { level: 3, count: byGroup[g].length }) : '') + u.checkList(byGroup[g], opts) + '</div>';
+      return '<div class="track-group">' + (g ? u.sectionHead(headOf[g], { level: 3, count: ofCount(byGroup[g].length, groupAll[g], want) }) : '') + u.checkList(byGroup[g], opts) + '</div>';
     }).join('');
     var orderLine = closers > 1 ? '<p class="muted">' + esc('In the order they close, soonest first. Rows that do not close come after.') + '</p>' : '';
-    out += section(u.sectionHead('To do', { count: todo.length || null }) + orderLine +
-      (todo.length ? todoHtml : u.empty('none', items.length ? 'Nothing left to do on this list.' : 'This list has no items yet.')), 'To do');
-    if (missed.length) out += section(u.sectionHead('Missed', { count: missed.length }) + u.checkList(missed, opts), 'Missed');
-    if (done.length) out += section(u.checkList(done, Object.assign({}, opts, { foldDone: true })), 'Done');
-    out += u.veil(split.held, scope);
-    if (split.shown.length > FIND_AT && typeof u.field === 'function') {
-      var findVal = trackFinds[cl.key] || '';
-      var findBox = '<div role="search" class="track-find">' + u.field({
-        type: 'search', name: 'find', label: 'Find on this list', value: findVal,
-        placeholder: 'Type part of a name', input: 'track-find'
-      }).replace('data-input="track-find"', 'data-input="track-find" data-list="' + esc(cl.key) + '"') +
-        '<p class="muted" id="track-find-n" aria-live="polite"></p></div>';
-      var at = out.indexOf('<section');
-      out = (at >= 0 ? out.slice(0, at) + findBox + '<div id="track-list">' + out.slice(at) : out + findBox + '<div id="track-list">') + '</div>';
-      return { title: title, html: page(out), after: function (root) { if (findVal) applyTrackFind(root, findVal); } };
+    var listOut = '';
+    if (want && !todo.length && !missed.length && !done.length) {
+      listOut += u.empty('none', 'No row on this list matches “' + find + '”.', { action: { label: 'Show every row', href: href('checklist', cl.key), kind: 'quiet' } });
+    } else {
+      listOut += section(u.sectionHead('To do', { count: want ? ofCount(todo.length, todoAll, want) : todo.length || null }) + orderLine +
+        (todo.length ? todoHtml : u.empty('none', want ? 'No row to do matches “' + find + '”.' : items.length ? 'Nothing left to do on this list.' : 'This list has no items yet.')), 'To do');
+      if (missed.length) listOut += section(u.sectionHead('Missed', { count: ofCount(missed.length, missedAll, want) }) + u.checkList(missed, opts), 'Missed');
+      if (done.length) listOut += section((want ? u.sectionHead('Done', { level: 3, count: ofCount(done.length, doneAll, want) }) : '') + u.checkList(done, Object.assign({}, opts, { foldDone: !want })), 'Done');
     }
+    if (hasFind && typeof u.field === 'function') {
+      var n = todo.length + missed.length + done.length;
+      out += '<div role="search" class="track-find">' + u.field({
+        type: 'search', name: 'find', label: 'Find on this list', value: find,
+        placeholder: 'Type part of a name', input: 'find-text'
+      }) + '<p class="muted" id="track-find-n" aria-live="polite">' +
+        esc(want ? (n ? n + ' of ' + (todoAll + missedAll + doneAll) + (n === 1 ? ' row matches.' : ' rows match.') : '') : '') + '</p></div>';
+    }
+    out += '<div id="track-list">' + listOut + '</div>';
+    out += u.veil(split.held, scope);
     return { title: title, html: page(out) };
   }
 

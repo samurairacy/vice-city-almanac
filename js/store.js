@@ -267,6 +267,11 @@
       cutoff: cut ? cut.mission : null,
       cutoffChapter: cut ? cut.chapter : null,
       endOfChapter: cut ? cut.endOfChapter : false,
+      // 'during' (schema 9): had only inside the cutoff mission, gone once it
+      // is over; 'before': done before the mission starts. An older export has
+      // no column: everything reads 'before', as it did.
+      // 'risk' (schema 10): not had inside it, but can be lost inside it.
+      window: (r.cutoff_window === 'during' || r.cutoff_window === 'risk') && cut && cut.mission ? r.cutoff_window : 'before',
       claim: claimKeyOf(r.claim_id), note: r.note || null
     };
   });
@@ -538,6 +543,8 @@
       label: r.label || (e ? e.name : null) || (c ? c.text : r.key),
       entity: e ? e.key : null, claim: c ? c.key : null,
       cutoff: cutoff, isMissable: missable,
+      // A row is 'during' (or 'risk') when its entity is and both name the same cutoff.
+      window: e && e.missable && e.missable.window !== 'before' && e.missable.cutoff === cutoff ? e.missable.window : 'before',
       chapter: r.chapter_number || (e ? e.chapter : null) || (c ? c.chapterFrom : null) || null,
       spoiler: Math.max(r.spoiler || 0, e ? e.spoiler : 0, c ? c.spoiler : 0),
       labelIsOwn: !!r.label,

@@ -151,10 +151,19 @@
   // A title that reads whether or not the mission may be named.
   function closingTitle(point) {
     var m = point.mission;
-    if (vis().entity(m).open) return 'Before ' + vis().name(m);
+    // UX-039: a point where everything is had inside the mission is "During".
+    var word = duringOnly(point) ? 'During ' : 'Before ';
+    if (vis().entity(m).open) return word + vis().name(m);
     var ch = m.chapter ? store().missions(m.chapter) : [];
     var last = ch.length && ch[ch.length - 1].key === m.key;
-    return last ? 'Before the last story mission of Chapter ' + m.chapter : 'Before story mission ' + point.order;
+    // A mission outside the story order (a side mission) has no number to give.
+    if (point.order === null || point.order === undefined) return word + (m.chapter ? 'a mission in Chapter ' + m.chapter : 'a later mission');
+    return last ? word + 'the last story mission of Chapter ' + m.chapter : word + 'story mission ' + point.order;
+  }
+  // Not a point of no return, and every tracked row that closes there is had,
+  // or can be lost, only inside the mission (missable.window "during" or "risk").
+  function duringOnly(point) {
+    return !point.ponr && point.items.length > 0 && point.items.every(function (it) { return it.window === 'during' || it.window === 'risk'; });
   }
 
   /* ---------- the fast way to say where you are ---------- */
@@ -217,7 +226,7 @@
     return {
       key: e.key, checklist: 'missable', label: null, labelIsOwn: false,
       entity: e.key, claim: e.missable.claim || null, cutoff: e.missable.cutoff || null,
-      isMissable: true, chapter: e.chapter || e.missable.cutoffChapter || null,
+      window: e.missable.window || 'before', isMissable: true, chapter: e.chapter || e.missable.cutoffChapter || null,
       spoiler: e.spoiler || 0, platform: null, note: e.missable.note || null
     };
   }
@@ -311,6 +320,7 @@
   VCA.views.openAt = openAt;
   VCA.views.whenPhrase = whenPhrase;
   VCA.views.closingTitle = closingTitle;
+  VCA.views.duringOnly = duringOnly;
   VCA.views.missionPicker = missionPicker;
   VCA.views.noteMove = noteMove;
   VCA.views.finishStory = finishStory;
@@ -1467,21 +1477,42 @@
   // through the functions the play pages print from (nextClosing, openAt,
   // closingTitle, problemsFor) and VCA.vis: it compares no grade and writes
   // no name itself. briefLines gives the lines, so the smoke can count them.
+  // The brief's words for each window a tracked row can have at its closing
+  // mission, other than closing when the mission starts. A window with no
+  // line here is counted with the rows that close at the start, the cautious
+  // reading; a new window gets its words by one line in this table.
+  var BRIEF_WINDOWS = {
+    during: 'can only be had during it',
+    risk: 'can be lost during it'
+  };
   function briefLines() {
     var u = ui(), pr = profile(), p = pr.get(), s = store(), v = vis(), lines = [];
     if (!pr.isSet() || p.stage !== 'playing') return lines;
     var scope = { scope: 'front-brief' };
     var point = nextClosing();
     if (point) {
-      var k = missionsUntil(point), n = openAt(point).length;
-      // closingTitle is safe when the mission is held. Its "Before" is the
-      // Before page's title and is dropped here: a thing may be had inside
-      // the mission, so the line says where things close, not what to do first.
-      var title = closingTitle(point).replace(/^Before /, '');
-      lines.push({ key: 'closes', icon: 'noreturn', count: n, html: '<b>Closes next.</b> ' +
+      // The line is worded from the rows still open, a count for each window
+      // (UX-039). Rows that close when the mission starts are "not ticked";
+      // a row of another window is said in that window's words, and is never
+      // counted among the ones that close. With nothing closing at the start
+      // the line is "Coming up", not "Closes next".
+      var k = missionsUntil(point), open = openAt(point), other = {}, nOther = 0;
+      open.forEach(function (it) { if (BRIEF_WINDOWS[it.window]) { other[it.window] = (other[it.window] || 0) + 1; nOther++; } });
+      var n = open.length - nOther, parts = [];
+      if (n) parts.push(plural(n, 'thing') + ' you have not ticked');
+      Object.keys(BRIEF_WINDOWS).forEach(function (w) {
+        if (other[w]) parts.push((parts.length ? (other[w] === 1 ? '1 more' : other[w] + ' more') : plural(other[w], 'thing')) + ' ' + BRIEF_WINDOWS[w]);
+      });
+      var said = parts.length > 2 ? parts.slice(0, -1).join(', ') + ', and ' + parts[parts.length - 1] : parts.join(', and ');
+      var coming = !n && nOther > 0;
+      // closingTitle is safe when the mission is held. Its first word is the
+      // Before page's ("Before", "During") and is dropped: the line says
+      // which mission, and the counts say what to do about it.
+      var title = closingTitle(point).replace(/^(?:Before|During) /, '');
+      lines.push({ key: coming ? 'coming' : 'closes', icon: 'noreturn', count: n, windows: other, html: '<b>' + (coming ? 'Coming up.' : 'Closes next.') + '</b> ' +
         '<a href="' + esc(href('before')) + '">' + esc(title.charAt(0).toUpperCase() + title.slice(1)) + '</a>' +
         esc(', ' + (k <= 1 ? 'your next story mission' : k + ' story missions away') + ': ' +
-          (n ? plural(n, 'thing') + ' you have not ticked.' : 'a point of no return, and nothing you track is open there.')) });
+          (said ? said + '.' : 'a point of no return, and nothing you track is open there.')) });
     }
     var bm = p.bookmark ? s.entity(p.bookmark) : null;
     if (bm) {

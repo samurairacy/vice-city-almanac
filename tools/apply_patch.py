@@ -61,7 +61,7 @@ CLAIM_SOURCE_FIELDS = {"claim", "url", "stance", "access", "basis", "note"}
 NEEDS_WHY = {"text", "status", "spoiler"}
 ENTITY_EDIT_FIELDS = {"set", "attrs", "aliases_add", "aliases_remove", "why"}
 ENTITY_SET_FIELDS = {"spoiler", "chapter", "summary", "name"}
-MISSABLE_FIELDS = {"cutoff", "available_after", "recovery", "recover_how", "claim", "stakes", "replaceable_by", "note"}
+MISSABLE_FIELDS = {"cutoff", "available_after", "recovery", "recover_how", "claim", "stakes", "replaceable_by", "note", "window"}
 RELATION_FIELDS = {"from", "relation", "to", "claim", "note"}
 CLAIM_FIELDS = set(CLAIM_ORDER)
 ENTITY_FIELDS = set(ENTITY_ORDER) | {"domain"}
@@ -652,6 +652,9 @@ class Patcher:
                     self.err(wi, f"missable.stakes {mis['stakes']!r} unknown")
                     continue
                 if mis.get("cutoff") is not None and not self.entity_exists(mis["cutoff"], wi + ".missable.cutoff", {"mission", "chapter"}):
+                    continue
+                if mis.get("window") is not None and mis["window"] not in ("before", "during", "risk"):
+                    self.err(wi, f"missable.window {mis['window']!r} is not 'before', 'during' or 'risk'")
                     continue
                 if mis.get("claim") is not None and not self.claim_exists(mis["claim"], wi + ".missable.claim"):
                     continue

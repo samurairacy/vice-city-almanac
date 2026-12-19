@@ -93,7 +93,7 @@ Check: smoke "list views" (no card says "since"; the line's count equals the car
 
 **C1. No two options of one control share a label.**
 Why: three options all named "A later chapter" cannot be chosen between.
-Check: the "Sort by" and "Where" selects: smoke "interface rules". The chapter pickers: smoke "chapter pickers". Tab rows and chip rows: no check yet. Read a control at every reader's place, not one: a row with a single unnamed option for a reader in Chapter 3 has four for a reader who has not started.
+Check: smoke "control labels" (every tab row, chip row, "On this page" row and select that any route prints, at five positions) and, for the chapter pickers, smoke "chapter pickers". A control is read at every reader's place, not one: a row with a single unnamed option for a reader in Chapter 3 has four for a reader who has not started. Where several options would carry one name because their difference is withheld, they are one option: the chapters past the reader's reach are a single "Later" chip.
 
 **C2. What the reader chose is in the address:** the order, the filters, the page size, the filter text, the view. A reload shows the same page, and an old address keeps working.
 Why: a choice lost on reload is made twice, and a shared link shows something else.
@@ -130,7 +130,7 @@ Check: no check yet. (Smoke "lead fixture" checks only that an entry's own note 
 
 **P5. Every page below the top level prints a trail.**
 Why: several routes had no named way back.
-Check: the play pages: smoke "trails" (which also fails a trail that names a held chapter). Reference pages: no check yet.
+Check: smoke "page trails" (every route below the top level, at five positions, whether or not the address names a thing that exists; the top level is the front page, Browse, Search, Track and About) and smoke "trails" (the play pages, which also fails a trail that names a held chapter). Five renders of play pages that find nothing, or have no place to work from, print no trail yet; they are listed in the case as waiting, and the case fails a listed one that has gained its trail.
 
 **P6. No word breaks inside itself, and nothing scrolls sideways at 320 px.**
 Check: sideways scroll: the scripted half of the walk, at every address and width. Word breaks: by eye.
@@ -256,6 +256,8 @@ The review of a batch is finished after two passes in a row with no finding that
 - Counts, order and layout can all be right while the sentence is wrong. Read the words against the note (P9).
 - A control is read at every reader's place, not only the one being walked (C1).
 - When a diff is proved in a scratch copy that sits inside the repository, `git apply` skips a file whose header is `diff --git` and still succeeds; count the files it says it applied.
+- A new case is run once in the real file, where it is called, before its diff is sent: `node tools/smoke.js --only <case>` (`--list` names the cases, `--shard i/n` runs a part). A runner that copies a case out and calls it after everything else proves the case, not its place in the file.
+- A case reads nothing declared with `const` or `let` further down the file than the place it is called from, unless that declaration is inside a function: a function is lifted to the top of the file, a `const` is not, and the run stops at the first read.
 
 ---
 

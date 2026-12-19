@@ -27,10 +27,12 @@ Exit code 0 only if everything that ran passed. Standard library only.
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,6 +56,22 @@ notices: list[str] = []
 
 # --quick: the push check. Everything but the question bank (decision D-095).
 QUICK = "--quick" in sys.argv[1:]
+
+
+# The smoke run is split across processes (tools/smoke.js --shard i/n): each
+# reader position of the route table and each case runs in one of them, and
+# --merge joins them into the report one process would print.
+# --smoke-shards N sets how many (1: one process, as before); the default is
+# the cores less two, at most six.
+def smoke_shards() -> int:
+    args = sys.argv[1:]
+    if "--smoke-shards" in args:
+        i = args.index("--smoke-shards")
+        try:
+            return max(1, int(args[i + 1]))
+        except (IndexError, ValueError):
+            sys.exit("check: --smoke-shards wants a number")
+    return max(1, min(6, (os.cpu_count() or 2) - 2))
 
 
 def problem(msg: str) -> None:
@@ -118,17 +136,50 @@ def check_scripts() -> None:
         r = subprocess.run([node, "--check", str(p)], cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0:
             problem("syntax error in " + rel(p) + ":\n" + (r.stderr or r.stdout).strip()[:600])
-    r = subprocess.run([node, str(ROOT / "tools" / "smoke.js")], cwd=ROOT, capture_output=True, text=True)
-    out = (r.stdout + r.stderr).strip()
-    if r.returncode != 0:
-        problem("smoke test failed:\n" + "\n".join(out.splitlines()[-40:]))
-    else:
-        print(out.splitlines()[0] if out else "smoke: ok")
-        print("smoke: ok")
+    run_smoke(node)
     if QUICK:
         notices.append("quick check: the question bank was NOT asked; run the full gate on this commit afterwards")
         return
     check_questions(node)
+
+
+def run_smoke(node: str) -> None:
+    smoke = str(ROOT / "tools" / "smoke.js")
+    n = smoke_shards()
+    if n == 1:
+        r = subprocess.run([node, smoke], cwd=ROOT, capture_output=True, text=True)
+        out = (r.stdout + r.stderr).strip()
+        if r.returncode != 0:
+            problem("smoke test failed:\n" + "\n".join(out.splitlines()[-40:]))
+        else:
+            print(out.splitlines()[0] if out else "smoke: ok")
+            print("smoke: ok")
+        return
+    with tempfile.TemporaryDirectory(prefix="vca-smoke-") as tmp:
+        files = [str(Path(tmp) / ("shard-%d.json" % i)) for i in range(1, n + 1)]
+        procs = [subprocess.Popen([node, smoke, "--shard", "%d/%d" % (i, n), "--out", files[i - 1]], cwd=ROOT,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for i in range(1, n + 1)]
+        outs = [p.communicate()[0].strip() for p in procs]
+        broken = [i for i, p in enumerate(procs, 1) if p.returncode != 0]
+        if broken:
+            problem("smoke shard(s) %s of %d did not finish:\n" % (", ".join(map(str, broken)), n)
+                    + "\n".join("\n".join(outs[i - 1].splitlines()[-15:]) for i in broken))
+            return
+        r = subprocess.run([node, smoke, "--merge"] + files, cwd=ROOT, capture_output=True, text=True)
+    out = (r.stdout + r.stderr).strip()
+    lines = out.splitlines()
+    # Each shard says how many pages it rendered; they must add up to the
+    # merged run's count, the first line of its report.
+    each = [int(m.group(1)) for o in outs for m in [re.search(r" (\d+) renders", o)] if m]
+    total = re.search(r" (\d+) renders$", lines[0]) if lines else None
+    if len(each) != n or not total or sum(each) != int(total.group(1)):
+        problem("smoke shards do not add up: %s renders in %d shard(s), %s in the merged report"
+                % (" + ".join(map(str, each)) or "none", n, total.group(1) if total else "no count"))
+    if r.returncode != 0:
+        problem("smoke test failed:\n" + "\n".join(lines[-40:]))
+    else:
+        print(lines[0] if lines else "smoke: ok")
+        print("smoke: ok (%d shards: %s renders)" % (n, " + ".join(map(str, each))))
 
 
 # The question harness (decision D-040): the seed bank, asked the way the

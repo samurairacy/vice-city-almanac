@@ -726,7 +726,7 @@ def map_entity(model, e):
             return
         if spec is True:
             model.missable[key] = {"recovery": "unknown", "recover_how": None, "claim": None,
-                                   "stakes": "unknown", "replaceable_by": None, "note": None}
+                                   "stakes": "unknown", "replaceable_by": None, "note": None, "window": "before"}
             return
         if not isinstance(spec, dict):
             R.add("Values not understood", f"{w}.missable: {spec!r} is not true/false or an object")
@@ -750,13 +750,26 @@ def map_entity(model, e):
             R.add("Unknown vocabulary", f"{w}.missable.stakes `{stakes}` unknown; stored as unknown")
             stakes = "unknown"
         extra = sorted(set(spec) - {"recovery", "recoverable", "recover_how", "claim", "cutoff", "closes_at",
-                                    "available_after", "opens_at", "stakes", "replaceable_by", "note"})
+                                    "available_after", "opens_at", "stakes", "replaceable_by", "note", "window"})
         if extra:
             R.add("Unknown attrs (not loaded)", f"missable fields {extra} on {w}")
+        # "window": "during" (schema 9): had only inside the cutoff mission, not
+        # before it starts. It needs exactly one cutoff, and that a mission:
+        # "during" a chapter, or during one of several, says nothing a page can print.
+        window = spec.get("window", "before")
+        cuts = as_list(spec.get("cutoff") or spec.get("closes_at"))
+        # "risk" (schema 10): not done before it nor had inside it, but can be
+        # lost by what happens inside it. The same rule: one cutoff mission.
+        if window not in ("before", "during", "risk"):
+            R.add("Fatal", f"`{key}` missable.window: {window!r} is not \"before\", \"during\" or \"risk\"")
+            window = "before"
+        elif window in ("during", "risk") and (len(cuts) != 1 or not isinstance(cuts[0], str) or not cuts[0].startswith("mission:")):
+            R.add("Fatal", f"`{key}` missable.window {window!r} needs one cutoff mission, found {cuts!r}")
+            window = "before"
         model.missable[key] = {"recovery": rec, "recover_how": text_or_none(spec.get("recover_how")),
                                "claim": spec.get("claim"), "stakes": stakes,
                                "replaceable_by": text_or_none(spec.get("replaceable_by")),
-                               "note": text_or_none(spec.get("note"))}
+                               "note": text_or_none(spec.get("note")), "window": window}
         for c in as_list(spec.get("cutoff") or spec.get("closes_at")):
             model.relate(key, "cutoff-before", model.ref(c, f"{w}.missable.cutoff", ("mission", "chapter")), w)
         for c in as_list(spec.get("available_after") or spec.get("opens_at")):
@@ -2435,7 +2448,8 @@ def write_db(model, db):
         ck = model.claim_ref(m["claim"], f"`{k}`.missable.claim")
         W.ins("missable", {"entity_id": ent_id[k], "recovery": m["recovery"], "recover_how": m["recover_how"],
                            "stakes": m["stakes"], "replaceable_by": m["replaceable_by"],
-                           "claim_id": claim_id.get(ck), "note": m.get("note")}, k)
+                           "claim_id": claim_id.get(ck), "note": m.get("note"),
+                           "cutoff_window": m.get("window", "before")}, k)
     for (k, a), f in model.facts.items():
         ck = model.claim_ref(f["claim"], f"`{k}`.{a}.claim") if f.get("claim") else None
         W.ins("entity_fact", {"entity_id": ent_id[k], "attribute": a, "value_text": f.get("value_text"),

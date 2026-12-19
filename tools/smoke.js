@@ -24,6 +24,140 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const VERBOSE = process.argv.includes('--verbose');
 
+/* ---------- the runner: --list, --only, --shard, --merge, --times ----------
+ *   node tools/smoke.js                       every case at every position (the gate)
+ *   node tools/smoke.js --list                the case names, in the order they run
+ *   node tools/smoke.js --only a,b            those cases alone ("pages" is the route
+ *                                             table at every position); seconds, not minutes
+ *   node tools/smoke.js --shard i/n --out f   shard i of n, its results written to f
+ *   node tools/smoke.js --merge f1 f2 ...     the shards joined: the report one
+ *                                             unsharded run prints, and its exit code
+ *   --times                                   seconds per position and per case
+ * Each reader position of the route table and each case runs in exactly one
+ * shard; what every shard does alike (loading the scripts, the lines between
+ * cases) is taken from shard 1, and the shards must agree on it. An unsharded
+ * run is merged the same way, from itself, so the two cannot drift apart.
+ * The checks that need the whole run (a fixture that must have been met
+ * somewhere, the leak and page-fault lists, the counts in the report) are
+ * made once, on the merged results (finalReport). */
+const ARGV = process.argv.slice(2);
+const argOf = (flag) => { const i = ARGV.indexOf(flag); return i >= 0 && i + 1 < ARGV.length ? ARGV[i + 1] : null; };
+const RUN = { only: null, shard: null, out: argOf('--out'), times: ARGV.includes('--times') };
+if (ARGV.includes('--only')) RUN.only = String(argOf('--only') || '').split(',').map((s) => s.trim()).filter(Boolean);
+if (ARGV.includes('--shard')) {
+  const m = /^(\d+)\/(\d+)$/.exec(argOf('--shard') || '');
+  if (!m || +m[1] < 1 || +m[1] > +m[2]) { console.error('smoke: --shard wants i/n, with 1 <= i <= n'); process.exit(2); }
+  RUN.shard = { i: +m[1], n: +m[2] };
+  if (!RUN.out) { console.error('smoke: --shard needs --out <file>, for --merge'); process.exit(2); }
+}
+if (RUN.only && RUN.shard) { console.error('smoke: --only and --shard do not combine'); process.exit(2); }
+// The cases, read from this file: every top-level "name();" line and every
+// "caseOf(function name() {" after the line that opens them.
+function caseList() {
+  const src = fs.readFileSync(__filename, 'utf8').split(/\r?\n/);
+  const at = src.indexOf('/* ---------- the cases ---------- */');
+  const out = [];
+  src.slice(at + 1).forEach((l) => {
+    let m = /^([A-Za-z_]\w*)\(\);$/.exec(l);
+    if (m) { out.push(m[1]); return; }
+    m = /^caseOf\(function (\w+)\(\) \{/.exec(l);
+    if (m) out.push(m[1]);
+  });
+  return out;
+}
+if (ARGV.includes('--list')) {
+  console.log('pages\t(the route table, at every reader position)');
+  caseList().forEach((n) => console.log(n));
+  process.exit(0);
+}
+if (RUN.only) {
+  const known = new Set(['pages'].concat(caseList()));
+  const bad = RUN.only.filter((n) => !known.has(n));
+  if (bad.length || !RUN.only.length) { console.error('smoke: no such case: ' + (bad.join(', ') || '(none given)') + '; --list names them'); process.exit(2); }
+}
+if (ARGV.includes('--merge')) {
+  const files = ARGV.slice(ARGV.indexOf('--merge') + 1).filter((a) => !/^--/.test(a));
+  let parts;
+  try { parts = files.map((f) => JSON.parse(fs.readFileSync(f, 'utf8'))); } catch (err) { console.error('smoke: a shard\'s results could not be read: ' + err.message); process.exit(1); }
+  finalReport(mergeResults(parts));
+}
+
+// Seconds per unit on one unloaded run (2026-12-20, 12 cores, nothing else
+// running), so the shards come out even. A unit not listed counts 5 s.
+// Re-measure with --times when the cases change much.
+// Seconds each unit took on one full run at ada1b0e (2026-12-20, --times).
+// Only the split uses them: a unit not listed counts 1, and a wrong figure
+// makes the shards uneven, never wrong. Re-measure with --times when the
+// split goes lopsided.
+const UNIT_COST = {
+  "pos:no position set, ceiling 0": 468,
+  "pos:not started, ceiling 0": 431,
+  "case:pageSweep": 326,
+  "pos:not started": 324,
+  "pos:chapter 1 start, ceiling 0": 311,
+  "pos:no position set": 281,
+  "case:dataKindFixture": 258,
+  "pos:chapter 1 start, defaults": 212,
+  "pos:chapter 3 start, ceiling 0, no bookmark": 146,
+  "pos:chapter 4 start, ceiling 0": 78,
+  "case:everyDisputeReport": 57,
+  "pos:mid chapter 3, xbox": 54,
+  "pos:chapter 3 start, ceiling 1": 54,
+  "case:frontChoiceRule": 47,
+  "case:orderFixture": 22,
+  "case:relationFixture": 19,
+  "pos:chapter 5, ceiling 3, leads shown": 10,
+  "case:pageToolRules": 10,
+  "case:sourceTitles": 9,
+  "case:priceCellFixture": 8,
+  "case:heldSourceKeyFixture": 8,
+  "pos:finished": 7,
+  "case:expectAbsent": 5,
+  "case:searchHeldNameFixture": 5,
+  "case:interfaceRules": 4,
+  "case:frontTileCredits": 4,
+  "case:guardBoundsFixture": 3,
+};
+
+// Which shard runs a unit: the longest first, each to the shard with the
+// least so far (ties to the lower number). The same in every shard.
+let ASSIGN = null;
+function assignment() {
+  if (ASSIGN) return ASSIGN;
+  const units = STATES.map((st) => 'pos:' + st.name).concat(caseList().map((n) => 'case:' + n));
+  const cost = (u) => (UNIT_COST[u] !== undefined ? UNIT_COST[u] : 1);
+  const order = units.slice().sort((a, b) => cost(b) - cost(a) || (a < b ? -1 : a > b ? 1 : 0));
+  const load = new Array(RUN.shard.n).fill(0);
+  ASSIGN = {};
+  order.forEach((u) => {
+    let k = 0;
+    for (let j = 1; j < load.length; j++) if (load[j] < load[k]) k = j;
+    ASSIGN[u] = k + 1; load[k] += cost(u);
+  });
+  return ASSIGN;
+}
+function unitSelected(unit) {
+  if (RUN.only) return RUN.only.indexOf(unit.startsWith('pos:') ? 'pages' : unit.slice(5)) >= 0;
+  if (RUN.shard) return assignment()[unit] === RUN.shard.i;
+  return true;
+}
+// A case runs through caseOf: in its own segment, or not at all here.
+function caseOf(fn) {
+  const name = fn.name;
+  return function () {
+    segBegin('case:' + name);
+    try {
+      if (unitSelected('case:' + name)) { SEG[SEG.length - 1].ran = true; return fn.apply(this, arguments); }
+    } finally { segBegin('tail:' + name); }
+  };
+}
+// The "name();" cases are bound to caseOf before they run (the
+// function names are the cases' own, so this file's lines stay as written).
+function bindCases(names) {
+  // eslint-disable-next-line no-eval
+  names.forEach((n) => { if (/^[A-Za-z_]\w*$/.test(n) && eval('typeof ' + n) === 'function') eval(n + ' = caseOf(' + n + ')'); });
+}
+
 /* ---------- a window without a DOM ---------- */
 
 const storage = {};
@@ -80,6 +214,40 @@ function scriptOrder() {
 const failures = [];
 const notes = [];
 function fail(msg) { failures.push(msg); }
+// The run is kept in segments ("load", "pos:<position>", "case:<name>",
+// "tail:<name>"): each holds the failures and notes it added, what it added to
+// the lists kept by key (trackMap), what it added to the counters, and its
+// seconds. --merge puts the segments of every shard back in one order.
+const SEG = [];
+const MAPS = [];
+let COUNTERS = () => ({});
+function lateMark() { return '\u0000late:'; } // a note whose {counter} is filled in from the whole run
+function late(text) { return lateMark() + text; }
+function trackMap(name, map, cap, dedup) { MAPS.push({ name, map, cap, dedup: !!dedup, seen: new Map() }); }
+function segClose() {
+  const s = SEG[SEG.length - 1];
+  if (!s || s.closed) return;
+  s.closed = true;
+  s.failures = failures.slice(s.f0); s.notes = notes.slice(s.n0);
+  s.seconds = Number(process.hrtime.bigint() - s.t0) / 1e9;
+  s.maps = {};
+  MAPS.forEach((m) => {
+    const add = [];
+    m.map.forEach((list, key) => {
+      const had = m.seen.get(key) || 0;
+      if (list.length > had || !m.seen.has(key)) { add.push([key, list.slice(had)]); m.seen.set(key, list.length); }
+    });
+    if (add.length) s.maps[m.name] = add;
+  });
+  const c = COUNTERS(), d = {};
+  Object.keys(c).forEach((k) => { const v = c[k] - (s.c0[k] || 0); if (v) d[k] = v; });
+  s.counters = d;
+}
+function segBegin(label) {
+  segClose();
+  SEG.push({ label, ran: !/^(case|pos):/.test(label), f0: failures.length, n0: notes.length, t0: process.hrtime.bigint(), c0: COUNTERS() });
+}
+segBegin('load');
 
 for (const rel of scriptOrder()) {
   if (/^https?:/.test(rel)) { fail('index.html loads a third-party script: ' + rel); continue; }
@@ -2040,6 +2208,7 @@ function heldTitlesIn(html, held) {
   return out;
 }
 const pageFaults = new Map();   // "kind|state|what" -> [where]
+trackMap('pageFaults', pageFaults, 2);
 function pageFault(kind, state, what, where) {
   const id = kind + '|' + state + '|' + what;
   if (!pageFaults.has(id)) pageFaults.set(id, []);
@@ -2266,6 +2435,8 @@ function imageAddresses(html) {
 }
 const leaks = new Map();      // "kind|state|name" -> [where]
 const wording = new Map();    // "kind|state" -> [example]
+trackMap('leaks', leaks, 2);
+trackMap('wording', wording, 3, true);
 
 // Every string the components print passes through vis.redact (ui.esc calls
 // it). Watch what it rewrites while a position is hunted.
@@ -2284,9 +2455,18 @@ vis.redact = function (text) {
   return out;
 };
 let currentState = '';
+// What the report counts over the whole run, read at each segment's edges.
+COUNTERS = () => {
+  const c = { calls, frontRenders, imagesSeen, kept: KEPT ? KEPT.tested : 0, street: STREET.tested, ahead: AHEAD ? AHEAD.shownWithin : 0,
+    clipHeld: CLIP ? CLIP.drawnHeld : 0, clipOpen: CLIP ? CLIP.drawnOpen : 0, fixHeld: FIX ? FIX.seenHeld : 0, fixAction: FIX ? FIX.seenAction : 0, phrases: PHRASES };
+  OTHER_SEEN.forEach((v, k) => { c['other:' + k] = v; });
+  return c;
+};
 
 IMAGE_ALTS = imageAlts();
 for (const st of STATES) {
+  if (!unitSelected('pos:' + st.name)) continue;
+  segBegin('pos:' + st.name); SEG[SEG.length - 1].ran = true;
   try { st.setup(); } catch (err) { fail('could not set up state "' + st.name + '": ' + err.message); continue; }
   const hunt = st.name !== 'finished' ? huntSetup(VCA) : null;
   const ahead = hunt ? aheadActions(VCA) : [];
@@ -2398,7 +2578,10 @@ for (const st of STATES) {
 }
 
 watching = false;
+segBegin('tail:pages');
 
+/* ---------- the cases ---------- */
+bindCases(caseList());
 imageFixture();
 imageBeyondFixture();
 relationFixture();
@@ -2409,13 +2592,15 @@ listViewRules();
 pageToolRules();
 editionRules();
 frontBriefRules();
+controlLabelRules();
+pageTrailRules();
 halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
 heldSourceKeyFixture();
 guardBoundsFixture();
 nameInNameFixture();
-notes.push('pictures: ' + IMAGE_BY_FILE.size + ' in the export, ' + imagesSeen + ' address(es) read on rendered pages');
+notes.push(late('pictures: ' + IMAGE_BY_FILE.size + ' in the export, {imagesSeen} address(es) read on rendered pages'));
 expectAbsent();
 chapterGrammar();
 proseFixtures();
@@ -3015,8 +3200,15 @@ function frontBriefRules() {
     ['finished', () => { profile.reset(); profile.placeAt({ stage: 'finished' }); }]].forEach(([name, set]) => {
     set(); if (V.frontBrief() !== '') fail('front brief [' + name + ']: a brief is printed for a reader who is not playing');
   });
-  let places = 0, lines = 0, links = 0, hereChecked = 0;
-  const kinds = { closes: 0, opened: 0, stuck: 0 };
+  let places = 0, lines = 0, links = 0, hereChecked = 0, todays = 0, todayMore = 0, mixedSaid = 0;
+  const kinds = { closes: 0, coming: 0, opened: 0, stuck: 0 };
+  const today = routes.find((r) => r.pattern === '/today');
+  const num = (m) => (m ? +String(m[1]).replace(/,/g, '') : 0);
+  // The windows a row can have other than closing when the mission starts,
+  // with the words the brief and the Today panel both end their count on.
+  const WINDOWS = [{ code: 'during', words: 'can only be had during it', say: 'can only be had during the mission' },
+    { code: 'risk', words: 'can be lost during it', say: 'can be lost during the mission' }];
+  const saidOf = { during: 0, risk: 0 };
   store.missions().forEach((m) => {
     [0, null].forEach((ceiling) => {
       profile.reset(); profile.placeAt({ mission: m.key });
@@ -3028,9 +3220,47 @@ function frontBriefRules() {
       places++;
       // Closes next: there exactly when the play pages have a next closing
       // point, with their count.
-      const point = V.nextClosing();
-      if (!!point !== !!by.closes) fail(tag + 'the play pages ' + (point ? 'have' : 'have no') + ' next closing point and the brief ' + (by.closes ? 'prints one' : 'prints none'));
-      if (point && by.closes && by.closes.count !== V.openAt(point).length) fail(tag + 'the brief counts ' + by.closes.count + ' open at the next closing point, the play pages ' + V.openAt(point).length);
+      // A row had only during the mission, or one that can be lost during
+      // it (UX-039), is counted in its own words and never among the rows
+      // that close when the mission starts: the line object, the printed
+      // sentence and the Today page's panel must agree, window by window.
+      const point = V.nextClosing(), cl = by.closes || by.coming;
+      if (by.closes && by.coming) fail(tag + 'the brief prints both "Closes next" and "Coming up"');
+      if (!!point !== !!cl) fail(tag + 'the play pages ' + (point ? 'have' : 'have no') + ' next closing point and the brief ' + (cl ? 'prints one' : 'prints none'));
+      if (point && cl) {
+        const open = V.openAt(point), n = {};
+        WINDOWS.forEach((w) => { n[w.code] = open.filter((it) => it.window === w.code).length; });
+        const nOther = WINDOWS.reduce((t, w) => t + n[w.code], 0), nBefore = open.length - nOther;
+        if (cl.count !== nBefore) fail(tag + 'the brief counts ' + cl.count + ' open row(s) that close when the mission starts, the play pages ' + nBefore);
+        if ((cl.key === 'coming') !== (!nBefore && nOther > 0)) fail(tag + 'the line is "' + cl.key + '" with ' + nBefore + ' row(s) closing at the start and ' + nOther + ' of another window');
+        const li = text((html.match(/<li data-brief="(?:closes|coming)">[\s\S]*?<\/li>/) || [''])[0]);
+        const saidBefore = num(li.match(/([\d,]+) things? you have not ticked/));
+        if (saidBefore !== nBefore) fail(tag + 'the brief says ' + saidBefore + ' thing(s) "you have not ticked" and ' + nBefore + ' open row(s) close when the mission starts (' + nOther + ' more are of another window)');
+        if (/^\s*(Closes next|Coming up)\.\s+(Before|During) /.test(li)) fail(tag + 'the brief\'s link keeps the Before page\'s first word: ' + li.trim().slice(0, 60));
+        // The Today page's own panel for the same point, as printed.
+        const th = text(String((today.handler({}, {}) || {}).html || ''));
+        const tBefore = th.match(/([\d,]+) tracked items? still open closes? when it starts/);
+        let tAny = !!tBefore, kindsHere = nBefore ? 1 : 0;
+        WINDOWS.forEach((w) => {
+          const got = (cl.windows || {})[w.code] || 0, said = num(li.match(new RegExp('([\\d,]+) (?:things?|more) ' + w.words)));
+          if (got !== n[w.code]) fail(tag + 'the brief counts ' + got + ' open row(s) that ' + w.say + ', the play pages ' + n[w.code]);
+          if (said !== n[w.code]) fail(tag + 'the brief says ' + said + ' thing(s) ' + w.say + '; ' + n[w.code] + ' such row(s) are open');
+          const t = th.match(new RegExp('([\\d,]+) (?:tracked items? still open|more) ' + w.words));
+          if (t) tAny = true;
+          if ((tBefore || t) && num(t) !== n[w.code]) fail(tag + 'the brief says ' + n[w.code] + ' row(s) ' + w.say + '; the Today page says ' + num(t));
+          if (n[w.code]) { saidOf[w.code]++; kindsHere++; }
+        });
+        if (kindsHere > 1) mixedSaid++;
+        // The panel also counts a row marked as unlikely to be missed, which
+        // openAt (and so the brief) leaves out: that difference is the play
+        // pages' own, allowed here to the row and reported in the note.
+        const unlikely = point.items.filter((it) => VCA.ui.unlikelyMissable && VCA.ui.unlikelyMissable(it) && !WINDOWS.some((w) => w.code === it.window) && VCA.track.state(it.key) === 'open').length;
+        if (tAny) {
+          todays++;
+          if (num(tBefore) !== nBefore && num(tBefore) === nBefore + unlikely) todayMore++;
+          else if (num(tBefore) !== nBefore) fail(tag + 'the brief says ' + nBefore + ' row(s) close when the mission starts; the Today page says ' + num(tBefore) + ' (' + unlikely + ' unlikely row(s) there)');
+        }
+      }
       // Known problems: the number of cards the Stuck page shows under
       // "Where you are" with all of them asked for.
       const sh = String((stuck.handler({}, { all: 'here' }) || {}).html || ''), at = sh.indexOf('id="stuck-here"');
@@ -3055,7 +3285,40 @@ function frontBriefRules() {
       if ((by.opened ? by.opened.count : 0) !== openEnds) fail(tag + 'the brief counts ' + (by.opened ? by.opened.count : 0) + ' thing(s) just opened; ' + openEnds + ' open one(s) are linked by an open note');
     });
   });
-  if (!kinds.closes || !kinds.opened || !kinds.stuck) fail('front brief: a kind of line never printed (' + JSON.stringify(kinds) + '), so it was not tested');
+  if (!kinds.closes || !kinds.coming || !kinds.opened || !kinds.stuck) fail('front brief: a kind of line never printed (' + JSON.stringify(kinds) + '), so it was not tested');
+  WINDOWS.forEach((w) => { if (!saidOf[w.code]) fail('front brief: no place had an open row that ' + w.say + ' at its next closing point, so that window was not tested'); });
+  if (!mixedSaid) fail('front brief: no place had rows of two windows open at its next closing point, so a line of two counts was not tested');
+  if (!todays) fail('front brief: the Today page printed no count for the next closing point at any place, so the brief was compared with no page');
+  // The windows, by plant: a row that closes when the next closing mission
+  // starts is given each window in turn (it must leave "you have not ticked"
+  // and be said in that window's words), then a window the brief has no
+  // words for (it must stay among the rows that close at the start).
+  let windowPlants = 0;
+  store.missions().some((x) => {
+    profile.reset(); profile.placeAt({ mission: x.key });
+    if (profile.get().stage !== 'playing') return false;
+    const point = V.nextClosing();
+    const all = store.checklists().reduce((a, c) => a.concat(c.items), []);
+    const row = point && V.openAt(point).find((it) => !WINDOWS.some((w) => w.code === it.window) && all.indexOf(it) >= 0);
+    if (!row) return false;
+    const was = row.window, a = V.briefLines().find((l) => l.key === 'closes');
+    if (!a) return false;
+    try {
+      WINDOWS.forEach((w) => {
+        row.window = w.code;
+        const b = V.briefLines().find((l) => l.key === 'closes' || l.key === 'coming');
+        if (!b || b.count !== a.count - 1 || ((b.windows || {})[w.code] || 0) !== ((a.windows || {})[w.code] || 0) + 1) fail('front brief plant: a row marked as one that ' + w.say + ' (' + point.mission.key + ') is still counted as closing when it starts (' + a.count + ' to ' + (b ? b.count : 'no line') + ')');
+        else if (text(V.frontBrief()).indexOf(w.words) < 0) fail('front brief plant: a row marked "' + w.code + '" is counted but the line does not say it "' + w.words + '"');
+        windowPlants++;
+      });
+      row.window = 'no-such-window';
+      const c = V.briefLines().find((l) => l.key === 'closes');
+      if (!c || c.count !== a.count) fail('front brief plant: a row with a window the brief has no words for is not counted as closing when the mission starts (' + a.count + ' to ' + (c ? c.count : 'no line') + ')');
+      windowPlants++;
+    } finally { row.window = was; }
+    return true;
+  });
+  if (!windowPlants) fail('front brief plant: no open checklist row closes at any next closing point, so the windows could not be planted');
   // The plant: a held entry as a thing the bookmark just opened, first by a
   // link with no note (the entry's own grade must hold it), then by a link
   // whose note is held (the link must not be read at all).
@@ -3091,8 +3354,93 @@ function frontBriefRules() {
   const front = String((routes.find((r) => r.pattern === '/').handler({}, {}) || {}).html || '');
   if (bm && front.indexOf('class="fp-brief"') < 0) fail('front brief: the front page of a reader who is playing does not carry the brief');
   profile.reset();
-  notes.push('front brief: ' + lines + ' line(s) at ' + places + ' place(s) (every story mission as the bookmark, strictest and default spoiler setting): closes next ' + kinds.closes + ', just opened ' + kinds.opened + ', stuck here ' + kinds.stuck +
-    '; each count equals the play pages\' own (' + hereChecked + ' Stuck pages read); ' + links + ' entry link(s), none to a held entry; ' + plants + ' held plant(s) not printed, and the open plant is');
+  notes.push('front brief: ' + lines + ' line(s) at ' + places + ' place(s) (every story mission as the bookmark, strictest and default spoiler setting): closes next ' + kinds.closes + ', coming up ' + kinds.coming + ', just opened ' + kinds.opened + ', stuck here ' + kinds.stuck +
+    '; each count equals the play pages\' own, window by window (' + todays + ' Today panels and ' + hereChecked + ' Stuck pages read; ' + saidOf.during + ' place(s) with a row had only during the mission, ' + saidOf.risk + ' with one that can be lost during it, ' + mixedSaid + ' with rows of two windows or more; ' + windowPlants + ' window plant(s) hold' +
+    (todayMore ? '; at ' + todayMore + ' place(s) the Today panel counts a row marked unlikely to be missed that openAt and the brief leave out' : '') + '); ' + links + ' entry link(s), none to a held entry; ' + plants + ' held plant(s) not printed, and the open plant is');
+}
+
+/* ---------- C1: no two options of one control share a label ----------
+   Every tab row, chip row, "On this page" row and select that any route
+   prints, at five positions: two options with one label cannot be chosen
+   between. (A tab row that folds its lesser tabs under "More" prints them
+   twice by design; the fold is left out of the reading.) */
+// A function, not a constant: the cases that use it are called above this line.
+function walkStates() { return [0, 1, 4, 6, STATES.length - 1].map((i) => STATES[i]).filter(Boolean); }
+function eachRender(fn) {
+  walkStates().forEach((st) => {
+    st.setup();
+    routes.forEach((r) => {
+      paramSets(r).slice(0, 60).forEach((params) => {
+        let o;
+        try { o = r.handler(params, {}); } catch (err) { fail('walk: ' + r.pattern + ' ' + JSON.stringify(params) + ' throws [' + st.name + ']: ' + err.message); return; }
+        fn(r, params, String((o && o.html) || ''), st);
+      });
+    });
+  });
+  profile.reset();
+}
+function controlLabelRules() {
+  const plain = (x) => x.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const kinds = {
+    'tab row': { row: /<nav class="tabs"[\s\S]*?<\/nav>/g, clean: (h) => h.replace(/<details class="tabs-more">[\s\S]*?<\/details>/g, ''), label: /class="tab"[^>]*><span>([\s\S]*?)<\/span>/g },
+    'chip row': { row: /<div class="facet-row"[\s\S]*?<\/div>/g, clean: (h) => h, label: /<button[^>]*class="facet[^"]*"[^>]*>(?:<span class="st-mark[\s\S]*?<\/span>)?(?:<svg[\s\S]*?<\/svg>)?<span>([\s\S]*?)<\/span>/g },
+    '"On this page" row': { row: /<nav class="jump"[\s\S]*?<\/nav>/g, clean: (h) => h.replace(/<span class="jump-n">[\s\S]*?<\/span>/g, ''), label: /class="jump-b"[^>]*>([\s\S]*?)<\/button>/g },
+    'select': { row: /<select[\s\S]*?<\/select>/g, clean: (h) => h, label: /<option[^>]*>([\s\S]*?)<\/option>/g }
+  };
+  const read = {}, said = {};
+  Object.keys(kinds).forEach((k) => { read[k] = 0; });
+  eachRender((r, params, html, st) => {
+    Object.keys(kinds).forEach((k) => {
+      const d = kinds[k];
+      (html.match(d.row) || []).forEach((row) => {
+        const labels = []; let m; const body = d.clean(row);
+        d.label.lastIndex = 0;
+        while ((m = d.label.exec(body))) labels.push(plain(m[1]));
+        if (labels.length < 2) return;
+        read[k]++;
+        const twice = labels.filter((x, i) => x && labels.indexOf(x) !== i);
+        const key = k + ' ' + r.pattern + ' ' + twice[0];
+        if (twice.length && !said[key]) {
+          said[key] = true;
+          fail('control labels: a ' + k + ' on ' + r.pattern + ' ' + JSON.stringify(params) + ' has ' + (twice.length + 1) + ' options named "' + twice[0] + '" [' + st.name + ']: ' + labels.join(' | ').slice(0, 160));
+        }
+      });
+    });
+  });
+  Object.keys(kinds).forEach((k) => { if (!read[k]) fail('control labels: no ' + k + ' of two or more options was read, so the rule was not tested on that kind of control'); });
+  notes.push('control labels: ' + Object.keys(kinds).map((k) => read[k] + ' ' + k + '(s)').join(', ') + ' read at ' + walkStates().length + ' positions; no two options of one control share a label');
+}
+
+/* ---------- P5: a trail on every page below the top level ----------
+   The top level is what the dock and the nameplate reach in one press: the
+   front page, Browse, Search, Track, and About (whose own tabs are its way
+   around). Every other page prints a trail, whatever the reader's place and
+   whether or not the address names a thing that exists. The renders listed
+   as waiting are known not to; a listed one that prints its trail at every
+   position fails too, so the list cannot outlive its reason. */
+function pageTrailRules() {
+  const TOP = { '/': 1, '/browse': 1, '/search': 1, '/track': 1 };
+  const isTop = (r, params) => TOP[r.pattern] || (r.pattern === '/about/:page?' && !params.page);
+  const WAITING = {
+    '/before/:mission? {"mission":null}': 'no trail when no place is set or the story is finished',
+    '/before/:mission? {"mission":"no-such-mission"}': 'the not-found page has no trail',
+    '/chapter/:n {"n":"9"}': 'the not-found page has no trail',
+    '/track/:list {"list":null}': 'the not-found page has no trail',
+    '/track/:list {"list":"no-such-list"}': 'the not-found page has no trail'
+  };
+  const without = {}; let pages = 0, waiting = 0;
+  eachRender((r, params, html, st) => {
+    if (isTop(r, params)) return;
+    pages++;
+    if (/<nav class="crumbs"/.test(html)) return;
+    const key = r.pattern + ' ' + JSON.stringify(params);
+    without[key] = (without[key] || 0) + 1;
+    if (WAITING[key]) { waiting++; return; }
+    fail('page trails: ' + key + ' prints no trail [' + st.name + ']');
+  });
+  Object.keys(WAITING).forEach((key) => { if (!without[key]) fail('page trails: ' + key + ' is listed as waiting (' + WAITING[key] + ') and now prints its trail at every position; take it off the list'); });
+  if (!pages) fail('page trails: no page below the top level was rendered, so the rule was not tested');
+  notes.push('page trails: ' + pages + ' render(s) below the top level at ' + walkStates().length + ' positions; all print a trail but ' + waiting + ' render(s) of ' + Object.keys(WAITING).length + ' address(es) listed as waiting');
 }
 
 /* ---------- a newer edition ----------
@@ -3345,29 +3693,13 @@ nameAheadFixture();
 keyChapters();
 sourceTitles();
 
-if (!KEPT || !KEPT.tested) fail('kept fixture: the fixture title was never held, so the kept-name rule was not tested');
-if (!STREET.tested) fail('street fixture: no held one-word mission at any position, so the street rule was not tested');
-else notes.push('street fixture: ' + STREET.tested + ' held one-word mission(s) checked; a street keeps its name, the mission stays held');
-if (AHEAD) {
-  if (!store.claim(AHEAD.key)) fail('ahead fixture: the store did not take the fixture note');
-  else if (!AHEAD.shownWithin) fail('ahead fixture: its action was never offered within the horizon, so the path was not tested');
-  notes.push('ahead fixture: action offered within the horizon ' + AHEAD.shownWithin + ' time(s); never past it');
-}
-if (CLIP) {
-  if (!store.claim(CLIP.key)) fail('clip fixture: the store did not take the fixture note');
-  else if (!CLIP.drawnHeld) fail('clip fixture: no page drew the clipped title while the name was held, so the clip boundary was not tested');
-  notes.push('clip fixture: clipped title drawn ' + CLIP.drawnHeld + ' time(s) with the name held, ' + CLIP.drawnOpen + ' with it open');
-}
-if (FIX) {
-  if (!store.claim(FIX.key)) fail('fixture: the store did not take the fixture note');
-  else if (!FIX.seenAction) fail('fixture: the Changes page never showed the held note\'s action, so the held-with-an-action path was not tested');
-  notes.push('fixture: ' + FIX.key + ' held on ' + FIX.seenHeld + ' renders; its action shown on the Changes page ' + FIX.seenAction + ' time(s)');
-}
+// The route-table fixtures (kept, street, ahead, clip, the held note) are
+// judged in finalReport, on the whole run.
 
 /* ---------- every dispute's corrections page (round eleven) ----------
  * The route table renders one dispute. A held dispute's report page must not
  * carry its notes' keys, so every dispute is hunted at every position. */
-(function everyDisputeReport() {
+caseOf(function everyDisputeReport() {
   const about = routes.find((r) => /^\/about/.test(r.pattern));
   if (!about) return;
   for (const st of STATES) {
@@ -3397,7 +3729,7 @@ if (FIX) {
  * hunted as well. (Every record at every such position would add about three
  * minutes to smoke; the held-title sources are the ones the record rules
  * touch, and the sample keeps the rest in view.) */
-(function pageSweep() {
+caseOf(function pageSweep() {
   const changes = routes.find((r) => r.pattern === '/changes/:run?');
   const guide = routes.find((r) => r.pattern === '/guides/:key?');
   const track = routes.find((r) => r.pattern === '/track/:list');
@@ -3470,16 +3802,13 @@ if (FIX) {
   notes.push('page sweep: ' + pages + ' page(s) at the ceiling-0 and ceiling-1 positions (every Changes page, guide, checklist and dispute; ' + records + ' source record(s): the held-title sources and every twentieth key of ' + store.sources().length + ')');
 })();
 
-pageFaults.forEach((wheres, id) => {
-  const [kind, state, what] = id.split('|');
-  fail(kind + ' [' + state + ']: ' + what + ' at ' + wheres.join('; '));
-});
+// pageFaults, leaks and wording are reported in finalReport, on the whole run.
 
 /* ---------- readers with no chapter of their own (D-043, round eleven) ----------
  * A first visit and a reader who has not started have been shown nothing. At
  * limit 0 they see no graded name from Chapter 1 on, a point of no return
  * included; at limit 1 the horizon gives them Chapter 1's grade-1 names. */
-(function noChapterReaders() {
+caseOf(function noChapterReaders() {
   const chOf = (e) => e.type === 'chapter' ? (e.sub.number || e.chapter) : e.chapter;
   const graded = store.entities().filter((e) => (e.spoiler || 0) >= 1 && chOf(e) >= 1);
   const ch1 = graded.filter((e) => e.spoiler === 1 && chOf(e) === 1);
@@ -3499,7 +3828,7 @@ pageFaults.forEach((wheres, id) => {
  * A Standout is its own entry built on a base model, as a unique weapon is.
  * For a finished reader, the base's page lists every Standout built on it,
  * and the Standout's page names its base. */
-(function standoutsAndBases() {
+caseOf(function standoutsAndBases() {
   const route = routes.find((r) => r.pattern === '/e/:type/:slug');
   const kids = store.entities('vehicle').filter((v) => v.sub && v.sub.baseVehicle);
   if (!kids.length) { notes.push('standouts: no vehicle names a base model yet'); return; }
@@ -3533,7 +3862,7 @@ pageFaults.forEach((wheres, id) => {
  * under "Other", or be redacted by default where its author meant otherwise:
  * every one of the three is required. The kind's index page then carries its
  * plural and its group, and the Browse page has a card for it. */
-(function dataKinds() {
+caseOf(function dataKinds() {
   const sql = fs.readFileSync(path.join(ROOT, 'db', 'schema.sql'), 'utf8');
   const block = (sql.match(/INSERT INTO entity_type[^;]*;/) || [''])[0];
   const builtIn = new Set((block.match(/\(\s*'([a-z0-9-]+)'/g) || []).map((m) => m.replace(/\(\s*'|'/g, '')));
@@ -3561,7 +3890,7 @@ pageFaults.forEach((wheres, id) => {
  * URL. A source whose address spells one held from the reader shows its
  * publisher and tier with no link at all; a finished reader loses none; a
  * word on the allow-list ("gates") never counts. */
-(function oneWordAddresses() {
+caseOf(function oneWordAddresses() {
   if (!vis.slugCounts) { fail('one-word names: vis.slugCounts is missing'); return; }
   const words = (n) => n.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
   if (vis.slugCounts(['gates'], 'character')) fail('one-word names: an allow-listed word ("gates") counts as a name');
@@ -3592,14 +3921,7 @@ pageFaults.forEach((wheres, id) => {
   });
 })();
 
-leaks.forEach((wheres, id) => {
-  const [kind, state, name] = id.split('|');
-  fail('spoiler leak [' + state + ']: held name "' + name + '" ' + (kind === 'address' ? 'spelled in an address' : kind === 'text' ? 'in page text' : 'in page text, read as another name but in no reviewed phrase of tools/other-name-uses.json') + ' at ' + wheres.join('; '));
-});
-wording.forEach((examples, id) => {
-  const [kind, state] = id.split('|');
-  fail('redaction wording [' + state + ']: ' + kind + ': ' + examples.map((e) => '"' + e.slice(0, 160) + '"').join('; '));
-});
+// (leaks and wording: reported in finalReport.)
 
 /* ---------- search order (D-068) ----------
  * Questions whose first results the search must keep as the data grows:
@@ -3618,7 +3940,7 @@ wording.forEach((examples, id) => {
  * The order checked is the reader's: the re-ranker (js/kb-rank.js, D-051)
  * is loaded and adopted first, as tools/ask.js does; the rest of this file
  * searches without it. */
-(function searchOrder() {
+caseOf(function searchOrder() {
   const file = path.join(ROOT, 'tools', 'search-order.json');
   if (!fs.existsSync(file)) return;
   const rankFile = path.join(ROOT, 'js', 'kb-rank.js');
@@ -3680,7 +4002,7 @@ wording.forEach((examples, id) => {
 /* ---------- search head once asked (UX-019) ----------
  * With a question the head is the heading alone, under the page-asked class that makes it small, so the
  * box and the first result are in a phone's first screen; the empty page keeps its kicker and lede. */
-(function searchHeadAsked() {
+caseOf(function searchHeadAsked() {
   const sr = routes.find((r) => r.pattern === '/search');
   if (!sr) { fail('search head: no /search route'); return; }
   profile.reset();
@@ -3697,7 +4019,7 @@ wording.forEach((examples, id) => {
  * results are all held has no tab while the All view still veils them ("where is the gold blammer" before
  * the story: its notes are held). With more than four tabs, All, Entries, Notes and Guides stay in the row
  * and the rest also sit under one More fold (shown on a narrow screen only). */
-(function searchTabs() {
+caseOf(function searchTabs() {
   const sr = routes.find((r) => r.pattern === '/search');
   if (!sr) { fail('search tabs: no /search route'); return; }
   const nav = (h) => (h.match(/<nav class="tabs"[\s\S]*?<\/nav>/) || [''])[0];
@@ -3727,7 +4049,7 @@ wording.forEach((examples, id) => {
  * the others, then what it counts in the order its rows count them (each
  * list's counted_by), then the rest. The order is read from data, so this
  * works the expected order out from the store and reads it off the page. */
-(function anytimeOrder() {
+caseOf(function anytimeOrder() {
   const track = routes.find((r) => r.pattern === '/track');
   if (!track) { fail('track order: no /track route'); return; }
   profile.reset(); profile.placeAt({ stage: 'before' });
@@ -3753,7 +4075,7 @@ wording.forEach((examples, id) => {
  * At the end of the story Today's "closed and not answered yet" links to
  * Catch up, so the two must give one number. They drifted twice: rows set
  * apart as probably not missable, then cutoffs with no story order. */
-(function todayMatchesCatchUp() {
+caseOf(function todayMatchesCatchUp() {
   const today = routes.find((r) => r.pattern === '/today'), cu = routes.find((r) => r.pattern === '/catch-up');
   if (!today || !cu) { fail('today vs catch up: a route is missing'); return; }
   profile.reset(); profile.placeAt({ stage: 'finished' });
@@ -3771,7 +4093,7 @@ wording.forEach((examples, id) => {
  * their own heading, the completionist lists it does not count that close at
  * no chapter. Worked out from the store and read off the page, so a counted
  * list missing from the first group, or an uncounted one in it, fails. */
-(function whatIsLeft() {
+caseOf(function whatIsLeft() {
   const today = routes.find((r) => r.pattern === '/today');
   if (!today) { fail('what is left: no /today route'); return; }
   profile.reset(); profile.placeAt({ stage: 'finished' });
@@ -3806,7 +4128,7 @@ wording.forEach((examples, id) => {
  * Setup step 2 and the Position select on #/me: at every position each of
  * the five chapter choices has a distinct label that starts with its own
  * number, and no held chapter's name (or alias) is in either control. */
-(function chapterPickersNumbered() {
+caseOf(function chapterPickersNumbered() {
   const rStart = routes.find((r) => r.pattern === '/start'), rMe = routes.find((r) => r.pattern === '/me');
   if (!rStart || !rMe) { fail('chapter pickers: /start or /me route missing'); return; }
   const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
@@ -3868,7 +4190,7 @@ wording.forEach((examples, id) => {
 /* ---------- An unnumbered mission says why, as a sentence ----------
  * "This one is a stranger mission, so it does not move it": the kind's own
  * label with its article, for every kind an unnumbered mission has. */
-(function unnumberedMissionSentence() {
+caseOf(function unnumberedMissionSentence() {
   const entRoute = routes.find((r) => r.pattern === '/e/:type/:slug');
   if (!entRoute) return;
   profile.reset(); profile.set({ ceiling: 3 }); profile.placeAt({ stage: 'finished' });
@@ -3895,7 +4217,7 @@ wording.forEach((examples, id) => {
  * sees fewer held notes counted than the rule holds. Each note is also held
  * by force (its grade raised for one render) wherever it opens, and a bare
  * `missable: false` prints nothing. */
-(function cannotBeMissed() {
+caseOf(function cannotBeMissed() {
   const entRoute = routes.find((r) => r.pattern === '/e/:type/:slug');
   if (!entRoute) { fail('cannot be missed: no entry route'); return; }
   const draw = (e) => String((entRoute.handler({ type: e.type, slug: e.slug }, {}) || {}).html || '');
@@ -3941,7 +4263,7 @@ wording.forEach((examples, id) => {
 /* ---------- UX-029: a trail on the play pages ----------
  * #/today, #/me, #/start (every step), #/catch-up and #/chapter/<n> print a
  * breadcrumb at every position, and no trail names a held chapter. */
-(function playTrails() {
+caseOf(function playTrails() {
   const pages = [['/today', {}, {}], ['/me', {}, {}], ['/catch-up', {}, {}]];
   for (let k = 1; k <= 5; k++) pages.push(['/start', {}, { step: String(k) }]);
   for (let n = 1; n <= 5; n++) pages.push(['/chapter/:n', { n: String(n) }, {}]);
@@ -3966,7 +4288,7 @@ wording.forEach((examples, id) => {
 /* ---------- UX-025: a chapter's missions are one line each ----------
  * Every missions table on #/chapter/<n> sits in .ms-line (number, chip,
  * state on one line), at every position. The look is checked by eye. */
-(function chapterMissionLines() {
+caseOf(function chapterMissionLines() {
   const r = routes.find((x) => x.pattern === '/chapter/:n');
   if (!r) { fail('mission lines: /chapter/:n missing'); return; }
   let tables = 0;
@@ -3987,7 +4309,7 @@ wording.forEach((examples, id) => {
  * At every position each list the reader may see is one row: its name as a
  * link, "n of m done" with the counts, no description (that is the list's
  * own lede), and "next closes at" only with a closing point ahead. */
-(function trackIndexRows() {
+caseOf(function trackIndexRows() {
   const r = routes.find((x) => x.pattern === '/track');
   if (!r) { fail('track rows: /track missing'); return; }
   let rows = 0, nexts = 0;
@@ -4012,14 +4334,21 @@ wording.forEach((examples, id) => {
 /* ---------- UX-012: closed Catch up groups print no rows ----------
  * At every position: a group with a "Show the n rows" control prints none
  * of its rows, and a group of 5 rows or fewer has no such control. */
-(function catchUpFolded() {
+caseOf(function catchUpFolded() {
   const r = routes.find((x) => x.pattern === '/catch-up');
   if (!r) { fail('catch up folds: /catch-up missing'); return; }
-  let closed = 0, most = 0;
+  let closed = 0, most = 0, bulks = 0;
   for (const st of STATES) {
     try { st.setup(); } catch (err) { continue; }
     const html = String((r.handler({}, {}) || {}).html || '');
     most = Math.max(most, (html.match(/data-act="tick"/g) || []).length);
+    // UX-041: a whole-group answer is one row of three short buttons.
+    for (const g of html.matchAll(/<div class="cluster bulk"[^>]*>([\s\S]*?)<\/div>/g)) {
+      bulks++;
+      const labels = [...g[1].matchAll(/<button[^>]*data-act="bulk-tick"[^>]*>([\s\S]*?)<\/button>/g)].map((b) => b[1].replace(/<[^>]+>/g, '').trim());
+      if (labels.length !== 3) fail('catch up bulk: a whole-group answer has ' + labels.length + ' buttons, not 3 [' + st.name + ']');
+      labels.forEach((l) => { if (l.length > 10) fail('catch up bulk: "' + l + '" is too long for one row of three at 320 px [' + st.name + ']'); });
+    }
     html.split(/<section|<div class="stack"><header class="shead">/).forEach((chunk) => {
       const m = chunk.match(/data-act="catchup-open"[^>]*>(?:<[^>]+>)*Show the (\d+) rows/);
       if (!m) return;
@@ -4028,14 +4357,15 @@ wording.forEach((examples, id) => {
       if (+m[1] <= 5) fail('catch up folds: a group of ' + m[1] + ' rows is folded [' + st.name + ']');
     });
   }
-  notes.push('catch up folds: ' + closed + ' closed group(s) across positions print no rows; at most ' + most + ' tick controls on one page');
+  if (!bulks) fail('catch up bulk: no whole-group answer was read');
+  notes.push('catch up folds: ' + closed + ' closed group(s) across positions print no rows; at most ' + most + ' tick controls on one page; ' + bulks + ' whole-group answer(s) read');
 })();
 
 /* ---------- UX-011: #/stuck pages its groups; "Where you are" first ----------
  * At every position: no list of notes prints more than 5 cards before its
  * "more" link (leads, folded apart, aside); with a bookmark, the problems
  * the rule opens for the last and the next story mission lead the page. */
-(function stuckPaged() {
+caseOf(function stuckPaged() {
   const r = routes.find((x) => x.pattern === '/stuck');
   if (!r) { fail('stuck paging: /stuck missing'); return; }
   let lists = 0, here = 0, biggest = 0;
@@ -4067,10 +4397,11 @@ wording.forEach((examples, id) => {
  * On every checklist the reader may open, at every position: within each
  * group the To do rows close in non-decreasing story order, rows that never
  * close (or are probably not missable) after them; the list says so. */
-(function todoClosingOrder() {
+caseOf(function todoClosingOrder() {
   const r = routes.find((x) => x.pattern === '/track/:list');
   if (!r || !VCA.ui.itemFromToken) { fail('closing order: /track/:list or ui.itemFromToken missing'); return; }
-  const at = (it) => { const m = it.cutoff && it.isMissable !== false ? store.entity(it.cutoff) : null; const o = m ? store.storyOrder(m) : null; return o === null || o === undefined ? Infinity : o; };
+  // A row had only during its mission (UX-039) closes at it, after the rows that close when it starts.
+  const at = (it) => { const m = it.cutoff && it.isMissable !== false ? store.entity(it.cutoff) : null; const o = m ? store.storyOrder(m) : null; return o === null || o === undefined ? Infinity : o + (it.window === 'during' || it.window === 'risk' ? 0.5 : 0); };
   let lists = 0, rows = 0, finds = 0;
   for (const st of STATES) {
     try { st.setup(); } catch (err) { continue; }
@@ -4099,7 +4430,7 @@ wording.forEach((examples, id) => {
       if (closers > 1 && !/In the order they close, soonest first/.test(html)) fail('closing order: ' + cl.key + ' does not say its order [' + st.name + ']');
       // UX-017: a list over 30 shown rows has a find box; a shorter one has none.
       const shownRows = (html.match(/<li class="check"/g) || []).length;
-      const hasFind = /data-input="track-find"/.test(html);
+      const hasFind = /name="find"[^>]*data-input="find-text"|data-input="find-text"[^>]*name="find"/.test(html) || /<div role="search" class="track-find">/.test(html);
       if (shownRows > 30 && !hasFind) fail('find box: ' + cl.key + ' shows ' + shownRows + ' rows and no find box [' + st.name + ']');
       if (shownRows <= 30 && hasFind) fail('find box: ' + cl.key + ' shows only ' + shownRows + ' rows but has a find box [' + st.name + ']');
       if (hasFind) finds++;
@@ -4109,10 +4440,191 @@ wording.forEach((examples, id) => {
   notes.push('closing order: ' + lists + ' list render(s), ' + rows + ' To do row(s) read in order; ' + finds + ' with a find box');
 })();
 
+/* ---------- UX-042: a checklist's find is in the address ----------
+ * #/track/<list>?find=<words>: the box shows the words, every row printed
+ * holds them in its printed text, and the To do heading counts what the find
+ * leaves out of the whole ("To do 4 of 135"). A find for a held entry's name
+ * prints no row for it: rows match on what the page prints. Each check
+ * counts what it compared and fails on none. */
+caseOf(function trackFindInAddress() {
+  const r = routes.find((x) => x.pattern === '/track/:list');
+  if (!r) { fail('find in address: /track/:list missing'); return; }
+  const txt = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').toLowerCase();
+  const rowsIn = (html) => [...String(html).matchAll(/<li class="check"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  let finds = 0, heldTried = 0;
+  [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
+    try { st.setup(); } catch (err) { return; }
+    const where = ' [' + st.name + ']';
+    store.checklists().forEach((cl) => {
+      if (!VCA.ui.visGuide(cl, {}).open) return;
+      const whole = String((r.handler({ list: cl.key }, {}) || {}).html || '');
+      if (!/<div role="search" class="track-find">/.test(whole)) return;
+      const todoAll = +(((/aria-label="To do"><header class="shead"><div class="shead-row"><h2 class="shead-title">To do<span class="shead-count">([\d,]+)</.exec(whole)) || [])[1] || '0').replace(/,/g, '');
+      // A word from a printed, open row's name.
+      const open = rowsIn(whole).find((li) => !/data-veiled/.test(li));
+      const lab = open ? txt((/<span class="check-label">([\s\S]*?)<\/span>/.exec(open) || [])[1] || '') : '';
+      const word = (lab.match(/[a-z]{5,}/) || [])[0];
+      if (!word) return;
+      const html = String((r.handler({ list: cl.key }, { find: word }) || {}).html || '');
+      finds++;
+      if (!new RegExp('name="find"[^>]*value="' + word + '"|value="' + word + '"[^>]*name="find"').test(html)) fail('find in address: ' + cl.key + ' ?find=' + word + ' is not in the box' + where);
+      const rows = rowsIn(html);
+      if (!rows.length) fail('find in address: ' + cl.key + ' ?find=' + word + ' prints no row, though a row holds it' + where);
+      rows.forEach((li) => { if (txt(li).indexOf(word) < 0) fail('find in address: ' + cl.key + ' ?find=' + word + ' prints a row without it' + where); });
+      const m = /<h2 class="shead-title">To do<span class="shead-count">(\d+) of (\d+)</.exec(html);
+      if (todoAll && !m) fail('find in address: ' + cl.key + ' ?find=' + word + ': the To do heading does not count "n of ' + todoAll + '"' + where);
+      else if (m && +m[2] !== todoAll) fail('find in address: ' + cl.key + ' To do counts ' + m[1] + ' of ' + m[2] + ', but the list has ' + todoAll + ' to do' + where);
+      // A held row's name finds nothing.
+      cl.items.forEach((it) => {
+        if (!it.entity || heldTried > 40) return;
+        const e = store.entity(it.entity);
+        if (!e || vis.entity(e).open || !e.name || e.name.length < 5) return;
+        if (vis.item(it).open) return;
+        const hh = String((r.handler({ list: cl.key }, { find: e.name }) || {}).html || '');
+        heldTried++;
+        rowsIn(hh).forEach((li) => { const tok = /data-item="([^"]+)"/.exec(li); const k = tok ? VCA.ui.itemFromToken(tok[1]) : ''; if (k === it.key || k === it.tickKey) fail('find in address: ' + cl.key + ' finds the held row ' + it.key + ' by its name' + where); });
+      });
+    });
+  });
+  if (!finds) fail('find in address: no list with a find box was read');
+  notes.push('find in address: ' + finds + ' find(s) read, ' + heldTried + ' held name(s) tried');
+})();
+
+/* ---------- UX-039: a row had only during its mission ----------
+ * missable.window "during": the thing is had inside the cutoff mission, not
+ * before it starts. At every position, on every page that prints such a row
+ * (the Before page of its mission, each list holding it, Today, Catch up):
+ * the row never says "Gone once you start", and never sits under "Do first",
+ * nor does its note. On every closing point's Before page, "closes N tracked
+ * things" equals the rows it lists under "Still open". In closing order such a row follows the
+ * rows that close when its mission starts (a planted row checks it). Each
+ * check says how many it compared and fails on none.
+ * Schema 10 adds "risk": not had inside the mission, but can be lost by what
+ * happens inside it. Such a row is held to the same places, reads "Can be lost
+ * during", and Today, when the next closing point holds one open, says "can
+ * be lost during it". A "during" row reads "Only during". */
+caseOf(function duringWindow() {
+  const rBefore = routes.find((r) => r.pattern === '/before/:mission?');
+  const rList = routes.find((r) => r.pattern === '/track/:list');
+  const rToday = routes.find((r) => r.pattern === '/today'), rCatch = routes.find((r) => r.pattern === '/catch-up');
+  if (!rBefore || !rList || !rToday || !rCatch) { fail('during: a route is missing'); return; }
+  const inside = (it) => it.window === 'during' || it.window === 'risk';
+  const during = VCA.views.trackedItems().filter(inside);
+  const duringKeys = new Set(), duringClaims = new Set(), missions = new Set(), lists = new Set(), winOf = new Map();
+  store.checklists().forEach((cl) => cl.items.forEach((it) => {
+    if (!inside(it)) return;
+    duringKeys.add(it.key); if (it.tickKey) duringKeys.add(it.tickKey); if (it.claim) duringClaims.add(it.claim);
+    winOf.set(it.key, it.window); if (it.tickKey) winOf.set(it.tickKey, it.window);
+    missions.add(it.cutoff); lists.add(cl.key);
+  }));
+  during.forEach((it) => { duringKeys.add(it.key); winOf.set(it.key, it.window); if (it.claim) duringClaims.add(it.claim); missions.add(it.cutoff); });
+  const riskN = [...winOf.values()].filter((w) => w === 'risk').length;
+  if (!riskN) fail('during: no row is marked "risk", so its wording cannot be compared');
+  if (!duringKeys.size) { fail('during: no row is marked "during", so nothing can be compared'); return; }
+  // Every closing point's Before page is read for its count; the marked rows' missions for the rest.
+  (VCA.views.closingPoints ? VCA.views.closingPoints() : []).forEach((p) => missions.add(p.mission.key));
+  const sectionOf = (html, label) => { const i = html.indexOf('<section class="stack" aria-label="' + label + '">'); if (i < 0) return null; const j = html.indexOf('</section>', i); return html.slice(i, j < 0 ? html.length : j); };
+  const rowsIn = (html) => [...String(html).matchAll(/<li class="check"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  const keyOf = (li) => { const m = /data-item="([^"]+)"/.exec(li); return m ? VCA.ui.itemFromToken(m[1]) : null; };
+  let rowsRead = 0, doFirstRead = 0, ledesRead = 0, stillRead = 0, riskRead = 0, todayRisk = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const where = ' [' + st.name + ']';
+    const pages = [];
+    missions.forEach((mk) => { const m = store.entity(mk); if (m) pages.push(['before ' + mk, String((rBefore.handler({ mission: m.slug }, {}) || {}).html || ''), mk]); });
+    lists.forEach((lk) => pages.push(['list ' + lk, String((rList.handler({ list: lk }, {}) || {}).html || ''), null]));
+    const todayHtml = String((rToday.handler({}, {}) || {}).html || '');
+    pages.push(['today', todayHtml, null]);
+    const np = VCA.views.nextClosing ? VCA.views.nextClosing() : null;
+    if (np && !np.ponr && VCA.views.openAt(np).some((it) => it.window === 'risk')) {
+      todayRisk++;
+      if (!/can be lost during it/.test(todayHtml)) fail('during: Today does not say what "can be lost during" ' + np.mission.key + where);
+    }
+    pages.push(['catch up', String((rCatch.handler({}, {}) || {}).html || ''), null]);
+    pages.forEach(([name, html, mk]) => {
+      if (/\b(?:mission|Chapter) (?:null|undefined)\b/.test(html)) fail('during: ' + name + ' prints a mission or chapter as null' + where);
+      rowsIn(html).forEach((li) => {
+        const k = keyOf(li);
+        if (!k || !duringKeys.has(k)) return;
+        rowsRead++;
+        if (/Gone once you start/.test(li)) fail('during: ' + k + ' says "Gone once you start" on ' + name + where);
+        // A row still ahead says when it closes; the wording must be its window's.
+        const says = /Only during /.test(li) ? 'during' : /Can be lost during /.test(li) ? 'risk' : /Gone once you start /.test(li) ? 'before' : null;
+        if (says) { if (winOf.get(k) === 'risk') riskRead++; if (says !== winOf.get(k)) fail('during: ' + k + ' (' + winOf.get(k) + ') reads as "' + says + '" on ' + name + where); }
+      });
+      if (!mk) return;
+      const doFirst = sectionOf(html, 'Do first');
+      if (doFirst !== null) {
+        doFirstRead++;
+        rowsIn(doFirst).forEach((li) => { const k = keyOf(li); if (k && duringKeys.has(k)) fail('during: ' + k + ' is listed under "Do first" on ' + name + where); });
+        duringClaims.forEach((ck) => { if (doFirst.indexOf('href="' + VCA.href('claim', ck) + '"') >= 0) fail('during: the note ' + ck + ' of a row had during the mission is under "Do first" on ' + name + where); });
+      }
+      const lede = /Starting this mission closes (\d+) tracked thing/.exec(html.replace(/<[^>]+>/g, ' '));
+      if (lede) {
+        ledesRead++;
+        const still = sectionOf(html, 'Still open') || '';
+        // Rows the rule holds are counted by the veil right after the rows ("6
+        // held back"); the notes' fold below has a veil of its own.
+        const notesAt = still.indexOf('<span class="fold-sum">What the notes say');
+        const rowsPart = notesAt < 0 ? still : still.slice(0, still.lastIndexOf('<details', notesAt));
+        const bare = rowsPart.replace(/<li class="check"[\s\S]*?<\/li>/g, '');
+        const listed = rowsIn(rowsPart).length, held = +((/<div class="veil"[^>]*>[\s\S]*?<b>(\d+) held back<\/b>/.exec(bare) || [])[1] || 0);
+        if (+lede[1] !== listed + held) fail('during: ' + name + ' says starting it closes ' + lede[1] + ' tracked thing(s) but lists ' + listed + ' under "Still open" (' + held + ' held)' + where);
+      }
+      const stillAll = sectionOf(html, 'Still open');
+      if (stillAll !== null) {
+        stillRead++;
+        rowsIn(stillAll).forEach((li) => { const k = keyOf(li); if (k && duringKeys.has(k)) fail('during: ' + k + ' is under "Still open" (closes when it starts) on ' + name + where); });
+      }
+    });
+  }
+  if (!rowsRead) fail('during: no marked row was read on any page');
+  if (!doFirstRead) fail('during: no "Do first" section was read');
+  if (!ledesRead) fail('during: no Before page lede with a count was read');
+  if (!stillRead) fail('during: no "Still open" section was read');
+  // Today, with the reader placed just before each risk row's mission.
+  during.filter((it) => it.window === 'risk').forEach((it) => {
+    const ms = store.missions(), i = ms.findIndex((m) => m.key === it.cutoff);
+    for (let k = i - 1; k >= 0; k--) {
+      profile.reset(); profile.set({ ceiling: 3 }); profile.placeAt({ mission: ms[k].key });
+      const np = VCA.views.nextClosing ? VCA.views.nextClosing() : null;
+      if (!np || np.mission.key !== it.cutoff) continue;
+      if (!VCA.views.openAt(np).some((x) => x.window === 'risk')) break;
+      todayRisk++;
+      const t = String((rToday.handler({}, {}) || {}).html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      if (!/can be lost during it/.test(t)) fail('during: Today, just before ' + it.cutoff + ', does not say what "can be lost during it"');
+      break;
+    }
+  });
+  profile.reset();
+  if (!riskRead) fail('during: no "risk" row was read on any page');
+  if (!todayRisk) fail('during: no position had a "risk" row open at the next closing point, so Today was not compared');
+  // Closing order: a row planted to close when a during row's mission starts
+  // sorts before it, though the list puts it after.
+  let planted = 0;
+  const cl = store.checklists().find((c) => c.items.some((it) => it.window === 'during' && it.isMissable !== false && !it.group));
+  if (cl) {
+    const d = cl.items.find((it) => it.window === 'during' && it.isMissable !== false && !it.group);
+    const plant = Object.assign({}, d, { key: cl.key + '/smoke-plant-before', tickKey: cl.key + '/smoke-plant-before', entity: null, claim: null, label: 'Smoke plant', labelIsOwn: true, window: 'before' });
+    const idx = cl.items.indexOf(d);
+    profile.reset(); profile.set({ ceiling: 3 }); profile.placeAt({ stage: 'before' });
+    cl.items.splice(idx + 1, 0, plant);
+    try {
+      const html = String((rList.handler({ list: cl.key }, {}) || {}).html || '');
+      const order = rowsIn(html).map(keyOf);
+      const a = order.indexOf(plant.key), b = order.indexOf(d.key) >= 0 ? order.indexOf(d.key) : order.indexOf(d.tickKey);
+      if (a < 0 || b < 0) fail('during: the planted closing-order rows were not printed on ' + cl.key);
+      else { planted++; if (!(a < b)) fail('during: on ' + cl.key + ' a row closing when ' + d.cutoff + ' starts is listed after ' + d.key + ', which is had during it'); }
+    } finally { cl.items.splice(cl.items.indexOf(plant), 1); profile.reset(); }
+  }
+  if (!planted) fail('during: the closing-order plant found no list to plant in');
+  notes.push('during: ' + duringKeys.size + ' marked key(s); ' + rowsRead + ' row render(s) read, ' + doFirstRead + ' "Do first" section(s), ' + ledesRead + ' Before ledes compared with their rows, ' + stillRead + ' "Still open" section(s); closing order planted ' + planted + '; risk: ' + riskN + ' key(s), ' + riskRead + ' row render(s), Today compared at ' + todayRisk + ' position(s)');
+})();
+
 /* ---------- Track's total counts a shared row once (round seven) ----------
  * A row on two lists is counted on each list's own line, but Track's
  * total across all lists counts it once, as Catch up does. */
-(function trackTotalOnce() {
+caseOf(function trackTotalOnce() {
   const track = routes.find((r) => r.pattern === '/track'), cu = routes.find((r) => r.pattern === '/catch-up');
   if (!track || !cu) { fail('track total: a route is missing'); return; }
   const text = (r) => String((r.handler({}, {}) || {}).html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -4139,7 +4651,7 @@ wording.forEach((examples, id) => {
  * are open to this reader; each "Did you know" note is open and confirmed or
  * reported; each kind's face opens. The same date gives the same choice.
  * The page itself is rendered for each of these days in the main loop. */
-(function frontChoiceRule() {
+caseOf(function frontChoiceRule() {
   if (!VCA.views || !VCA.views.frontChoice || !VCA.views.featureCandidates) { fail('front page: VCA.views.frontChoice or featureCandidates is missing'); return; }
   // Written apart from the view's own test, so one cannot drift with the other.
   const answerTag = /^(cheats?|exploits?|glitch(es)?|bugs?|codes?|safe-codes?|error-code)$/;
@@ -4225,14 +4737,14 @@ wording.forEach((examples, id) => {
     huntedAll += hunted; huntFailsAll += huntFails;
   }
   notes.push('front page: day lines hunted on ' + huntedAll + ' day(s) across all positions, ' + huntFailsAll + ' finding(s) in all');
-  notes.push('front page: ' + frontRenders + ' full renders over 14 days; ' + seen.join('; '));
+  notes.push(late('front page: {frontRenders} full renders over 14 days; ' + seen.join('; ')));
 })();
 
 // The tile credits under Browse (D-078, D-091): one credit per tile picture,
 // drawn from the same pictures; a held picture takes its credit with it,
 // with no gap and no count. Each face in turn is held by force and the page
 // drawn again.
-(function frontTileCredits() {
+caseOf(function frontTileCredits() {
   if (!VCA.views || !VCA.views.frontPage) return;
   const tileImgs = (html) => (html.match(/<span class="fp-tile-pic"><img [^>]*>/g) || []).length;
   const creditLine = (html) => { const m = /<p class="fp-credits">([\s\S]*?)<\/p>/.exec(html); return m ? m[1] : ''; };
@@ -4278,18 +4790,148 @@ expected.forEach((p) => {
   fail('route missing from the blueprint table: ' + p);
 });
 
-const otherStale = otherUsesStale();
-otherStale.forEach((u) => notes.push('other-name uses: "' + u.phrase + '" (' + u.where + ') no longer occurs in the data; take it out of tools/other-name-uses.json'));
-const otherSummary = 'other-name uses: ' + OTHER_USES.length + ' reviewed phrase(s), ' + new Set(OTHER_USES.map((u) => u.phrase)).size + ' distinct; ' +
-  OTHER_SEEN.size + ' met by the leak hunt (' + [...OTHER_SEEN.values()].reduce((a, b) => a + b, 0) + ' use(s)); ' + otherStale.length + ' no longer in the data';
-console.log('smoke: ' + routes.length + ' routes, ' + STATES.length + ' reader positions, ' + calls + ' renders');
-console.log('smoke: ' + otherSummary + '; not-this-person phrases: ' + PHRASES);
-if (VERBOSE) notes.forEach((n) => console.log('  note: ' + n));
-if (failures.length) {
-  const shown = failures.slice(0, 60);
-  shown.forEach((f) => console.log('  FAIL ' + f));
-  if (failures.length > shown.length) console.log('  … and ' + (failures.length - shown.length) + ' more');
-  console.log('smoke: ' + failures.length + ' failure(s)');
-  process.exit(1);
+/* ---------- the report ----------
+ * This run's segments and what the report needs from this process; then, in
+ * the gate's run, the merge of this one result and the report. A shard
+ * writes its result for --merge instead. */
+segBegin('end'); segClose();
+const RESULT = {
+  shard: RUN.shard, only: RUN.only,
+  states: STATES.map((st) => st.name), cases: caseList(),
+  maps: MAPS.map((m) => ({ name: m.name, cap: m.cap, dedup: m.dedup })),
+  segments: SEG.filter((s) => s.label !== 'end').map((s) => ({ label: s.label, ran: s.ran, failures: s.failures, notes: s.notes, maps: s.maps, counters: s.counters, seconds: s.seconds })),
+  meta: {
+    routes: routes.length,
+    otherUses: OTHER_USES.length, otherDistinct: new Set(OTHER_USES.map((u) => u.phrase)).size,
+    otherStale: otherUsesStale().map((u) => ({ phrase: u.phrase, where: u.where })),
+    kept: !!KEPT, ahead: AHEAD ? !!store.claim(AHEAD.key) : null, clip: CLIP ? !!store.claim(CLIP.key) : null,
+    fix: FIX ? { key: FIX.key, taken: !!store.claim(FIX.key) } : null
+  }
+};
+if (RUN.shard) {
+  fs.writeFileSync(RUN.out, JSON.stringify(RESULT));
+  const ran = RESULT.segments.filter((s) => s.ran && /^(pos|case):/.test(s.label));
+  const renders = RESULT.segments.reduce((a, s) => a + (s.counters.calls || 0), 0);
+  console.log('smoke: shard ' + RUN.shard.i + '/' + RUN.shard.n + ': ' + ran.filter((s) => s.label.startsWith('pos:')).length + ' position(s), ' +
+    ran.filter((s) => s.label.startsWith('case:')).length + ' case(s), ' + renders + ' renders, ' + Math.round(RESULT.segments.reduce((a, s) => a + s.seconds, 0)) + ' s');
+  process.exit(0);
 }
-console.log('smoke: ok');
+finalReport(mergeResults([RESULT]));
+
+// The shards' results in the order of one unsharded run: loading, the
+// positions in order, then each case and the lines after it. Each position and
+// each case must come from exactly one shard (or, with --only, none); what
+// every shard does alike comes from shard 1, and the others must agree.
+function mergeResults(parts) {
+  const bad = [];
+  const one = parts[0];
+  if (!one) { console.error('smoke: nothing to merge'); process.exit(1); }
+  const n = one.shard ? one.shard.n : 1;
+  const seenShard = new Set();
+  parts.forEach((p) => {
+    if (JSON.stringify(p.states) !== JSON.stringify(one.states) || JSON.stringify(p.cases) !== JSON.stringify(one.cases)) bad.push('shards disagree on the positions or the cases (were they run on the same files?)');
+    const i = p.shard ? p.shard.i : 1;
+    if ((p.shard ? p.shard.n : 1) !== n) bad.push('shards of different splits: ' + (p.shard ? p.shard.n : 1) + ' and ' + n);
+    if (seenShard.has(i)) bad.push('shard ' + i + '/' + n + ' given twice');
+    seenShard.add(i);
+  });
+  for (let i = 1; i <= n; i++) if (!seenShard.has(i)) bad.push('shard ' + i + '/' + n + ' is missing');
+  const first = parts.find((p) => !p.shard || p.shard.i === 1) || one;
+  const segsOf = (p, label) => p.segments.filter((s) => s.label === label);
+  const order = ['load'].concat(one.states.map((s) => 'pos:' + s), ['tail:pages'], ...one.cases.map((c) => ['case:' + c, 'tail:' + c]));
+  const segs = [];
+  order.forEach((label) => {
+    if (/^(pos|case):/.test(label)) {
+      const got = [];
+      parts.forEach((p) => segsOf(p, label).forEach((s) => { if (s.ran) got.push(s); }));
+      if (got.length > 1) bad.push(label.replace(':', ' ') + ' ran in ' + got.length + ' shards');
+      if (!got.length && !one.only) bad.push(label.replace(':', ' ') + ' ran in no shard');
+      got.slice(0, 1).forEach((s) => segs.push(s));
+    } else {
+      const mine = segsOf(first, label);
+      const sig = (list) => JSON.stringify(list.map((s) => [s.failures, s.notes]));
+      parts.forEach((p) => { if (p !== first && sig(segsOf(p, label)) !== sig(mine)) bad.push('shards disagree on what they all run (' + label + ')'); });
+      mine.forEach((s) => segs.push(s));
+    }
+  });
+  const R = { failures: [], notes: [], maps: {}, counters: {}, segments: segs, meta: first.meta, routes: first.meta.routes,
+    positions: one.states.length, allPositions: one.states.every((s) => segs.some((x) => x.label === 'pos:' + s)),
+    only: one.only, shards: parts.map((p) => ({ i: p.shard ? p.shard.i : 1, renders: p.segments.reduce((a, s) => a + ((s.ran || !/^(pos|case):/.test(s.label)) && (p === first || !/^(load|tail:|end)/.test(s.label)) ? (s.counters.calls || 0) : 0), 0) })) };
+  one.maps.forEach((m) => { R.maps[m.name] = new Map(); });
+  segs.forEach((s) => {
+    s.failures.forEach((f) => R.failures.push(f));
+    s.notes.forEach((x) => R.notes.push(x));
+    Object.keys(s.counters).forEach((k) => { R.counters[k] = (R.counters[k] || 0) + s.counters[k]; });
+    one.maps.forEach((m) => (s.maps[m.name] || []).forEach(([key, values]) => {
+      const map = R.maps[m.name];
+      if (!map.has(key)) map.set(key, []);
+      const list = map.get(key);
+      values.forEach((v) => { if (list.length < m.cap && (!m.dedup || list.indexOf(v) < 0)) list.push(v); });
+    }));
+  });
+  bad.forEach((b) => R.failures.push('shards: ' + b));
+  return R;
+}
+
+// Everything that needs the whole run, then the report. The words are the
+// ones the checks printed before the run could be split.
+function finalReport(R) {
+  const failures = R.failures, notes = R.notes, C = R.counters, M = R.meta;
+  const fail = (msg) => failures.push(msg);
+  for (let i = 0; i < notes.length; i++) {
+    if (typeof notes[i] === 'string' && notes[i].indexOf(lateMark()) === 0) notes[i] = notes[i].slice(lateMark().length).replace(/\{(\w+)\}/g, (x, k) => String(C[k] || 0));
+  }
+  // The fixtures met on the route table: only a run of every position can say
+  // one was never met.
+  if (R.allPositions) {
+    if (!M.kept || !C.kept) fail('kept fixture: the fixture title was never held, so the kept-name rule was not tested');
+    if (!C.street) fail('street fixture: no held one-word mission at any position, so the street rule was not tested');
+    else notes.push('street fixture: ' + C.street + ' held one-word mission(s) checked; a street keeps its name, the mission stays held');
+    if (M.ahead !== null) {
+      if (!M.ahead) fail('ahead fixture: the store did not take the fixture note');
+      else if (!C.ahead) fail('ahead fixture: its action was never offered within the horizon, so the path was not tested');
+      notes.push('ahead fixture: action offered within the horizon ' + (C.ahead || 0) + ' time(s); never past it');
+    }
+    if (M.clip !== null) {
+      if (!M.clip) fail('clip fixture: the store did not take the fixture note');
+      else if (!C.clipHeld) fail('clip fixture: no page drew the clipped title while the name was held, so the clip boundary was not tested');
+      notes.push('clip fixture: clipped title drawn ' + (C.clipHeld || 0) + ' time(s) with the name held, ' + (C.clipOpen || 0) + ' with it open');
+    }
+    if (M.fix) {
+      if (!M.fix.taken) fail('fixture: the store did not take the fixture note');
+      else if (!C.fixAction) fail('fixture: the Changes page never showed the held note\'s action, so the held-with-an-action path was not tested');
+      notes.push('fixture: ' + M.fix.key + ' held on ' + (C.fixHeld || 0) + ' renders; its action shown on the Changes page ' + (C.fixAction || 0) + ' time(s)');
+    }
+  } else notes.push('route-table fixtures (kept, street, ahead, clip, held note) not judged: not every position ran');
+  (R.maps.pageFaults || new Map()).forEach((wheres, id) => {
+    const [kind, state, what] = id.split('|');
+    fail(kind + ' [' + state + ']: ' + what + ' at ' + wheres.join('; '));
+  });
+  (R.maps.leaks || new Map()).forEach((wheres, id) => {
+    const [kind, state, name] = id.split('|');
+    fail('spoiler leak [' + state + ']: held name "' + name + '" ' + (kind === 'address' ? 'spelled in an address' : kind === 'text' ? 'in page text' : 'in page text, read as another name but in no reviewed phrase of tools/other-name-uses.json') + ' at ' + wheres.join('; '));
+  });
+  (R.maps.wording || new Map()).forEach((examples, id) => {
+    const [kind, state] = id.split('|');
+    fail('redaction wording [' + state + ']: ' + kind + ': ' + examples.map((e) => '"' + e.slice(0, 160) + '"').join('; '));
+  });
+  M.otherStale.forEach((u) => notes.push('other-name uses: "' + u.phrase + '" (' + u.where + ') no longer occurs in the data; take it out of tools/other-name-uses.json'));
+  const other = Object.keys(C).filter((k) => /^other:/.test(k) && C[k] > 0);
+  const otherSummary = 'other-name uses: ' + M.otherUses + ' reviewed phrase(s), ' + M.otherDistinct + ' distinct; ' +
+    other.length + ' met by the leak hunt (' + other.reduce((a, k) => a + C[k], 0) + ' use(s)); ' + M.otherStale.length + ' no longer in the data';
+  console.log('smoke: ' + M.routes + ' routes, ' + R.positions + ' reader positions, ' + (C.calls || 0) + ' renders');
+  console.log('smoke: ' + otherSummary + '; not-this-person phrases: ' + (C.phrases || 0));
+  if (R.shards.length > 1) console.log('smoke: ' + R.shards.length + ' shards: ' + R.shards.sort((a, b) => a.i - b.i).map((s) => s.renders).join(' + ') + ' = ' + R.shards.reduce((a, s) => a + s.renders, 0) + ' renders');
+  if (R.only) console.log('smoke: only ' + R.only.join(', ') + ' (not the gate: the full run is)');
+  if (RUN.times || ARGV.includes('--times')) R.segments.filter((s) => s.seconds >= 0.5).forEach((s) => console.log('  time: ' + s.seconds.toFixed(1) + ' s  ' + s.label));
+  if (VERBOSE) notes.forEach((n) => console.log('  note: ' + n));
+  if (failures.length) {
+    const shown = failures.slice(0, 60);
+    shown.forEach((f) => console.log('  FAIL ' + f));
+    if (failures.length > shown.length) console.log('  … and ' + (failures.length - shown.length) + ' more');
+    console.log('smoke: ' + failures.length + ' failure(s)');
+    process.exit(1);
+  }
+  console.log('smoke: ok');
+  process.exit(0);
+}

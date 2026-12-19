@@ -1406,9 +1406,9 @@ textarea.field-ctl { resize: vertical; font-family: var(--font-mono); font-size:
 .peeked-text { display: flex; gap: var(--s-2); align-items: flex-start; min-width: 0; flex: 1 1 14rem; margin: 0; }
 .peeked-text .ico { margin-top: .2em; }
 
-/* bulk answers on Catch up: wrap, never overflow */
-.bulk { gap: var(--s-2); }
-.bulk .btn { white-space: normal; text-align: left; }
+/* bulk answers on Catch up: one row of three short buttons (UX-041) */
+.bulk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.bulk .btn { white-space: normal; text-align: center; padding-inline: .4em; font-size: var(--t-sm); }
 
 /* a row kept on a list though probably not missable: information, not a warning (round four) */
 .due.is-calm { font-weight: 400; border-style: dotted; color: var(--ink-2); }

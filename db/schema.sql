@@ -64,7 +64,7 @@
 -- data/vocab.json (they are marked "seeded from data").
 -- =====================================================================
 
-PRAGMA user_version = 8;   -- schema version; bump on any DDL change
+PRAGMA user_version = 10;   -- schema version; bump on any DDL change
 
 CREATE TABLE schema_info (
   key   TEXT PRIMARY KEY,
@@ -1214,6 +1214,12 @@ END;
 -- One row per thing that can be missed (mission, collectible, trophy,
 -- weapon, conversation...). The cutoff itself is a cutoff-before
 -- relation, so a thing can have more than one.
+-- cutoff_window (schema 9) says when, at that mission, it is had:
+-- 'before' (the default) it must be done before the mission starts;
+-- 'during' it is had only inside the mission, and is gone once the mission
+-- is over; 'risk' (schema 10) it is neither done before the mission nor had
+-- inside it, but can be lost by what happens inside it. 'during' and 'risk'
+-- need exactly one cutoff, a mission (the build checks).
 CREATE TABLE missable (
   entity_id   INTEGER PRIMARY KEY REFERENCES entity (entity_id) ON DELETE CASCADE,
   recovery    TEXT NOT NULL DEFAULT 'unknown' REFERENCES miss_recovery (code),
@@ -1221,7 +1227,8 @@ CREATE TABLE missable (
   stakes      TEXT NOT NULL DEFAULT 'unknown' REFERENCES miss_stakes (code),
   replaceable_by TEXT,                   -- where an equivalent can be had
   claim_id    INTEGER REFERENCES claim (claim_id),
-  note        TEXT
+  note        TEXT,
+  cutoff_window TEXT NOT NULL DEFAULT 'before' CHECK (cutoff_window IN ('before', 'during', 'risk'))
 ) STRICT;
 
 -- Escape hatch for long-tail facts that do not yet earn a column:
