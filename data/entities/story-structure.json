@@ -893,7 +893,9 @@
       "protagonist": "lucia",
       "giver": "character:jason-duval",
       "point_of_no_return": false,
-      "missable": {"never": "story-structure.play-nurse-reward"},
+      "missable": {
+        "never": "story-structure.play-nurse-reward"
+      },
       "unlocks": [],
       "mission_reward": {
         "value": "A better relationship with Jason",
@@ -4026,7 +4028,11 @@
     ],
     "attrs": {
       "role": "protagonist",
-      "first_chapter": 1
+      "first_chapter": 1,
+      "billing": {
+        "value": 1,
+        "claim": "story-structure.billed-cast-jason-duval"
+      }
     },
     "sources": [
       "https://www.gtabase.com/gta-6/characters/",
@@ -4045,7 +4051,11 @@
     ],
     "attrs": {
       "role": "protagonist",
-      "first_chapter": 1
+      "first_chapter": 1,
+      "billing": {
+        "value": 2,
+        "claim": "story-structure.billed-cast-lucia-caminos"
+      }
     },
     "sources": [
       "https://www.gtabase.com/gta-6/characters/",
@@ -4064,7 +4074,11 @@
     ],
     "attrs": {
       "role": "ally",
-      "first_chapter": null
+      "first_chapter": null,
+      "billing": {
+        "value": 3,
+        "claim": "story-structure.billed-cast-cal-hampton"
+      }
     },
     "sources": [
       "https://www.gtabase.com/gta-6/characters/"
@@ -4082,7 +4096,11 @@
     ],
     "attrs": {
       "role": "contact",
-      "first_chapter": null
+      "first_chapter": null,
+      "billing": {
+        "value": 8,
+        "claim": "story-structure.billed-cast-brian-heder"
+      }
     },
     "sources": [
       "https://www.gtabase.com/gta-6/characters/"
@@ -4100,7 +4118,11 @@
     ],
     "attrs": {
       "role": "contact",
-      "first_chapter": 3
+      "first_chapter": 3,
+      "billing": {
+        "value": 4,
+        "claim": "story-structure.billed-cast-boobie-ike"
+      }
     },
     "sources": [
       "https://www.gtabase.com/gta-6/characters/"
@@ -4118,7 +4140,11 @@
     ],
     "attrs": {
       "role": "ally",
-      "first_chapter": null
+      "first_chapter": null,
+      "billing": {
+        "value": 5,
+        "claim": "story-structure.billed-cast-dre-quan-priest"
+      }
     },
     "sources": [
       "https://www.gtabase.com/gta-6/characters/"
@@ -4136,7 +4162,11 @@
     ],
     "attrs": {
       "role": "contact",
-      "first_chapter": 3
+      "first_chapter": 3,
+      "billing": {
+        "value": 7,
+        "claim": "story-structure.billed-cast-raul-bautista"
+      }
     },
     "sources": [
       "https://www.gtabase.com/gta-6/characters/"
@@ -4155,7 +4185,11 @@
     ],
     "attrs": {
       "role": null,
-      "first_chapter": null
+      "first_chapter": null,
+      "billing": {
+        "value": 6,
+        "claim": "story-structure.billed-cast-real-dimez"
+      }
     },
     "sources": [
       "https://www.gtabase.com/gta-6/characters/"
@@ -4753,7 +4787,9 @@
       "protagonist": "jason",
       "giver": "character:kenton-rees",
       "point_of_no_return": null,
-      "missable": {"never": "world-activities.kenton-maritime-dispute"},
+      "missable": {
+        "never": "world-activities.kenton-maritime-dispute"
+      },
       "unlocks": [],
       "mission_reward": {
         "value": "Kenton's next two dive sites",
@@ -5474,7 +5510,9 @@
       "protagonist": "both",
       "giver": "character:grayson-roadside-medium",
       "point_of_no_return": false,
-      "missable": {"never": "story-structure.grayson-second-reading-not-missable"},
+      "missable": {
+        "never": "story-structure.grayson-second-reading-not-missable"
+      },
       "unlocks": [],
       "mission_reward": {
         "value": "None; about $30 in the tip jar",
@@ -5697,7 +5735,9 @@
       "protagonist": "jason",
       "giver": "character:yago",
       "point_of_no_return": false,
-      "missable": {"never": "story-structure.ch3-little-cuba-race-mentoring-not-missable"},
+      "missable": {
+        "never": "story-structure.ch3-little-cuba-race-mentoring-not-missable"
+      },
       "unlocks": [
         "mission:race-against-yago"
       ],
@@ -6028,7 +6068,9 @@
       "protagonist": "both",
       "giver": "character:rosebud",
       "point_of_no_return": false,
-      "missable": {"never": "story-structure.catalan-key-oceanarium-night-job-not-missable"},
+      "missable": {
+        "never": "story-structure.catalan-key-oceanarium-night-job-not-missable"
+      },
       "unlocks": [
         "mission:watson-bay-fracking-site"
       ],
@@ -6091,7 +6133,9 @@
       "protagonist": "lucia",
       "giver": "character:yvonne",
       "point_of_no_return": false,
-      "missable": {"never": "story-structure.emerald-springs-zoo-egg-not-missable"},
+      "missable": {
+        "never": "story-structure.emerald-springs-zoo-egg-not-missable"
+      },
       "unlocks": [],
       "mission_reward": {
         "value": "$5,000, sent later",
