@@ -10,6 +10,9 @@ Read these before changing anything of substance:
 - `blueprint/01-research-contract.md` — the standard of proof for every claim
 - `blueprint/02-blueprint.md` — what is built
 - `blueprint/03-frontend-contract.md` — the interface between the scripts
+- `blueprint/05-interface-contract.md` — what a page owes its reader, with the
+  check for each rule, and the review a change to a page, a list or a control
+  goes through before it is committed
 - `DECISIONS.md` — every decision, with the options and the reason
 
 ## Layout

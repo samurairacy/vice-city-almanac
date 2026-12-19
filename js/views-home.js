@@ -1460,6 +1460,61 @@
       '<a href="' + esc(href('page', 'today')) + '">Open Today</a> · <a href="' + esc(href('page', 'me')) + '">Change</a></p>';
   }
 
+  // The brief of the next hour (UX-I01): up to three lines for a reader who
+  // is playing, each left out when it has nothing to say. What closes next,
+  // what the mission just finished opened, and whether a problem is recorded
+  // for where the reader is. It reads only the reader's own place, and only
+  // through the functions the play pages print from (nextClosing, openAt,
+  // closingTitle, problemsFor) and VCA.vis: it compares no grade and writes
+  // no name itself. briefLines gives the lines, so the smoke can count them.
+  function briefLines() {
+    var u = ui(), pr = profile(), p = pr.get(), s = store(), v = vis(), lines = [];
+    if (!pr.isSet() || p.stage !== 'playing') return lines;
+    var scope = { scope: 'front-brief' };
+    var point = nextClosing();
+    if (point) {
+      var k = missionsUntil(point), n = openAt(point).length;
+      // closingTitle is safe when the mission is held. Its "Before" is the
+      // Before page's title and is dropped here: a thing may be had inside
+      // the mission, so the line says where things close, not what to do first.
+      var title = closingTitle(point).replace(/^Before /, '');
+      lines.push({ key: 'closes', icon: 'noreturn', count: n, html: '<b>Closes next.</b> ' +
+        '<a href="' + esc(href('before')) + '">' + esc(title.charAt(0).toUpperCase() + title.slice(1)) + '</a>' +
+        esc(', ' + (k <= 1 ? 'your next story mission' : k + ' story missions away') + ': ' +
+          (n ? plural(n, 'thing') + ' you have not ticked.' : 'a point of no return, and nothing you track is open there.')) });
+    }
+    var bm = p.bookmark ? s.entity(p.bookmark) : null;
+    if (bm) {
+      // What the mission just finished opened. vis.edges leaves out a link
+      // whose note is held; split leaves out a held far end. The next story
+      // mission is not news.
+      var got = v.split(v.edges(bm, 'out', 'unlocks').map(function (r) { return s.entity(r.to); })
+        .filter(function (e) { return e && e.type !== 'mission'; }), scope).shown;
+      if (got.length) {
+        lines.push({ key: 'opened', icon: 'star', count: got.length, html: '<b>Just opened.</b> ' +
+          got.slice(0, 3).map(function (e) { return u.entityChip(e); }).join(' ') +
+          (got.length > 3 ? ' <a href="' + esc(href('entity', bm.key)) + '">' + esc('and ' + (got.length - 3) + ' more') + '</a>' : '') });
+      }
+    }
+    // Known problems for the last story mission and the next one: the same
+    // two the Stuck page puts first, counted through the rule.
+    var here = [bm, pr.nextMission ? pr.nextMission() : null].filter(Boolean).map(function (m) { return m.key; });
+    var probs = here.length && views().problemsFor ? v.split(views().problemsFor(here), scope).shown : [];
+    if (probs.length) {
+      lines.push({ key: 'stuck', icon: 'gap', count: probs.length, html: '<b>Stuck here?</b> ' +
+        '<a href="' + esc(href('page', 'stuck')) + '">' + esc(plural(probs.length, 'known problem')) + '</a>' +
+        esc(' where you are.') });
+    }
+    return lines;
+  }
+  function frontBrief() {
+    var lines = briefLines();
+    if (!lines.length) return '';
+    return '<ul class="fp-brief" aria-label="Your next hour">' + lines.map(function (l) {
+      return '<li data-brief="' + esc(l.key) + '">' + ui().icon(l.icon) + '<span>' + l.html + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
   function frontWelcome() {
     var u = ui(), m = store().meta, c = m.counts || {};
     // A reader who has said where they are has read the welcome: their own
@@ -1469,7 +1524,7 @@
     var out = u.pageHead('Welcome to the Vice City Almanac', set ? {} : {
       lede: 'A sourced guide to Grand Theft Auto VI: missions, places, vehicles, weapons, collectibles and the rest, every fact tied to the pages and player reports it comes from. Each note carries a grade for how well it is known, and nothing is shown that lies ahead of where you have told it you are.'
     });
-    if (set) out += frontPlace();
+    if (set) out += frontPlace() + frontBrief();
     out += '<form role="search" class="fp-search" data-submit="search">' + u.field({
       type: 'search', name: 'q', label: 'Search the Almanac',
       placeholder: 'Ask a question or type a name' // COPY (fits a 320 px screen)
@@ -1645,6 +1700,8 @@
   VCA.views = VCA.views || {};
   VCA.views.frontPage = frontPage;
   VCA.views.frontChoice = frontChoice;
+  VCA.views.frontBrief = frontBrief;
+  VCA.views.briefLines = briefLines;
   VCA.views.featureCandidates = featureCandidates;
   // The parts the day decides, as printed: smoke hunts these for every day
   // the rotation reaches (spoiler review, D-091).

@@ -6,6 +6,9 @@ wrong or missing, raise it with the overseer; do not work around it locally.
 
 Read [`02-blueprint.md`](02-blueprint.md) first.
 
+What a page owes its reader, with the check that stands behind each rule, and the review that keeps it so are
+in [`05-interface-contract.md`](05-interface-contract.md). Read it before adding or changing a page, a list or a control.
+
 ## Ground rules
 
 - Plain scripts, loaded in this order by `index.html`, each an IIFE that adds
@@ -335,6 +338,14 @@ only. It also points the You tile at `#/today` once a place is set and at
 `#/me` before. A link that means the reader's Today is `VCA.href('page',
 'today')`; a link that means home is `#/`.
 
+The brief of the next hour. Under the place line, a reader who is playing gets up to three lines, each left
+out when it has nothing to say: what closes next (the play pages' `nextClosing`, `missionsUntil`, `openAt`,
+`closingTitle`), what the story mission just finished opened (its "unlocks" links through `vis.edges`, the far
+ends through `vis.split`, as chips), and how many known problems are recorded for the last and the next story
+mission (`VCA.views.problemsFor` through `vis.split`). It reads the reader's own place and nothing else, compares
+no grade, and writes no name itself. It says where things close, never what to do first: a thing may be had
+inside the mission that closes it.
+
 Shared from the views, for the front page (D-091):
 
 ```
@@ -342,6 +353,8 @@ VCA.views.frontPage(date?)      the front page; date 'YYYY-MM-DD', default today
 VCA.views.frontChoice(date)     → {day, feature, featureCount, behindCount, dyk, dykCount, faces}: all the day decides
 VCA.views.featureCandidates()   the features this reader may get, in rotation order
 VCA.views.frontDaily(choice)    the featured entry and "Did you know" as printed for one day (smoke hunts every day)
+VCA.views.frontBrief()          the brief of the next hour, for a reader who is playing ('' for any other)
+VCA.views.briefLines()          → [{key: 'closes'|'opened'|'stuck', icon, count, html}]: the brief's lines
 VCA.views.kindGroups()          (views-ref) Browse's groups of kinds: [[group, [type]]]
 VCA.views.typeCard(t, {face})   (views-ref) Browse's card for a kind, with an optional picture
 VCA.views.typeTile(t, {picture}) (views-ref) the front page's tile for a kind: picture or icon, name, count

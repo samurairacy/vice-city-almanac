@@ -2058,7 +2058,8 @@ function titleCheck(out, state, where) {
   const t = String((out && out.title) || '');
   if (t && realRedact(t) !== t) pageFault('tab title', state, 'the redactor would change it', where);
 }
-// The two chapter pickers (setup step 2, the select on You) print every
+// The two chapter pickers (setup step 2, the select on You), and the chapter
+// page's tabs (UX-040), print every
 // chapter's bare number, ahead of the reader too: the control picks one of
 // five (overseer's ruling, 20 Dec; chapterPickersNumbered checks them). Only a
 // bare "Chapter N" label of those two controls is passed over here; a named
@@ -2066,7 +2067,9 @@ function titleCheck(out, state, where) {
 function pickerNumbersOut(html) {
   return String(html || '')
     .replace(/(<button\b[^>]*\bdata-act="setup-chapter"[^>]*>(?:<span>)?)Chapter [1-5]((?:<\/span>)?<\/button>)/g, '$1$2')
-    .replace(/<select data-change="me-chapter">[\s\S]*?<\/select>/g, (sel) => sel.replace(/(<option value="[1-5]"[^>]*>)Chapter [1-5](<\/option>)/g, '$1$2'));
+    .replace(/<select data-change="me-chapter">[\s\S]*?<\/select>/g, (sel) => sel.replace(/(<option value="[1-5]"[^>]*>)Chapter [1-5](<\/option>)/g, '$1$2'))
+    // UX-040: the chapter page's five tabs, "Ch N", by the same ruling.
+    .replace(/(<a class="tab" href="#\/chapter\/[1-5]"[^>]*><span>)Ch [1-5](<\/span>)/g, '$1$2');
 }
 function pageChecks(ctx, html, state, where) {
   if (!ctx) return;
@@ -2405,6 +2408,7 @@ interfaceRules();
 listViewRules();
 pageToolRules();
 editionRules();
+frontBriefRules();
 halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
@@ -2991,6 +2995,104 @@ function pageToolRules() {
     if (!/data-act="know-view"/.test(a)) fail('page tools: ' + p[0] + ' has no way to show both positions');
   });
   notes.push('page tools: ' + hidden + ' word(s) from held source titles find nothing; find boxes on Sources and the glossary narrow to what was already shown and leave the veils as they were; topic filters folded, open when one is on; at ' + positions + ' positions');
+}
+
+/* ---------- the front page's brief of the next hour ----------
+   A reader who is playing gets up to three lines under their place: what
+   closes next, what the mission just finished opened, whether a problem is
+   recorded for where they are. Each figure must equal what the play pages
+   say (the Before page's count, the cards under "Where you are" on Stuck),
+   and the brief must print and link nothing the reader may not open: at
+   every story mission as the bookmark, at the strictest spoiler setting and
+   the default, and with a held entry planted as a thing just opened. */
+function frontBriefRules() {
+  const vis = VCA.vis, V = VCA.views;
+  if (!V.frontBrief || !V.briefLines) { fail('front brief: VCA.views.frontBrief is missing'); return; }
+  const text = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const word = (n) => new RegExp('(^|[^A-Za-z0-9])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])');
+  const stuck = routes.find((r) => r.pattern === '/stuck');
+  [['no position set', () => profile.reset()], ['not started', () => { profile.reset(); profile.placeAt({ stage: 'before' }); }],
+    ['finished', () => { profile.reset(); profile.placeAt({ stage: 'finished' }); }]].forEach(([name, set]) => {
+    set(); if (V.frontBrief() !== '') fail('front brief [' + name + ']: a brief is printed for a reader who is not playing');
+  });
+  let places = 0, lines = 0, links = 0, hereChecked = 0;
+  const kinds = { closes: 0, opened: 0, stuck: 0 };
+  store.missions().forEach((m) => {
+    [0, null].forEach((ceiling) => {
+      profile.reset(); profile.placeAt({ mission: m.key });
+      if (ceiling !== null) profile.set({ ceiling: ceiling });
+      if (profile.get().stage !== 'playing') return;
+      const tag = 'front brief [after ' + m.key + (ceiling === null ? '' : ', ceiling ' + ceiling) + ']: ';
+      const html = V.frontBrief(), got = V.briefLines(), by = {};
+      got.forEach((l) => { by[l.key] = l; kinds[l.key]++; lines++; });
+      places++;
+      // Closes next: there exactly when the play pages have a next closing
+      // point, with their count.
+      const point = V.nextClosing();
+      if (!!point !== !!by.closes) fail(tag + 'the play pages ' + (point ? 'have' : 'have no') + ' next closing point and the brief ' + (by.closes ? 'prints one' : 'prints none'));
+      if (point && by.closes && by.closes.count !== V.openAt(point).length) fail(tag + 'the brief counts ' + by.closes.count + ' open at the next closing point, the play pages ' + V.openAt(point).length);
+      // Known problems: the number of cards the Stuck page shows under
+      // "Where you are" with all of them asked for.
+      const sh = String((stuck.handler({}, { all: 'here' }) || {}).html || ''), at = sh.indexOf('id="stuck-here"');
+      const cards = at < 0 ? 0 : (sh.slice(at, sh.indexOf('</section>', at)).match(/data-claim="/g) || []).length;
+      hereChecked++;
+      if ((by.stuck ? by.stuck.count : 0) !== cards) fail(tag + 'the brief counts ' + (by.stuck ? by.stuck.count : 0) + ' known problem(s) here and the Stuck page shows ' + cards + ' under "Where you are"');
+      // Nothing held is linked or named. The names that could slip in: the
+      // closing mission, the next mission, and every far end of an "unlocks"
+      // link of the bookmark, whether the link's note is open or not.
+      (html.match(/href="#\/e\/[^"]+"/g) || []).forEach((h) => {
+        links++;
+        const e = store.entity(h.slice(10, -1).replace('/', ':'));
+        if (!e || !vis.entity(e).open) fail(tag + 'the brief links ' + h + ', which this reader may not open');
+      });
+      const t = text(html), nx = profile.nextMission ? profile.nextMission() : null;
+      const near = [point && point.mission, nx].concat((m.out || []).filter((r) => r.relation === 'unlocks').map((r) => store.entity(r.to))).filter(Boolean);
+      near.forEach((e) => {
+        if (vis.entity(e).open || String(e.name).length < 4) return;
+        if (word(e.name).test(t)) fail(tag + 'the brief prints the held name of ' + e.key);
+      });
+      const openEnds = vis.edges(m, 'out', 'unlocks').map((r) => store.entity(r.to)).filter((e) => e && e.type !== 'mission' && vis.entity(e).open).length;
+      if ((by.opened ? by.opened.count : 0) !== openEnds) fail(tag + 'the brief counts ' + (by.opened ? by.opened.count : 0) + ' thing(s) just opened; ' + openEnds + ' open one(s) are linked by an open note');
+    });
+  });
+  if (!kinds.closes || !kinds.opened || !kinds.stuck) fail('front brief: a kind of line never printed (' + JSON.stringify(kinds) + '), so it was not tested');
+  // The plant: a held entry as a thing the bookmark just opened, first by a
+  // link with no note (the entry's own grade must hold it), then by a link
+  // whose note is held (the link must not be read at all).
+  let plants = 0;
+  const bm = store.missions().find((x) => { profile.reset(); profile.placeAt({ mission: x.key }); return profile.get().stage === 'playing' && (x.out || []).length; });
+  if (bm) {
+    profile.reset(); profile.placeAt({ mission: bm.key });
+    const held = store.entities('vehicle').concat(store.entities('weapon'), store.entities('location')).find((x) => !x.isStub && !vis.entity(x).open && String(x.name).length >= 5);
+    const open = store.entities('gear').concat(store.entities('weapon')).find((x) => !x.isStub && vis.entity(x).open && String(x.name).length >= 5 && !(bm.out || []).some((r) => r.to === x.key));
+    const heldNote = store.claims().find((c) => !vis.claim(c).open && !vis.claim(c).action);
+    const before = V.briefLines().filter((l) => l.key === 'opened').map((l) => l.count)[0] || 0;
+    if (!held || !open || !heldNote) fail('front brief: nothing held to plant after ' + bm.key + ', so the plant cannot bite');
+    else {
+      [{ relation: 'unlocks', label: null, to: held.key, claim: null, note: null, name: held.name },
+        { relation: 'unlocks', label: null, to: open.key, claim: heldNote.key, note: null, name: open.name }].forEach((edge, i) => {
+        bm.out.push(edge);
+        let h, n;
+        try { h = V.frontBrief(); n = V.briefLines().filter((l) => l.key === 'opened').map((l) => l.count)[0] || 0; } finally { bm.out.splice(bm.out.indexOf(edge), 1); }
+        plants++;
+        if (word(edge.name).test(text(h)) || h.indexOf('#/e/' + edge.to.replace(':', '/') + '"') >= 0) fail('front brief plant: ' + (i ? 'a thing opened by a link whose note is held' : 'a held entry linked as just opened') + ' is printed (' + edge.to + ')');
+        if (n !== before) fail('front brief plant: the count of things just opened moved from ' + before + ' to ' + n + ' for ' + (i ? 'a link whose note is held' : 'a held entry'));
+      });
+      // The plant bites: the same open entry by a link with no note is printed.
+      const edge = { relation: 'unlocks', label: null, to: open.key, claim: null, note: null };
+      bm.out.push(edge);
+      let n2;
+      try { n2 = V.briefLines().filter((l) => l.key === 'opened').map((l) => l.count)[0] || 0; } finally { bm.out.splice(bm.out.indexOf(edge), 1); }
+      if (n2 !== before + 1) fail('front brief plant: an open entry linked as just opened did not raise the count (' + before + ' to ' + n2 + '), so the plant cannot bite');
+    }
+  }
+  // The page carries it.
+  profile.reset(); if (bm) profile.placeAt({ mission: bm.key });
+  const front = String((routes.find((r) => r.pattern === '/').handler({}, {}) || {}).html || '');
+  if (bm && front.indexOf('class="fp-brief"') < 0) fail('front brief: the front page of a reader who is playing does not carry the brief');
+  profile.reset();
+  notes.push('front brief: ' + lines + ' line(s) at ' + places + ' place(s) (every story mission as the bookmark, strictest and default spoiler setting): closes next ' + kinds.closes + ', just opened ' + kinds.opened + ', stuck here ' + kinds.stuck +
+    '; each count equals the play pages\' own (' + hereChecked + ' Stuck pages read); ' + links + ' entry link(s), none to a held entry; ' + plants + ' held plant(s) not printed, and the open plant is');
 }
 
 /* ---------- a newer edition ----------
@@ -3708,7 +3810,7 @@ wording.forEach((examples, id) => {
   const rStart = routes.find((r) => r.pattern === '/start'), rMe = routes.find((r) => r.pattern === '/me');
   if (!rStart || !rMe) { fail('chapter pickers: /start or /me route missing'); return; }
   const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
-  let read = 0;
+  let read = 0, tabRows = 0;
   for (const st of STATES) {
     try { st.setup(); } catch (err) { continue; }
     const where = ' [' + st.name + ']';
@@ -3744,8 +3846,23 @@ wording.forEach((examples, id) => {
       store.missions(n).forEach((m) => { if (!vis.entity(m).open && m.name && page3.indexOf(m.name) >= 0) fail('chapter pickers: setup step 3 ch=' + n + ' names the held mission ' + m.key + where); });
       read++;
     }
+    // UX-040: the chapter page's tabs read "Ch 1" to "Ch 5" on every chapter page.
+    const rCh = routes.find((r) => r.pattern === '/chapter/:n');
+    for (let n = 1; n <= 5 && rCh; n++) {
+      const hc = String((rCh.handler({ n: String(n) }, {}) || {}).html || '');
+      const nav = (/<nav class="tabs"[^>]*>[\s\S]*?<\/nav>/.exec(hc) || [''])[0];   // the first tab row: the chapters
+      const tabs = [...nav.matchAll(/<a class="tab" href="#\/chapter\/([1-5])"[^>]*><span>([^<]*)<\/span>/g)];
+      if (tabs.length !== 5) { fail('chapter pickers: #/chapter/' + n + ' shows ' + tabs.length + ' chapter tabs, not 5' + where); continue; }
+      tabs.forEach((t) => { if (text(t[2]) !== 'Ch ' + t[1]) fail('chapter pickers: #/chapter/' + n + ' tab ' + t[1] + ' reads "' + text(t[2]) + '"' + where); });
+      const labels = tabs.map((t) => text(t[2]));
+      if (new Set(labels).size !== labels.length) fail('chapter pickers: #/chapter/' + n + ' has tabs sharing a label: ' + labels.join(' / ') + where);
+      held.forEach((nm) => { if (labels.some((l) => l.indexOf(nm) >= 0)) fail('chapter pickers: #/chapter/' + n + ' tabs print the held chapter name "' + nm + '"' + where); });
+      tabRows++;
+      read++;
+    }
   }
-  notes.push('chapter pickers: ' + read + ' picker(s) read across positions, each chapter numbered (setup step 3 by typed address included)');
+  if (!tabRows) fail('chapter pickers: no chapter page tab row was read');
+  notes.push('chapter pickers: ' + read + ' picker(s) read across positions, each chapter numbered (setup step 3 by typed address included); ' + tabRows + ' chapter tab row(s), labels distinct');
 })();
 
 /* ---------- An unnumbered mission says why, as a sentence ----------

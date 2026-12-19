@@ -538,7 +538,11 @@
     var rel = you === null ? null : you === n ? 'You are here' : you > n ? 'Behind you' : 'Ahead of you';
     var tabs = [];
     for (var i = 1; i <= 5; i++) tabs.push({ key: i, label: 'Ch ' + i, href: href('chapter', i) });
-    var out = u.tabs(tabs, n) + u.pageHead(title, { kicker: rel || 'Chapter ' + n + ' of 5',
+    // UX-040: the five tabs carry their numbers, ahead of the reader too, as
+    // the chapter pickers do (overseer's ruling, 20 Dec): fixed labels, the
+    // bare number and no name, printed past the redactor.
+    var tabsHtml = '<div class="ch-tabs">' + (vis().reveal ? vis().reveal(function () { return u.tabs(tabs, n); }) : u.tabs(tabs, n)) + '</div>';
+    var out = tabsHtml + u.pageHead(title, { kicker: rel || 'Chapter ' + n + ' of 5',
       crumbs: [{ label: 'Browse', href: href('page', 'browse') }, { label: 'Chapters', href: href('type', 'chapter') }, { label: title }] });
     // The chapter's own entry holds the notes about the chapter as a whole
     // (round five: "how many missions until the end" had no path from here).

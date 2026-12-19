@@ -1180,6 +1180,10 @@ a.ecard:hover .ecard-name { text-decoration: underline; }
 .tabs-more > summary::-webkit-details-marker { display: none; }
 .tabs-more[open] > summary { color: var(--ink); }
 .tabs-more > ul { border-bottom: 0; }
+/* the chapter page's five tabs share one row, even at 320 px (UX-040) */
+.ch-tabs .tabs ul { flex-wrap: nowrap; }
+.ch-tabs .tabs li { flex: 1 1 0; min-width: 0; }
+.ch-tabs .tab { width: 100%; justify-content: center; padding: 0 .25em; }
 @media (max-width: 32.49em) {
   .tabs .tab-extra { display: none; }
   .tabs .tab-more { display: block; }
@@ -1582,6 +1586,10 @@ div.claim-detail > p { margin: 0; }
 .fp-search { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-2) var(--s-3); min-width: 0; }
 .fp-search .field { flex: 1 1 14rem; min-width: 0; }
 .fp-place { margin: 0; overflow-wrap: anywhere; }
+/* The brief of the next hour: one short line each, under the place. */
+.fp-brief { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.fp-brief li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); align-items: start; overflow-wrap: anywhere; }
+.fp-brief li > svg { margin-top: .2em; color: var(--accent); }
 .fp-cols { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
 .fp-cell { min-width: 0; }
 @media (min-width: 56.25em) {
