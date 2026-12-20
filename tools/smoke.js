@@ -2595,6 +2595,7 @@ frontBriefRules();
 controlLabelRules();
 pageTrailRules();
 connectedOrderRules();
+findReadsKindRules();
 halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
@@ -2710,6 +2711,52 @@ function relationFixture() {
   notes.push('relation fixture: ' + counted + ' "By district" heading(s) count the rows their table shows');
   profile.reset();
   notes.push('relation fixture: ' + checked + ' link(s) held by their note between open ends, at ' + STATES.length + ' positions: neither end draws the other through them; a planted one is absent while its note is held and drawn once finished');
+}
+
+/* ---------- a list's find reads the kind a card prints (L9) ----------
+ *
+ * A card says "Location · Point of interest". The field behind it holds a
+ * code ("poi"), and the find read the code: the words on 92 cards found
+ * none of them. For every list of a kind with a find box, each word a card
+ * prints as its kind is typed into the find, and every card that printed it
+ * must still be there. The chapter mark ("Ch 2", "Later") is not a kind:
+ * the chapter chips filter by it.
+ */
+function findReadsKindRules() {
+  const vis = VCA.vis, B = routes.find((r) => r.pattern === '/browse/:type');
+  if (!B) { fail('find reads kind: no /browse/:type route'); return; }
+  const list = (type, find) => { const q = { n: '5000' }; if (find) q.find = find; const o = B.handler({ type: type }, q); return String((o && o.html) || ''); };
+  // Each open card of a list: its entry and the words of its kind line.
+  const cards = (h) => {
+    const out = [], re = /<a class="ecard[^"]*" href="#\/e\/([^"\/]+)\/([^"]+)"[^>]*>[\s\S]*?<span class="ecard-kick">([^<]*)<\/span>/g;
+    let m;
+    while ((m = re.exec(h))) out.push({ key: m[1] + ':' + m[2], kinds: m[3].replace(/&amp;/g, '&').replace(/&#39;/g, "'").split(' · ').slice(1).map((x) => x.trim()).filter((x) => x && !/^Ch \d+$/.test(x) && x !== 'Later') });
+    return out;
+  };
+  const types = Array.from(new Set(store.entities().map((e) => e.type)));
+  let lists = 0, words = 0, held = 0;
+  walkStates().forEach((st) => {
+    st.setup();
+    types.forEach((type) => {
+      const base = list(type);
+      if (base.indexOf('name="find"') < 0) return;
+      const all = cards(base), by = {};
+      all.forEach((c) => c.kinds.forEach((k) => { (by[k] = by[k] || []).push(c.key); }));
+      if (!Object.keys(by).length) return;
+      lists++;
+      Object.keys(by).forEach((k) => {
+        words++;
+        const got = cards(list(type, k)).map((c) => c.key);
+        const lost = by[k].filter((key) => got.indexOf(key) < 0);
+        if (lost.length) fail('find reads kind [' + st.name + ']: ' + type + ' list ?find=' + k + ' shows ' + (by[k].length - lost.length) + ' of the ' + by[k].length + ' card(s) that print "' + k + '" (first lost: ' + lost[0] + ')');
+        // What it reads is what is printed: a find shows no card the bare list did not.
+        got.forEach((key) => { if (!all.some((c) => c.key === key)) { held++; fail('find reads kind [' + st.name + ']: ' + type + ' list ?find=' + k + ' shows ' + key + ', which the list without a find does not'); } });
+      });
+    });
+  });
+  profile.reset();
+  if (!words) fail('find reads kind: no card with a kind was found on any list, so nothing was typed');
+  notes.push('find reads kind: ' + words + ' kind word(s) printed on cards typed into the find of ' + lists + ' list render(s) at ' + walkStates().length + ' positions; each shows every card that prints it, and none the bare list does not');
 }
 
 /* ---------- an entry's long "Connected" rows are in order of relevance (L1, L14) ----------
@@ -4730,12 +4777,12 @@ caseOf(function trackFindInAddress() {
       const m = /<h2 class="shead-title">To do<span class="shead-count">(\d+) of (\d+)</.exec(html);
       if (todoAll && !m) fail('find in address: ' + cl.key + ' ?find=' + word + ': the To do heading does not count "n of ' + todoAll + '"' + where);
       else if (m && +m[2] !== todoAll) fail('find in address: ' + cl.key + ' To do counts ' + m[1] + ' of ' + m[2] + ', but the list has ' + todoAll + ' to do' + where);
-      // The class of a weapon or a vehicle is printed on its row, so the
-      // word a reader types ("pistol") finds it: the first open row with a
-      // class is found by that class.
+      // The class of a weapon or a vehicle, and the grade of a trophy, is
+      // printed on its row, so the word a reader types ("pistol", "gold")
+      // finds it: the first open row with one is found by it.
       const classed = cl.items.find((it) => {
         const e = it.entity ? store.entity(it.entity) : null;
-        return e && (e.type === 'weapon' || e.type === 'vehicle') && vis.item(it).open && vis.entity(e).open && VCA.ui.kindLabel(e) && rowsIn(whole).some((li) => rowKey(li) === it.key || rowKey(li) === it.tickKey);
+        return e && (e.type === 'weapon' || e.type === 'vehicle' || e.type === 'trophy') && vis.item(it).open && vis.entity(e).open && VCA.ui.kindLabel(e) && rowsIn(whole).some((li) => rowKey(li) === it.key || rowKey(li) === it.tickKey);
       });
       if (classed) {
         const kind = VCA.ui.kindLabel(store.entity(classed.entity)).toLowerCase();
@@ -4760,7 +4807,7 @@ caseOf(function trackFindInAddress() {
     });
   });
   if (!finds) fail('find in address: no list with a find box was read');
-  if (!kindFinds) fail('find in address: no row of a weapon or a vehicle was found by its class, so that was not tested');
+  if (!kindFinds) fail('find in address: no row of a weapon, a vehicle or a trophy was found by the class it prints, so that was not tested');
   notes.push('find in address: ' + finds + ' find(s) read, ' + kindFinds + ' row(s) found by the class they print, ' + heldTried + ' held name(s) tried');
 })();
 

@@ -1860,7 +1860,7 @@
     // The class of a weapon or a vehicle: it is the word a reader types into
     // a list's find box ("pistol", "shotgun"), and the find reads only what a
     // row prints. Said only when the row and the entry itself are open.
-    if (v.open && ent && (ent.type === 'weapon' || ent.type === 'vehicle') && visEntity(ent).open) {
+    if (v.open && ent && (ent.type === 'weapon' || ent.type === 'vehicle' || ent.type === 'trophy') && visEntity(ent).open) {
       var kindOf = kindLabel(ent);
       if (kindOf) meta.push(esc(kindOf));
     }

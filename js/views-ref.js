@@ -134,10 +134,14 @@
   }
 
   // Everything a reader might type to find an open entry: its name, other
-  // names, summary, and the text of its type-specific fields.
+  // names, summary, the kind its card prints ("Point of interest": the
+  // field holds a code, "poi", and a reader types the word they see), and
+  // the text of its type-specific fields.
   function haystack(e) {
     var bits = [e.name, e.summary].concat(e.aliases || []);
     var s = e.sub || {};
+    var kl = ui().kindLabel;
+    if (typeof kl === 'function') bits.push(kl(e));
     Object.keys(s).forEach(function (k) {
       var v = s[k];
       if (Array.isArray(v)) {

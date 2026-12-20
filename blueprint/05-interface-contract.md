@@ -67,7 +67,7 @@ Check: smoke "list views".
 
 **L9. A find box reads what the page prints, and nothing else.** A held or redacted title is not matched, and a veil's count does not move with what is typed.
 Why: a guess typed into a box must not reveal whether hidden text contains it.
-Check: smoke "page tools" (words taken from held titles find nothing; the veils stay as they were) and "list views".
+Check: smoke "page tools" (words taken from held titles find nothing; the veils stay as they were) and "list views". What is printed is read: smoke "find reads kind" (each kind word a card prints, typed into its list's find, shows every card that prints it) and smoke "find in address" (a checklist row is found by the class or grade it prints).
 
 **L10. Text typed into a find box is in the address.** A reload, a shared link and Back keep it; the box and the address are written together.
 Why: a filter lost on reload is typed twice.
