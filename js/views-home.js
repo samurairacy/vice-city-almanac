@@ -185,6 +185,16 @@
   function noteMove(text) { lastMove = text || 'Your last move'; }
   function forgetMove() { lastMove = null; }
 
+  // UX-090: what the last Restore brought in and what it replaced, with the
+  // backup text of the profile from before it, for the rest of the visit.
+  // { line, before } — before is null when nothing was set.
+  var lastRestore = null;
+  function profileSummary(st) {
+    var where = st.stage === 'before' ? 'not started' : st.stage === 'finished' ? 'story finished' : 'Chapter ' + st.chapter;
+    var ticks = Object.keys(st.ticks || {}).length, stars = (st.stars || []).length;
+    return [where, ticks ? plural(ticks, 'tick') : null, stars ? plural(stars, 'saved note') : null].filter(Boolean).join(', ');
+  }
+
   // The missions of one chapter in a single drop-down: "the last story
   // mission I finished". Options carry story numbers, never keys: a held-back
   // mission's key would name it. Names come from vis.name; a held-back one is
@@ -924,7 +934,7 @@
     var where = !pr.isSet() ? 'Not set yet.' : p.stage === 'before' ? 'Not started.' : p.stage === 'finished' ? 'Story finished.' : null;
     var posLine = where ? esc(where) : esc(chapterLabel(p.chapter)) + (p.bookmark ? esc(', after ') + u.entityChip(p.bookmark) : esc(', at its start')) + '.';
     out += section(u.sectionHead('Position') + '<p>' + posLine + '</p>' + positionChooser(p) +
-      '<div class="cluster">' + u.btn('Run setup again', { href: href('page', 'start'), kind: 'ghost' }) + '</div>', 'Position');
+      '<div class="cluster">' + u.btn(pr.isSet() ? 'Run setup again' : 'Run setup', { href: href('page', 'start'), kind: 'ghost' }) + '</div>', 'Position');
 
     // What you see.
     out += section(u.sectionHead('Spoilers') +
@@ -982,7 +992,7 @@
     var dismissed = track().dismissed();
     if (dismissed.length) {
       out += section(u.sectionHead('Marked “Got it”', { count: dismissed.length }) +
-        '<p>' + esc(plural(dismissed.length, 'note is', 'notes are') + ' kept off Today because you marked them “Got it”.') + '</p>' +
+        '<p>' + esc(plural(dismissed.length, 'note is', 'notes are') + ' kept off Today because you marked ' + (dismissed.length === 1 ? 'it' : 'them') + ' “Got it”.') + '</p>' +
         '<div class="cluster">' + u.btn('Bring them back', { act: 'me-undismiss', kind: 'quiet' }) + '</div>', 'Dismissed notes');
     }
 
@@ -996,7 +1006,9 @@
       (nudge ? u.note('warn', esc('You have ' + ticks + ' ticks and no recent backup. Making one takes a few seconds.')) : '') +
       '<div class="cluster">' + u.btn('Back up as text', { act: 'me-export', kind: nudge ? 'primary' : 'quiet', icon: 'save' }) + '</div>' +
       '<label class="stack"><span>Restore from text</span><textarea id="me-import-text" rows="3" spellcheck="false" autocomplete="off" placeholder="vca1.…"></textarea></label>' +
-      '<div class="cluster">' + u.btn('Restore', { act: 'me-import', kind: 'quiet' }) + '</div>', 'Back up and restore');
+      '<div class="cluster">' + u.btn('Restore', { act: 'me-import', kind: 'quiet' }) + '</div>' +
+      (lastRestore ? '<p id="me-restored">' + esc(lastRestore.line) + '</p>' + (lastRestore.before ?
+        '<div class="cluster">' + u.btn('Undo the restore', { act: 'me-import-undo', kind: 'ghost', icon: 'undo' }) + '</div>' : '') : ''), 'Back up and restore');
 
     out += section(u.sectionHead('Start over') +
       '<p>' + esc('Forget your place, ticks, saved notes and settings in this browser.') + '</p>' +
@@ -1050,7 +1062,9 @@
     var text = target ? 'Placed after ' + vis().name(target) : 'Placed at the start of Chapter ' + n;
     if (done) forgetMove(); else noteMove(text);
     var undo = function () { pr.undoAdvance(); forgetMove(); if (VCA.sheet.isOpen()) VCA.sheet.close(); rerender(); };
-    if (done) { VCA.toast(text, { undo: undo }); VCA.go(done); return; }
+    // Inside setup the move raises no toast: the next step's own Back is
+    // the undo, and a toast would lie over its first choice (UX-092).
+    if (done) { VCA.go(done); return; }
     rerender();
     // Moving forward past places where things close: ask about them. The
     // bell then carries the undo, and no toast lies over it (UX-076).
@@ -1155,10 +1169,31 @@
     var box = document.getElementById('me-import-text');
     var text = box ? box.value : '';
     if (!String(text).trim()) { VCA.toast('Paste your backup text first'); return; }
-    var r = profile().importText(text);
-    VCA.toast(r.ok ? 'Restored' : r.error);
-    if (r.ok) rerender();
+    var pr = profile();
+    var was = pr.isSet() ? { text: pr.exportText(), sum: profileSummary(pr.get()) } : null;
+    var r = pr.importText(text);
+    if (!r.ok) { VCA.toast(r.error); return; }
+    // The move undo belonged to the profile that was replaced.
+    forgetMove();
+    lastRestore = { line: 'Restored: ' + profileSummary(pr.get()) + '.' + (was ? ' Before it: ' + was.sum + '.' : ''), before: was ? was.text : null };
+    if (box) box.value = '';
+    VCA.toast(lastRestore.line, was ? { undo: undoRestore } : undefined);
+    rerender();
+    // What came in can change the length of the page above the box: keep
+    // the line that says so, and its undo, in view.
+    var said = document.getElementById('me-restored');
+    if (said && said.scrollIntoView) said.scrollIntoView({ block: 'center' });
   });
+
+  function undoRestore() {
+    if (!lastRestore || !lastRestore.before) return;
+    var r = profile().importText(lastRestore.before);
+    lastRestore = null;
+    forgetMove();
+    VCA.toast(r.ok ? 'Put back what this browser held before the restore' : r.error);
+    rerender();
+  }
+  act('me-import-undo', undoRestore);
 
   act('me-reset', function () {
     var u = ui();
@@ -1173,6 +1208,7 @@
   act('me-reset-confirm', function () {
     profile().reset();
     forgetMove();
+    lastRestore = null;
     VCA.sheet.close();
     VCA.toast('Everything reset');
     VCA.go(href('page', 'today'));

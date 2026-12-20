@@ -96,8 +96,12 @@
     groups.sort(function (a, b) { return (orderOf(a.cut) || 0) - (orderOf(b.cut) || 0); });
     bellSets = {};
     var many = items.length > BELL_ROWS;
+    // UX-086: the first line counts what is still unanswered, so a group's
+    // answer given with no rows on show still changes it.
+    var open = items.filter(function (it) { return track().state(it.key) === 'open'; }).length;
     var out = '<p>' + esc(plural(items.length, 'thing') + ' closed when you went past ' + u.cutoffPhrase(last) +
-      (groups.length > 1 ? ', at ' + groups.length + ' places' : '') + '. Did you get them?') + '</p>';
+      (groups.length > 1 ? ', at ' + groups.length + ' places' : '') + '. ' +
+      (open === items.length ? 'Did you get them?' : open ? open + ' not answered yet.' : 'All of them answered.')) + '</p>';
     out += '<div class="cluster bell-top">' + u.btn('Done for now', { act: 'sheet-close', kind: 'primary' }) +
       (bell.undo ? u.btn(bell.undoLabel || 'Undo', { act: 'bell-undo', kind: 'ghost', icon: 'undo' }) : '') + '</div>';
     if (many) out += '<p>' + esc('Too many to go through here. Answer a whole group below, or go through them one at a time on Catch up.') + '</p>' +
@@ -105,8 +109,10 @@
     out += groups.map(function (g, i) {
       var head = 'Closed at ' + u.cutoffPhrase(g.cut);
       head = head.charAt(0).toUpperCase() + head.slice(1);
+      var said = g.items.length > 1 ? answeredLine(g.items) : '';
       return '<div class="stack">' + (groups.length > 1 || many ? u.sectionHead(head, { level: 3, count: g.items.length }) : '') +
-        bulkButtons(g.items, head, bellSets) + (many && g.items.length > 1 ? '' : u.checkList(g.items, { scope: 'bell:' + i, foldDone: false })) + '</div>';
+        (said ? '<p class="bell-answered">' + esc(said) + '</p>' : '') +
+        bulkButtons(g.items, head, bellSets, true) + (many && g.items.length > 1 ? '' : u.checkList(g.items, { scope: 'bell:' + i, foldDone: false })) + '</div>';
     }).join('');
     out += '<p class="muted">' + esc('Nothing is assumed. Anything you leave unanswered stays on your tracker as closed, unanswered.') + '</p>';
     return '<div class="stack">' + out + '<div class="cluster">' + u.btn('Done for now', { act: 'sheet-close', kind: 'primary' }) + '</div></div>';
@@ -582,14 +588,35 @@
   // UX-041: short words, one row of three at 320 px; the group's label says
   // what "all" means.
   var BULK_WORDS = { done: 'Got all', missed: 'Missed all', unsure: 'Not sure' };
-  function bulkButtons(items, label, sets) {
+  var ANSWER_WORDS = { done: 'got', missed: 'missed', unsure: 'not sure' };
+  // mark (the bell, UX-086): the answer the whole group holds is pressed,
+  // so a group answered with none of its rows on show says so.
+  function bulkButtons(items, label, sets, mark) {
     var u = ui();
     if (items.length < 2) return '';
     var id = bulkId(items.map(function (it) { return it.key; }), sets);
+    var held = null;
+    if (mark) {
+      held = track().state(items[0].key);
+      items.forEach(function (it) { if (track().state(it.key) !== held) held = null; });
+      if (held === 'open') held = null;
+    }
     return '<div class="cluster bulk" role="group" aria-label="' + esc(label) + '">' +
       ['done', 'missed', 'unsure'].map(function (st) {
-        return u.btn(BULK_WORDS[st], { act: 'bulk-tick', data: { bulk: id, state: st }, kind: st === 'done' ? 'quiet' : 'ghost' });
+        var on = held === st;
+        return u.btn(BULK_WORDS[st], { act: 'bulk-tick', data: { bulk: id, state: st }, kind: on ? 'you' : st === 'done' ? 'quiet' : 'ghost', pressed: mark ? on : undefined });
       }).join('') + '</div>';
+  }
+
+  // "2 of 2 answered: missed"; "3 of 4 answered: 2 got, 1 missed". Empty
+  // while nothing in the group is answered.
+  function answeredLine(items) {
+    var c = { done: 0, missed: 0, unsure: 0 }, n = 0;
+    items.forEach(function (it) { var st = track().state(it.key); if (c[st] !== undefined) { c[st]++; n++; } });
+    if (!n) return '';
+    var parts = ['done', 'missed', 'unsure'].filter(function (st) { return c[st]; });
+    return n + ' of ' + items.length + ' answered: ' + (parts.length === 1 ? ANSWER_WORDS[parts[0]] :
+      parts.map(function (st) { return c[st] + ' ' + ANSWER_WORDS[st]; }).join(', '));
   }
 
   act('bulk-tick', function (el, ev, d) {
@@ -763,6 +790,14 @@
      One chapter (#/chapter/<n>)
      ================================================================ */
 
+  var KIND_FIRST = 20, KIND_STEP = 20;
+  // "Show 20 more" under a kind tab: the address keeps how many, and the
+  // page is drawn again where the reader is, so the new cards start under
+  // the last one read.
+  act('chapter-more', function (el, ev, d) {
+    var k = parseInt(d.n, 10);
+    if (k > 0) VCA.setQuery({ n: k });
+  });
   var KIND_ORDER = ['warning', 'tip', 'strategy', 'mechanic', 'hidden-feature', 'fact', 'exploit', 'bug', 'recommendation', 'easter-egg', 'sentiment', 'rumour', 'meta'];
 
   function chapterPage(params, query) {
@@ -854,9 +889,15 @@
     var ktabs = [{ key: 'top', label: 'Most useful', href: href('chapter', n, exactOn ? { exact: 1 } : undefined), land: 'here' }].concat(kinds.map(function (k) {
       return { key: k, label: s.label('claim_kind', k), href: href('chapter', n, exactOn ? { exact: 1, kind: k } : { kind: k }), count: byKind[k].length, land: 'here' };
     }));
+    // UX-087 (L5): a kind prints its first 20 and a control for the next 20,
+    // which keeps the reader where the new cards begin; ?n= holds how many.
+    var kindLimit = Math.max(KIND_FIRST, parseInt(query.n, 10) || 0);
     var list = active === 'top'
       ? u.claimList(topVisible(claims.slice().sort(function (a, b) { return b.impact - a.impact; }), 8, 'chapter-top:' + n), { scope: 'chapter-top:' + n, sort: 'none', limit: 8 })
-      : u.claimList(byKind[active], { scope: 'chapter-kind:' + n + ':' + active, sort: 'impact' });
+      : u.claimList(byKind[active], { scope: 'chapter-kind:' + n + ':' + active, sort: 'impact', limit: kindLimit, more: function (rest) {
+        return '<div class="cluster">' + u.btn('Show ' + Math.min(KIND_STEP, rest) + ' more', { act: 'chapter-more', data: { n: kindLimit + KIND_STEP }, kind: 'ghost', icon: 'chev' }) +
+          '<span class="muted">' + esc(plural(rest, 'more', 'more') + ' not shown yet') + '</span></div>';
+      } });
     out += section(u.sectionHead('Notes for this chapter', { count: claims.length || null }) +
       (claims.length ? u.tabs(ktabs, active) + list : u.empty('gap', 'No notes are tied to this chapter yet.')), 'Notes for this chapter');
 

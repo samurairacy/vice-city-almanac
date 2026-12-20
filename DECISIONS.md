@@ -2940,3 +2940,19 @@ The eighth pass of the interface review was the first with nothing that blocks o
 | The console before its engine | It names the worked example that is waiting. A table's first rows stand in a box that scrolls sideways, and at a narrow width a row is its key until opened |
 | The console with its engine | Not read by a reviewer: fetching the engine is the site's one third-party request and waits for the owner's word |
 | The fixture that set the check's floor | The name search answered a text without the name only after walking every entry; it asks first. Four minutes to seconds, same lines. With the split by route and the prefilter (D-098) the push check is about five minutes of hunt, from fourteen |
+
+## D-100 · 2026-12-21 · A press shows that it was taken, and lands on what it added
+
+The tenth pass was clean on every address the site can be opened at, for the second pass running, and all ten fixes of the ninth held. It was not a clean pass: five things that slow a reader and two cosmetic, every one found by a press. The pass also turned two of its findings into counts of their whole class: every address a page's own links write, and every link that stays on its page. The rulings:
+
+| Question | Ruling |
+| --- | --- |
+| An answer for a whole group in the closing bell | The pressed answer is marked, the group says how many it holds are answered and how, and the bell's first line counts what is left. A second press changes the answer and shows the change. Catch up's own group answers are unchanged |
+| A chapter's kind tab | Its first twenty notes and "Show 20 more", which keeps the reader where the new cards begin and keeps the number in the address. The tab still shows the kind's whole count. No find box: the shared one narrows a whole page and would be new machinery here, and "more" answers the rule on long runs |
+| Where "more notes" lands | On the first note the press adds, by an id made from its place. A group that showed none lands on its heading. One convention for the entry page and Stuck, written by the shared list |
+| What "N more notes here" opens on an entry | Its own group, named in the address by a fixed word for the kind of note, never by place (place shifts with the reader) and never by a key. The address for all notes still works |
+| A link that stays on its page | Says where its reader lands, every one: the check reads them all. Search's kind tabs, its "See all" and its tag link are named as the three that mean the top |
+| Restore from a backup | No question first. The page says what came in and what it replaced, by count and chapter number, and carries an undo that stays under the box for the visit. Into a browser with nothing set there is nothing to undo. A restore forgets the undo of the last move, which belonged to the profile it replaced |
+| A toast inside setup | None after "Set my place": the step's Back is the undo. Outside setup the toast stays |
+| A button's words | "Run setup" for a reader who has not run it; one note is "it" |
+| The control loop at the outer positions | Read at the next pass with the browser pane in view: out of view it runs too slowly to finish |

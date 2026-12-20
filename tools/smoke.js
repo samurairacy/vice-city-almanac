@@ -3385,6 +3385,8 @@ function longRunRules() {
   const card = (n) => n.cls.indexOf(' ecard ') >= 0, isNote = (n) => n.tag === 'article' && (n.cls.indexOf(' claim ') >= 0 || n.cls.indexOf(' dispute ') >= 0), row = (n) => n.tag === 'tr';
   // The contract's numbers, each with the few a page prints rather than a control for them.
   const ENTRIES = 60, ENTRY_NOTES = 24, SOURCE_NOTES = 20, TABLE = 30, RELATED = 12;
+  const KIND_NOTES = 20;
+  let tabbed = 0, tabbedCut = 0, tabbedPressed = 0;
   let topics = 0, topicsCut = 0, related = 0, relatedCut = 0, lists = 0, listsCut = 0, entries = 0, entriesCut = 0, sources = 0, sourcesCut = 0, runs = 0, runsCut = 0, positions = 0, morePresses = 0, movedPresses = 0;
   [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
     st.setup(); positions++;
@@ -3499,6 +3501,33 @@ function longRunRules() {
       if (whole.all === b.all && asks) fail(where + 'the subject ' + d.code + ' prints every note and still asks for more');
       if (whole.all > b.all) topicsCut++;
     });
+    // UX-087: the addresses a chapter's own tabs write. A kind prints 20
+    // notes and a control for 20 more, which asks for them by the address.
+    store.chapters().forEach((chap) => {
+      const cn = chap.sub.number, bare = html('/chapter/:n', { n: String(cn) });
+      const seen = {};
+      for (const m of bare.matchAll(/href="#\/chapter\/(\d+)\?([^"]*)"/g)) {
+        if (m[1] !== String(cn) || seen[m[2]]) continue;
+        seen[m[2]] = 1;
+        const q = {}; new URLSearchParams(m[2].replace(/&amp;/g, '&')).forEach((v, k) => { q[k] = v; });
+        if (!q.kind) continue;
+        const h = html('/chapter/:n', { n: String(cn) }, q), b = runOf(h, isNote);
+        const whole = runOf(html('/chapter/:n', { n: String(cn) }, Object.assign({}, q, { n: '100000' })), isNote);
+        const at = where + 'chapter ' + cn + ' ?' + m[2].replace(/&amp;/g, '&');
+        const ask = /data-act="chapter-more" data-n="(\d+)"/.exec(h) || /data-n="(\d+)"[^>]*data-act="chapter-more"/.exec(h);
+        tabbed++;
+        if (b.longest > KIND_NOTES) fail(at + ' prints ' + b.longest + ' notes in a row (L5: ' + KIND_NOTES + ')');
+        if (whole.all > b.all && !ask) fail(at + ' prints ' + b.all + ' of ' + whole.all + ' notes and has no control that asks for more');
+        if (whole.all === b.all && ask) fail(at + ' prints every note and still asks for more');
+        if (whole.all > b.all && ask) {
+          tabbedCut++;
+          const next = runOf(html('/chapter/:n', { n: String(cn) }, Object.assign({}, q, { n: ask[1] })), isNote);
+          if (next.all <= b.all) fail(at + ': "Show more" (?n=' + ask[1] + ') prints no more notes than the tab');
+          if (next.longest > Number(ask[1])) fail(at + ': "Show more" (?n=' + ask[1] + ') prints ' + next.longest + ' notes in a row');
+          tabbedPressed++;
+        }
+      }
+    });
     // A note's own page: the notes it is related to, a group at a time.
     store.claims().filter((c) => (c.related || []).length > RELATED).forEach((c) => {
       const h = html('/c/:key', { key: c.key });
@@ -3520,6 +3549,8 @@ function longRunRules() {
   if (!runsCut) fail('long runs: no run with more changes than its table prints was read (' + runs + ' read)');
   if (!topicsCut) fail('long runs: no subject with more notes than its page prints was read (' + topics + ' read)');
   if (!relatedCut) fail('long runs: no note with more related notes than a group prints was read (' + related + ' read)');
+  if (!tabbedCut) fail('long runs: no chapter kind tab with more notes than it prints was read (' + tabbed + ' tab address(es) read)');
+  notes.push('long runs: ' + tabbed + ' address(es) a chapter\'s own tabs write, ' + tabbedCut + ' cut at ' + KIND_NOTES + ' with "Show more", each pressed once');
   notes.push('long runs: ' + lists + ' list render(s), ' + listsCut + ' stopped at ' + ENTRIES + ' with a control for more; ' + entries + ' render(s) of entries with over ' + ENTRY_NOTES + ' notes, ' + entriesCut +
     ' with "Show all"; ' + sources + ' render(s) of sources behind over ' + SOURCE_NOTES + ' notes, ' + sourcesCut + ' cut with a control that shows more; ' + runs + ' render(s) of runs with over ' + TABLE +
     ' changes, ' + runsCut + ' cut with "Show all"; ' + related + ' render(s) of notes related to over ' + RELATED + ' others, ' + relatedCut + ' with the rest in a fold; ' + topics + ' render(s) of subjects, ' + topicsCut + ' cut with a control for more; at ' + positions + ' positions');
@@ -5257,6 +5288,23 @@ caseOf(function closingBellRules() {
       if (r.n <= 12 && hands) fail('closing bell: twelve rows or fewer and the rows are handed to Catch up' + where);
       if (!new RegExp('^<div class="stack"><p>' + r.n + ' things closed').test(h)) fail('closing bell: the bell does not open with how many closed' + where);
       if (!/^<button/.test(foot(h)) || label(foot(h), 'bell-undo').length !== 1) fail('closing bell: the jump\'s bell has no undo beside "Done for now" before its groups' + where);
+      // UX-086: a group answered with no rows on show says its answer.
+      if (r.n > 12) {
+        const g = r.span.find((m) => byCut[m.key].length > 1), n = byCut[g.key].length;
+        const firstId = (x) => (x.match(/data-bulk="([^"]+)"/) || [])[1];
+        const pressed = (x) => [...x.matchAll(/<button[^>]*aria-pressed="true"[^>]*data-act="bulk-tick"[^>]*>([\s\S]*?)<\/button>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+        const said = (x) => (x.match(/<p class="bell-answered">([^<]*)<\/p>/) || [])[1] || '';
+        [['missed', 'Missed all', 'missed'], ['unsure', 'Not sure', 'not sure']].forEach(([st, word, line], k) => {
+          const was = k ? body.innerHTML : h;
+          A['bulk-tick'](body, {}, { bulk: firstId(was), state: st });
+          const h2 = body.innerHTML;
+          if (h2 === was) fail('closing bell: "' + word + '" on a group with no rows drew the bell exactly as it was' + where);
+          if (pressed(h2).join() !== word) fail('closing bell: after "' + word + '" the pressed answers are [' + pressed(h2).join(', ') + ']' + where);
+          if (said(h2) !== n + ' of ' + n + ' answered: ' + line) fail('closing bell: after "' + word + '" the group says "' + said(h2) + '"' + where);
+          if (!new RegExp('^<div class="stack"><p>' + r.n + ' things closed[^<]*\\. ' + (r.n - n) + ' not answered yet\\.</p>').test(h2)) fail('closing bell: after "' + word + '" the first line does not count ' + (r.n - n) + ' unanswered' + where);
+          if (rec.toasts.length) fail('closing bell: "' + word + '" in the bell raised a toast' + where);
+        });
+      }
       read[r.n > 12 ? 'many' : 'jump']++;
       VCA.sheet.close();
     });
@@ -5308,6 +5356,56 @@ caseOf(function closingBellRules() {
  * At every position: no list of notes prints more than 5 cards before its
  * "more" link (leads, folded apart, aside); with a bookmark, the problems
  * the rule opens for the last and the next story mission lead the page. */
+// UX-090: Restore says what came in and what it replaced, by count, and
+// carries an undo that puts back the stored profile exactly; it stays on You
+// for the visit. Into a browser with nothing set: the count, no undo.
+caseOf(function restoreUndoRules() {
+  const A = VCA._acts, rMe = routes.find((r) => r.pattern === '/me');
+  if (!A['me-import'] || !A['me-import-undo'] || !rMe) { fail('restore: me-import, me-import-undo or the /me route is missing'); return; }
+  const keys = VCA.views.trackedItems().map((it) => it.key).slice(0, 3);
+  const claim = store.claims ? store.claims()[0] : null;
+  const keep = { toast: VCA.toast, rerender: VCA.rerender, get: win.document.getElementById };
+  const toasts = [];
+  let pasted = '';
+  VCA.toast = (msg, o) => toasts.push({ msg, undo: o && o.undo });
+  VCA.rerender = () => {};
+  win.document.getElementById = (id) => (id === 'me-import-text' ? { value: pasted } : null);
+  const me = () => String(rMe.handler({}, {}).html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  try {
+    // The backup: Chapter 3, two ticks, one saved note.
+    profile.reset(); profile.placeAt({ chapter: 3 });
+    VCA.track.set(keys[0], 'done'); VCA.track.set(keys[1], 'missed');
+    if (claim) VCA.track.star(claim.key, true);
+    pasted = profile.exportText();
+    // 1. Into a browser with nothing set: the count, no undo.
+    profile.reset(); toasts.length = 0;
+    A['me-import'](null, {}, {});
+    const want = 'Restored: Chapter 3, 2 ticks' + (claim ? ', 1 saved note' : '') + '.';
+    if (!toasts.length || toasts[0].msg !== want || toasts[0].undo) fail('restore: into an empty browser the toast reads ' + JSON.stringify(toasts[0] && toasts[0].msg) + (toasts[0] && toasts[0].undo ? ', with an undo' : '') + ', not "' + want + '" alone');
+    const h1 = String(rMe.handler({}, {}).html);
+    if (me().indexOf(want) < 0) fail('restore: You does not say what the restore brought in');
+    if (/data-act="me-import-undo"/.test(h1)) fail('restore: an undo is offered with nothing to put back');
+    // 2. Over a set profile: Chapter 1, one tick.
+    profile.reset(); profile.placeAt({ chapter: 1 }); VCA.track.set(keys[2], 'done');
+    const stored = storage['vca-profile'];
+    toasts.length = 0;
+    A['me-import'](null, {}, {});
+    const line = want + ' Before it: Chapter 1, 1 tick.';
+    if (!toasts.length || toasts[0].msg !== line || typeof toasts[0].undo !== 'function') fail('restore: over a set profile the toast reads ' + JSON.stringify(toasts[0] && toasts[0].msg) + (toasts[0] && toasts[0].undo ? '' : ', with no undo') + ', not "' + line + '" with an undo');
+    if (profile.get().chapter !== 3) fail('restore: the backup did not come in');
+    const h2 = String(rMe.handler({}, {}).html);
+    if (me().indexOf(line) < 0) fail('restore: You does not carry the line "' + line + '"');
+    if (!/data-act="me-import-undo"/.test(h2)) fail('restore: You carries no undo of the restore');
+    else if (h2.indexOf('data-act="me-import-undo"') < h2.indexOf('data-act="me-import"')) fail('restore: the undo stands before the restore box');
+    A['me-import-undo'](null, {}, {});
+    if (storage['vca-profile'] !== stored) fail('restore: the undo did not put back the stored profile exactly');
+    if (/data-act="me-import-undo"/.test(String(rMe.handler({}, {}).html))) fail('restore: the undo is still offered after it was used');
+  } finally {
+    VCA.toast = keep.toast; VCA.rerender = keep.rerender; win.document.getElementById = keep.get;
+    profile.reset();
+  }
+})();
+
 caseOf(function stuckPaged() {
   const r = routes.find((x) => x.pattern === '/stuck');
   if (!r) { fail('stuck paging: /stuck missing'); return; }
