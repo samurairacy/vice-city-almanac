@@ -2001,6 +2001,10 @@ function huntSetup(VCA) {
   const protRe = prot.length ? new RegExp('(^|[^\\p{L}\\p{N}])((?:' + prot.slice().sort((a, b) => b.length - a.length).map(reEsc).join('|') + ")(?:['\\u2019]s|e?s)?(?![\\p{L}\\p{N}]))", 'giu') : null;
   // The engine's list also holds the slugs of open entries whose names hold a held one.
   const protSlugs = vis.protectedSlugs ? vis.protectedSlugs() : prot.map((p) => words(p).join('-'));
+  // UX-108: only a name whose own spelling holds a protected name can wrap a
+  // protected span, so only those are read a second time with the spans whole.
+  const protFold = prot.map(huntFold);
+  hunters.forEach((x) => { x.wrapsProt = x.exact.some((n) => { const f = huntFold(n); return protFold.some((p) => p.length < f.length && f.indexOf(p) >= 0); }); });
   return { hunters, protRe, protSlugs };
 }
 
@@ -2109,20 +2113,38 @@ function huntPage(hs, html, title, typed, own) {
   // checked against the card's links there ("sniper" is a word of a key).
   const raw = hay, blank = (m) => ' '.repeat(m.length);
   if (typed) hay = hay.split(typed).join(blank(typed));
-  if (hs.protRe) hay = hay.replace(hs.protRe, (m, pre) => pre + blank(m.slice(pre.length)));
+  // UX-108: a protected span spares only what lies inside it. The first pass
+  // reads the page with every protected span blanked; the second reads it
+  // whole, and counts only a hit that wholly holds a protected span and is
+  // longer than it ("<bank> <open region>" over the region whose name holds
+  // a held one), as the redactor's guard reads it.
+  const whole = hay, spans = [];
+  if (hs.protRe) {
+    hs.protRe.lastIndex = 0;
+    let pm;
+    while ((pm = hs.protRe.exec(whole))) spans.push([pm.index + pm[1].length, pm.index + pm[0].length]);
+    hay = hay.replace(hs.protRe, (m, pre) => pre + blank(m.slice(pre.length)));
+  }
+  const wraps = (s, e) => spans.some((g) => s <= g[0] && e >= g[1] && e - s > g[1] - g[0]);
   const low = huntFold(hay); // the string the regexes run on, folded once
+  const lowWhole = spans.length ? huntFold(whole) : low;
+  const hayBlank = hay, lowBlank = low;
   const addrs = [];
   String(html || '').replace(/\s(?:href|src|action|id|data-[a-z-]+)="([^"]*)"/gi, (m, v) => { addrs.push(huntDecode(v).toLowerCase()); return m; });
   hs.hunters.forEach((x) => {
     if (typedLc && x.exact.some((n) => typedLc.indexOf(n.toLowerCase()) >= 0)) return;
+    for (const pass of spans.length && x.wrapsProt ? [0, 1] : [0]) {
+    const hay = pass ? whole : hayBlank, low = pass ? lowWhole : lowBlank;
     x.re.lastIndex = 0;
-    let m;
+    let m, found = false;
     // The prefilter: no key in the page, no match possible.
     const skip = !!x.key && low.indexOf(x.key) < 0;
     if (PREFILTER_VERIFY) { PREFILTER_SEEN.pairs++; if (skip) PREFILTER_SEEN.skipped++; if (!x.key) PREFILTER_SEEN.nokey++; }
     let missed = false;
     while ((!skip || PREFILTER_VERIFY) && (m = x.re.exec(hay))) {
       const hit = m[2], start = m.index + m[1].length, after = hay.slice(start + hit.length);
+      // The second pass: only a hit that wraps a protected span.
+      if (pass && !wraps(start, start + hit.length)) { x.re.lastIndex = start + 1; continue; }
       // Kept honest: a match the regex finds always holds the key.
       if (x.key && huntFold(hit).indexOf(x.key) < 0) fail('prefilter key not in a match: the name pattern changed (' + x.h.key + ')');
       if (skip && !missed) { missed = true; fail('prefilter: a page its key would skip matches ' + x.h.key); }
@@ -2151,13 +2173,17 @@ function huntPage(hs, html, title, typed, own) {
         else {
           out.push({ kind: 'unreviewed other-name use', name: x.h.name, key: x.h.key,
             at: '…' + hay.slice(Math.max(0, start - 40), start + hit.length + 30).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ') + '…' });
+          found = true;
           break;
         }
       }
       if (isName) {
         out.push({ kind: 'text', name: x.h.name, key: x.h.key, at: '…' + hay.slice(Math.max(0, start - 50), start + hit.length + 30).replace(/\s+/g, ' ') + '…' });
+        found = true;
         break;
       }
+    }
+    if (found) break;
     }
     if (x.slug && !(typedLc && typedLc.indexOf(x.slugText.replace(/-/g, ' ')) >= 0) && !ownLc.some((v) => v.indexOf(x.slugText) >= 0)) {
       // A note's key in the address is read as the rule reads it: a key whose
@@ -7376,6 +7402,83 @@ caseOf(function labForgetRules() {
   }
   if (forgot < 10 || keptN < 6 || phases < 10) fail('lab forget: ground too small (' + forgot + ' replacement(s), ' + keptN + ' ordinary change(s), ' + phases + ' engine phase(s) kept)');
   notes.push('lab forget: after ' + forgot + ' replacement(s) (a reset, a restore and its undo here, a reset and a restore in a second tab, with the engine ready and loading) the console is as a fresh visit finds it and the engine stays; after ' + keptN + ' tick(s), move(s) and limit(s) here and there it forgets nothing');
+})();
+
+// UX-108: a protected span spares only what lies inside it. A held name that
+// wholly holds a protected name and is longer than it ("<bank> <open
+// region>", where the region's name holds a held one) is redacted whole, and
+// the hunt reads it; an open name that holds a held one still prints whole
+// and is not flagged. At each early position, for every such name the data
+// has: a sentence that names it, the hunt over it printed raw (what the old
+// guard printed) and as the engine prints it; and an open note's page with
+// the sentence in place of its text.
+caseOf(function guardWrapRules() {
+  const vis = VCA.vis, rNote = routes.find((r) => r.pattern === '/c/:key');
+  if (!vis.protectedNames || !vis.heldNames || !rNote) { fail('guard wrap: protectedNames, heldNames or the note page is missing'); return; }
+  const fold = (s) => String(s).toLowerCase();
+  // Plain HTML, as a page would carry text the redactor never saw (ui.esc redacts).
+  const html = (s) => '<p>' + String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>';
+  const word = (inner, outer) => fold(outer).indexOf(fold(inner)) >= 0 && new RegExp('(^|[^\\p{L}\\p{N}])' + inner.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'iu').test(outer);
+  // The open names at this position, by their lower case.
+  let openBy = null;
+  const openNameOf = (lc) => {
+    if (!openBy) {
+      openBy = new Map();
+      store.entities().forEach((e) => { if (vis.entity(e).open) [e.name].concat(e.aliases || []).forEach((n) => { if (n && !openBy.has(fold(n))) openBy.set(fold(n), n); }); });
+    }
+    return openBy.get(lc) || null;
+  };
+  const feng = store.entity('mission:feng-shui');
+  const POS = [
+    ['Feng Shui', () => profile.placeAt({ mission: feng ? feng.key : null })],
+    ['not started', () => profile.placeAt({ stage: 'before' })],
+    ['not started, ceiling 0', () => { profile.placeAt({ stage: 'before' }); profile.set({ ceiling: 0 }); }]
+  ];
+  let wrapped = 0, kept = 0, pages = 0, atFeng = 0;
+  try {
+    POS.forEach(([nm, place]) => {
+      profile.reset(); place(); openBy = null;
+      const prot = vis.protectedNames().map(fold), held = vis.heldNames(), hs = huntSetup(VCA);
+      // Held names that wholly hold a protected one.
+      held.filter((h) => prot.some((p) => p.length < h.name.length && word(p, h.name))).forEach((h) => {
+        const s = 'Robbing ' + h.name + ' pays well.', r = vis.redact(s), at = 'guard wrap [' + nm + ']: ' + h.key + (h.alias ? ' (an alias)' : '');
+        wrapped++; if (nm === 'Feng Shui') atFeng++;
+        if (fold(r).indexOf(fold(h.name)) >= 0) fail(at + ': a sentence that names it still prints it');
+        if (!huntPage(hs, html(s), '', null, []).some((f) => f.kind === 'text' && f.key === h.key)) fail(at + ': the hunt does not read it printed whole');
+        if (huntPage(hs, html(r), '', null, []).some((f) => f.key === h.key)) fail(at + ': the hunt flags the sentence as the engine prints it');
+      });
+      // Open names that hold a held one: still printed whole, not flagged.
+      prot.forEach((p) => {
+        const inner = held.filter((h) => fold(h.name) !== p && word(h.name, p));
+        if (!inner.length) return;
+        const n = openNameOf(p);
+        if (!n) return;
+        const s = 'Near ' + n + ' today.';
+        kept++;
+        if (vis.redact(s) !== s) fail('guard wrap [' + nm + ']: the open name ' + JSON.stringify(n) + ' that holds a held one is no longer printed whole');
+        if (huntPage(hs, html(s), '', null, []).some((f) => inner.some((h) => h.key === f.key))) fail('guard wrap [' + nm + ']: the hunt flags the held name inside the open name ' + JSON.stringify(n));
+      });
+    });
+    // An open note's page, its text a sentence that names a held bank.
+    profile.reset(); POS[0][1]();
+    const hs = huntSetup(VCA), prot = vis.protectedNames().map(fold);
+    const h = vis.heldNames().find((x) => !x.alias && x.type === 'location' && prot.some((p) => p.length < x.name.length && word(p, x.name)));
+    const c = h && store.claims().find((x) => vis.claim(x).open && !x.detail && !x.action);
+    if (!h || !c) fail('guard wrap: no held place wraps a protected name at Feng Shui, or no open note to plant it in, so the case cannot bite');
+    else {
+      const was = c.text;
+      try {
+        c.text = 'Robbing ' + h.name + ' pays well.';
+        profile.set({});
+        const page = String(rNote.handler({ key: c.key }, {}).html);
+        pages++;
+        if (fold(huntText(page)).indexOf(fold(h.name)) >= 0) fail('guard wrap: a note page at Feng Shui prints the held place ' + h.key);
+        if (huntPage(hs, page, '', null, [c.key]).some((f) => f.key === h.key)) fail('guard wrap: the hunt flags the held place on the note page as the engine prints it');
+      } finally { c.text = was; profile.set({}); }
+    }
+  } finally { profile.reset(); }
+  if (!feng || atFeng < 2 || !kept) fail('guard wrap: ground too small (' + atFeng + ' held name(s) wrapping a protected one at Feng Shui, ' + kept + ' open name(s) holding a held one)');
+  notes.push('guard wrap: ' + wrapped + ' held name(s) wrapping a protected one at three early positions, each redacted whole and read by the hunt when printed raw; ' + kept + ' open name(s) that hold a held one still printed whole and not flagged; ' + pages + ' note page with a held bank planted');
 })();
 
 const expected = ['/', '/today', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',

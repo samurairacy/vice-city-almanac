@@ -1422,7 +1422,14 @@
       redactor.streetRe.lastIndex = 0;
       while ((m = redactor.streetRe.exec(text))) { guard.push([m.index + m[1].length, m.index + m[0].length]); redactor.streetRe.lastIndex = m.index + m[0].length; }
     }
-    var inGuard = function (s, e) { return guard.some(function (g) { return s < g[1] && e > g[0]; }); };
+    // A guard spares only what lies inside a protected name (UX-108): a held
+    // name that wholly holds a protected one and is longer than it spells
+    // more than the open name does ("<bank> <open region>" over the region
+    // whose name holds a held one) and is redacted whole. One that only
+    // crosses a protected name is spared, as before.
+    var inGuard = function (s, e) {
+      return guard.some(function (g) { return s < g[1] && e > g[0] && !(s <= g[0] && e >= g[1] && e - s > g[1] - g[0]); });
+    };
     if (redactor.re) {
       redactor.re.lastIndex = 0;
       while ((m = redactor.re.exec(text))) {

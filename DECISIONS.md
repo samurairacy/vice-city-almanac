@@ -3042,3 +3042,14 @@ Pressing the day's fix by hand, the review found that a closed sheet stayed in t
 | Whether anything else is in the page and not drawn | Asked once of the whole document, not of the sheet: at three positions over a worked walk, every text node not drawn, every attribute value, every field's value, the title and the history state were put to the rule's own tests. The closed sheet was the only member. Shut folds, labels for screen readers and a select's options are drawn by the views through the rule and hold nothing it would change. That reading is kept as a loop and run at each pass |
 | A move by chapter that brings earlier answers back | Its toast says how many stand again and offers Catch up. Setup says nothing more: it has no line about the move and gets no new one |
 | A bell of one thing, answered | "1 thing closed when you went past the mission. Answered." |
+
+## D-108 · 2026-12-21 · A guard spares only what lies inside a protected name
+
+An open name that contains a held one (a region whose name holds a held shop's one-word name) is protected, so the page prints the open name whole. The redactor dropped any held match that overlapped such a guard, which also let through a longer held name wrapped around the open one: two held bank branches named for an open region, and two held mission aliases. The leak hunt blanked protected spans before it looked, so it was blind in the same place. Nothing printed them to a reader: the only texts that spell the names are held exactly as long as the names are.
+
+| Question | Ruling |
+| --- | --- |
+| What a guard spares | Only a held match that lies inside the protected name. A held name that wholly contains a protected span and is longer than it is redacted whole. A partial crossing stays as it was |
+| The leak hunt | Reads the page a second time with protected names left in, for the held names whose spelling contains one, and counts a hit that wraps a protected span and is longer. Its first reading is unchanged, so nothing it found before can change |
+| Open names that hold a held one | Lose nothing: the protected list is the same size at every position and each still prints whole |
+| How it was found | By the review's reading of everything in a page against the rule's own tests: 395 of 397 held names changed inside a sentence, and the two that did not were followed up. A fault in the rule and in its own net, found before any text showed it |
