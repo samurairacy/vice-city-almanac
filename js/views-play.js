@@ -75,6 +75,12 @@
      ================================================================ */
 
   var bell = null; // { missions: [key], undo: fn, undoLabel, was: {key: state}, back: [key] }
+  // UX-105: another tab reset or restored the profile: the bell, its
+  // answers and its undo of the move were this tab's, under the profile it
+  // replaced (app.js closes the sheet itself before the redraw).
+  if (VCA.profile && VCA.profile.onChange) VCA.profile.onChange(function (st, what) {
+    if (what && what.replaced) bell = null;
+  });
 
   // UX-093: what changed in the bell since it opened. Its undo takes back
   // the move and these answers with it: they are answers about things the
@@ -160,6 +166,7 @@
   }
   VCA.views = VCA.views || {};
   VCA.views.ringBell = ringBell;
+  VCA.views.bellHeld = function () { return !!bell; };
 
   act('sheet-redraw', function () {
     var body = VCA.sheet.body();

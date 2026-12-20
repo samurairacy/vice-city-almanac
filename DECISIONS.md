@@ -3014,3 +3014,19 @@ The twelfth pass's three cosmetic findings, and what a pass reads from here on.
 | Earlier answers that return when their closing mission is passed again | The bell opens as it does for open things, with those rows and groups shown as answered and a line saying how many earlier answers stand again. Things all done still ring nothing |
 | A bell of one thing | "Did you get it?" |
 | What a pass reads | Everything a visit holds that an address does not is listed in the review's record (the stored profile's fields; and in the visit only, the peeks, the last move and its undo, the restore line, the open bell, a held row, the console's box, a toast's undo). A clean pass is one in which that list was read: by the undo loop, the reset loop, the comparison of a worked visit with a fresh load at seven endings, and two tabs by hand |
+
+## D-106 · 2026-12-21 · What a visit holds goes with the profile it was held under
+
+The thirteenth pass found an open closing bell outliving another tab's reset, and the console keeping its "I understand" and its last result across a reset. Both are the earlier ruling on peeks (D-103, D-104) met again in a place it had not been applied. The review listed everything a visit holds outside the stored profile, and each row of that list now names what ends it.
+
+| What a visit holds | When the profile is replaced (a reset or a restore, in this tab or another) |
+| --- | --- |
+| The peeks; the last move and its undo; the restore line and its undo | Ended (D-103, D-104) |
+| An open sheet: the closing bell, the backup text, the reset sheet | Closed before the page is drawn again, when another tab made the replacement. The bell named a mission and things the new profile may hold back, and its answers would be written into it |
+| A standing toast and its undo | Cleared with the sheets: the undo of a tick would write the old answer into the new profile |
+| A row held in place after a tick | Let go, so the list reads in the order a fresh visit gets |
+| The console's "I understand", its result, its opened tables and the text in its box | Forgotten, in this tab and another; it asks again. The engine stays loaded |
+| The mission picker, an opened fold, a find box, setup part-way | Nothing to end: each is drawn again by the rule from the address and the stored profile |
+| An ordinary change from another tab (a tick, a star, a move, a limit) | Ends none of these |
+
+The console's fault was found by reading: its engine is the site's one third-party fetch and a reviewer does not press it without the owner's word, so its case stands in for the press. A pass is clean when this list was read.

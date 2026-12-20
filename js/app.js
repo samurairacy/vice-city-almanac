@@ -474,6 +474,25 @@
     toastEl.appendChild(box);
     toastTimer = window.setTimeout(function () { toastEl.innerHTML = ''; toastUndo = null; }, opts.ms || (toastUndo ? 6000 : 3500));
   };
+  VCA.toast.clear = clearToast;
+
+  // UX-105: another tab reset or restored the profile. What stands over
+  // the page was said under the profile it replaced: an open sheet (the
+  // closing bell names a mission and things that profile held back, and its
+  // answers and its undo would write into the new one) and a toast with its
+  // undo. Both go before the page is drawn again, and so do the rows held
+  // in place after a tick (ui pins): they hold the order of a list under the
+  // profile that was replaced. An ordinary change from another tab (a tick,
+  // a star, a move, a limit) leaves all three standing.
+  // Says whether it dropped anything.
+  function dropStanding(what) {
+    if (!(what && what.external && what.replaced)) return false;
+    if (VCA.sheet.isOpen()) VCA.sheet.close();
+    if (VCA.toast.clear) VCA.toast.clear();
+    if (VCA.ui && VCA.ui.clearPins) VCA.ui.clearPins();
+    return true;
+  }
+  VCA.dropStanding = dropStanding;
 
   /* ---------- a newer edition ---------- */
 
@@ -764,6 +783,7 @@
     VCA.profile.onChange(function (state, what) {
       applyTheme();
       bindShell();
+      dropStanding(what);
       if (what && what.external) render({ keepScroll: true });
     });
 

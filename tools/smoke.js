@@ -5791,7 +5791,7 @@ caseOf(function otherTabRules() {
   win.document.getElementById = (id) => (id === 'me-import-text' ? { value: pasted } : null);
   const keys = VCA.views.trackedItems().map((it) => it.key);
   const claim = store.claims ? store.claims()[0] : null;
-  let peeks = 0, read = 0, undos = 0, kept = 0;
+  let peeks = 0, read = 0, undos = 0, kept = 0, stood = 0;
   const peekAll = () => {
     const scopes = scopesOf(ent()).concat(scopesOf(chap()));
     scopes.forEach((sc) => { if (!vis.isPeeked(sc)) { vis.peek(sc); peeks++; } });
@@ -5855,12 +5855,120 @@ caseOf(function otherTabRules() {
       scopes.forEach((sc) => { if (!vis.isPeeked(sc)) fail('other tab: the other tab ' + how + ' and the peek of ' + sc + ' here closed'); });
       kept++;
     });
+    // (v) UX-105: a closing bell open here, or a toast standing here. The
+    // other tab's reset or restore closes the sheet and clears the toast
+    // before the redraw, and the bell is forgotten; its tick leaves both.
+    // The app's shell is not booted here: the step registers what boot
+    // registers (app.js's dropStanding on every notice) over a sheet and a
+    // toast that keep their state; the real shell is pressed in a browser.
+    if (!VCA.dropStanding || !VCA.views.bellHeld || !A['bell-undo'] || !A['sheet-redraw'] || !VCA.views.trackedItems) fail('other tab: app.js\'s dropStanding, the bell or its acts are missing');
+    else {
+      const byCut = {};
+      VCA.views.trackedItems().forEach((it) => { if (it.cutoff) (byCut[it.cutoff] = byCut[it.cutoff] || []).push(it); });
+      const before = (m) => story.filter((x) => order(x) < order(m)).pop();
+      const one = story.find((m) => byCut[m.key] && byCut[m.key].length >= 2 && byCut[m.key].length <= 12 && before(m));
+      const quiet = story.find((m, i) => i > 0 && !byCut[m.key]);
+      const sh = { open: false, closed: 0, html: '', onClose: null }, ts = { standing: false, cleared: 0 };
+      const body = { innerHTML: '', contains: () => true, querySelector: () => null, querySelectorAll: () => [] };
+      VCA.sheet = {
+        open: (o) => { sh.open = true; sh.html = o.html; body.innerHTML = o.html; sh.onClose = o.onClose; },
+        close: () => { if (!sh.open) return; sh.open = false; sh.closed++; const f = sh.onClose; sh.onClose = null; if (f) f(); },
+        isOpen: () => sh.open, body: () => (sh.open ? body : null)
+      };
+      VCA.toast = (msg, o) => { if (!sh.open) ts.standing = true; };
+      VCA.toast.clear = () => { ts.standing = false; ts.cleared++; };
+      let live = true;
+      profile.onChange((st, what) => { if (live) VCA.dropStanding(what); });
+      const rows = (h) => (h.match(/<li class="check"/g) || []).length;
+      const n1 = one ? byCut[one.key].length : 0;
+      // A reader who pressed nothing, under each profile the other tab leaves.
+      profile.reset();
+      const nothing = { [1]: page(rToday) };
+      profile.placeAt({ chapter: 2 });
+      nothing[2] = page(rToday);
+      const raise = (what) => {
+        profile.reset();
+        sh.open = false; sh.onClose = null; ts.standing = false;
+        if (what === 'bell') {
+          profile.placeAt({ mission: before(one).key });
+          A.advance(null, {}, {});
+          return sh.open && VCA.views.bellHeld() && rows(sh.html) === n1;
+        }
+        profile.placeAt({ mission: before(quiet).key });
+        A.advance(null, {}, {});
+        return ts.standing && !sh.open;
+      };
+      try {
+        if (!one || !quiet) fail('other tab: no closing mission with two to twelve rows, or no quiet one, to stand a bell and a toast on');
+        else {
+          REPLACE.forEach(([how, step, want, ch]) => {
+            ['bell', 'toast'].forEach((what) => {
+              if (!raise(what)) { fail('other tab: the ' + what + ' did not stand here, so the case cannot bite'); return; }
+              const n = inB(step);
+              if (!n) return;
+              if (sh.open) fail('other tab: after the other tab ' + how + ' the ' + what + '\'s sheet is still open here');
+              if (VCA.views.bellHeld()) fail('other tab: after the other tab ' + how + ' this tab still holds the closing bell');
+              if (ts.standing) fail('other tab: after the other tab ' + how + ' the move\'s toast still stands here');
+              const was = storage[K];
+              A['bell-undo']();
+              if (storage[K] !== was) fail('other tab: after the other tab ' + how + ' the bell\'s undo still wrote into the new profile');
+              if (page(rToday) !== nothing[ch]) fail('other tab: after the other tab ' + how + ' with a ' + what + ' open here, Today does not render as for a reader who pressed nothing');
+              stood++;
+            });
+          });
+          [['bell', (b) => b.track.set(keys[0], 'done')], ['toast', (b) => b.track.set(keys[0], 'missed')]].forEach(([what, step]) => {
+            if (!raise(what)) { fail('other tab: the ' + what + ' did not stand here, so the case cannot bite'); return; }
+            const closed = sh.closed, cleared = ts.cleared;
+            const n = inB(step);
+            if (!n) return;
+            if (what === 'bell') {
+              if (!sh.open || sh.closed !== closed) fail('other tab: the other tab only ticked and the closing bell here closed');
+              if (!VCA.views.bellHeld()) fail('other tab: the other tab only ticked and this tab forgot its closing bell');
+              body.innerHTML = '';
+              A['sheet-redraw'](body, {}, {});
+              if (rows(body.innerHTML) !== n1) fail('other tab: the other tab only ticked and the bell here redraws ' + rows(body.innerHTML) + ' rows, not ' + n1);
+            } else if (!ts.standing || ts.cleared !== cleared) fail('other tab: the other tab only ticked and the toast here was cleared');
+            stood++;
+          });
+          // A row held in place here after a tick: the other tab's reset
+          // drops the hold, and the list is drawn in a fresh visit's order;
+          // a tick from the other tab leaves the hold.
+          const u = VCA.ui, rList = routes.find((r) => r.pattern === '/track/:list');
+          profile.reset();
+          const cl = rList && u.pin && u.placeState && store.checklists().find((c) => (String(rList.handler({ list: c.key }, {}).html).match(/<li class="check" data-state="open"/g) || []).length >= 3);
+          if (!cl) fail('other tab: no open checklist of three rows to hold a row on');
+          else {
+            const list = () => String(rList.handler({ list: cl.key }, {}).html);
+            const drawn = String(rList.handler({ list: cl.key }, {}).html);
+            const row = cl.items.find((it) => VCA.track.forPlatform(it) && drawn.indexOf(u.itemToken ? u.itemToken(it.key) : it.key) >= 0) || cl.items.find((it) => VCA.track.forPlatform(it));
+            const key = row.key; // the key the checklist page places a row by (ui.placeState(it.key))
+            const hold = () => { u.clearPins(); VCA.track.set(key, 'done'); u.clearPins(); u.pin(key, 'done'); VCA.track.set(key, 'open'); };
+            u.clearPins();
+            const fresh0 = list();
+            hold();
+            if (list() === fresh0) fail('other tab: a row unticked and held in place draws the list as a fresh visit does, so the case cannot bite');
+            else if (inB((b) => b.profile.reset())) {
+              if (u.placeState(key) !== VCA.track.state(key)) fail('other tab: after the other tab resets, a row here is still held as ' + u.placeState(key));
+              if (list() !== fresh0) fail('other tab: after the other tab resets, the checklist here is not drawn in the order a fresh visit gets');
+              stood++;
+            }
+            hold();
+            if (inB((b) => b.track.set(keys[1], 'missed'))) {
+              if (u.placeState(key) !== 'done') fail('other tab: the other tab only ticked and the row held here let go');
+              stood++;
+            }
+            u.clearPins();
+          }
+          if (sh.open) VCA.sheet.close();
+        }
+      } finally { live = false; }
+    }
   } finally {
     VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go; win.document.getElementById = keep.get;
     profile.reset();
   }
-  if (!peeks || read < 4 || undos < 2 || kept < 5) fail('other tab: ground too small (' + peeks + ' peeks, ' + read + ' pages compared, ' + undos + ' undo(s), ' + kept + ' kept)');
-  notes.push('other tab: ' + sent + ' write(s) from a second tab over the same storage; after its reset and its restore no peek is open here, ' + read + ' page(s) render as for a reader who pressed nothing and the move here cannot be undone (' + undos + '); after its tick, star, move and two limits (' + kept + ') every peek here stays open');
+  if (!peeks || read < 4 || undos < 2 || kept < 5 || stood < 6) fail('other tab: ground too small (' + peeks + ' peeks, ' + read + ' pages compared, ' + undos + ' undo(s), ' + kept + ' kept, ' + stood + ' bell or toast)');
+  notes.push('other tab: ' + sent + ' write(s) from a second tab over the same storage; after its reset and its restore no peek is open here, ' + read + ' page(s) render as for a reader who pressed nothing and the move here cannot be undone (' + undos + '); after its tick, star, move and two limits (' + kept + ') every peek here stays open; a bell or toast here: ' + stood + ' step(s), gone after its reset and restore, standing after its tick');
 })();
 
 // UX-095: "missed" and "not sure" are answers about a thing that has
@@ -7050,6 +7158,126 @@ caseOf(function labStates() {
     Object.assign(s, keep);
   }
   notes.push('lab states: ' + waits + ' waiting state(s) read over ' + L.examples.length + ' examples; ' + rowsRead + ' raw row(s) read in both forms');
+})();
+
+// UX-106: the console's "I understand" and what it let through belong to
+// the profile it was given under. After a reset, a restore or "Undo the
+// restore" here, or a reset or a restore in another tab, the console is as a
+// fresh visit finds it: no answer, no result, no rows open, nothing waiting,
+// an empty box; the engine and its phase stay. A tick, a move or a limit,
+// here or in the other tab, forgets nothing. The engine is not loaded: the
+// state is set as the engine would leave it. The other tab is a second
+// context over the same storage, as in otherTabRules.
+caseOf(function labForgetRules() {
+  const R = routes.find((r) => r.pattern === '/lab'), L = VCA.lab, A = VCA._acts, K = 'vca-profile';
+  if (!R || !L || typeof L.state !== 'function' || !VCA.ui || !A['me-import'] || !A['me-import-undo'] || !A.advance || !(WIN_ON.storage || []).length) { fail('lab forget: the lab, its state, an act or the storage listener is missing'); return; }
+  const s = L.state(), keep = Object.assign({}, s);
+  const KBT = (win.VCA_KB || {}).tables || {};
+  const tbl = Object.keys(KBT).find((n) => KBT[n].cols.indexOf('key') >= 0 && KBT[n].rows.length >= 3);
+  if (!tbl) { fail('lab forget: no table with a key and three rows to open'); return; }
+  const page = (q) => String(R.handler({}, q || {}).html || '');
+  const rowsIn = (h) => (h.match(/<details class="lab-row">/g) || []).length;
+  const SQL = 'SELECT 7 AS lab_forget_marker';
+  const ENGINE = { SQL: { engine: 1 }, db: { db: 1 }, info: { version: 'x', tables: 1, views: 1, rows: 1, ms: 1, fk: 0, fkTables: [], rejected: 0, rejectedIn: [] } };
+  // Tab B: the scripts up to js/profile.js over the same storage.
+  const bw = {}, bOn = {};
+  WIN_BASE.forEach((k) => { bw[k] = win[k]; });
+  bw.addEventListener = (t, fn) => { (bOn[t] = bOn[t] || []).push(fn); };
+  bw.window = bw; bw.self = bw; bw.globalThis = bw;
+  const bc = vm.createContext(bw), order0 = scriptOrder();
+  for (const rel of order0.slice(0, order0.findIndex((r) => /(^|\/)profile\.js$/.test(r)) + 1)) vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), bc, { filename: 'tab B: ' + rel });
+  const B = bw.VCA;
+  const event = (oldValue) => ({ key: K, oldValue, newValue: storage[K] === undefined ? null : storage[K], storageArea: win.localStorage, url: 'http://localhost/' });
+  const inB = (fn) => {
+    (bOn.storage || []).forEach((h) => h(event(null)));
+    const old = storage[K] === undefined ? null : storage[K];
+    fn(B);
+    if ((storage[K] === undefined ? null : storage[K]) === old) { fail('lab forget: tab B\'s step wrote nothing, so the case cannot bite'); return false; }
+    WIN_ON.storage.forEach((h) => h(event(old)));
+    return true;
+  };
+  const kp = { sheet: VCA.sheet, toast: VCA.toast, rerender: VCA.rerender, go: VCA.go, get: win.document.getElementById };
+  let pasted = '';
+  VCA.sheet = { open: () => {}, close: () => {}, isOpen: () => false, body: () => null };
+  VCA.toast = () => {}; VCA.rerender = () => {}; VCA.go = () => {};
+  win.document.getElementById = (id) => (id === 'me-import-text' ? { value: pasted } : null);
+  const keys = VCA.views.trackedItems().map((it) => it.key);
+  let forgot = 0, keptN = 0, phases = 0;
+  // What the engine leaves once the reader has answered, run a query and opened a table.
+  const answer = (phase) => {
+    Object.assign(s, ENGINE, { phase, progress: '', error: null, ack: true, pending: { kind: 'preview', value: tbl }, previews: { [tbl]: true }, sql: SQL, example: 0,
+      result: { cols: ['n', 'key'], rows: [[1, 'lab.forget-a'], [2, 'lab.forget-b']], total: 2, capped: false, ms: 1 } });
+  };
+  // A fresh visit with the engine as it stands.
+  const freshPages = (phase) => {
+    const was = Object.assign({}, s);
+    Object.assign(s, ENGINE, { phase, progress: '', error: null, ack: false, pending: null, previews: {}, sql: '', example: null, result: null });
+    const out = { console: page(), table: page({ t: tbl }) };
+    Object.assign(s, was);
+    return out;
+  };
+  try {
+    profile.reset(); profile.placeAt({ chapter: 2 });
+    pasted = profile.exportText();
+    const REPLACE = [
+      ['a reset here', () => { profile.reset(); return true; }],
+      ['a restore here', () => profile.importText(pasted).ok && profile.get().chapter === 2],
+      ['"Undo the restore" here', null],
+      ['a reset in another tab', () => inB((b) => b.profile.reset())],
+      ['a restore in another tab', () => inB((b) => { if (!b.profile.importText(pasted).ok) fail('lab forget: tab B could not restore the backup'); })]
+    ];
+    REPLACE.forEach(([how, step]) => {
+      ['ready', 'loading'].forEach((phase) => {
+        if (!step) {
+          // A restore made in the page, then its undo.
+          profile.reset(); profile.placeAt({ chapter: 1 });
+          A['me-import'](null, {}, {});
+        } else { profile.reset(); profile.placeAt({ chapter: 3 }); }
+        answer(phase);
+        if (phase === 'ready' && (rowsIn(page()) !== 2 || rowsIn(page({ t: tbl })) < 3 || page().indexOf(SQL) < 0)) { fail('lab forget: the result, the open rows or the box\'s text are not on the page before ' + how + ', so the case cannot bite'); return; }
+        const ok = step ? step() : (A['me-import-undo'](), profile.get().chapter === 1);
+        if (!ok) { fail('lab forget: ' + how + ' did not happen'); return; }
+        const at = 'lab forget: after ' + how + ' (engine ' + phase + ')';
+        if (s.ack) fail(at + ' "I understand" still stands');
+        if (s.result) fail(at + ' the last result is still kept');
+        if (Object.keys(s.previews || {}).length) fail(at + ' the table\'s rows are still open');
+        if (s.pending) fail(at + ' a press still waits for the answer');
+        if (s.sql || s.example !== null) fail(at + ' the box still holds the last query or example');
+        if (s.phase !== phase || s.SQL !== ENGINE.SQL || s.db !== ENGINE.db || s.info !== ENGINE.info) fail(at + ' the engine or its phase was dropped');
+        else phases++;
+        const want = freshPages(phase), got = { console: page(), table: page({ t: tbl }) };
+        if (got.console !== want.console || got.table !== want.table) fail(at + ' the lab does not render as a fresh visit finds it' + (rowsIn(got.console) + rowsIn(got.table) ? ' (it draws raw rows)' : ''));
+        if (phase === 'ready' && got.console.indexOf('You will be asked once before any rows are shown') < 0) fail(at + ' the lab does not say it will ask again');
+        forgot++;
+      });
+    });
+    // Ordinary changes, here and in the other tab, forget nothing.
+    profile.reset(); profile.placeAt({ chapter: 1 });
+    const SAME = [
+      ['a tick here', () => { VCA.track.set(keys[0], 'done'); return true; }],
+      ['a move here', () => { A.advance(null, {}, {}); return true; }],
+      ['a limit here', () => { profile.set({ ceiling: 0 }); return true; }],
+      ['a tick in another tab', () => inB((b) => b.track.set(keys[0], 'missed'))],
+      ['a move in another tab', () => inB((b) => b.profile.placeAt({ chapter: 2 }))],
+      ['a limit in another tab', () => inB((b) => b.profile.set({ ceiling: 2 }))]
+    ];
+    SAME.forEach(([how, step]) => {
+      answer('ready');
+      const before = { console: page(), table: page({ t: tbl }) };
+      if (!step()) return;
+      const at = 'lab forget: after ' + how;
+      if (!s.ack || !s.result || !s.previews[tbl] || s.sql !== SQL || s.example !== 0 || !s.pending || s.phase !== 'ready') fail(at + ' the console forgot what the reader answered, ran or opened');
+      else keptN++;
+      if (rowsIn(page()) !== 2 || page({ t: tbl }) !== before.table) fail(at + ' the result or the open rows are no longer drawn');
+    });
+  } finally {
+    VCA.sheet = kp.sheet; VCA.toast = kp.toast; VCA.rerender = kp.rerender; VCA.go = kp.go; win.document.getElementById = kp.get;
+    profile.reset();
+    Object.keys(s).forEach((k) => { if (!(k in keep)) delete s[k]; });
+    Object.assign(s, keep);
+  }
+  if (forgot < 10 || keptN < 6 || phases < 10) fail('lab forget: ground too small (' + forgot + ' replacement(s), ' + keptN + ' ordinary change(s), ' + phases + ' engine phase(s) kept)');
+  notes.push('lab forget: after ' + forgot + ' replacement(s) (a reset, a restore and its undo here, a reset and a restore in a second tab, with the engine ready and loading) the console is as a fresh visit finds it and the engine stays; after ' + keptN + ' tick(s), move(s) and limit(s) here and there it forgets nothing');
 })();
 
 const expected = ['/', '/today', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',

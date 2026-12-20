@@ -49,6 +49,32 @@
     result: null
   };
 
+  // UX-106: the answer and what it let through belong to the profile it was
+  // given under. When the profile is replaced (a reset or a restore, in this
+  // tab or another; its mark changes at exactly those), the console forgets
+  // the answer, the result, the open rows, what waits for the answer and the
+  // text in the box, as a fresh visit would. The engine, its phase and the
+  // schema stay. A tick, a move or a limit changes no mark and forgets
+  // nothing.
+  function markOf(st) { return st ? st.replaced : undefined; }
+  var seenMark = VCA.profile && VCA.profile.get ? markOf(VCA.profile.get()) : undefined;
+
+  function forgetVisit() {
+    state.ack = false;
+    state.pending = null;
+    state.previews = {};
+    state.sql = '';
+    state.example = null;
+    state.result = null;
+  }
+
+  if (VCA.profile && VCA.profile.onChange) VCA.profile.onChange(function (st) {
+    var mark = markOf(st);
+    if (mark === seenMark) return;
+    seenMark = mark;
+    forgetVisit();
+  });
+
   /* ================================================================
      The schema, read from kb-schema.js
      ================================================================ */
