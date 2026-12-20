@@ -1617,7 +1617,11 @@
       shown.forEach(function (c) { groups[noteGroup(c)].push(c); });
       var many = shown.length > 4;
       var paged = !showAll && shown.length > NOTES_PAGE + 4;
-      var allHref = href('entity', e.key, withQ(query, { notes: 'all', note: null }));
+      // UX-088: ?notes=<kind> opens one group's notes in full and leaves the
+      // others on their first page. The group is named by its kind (act,
+      // context, trouble): fixed words, never a key, so the address can
+      // spell nothing held. ?notes=all still opens every group.
+      var openGroup = paged && NOTE_GROUPS.some(function (g) { return g[0] === query.notes; }) ? query.notes : null;
       // The first page: notes that name this entry first, from every group
       // in group order, then the rest in group order, to NOTES_PAGE. Leads
       // stay (folded away under each group). Each group keeps its order.
@@ -1644,15 +1648,26 @@
       // groups (notes-1, notes-2…; P10), the same on the first page and on
       // the page with all notes, so "N more notes here" lands on its own
       // group's heading in the longer page, not at the top of it (C6).
+      // UX-088: where a group already showed notes, "N more notes here"
+      // lands on the first note the press adds, which carries an id from
+      // its group's place (more-1: ui.claimList's moreId); a group that
+      // showed none lands on its heading. The press opens that group alone
+      // (?notes=<kind>), the others stay on their first page.
+      var shownCount = 0;
       var out = order.map(function (g, gi) {
         var items = groups[g[0]];
         if (!items.length) return '';
-        var onFirst = paged ? items.filter(function (c) { return picked[c.key] || c.status === 'lead'; }) : items;
+        var inFirst = function (c) { return picked[c.key] || c.status === 'lead'; };
+        var onFirst = paged && openGroup !== g[0] ? items.filter(inFirst) : items;
         var rest = items.length - onFirst.length;
         var gid = 'notes-' + (gi + 1);
-        var moreLine = rest ? '<p class="more"><a href="' + esc(allHref) + '" data-land="' + gid + '">' + esc(plural(rest, 'more note') + ' here, shown with all notes') + '</a></p>' : '';
+        var mid = 'more-' + (gi + 1), past = paged && addsNote(items, inFirst);
+        shownCount += onFirst.filter(function (c) { return c.status !== 'lead'; }).length;
+        var moreLine = rest ? '<p class="more"><a href="' + esc(href('entity', e.key, withQ(query, { notes: g[0], note: null }))) + '" data-land="' +
+          (past && onFirst.some(function (c) { return c.status !== 'lead'; }) ? mid : gid) + '">' +
+          esc(plural(rest, 'more note') + ' here, shown in full') + '</a></p>' : '';
         if (!onFirst.length) return section(u.sectionHead(g[1], { level: 3, count: items.length, id: gid }) + moreLine);
-        var listHtml = u.claimList(onFirst, Object.assign({ scope: scope, sort: 'none' }, card)) + moreLine;
+        var listHtml = u.claimList(onFirst, Object.assign({ scope: scope, sort: 'none' }, past ? { moreId: mid, moreFrom: function (c) { return !inFirst(c); } } : {}, card)) + moreLine;
         // A bug here is one of many: the Stuck page groups them by symptom.
         if (g[0] === 'trouble' && items.some(function (c) { return c.kind === 'bug'; })) {
           listHtml += '<p class="muted">' + link(href('page', 'stuck'), 'More known problems') + ', grouped by what goes wrong.</p>';
@@ -1661,7 +1676,7 @@
       }).join('');
       if (!shown.length && !split.held.total) out = u.empty('none', 'No notes with this status.');
       var more = paged
-        ? '<div class="cluster notes-more"><p class="muted">' + esc('The first ' + fmt(NOTES_PAGE) + ' of the ' + fmt(shown.length) + ' notes you can see.') + '</p>' +
+        ? '<div class="cluster notes-more"><p class="muted">' + esc((openGroup ? fmt(shownCount) : 'The first ' + fmt(NOTES_PAGE)) + ' of the ' + fmt(shown.length) + ' notes you can see.') + '</p>' +
           u.btn('Show all ' + fmt(shown.length) + ' notes', { act: 'ref-more', data: { param: 'notes', value: 'all' }, kind: 'ghost', icon: 'chev' }) + '</div>'
         : '';
       return out + more + u.veil(split.held, scope);
@@ -1677,6 +1692,20 @@
   // about) before notes that mention it among others; then the order every
   // list uses (impact, then status, then the latest check).
   var LIST_RANK = { confirmed: 6, reported: 5, disputed: 4, anecdotal: 3, patched: 2, lead: 1, debunked: 0 };
+  // addsNote(items, inFirst): whether the longer page prints a card the
+  // first page did not: a note not on the first page that is not a lead
+  // (leads stay folded) nor argued over in a dispute already printed
+  // (claimList prints a dispute once, at its first note). Without one the
+  // link lands on the group's heading.
+  function addsNote(items, inFirst) {
+    var disputes = {};
+    return items.some(function (c) {
+      if (c.status === 'lead') return false;
+      var argued = c.status === 'disputed' && c.dispute, dup = argued && disputes[c.dispute];
+      if (argued) disputes[c.dispute] = true;
+      return !dup && !inFirst(c);
+    });
+  }
   function ownFirst(list, key) {
     return list.slice().sort(function (x, y) {
       return ((x.entities || [])[0] === key ? 0 : 1) - ((y.entities || [])[0] === key ? 0 : 1) ||
@@ -3288,8 +3317,8 @@
     var active = { status: query.status, kind: query.kind, chapter: later ? 'later' : chapter ? String(chapter) : null, audience: query.audience };
 
     var sortTabs = u.tabs([
-      { key: 'strength', label: 'Strongest first', href: href('topic', d.code, withQ(query, { sort: null, n: null })) },
-      { key: 'recent', label: 'Recently checked', href: href('topic', d.code, withQ(query, { sort: 'recent', n: null })) }
+      { key: 'strength', label: 'Strongest first', href: href('topic', d.code, withQ(query, { sort: null, n: null })), land: 'here' },
+      { key: 'recent', label: 'Recently checked', href: href('topic', d.code, withQ(query, { sort: 'recent', n: null })), land: 'here' }
     ], query.sort === 'recent' ? 'recent' : 'strength');
 
     var held = vis().split(filtered).held;

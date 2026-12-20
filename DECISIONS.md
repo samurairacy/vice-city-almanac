@@ -2922,3 +2922,21 @@ The afternoon's rulings after D-097, taken while the site was worked on live (D-
 | Which names the hunt reads for on a page | Only those whose key letters occur in the page (the held-name prefilter). Proved by a run that reads every name on every page and fails if a skipped pair matches: 17.64 million pairs, 16.72 million skipped, none matched. The check takes about nine minutes at six shards, from fourteen |
 | The ten-minute target | Not chased by re-balancing: the first half landed at 676 s against 600 and was shipped as it stood, because the second half was the lever |
 | The interface review's stopping rule | Two passes in a row with nothing that blocks or slows. Pass 8 was the first; the ground never read (mission sheet, closing bell, guides end to end) is read before the second. The SQL console's engine is not fetched by a reviewer without the owner's word |
+
+## D-099 · 2026-12-20 · A review pass reads what a press opens, and a control keeps its reader's place
+
+The eighth pass of the interface review was the first with nothing that blocks or slows a reader. The ninth read ground no pass had read (the closing bell, the mission sheet, the guides end to end, the console up to its button) and found eight things that slow, every one behind a press. The rulings that followed:
+
+| Question | Ruling |
+| --- | --- |
+| What a pass reads | Pressed states as well as addresses: sheets, bells, answers, folds. A pass with a fault that slows in a pressed state is not clean, and the count of clean passes in a row went back to none. The stopping rule stays two clean passes |
+| A toast and a sheet | No toast while a sheet is open: at phone width the toast lay over the closing bell's first answers and its Undo under "Done". The toast's words go to a line at the sheet's foot, and the bell carries its own undo beside "Done for now", above its rows |
+| A sheet's start | A sheet opens at its first line, wherever the last one was left |
+| A bell across several closing points | Grouped by the mission that closed each row, in story order, each group with its count and Catch up's answers for the whole group; past twelve rows the bell says how many and hands over to Catch up. The twelve counts rows, whatever the number of groups |
+| "Missed" where no source says whether it returns | A pile and a tile of its own on Catch up, so "not sure or unanswered" counts only what is not answered. Thirty-three of sixty-four closing rows are of that kind |
+| A control that is a link | A link may say where its reader lands (rule C6): "here" draws the same page again where the reader is, an id made from a section's place brings that heading to the top; Back returns to the old scroll. A chapter's kind tabs land "here"; an entry's "N more notes here" lands on its own group's heading. A link to another page says nothing and opens at the top |
+| Controls that share a page | Each of a chapter's kind tabs and "Be more exact" keeps the other's choice; a sort choice in the address stays in "Sort by" and stays shown when the list cannot order by it at the moment |
+| Held notes in a guide | Held notes that follow one another stand as one veil. Its count and reasons are the visibility rule's own answer for the run, and nothing else about the notes is printed; the sentence about the reader not having said where they are is printed once a page |
+| The console before its engine | It names the worked example that is waiting. A table's first rows stand in a box that scrolls sideways, and at a narrow width a row is its key until opened |
+| The console with its engine | Not read by a reviewer: fetching the engine is the site's one third-party request and waits for the owner's word |
+| The fixture that set the check's floor | The name search answered a text without the name only after walking every entry; it asks first. Four minutes to seconds, same lines. With the split by route and the prefilter (D-098) the push check is about five minutes of hunt, from fourteen |

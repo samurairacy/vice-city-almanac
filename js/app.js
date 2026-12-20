@@ -150,6 +150,8 @@
   function landOn(id) {
     var t = doc.getElementById(id);
     if (!t || !outlet.contains(t)) return false;
+    // What the reader is landed on may stand in a fold: open it first.
+    for (var f = t.closest('details:not([open])'); f; f = f.parentElement && f.parentElement.closest('details:not([open])')) f.open = true;
     (t.closest('.shead') || t).scrollIntoView({ block: 'start', behavior: 'auto' });
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
     t.focus({ preventScroll: true });

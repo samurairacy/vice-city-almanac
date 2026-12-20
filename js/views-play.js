@@ -794,7 +794,7 @@
     var exactOn = !!(query.exact && you === n);
     var kindKeep = query.kind && KIND_ORDER.indexOf(query.kind) >= 0 ? query.kind : null;
     if (exactOn) {
-      out += section(u.sectionHead('Find your exact place') +
+      out += section(u.sectionHead('Find your exact place', { id: 'exact-1' }) +
         (views().exactPlace ? views().exactPlace(n, { doneHref: null, bell: true, id: 'chapter' }) : ''), 'Find your exact place');
     }
 
@@ -824,7 +824,7 @@
       mHtml += u.veil(split.held, scope);
       if (next && next.chapter === n) {
         mHtml += '<div class="cluster">' + u.btn('Mark the next one done', { act: 'advance', kind: 'you', icon: 'check' }) +
-          (you === n && !query.exact ? u.btn('Be more exact', { href: href('chapter', n, kindKeep ? { exact: 1, kind: kindKeep } : { exact: 1 }), kind: 'ghost' }) : '') + '</div>';
+          (you === n && !query.exact ? u.btn('Be more exact', { href: href('chapter', n, kindKeep ? { exact: 1, kind: kindKeep } : { exact: 1 }), kind: 'ghost', land: 'exact-1' }) : '') + '</div>';
       }
     }
     out += section(u.sectionHead('Story missions', { count: missions.length || null }) + mHtml, 'Story missions');
@@ -1298,7 +1298,7 @@
     if (hereNotes.length) {
       out += section(u.sectionHead('Where you are', { id: 'stuck-here', count: hereNotes.length }) +
         '<p class="muted">' + esc('Problems recorded for ') + here.map(function (m) { return u.entityChip(m, { scope: 'stuck-here' }); }).join(esc(' and ')) + '.</p>' +
-        u.claimList(hereNotes, Object.assign({ scope: 'stuck-here', sort: 'none', compact: true }, query.all === 'here' ? {} : { limit: STUCK_FIRST_HERE, moreHref: href('page', 'stuck', { all: 'here' }) })), 'Where you are');
+        u.claimList(hereNotes, Object.assign({ scope: 'stuck-here', sort: 'none', compact: true }, query.all === 'here' ? { moreId: 'more-0-1', moreFrom: STUCK_FIRST_HERE } : { limit: STUCK_FIRST_HERE, moreHref: href('page', 'stuck', { all: 'here' }), moreLand: 'more-0-1' })), 'Where you are');
     }
     var picked = present.some(function (sy) { return sy.key === query.see; }) ? query.see : null;
     var openKeys = picked ? [picked] : present.slice(0, 2).map(function (sy) { return sy.key; });
@@ -1317,11 +1317,13 @@
     out += notAFault();
     // UX-011: each list in a group prints its first STUCK_FIRST notes and a
     // link to the rest (?all=<symptom>, so a reload keeps it open).
+    // UX-089: the link lands on the first note it adds. The id is made from
+    // the group's place and the list's (more-3-1), the same on both pages.
     var STUCK_FIRST = 5;
-    var cap = function (key, n) {
-      return query.all === key ? {} : { limit: STUCK_FIRST, moreHref: href('page', 'stuck', { see: key, all: key }) };
+    var cap = function (key, id) {
+      return query.all === key ? { moreId: id, moreFrom: STUCK_FIRST } : { limit: STUCK_FIRST, moreHref: href('page', 'stuck', { see: key, all: key }), moreLand: id };
     };
-    present.forEach(function (sy) {
+    present.forEach(function (sy, si) {
       var all = groups[sy.key].slice().sort(stillFirst);
       var helps = all.filter(isWorkaround);
       var list = all.filter(function (c) { return !isWorkaround(c); });
@@ -1330,13 +1332,13 @@
       var head = u.sectionHead(sy.title, { id: 'stuck-' + sy.key, count: list.length }) + '<p class="muted">' + esc(sy.lede) + '</p>';
       var body = u.sectionHead('Still reported', { level: 3, count: still.length || null }) +
         u.claimList(still, Object.assign({ scope: 'stuck-still:' + sy.key, sort: 'none', compact: true,
-          empty: 'Nothing here is reported as still happening. Everything recorded was fixed by an update (below).' }, cap(sy.key)));
+          empty: 'Nothing here is reported as still happening. Everything recorded was fixed by an update (below).' }, cap(sy.key, 'more-' + (si + 1) + '-1')));
       if (helps.length) {
         body += u.sectionHead('What helps', { level: 3, count: helps.length }) +
-          u.claimList(helps, Object.assign({ scope: 'stuck-helps:' + sy.key, sort: 'none', compact: true }, cap(sy.key)));
+          u.claimList(helps, Object.assign({ scope: 'stuck-helps:' + sy.key, sort: 'none', compact: true }, cap(sy.key, 'more-' + (si + 1) + '-2')));
       }
       if (fixed.length) {
-        body += u.fold('Fixed by an update', u.claimList(fixed, Object.assign({ scope: 'stuck-fixed:' + sy.key, sort: 'none', compact: true }, cap(sy.key))), { count: fixed.length });
+        body += u.fold('Fixed by an update', u.claimList(fixed, Object.assign({ scope: 'stuck-fixed:' + sy.key, sort: 'none', compact: true }, cap(sy.key, 'more-' + (si + 1) + '-3'))), { count: fixed.length });
       }
       if (openKeys.indexOf(sy.key) < 0) {
         // Folded: the heading and what it holds stay in view, the notes wait.

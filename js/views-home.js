@@ -468,7 +468,7 @@
       else {
         // Choosing a chapter is not the same as being at its start (P3.1).
         s = esc(chapterLabel(p.chapter) + '. Your last mission is not set, so you count as at the chapter’s start.');
-        exact = ' <a href="' + esc(href('chapter', p.chapter, { exact: 1 })) + '">Set your last mission</a>.';
+        exact = ' <a href="' + esc(href('chapter', p.chapter, { exact: 1 })) + '" data-land="exact-1">Set your last mission</a>.';
       }
     }
     return '<p class="lede">' + s + exact + ' <span class="muted">' + esc(spoilerWords(p)) + '</span> ' +
@@ -608,7 +608,7 @@
       out += section(u.sectionHead('Next story mission', { href: href('chapter', ch), linkLabel: 'Whole chapter' }) +
         '<p>' + u.entityChip(next) + '</p>' +
         '<div class="cluster">' + u.btn('Mark done', { act: 'advance', kind: 'you', icon: 'check' }) +
-        u.btn('I am further on', { href: href('chapter', ch, { exact: 1 }), kind: 'ghost' }) + '</div>', 'Next story mission');
+        u.btn('I am further on', { href: href('chapter', ch, { exact: 1 }), kind: 'ghost', land: 'exact-1' }) + '</div>', 'Next story mission');
     }
 
     var ranked = rankedForPosition(s.claims());

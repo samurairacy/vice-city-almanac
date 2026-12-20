@@ -3385,7 +3385,7 @@ function longRunRules() {
   const card = (n) => n.cls.indexOf(' ecard ') >= 0, isNote = (n) => n.tag === 'article' && (n.cls.indexOf(' claim ') >= 0 || n.cls.indexOf(' dispute ') >= 0), row = (n) => n.tag === 'tr';
   // The contract's numbers, each with the few a page prints rather than a control for them.
   const ENTRIES = 60, ENTRY_NOTES = 24, SOURCE_NOTES = 20, TABLE = 30, RELATED = 12;
-  let topics = 0, topicsCut = 0, related = 0, relatedCut = 0, lists = 0, listsCut = 0, entries = 0, entriesCut = 0, sources = 0, sourcesCut = 0, runs = 0, runsCut = 0, positions = 0, morePresses = 0;
+  let topics = 0, topicsCut = 0, related = 0, relatedCut = 0, lists = 0, listsCut = 0, entries = 0, entriesCut = 0, sources = 0, sourcesCut = 0, runs = 0, runsCut = 0, positions = 0, morePresses = 0, movedPresses = 0;
   [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
     st.setup(); positions++;
     const where = 'long runs [' + st.name + ']: ';
@@ -3401,25 +3401,60 @@ function longRunRules() {
         entries++;
         if (n > ENTRY_NOTES) fail(where + 'the entry for ' + e.key + ' prints ' + n + ' notes in a row (L5: ' + ENTRY_NOTES + ')');
         if (/data-act="ref-more"[^>]*data-param="notes"|data-param="notes"[^>]*data-act="ref-more"/.test(h)) entriesCut++;
-        // UX-082 (C6): "N more notes here" lands on its own group's heading
-        // in the page with all notes: the link names an id, the heading it
-        // stands under carries that id, and the longer page has a heading
-        // with the same id and the same title.
+        // UX-082, UX-088 (C6): "N more notes here" opens its own group in
+        // full (?notes=<kind>) and lands where the new notes start: on the
+        // first note the press adds, by an id from its place in the group,
+        // where the group already showed notes; on the group's heading where
+        // it showed none. The other groups stay as the plain page printed them.
         const heads = (x) => { const out = []; for (const m of x.matchAll(/<h3 class="shead-title" id="([^"]+)">([\s\S]*?)<\/h3>/g)) out.push({ id: m[1], at: m.index, title: m[2].split('<span class="shead-count">')[0].trim() }); return out; };
-        const mores = [...h.matchAll(/<p class="more"><a href="([^"]+)"( data-land="([^"]*)")?>[^<]* more notes? here, shown with all notes<\/a><\/p>/g)];
+        // The notes one group prints, in order: each card's own key, its id if it has one.
+        const groupCards = (x, id) => {
+          const at = x.indexOf(' id="' + id + '">'); if (at < 0) return null;
+          const next = x.indexOf('<h3 class="shead-title"', at + 1), more = x.indexOf('<p class="more">', at);
+          let end = next < 0 ? x.length : next; if (more >= 0 && more < end) end = more;
+          const seg = x.slice(at, end), out = [];
+          for (const m of seg.matchAll(/<article((?:"[^"]*"|'[^']*'|[^>"'])*)>/g)) {
+            if (!/\sclass="claim(?: |")|\sclass="dispute(?: |")/.test(m[1]) || /claim--compact/.test(m[1])) continue;
+            // A note card carries its key on its star; a dispute's card has
+            // none and is known by its question.
+            const nx = seg.indexOf('<article', m.index + 1), own = seg.slice(m.index, nx < 0 ? seg.length : nx);
+            const k = /data-claim="([^"]+)"/.exec(own) || /<h3 class="dq">([\s\S]*?)<\/h3>/.exec(own), idm = /\sid="([^"]+)"/.exec(m[1]);
+            out.push({ key: k ? k[1] : null, id: idm ? idm[1] : null });
+          }
+          return out;
+        };
+        const mores = [...h.matchAll(/<p class="more"><a href="([^"]+)"( data-land="([^"]*)")?>[^<]* more notes? here, shown in full<\/a><\/p>/g)];
         if (!mores.length) return;
         const hh = heads(h);
-        let whole = null;
         mores.forEach((m) => {
           morePresses++;
           const id = m[3], at = where + 'the entry for ' + e.key + ': "more notes here"';
           if (!id) { fail(at + ' has no data-land, so a press opens the longer page at its top'); return; }
           const above = hh.filter((x) => x.at < m.index).pop();
-          if (!above || above.id !== id) { fail(at + ' lands on ' + id + ', not the heading of its own group (' + (above ? above.id : 'none') + ')'); return; }
-          if (whole === null) whole = heads(html('/e/:type/:slug', { type: e.type, slug: e.slug }, { notes: 'all' }));
-          const there = whole.filter((x) => x.id === id)[0];
-          if (!there) fail(at + ' lands on ' + id + ', which the page with all notes does not have');
-          else if (there.title !== above.title) fail(at + ' lands on "' + there.title + '" in the page with all notes, not on "' + above.title + '"');
+          if (!above) { fail(at + ' stands under no heading'); return; }
+          const q = {}; new URLSearchParams((m[1].replace(/&amp;/g, '&').split('?')[1]) || '').forEach((v, k) => { q[k] = v; });
+          if (!q.notes || q.notes === 'all') { fail(at + ' opens ' + (q.notes ? 'every group' : 'no group') + ', not its own (?notes=' + (q.notes || '') + ')'); return; }
+          const plain = groupCards(h, above.id) || [], seen = {}; plain.forEach((c) => { seen[c.key] = true; });
+          const there = html('/e/:type/:slug', { type: e.type, slug: e.slug }, q), thereHeads = heads(there);
+          const same = thereHeads.filter((x) => x.id === above.id)[0];
+          if (!same) { fail(at + ' leads to a page without the heading of its group (' + above.id + ')'); return; }
+          if (same.title !== above.title) { fail(at + ' leads to "' + same.title + '", not "' + above.title + '"'); return; }
+          const full = groupCards(there, above.id) || [];
+          if (full.length <= plain.length) fail(at + ' leads to a page that prints ' + full.length + ' notes of the group, no more than the ' + plain.length + ' it had');
+          // The other groups are as the plain page printed them.
+          hh.filter((x) => x.id !== above.id).forEach((x) => {
+            const a = (groupCards(h, x.id) || []).length, b = (groupCards(there, x.id) || []).length;
+            if (a !== b) fail(at + ' also opens "' + x.title + '": ' + a + ' notes before the press, ' + b + ' after');
+          });
+          if (!plain.length) {
+            if (id !== above.id) fail(at + ' lands on ' + id + ', not the heading of its group (' + above.id + '), which showed no note before');
+            return;
+          }
+          movedPresses++;
+          const firstNew = full.findIndex((c) => !seen[c.key]);
+          if (firstNew < 0) { fail(at + ': the longer page adds no note to the group'); return; }
+          if (id !== full[firstNew].id) fail(at + ' lands on ' + id + ', not on the first note the press adds (' + (full[firstNew].id || 'a card with no id') + ', the ' + (firstNew + 1) + 'th printed)');
+          if (full.filter((c) => c.id === id).length !== 1) fail(at + ': ' + full.filter((c) => c.id === id).length + ' cards of the longer page carry ' + id);
         });
       });
     });
@@ -3479,7 +3514,8 @@ function longRunRules() {
   if (!listsCut) fail('long runs: no list of a kind reached ' + ENTRIES + ' entries, so the stop was not read');
   if (!entries || !entriesCut) fail('long runs: no entry page with more notes than it prints was read (' + entries + ' read)');
   if (!morePresses) fail('long runs: no "more notes here" line was read on an entry page, so its landing cannot bite');
-  notes.push('long runs: ' + morePresses + ' "more notes here" line(s) read, each landing on its own group\'s heading in the page with all notes');
+  if (!movedPresses) fail('long runs: no "more notes here" line stood under notes of its own group, so the landing on the first new note cannot bite');
+  notes.push('long runs: ' + morePresses + ' "more notes here" line(s) read, each opening its own group alone; ' + movedPresses + ' under notes already shown, each landing on the first note the press adds');
   if (!sourcesCut) fail('long runs: no source with more notes than a group prints was read (' + sources + ' read)');
   if (!runsCut) fail('long runs: no run with more changes than its table prints was read (' + runs + ' read)');
   if (!topicsCut) fail('long runs: no subject with more notes than its page prints was read (' + topics + ' read)');
@@ -6229,7 +6265,15 @@ caseOf(function guideVeilRules() {
    page, at five positions: the attribute stands only on a link the router
    reads (a plain "#" address, no act of its own), "here" only on a link to
    the page it is on, and an id is made from a place (letters, then numbers),
-   never from a key, and is on the page when the link stays on it. */
+   never from a key, and is on the page the link leads to, at the same
+   position.
+   Then the other half (UX-089): every link that stays on its page with
+   another query says where its reader lands, or an act takes it. Three
+   kinds mean the top and are named: search's own links (a kind, a tag,
+   another question), a step of setup (each step is a screen of its own),
+   and the tab that is the page's own name, leading to its plain address.
+   The addresses such links write are read one step on as well, so a link
+   that only stands once a tab is pressed is asked the same. */
 caseOf(function landRules() {
   const L = VCA.land && VCA.land.decide;
   if (typeof L !== 'function') { fail('landing: js/app.js does not expose the rule the router lands by'); return; }
@@ -6247,10 +6291,68 @@ caseOf(function landRules() {
     const m = /^:(\w+)\??$/.exec(seg);
     return m ? (params[m[1]] === undefined || params[m[1]] === null ? null : encodeURIComponent(String(params[m[1]]))) : seg;
   }).filter((x) => x !== null).join('/') || '/';
-  let pages = 0, links = 0, here = 0, ids = 0;
+  // open('#/stuck?see=x') → the page at that address, at the position that stands; null when no route takes it.
+  const split = (hash) => {
+    const h = String(hash).replace(/&amp;/g, '&').replace(/^#/, ''), i = h.indexOf('?'), q = {};
+    if (i >= 0) h.slice(i + 1).split('&').filter(Boolean).forEach((kv) => { const j = kv.indexOf('='); q[decodeURIComponent(j < 0 ? kv : kv.slice(0, j))] = decodeURIComponent((j < 0 ? '' : kv.slice(j + 1)).replace(/\+/g, ' ')); });
+    return { path: decodeURIComponent(i >= 0 ? h.slice(0, i) : h).replace(/\/+$/, '') || '/', q };
+  };
+  const open = (hash) => {
+    const a = split(hash), parts = a.path.split('/').filter(Boolean);
+    for (const r of routes) {
+      const pp = r.pattern.split('/').filter(Boolean), params = {}; let ok = parts.length <= pp.length;
+      for (let i = 0; ok && i < pp.length; i++) {
+        const seg = pp[i], name = seg.replace(/^:|\?$/g, '');
+        if (seg[0] === ':') { if (parts[i] === undefined) ok = /\?$/.test(seg); else params[name] = parts[i]; }
+        else ok = seg === parts[i];
+      }
+      if (!ok) continue;
+      try { const o = r.handler(params, a.q); return String((o && o.html) || ''); } catch (err) { return null; }
+    }
+    return null;
+  };
+  // Search's own links mean the top: the answer starts under the box. A step of setup is a screen of its own.
+  const TOP = { '/search': { kind: 1, tag: 1, q: 1 }, '/start': { step: 1 } };
+  const sameQ = (x, y) => { const k = Object.keys(Object.assign({}, x, y)); return k.every((n) => x[n] === y[n]); };
+  let pages = 0, links = 0, here = 0, ids = 0, led = 0, stay = 0, stayLand = 0, stayAct = 0, stayTop = 0, stayOwn = 0, onward = 0;
+  const said = {};
+  // The links of one page that stay on it with another query; returns the addresses they write.
+  const staying = (html, ownPath, ownQ, pattern, where) => {
+    const wrote = [];
+    [...html.matchAll(/<a\b((?:"[^"]*"|'[^']*'|[^>"'])*)>([\s\S]*?)<\/a>/g)].forEach((m) => {
+      const href = (/\shref="#([^"]*)"/.exec(' ' + m[1]) || [])[1];
+      if (href === undefined) return;
+      const to = split(href);
+      if (to.path !== ownPath || sameQ(to.q, ownQ)) return;
+      stay++;
+      wrote.push(href);
+      if (/\sdata-land="/.test(' ' + m[1])) { stayLand++; return; }
+      if (/\sdata-act="/.test(' ' + m[1])) { stayAct++; return; }
+      const changed = Object.keys(Object.assign({}, to.q, ownQ)).filter((k) => to.q[k] !== ownQ[k]).sort();
+      if (TOP[pattern] && changed.every((k) => TOP[pattern][k])) { stayTop++; return; }
+      // The tab that is the page's own name, leading to its plain address: the page from its start.
+      if (/\saria-current="page"/.test(' ' + m[1]) && !Object.keys(to.q).length) { stayOwn++; return; }
+      const key = pattern + ' ' + changed.join('+');
+      if (said[key]) return;
+      said[key] = true;
+      fail('landing ' + where + ': the link "' + m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40) + '" to #' + href.slice(0, 80).replace(/&amp;/g, '&') + ' stays on its page (it changes ' + changed.join(', ') + ') and says nothing about where its reader lands: the page is drawn from its top');
+    });
+    return wrote;
+  };
+  const seenOnward = {};
   eachRender((r, params, html, st) => {
     pages++;
     const own = pathOf(r, params);
+    const ownPath = decodeURIComponent(own).replace(/\/+$/, '') || '/';
+    staying(html, ownPath, {}, r.pattern, '[' + st.name + '] ' + own).forEach((href) => {
+      const k = st.name + ' ' + href;
+      if (seenOnward[k]) return;
+      seenOnward[k] = true;
+      const h2 = open('#' + href);
+      if (h2 === null) return;
+      onward++;
+      staying(h2, ownPath, split(href).q, r.pattern, '[' + st.name + '] ' + href.slice(0, 80));
+    });
     [...html.matchAll(/<([a-zA-Z][\w-]*)\b((?:"[^"]*"|'[^']*'|[^>"'])*)\sdata-land="([^"]*)"((?:"[^"]*"|'[^']*'|[^>"'])*)>/g)].forEach((m) => {
       links++;
       const at = 'landing [' + st.name + ']: ' + own + ' data-land="' + m[3] + '"', attrs = m[2] + ' ' + m[4];
@@ -6263,13 +6365,19 @@ caseOf(function landRules() {
         if (to !== decodeURIComponent(own)) fail(at + ' leads to ' + to + ': "here" holds only on the page the reader is on');
       } else {
         ids++;
-        if (!/^[a-z]+(-\d+)+$/.test(m[3])) fail(at + ' is not an id made from a place (letters, then numbers)');
-        else if (to === decodeURIComponent(own) && html.indexOf(' id="' + m[3] + '"') < 0) fail(at + ' names an element this page does not have');
+        if (!/^[a-z]+(-\d+)+$/.test(m[3])) { fail(at + ' is not an id made from a place (letters, then numbers)'); return; }
+        const dest = open(href);
+        if (dest === null) { fail(at + ' leads to ' + to + ', which no route takes'); return; }
+        led++;
+        if (dest.indexOf(' id="' + m[3] + '"') < 0) fail(at + ' names an element the page it leads to (#' + href.slice(1, 80).replace(/&amp;/g, '&') + ') does not have');
       }
     });
   });
   if (!pages) fail('landing: no page was rendered, so the links were not read');
-  notes.push('landing: the router\'s rule tried on 9 cases; ' + pages + ' render(s) read at ' + walkStates().length + ' positions, ' + links + ' link(s) carry data-land (' + here + ' "here", ' + ids + ' by id)');
+  if (!stay || !onward) fail('landing: no link that stays on its page was read (' + stay + '), or none of the addresses they write (' + onward + '): the second half was not tested');
+  if (!stayTop || !stayOwn) fail('landing: no link of search\'s or of setup\'s was read as meaning the top (' + stayTop + '), or no tab that is the page\'s own name (' + stayOwn + '): the named kinds were not tested');
+  notes.push('landing: the router\'s rule tried on 9 cases; ' + pages + ' render(s) read at ' + walkStates().length + ' positions, ' + links + ' link(s) carry data-land (' + here + ' "here", ' + ids + ' by id, ' + led + ' id(s) found on the page led to)');
+  notes.push('landing: ' + stay + ' link(s) stay on their page with another query, on the pages and on ' + onward + ' address(es) they write: ' + stayLand + ' say where the reader lands, ' + stayAct + ' are taken by an act, ' + stayTop + ' are search\'s or a step of setup and mean the top, ' + stayOwn + ' are the page\'s own tab');
 })();
 
 /* ---------- the lab before its engine, and its raw rows ----------

@@ -673,7 +673,7 @@
     var cols = colsOf(name);
     var def = parseSchema().tables[name] || null;
     var g = GROUPS.filter(function (x) { return x.key === groupOf(name, cols); })[0];
-    var html = u.sectionHead(name, { kicker: (g ? g.title : 'Table') + ' · ' + plural(rowCount(name), 'row'), href: labHref(), linkLabel: 'Close' });
+    var html = u.sectionHead(name, { kicker: (g ? g.title : 'Table') + ' · ' + plural(rowCount(name), 'row'), href: labHref(), linkLabel: 'Close', land: 'here' });
     if (def && def.note) html += para(def.note);
     else if (/^d_/.test(name)) html += para('Derived by the build and shipped with the export. It is not in the schema, so it has no types or constraints here.', 'muted');
     if (def && def.columns.length) {

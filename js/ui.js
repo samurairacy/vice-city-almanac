@@ -590,7 +590,8 @@
       'aria-label': opts.srLabel || null, title: opts.title || null
     };
     if (opts.href) {
-      return '<a' + attrs(Object.assign({ href: opts.href }, common)) + dataAttrs(Object.assign({ act: opts.act || null }, opts.data || {})) + '>' + inner + '</a>';
+      // opts.land: where the reader is once the page is drawn (contract, C6).
+      return '<a' + attrs(Object.assign({ href: opts.href }, common)) + dataAttrs(Object.assign({ act: opts.act || null, land: opts.land || null }, opts.data || {})) + '>' + inner + '</a>';
     }
     return '<button type="button"' + attrs(Object.assign(common, {
       'aria-pressed': opts.pressed === undefined ? null : String(!!opts.pressed),
@@ -640,7 +641,7 @@
     var lvl = opts.level === 3 ? 'h3' : 'h2';
     var id = opts.id ? ' id="' + esc(opts.id) + '"' : '';
     var count = opts.count === null || opts.count === undefined || opts.count === '' ? '' : '<span class="shead-count">' + esc(fmtNum(opts.count)) + '</span>';
-    var link = opts.href ? '<a class="shead-link" href="' + esc(opts.href) + '">' + esc(opts.linkLabel || 'See all') + icon('chev') + '</a>' : '';
+    var link = opts.href ? '<a class="shead-link" href="' + esc(opts.href) + '"' + (opts.land ? ' data-land="' + esc(opts.land) + '"' : '') + '>' + esc(opts.linkLabel || 'See all') + icon('chev') + '</a>' : '';
     return '<header class="shead">' + (opts.kicker ? '<p class="plate">' + esc(opts.kicker) + '</p>' : '') +
       '<div class="shead-row"><' + lvl + ' class="shead-title"' + id + '>' + esc(title) + count + '</' + lvl + '>' + link + '</div></header>';
   }
@@ -1024,9 +1025,18 @@
     return a;
   }
 
-  // claimList(claims, {scope, sort:'impact'|'recent'|'status'|'none', limit, empty, compact, moreHref, showEntities, context, after})
+  // claimList(claims, {scope, sort:'impact'|'recent'|'status'|'none', limit, empty, compact, moreHref, moreLand, moreId, moreFrom, showEntities, context, after})
   // Applies the visibility rule, folds disputes into one block, gathers leads
   // under "Unverified leads", and always ends with the veil when anything is held.
+  // A short list and the longer one it leads to (contract, C6):
+  //   moreLand  on the short list, beside moreHref: the id the "N more notes"
+  //             link lands its reader on (data-land).
+  //   moreId    on the longer list: the id written on the first card the
+  //             short list did not print. An id is made from a place
+  //             (more-2, more-3-1), never from a key.
+  //   moreFrom  which card that is: the number of cards the short list
+  //             prints, or a function (claim) that is true for a note the
+  //             short list did not print.
   function claimList(claims, opts) {
     opts = opts || {};
     var scope = opts.scope || 'list';
@@ -1045,10 +1055,19 @@
     var limit = opts.limit > 0 ? opts.limit : Infinity;
     var cut = main.length > limit ? main.length - limit : 0;
     var cardOpts = { compact: opts.compact, showEntities: opts.showEntities, context: opts.context, scope: scope, dismissable: opts.dismissable, after: opts.after, disputeSummary: opts.disputeSummary };
-    var html = main.slice(0, limit).map(function (c) {
+    var cards = main.slice(0, limit).map(function (c) {
       var v = visClaim(c, { scope: scope });
       return v.open ? claimCard(c, Object.assign({ _open: true }, cardOpts)) : (c.action ? actionCard(c, scope, cardOpts) : '');
-    }).join('');
+    });
+    if (opts.moreId && /^[A-Za-z][\w-]*$/.test(opts.moreId) && opts.moreFrom) {
+      var added = typeof opts.moreFrom === 'function' ? opts.moreFrom : function (c, i) { return i >= opts.moreFrom; };
+      for (var mi = 0; mi < cards.length; mi++) {
+        if (!cards[mi] || !added(main[mi], mi) || !/^<article\b/.test(cards[mi])) continue;
+        cards[mi] = cards[mi].replace(/^<article\b/, '<article id="' + opts.moreId + '"');
+        break;
+      }
+    }
+    var html = cards.join('');
     if (cut && opts.foldRest) {
       // opts.foldRest (round five): the rest stay on the page, folded, for a
       // page whose lists have no page of their own to send "more" to.
@@ -1062,7 +1081,7 @@
       html += opts.more(cut, main.length);
     } else if (cut) {
       html += '<p class="more">' + (opts.moreHref
-        ? '<a href="' + esc(opts.moreHref) + '">' + esc(plural(cut, 'more note')) + icon('chev') + '</a>'
+        ? '<a href="' + esc(opts.moreHref) + '"' + (opts.moreLand ? ' data-land="' + esc(opts.moreLand) + '"' : '') + '>' + esc(plural(cut, 'more note')) + icon('chev') + '</a>'
         : esc(plural(cut, 'more note')) + ' not shown here') + '</p>';
     }
     if (leads.length) {
