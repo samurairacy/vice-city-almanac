@@ -74,7 +74,19 @@
      Mark done, "I'm past it" and the closing bell
      ================================================================ */
 
-  var bell = null; // { missions: [key], undo: fn, undoLabel }
+  var bell = null; // { missions: [key], undo: fn, undoLabel, was: {key: state} }
+
+  // UX-093: what changed in the bell since it opened. Its undo takes back
+  // the move and these answers with it: they are answers about things the
+  // reader has now not passed. An answer given before the bell is kept.
+  function bellAnswered() {
+    if (!bell || !bell.was) return [];
+    return Object.keys(bell.was).filter(function (k) { return track().state(k) !== bell.was[k]; });
+  }
+  function bellUndoLabel() {
+    var n = bellAnswered().length;
+    return (bell.undoLabel || 'Undo') + (n ? ', and ' + (n === 1 ? 'the answer' : 'the ' + n + ' answers') + ' given here' : '');
+  }
 
   // UX-078: the rows are grouped by the mission that closed them, in story
   // order, each group with its count and Catch up's answers for the whole
@@ -103,7 +115,7 @@
       (groups.length > 1 ? ', at ' + groups.length + ' places' : '') + '. ' +
       (open === items.length ? 'Did you get them?' : open ? open + ' not answered yet.' : 'All of them answered.')) + '</p>';
     out += '<div class="cluster bell-top">' + u.btn('Done for now', { act: 'sheet-close', kind: 'primary' }) +
-      (bell.undo ? u.btn(bell.undoLabel || 'Undo', { act: 'bell-undo', kind: 'ghost', icon: 'undo' }) : '') + '</div>';
+      (bell.undo ? u.btn(bellUndoLabel(), { act: 'bell-undo', kind: 'ghost', icon: 'undo' }) : '') + '</div>';
     if (many) out += '<p>' + esc('Too many to go through here. Answer a whole group below, or go through them one at a time on Catch up.') + '</p>' +
       '<div class="cluster">' + u.btn('Go through them on Catch up', { href: href('page', 'catch-up'), kind: 'quiet', icon: 'chev' }) + '</div>';
     out += groups.map(function (g, i) {
@@ -125,7 +137,9 @@
     var open = closingItems(missionKeys).filter(function (it) { return track().state(it.key) === 'open'; });
     if (!open.length) return false;
     opts = opts || {};
-    bell = { missions: missionKeys, undo: opts.undo || null, undoLabel: opts.undoLabel || null };
+    var was = {};
+    closingItems(missionKeys).forEach(function (it) { was[it.key] = track().state(it.key); });
+    bell = { missions: missionKeys, undo: opts.undo || null, undoLabel: opts.undoLabel || null, was: was };
     VCA.sheet.open({
       title: 'Closing bell',
       html: bellHtml(),
@@ -144,7 +158,10 @@
 
   act('bell-undo', function () {
     var f = bell && bell.undo;
-    if (f) f();
+    if (!f) return;
+    var was = bell.was;
+    bellAnswered().forEach(function (k) { track().set(k, was[k]); });
+    f();
   });
 
   // data-mission given: move to just after that mission ("I'm past it").

@@ -5237,6 +5237,10 @@ caseOf(function closingBellRules() {
     if (!one) fail('closing bell: no closing mission with two to twelve rows to ring');
     else {
       stand(); profile.reset(); profile.placeAt({ mission: before(one).key });
+      // UX-093: one thing answered before the bell opens; the undo keeps it.
+      const early = byCut[one.key][0].key;
+      VCA.track.set(early, 'unsure');
+      const pre = {}; byCut[one.key].forEach((it) => { pre[it.key] = VCA.track.state(it.key); });
       const at = profile.bookmarkOrder();
       A.advance(null, {}, {});
       const h = rec.html, where = ' (Mark done into ' + one.key + ')';
@@ -5256,7 +5260,11 @@ caseOf(function closingBellRules() {
       if (!body.innerHTML) fail('closing bell: a whole-group answer did not draw the bell again' + where);
       byCut[one.key].forEach((it) => { if (VCA.track.state(it.key) !== 'missed') fail('closing bell: "Missed all" left ' + it.key + ' ' + VCA.track.state(it.key) + where); });
       read.bulk++;
+      // UX-093: the undo says it takes the answers given here back too.
+      const n = byCut[one.key].length, wantUndo = 'Undo: marked done, and the ' + (n === 1 ? 'answer' : n + ' answers') + ' given here';
+      if (label(foot(body.innerHTML), 'bell-undo').join() !== wantUndo) fail('closing bell: after "Missed all" the bell\'s undo reads "' + label(foot(body.innerHTML), 'bell-undo').join() + '", not "' + wantUndo + '"' + where);
       A['bell-undo']();
+      byCut[one.key].forEach((it) => { if (VCA.track.state(it.key) !== pre[it.key]) fail('closing bell: the bell\'s undo left ' + it.key + ' ' + VCA.track.state(it.key) + ', not ' + pre[it.key] + ' as before the bell' + (it.key === early ? ' (answered before it opened)' : '') + where); });
       if (profile.bookmarkOrder() !== at) fail('closing bell: "Undo: marked done" left the place at ' + profile.bookmarkOrder() + ', not ' + at + where);
       if (rec.closed !== 1) fail('closing bell: "Undo: marked done" did not close the bell' + where);
       read.single++;

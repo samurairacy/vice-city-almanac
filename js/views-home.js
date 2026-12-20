@@ -993,7 +993,7 @@
     if (dismissed.length) {
       out += section(u.sectionHead('Marked “Got it”', { count: dismissed.length }) +
         '<p>' + esc(plural(dismissed.length, 'note is', 'notes are') + ' kept off Today because you marked ' + (dismissed.length === 1 ? 'it' : 'them') + ' “Got it”.') + '</p>' +
-        '<div class="cluster">' + u.btn('Bring them back', { act: 'me-undismiss', kind: 'quiet' }) + '</div>', 'Dismissed notes');
+        '<div class="cluster">' + u.btn(dismissed.length === 1 ? 'Bring it back' : 'Bring them back', { act: 'me-undismiss', kind: 'quiet' }) + '</div>', 'Dismissed notes');
     }
 
     // Backup.
