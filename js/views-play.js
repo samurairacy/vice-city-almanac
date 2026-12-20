@@ -190,6 +190,19 @@
     return best;
   }
 
+  // Schema 11: when a note applies at a closing point. Its own window, or
+  // 'before' when it has an action (store); a note on one of the point's rows
+  // takes the row's window; anything else is something to know.
+  // A position of an open dispute: placed with its dispute, never by its own window.
+  function isDisputed(c) { return c.status === 'disputed' && !!c.dispute && !!store().dispute(c.dispute); }
+
+  function windowHere(c, point) {
+    if (c.window) return c.window;
+    var onRow = (point.items || []).filter(function (it) { return it.claim === c.key || (it.entity && c.entities.indexOf(it.entity) >= 0); });
+    if (onRow.length) return onRow.some(function (it) { return it.window === 'during' || it.window === 'risk'; }) ? 'during' : 'before';
+    return 'about';
+  }
+
   function assistant(m) {
     var u = ui(), pr = profile(), s = store();
     var at = pr.bookmarkOrder(), order = orderOf(m);
@@ -244,7 +257,8 @@
         var at = actsAt(c) || (c.entities.indexOf(m.key) < 0 && chPonr.length === 1 && c.tags.indexOf('point-of-no-return') >= 0 ? chPonr[0] : null);
         if (c.entities.indexOf(m.key) >= 0 && (!at || at.key === m.key)) return true;
         var ahead = at && ponrAhead.filter(function (p) { return p.key === at.key; })[0];
-        if (ahead && ACTION_KINDS[c.kind] && vis().claim(c).open) (ponrNotes[ahead.key] = ponrNotes[ahead.key] || {})[c.key] = true;
+        // A position of a dispute counts there only for its own action (its "Do first" line).
+        if (ahead && ACTION_KINDS[c.kind] && vis().claim(c).open && (isDisputed(c) ? !!c.action : windowHere(c, pointFor(ahead)) === 'before')) (ponrNotes[ahead.key] = ponrNotes[ahead.key] || {})[c.key] = true;
         return false;
       });
     }
@@ -253,20 +267,63 @@
     // before it: it goes with that row under "During this mission".
     var duringClaims = {}, duringEnts = {};
     during.forEach(function (it) { if (it.claim) duringClaims[it.claim] = true; if (it.entity) duringEnts[it.entity] = true; });
+    // The rest by when they apply here (schema 11): a step before it, a
+    // tactic inside it, or something to know. A note on one of this point's
+    // rows goes with the row.
+    var tactics = [], know = [];
+    // A dispute is placed once, by the dispute, not by its positions: its
+    // positions on this page leave every list and print as one card under
+    // "Good to know". An argument is not a step.
+    var disputed = [], dSeen = {};
+    var takeDispute = function (c) {
+      if (!isDisputed(c)) return false;
+      if (!dSeen[c.key]) { dSeen[c.key] = true; disputed.push(c); }
+      return true;
+    };
     related.forEach(function (c) {
       if (seen[c.key] || !ACTION_KINDS[c.kind]) return;
       seen[c.key] = true;
-      if (duringClaims[c.key] || c.entities.some(function (k) { return duringEnts[k]; })) duringNotes.push(c);
-      else act.push(c);
+      if (takeDispute(c)) return;
+      if (duringClaims[c.key] || c.entities.some(function (k) { return duringEnts[k]; })) { duringNotes.push(c); return; }
+      var w = windowHere(c, point);
+      if (w === 'before') act.push(c);
+      else if (w === 'during') tactics.push(c);
+      else know.push(c);
     });
     // Only confirmed or reported notes are instructions. Weaker ones are listed
     // separately, never dropped.
     var firm = act.filter(function (c) { return c.status === 'confirmed' || c.status === 'reported'; });
     var soft = act.filter(function (c) { return firm.indexOf(c) < 0; });
+    // The notes about missables (under "Still open") give up their disputes too.
+    var missNotes = store().claims().filter(function (c) {
+      if (seen[c.key]) return false;
+      if (!(c.tags.indexOf('missables') >= 0 || c.tags.indexOf('missable') >= 0) ||
+        !(c.entities.indexOf(m.key) >= 0 || (c.chapterTo === m.chapter && cutoffsInChapter(m.chapter).length === 1))) return false;
+      if (!isDisputed(c)) return true;
+      // A position brought in by its chapter acts where its links say (UX-046).
+      var at = actsAt(c);
+      if (!at || at.key === m.key) takeDispute(c);
+      return false;
+    });
+    // One card per dispute, in the order its positions came; a "Do first"
+    // line only where a position the reader can see carries its own action
+    // (the cautious step, as the data words it), saying it is argued over.
+    var dOrder = [], dBy = {};
+    disputed.forEach(function (c) { if (!dBy[c.dispute]) { dBy[c.dispute] = []; dOrder.push(c.dispute); } dBy[c.dispute].push(c); });
+    // The card's id is its place on the page, never the dispute's key: a key can
+    // spell a name the reader may not see yet, and an id is in the page for all.
+    var dId = function (k) { return 'before-dq-' + (dOrder.indexOf(k) + 1); };
+    var dSteps = dOrder.map(function (k) {
+      var c = dBy[k].filter(function (x) { return x.action && vis().claim(x).open; })[0];
+      if (!c) return '';
+      return '<p class="dispute-step">' + esc(c.action) + ' <a href="' + esc(href('dispute', k)) + '" data-act="before-jump" data-target="' + esc(dId(k)) + '">' +
+        esc('Whether you need to is argued over: see the question under Good to know') + '</a></p>';
+    }).join('');
     out += section(u.sectionHead('Do first') +
       u.note('info', '<b>' + esc('Make a manual save in a new slot') + '</b> ' + esc('before you start it, so you can come back if anything here turns out wrong.')) +
       u.claimList(firm, { scope: 'before-do:' + sid, sort: 'impact', empty: 'No further confirmed steps are recorded for this one.' }) +
       (soft.length ? u.sectionHead('Some players also report', { level: 3 }) + u.claimList(soft, { scope: 'before-soft:' + sid, sort: 'status', compact: true }) : '') +
+      dSteps +
       ponrAhead.map(function (p) {
         var n = Object.keys(ponrNotes[p.key] || {}).length;
         if (!n) return '';
@@ -275,14 +332,18 @@
         return '<p class="also-before">' + (vis().entity(p).open ? '<a href="' + esc(href('before', p.key)) + '">' + esc(label) + '</a>' : esc(label)) + '</p>';
       }).join(''), 'Do first');
 
-    // During this mission (UX-039): what is had only inside it, with its notes.
-    if (during.length) {
+    // During this mission (UX-039): what is had only inside it, with its
+    // notes, then how to play it (tactics, schema 11): one section.
+    if (during.length || tactics.length) {
       out += section(u.sectionHead('During this mission', { count: during.filter(function (it) { return track().state(it.key) === 'open'; }).length || null }) +
-        '<p class="muted">' + esc(lostIn && !hadIn ? 'Starting the mission does not close these: they can be lost by what happens inside it.'
+        (during.length ? '<p class="muted">' + esc(lostIn && !hadIn ? 'Starting the mission does not close these: they can be lost by what happens inside it.'
           : lostIn ? 'Starting the mission does not close these: they are had inside it, or can be lost by what happens inside it.'
           : 'Starting the mission does not close these: they are had inside it, and gone once it is over.') + '</p>' +
         u.checkList(during, { scope: 'before-during:' + sid, next: m.key }) +
-        (duringNotes.length ? u.claimList(duringNotes, { scope: 'before-during-notes:' + sid, sort: 'impact', compact: true }) : ''), 'During this mission');
+        (duringNotes.length ? u.claimList(duringNotes, { scope: 'before-during-notes:' + sid, sort: 'impact', compact: true }) : '') : '') +
+        // With rows above, the tactics get their own head; alone, one line says what they are.
+        (tactics.length ? (during.length ? u.sectionHead('How to play it', { level: 3 }) : '<p class="muted">' + esc('How to play it: tactics for the mission itself, not steps to take before it.') + '</p>') +
+          u.claimList(tactics, { scope: 'before-tactics:' + sid, sort: 'impact', compact: true }) : ''), 'During this mission');
     }
 
     // Still open: one row per thing, however many lists it is on.
@@ -293,18 +354,20 @@
     } else {
       still += u.empty('gap', during.length ? 'Nothing tracked closes when this mission starts; what closes here is ' + (lostIn && !hadIn ? 'lost' : hadIn && !lostIn ? 'had' : 'had or lost') + ' during it (above).' : 'No tracked missables are recorded as closing here yet.');
     }
-    // Notes already under "Do first" are not repeated here (round three, 6).
-    var missNotes = store().claims().filter(function (c) {
-      if (seen[c.key]) return false;
-      return (c.tags.indexOf('missables') >= 0 || c.tags.indexOf('missable') >= 0) &&
-        (c.entities.indexOf(m.key) >= 0 || (c.chapterTo === m.chapter && cutoffsInChapter(m.chapter).length === 1));
-    });
+    // Notes already under "Do first" are not repeated here (round three, 6);
+    // missNotes is gathered above, with the disputes taken out.
     if (missNotes.length) {
       // Folded: background reading, not the thing to act on (round three, 6).
       still += u.fold('What the notes say about missables here',
         u.claimList(missNotes, { scope: 'before-missnotes:' + sid, sort: 'impact', compact: true, limit: 6 }), { count: Math.min(missNotes.length, 6) });
     }
     out += section(u.sectionHead('Still open', { count: items.filter(function (it) { return track().state(it.key) === 'open'; }).length || null }) + still, 'Still open');
+
+    // Good to know (schema 11): what follows the mission, or is neither a step
+    // before it nor a tactic inside it.
+    if (know.length || dOrder.length) out += section(u.sectionHead('Good to know') +
+      (know.length ? u.claimList(know, { scope: 'before-know:' + sid, sort: 'impact', compact: true }) : '') +
+      dOrder.map(function (k) { return '<div class="before-dq" id="' + esc(dId(k)) + '">' + u.claimList(dBy[k], { scope: 'before-dq:' + sid, sort: 'none', compact: true }) + '</div>'; }).join(''), 'Good to know');
 
     // What carries over.
     var carry = s.claims({ tag: 'chapter-transition' }).filter(function (c) {
@@ -1198,6 +1261,9 @@
     if (picked && arriving) res.after = function () { setTimeout(function () { jumpTo('stuck-' + picked); }, 0); };
     return res;
   }
+
+  // A "Do first" line for a dispute goes to its card on the same page (hash routing owns the fragment).
+  act('before-jump', function (el, ev, d) { jumpTo(d.target); });
 
   function jumpTo(id) {
     var t = id ? document.getElementById(id) : null;

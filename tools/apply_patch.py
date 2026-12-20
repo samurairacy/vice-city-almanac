@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "tools"))
 from migrate_v2 import CLAIM_ORDER, ENTITY_ORDER, LINK_ORDER, SOURCE_ORDER, dump, ordered  # noqa: E402
-from build import CLAIM_KEY_RE, DISPUTE_KEY_RE, ENTITY_KEY_RE, SLUG_RE, is_date, norm_url  # noqa: E402
+from build import CLAIM_KEY_RE, DISPUTE_KEY_RE, ENTITY_KEY_RE, SLUG_RE, is_date, norm_url, window_unplaced_line, windows_unplaced  # noqa: E402
 
 TOP_FIELDS = {"claims", "entities", "sources", "claim_sources", "new_entities", "new_claims", "new_sources",
               "new_disputes", "checklists", "relations", "notes"}
@@ -37,7 +37,7 @@ CHECKLIST_EDIT_FIELDS = {"items", "why"}
 CHECKLIST_ITEM_SET_FIELDS = {"label", "note", "group"}
 CLAIM_EDIT_FIELDS = {"set", "audiences_add", "audiences_remove", "tags_add", "tags_remove",
                      "entities_add", "entities_remove", "entities_first", "why"}
-CLAIM_SET_FIELDS = {"action", "action_spoiler", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
+CLAIM_SET_FIELDS = {"action", "action_spoiler", "window", "spoils_until", "spoiler", "chapter_from", "chapter_to", "impact",
                     "status", "dispute", "text", "detail", "kind", "first_seen", "last_checked", "patched_by", "version",
                     "related", "asks"}
 SOURCE_SET_FIELDS = {"access", "retrieved", "published", "title", "author", "tier", "note", "kind", "publisher", "copy_of",
@@ -313,6 +313,7 @@ class Patcher:
         chapters = self.d.chapters()
         ok = {
             "spoiler": lambda: v in (0, 1, 2, 3), "action_spoiler": lambda: v is None or v in (0, 1, 2, 3),
+            "window": lambda: v is None or v in ("before", "during", "after", "about"),
             "impact": lambda: v in (1, 2, 3), "status": lambda: v in self.v["status"],
             "kind": lambda: v in self.v["kind"],
             "chapter_from": lambda: v is None or v in chapters, "chapter_to": lambda: v is None or v in chapters,
@@ -426,7 +427,7 @@ class Patcher:
                 continue
             ok = all(self.check_value(wi, f, c.get(f)) for f in ("text", "kind", "status", "spoiler", "impact"))
             ok &= all(self.check_value(wi, f, c.get(f)) for f in ("chapter_from", "chapter_to", "dispute", "spoils_until",
-                                                                  "action_spoiler") if f in c)
+                                                                  "action_spoiler", "window") if f in c)
             links = c.get("sources") or []
             if not links and c.get("status") != "debunked":
                 self.err(wi, "a claim needs at least one source link")
@@ -844,6 +845,12 @@ def main(argv=None):
             p.err(name, f"unreadable: {e}")
             continue
         p.apply(patch, path.name)
+    # The build's claim-window rule (schema 11), on the data as patched, with
+    # the build's own line, so a dry run says what the build would refuse.
+    for k, mi in windows_unplaced([e for (kd, _), rows in data.files.items() if kd == "entities" for e in rows],
+                                  [c for (kd, _), rows in data.files.items() if kd == "claims" for c in rows],
+                                  [doc for _, doc in data.checklists.values()], data.redirect):
+        p.err("window", window_unplaced_line(k, mi))
     if p.errors:
         print(f"REFUSED: {len(p.errors)} problem(s); nothing written")
         for e in p.errors:

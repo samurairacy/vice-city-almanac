@@ -3349,7 +3349,7 @@ function pageToolRules() {
   const html = (p, params, q) => { const o = R(p).handler(params || {}, q || {}); return String((o && o.html) || ''); };
   const count = (h, re) => (h.match(re) || []).length;
   const veils = (h) => (h.match(/class="veil[ "][\s\S]*?<\/(?:div|section|p)>/g) || []).map((v) => v.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).join('|');
-  let hidden = 0, positions = 0;
+  let hidden = 0, positions = 0, chipsFolded = 0, chipsOpen = 0, clearsRead = 0;
   [STATES[0], STATES[Math.floor(STATES.length / 2)]].forEach((st) => {
     st.setup(); positions++;
     const full = html('/sources/:key?', {}, { n: 100000 });
@@ -3395,7 +3395,71 @@ function pageToolRules() {
       const st1 = (/data-group="status" data-value="([a-z-]+)"/.exec(plain) || [])[1];
       if (st1 && !/<details class="fold" open>(?:(?!<\/details>)[\s\S])*data-act="facet"/.test(html('/topic/:domain', { domain: d.code }, { status: st1 }))) fail('page tools [' + st.name + ']: the topic page ' + d.code + ' closes its filters while one is on');
     });
+    // The chips above a list (UX-054, P1): more than ten wait in a fold that
+    // names what it filters by; closed on the bare address, open while a
+    // filter is on. Ten or fewer stay in the open. Every list of a kind, and
+    // the Sources page.
+    const chipRule = (what, pattern, params) => {
+      const plain = html(pattern, params);
+      const chips = count(plain, /class="facet(?: facet--all)?"/g);
+      if (!chips) return;
+      const inFold = (h) => /<details class="fold"(?: open)?>(?:(?!<\/details>)[\s\S])*data-act="facet"/.test(h);
+      const openFold = (h) => /<details class="fold" open>(?:(?!<\/details>)[\s\S])*data-act="facet"/.test(h);
+      if (chips > 10 && !inFold(plain)) fail('page tools [' + st.name + ']: ' + what + ' prints ' + chips + ' filter chips in the open');
+      if (chips <= 10 && inFold(plain)) fail('page tools [' + st.name + ']: ' + what + ' folds ' + chips + ' filter chips, a row or two');
+      if (!inFold(plain)) { chipsOpen++; return; }
+      chipsFolded++;
+      if (openFold(plain)) fail('page tools [' + st.name + ']: ' + what + ' opens its filters with none on');
+      if (!/<span class="fold-sum">Filter by [a-z][^<]*<\/span>/.test(plain)) fail('page tools [' + st.name + ']: the fold over the filters of ' + what + ' does not say what it filters by');
+      const one = /data-group="([^"]+)" data-value="([^"]+)" aria-pressed="false">/.exec(plain);
+      if (!one) return;
+      const q = {}; q[one[1]] = one[2];
+      const on = html(pattern, params, q);
+      if (!/aria-pressed="true"/.test(on.replace(/class="facet facet--all"[^>]*>/g, ''))) fail('page tools [' + st.name + ']: ?' + one[1] + '=' + one[2] + ' on ' + what + ' presses no chip');
+      if (inFold(on) && !openFold(on)) fail('page tools [' + st.name + ']: ' + what + ' closes its filters while ?' + one[1] + '=' + one[2] + ' is on');
+    };
+    Array.from(new Set(store.entities().map((e) => e.type))).forEach((t) => chipRule('the list of ' + t, '/browse/:type', { type: t }));
+    chipRule('the Sources page', '/sources/:key?', {});
+    // "Clear filters" on a list of a kind (UX-055's rider): there whenever a
+    // chip of any row is on, absent on the bare list, and it clears the chips
+    // and the place only: the order the reader chose stays in its address.
+    const clearHref = (h) => { const m = /<a[^>]*href="([^"]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?Clear filters/.exec(h); return m ? m[1].replace(/&amp;/g, '&') : null; };
+    Array.from(new Set(store.entities().map((e) => e.type))).forEach((t) => {
+      const plain = html('/browse/:type', { type: t });
+      if (!count(plain, /class="facet(?: facet--all)?"/g)) return;
+      if (clearHref(plain)) fail('page tools [' + st.name + ']: the bare list of ' + t + ' offers "Clear filters"');
+      const sel = /<select[^>]*name="sort"[^>]*>([\s\S]*?)<\/select>/.exec(plain);
+      const sort = sel ? (/<option value="([^"]+)"/.exec(sel[1]) || [])[1] : null;
+      const groups = Array.from(new Set((plain.match(/data-act="facet" data-group="[^"]+"/g) || []).map((x) => /data-group="([^"]+)"/.exec(x)[1])));
+      groups.forEach((g) => {
+        const one = new RegExp('data-group="' + g + '" data-value="([^"]+)" aria-pressed="false">').exec(plain);
+        if (!one) return;
+        const q = {}; q[g] = one[1]; if (sort) q.sort = sort;
+        const on = html('/browse/:type', { type: t }, q);
+        if (!/class="ecard|<tbody|class="erow/.test(on)) return;
+        const to = clearHref(on);
+        clearsRead++;
+        if (!to) { fail('page tools [' + st.name + ']: ?' + g + '=' + one[1] + ' on the list of ' + t + ' has no "Clear filters"'); return; }
+        if (to.indexOf(g + '=') >= 0 || /[?&]region=/.test(to)) fail('page tools [' + st.name + ']: "Clear filters" on the list of ' + t + ' keeps a filter: ' + to);
+        if (sort && to.indexOf('sort=' + sort) < 0) fail('page tools [' + st.name + ']: "Clear filters" on the list of ' + t + ' drops the order the reader chose (' + to + ')');
+      });
+    });
+    // Sources leads with its find box and its list (UX-055): the table of
+    // tiers is inside a closed fold that says what it is, ahead of the find
+    // box, so one press from the top of the page reaches it.
+    const src = html('/sources/:key?', {});
+    const tiers = /<details class="fold"( open)?><summary>(?:(?!<\/summary>)[\s\S])*What the tiers mean(?:(?!<\/details>)[\s\S])*<\/details>/.exec(src);
+    if (!tiers) fail('page tools [' + st.name + ']: the Sources page has no fold named "What the tiers mean"');
+    else {
+      if (tiers[1]) fail('page tools [' + st.name + ']: the Sources page opens its table of tiers');
+      if (!/<table/.test(tiers[0]) || /<table/.test(src.replace(tiers[0], ''))) fail('page tools [' + st.name + ']: the table of tiers is not inside its fold, or another table stands outside it');
+      const find = src.search(/data-input="find-text"/), card = src.search(/class="scard"/);
+      if (!(tiers.index < find && (card < 0 || find < card))) fail('page tools [' + st.name + ']: the Sources page does not go fold of tiers, find box, list');
+      if (/<section/.test(src.slice(src.search(/<\/header>/), tiers.index))) fail('page tools [' + st.name + ']: a section stands between the head of the Sources page and its fold of tiers');
+    }
   });
+  if (!clearsRead) fail('page tools: no "Clear filters" was read on any list, so that rule was not tested');
+  if (!chipsFolded) fail('page tools: no list folded its filter chips, so that rule was not tested');
   // A list of disputes prints questions; the positions print on asking
   // (?view=full) and on each question's own page. Both views list the same
   // questions.
@@ -3409,7 +3473,7 @@ function pageToolRules() {
     if (qs(a) !== qs(b)) fail('page tools: ' + p[0] + ' lists other questions with ?view=full');
     if (!/data-act="know-view"/.test(a)) fail('page tools: ' + p[0] + ' has no way to show both positions');
   });
-  notes.push('page tools: ' + hidden + ' word(s) from held source titles find nothing; find boxes on Sources and the glossary narrow to what was already shown and leave the veils as they were; topic filters folded, open when one is on; at ' + positions + ' positions');
+  notes.push('page tools: ' + hidden + ' word(s) from held source titles find nothing; find boxes on Sources and the glossary narrow to what was already shown and leave the veils as they were; topic filters folded, open when one is on; ' + chipsFolded + ' list(s) fold more than ten filter chips and open them while one is on, ' + chipsOpen + ' keep ten or fewer in the open (every list of a kind and the Sources page); "Clear filters" read with ' + clearsRead + ' chip(s) on, one of each row, clears the chips and keeps the order; Sources leads with its find box, its tiers in a closed fold above it; at ' + positions + ' positions');
 }
 
 /* ---------- the front page's brief of the next hour ----------
@@ -4455,9 +4519,13 @@ caseOf(function chapterPickersNumbered() {
       const h3 = String((rStart.handler({}, { step: '3', ch: String(n) }) || {}).html || '');
       if (!/data-submit="pick-mission"/.test(h3)) continue;   // a saved chapter that differs asks for the chapter first
       const head = text((h3.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
+      // UX-053: a short heading; the chapter in the small line above it.
+      const kick = text((h3.match(/<header class="phead">[\s\S]*?<p class="plate">([\s\S]*?)<\/p>/) || [])[1] || '');
       const lab = text((h3.match(/<label class="stack" for="pick-[^"]*"><span><b>([\s\S]*?)<\/b>/) || [])[1] || '');
       const start = text((h3.match(/<option value=""[^>]*>([^<]*)<\/option>/) || [])[1] || '');
-      [['heading', head, 'Your last story mission in Chapter ' + n], ['label', lab, 'Last story mission you finished in Chapter ' + n], ['start option', start, 'None yet: I am at the start of Chapter ' + n]].forEach(([what, got, want]) => {
+      if (head !== 'Your last story mission') fail('chapter pickers: setup step 3 ch=' + n + ' heading reads "' + head + '", not "Your last story mission"' + where);
+      if (!new RegExp(' · Chapter ' + n + '(:|$)').test(kick)) fail('chapter pickers: setup step 3 ch=' + n + ' small line reads "' + kick + '", without its chapter' + where);
+      [['label', lab, 'Last story mission you finished in Chapter ' + n], ['start option', start, 'None yet: I am at the start of Chapter ' + n]].forEach(([what, got, want]) => {
         if (got.indexOf(want) !== 0) fail('chapter pickers: setup step 3 ch=' + n + ' ' + what + ' reads "' + got + '"' + where);
       });
       const page3 = text(h3);
@@ -4957,6 +5025,27 @@ caseOf(function doFirstHere() {
   const closing = new Map(pts.map((p) => [p.mission.key, p.mission]));
   const sectionOf = (html, label) => { const i = html.indexOf('<section class="stack" aria-label="' + label + '">'); if (i < 0) return null; const j = html.indexOf('</section>', i); return html.slice(i, j < 0 ? html.length : j); };
   let notesRead = 0, linesRead = 0, behindRead = 0, pagesRead = 0;
+  // Schema 11: each note card, by its own key, sits in the section its window
+  // says: "Do first" a step before, "How to play it" a tactic inside,
+  // "Good to know" the rest. A note on one of the point's rows takes the
+  // row's window; an action alone reads "before".
+  const cardsIn = (html) => [...new Set([...String(html || '').matchAll(/data-act="star" data-claim="([^"]+)"/g)].map((x) => x[1]))];
+  const windowAt = (c, p) => {
+    if (c.window) return c.window;
+    const on = p.items.filter((it) => it.claim === c.key || (it.entity && c.entities.indexOf(it.entity) >= 0));
+    if (on.length) return on.some((it) => it.window === 'during' || it.window === 'risk') ? 'during' : 'before';
+    return c.action ? 'before' : 'about';
+  };
+  const placed = { 'Do first': 0, 'How to play it': 0, 'Good to know': 0 };
+  // A dispute is placed once on a page, by the dispute: never under "Do
+  // first", its question in one section only, and a "Do first" line for it
+  // goes to its card on the same page.
+  let disputesRead = 0, disputeLines = 0;
+  const sectionsOf = (html) => {
+    const at = [...html.matchAll(/<section class="stack" aria-label="([^"]+)">/g)];
+    return at.map((x, i) => [x[1], html.slice(x.index, i + 1 < at.length ? at[i + 1].index : html.length)]);
+  };
+  const questionsIn = (part) => [...part.matchAll(/<article class="dispute[^"]*"[^>]*>[\s\S]*?<h3 class="dq">(?:<a href="#\/disputes\/([^"]+)">)?([^<]*)/g)].map((x) => x[1] ? 'dispute.' + decodeURIComponent(x[1]) : x[2]);
   for (const st of STATES) {
     try { st.setup(); } catch (err) { continue; }
     const where = ' [' + st.name + ']';
@@ -4966,6 +5055,20 @@ caseOf(function doFirstHere() {
       const df = sectionOf(html, 'Do first');
       if (df === null) return;
       pagesRead++;
+      const seenQ = {};
+      sectionsOf(html).forEach(([label, part]) => {
+        [...new Set(questionsIn(part))].forEach((q) => {
+          disputesRead++;
+          if (label === 'Do first') fail('do first: the dispute ' + q + ' stands under "Do first" on #/before/' + m.slug + where);
+          if (seenQ[q] && seenQ[q] !== label) fail('do first: the dispute ' + q + ' prints under "' + seenQ[q] + '" and "' + label + '" on #/before/' + m.slug + where);
+          seenQ[q] = seenQ[q] || label;
+        });
+      });
+      [...df.matchAll(/<p class="dispute-step">[\s\S]*?data-target="([^"]+)"[\s\S]*?<\/p>/g)].forEach((x) => {
+        disputeLines++;
+        const i = html.indexOf('id="' + x[1] + '"');
+        if (i < 0 || html.slice(i, i + 600).indexOf('<article class="dispute') < 0) fail('do first: #/before/' + m.slug + ' has a dispute line for ' + x[1] + ', whose card is not on the page' + where);
+      });
       [...new Set([...df.matchAll(/href="#\/c\/([^"]+)"/g)].map((x) => decodeURIComponent(x[1])))].forEach((k) => {
         const c = store.claim(k); if (!c) return;
         notesRead++;
@@ -4973,6 +5076,15 @@ caseOf(function doFirstHere() {
         if (c.entities.indexOf(m.key) < 0) fail('do first: ' + k + ' is under "Do first" on #/before/' + m.slug + ', but does not link that mission' + where);
         const earlier = c.entities.filter((e) => e !== m.key && closing.has(e) && order(closing.get(e)) < order(m));
         if (earlier.length) fail('do first: ' + k + ' is under "Do first" on #/before/' + m.slug + ', but acts at ' + earlier.join(', ') + ', which comes first' + where);
+      });
+      const du = sectionOf(html, 'During this mission') || '', at = du.indexOf('How to play it');
+      [['Do first', df, ['before']], ['How to play it', at < 0 ? '' : du.slice(at), ['during']], ['Good to know', sectionOf(html, 'Good to know'), ['after', 'about']]].forEach(([label, part, ok]) => {
+        cardsIn(part).forEach((k) => {
+          const c = store.claim(k); if (!c) return;
+          placed[label]++;
+          const w = windowAt(c, p);
+          if (ok.indexOf(w) < 0) fail('do first: ' + k + ' (window ' + w + ') is under "' + label + '" on #/before/' + m.slug + where);
+        });
       });
       if (isPonr) return;
       const ponrs = store.cutoffs().filter((x) => x.chapter === m.chapter && x.key !== m.key);
@@ -4997,7 +5109,10 @@ caseOf(function doFirstHere() {
   if (!notesRead) fail('do first: no note under "Do first" was read');
   if (!linesRead) fail('do first: no "Also before" line was read');
   if (!behindRead) fail('do first: no page with its chapter\'s point of no return behind it was read');
-  notes.push('do first: ' + pagesRead + ' Before page(s), ' + notesRead + ' note(s) under "Do first" read against their links; ' + linesRead + ' "Also before" line(s); ' + behindRead + ' page(s) with the point of no return behind, no line');
+  Object.keys(placed).forEach((l) => { if (!placed[l]) fail('do first: no note card was read under "' + l + '"'); });
+  if (!disputesRead) fail('do first: no dispute card was read on a Before page');
+  if (!disputeLines) fail('do first: no "Do first" line for a dispute was read');
+  notes.push('do first: ' + pagesRead + ' Before page(s), ' + notesRead + ' note(s) under "Do first" read against their links; ' + linesRead + ' "Also before" line(s); ' + behindRead + ' page(s) with the point of no return behind, no line; cards by window: Do first ' + placed['Do first'] + ', How to play it ' + placed['How to play it'] + ', Good to know ' + placed['Good to know'] + '; ' + disputesRead + ' dispute card(s), ' + disputeLines + ' dispute line(s)');
 })();
 
 /* ---------- Track's total counts a shared row once (round seven) ----------

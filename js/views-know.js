@@ -1050,7 +1050,11 @@
         n: tierCount[r.code] ? num(tierCount[r.code]) : 'none yet'
       };
     });
-    var body = section(u.table([
+    // The page leads with its find box and its list (UX-055, contract P1): a
+    // reader who came for one publisher scrolled past two screens of table
+    // on a phone every time. The table of tiers waits in a fold that says
+    // what it is, one press from the first screen.
+    var body = u.fold('What the tiers mean', u.table([
       { key: 'tier', label: 'Tier', html: true }, { key: 'what', label: 'What it means', html: true }, { key: 'n', label: 'Sources', num: true }
     ], tierRows) + para('Two articles from one publisher count as one voice. Pages that copy another count as the original.', 'muted') +
       '<p><a href="' + esc(page('about/method')) + '">How tiers and statuses work</a></p>');
@@ -1131,7 +1135,7 @@
         para('Headlines held back, from: ' + Object.keys(pubsHeld).sort().map(function (n) { return n + (pubsHeld[n] > 1 ? ' (' + pubsHeld[n] + ')' : ''); }).join(', ') + '.', 'muted');
     }
     if (!list.length) listHtml = u.empty('none', 'No source matches these filters.', filtered ? { action: { label: 'Show every source', href: page('sources') } } : undefined);
-    body += section(u.sectionHead(filtered ? 'Matching sources' : 'Every source', { count: list.length }) + tools + u.facets(groups, active) + findLine + listHtml);
+    body += section(u.sectionHead(filtered ? 'Matching sources' : 'Every source', { count: list.length }) + tools + u.filterChips(groups, active) + findLine + listHtml);
     return { title: 'Sources', html: wrap(head, body) };
   }
 

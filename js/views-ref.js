@@ -1370,12 +1370,19 @@
         }) + '</div>';
       }
     }
-    var clear = (t.query.kind || t.region)
-      ? '<div class="cluster">' + u.btn('Clear filters', { href: listHref(type, {}), kind: 'ghost', icon: 'cross' }) + '</div>'
+    // "Clear filters" whenever a chip of any row or a place is on (it showed
+    // only for a kind or a place: a class, a set or "missable only" had no
+    // way back but each row's "All"). It clears the chips and the place and
+    // nothing else: the order, the view and the find text stay (C3).
+    var on = Object.keys(t.active || {});
+    var cleared = { region: null };
+    t.groups.forEach(function (g) { cleared[g.group] = null; });
+    var clear = (on.length || t.region)
+      ? '<div class="cluster">' + u.btn('Clear filters', { href: listHref(type, withQ(query, cleared)), kind: 'ghost', icon: 'cross' }) + '</div>'
       : '';
     var html = u.pageHead(info.title, { kicker: groupOf(type), lede: info.about || null, crumbs: [browseCrumb()] }) +
       filterBox + (regionBox || sortBox ? '<div class="hub-pickers">' + regionBox + sortBox + '</div>' : '') +
-      (t.groups.length ? u.facets(t.groups, t.active) : '') + clear +
+      u.filterChips(t.groups, t.active) + clear +
       '<div id="ref-list" class="stack">' + typeBody(type, query, find) + '</div>' +
       stubsSection(t.stubs, 'type:' + type + ':stubs');
     return { title: info.title, html: page(html) };

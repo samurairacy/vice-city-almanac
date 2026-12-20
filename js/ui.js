@@ -2061,6 +2061,30 @@
     return '<div class="facets">' + rows + '</div>';
   }
 
+  // filterChips(groups, active) — the chips above a list (UX-054, contract
+  // P1). Chips stood between the reader and the first row: two and a half
+  // screens of them on a phone for the vehicles. More than ten (each row's
+  // "All" counted, as the reader would count) wait in a fold that names what
+  // it filters by, open while a filter is on, as a subject page's do. Ten or
+  // fewer are a row or two and stay in the open. The number is the one that
+  // keeps every list's first row within a screen and a half at 320 px; the
+  // walk measures that.
+  var CHIPS_OVER = 10;
+  function filterChips(groups, active) {
+    groups = groups || [];
+    if (!groups.length) return '';
+    var chips = facets(groups, active);
+    var n = groups.reduce(function (sum, g) { return sum + (g.options || []).length + (g.all === false ? 0 : 1); }, 0);
+    if (n <= CHIPS_OVER) return chips;
+    var by = groups.map(function (g) { return String(g.label || g.group).toLowerCase(); });
+    var said = by.length > 1 ? by.slice(0, -1).join(', ') + ' or ' + by[by.length - 1] : by[0];
+    var on = Object.keys(active || {}).some(function (k) {
+      var a = active[k];
+      return !(a === undefined || a === null || a === '' || (Array.isArray(a) && !a.length)) && groups.some(function (g) { return g.group === k; });
+    });
+    return fold('Filter by ' + said, chips, { open: on });
+  }
+
   // tabs(items, active) items: [{ key, label, href, count }]. Links when they
   // have an href (aria-current), otherwise buttons with data-act="tab" data-key.
   // tabs(items, active, {keep, over}) — with `keep` (keys) and more than `over` items, the others also sit
@@ -2272,7 +2296,7 @@
     itemToken: itemToken, itemFromToken: itemFromToken, unlikelyMissable: unlikelyMissable, gradedGuide: gradedGuide, visGuide: visGuide, splitGuides: splitGuides,
     ponrPanel: ponrPanel, figure: figure, figures: figures,
     sectionHead: sectionHead, pageHead: pageHead,
-    facets: facets, tabs: tabs, table: table,
+    facets: facets, filterChips: filterChips, tabs: tabs, table: table,
     empty: empty, note: note, btn: btn, prose: prose,
     choice: choice, field: field, fold: fold, guideRow: guideRow, checklistRow: checklistRow,
     label: label, sid: sid

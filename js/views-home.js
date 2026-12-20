@@ -744,9 +744,10 @@
 
   function stepHref(n, extra) { return href('page', 'start', Object.assign({ step: n }, extra || {})); }
 
-  function setupChrome(step, title, lede, body, nav) {
+  // where: a short line beside the step in the kicker (step 3 names the chapter there, UX-053).
+  function setupChrome(step, title, lede, body, nav, where) {
     var u = ui();
-    var head = u.pageHead(title, { kicker: stepKicker(step), lede: lede, crumbs: [{ label: 'You', href: href('page', 'me') }, { label: 'Set your place' }] });
+    var head = u.pageHead(title, { kicker: stepKicker(step) + (where ? ' · ' + where : ''), lede: lede, crumbs: [{ label: 'You', href: href('page', 'me') }, { label: 'Set your place' }] });
     var foot = '<div class="cluster">' +
       (step > 1 ? u.btn('Back', { act: 'back', kind: 'ghost' }) : u.btn('Back to Today', { href: href('page', 'today'), kind: 'ghost' })) +
       (nav || '') + '</div>';
@@ -766,7 +767,7 @@
       choice('I am playing', 'setup-stage', { value: 'playing' }, set && p.stage === 'playing', 'Next you pick your chapter, then the last story mission you finished.') +
       choice('I have finished the story', 'setup-stage', { value: 'finished' }, set && p.stage === 'finished', 'Nothing is held back any more, and what is left to collect comes first. You can undo it.') +
       '</div>';
-    return setupChrome(1, 'Where are you?', 'Each answer is kept in this browser as soon as you tap it, and You can change any of it later. Every step can be skipped.', body,
+    return setupChrome(1, 'Where are you?', 'Each answer is kept in this browser as soon as you tap it, and you can change any of it later, on the You page. Every step can be skipped.', body,
       ui().btn('Skip', { href: stepHref(4), kind: 'ghost' }));
   }
 
@@ -805,9 +806,11 @@
     // is printed past the redactor. The body is built already; only the head
     // and the fixed buttons are rendered inside the reveal.
     var label = chapterLabel(ch);
-    return pickerNumber(label, setupChrome.bind(null, 3, 'Your last story mission in ' + label,
+    // UX-053: the chapter goes in the small line above, so the picker starts
+    // under a short heading at 320.
+    return pickerNumber(label, setupChrome.bind(null, 3, 'Your last story mission',
       'Pick the last story mission you finished: one choice, saved when you press the button. Points of no return and what closes there follow from it.',
-      body, next));
+      body, next, label));
   }
 
   var GRADES = [

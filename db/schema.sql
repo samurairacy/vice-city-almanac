@@ -64,7 +64,7 @@
 -- data/vocab.json (they are marked "seeded from data").
 -- =====================================================================
 
-PRAGMA user_version = 10;   -- schema version; bump on any DDL change
+PRAGMA user_version = 11;   -- schema version; bump on any DDL change
 
 CREATE TABLE schema_info (
   key   TEXT PRIMARY KEY,
@@ -1306,6 +1306,12 @@ CREATE TABLE claim (
   -- mission' is 0 where the reason is 2).
   action                  TEXT,
   action_spoiler          INTEGER REFERENCES spoiler_grade (code),
+  -- When the note applies to the closing mission it acts at (schema 11, the
+  -- earliest closing mission it links): 'before' a step taken before it
+  -- starts; 'during' a tactic used inside it; 'after' what follows it;
+  -- 'about' something to know that is neither. NULL with an action reads
+  -- 'before'; see chk_claim_window_unplaced.
+  mission_window          TEXT CHECK (mission_window IS NULL OR mission_window IN ('before', 'during', 'after', 'about')),
   -- The point after which the claim stops being a spoiler. NULL: see
   -- v_claim_spoils_until for the default.
   spoils_until_chapter    INTEGER REFERENCES chapter (number),
@@ -2000,6 +2006,17 @@ CREATE VIEW warn_dispute_without_settle_by AS
 SELECT d.key FROM dispute AS d
 WHERE d.resolved_on IS NULL AND (d.settle_by IS NULL OR d.question IS NULL);
 
+-- A checklist row that says it is not missable while its entry's missable
+-- window says it is had only inside a mission, or can be lost inside one
+-- (schema 9, 10): one of the two is wrong.
+CREATE VIEW warn_checklist_row_not_missable_window AS
+SELECT cl.key AS checklist, ci.key AS item, e.key AS entity, mi.cutoff_window
+FROM checklist_item AS ci
+JOIN checklist AS cl ON cl.checklist_id = ci.checklist_id
+JOIN entity AS e ON e.entity_id = ci.entity_id
+JOIN missable AS mi ON mi.entity_id = ci.entity_id
+WHERE ci.is_missable = 0 AND mi.cutoff_window IN ('during', 'risk');
+
 -- An open dispute whose claims are no longer marked disputed (or the reverse).
 CREATE VIEW warn_dispute_status_drift AS
 SELECT d.key AS dispute_key, c.key AS claim_key, c.status
@@ -2255,6 +2272,37 @@ WHERE g.state = 'published' AND e.is_stub = 1;
 -- A spoils-until point that leaves a gap before the claim's own window
 -- opens. Expiring at the end of chapter N while the window opens in
 -- chapter N+1 is the normal case for chapter-transition claims.
+-- A warning, tip or strategy linked to a closing mission (a cutoff of a
+-- missable or a checklist row, or a point of no return) must say when it
+-- applies there: a window, or an action (which reads 'before'). A note that
+-- also links a thing missable at that mission goes with the thing's row and
+-- takes its window, so it needs none. The Before page sorts its notes by it
+-- (UX-046 follow-up, schema 11).
+CREATE VIEW chk_claim_window_unplaced AS
+SELECT DISTINCT c.key, e.key AS mission
+FROM claim AS c
+JOIN claim_entity AS ce ON ce.claim_id = c.claim_id
+JOIN entity AS e ON e.entity_id = ce.entity_id AND e.entity_type = 'mission'
+WHERE c.kind IN ('warning', 'tip', 'strategy') AND c.status <> 'debunked'
+  AND c.mission_window IS NULL AND c.action IS NULL
+  AND (e.entity_id IN (SELECT to_entity_id FROM entity_relation WHERE relation_type = 'cutoff-before')
+    OR e.entity_id IN (SELECT cutoff_mission_id FROM checklist_item WHERE cutoff_mission_id IS NOT NULL)
+    OR e.entity_id IN (SELECT entity_id FROM mission WHERE is_point_of_no_return = 1))
+  AND NOT EXISTS (SELECT 1 FROM claim_entity AS t
+                  JOIN entity_relation AS r ON r.from_entity_id = t.entity_id AND r.relation_type = 'cutoff-before' AND r.to_entity_id = e.entity_id
+                  WHERE t.claim_id = c.claim_id)
+  AND c.claim_id NOT IN (SELECT mi.claim_id FROM missable AS mi
+                         JOIN entity_relation AS r ON r.from_entity_id = mi.entity_id AND r.relation_type = 'cutoff-before'
+                         WHERE r.to_entity_id = e.entity_id AND mi.claim_id IS NOT NULL)
+  AND c.claim_id NOT IN (SELECT ci.claim_id FROM checklist_item AS ci WHERE ci.cutoff_mission_id = e.entity_id AND ci.claim_id IS NOT NULL);
+
+-- A window says when the note applies to a mission: one with none is wrong.
+CREATE VIEW chk_claim_window_without_mission AS
+SELECT c.key FROM claim AS c
+WHERE c.mission_window IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM claim_entity AS ce JOIN entity AS e ON e.entity_id = ce.entity_id
+                  WHERE ce.claim_id = c.claim_id AND e.entity_type = 'mission');
+
 CREATE VIEW chk_spoils_until_before_window AS
 SELECT c.key, c.chapter_from, su.spoils_until_chapter
 FROM claim AS c

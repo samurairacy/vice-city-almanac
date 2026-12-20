@@ -273,6 +273,7 @@ ui.figure(number, label, {href, accent})   one of the "day's figures"
 ui.sectionHead(title, {kicker, href, linkLabel, count})
 ui.pageHead(title, {kicker, lede, crumbs:[{label,href}]})
 ui.facets(groups, active)         chip filters; emit data-act="facet"
+ui.filterChips(groups, active)    the chips above a list: ui.facets, in a fold that names what it filters by when there are more than ten, open while a filter is on
 ui.tabs(items, active)
 ui.table(columns, rows, {caption})   a data table that reflows to stacked rows on narrow screens
 ui.empty(kind, message, {action})    kind: 'none'|'gap'|'held'

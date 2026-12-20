@@ -1226,6 +1226,11 @@ def load_claims(model, files):
                                                or action_spoiler > c["spoiler"]):
                 R.add("Values not understood", f"{where}: action_spoiler {action_spoiler!r} needs an action and must not exceed spoiler; dropped")
                 action_spoiler = None
+            # "window" (schema 11): when the note applies to the closing mission it acts at.
+            window = c.get("window")
+            if window is not None and window not in ("before", "during", "after", "about"):
+                R.add("Fatal", f"{where}: window {window!r} is not \"before\", \"during\", \"after\" or \"about\"")
+                window = None
             su_ch = su_m = None
             su = c.get("spoils_until")
             if isinstance(su, int) and su in chapters:
@@ -1242,7 +1247,7 @@ def load_claims(model, files):
                 "kind": c["kind"], "status": c["status"], "spoiler": c["spoiler"],
                 "chapter_from": ch["chapter_from"], "chapter_to": ch["chapter_to"], "platform": platform,
                 "impact": c["impact"], "first_seen_on": first_seen, "version": version, "dispute": dispute,
-                "run": origin, "action": action, "action_spoiler": action_spoiler,
+                "run": origin, "action": action, "action_spoiler": action_spoiler, "window": window,
                 "spoils_until_chapter": su_ch, "spoils_until_mission": su_m,
             }
             seen = set()
@@ -2475,6 +2480,7 @@ def write_db(model, db):
                            "impact": c["impact"], "first_seen_on": c["first_seen_on"],
                            "observed_version_id": ver_id.get(c["version"]), "dispute_id": dis_id.get(c["dispute"]),
                            "origin_run_id": run_id[c["run"]], "action": c["action"], "action_spoiler": c["action_spoiler"],
+                           "mission_window": c["window"],
                            "spoils_until_chapter": c["spoils_until_chapter"],
                            "spoils_until_mission_id": ent_id.get(c["spoils_until_mission"])}, k):
             ok_claims.add(k)
@@ -2691,6 +2697,70 @@ def build():
     return meta, model, db
 
 
+# Claim window (schema 11). One reading of chk_claim_window_unplaced over the
+# authoring files, so tools/apply_patch.py refuses with the same line the build
+# prints; the build fails if this reading and the view ever disagree.
+WINDOW_FIX = "set window to before, during, after or about"
+
+
+def window_unplaced_line(claim, mission):
+    return (f"`{claim}` links {mission}, where things close, but does not say when it applies there "
+            f"and has no action: {WINDOW_FIX}")
+
+
+def windows_unplaced(entities, claims, checklists, redirect=None):
+    """(claim, mission) pairs: a warning, tip or strategy linked to a closing
+    mission with neither window nor action, that is not a note on one of the
+    mission's own rows. entities, claims: authoring rows; checklists: documents."""
+    red = redirect or {}
+    rk = lambda k: red.get(k, k) if isinstance(k, str) else k
+    as_l = lambda v: v if isinstance(v, list) else ([] if v is None else [v])
+    cut_by = {}            # mission -> entities cut off before it
+    own = {}               # mission -> claims that are a row's own note
+    closing = set()
+    for e in entities:
+        a = e.get("attrs") or {}
+        if e.get("type") == "mission" and a.get("point_of_no_return") is True:
+            closing.add(e["id"])
+        spec = a.get("missable")
+        if isinstance(spec, dict):
+            for c in as_l(spec.get("cutoff") or spec.get("closes_at")):
+                c = rk(c)
+                if isinstance(c, str) and c.startswith("mission:"):
+                    closing.add(c)
+                    cut_by.setdefault(c, set()).add(e["id"])
+                    if spec.get("claim"):
+                        own.setdefault(c, set()).add(spec["claim"])
+    for doc in checklists:
+        for it in doc.get("items") or []:
+            c = rk(it.get("cutoff"))
+            if isinstance(c, str) and c.startswith("mission:"):
+                closing.add(c)
+                if it.get("claim"):
+                    own.setdefault(c, set()).add(it["claim"])
+    out = set()
+    for c in claims:
+        if c.get("kind") not in ("warning", "tip", "strategy") or c.get("status") == "debunked":
+            continue
+        if c.get("window") is not None or c.get("action") is not None:
+            continue
+        ents = {rk(k) for k in c.get("entities") or []}
+        for m in ents & closing:
+            if ents & cut_by.get(m, set()) or c["id"] in own.get(m, set()):
+                continue
+            out.add((c["id"], m))
+    return sorted(out)
+
+
+def windows_unplaced_from_files():
+    rd = DATA / "redirects.json"
+    red = json.loads(rd.read_text(encoding="utf-8")) if rd.exists() else {}
+    redirect = {r["old"]: r["new"] for r in red.get("entities", [])}
+    load = lambda d: [row for p in sorted((DATA / d).glob("*.json")) for row in json.loads(p.read_text(encoding="utf-8"))]
+    lists = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((DATA / "checklists").glob("*.json"))]
+    return windows_unplaced(load("entities"), load("claims"), lists, redirect)
+
+
 def run_checks(db):
     out = {"fk": db.execute("PRAGMA foreign_key_check").fetchall(),
            "integrity": db.execute("PRAGMA integrity_check").fetchone()[0], "chk": {}, "warn": {}}
@@ -2737,6 +2807,8 @@ def write_report(path, meta, model, db, checks, fatal):
         if rows and name != "chk_status_above_evidence":
             why = f" (excused: {FIRST_RUN_EXCUSED[name]})" if name in FIRST_RUN_EXCUSED else " (fatal)"
             L += [f"## {name} ({len(rows)}){why}", "", md_table(cols, rows), ""]
+            if name == "chk_claim_window_unplaced":
+                L += [f"For each: {WINDOW_FIX} on the note (tools/README.md, claim window).", ""]
     stubs = sorted(((model.refs[k], k) for k, e in model.entities.items() if e.get("stub")), key=lambda x: (-x[0], x[1]))
     if stubs:
         L += [f"## Stub entities ({len(stubs)})", "", "Referenced but defined in no entities file. Counted over claims, "
@@ -2893,6 +2965,15 @@ def main(argv=None):
             print("FATAL", line)
         return 1
     checks = run_checks(db)
+    # chk_claim_window_unplaced: one line each, saying what to do; and the
+    # files' reading (apply_patch's) must be the view's.
+    w_rows = sorted(tuple(r) for r in checks["chk"].get("chk_claim_window_unplaced", ([], []))[1])
+    for k, mi in w_rows:
+        print("WINDOW " + window_unplaced_line(k, mi))
+    if w_rows != windows_unplaced_from_files():
+        R.add("Fatal", "chk_claim_window_unplaced and tools/build.py windows_unplaced() disagree: "
+              f"view only {sorted(set(w_rows) - set(windows_unplaced_from_files()))}, "
+              f"files only {sorted(set(windows_unplaced_from_files()) - set(w_rows))}")
     vanished = check_vanished_keys(prev_keys, db)
     fatal = []
     if vanished and FATAL_VANISHED_KEYS:

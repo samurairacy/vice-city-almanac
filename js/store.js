@@ -86,6 +86,9 @@
       firstSeen: r.first_seen_on || null, lastChecked: null, version: null,
       action: r.action || null,
       actionSpoiler: r.action === null || r.action === undefined ? null : (r.action_spoiler || 0),
+      // Schema 11: when the note applies to the closing mission it acts at;
+      // unmarked with an action reads 'before', unmarked without one is null.
+      window: r.mission_window || (r.action ? 'before' : null),
       spoilsUntilChapter: r.spoils_until_chapter, spoilsUntilMission: null,
       dispute: null, originRun: null,
       tags: [], asks: [], audiences: [], entities: [], sources: [], checks: [],

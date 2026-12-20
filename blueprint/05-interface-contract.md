@@ -99,9 +99,9 @@ Check: smoke "control labels" (every tab row, chip row, "On this page" row and s
 Why: a choice lost on reload is made twice, and a shared link shows something else.
 Check: smoke "order fixture" (orders, and old `?sort=` addresses) and "list views" (`?find=`, `?view=`). Filter chips: by eye, in the walk.
 
-**C3. One control never changes another without saying so.**
+**C3. One control never changes another without saying so.** "Clear filters" clears the chips and the place and nothing else: the order, the view and the find text stay.
 Why: typing in the filter box once dropped the order the reader had chosen.
-Check: by eye, in the walk (step 2). No smoke check yet.
+Check: smoke "page tools" (on every list of a kind, with one chip of each row on, "Clear filters" is there, drops the chip and keeps the order). The other controls: by eye, in the walk (step 2).
 
 **C4. A control that is cryptic when empty says what to do instead.**
 Why: the one control a new reader needs read "Ch – ≤1".
@@ -112,9 +112,9 @@ Check: smoke "edition".
 
 ### Pages
 
-**P1. The first screen at 320 by 640 holds what the page is for.** On the front page, once a place is set: the place, then what closes next. On search: the first result. On a list: its first row within a screen and a half.
+**P1. The first screen at 320 by 640 holds what the page is for.** On the front page, once a place is set: the place, then what closes next. On search: the first result. On a list: its first row within a screen and a half. More than ten filter chips above a list wait in a fold that names what it filters by, open while a filter is on. A page that is a list leads with its find box and its rows; what explains the list (the table of tiers on Sources) waits in a fold that says what it is, one press from the first screen.
 Why: a phone during play is the main case.
-Check: smoke "interface rules" (the front page prints the place before the search box, and no welcome paragraph, once a place is set) and "front brief". The rest: by eye, in the walk.
+Check: smoke "interface rules" (the front page prints the place before the search box, and no welcome paragraph, once a place is set) and "front brief"; "page tools" (every list of a kind, and the Sources page, folds more than ten filter chips and opens them while one is on; Sources goes fold of tiers, find box, list). A first row's place on the screen cannot be read without a browser: the walk measures it on every list (`late`), and the eye reads the rest.
 
 **P2. The largest text on a page is its subject, not its category.**
 Why: a note page was headed with the kind of note, above the sentence that is the note.
@@ -143,7 +143,7 @@ Check: by eye, in the walk.
 
 **P9. A sentence that tells the reader to act is checked against the note it rests on.** A wording shared by every row of a kind is a claim about every row.
 Why: every closing row was worded "gone once you start" its mission, and seven of them were things found only inside that mission. Counts, order and layout were all right; the instruction could not be followed.
-Check: by eye, in the walk: on every page that tells the reader to do something, take five rows, open each row's note, and ask whether the sentence can be followed as worded. No smoke check yet.
+Check: by eye, in the walk: on every page that tells the reader to do something, take five rows, open each row's note, and ask whether the sentence can be followed as worded. On the Before page, smoke `doFirstHere` checks each note card against its claim window (schema 11): "Do first" holds only steps before the mission, "How to play it" only tactics inside it, "Good to know" the rest; the build refuses an unmarked note at a closing mission (`chk_claim_window_unplaced`). The wording itself stays by eye.
 
 ### Caching and editions
 
@@ -220,7 +220,7 @@ A pass is the scripted half, then the eleven steps by eye, on one named commit, 
 
 **The scripted half.** A script in the page visits every address of a fixed list (every route, one entry of each main kind, every checklist, and every address a page tool can write: an order, a filter, a find, a view). It does so at seven combinations: nothing set at 320 px light; Chapter 3 at 320 light, 360 dark, 480 dark and 600 light; finished at 768 dark, 1024 dark and 1280 light. For each address it reports four things: sideways scroll (with the elements that stick out), an empty page, a page with no heading, and the length in screens. The console is read for errors afterwards. A new route or a new address a control can write is added to the list in the change that adds it.
 
-**Loops before eyes.** Before the pass by eye, each question the pass asks of one place is asked by a loop over every place, row or bookmark where a loop can answer it: where the search box ends on the first screen with every story mission as the bookmark; a control's labels at every reader's place; every row that instructs, printed beside the note it rests on; a find tried with the word a reader would type. One look at one place has missed each of these. The eye then reads what a loop cannot judge.
+**Loops before eyes.** Before the pass by eye, each question the pass asks of one place is asked by a loop over every place, row or bookmark where a loop can answer it: where the search box ends on the first screen with every story mission as the bookmark; a control's labels at every reader's place; every row that instructs, printed beside the note it rests on; a find tried with the word a reader would type; where the first row starts on every list. One look at one place has missed each of these. The eye then reads what a loop cannot judge.
 
 **By eye.** At each step: load the address, note what the first screen holds, do the task, and note every stop: a scroll past three screens, a control that needed a second try, a label that had to be guessed, a page that did not say why it was empty.
 
