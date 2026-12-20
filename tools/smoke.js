@@ -32,9 +32,11 @@ const VERBOSE = process.argv.includes('--verbose');
  *   node tools/smoke.js --shard i/n --out f   shard i of n, its results written to f
  *   node tools/smoke.js --merge f1 f2 ...     the shards joined: the report one
  *                                             unsharded run prints, and its exit code
- *   --times                                   seconds per position and per case
- * Each reader position of the route table and each case runs in exactly one
- * shard; what every shard does alike (loading the scripts, the lines between
+ *   --times                                   seconds per unit
+ *   --write-costs f                           (unsharded or --merge) the seconds per
+ *                                             unit, written to f for the next split
+ * The units: each reader position's setup, each route at each position, and
+ * each case. Each unit runs in exactly one shard; what every shard does alike (loading the scripts, the lines between
  * cases) is taken from shard 1, and the shards must agree on it. An unsharded
  * run is merged the same way, from itself, so the two cannot drift apart.
  * The checks that need the whole run (a fixture that must have been met
@@ -51,6 +53,22 @@ if (ARGV.includes('--shard')) {
   if (!RUN.out) { console.error('smoke: --shard needs --out <file>, for --merge'); process.exit(2); }
 }
 if (RUN.only && RUN.shard) { console.error('smoke: --only and --shard do not combine'); process.exit(2); }
+// A flag this file does not know stops the run, rather than starting a full
+// one ("--help" is not a request for an hour of smoke).
+const KNOWN_FLAGS = ['--verbose', '--list', '--times', '--merge', '--only', '--shard', '--out', '--write-costs'];
+const VALUE_FLAGS = ['--only', '--shard', '--out', '--write-costs'];
+ARGV.forEach((a, i) => {
+  if (/^--/.test(a) && KNOWN_FLAGS.indexOf(a) < 0) { console.error('smoke: unknown flag ' + a + '; flags: ' + KNOWN_FLAGS.join(' ')); process.exit(2); }
+  if (!/^--/.test(a) && VALUE_FLAGS.indexOf(ARGV[i - 1]) < 0 && !(ARGV.indexOf('--merge') >= 0 && i > ARGV.indexOf('--merge'))) { console.error('smoke: what is "' + a + '"? (files follow --merge; flags: ' + KNOWN_FLAGS.join(' ') + ')'); process.exit(2); }
+});
+// The seconds each unit took, written by a run with --write-costs
+// (python tools/check.py --quick --write-smoke-costs). Only the split reads
+// them: a unit not listed counts 1, and a stale figure makes the shards
+// uneven, never wrong. The report says when units are not measured.
+const COST_FILE = path.join(ROOT, 'tools', 'smoke-costs.json');
+let UNIT_COST = {};
+try { UNIT_COST = JSON.parse(fs.readFileSync(COST_FILE, 'utf8')).seconds || {}; } catch (err) { UNIT_COST = {}; }
+
 // The cases, read from this file: every top-level "name();" line and every
 // "caseOf(function name() {" after the line that opens them.
 function caseList() {
@@ -76,55 +94,28 @@ if (RUN.only) {
   if (bad.length || !RUN.only.length) { console.error('smoke: no such case: ' + (bad.join(', ') || '(none given)') + '; --list names them'); process.exit(2); }
 }
 if (ARGV.includes('--merge')) {
-  const files = ARGV.slice(ARGV.indexOf('--merge') + 1).filter((a) => !/^--/.test(a));
+  const files = ARGV.slice(ARGV.indexOf('--merge') + 1).filter((a, i, all) => !/^--/.test(a) && !/^--(write-costs|out)$/.test(all[i - 1] || ''));
   let parts;
   try { parts = files.map((f) => JSON.parse(fs.readFileSync(f, 'utf8'))); } catch (err) { console.error('smoke: a shard\'s results could not be read: ' + err.message); process.exit(1); }
   finalReport(mergeResults(parts));
 }
 
-// Seconds per unit on one unloaded run (2026-12-20, 12 cores, nothing else
-// running), so the shards come out even. A unit not listed counts 5 s.
-// Re-measure with --times when the cases change much.
-// Seconds each unit took on one full run at ada1b0e (2026-12-20, --times).
-// Only the split uses them: a unit not listed counts 1, and a wrong figure
-// makes the shards uneven, never wrong. Re-measure with --times when the
-// split goes lopsided.
-const UNIT_COST = {
-  "pos:no position set, ceiling 0": 468,
-  "pos:not started, ceiling 0": 431,
-  "case:pageSweep": 326,
-  "pos:not started": 324,
-  "pos:chapter 1 start, ceiling 0": 311,
-  "pos:no position set": 281,
-  "case:dataKindFixture": 258,
-  "pos:chapter 1 start, defaults": 212,
-  "pos:chapter 3 start, ceiling 0, no bookmark": 146,
-  "pos:chapter 4 start, ceiling 0": 78,
-  "case:everyDisputeReport": 57,
-  "pos:mid chapter 3, xbox": 54,
-  "pos:chapter 3 start, ceiling 1": 54,
-  "case:frontChoiceRule": 47,
-  "case:orderFixture": 22,
-  "case:relationFixture": 19,
-  "pos:chapter 5, ceiling 3, leads shown": 10,
-  "case:pageToolRules": 10,
-  "case:sourceTitles": 9,
-  "case:priceCellFixture": 8,
-  "case:heldSourceKeyFixture": 8,
-  "pos:finished": 7,
-  "case:expectAbsent": 5,
-  "case:searchHeldNameFixture": 5,
-  "case:interfaceRules": 4,
-  "case:frontTileCredits": 4,
-  "case:guardBoundsFixture": 3,
-};
+// The route-table units, in the order an unsharded run meets them: at each
+// position its setup ("pos:<position>"), then each route ("pos:<position>|<route>").
+function routeRuns(route) { return !(route.pattern === '/lab' && !VCA.ui); }
+function routeUnit(st, route) { return 'pos:' + st.name + '|' + route.pattern; }
+function positionUnits() {
+  const out = [];
+  STATES.forEach((st) => { out.push('pos:' + st.name); routes.filter(routeRuns).forEach((r) => out.push(routeUnit(st, r))); });
+  return out;
+}
 
 // Which shard runs a unit: the longest first, each to the shard with the
 // least so far (ties to the lower number). The same in every shard.
 let ASSIGN = null;
 function assignment() {
   if (ASSIGN) return ASSIGN;
-  const units = STATES.map((st) => 'pos:' + st.name).concat(caseList().map((n) => 'case:' + n));
+  const units = positionUnits().concat(caseList().map((n) => 'case:' + n));
   const cost = (u) => (UNIT_COST[u] !== undefined ? UNIT_COST[u] : 1);
   const order = units.slice().sort((a, b) => cost(b) - cost(a) || (a < b ? -1 : a > b ? 1 : 0));
   const load = new Array(RUN.shard.n).fill(0);
@@ -2465,8 +2456,11 @@ COUNTERS = () => {
 
 IMAGE_ALTS = imageAlts();
 for (const st of STATES) {
-  if (!unitSelected('pos:' + st.name)) continue;
-  segBegin('pos:' + st.name); SEG[SEG.length - 1].ran = true;
+  // A shard sets up every position it runs a unit of; the setup's own checks
+  // count only where the position's setup unit runs.
+  const head = unitSelected('pos:' + st.name);
+  if (!head && !routes.some((r) => routeRuns(r) && unitSelected(routeUnit(st, r)))) continue;
+  segBegin('pos:' + st.name); SEG[SEG.length - 1].ran = head;
   try { st.setup(); } catch (err) { fail('could not set up state "' + st.name + '": ' + err.message); continue; }
   const hunt = st.name !== 'finished' ? huntSetup(VCA) : null;
   const ahead = hunt ? aheadActions(VCA) : [];
@@ -2490,6 +2484,8 @@ for (const st of STATES) {
   const days = route0 => route0.pattern === '/' && VCA.views && VCA.views.frontPage ? frontDays() : [null];
   for (const route of routes) {
     if (route.pattern === '/lab' && !VCA.ui) continue;
+    if (!unitSelected(routeUnit(st, route))) continue;
+    segBegin(routeUnit(st, route)); SEG[SEG.length - 1].ran = true;
     for (const params of paramSets(route)) {
       for (const query of querySets(route)) for (const day of days(route)) {
         calls++;
@@ -2597,6 +2593,7 @@ pageTrailRules();
 connectedOrderRules();
 findReadsKindRules();
 longRunRules();
+sectionJumpRules();
 halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
@@ -3284,8 +3281,8 @@ function longRunRules() {
   // A note is printed as its card or, when it is argued over, as its dispute's card.
   const card = (n) => n.cls.indexOf(' ecard ') >= 0, isNote = (n) => n.tag === 'article' && (n.cls.indexOf(' claim ') >= 0 || n.cls.indexOf(' dispute ') >= 0), row = (n) => n.tag === 'tr';
   // The contract's numbers, each with the few a page prints rather than a control for them.
-  const ENTRIES = 60, ENTRY_NOTES = 24, SOURCE_NOTES = 20, TABLE = 30;
-  let lists = 0, listsCut = 0, entries = 0, entriesCut = 0, sources = 0, sourcesCut = 0, runs = 0, runsCut = 0, positions = 0;
+  const ENTRIES = 60, ENTRY_NOTES = 24, SOURCE_NOTES = 20, TABLE = 30, RELATED = 12;
+  let topics = 0, topicsCut = 0, related = 0, relatedCut = 0, lists = 0, listsCut = 0, entries = 0, entriesCut = 0, sources = 0, sourcesCut = 0, runs = 0, runsCut = 0, positions = 0;
   [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
     st.setup(); positions++;
     const where = 'long runs [' + st.name + ']: ';
@@ -3333,6 +3330,26 @@ function longRunRules() {
       if (whole.all === b.all && asks) fail(where + 'the run ' + r.key + ' prints every row and still asks for more');
       if (whole.all > b.all) runsCut++;
     });
+    // A subject's page: its notes, 20 and then more by the address.
+    store.domains().forEach((d) => {
+      const bare = html('/topic/:domain', { domain: d.code }), b = runOf(bare, isNote);
+      const whole = runOf(html('/topic/:domain', { domain: d.code }, { n: '100000' }), isNote);
+      const asks = /data-act="ref-more"[^>]*data-param="n"|data-param="n"[^>]*data-act="ref-more"/.test(bare);
+      topics++;
+      if (b.longest > ENTRY_NOTES) fail(where + 'the subject ' + d.code + ' prints ' + b.longest + ' notes in a row (L5: ' + ENTRY_NOTES + ')');
+      if (whole.all > b.all && !asks) fail(where + 'the subject ' + d.code + ' prints ' + b.all + ' of ' + whole.all + ' notes and has no control that asks for more');
+      if (whole.all === b.all && asks) fail(where + 'the subject ' + d.code + ' prints every note and still asks for more');
+      if (whole.all > b.all) topicsCut++;
+    });
+    // A note's own page: the notes it is related to, a group at a time.
+    store.claims().filter((c) => (c.related || []).length > RELATED).forEach((c) => {
+      const h = html('/c/:key', { key: c.key });
+      if (h.indexOf('class="claim-full') < 0) return;
+      const b = runOf(h, isNote), whole = (h.match(/<article class="(?:claim|dispute)[ "]/g) || []).length;
+      related++;
+      if (b.longest > RELATED) fail(where + 'the note ' + c.key + ' prints ' + b.longest + ' related notes in a row (L5: ' + RELATED + ')');
+      if (whole > b.all) relatedCut++;
+    });
     const index = runOf(html('/changes/:run?', {}, {}), row).longest;
     if (index > TABLE) fail(where + 'the Changes page prints a table of ' + index + ' rows (L5: ' + TABLE + ')');
   });
@@ -3340,9 +3357,113 @@ function longRunRules() {
   if (!entries || !entriesCut) fail('long runs: no entry page with more notes than it prints was read (' + entries + ' read)');
   if (!sourcesCut) fail('long runs: no source with more notes than a group prints was read (' + sources + ' read)');
   if (!runsCut) fail('long runs: no run with more changes than its table prints was read (' + runs + ' read)');
+  if (!topicsCut) fail('long runs: no subject with more notes than its page prints was read (' + topics + ' read)');
+  if (!relatedCut) fail('long runs: no note with more related notes than a group prints was read (' + related + ' read)');
   notes.push('long runs: ' + lists + ' list render(s), ' + listsCut + ' stopped at ' + ENTRIES + ' with a control for more; ' + entries + ' render(s) of entries with over ' + ENTRY_NOTES + ' notes, ' + entriesCut +
     ' with "Show all"; ' + sources + ' render(s) of sources behind over ' + SOURCE_NOTES + ' notes, ' + sourcesCut + ' cut with a control that shows more; ' + runs + ' render(s) of runs with over ' + TABLE +
-    ' changes, ' + runsCut + ' cut with "Show all"; at ' + positions + ' positions');
+    ' changes, ' + runsCut + ' cut with "Show all"; ' + related + ' render(s) of notes related to over ' + RELATED + ' others, ' + relatedCut + ' with the rest in a fold; ' + topics + ' render(s) of subjects, ' + topicsCut + ' cut with a control for more; at ' + positions + ' positions');
+}
+
+// Contract P3: a page of four or more sections gives a way to jump to each.
+// Every page off the entry pages (theirs is in "interface rules"), at three
+// positions: the "On this page" row has one button for each section heading of
+// the page, none of them inside a closed fold, and is not printed over fewer
+// than four, and each button reads as its heading does (the check the Before
+// pages' case made for its own pages, made here for all); a page with its own
+// way to jump is named here, and so is a page
+// that waits for one, and a waiting page that has gained it fails so the list
+// cannot go stale. Every control that jumps to a named element finds it.
+function sectionJumpRules() {
+  const R = (p) => routes.find((r) => r.pattern === p);
+  const html = (p, params, q) => { const o = R(p).handler(params || {}, q || {}); return String((o && o.html) || ''); };
+  const VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, source: 1, track: 1, wbr: 1 };
+  // Section headings of a page: all of them, and those a closed fold holds.
+  const heads = (h) => {
+    const stack = [{ tag: '#root', shut: false }]; let all = 0, shut = 0;
+    const re = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g; let m;
+    while ((m = re.exec(h))) {
+      const tag = m[2].toLowerCase();
+      if (m[1]) { for (let i = stack.length - 1; i > 0; i--) if (stack[i].tag === tag) { stack.length = i; break; } continue; }
+      const up = stack[stack.length - 1];
+      const node = { tag, shut: up.shut || (tag === 'details' && !/\sopen\b/.test(m[3])) };
+      if (tag === 'h2' && /\bclass="shead-title"/.test(m[3])) { all++; if (node.shut) shut++; }
+      if (!VOID[tag] && !/\/\s*$/.test(m[3])) stack.push(node);
+    }
+    return { all, open: all - shut, shut };
+  };
+  const plain = (x) => x.replace(/<[^>]+>/g, '').trim();
+  const headText = (h) => [...h.matchAll(/<h2 class="shead-title"[^>]*>([\s\S]*?)<\/h2>/g)].map((x) => plain(x[1].split('<span class="shead-count">')[0]));
+  const rowText = (h) => [...h.matchAll(/<button[^>]*data-act="ref-jump-n"[^>]*>([\s\S]*?)<\/button>/g)].map((x) => plain(x[1].split('<span class="jump-n">')[0]));
+  const count = (h, re) => (h.match(re) || []).length;
+  // Pages that jump their own way (a guide's contents, the problem groups, the letters).
+  const OWN = { '/stuck': 'stuck-jump', '/guides/:key?': 'know-jump', '/glossary': 'ref-jump' };
+  // Pages of four or more sections with no way to jump yet, and whose they are.
+  const WAITING = { '/': 'the front page' };
+  const story = store.entities('mission').filter((e) => typeof e.sub.storyOrder === 'number');
+  const pages = () => {
+    const out = [];
+    const add = (p, params, q) => out.push([p, params || {}, q || {}]);
+    ['/', '/today', '/me', '/stuck', '/catch-up', '/track', '/browse', '/patches', '/glossary'].forEach((p) => add(p));
+    // The shelves and the About pages are the ones their own front pages link.
+    const linked = (p, word) => { const seen = {}; (html(p).match(new RegExp('#/' + word + '/[a-z0-9-]+', 'g')) || []).forEach((a) => { seen[a.split('/')[2]] = 1; }); return Object.keys(seen); };
+    add('/pulse/:shelf?'); linked('/pulse/:shelf?', 'pulse').forEach((k) => add('/pulse/:shelf?', { shelf: k }));
+    add('/about/:page?'); linked('/about/:page?', 'about').forEach((k) => add('/about/:page?', { page: k }));
+    add('/guides/:key?'); store.guides().forEach((g) => add('/guides/:key?', { key: g.key }));
+    add('/disputes/:key?'); store.disputes().forEach((d) => add('/disputes/:key?', { key: d.key }));
+    add('/changes/:run?'); store.runs().slice(0, 40).forEach((r) => add('/changes/:run?', { run: r.key }));
+    add('/sources/:key?'); store.sources().filter((x, i) => i % 40 === 0).forEach((x) => add('/sources/:key?', { key: x.key }));
+    store.chapters().forEach((c) => add('/chapter/:n', { n: String(c.sub.number) }));
+    store.domains().forEach((d) => add('/topic/:domain', { domain: d.code }));
+    store.checklists().forEach((l) => add('/track/:list', { list: l.key }));
+    add('/before/:mission?'); story.forEach((e) => add('/before/:mission?', { mission: e.slug }));
+    store.claims().forEach((c) => add('/c/:key', { key: c.key }));
+    return out;
+  };
+  const seen = {}, rowOn = {}, waited = {}; let renders = 0, four = 0, rows = 0, targets = 0, positions = 0;
+  [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
+    st.setup(); positions++;
+    pages().forEach((pg) => {
+      const p = pg[0], at = 'section jumps [' + st.name + ']: ' + p + (Object.keys(pg[1]).length ? ' ' + JSON.stringify(pg[1]) : '');
+      let h;
+      try { h = html(p, pg[1], pg[2]); } catch (e) { fail(at + ' threw: ' + e.message); return; }
+      // An address this case made up that the site does not have is ground not read.
+      if (/<h1[^>]*>(?:No such [a-z]+|[A-Z][a-z]+ not found)</.test(h)) { fail(at + ' is not a page of the site: the case read nothing there'); return; }
+      renders++; seen[p] = (seen[p] || 0) + 1;
+      const hd = heads(h), buttons = count(h, /data-act="ref-jump-n"/g), navs = count(h, /<nav class="jump"/g);
+      if (navs > 1) fail(at + ' prints ' + navs + ' "On this page" rows');
+      if (navs) {
+        rows++; rowOn[p] = (rowOn[p] || 0) + 1;
+        if (hd.all < 4) fail(at + ' prints an "On this page" row over ' + hd.all + ' section(s) (P3: four or more)');
+        if (buttons !== hd.all) fail(at + ' has ' + hd.all + ' section headings and ' + buttons + ' button(s) in its "On this page" row');
+        if (hd.shut) fail(at + ' has an "On this page" button for a section a closed fold holds');
+        const ns = []; const re = /data-act="ref-jump-n" data-n="(\d+)"/g; let m; while ((m = re.exec(h))) ns.push(Number(m[1]));
+        if (ns.some((n, i) => n !== i)) fail(at + ' numbers its "On this page" buttons out of order');
+        const labels = rowText(h).join(' / '), names = headText(h).join(' / ');
+        if (labels !== names) fail(at + ' "On this page" reads ' + labels + ', the sections are ' + names);
+      }
+      if (hd.open >= 4) {
+        four++;
+        const own = OWN[p] && count(h, new RegExp('data-act="' + OWN[p] + '"', 'g'));
+        if (WAITING[p]) {
+          waited[p] = (waited[p] || 0) + 1;
+          if (navs) fail(at + ' is listed as waiting for a way to jump and has one: take it off the list');
+        } else if (!navs && !own) fail(at + ' has ' + hd.open + ' sections and no way to jump to them (P3)');
+      }
+      // A control that jumps to a named element: the element is on the page.
+      const re2 = /data-act="[a-z-]*jump[a-z-]*"[^>]*data-target="([^"]+)"|data-target="([^"]+)"[^>]*data-act="[a-z-]*jump[a-z-]*"/g; let t;
+      while ((t = re2.exec(h))) {
+        const id = t[1] || t[2]; targets++;
+        if (h.indexOf(' id="' + id + '"') < 0) fail(at + ' has a control that jumps to "' + id + '" and no element of that name');
+      }
+    });
+  });
+  ['/me', '/browse', '/patches', '/pulse/:shelf?', '/about/:page?', '/c/:key', '/before/:mission?'].forEach((p) => { if (!rowOn[p]) fail('section jumps: no render of ' + p + ' printed an "On this page" row, so the row was not read there'); });
+  Object.keys(WAITING).forEach((p) => { if (!waited[p]) fail('section jumps: ' + p + ' is listed as waiting and no render of it had four sections: take it off the list'); });
+  ['/guides/:key?', '/chapter/:n', '/topic/:domain', '/track/:list', '/disputes/:key?', '/before/:mission?'].forEach((p) => { if (!seen[p] || seen[p] < positions * 2) fail('section jumps: ' + (seen[p] || 0) + ' render(s) of ' + p + ' were read'); });
+  if (!targets) fail('section jumps: no control that jumps to a named element was read');
+  notes.push('section jumps: ' + renders + ' render(s) off the entry pages at ' + positions + ' positions, ' + four + ' with four or more sections; ' + rows +
+    ' print the "On this page" row, one button a section; ' + Object.keys(waited).map((p) => waited[p] + ' of ' + p).join(', ') + ' wait for a way to jump (' +
+    Object.keys(WAITING).map((p) => WAITING[p]).filter((x, i, a) => a.indexOf(x) === i).join('; ') + '); ' + targets + ' jump target(s) found on their pages');
 }
 
 function listViewRules() {
@@ -4577,6 +4698,51 @@ caseOf(function whatIsLeft() {
   notes.push('what is left: ' + first.join(', ') + ' | not counted: ' + (got2.join(', ') || 'none'));
 })();
 
+/* ---------- Setup counts its steps one way on every path (UX-066) ----------
+ * Each path through #/start, walked with the profile each screen is reached
+ * with (the answers set it as the acts do: "I am playing" sets nothing, a
+ * chapter sets the place): every step's kicker states the same total, the
+ * first says step 1, the last says the total, and a step never goes back
+ * or jumps by more than one. */
+caseOf(function setupStepCounter() {
+  const rStart = routes.find((r) => r.pattern === '/start');
+  if (!rStart) { fail('setup counter: /start route missing'); return; }
+  const U = () => profile.reset(), B = () => { profile.reset(); profile.placeAt({ stage: 'before' }); };
+  const F = () => { profile.reset(); profile.placeAt({ stage: 'finished' }); }, P = () => { profile.reset(); profile.placeAt({ chapter: 3 }); };
+  // [name, [[step, profile as the reader reaches it], ...]]
+  const PATHS = [
+    ['playing', [[1, U], [2, U], [3, P], [4, P], [5, P]]],
+    ['playing, chapter skipped', [[1, U], [2, U], [4, U], [5, U]]],
+    ['not started', [[1, U], [4, B], [5, B]]],
+    ['finished', [[1, U], [4, F], [5, F]]],
+    ['skipped at once', [[1, U], [4, U], [5, U]]],
+    ['run again while playing', [[1, P], [2, P], [3, P], [4, P], [5, P]]],
+    ['run again, not started', [[1, B], [4, B], [5, B]]],
+  ];
+  const totals = {}; let read = 0;
+  PATHS.forEach(([name, steps]) => {
+    const got = steps.map(([n, setup]) => {
+      setup();
+      const h = String((rStart.handler({}, { step: String(n) }) || {}).html || '');
+      const k = /step (\d+)(?: of (\d+))?/.exec((/<header class="phead">[\s\S]*?<p class="plate">([^<]*)<\/p>/.exec(h) || [])[1] || '');
+      read++;
+      if (!k) { fail('setup counter: step ' + n + ' on the ' + name + ' path prints no step number'); return null; }
+      return { n: +k[1], of: k[2] ? +k[2] : null, step: n };
+    }).filter(Boolean);
+    if (got.length !== steps.length) return;
+    got.forEach((g) => { if (g.of === null) fail('setup counter: step ' + g.step + ' on the ' + name + ' path says "step ' + g.n + '" with no total'); else totals[g.of] = (totals[g.of] || []).concat(name + ' ' + g.step); });
+    const line = got.map((g) => g.n + (g.of ? ' of ' + g.of : '')).join(', ');
+    if (got[0].n !== 1) fail('setup counter: the ' + name + ' path starts at step ' + got[0].n + ' (' + line + ')');
+    const last = got[got.length - 1];
+    if (last.of !== null && last.n !== last.of) fail('setup counter: the ' + name + ' path ends at step ' + last.n + ' of ' + last.of + ' (' + line + ')');
+    got.forEach((g, i) => { if (i && (g.n < got[i - 1].n || g.n > got[i - 1].n + 1)) fail('setup counter: the ' + name + ' path goes from step ' + got[i - 1].n + ' to ' + g.n + ' (' + line + ')'); });
+  });
+  profile.reset();
+  if (Object.keys(totals).length > 1) fail('setup counter: the steps state ' + Object.keys(totals).length + ' totals: ' + Object.keys(totals).map((t) => t + ' (' + totals[t].slice(0, 3).join('; ') + ')').join(', '));
+  if (!read) fail('setup counter: no setup step was read');
+  notes.push('setup counter: ' + PATHS.length + ' paths, ' + read + ' step(s) read, one total: ' + (Object.keys(totals)[0] || 'none'));
+})();
+
 /* ---------- The chapter pickers number every chapter (ruling, 20 Dec) ----------
  * Setup step 2 and the Position select on #/me: at every position each of
  * the five chapter choices has a distinct label that starts with its own
@@ -5135,9 +5301,9 @@ caseOf(function doFirstHere() {
   let disputesRead = 0, disputeLines = 0, stepsPassed = 0, huntedPages = 0, huntFails = 0, attrsRead = 0;
   // UX-059: a dispute stands on one closing page (its positions' earliest
   // closing mission) unless none of them links one; its card there is
-  // compact (no position's text). UX-060: a page of four or more sections
-  // has an "On this page" row, one button a section, in order.
-  let compactRead = 0, manyPlaced = 0, rowsRead = 0;
+  // compact (no position's text). (UX-060, the "On this page" row of a
+  // Before page, is read by "section jumps" with every other page's.)
+  let compactRead = 0, unlinkedRead = 0, manyPlaced = 0;
   const disputeAt = (k) => {
     const d = store.dispute(k); if (!d) return null;
     let best = null;
@@ -5179,21 +5345,16 @@ caseOf(function doFirstHere() {
       const html = String((rBefore.handler({ mission: m.slug }, {}) || {}).html || '');
       [...html.matchAll(/<article class="dispute[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].forEach((x) => {
         compactRead++;
-        if (/class="pos[ "]/.test(x[1]) || /class="dpos"/.test(x[1])) fail('do first: #/before/' + m.slug + ' prints a dispute card with its positions, not compact' + where);
+        // A compact card that links to its page holds no position; one that
+        // cannot link prints them (a compact card linking nowhere would hide them).
         const q = /<h3 class="dq">(?:<a href="#\/disputes\/([^"]+)">)?([^<]*)/.exec(x[1]);
+        const holds = /class="pos[ "]/.test(x[1]) || /class="dpos"/.test(x[1]);
+        if (q && q[1] && holds) fail('do first: #/before/' + m.slug + ' prints a dispute card that links to its page with its positions, not compact' + where);
+        if (q && !q[1] && !holds) fail('do first: #/before/' + m.slug + ' prints a dispute card that cannot link to its page without its positions' + where);
+        if (q && !q[1]) unlinkedRead++;
         const k = q && q[1] ? 'dispute.' + decodeURIComponent(q[1]) : (q ? q[2] : '?');
         (placedOn[k] = placedOn[k] || []).push(m.slug);
       });
-      const heads = [...html.matchAll(/<h2 class="shead-title"[^>]*>([\s\S]*?)<\/h2>/g)].map((x) => x[1].split('<span class="shead-count">')[0].replace(/<[^>]+>/g, '').trim());
-      const row = /<nav class="jump" aria-label="On this page">([\s\S]*?)<\/nav>/.exec(html);
-      if (heads.length >= 4 && !row) fail('do first: #/before/' + m.slug + ' has ' + heads.length + ' sections and no "On this page" row' + where);
-      if (row) {
-        rowsRead++;
-        const btns = [...row[1].matchAll(/<button[^>]*data-act="ref-jump-n" data-n="(\d+)"[^>]*>([\s\S]*?)<\/button>/g)];
-        const labels = btns.map((b) => b[2].split('<span class="jump-n">')[0].replace(/<[^>]+>/g, '').trim());
-        if (labels.join(' / ') !== heads.join(' / ')) fail('do first: #/before/' + m.slug + ' "On this page" reads ' + labels.join(' / ') + ', the sections are ' + heads.join(' / ') + where);
-        btns.forEach((b, i) => { if (+b[1] !== i) fail('do first: #/before/' + m.slug + ' "On this page" button ' + (i + 1) + ' is named by data-n="' + b[1] + '", not its place' + where); });
-      }
       if (hunt) {
         huntedPages++;
         huntPage(hunt, html, '', null, [m.slug]).forEach((f) => {
@@ -5277,7 +5438,6 @@ caseOf(function doFirstHere() {
   }
   if (!pagesRead) fail('do first: no Before page "Do first" section was read');
   if (!compactRead) fail('do first: no dispute card was read on a Before page');
-  if (!rowsRead) fail('do first: no "On this page" row was read on a Before page');
   if (!notesRead) fail('do first: no note under "Do first" was read');
   if (!linesRead) fail('do first: no "Also before" line was read');
   if (!behindRead) fail('do first: no page with its chapter\'s point of no return behind it was read');
@@ -5300,12 +5460,19 @@ caseOf(function doFirstHere() {
     const held = VCA.ui.disputeBlock(fx, {});
     if (held.indexOf(addr) >= 0) fail('do first: fixture: the card of ' + real.key + ' links ' + addr + ' for a reader from whom its key\'s name is held');
     if (!/<h3 class="dq">[^<]/.test(held)) fail('do first: fixture: the card of ' + real.key + ' does not print its question as plain text');
+    // Compact (summary on), as the Before pages print it: unlinked, so its positions stay.
+    const pos = '#/c/' + open.key;
+    const heldSum = VCA.ui.disputeBlock(fx, { summary: true });
+    if (heldSum.indexOf(addr) >= 0) fail('do first: fixture: the compact card of ' + real.key + ' links ' + addr + ' for a reader from whom its key\'s name is held');
+    if (!/class="dpos"/.test(heldSum) || heldSum.indexOf(pos) < 0) fail('do first: fixture: the compact card of ' + real.key + ' cannot link to its page and does not print its open position');
     profile.placeAt({ stage: 'finished' });
     if (VCA.ui.disputeBlock(fx, {}).indexOf(addr) < 0) fail('do first: fixture: the card of ' + real.key + ' does not link ' + addr + ' for a finished reader');
+    const openSum = VCA.ui.disputeBlock(fx, { summary: true });
+    if (openSum.indexOf(addr) < 0 || /class="dpos"/.test(openSum)) fail('do first: fixture: the compact card of ' + real.key + ' for a finished reader does not link ' + addr + ' with its positions left out');
     profile.reset();
-    notes.push('do first: fixture: a dispute whose key spells a held name, one position open: question unlinked; linked for a finished reader');
+    notes.push('do first: fixture: a dispute whose key spells a held name, one position open: question unlinked, compact card keeps its position; linked and compact for a finished reader');
   })();
-  notes.push('do first: ' + pagesRead + ' Before page(s), ' + notesRead + ' note(s) under "Do first" read against their links; ' + linesRead + ' "Also before" line(s); ' + behindRead + ' page(s) with the point of no return behind, no line; cards by window: Do first ' + placed['Do first'] + ', How to play it ' + placed['How to play it'] + ', Good to know ' + placed['Good to know'] + '; ' + disputesRead + ' dispute card(s), ' + disputeLines + ' dispute line(s), ' + stepsPassed + ' passed step(s) without a line; ' + huntedPages + ' page(s) hunted, ' + attrsRead + ' attribute(s) read; ' + compactRead + ' compact dispute card(s), ' + manyPlaced + ' on several pages (no closing link), ' + rowsRead + ' "On this page" row(s)');
+  notes.push('do first: ' + pagesRead + ' Before page(s), ' + notesRead + ' note(s) under "Do first" read against their links; ' + linesRead + ' "Also before" line(s); ' + behindRead + ' page(s) with the point of no return behind, no line; cards by window: Do first ' + placed['Do first'] + ', How to play it ' + placed['How to play it'] + ', Good to know ' + placed['Good to know'] + '; ' + disputesRead + ' dispute card(s), ' + disputeLines + ' dispute line(s), ' + stepsPassed + ' passed step(s) without a line; ' + huntedPages + ' page(s) hunted, ' + attrsRead + ' attribute(s) read; ' + compactRead + ' compact dispute card(s) (' + unlinkedRead + ' unlinked, positions printed), ' + manyPlaced + ' on several pages (no closing link)');
 })();
 
 /* ---------- Track's total counts a shared row once (round seven) ----------
@@ -5476,6 +5643,104 @@ caseOf(function weaponFiguresOnce() {
   notes.push('weapon figures: ' + pages + ' weapon page(s) at ' + STATES.length + ' position(s); ' + withFacts.length + ' weapon(s) with a declared Price or Magazine');
 })();
 
+// UX-067: a source's page is headed with its own title where the card
+// prints that title whole, and with the publisher where the card holds or
+// redacts it; the tab title is the same string. At every position: no
+// heading or tab title carries a title the card does not print whole, and
+// among sources whose title is open no two share a heading unless their
+// titles are the same. A run's heading carries its subjects.
+caseOf(function sourceHeadings() {
+  const R = (p) => routes.find((r) => r.pattern === p);
+  const SP = R('/sources/:key?'), RP = R('/changes/:run?');
+  if (!SP || !RP) { fail('source headings: no /sources or /changes route'); return; }
+  const unesc = (t) => t.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+  const h1 = (html) => { const m = /<h1 class="phead-title[^"]*">([\s\S]*?)<\/h1>/.exec(html); return m ? unesc(m[1]) : null; };
+  const cardTitle = (html) => { const m = /<h3 class="scard-title">([\s\S]*?)<\/h3>/.exec(html); return m ? unesc(m[1].replace(/<span class="sr-only">[\s\S]*?<\/span>/, '')) : null; };
+  const sources = store.sources();
+  let pages = 0, titled = 0, heldSeen = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const byHead = new Map();
+    for (const src of sources) {
+      let o;
+      try { o = SP.handler({ key: src.key }, {}); } catch (err) { fail('source headings: ' + src.key + ' failed to render [' + st.name + ']: ' + err.message); continue; }
+      pages++;
+      const html = String((o && o.html) || ''), head = h1(html), tab = String((o && o.title) || '');
+      const card = cardTitle(VCA.ui.sourceCard(src));
+      const whole = !!src.title && card === src.title.trim();
+      if (head === null) { fail('source headings: no heading on ' + src.key + ' [' + st.name + ']'); continue; }
+      if (head !== tab) fail('source headings: heading and tab title differ on ' + src.key + ' [' + st.name + ']');
+      if (src.title && !whole) {
+        heldSeen++;
+        const t = src.title.trim(), cut = t.slice(0, 30);
+        if (head.indexOf(cut) >= 0 || tab.indexOf(cut) >= 0) fail('source headings: ' + src.key + ' prints a title the card does not print whole [' + st.name + ']');
+      }
+      if (vis.redact(head) !== head) fail('source headings: the heading of ' + src.key + ' carries something the redactor holds [' + st.name + ']');
+      if (whole) {
+        titled++;
+        const k = head, t = src.title.trim();
+        if (!byHead.has(k)) byHead.set(k, new Set());
+        byHead.get(k).add(t);
+      }
+    }
+    byHead.forEach((ts, h) => { if (ts.size > 1) fail('source headings: ' + ts.size + ' different titles share the heading "' + h.slice(0, 60) + '" [' + st.name + ']'); });
+  }
+  if (!titled) fail('source headings: no source printed its title whole, so the case cannot bite');
+  // Runs: a run with subjects names at least the first of them after the date.
+  let runs = 0;
+  store.runs().forEach((run) => {
+    const ds = (run.domains || []).filter(Boolean);
+    if (!ds.length) return;
+    const o = RP.handler({ run: run.key }, {}), head = h1(String((o && o.html) || '')) || '';
+    runs++;
+    if (head.indexOf(store.label('domain', ds[0])) < 0) fail('source headings: run ' + run.key + ' is headed "' + head + '", without its subjects');
+  });
+  notes.push('source headings: ' + pages + ' source page(s) at ' + STATES.length + ' position(s); ' + titled + ' headed with an open title; ' + heldSeen + ' with a title held or redacted; ' + runs + ' run heading(s)');
+})();
+
+// UX-069: a subject page's entries buttons open the list of that kind on
+// that subject (the list shows as many as the button says, and its chips
+// say so), and on a subject page an argued question prints compact where
+// it links to its own page.
+caseOf(function subjectLists() {
+  const R = (p) => routes.find((r) => r.pattern === p);
+  const TP = R('/topic/:domain'), BP = R('/browse/:type');
+  if (!TP || !BP) { fail('subject lists: no /topic or /browse route'); return; }
+  const html = (r, params, q) => { const o = r.handler(params || {}, q || {}); return String((o && o.html) || ''); };
+  let buttons = 0, compact = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    for (const d of store.domains()) {
+      const page = html(TP, { domain: d.code }, { n: '100000' });
+      const nav = /<nav class="cluster" aria-label="Entries on this subject">([\s\S]*?)<\/nav>/.exec(page);
+      if (nav) {
+        const re = /href="#\/browse\/([a-z-]+)([^"]*)"[^>]*>(?:(?!<\/a>)[\s\S])*?· ([\d,]+)/g;
+        let m, any = false;
+        while ((m = re.exec(nav[1]))) {
+          any = true; buttons++;
+          const type = m[1], qs = m[2].replace(/&amp;/g, '&'), n = Number(m[3].replace(/,/g, ''));
+          if (qs.indexOf('subject=' + d.code) < 0) { fail('subject lists: the ' + type + ' button on ' + d.code + ' leads to the whole list [' + st.name + ']'); continue; }
+          const want = store.entities(type).filter((e) => !e.isStub && e.domain === d.code).length;
+          if (want !== n) fail('subject lists: the ' + type + ' button on ' + d.code + ' says ' + n + ', the subject has ' + want + ' [' + st.name + ']');
+          const list = html(BP, { type: type }, { subject: d.code, n: '100000' });
+          if (!/Clear filters/.test(list)) fail('subject lists: the ' + type + ' list on ' + d.code + ' offers no "Clear filters" [' + st.name + ']');
+          if (!/data-act="facet"[^>]*data-group="subject"|data-group="subject"[^>]*data-act="facet"/.test(list) && list.indexOf('>Subject<') < 0) fail('subject lists: the ' + type + ' list on ' + d.code + ' does not say it is filtered by subject [' + st.name + ']');
+        }
+        if (!any) fail('subject lists: could not read the entries buttons on ' + d.code);
+      }
+      const arts = page.match(/<article class="dispute[\s\S]*?<\/article>/g) || [];
+      arts.forEach((a) => {
+        if (a.indexOf('prov-ev') < 0) return;
+        compact++;
+        if (a.indexOf('class="dpos"') >= 0) fail('subject lists: an argued question on ' + d.code + ' prints its positions in full where it links to its page [' + st.name + ']');
+      });
+    }
+  }
+  if (!buttons) fail('subject lists: no entries button was read, so the case cannot bite');
+  if (!compact) fail('subject lists: no linked argued question on any subject page, so the compact line cannot bite');
+  notes.push('subject lists: ' + buttons + ' entries button(s) and ' + compact + ' linked question(s) read at ' + STATES.length + ' position(s)');
+})();
+
 // The tile credits under Browse (D-078, D-091): one credit per tile picture,
 // drawn from the same pictures; a held picture takes its credit with it,
 // with no gap and no count. Each face in turn is held by force and the page
@@ -5533,7 +5798,7 @@ expected.forEach((p) => {
 segBegin('end'); segClose();
 const RESULT = {
   shard: RUN.shard, only: RUN.only,
-  states: STATES.map((st) => st.name), cases: caseList(),
+  states: STATES.map((st) => st.name), plan: positionUnits(), cases: caseList(),
   maps: MAPS.map((m) => ({ name: m.name, cap: m.cap, dedup: m.dedup })),
   segments: SEG.filter((s) => s.label !== 'end').map((s) => ({ label: s.label, ran: s.ran, failures: s.failures, notes: s.notes, maps: s.maps, counters: s.counters, seconds: s.seconds })),
   meta: {
@@ -5548,7 +5813,7 @@ if (RUN.shard) {
   fs.writeFileSync(RUN.out, JSON.stringify(RESULT));
   const ran = RESULT.segments.filter((s) => s.ran && /^(pos|case):/.test(s.label));
   const renders = RESULT.segments.reduce((a, s) => a + (s.counters.calls || 0), 0);
-  console.log('smoke: shard ' + RUN.shard.i + '/' + RUN.shard.n + ': ' + ran.filter((s) => s.label.startsWith('pos:')).length + ' position(s), ' +
+  console.log('smoke: shard ' + RUN.shard.i + '/' + RUN.shard.n + ': ' + ran.filter((s) => s.label.startsWith('pos:')).length + ' route-table unit(s), ' +
     ran.filter((s) => s.label.startsWith('case:')).length + ' case(s), ' + renders + ' renders, ' + Math.round(RESULT.segments.reduce((a, s) => a + s.seconds, 0)) + ' s');
   process.exit(0);
 }
@@ -5565,7 +5830,7 @@ function mergeResults(parts) {
   const n = one.shard ? one.shard.n : 1;
   const seenShard = new Set();
   parts.forEach((p) => {
-    if (JSON.stringify(p.states) !== JSON.stringify(one.states) || JSON.stringify(p.cases) !== JSON.stringify(one.cases)) bad.push('shards disagree on the positions or the cases (were they run on the same files?)');
+    if (JSON.stringify(p.states) !== JSON.stringify(one.states) || JSON.stringify(p.plan) !== JSON.stringify(one.plan) || JSON.stringify(p.cases) !== JSON.stringify(one.cases)) bad.push('shards disagree on the positions or the cases (were they run on the same files?)');
     const i = p.shard ? p.shard.i : 1;
     if ((p.shard ? p.shard.n : 1) !== n) bad.push('shards of different splits: ' + (p.shard ? p.shard.n : 1) + ' and ' + n);
     if (seenShard.has(i)) bad.push('shard ' + i + '/' + n + ' given twice');
@@ -5574,7 +5839,7 @@ function mergeResults(parts) {
   for (let i = 1; i <= n; i++) if (!seenShard.has(i)) bad.push('shard ' + i + '/' + n + ' is missing');
   const first = parts.find((p) => !p.shard || p.shard.i === 1) || one;
   const segsOf = (p, label) => p.segments.filter((s) => s.label === label);
-  const order = ['load'].concat(one.states.map((s) => 'pos:' + s), ['tail:pages'], ...one.cases.map((c) => ['case:' + c, 'tail:' + c]));
+  const order = ['load'].concat(one.plan, ['tail:pages'], ...one.cases.map((c) => ['case:' + c, 'tail:' + c]));
   const segs = [];
   order.forEach((label) => {
     if (/^(pos|case):/.test(label)) {
@@ -5591,8 +5856,9 @@ function mergeResults(parts) {
     }
   });
   const R = { failures: [], notes: [], maps: {}, counters: {}, segments: segs, meta: first.meta, routes: first.meta.routes,
-    positions: one.states.length, allPositions: one.states.every((s) => segs.some((x) => x.label === 'pos:' + s)),
-    only: one.only, shards: parts.map((p) => ({ i: p.shard ? p.shard.i : 1, renders: p.segments.reduce((a, s) => a + ((s.ran || !/^(pos|case):/.test(s.label)) && (p === first || !/^(load|tail:|end)/.test(s.label)) ? (s.counters.calls || 0) : 0), 0) })) };
+    positions: one.states.length, allPositions: one.plan.every((u) => segs.some((x) => x.label === u)),
+    unmeasured: one.plan.concat(one.cases.map((c) => 'case:' + c)).filter((u) => UNIT_COST[u] === undefined).length,
+    only: one.only, shards: parts.map((p) => ({ i: p.shard ? p.shard.i : 1, seconds: p.segments.reduce((a, s) => a + s.seconds, 0), renders: p.segments.reduce((a, s) => a + ((s.ran || !/^(pos|case):/.test(s.label)) && (p === first || !/^(load|tail:|end)/.test(s.label)) ? (s.counters.calls || 0) : 0), 0) })) };
   one.maps.forEach((m) => { R.maps[m.name] = new Map(); });
   segs.forEach((s) => {
     s.failures.forEach((f) => R.failures.push(f));
@@ -5658,6 +5924,16 @@ function finalReport(R) {
   console.log('smoke: ' + M.routes + ' routes, ' + R.positions + ' reader positions, ' + (C.calls || 0) + ' renders');
   console.log('smoke: ' + otherSummary + '; not-this-person phrases: ' + (C.phrases || 0));
   if (R.shards.length > 1) console.log('smoke: ' + R.shards.length + ' shards: ' + R.shards.sort((a, b) => a.i - b.i).map((s) => s.renders).join(' + ') + ' = ' + R.shards.reduce((a, s) => a + s.renders, 0) + ' renders');
+  if (R.shards.length > 1) {
+    const t = R.shards.map((s) => Math.round(s.seconds));
+    console.log('smoke: shard times ' + Math.min(...t) + ' to ' + Math.max(...t) + ' s' + (R.unmeasured ? '; costs: ' + R.unmeasured + ' unit(s) not measured (python tools/check.py --quick --write-smoke-costs)' : ''));
+  }
+  const costsTo = argOf('--write-costs');
+  if (costsTo) {
+    const lines = R.segments.filter((s) => s.ran && /^(pos|case):/.test(s.label)).map((s) => '    ' + JSON.stringify(s.label) + ': ' + (Math.round(s.seconds * 10) / 10));
+    fs.writeFileSync(costsTo, '{\n  "about": "Seconds per smoke unit, written by tools/smoke.js --write-costs; tools/smoke.js splits its shards by them.",\n  "seconds": {\n' + lines.join(',\n') + '\n  }\n}\n');
+    console.log('smoke: costs written for ' + lines.length + ' unit(s)');
+  }
   if (R.only) console.log('smoke: only ' + R.only.join(', ') + ' (not the gate: the full run is)');
   if (RUN.times || ARGV.includes('--times')) R.segments.filter((s) => s.seconds >= 0.5).forEach((s) => console.log('  time: ' + s.seconds.toFixed(1) + ' s  ' + s.label));
   if (VERBOSE) notes.forEach((n) => console.log('  note: ' + n));

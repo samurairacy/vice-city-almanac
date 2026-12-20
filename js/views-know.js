@@ -60,8 +60,12 @@
     return Math.min(n, max);
   }
 
+  // Contract P3: a page of four or more sections gets the "On this page" row
+  // under its head, unless the page brings its own way to jump (a guide's
+  // contents, a row placed under the page's tabs).
   function wrap(head, body) {
-    return '<div class="page">' + head + '<div class="stack">' + body + '</div></div>';
+    var row = /data-act="[a-z-]*jump[a-z-]*"/.test(body) ? '' : ui().jumpRow(body);
+    return '<div class="page">' + head + row + '<div class="stack">' + body + '</div></div>';
   }
 
   function section(inner) { return '<section class="stack">' + inner + '</section>'; }
@@ -312,13 +316,14 @@
     var body = '';
     if (g.sections.length > 3) {
       body += '<nav aria-label="Contents" class="stack">' + u.sectionHead('Contents', { level: 2 }) + '<ol>' +
-        g.sections.map(function (s) {
-          return '<li><a href="' + esc(href('guide', g.key)) + '" data-act="know-jump" data-target="' + esc('g-' + s.key) + '">' + esc(s.heading || s.key) + '</a></li>';
+        // A section's id is its place in the guide, not its key (contract P10).
+        g.sections.map(function (s, i) {
+          return '<li><a href="' + esc(href('guide', g.key)) + '" data-act="know-jump" data-target="' + esc('g-' + (i + 1)) + '">' + esc(s.heading || s.key) + '</a></li>';
         }).join('') + '</ol></nav>';
     }
     var seenDisputes = {};
-    g.sections.forEach(function (s) {
-      body += section(u.sectionHead(s.heading || '', { id: 'g-' + s.key }) + s.blocks.map(function (b) { return guideBlock(b, seenDisputes); }).join(''));
+    g.sections.forEach(function (s, i) {
+      body += section(u.sectionHead(s.heading || '', { id: 'g-' + (i + 1) }) + s.blocks.map(function (b) { return guideBlock(b, seenDisputes); }).join(''));
     });
     if (!g.sections.length) body += u.empty('gap', 'This guide has no sections yet.');
     return { title: g.title, html: wrap(head, body) };
@@ -719,8 +724,17 @@
      Changes: what each research run did
      ================================================================ */
 
+  // A run's heading: its date, then what it looked at (its own domains, by
+  // their labels), so the runs of one busy day do not all read alike. Past
+  // three subjects the rest are counted.
+  var RUN_SUBJECTS = 3;
   function runTitle(run) {
-    return 'Research run of ' + ui().date(run.endedOn || run.startedOn, 'long');
+    var t = 'Research run of ' + ui().date(run.endedOn || run.startedOn, 'long');
+    var ds = (run.domains || []).filter(function (d, i, a) { return d && a.indexOf(d) === i; }).map(function (d) { return label('domain', d); });
+    if (!ds.length) return t;
+    var shown = ds.slice(0, RUN_SUBJECTS), rest = ds.length - shown.length;
+    var list = rest ? shown.join(', ') + ' and ' + plural(rest, 'more subject') : shown.length > 1 ? shown.slice(0, -1).join(', ') + ' and ' + shown[shown.length - 1] : shown[0];
+    return t + ': ' + list;
   }
 
   function initialChecks(run) {
@@ -1172,8 +1186,13 @@
     // note's are. A name the redactor would change stands in as publisher and
     // kind (as a held title does on the card), not as a half-redacted string,
     // and stays so after a peek: the peeked card below shows the full title.
-    var name = sourceName(src);
-    if (vis().redact(name) !== name || vis().source(src).redacted) {
+    // The source's own title is the heading where the card prints it whole
+    // (open, and not redacted by the rule); otherwise the publisher, as
+    // before. The tab title is the same string, so a held title never
+    // reaches it. A peek does not change the heading.
+    var vs = vis().source(src);
+    var name = vs.open && !vs.redacted && src.title && vis().redact(src.title) === src.title ? src.title : sourceName(src);
+    if (name !== src.title && (vis().redact(name) !== name || vs.redacted)) {
       var kind = label('source_kind', src.kind), pub = src.publisher || '';
       name = pub && kind ? pub + ' · ' + kind : (pub || kind || 'Source');
     }
@@ -1573,6 +1592,6 @@
       case 'colophon': body = colophonPage(); break;
       default: body = aboutPage();
     }
-    return { title: p.title, html: wrap(u.pageHead(p.title, { kicker: 'About', crumbs: crumbs.length ? crumbs : undefined }), aboutTabs(key) + body) };
+    return { title: p.title, html: wrap(u.pageHead(p.title, { kicker: 'About', crumbs: crumbs.length ? crumbs : undefined }), aboutTabs(key) + u.jumpRow(body) + body) };
   });
 })();

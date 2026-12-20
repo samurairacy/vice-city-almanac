@@ -469,7 +469,7 @@
     var all = store().entities(type);
     var docs = all.filter(function (e) { return !e.isStub; });
     var stubs = all.filter(function (e) { return e.isStub; });
-    var defs = FACETS[type] || [];
+    var defs = (FACETS[type] || []).concat([SUBJECT_FACET]);
     var region = query.region ? ent(query.region) : null;
     if (region && region.type !== 'region') region = null;
     var q = Object.assign({}, query, { region: region ? region.key : null });
@@ -627,6 +627,7 @@
 
     var html = u.pageHead('Browse', { kicker: 'The index', lede: 'Every kind of entry and every subject the Almanac covers.' }) +
       '<nav class="cluster" aria-label="Destinations">' + dests.join('') + '</nav>' +
+      jumpRow(typeHtml + domainHtml) +
       (typeHtml || u.empty('gap', 'No entries documented yet.')) + domainHtml +
       '<p class="muted">Looked for something and it is not here? ' + missingLink('', 'Tell us what is missing') + '.</p>';
     return { title: 'Browse', html: page(html) };
@@ -670,6 +671,12 @@
   function settingSection(e) {
     return settingPath(e).split(' › ')[0];
   }
+
+  // UX-069: a subject page's "Activities · 12" opens the list with
+  // ?subject=, so it shows the twelve. The row is a chip row of its own,
+  // shown only while it is on (every list would otherwise grow a row of
+  // subjects), and "Clear filters" clears it with the rest.
+  var SUBJECT_FACET = { group: 'subject', label: 'Subject', get: function (e) { return e.domain; }, table: 'domain', onlyActive: true };
 
   var FACETS = {
     mission: [
@@ -724,8 +731,8 @@
           return lc(q[d.group]) === lc(o.value) || docs.some(function (e) { return String(d.get(e)) === String(o.value) && vis().entity(e).open; });
         });
       }
-      return { group: d.group, label: d.fact ? factLabel(d.fact) : d.label, options: options };
-    }).filter(function (g) { return g.options.length > 1 || q[g.group]; });
+      return { group: d.group, label: d.fact ? factLabel(d.fact) : d.label, options: options, onlyActive: !!d.onlyActive };
+    }).filter(function (g) { return q[g.group] || (g.options.length > 1 && !g.onlyActive); });
   }
 
   // Group entities into ordered sections: [{key, label, items}].
@@ -999,6 +1006,7 @@
     var q = set.query, bits = [];
     if (q.kind) bits.push(kindLabel(set.type, q.kind));
     if (set.region) bits.push('in ' + vis().name(set.region));
+    if (q.subject) bits.push('on ' + label('domain', q.subject));
     return bits.join(' ');
   }
 
@@ -1106,8 +1114,6 @@
     return (standings.map[e.key] = { billed: typeof billed === 'number' ? billed : 0, score: score, open: open, newest: newest, fresh: fresh, since: since });
   }
   VCA.views.standing = standing;
-  // The Before pages use the same row (UX-060): defined below, hoisted.
-  VCA.views.jumpRow = jumpRow;
   VCA.views.standingReset = function () { standings.sig = null; standings.givers = null; };
 
   function byName(a, b) { return cmp(lc(a.name), lc(b.name)); }
@@ -1648,15 +1654,8 @@
   // what the page holds before scrolling it. Read from the sections' own
   // headings (already escaped by ui.sectionHead), so the row can name
   // nothing the page does not print. Shown from four sections up.
-  function jumpRow(body) {
-    var re = /<h2 class="shead-title"[^>]*>([\s\S]*?)<\/h2>/g, m, items = [];
-    while ((m = re.exec(body))) {
-      var parts = m[1].split('<span class="shead-count">');
-      items.push('<button type="button" class="jump-b" data-act="ref-jump-n" data-n="' + items.length + '">' + parts[0] +
-        (parts[1] ? ' <span class="jump-n">' + parts[1].replace('</span>', '') + '</span>' : '') + '</button>');
-    }
-    return items.length >= 4 ? '<nav class="jump" aria-label="On this page"><span class="plate">On this page</span><div class="jump-row">' + items.join('') + '</div></nav>' : '';
-  }
+  // The row is ui.jumpRow: every page of four or more sections uses the one.
+  function jumpRow(body) { return ui().jumpRow(body); }
 
   var NOTE_GROUPS = [['act', 'Where, how and what to do'], ['context', 'Background'], ['trouble', 'Bugs and disputes']];
   // The groups in print order for one entry: groups whose first note is
@@ -3192,8 +3191,11 @@
       if (d) extra += section(u.sectionHead('The open question', { kicker: 'Dispute' }) + u.disputeBlock(d, { highlight: c.key }));
     }
     var report = '<p class="muted">' + link(href('page', 'about/corrections', { c: c.key }), 'Something wrong? Report this note') + '</p>';
-    var full = v.peeked && vis().reveal ? vis().reveal(function () { return u.claimFull(c); }) : u.claimFull(c);
-    return { title: VCA.vis.title(c.text, 70), html: page(head + full + inContext(c, scope) + claimAbout(c, scope) + extra + report) };
+    // What follows the note on its page: its sections go in the note's
+    // "On this page" row with the note's own (contract P3).
+    var after = inContext(c, scope) + claimAbout(c, scope) + extra;
+    var full = v.peeked && vis().reveal ? vis().reveal(function () { return u.claimFull(c, { jump: after || true }); }) : u.claimFull(c, { jump: after || true });
+    return { title: VCA.vis.title(c.text, 70), html: page(head + full + after + report) };
   }
 
   // The note among the others on the entry it is about (its first entry):
@@ -3210,6 +3212,7 @@
      #/topic/:domain — one research domain
      ================================================================ */
 
+  var TOPIC_NOTES = 20;
   function topicPage(params, query) {
     var u = ui(), s = store();
     query = query || {};
@@ -3259,26 +3262,28 @@
     var line = (isFiltered ? (filtered.length ? plural(filtered.length, 'note') : 'None') + ' match, of ' + fmt(all.length) : plural(all.length, 'note')) +
       (held.total ? ' · ' + heldPhrase(held) : '');
 
-    var list = claimsPaged(filtered, 'topic:' + d.code, int(query.n, 40), 40, {
-      empty: isFiltered ? 'No notes match these filters.' : 'No notes documented yet.', card: { showEntities: true }
+    // Contract L5: the first 20 notes, then 40 more a press (?n=). Forty full
+    // cards were 30 to 57 screens on a phone before the control for more.
+    var list = claimsPaged(filtered, 'topic:' + d.code, int(query.n, TOPIC_NOTES), 40, {
+      empty: isFiltered ? 'No notes match these filters.' : 'No notes documented yet.', card: { showEntities: true, disputeSummary: true }
     });
 
-    // Entries filed under this subject, as counts by type.
+    // Entries filed under this subject, as counts by type: a fold above the
+    // notes, beside their filters, so it is not under the whole list of them.
     var ents = s.entities().filter(function (e) { return e.domain === d.code && !e.isStub; });
     var entCounts = countBy(ents, function (e) { return e.type; });
     var entTypes = byLookup('entity_type', Object.keys(entCounts));
     var entHtml = entTypes.length
-      ? section(u.sectionHead('Entries on this subject', { count: ents.length }) +
-          '<nav class="cluster" aria-label="Entries on this subject">' + entTypes.map(function (t) {
-            return u.btn(typeInfo(t).title + ' · ' + fmt(entCounts[t]), { href: href('type', t), kind: 'ghost' });
-          }).join('') + '</nav>')
+      ? u.fold('Entries on this subject', '<nav class="cluster" aria-label="Entries on this subject">' + entTypes.map(function (t) {
+          return u.btn(typeInfo(t).title + ' · ' + fmt(entCounts[t]), { href: listHref(t, { subject: d.code }), kind: 'ghost' });
+        }).join('') + '</nav>', { count: ents.length })
       : '';
 
     var html = u.pageHead(d.label, { kicker: 'Subject', lede: d.about, crumbs: [browseCrumb()] }) +
       muted(line) + (groups.length ? u.fold('Filter these notes', u.facets(groups, active), {
         open: !!(query.status || query.kind || query.chapter || query.audience)
-      }) : '') + sortTabs +
-      section(list) + entHtml;
+      }) : '') + entHtml + sortTabs +
+      section(list);
     return { title: d.label, html: page(html) };
   }
 
@@ -3474,8 +3479,9 @@
 
   // "On this page": scroll to the nth section heading of the page.
   act('ref-jump-n', function (el, ev, d) {
-    var root = el.closest('.jump');
-    var heads = root && root.parentNode ? root.parentNode.querySelectorAll('h2.shead-title') : [];
+    // The page's headings, in print order: the row may sit inside a part of it.
+    var root = el.closest('.page') || (el.closest('.jump') || el).parentNode;
+    var heads = root ? root.querySelectorAll('h2.shead-title') : [];
     var t = heads[Number(d.n)];
     if (!t) return;
     var to = t.closest('.shead') || t;

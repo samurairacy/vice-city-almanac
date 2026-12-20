@@ -26,11 +26,15 @@
   // VCA.route and VCA.act are defined in store.js, the first script to load.
   var route = VCA.route, act = VCA.act;
 
-  // UX-060: a closing page gets the entry pages' "On this page" row, built
-  // from the sections it prints (their own headings), before the first one.
+  // The "On this page" row (ui.jumpRow) on a play page of four or more
+  // sections (UX-060, UX-068), built from the sections it prints, placed
+  // before the section that holds the first section heading.
   function withJump(html) {
-    var i = html.indexOf('<section class="stack"');
-    var row = i >= 0 && views().jumpRow ? views().jumpRow(html.slice(i)) : '';
+    var h = html.indexOf('<h2 class="shead-title"');
+    if (h < 0) return html;
+    var i = html.lastIndexOf('<section', h);
+    if (i < 0) i = h;
+    var row = ui().jumpRow(html.slice(i));
     return row ? html.slice(0, i) + row + html.slice(i) : html;
   }
   function page(html) { return '<div class="page stack">' + html + '</div>'; }
@@ -703,7 +707,7 @@
           { scope: 'catchup-notes', sort: 'none', limit: 6, compact: true, moreHref: href('tag', 'missables') })), 'Notes on missables');
     }
     if (nc) out += '<div class="cluster">' + u.btn('Before the next place things close', { href: href('before'), kind: 'you', icon: 'chev' }) + '</div>';
-    return { title: 'Catch up', html: page(out) };
+    return { title: 'Catch up', html: page(withJump(out)) };
   }
 
   /* ================================================================
@@ -813,7 +817,7 @@
         (eSplit.shown.length > shown.length ? '<p class="muted">' + esc(plural(eSplit.shown.length - shown.length, 'more entry', 'more entries') + ' in Browse.') + '</p>' : '') +
         u.veil(eSplit.held, eScope), 'First met in this chapter');
     }
-    return { title: vis().title(title), html: page(out) };
+    return { title: vis().title(title), html: page(withJump(out)) };
   }
 
   /* ================================================================
@@ -932,7 +936,7 @@
     if (loose.length) out += section(u.sectionHead('Missables not yet in a checklist', { count: loose.length }) +
       '<p class="muted">' + esc('Documented as missable, but not yet on any list above. They can be ticked here.') + '</p>' +
       u.fold('Show all ' + loose.length, documentedMissables('track-missables')), 'Other missables');
-    return { title: 'Track', html: page(out) };
+    return { title: 'Track', html: page(withJump(out)) };
   }
 
   // UX-017 / UX-042: a find box on a checklist over FIND_AT rows. The words

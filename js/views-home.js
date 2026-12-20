@@ -29,6 +29,16 @@
     return '<section class="stack"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>' + html + '</section>';
   }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+  // The "On this page" row (ui.jumpRow) on Today (UX-068), built from the
+  // sections it prints, before the section that holds the first heading.
+  function withJump(html) {
+    var h = html.indexOf('<h2 class="shead-title"');
+    if (h < 0) return html;
+    var i = html.lastIndexOf('<section', h);
+    if (i < 0) i = h;
+    var row = ui().jumpRow(html.slice(i));
+    return row ? html.slice(0, i) + row + html.slice(i) : html;
+  }
 
   /* ================================================================
      Shared position helpers (also used by views-play.js via VCA.views)
@@ -411,7 +421,7 @@
     out += '<div class="cluster">' + u.btn('Set your place', { href: href('page', 'start'), kind: 'primary', icon: 'chev' }) + '</div>';
     out += firstRow();
     out += beforeYouStart('today-essentials');
-    return { title: 'Today', html: page(out) };
+    return { title: 'Today', html: page(withJump(out)) };
   }
 
   // The You section's two pages (D-091): links, not script tabs.
@@ -719,7 +729,7 @@
       var ch = pr.chapterNow();
       out += todayPlaying(p, ch >= 1 && ch <= 5 ? ch : 1);
     }
-    return { title: 'Today', html: page(out) };
+    return { title: 'Today', html: page(withJump(out)) };
   }
 
   /* ================================================================
@@ -728,18 +738,13 @@
 
   // Two paths: playing (where, chapter, last mission, spoilers, console) and
   // the short one for not started, finished or skipped (where, spoilers,
-  // console). Step numbers follow the path the reader is on (P1.2).
-  var SHORT = { 1: 1, 4: 2, 5: 3 };
-
-  function onLongPath() {
-    var pr = profile();
-    return pr.isSet() && pr.get().stage === 'playing';
-  }
+  // console). The counter counts the three steps every path has (UX-066):
+  // the chapter and the last mission are part of the first, "where", so the
+  // total is the same on every screen whatever the reader answers or skips.
+  var COUNTED = { 1: 1, 2: 1, 3: 1, 4: 2, 5: 3 };
 
   function stepKicker(step) {
-    if (step === 1 && !profile().isSet()) return 'Set your place · step 1';
-    if (onLongPath()) return 'Set your place · step ' + step + ' of 5';
-    return 'Set your place · step ' + (SHORT[step] || step) + ' of 3';
+    return 'Set your place · step ' + (COUNTED[step] || 1) + ' of 3';
   }
 
   function stepHref(n, extra) { return href('page', 'start', Object.assign({ step: n }, extra || {})); }
@@ -912,6 +917,8 @@
       out += u.note('warn', esc('This browser is not saving your progress (private browsing, or storage is full or blocked). It will be gone when you close the tab. Use “Back up” below to keep a copy.'));
     }
     out += undoControl();
+    // Contract P3: eight settings, each one press away.
+    var jumpAt = out.length;
 
     // Position.
     var where = !pr.isSet() ? 'Not set yet.' : p.stage === 'before' ? 'Not started.' : p.stage === 'finished' ? 'Story finished.' : null;
@@ -995,7 +1002,7 @@
       '<p>' + esc('Forget your place, ticks, saved notes and settings in this browser.') + '</p>' +
       '<div class="cluster">' + u.btn('Reset everything', { act: 'me-reset', kind: 'ghost' }) + '</div>', 'Start over');
 
-    return { title: 'You', html: page(out) };
+    return { title: 'You', html: page(out.slice(0, jumpAt) + u.jumpRow(out.slice(jumpAt)) + out.slice(jumpAt)) };
   }
 
   /* ================================================================

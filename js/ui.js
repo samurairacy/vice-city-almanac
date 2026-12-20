@@ -619,6 +619,22 @@
   }
 
   // sectionHead(title, {kicker, href, linkLabel, count, id, level})
+  var RELATED_NOTES = 8, RELATED_SLACK = 4;
+
+  // "On this page" (contract P3): one button for each section of a page of
+  // four or more, with its count. Read from the sections' own headings
+  // (already escaped by sectionHead), so the row names nothing the page does
+  // not print. The buttons' act ('ref-jump-n') scrolls to the nth heading.
+  function jumpRow(body) {
+    var re = /<h2 class="shead-title"[^>]*>([\s\S]*?)<\/h2>/g, m, items = [];
+    while ((m = re.exec(String(body || '')))) {
+      var parts = m[1].split('<span class="shead-count">');
+      items.push('<button type="button" class="jump-b" data-act="ref-jump-n" data-n="' + items.length + '">' + parts[0] +
+        (parts[1] ? ' <span class="jump-n">' + parts[1].replace('</span>', '') + '</span>' : '') + '</button>');
+    }
+    return items.length >= 4 ? '<nav class="jump" aria-label="On this page"><span class="plate">On this page</span><div class="jump-row">' + items.join('') + '</div></nav>' : '';
+  }
+
   function sectionHead(title, opts) {
     opts = opts || {};
     var lvl = opts.level === 3 ? 'h3' : 'h2';
@@ -952,7 +968,7 @@
     var s = normStatus(c.status);
     if (s === 'disputed' && c.dispute && !opts.noDispute) {
       var d = call(S(), 'dispute', c.dispute);
-      if (d) return disputeBlock(d, { highlight: c.key, compact: opts.compact, brief: opts.brief });
+      if (d) return disputeBlock(d, { highlight: c.key, compact: opts.compact, brief: opts.brief, summary: opts.disputeSummary });
     }
     var compact = !!opts.compact;
     // Open only because the reader peeked: say so, so it is not mistaken for
@@ -1017,7 +1033,7 @@
     });
     var limit = opts.limit > 0 ? opts.limit : Infinity;
     var cut = main.length > limit ? main.length - limit : 0;
-    var cardOpts = { compact: opts.compact, showEntities: opts.showEntities, context: opts.context, scope: scope, dismissable: opts.dismissable, after: opts.after };
+    var cardOpts = { compact: opts.compact, showEntities: opts.showEntities, context: opts.context, scope: scope, dismissable: opts.dismissable, after: opts.after, disputeSummary: opts.disputeSummary };
     var html = main.slice(0, limit).map(function (c) {
       var v = visClaim(c, { scope: scope });
       return v.open ? claimCard(c, Object.assign({ _open: true }, cardOpts)) : (c.action ? actionCard(c, scope, cardOpts) : '');
@@ -1107,6 +1123,10 @@
     var refusedN = (c.sources || []).filter(function (l) { return l.access === 'refused'; }).length;
     if (refusedN) out += note('info', esc(refusedN === 1 ? 'One source below is' : refusedN + ' sources below are') + ' marked <b>not read</b>: the site refuses automated readers, so the Almanac has not read the page. ' + (refusedN === 1 ? 'It is listed for the record and does not count' : 'They are listed for the record and do not count') + ' toward the status.');
 
+    // opts.jump (contract P3): the note's own page gets the "On this page"
+    // row here, under the sentence and above the first section. A string is
+    // what the page prints after the note, so its sections are in the row too.
+    var jumpAt = out.length;
     out += '<section class="ev">' + sectionHead('Evidence', { kicker: 'Sources', count: (c.sources || []).length, level: 2 }) +
       '<div class="cluster ev-meta">' +
       (c.firstSeen ? '<span><span class="prov-l">First seen</span> ' + timeTag(c.firstSeen, 'long') + '</span>' : '') +
@@ -1155,7 +1175,11 @@
       out += '<section>' + sectionHead('Related notes', { kicker: 'Connections' }) + order.map(function (g) {
         var inward = g.slice(-3) === ':in', t = inward ? g.slice(0, -3) : g;
         return '<h3 class="ev-h">' + esc(inward ? (REL_INVERSE[t] || label('claim_relation_type', t)) : label('claim_relation_type', t)) + '</h3>' +
-          claimList(byType[g], { scope: sid('rel', c.key + ':' + g), compact: true, sort: 'none' });
+          // Contract L5: a note can stand in a relation with sixty others. A group
+          // prints its first RELATED_NOTES; the rest wait in a fold on the page
+          // (a group only a few over prints whole: a fold of two is no help).
+          claimList(byType[g], { scope: sid('rel', c.key + ':' + g), compact: true, sort: 'none',
+            limit: byType[g].length > RELATED_NOTES + RELATED_SLACK ? RELATED_NOTES : 0, foldRest: true });
       }).join('') + '</section>';
     }
 
@@ -1165,6 +1189,8 @@
         return '<a class="tag" href="' + esc(href('tag', t)) + '">#' + esc(tag ? tag.label : t) + '</a>';
       }).join('') + '</p>';
     }
+    // The row counts every heading of the page, so the nth button is the nth.
+    if (opts.jump) out = out.slice(0, jumpAt) + jumpRow(out + (typeof opts.jump === 'string' ? opts.jump : '')) + out.slice(jumpAt);
     return out + '</div>';
   }
 
@@ -1229,7 +1255,9 @@
     var brief = !!opts.brief && !opts.full;
     // summary (UX-059): the question, the count, what would settle it and the
     // way to its page, no position's text.
-    var body = brief || (opts.summary && !opts.full) ? '' : '<div class="dpos" data-n="' + groups.length + '">' + positions.join('') + '</div>';
+    // Only where the question links to its page (the key guard below): with
+    // no way to the positions, they print here as before.
+    var body = brief || (opts.summary && !opts.full && linked) ? '' : '<div class="dpos" data-n="' + groups.length + '">' + positions.join('') + '</div>';
     var settle = d.settleBy && !resolved && !allHeld && !brief ? '<div class="settle"><p class="plate">What would settle it</p><p>' + esc(d.settleBy) + '</p></div>' : '';
     var res = resolved && d.resolution && !allHeld && !brief ?'<div class="settle settle--done"><p class="plate">How it was settled</p><p>' + esc(d.resolution) + '</p></div>' : '';
     var foot = opts.full && !d.openedOn ? '' : '<div class="prov">' + (d.openedOn && !opts.full ? '<span><span class="prov-l">Open since</span> ' + timeTag(d.openedOn) + '</span>' : '') +
@@ -2306,7 +2334,7 @@
     itemToken: itemToken, itemFromToken: itemFromToken, unlikelyMissable: unlikelyMissable, gradedGuide: gradedGuide, visGuide: visGuide, splitGuides: splitGuides,
     ponrPanel: ponrPanel, figure: figure, figures: figures,
     sectionHead: sectionHead, pageHead: pageHead,
-    facets: facets, filterChips: filterChips, tabs: tabs, table: table,
+    facets: facets, filterChips: filterChips, tabs: tabs, table: table, jumpRow: jumpRow,
     empty: empty, note: note, btn: btn, prose: prose,
     choice: choice, field: field, fold: fold, guideRow: guideRow, checklistRow: checklistRow,
     label: label, sid: sid

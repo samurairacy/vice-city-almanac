@@ -967,7 +967,10 @@ a.ecard:hover .ecard-name { text-decoration: underline; }
 .fact dt { font-family: var(--font-sign); font-stretch: 85%; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; font-weight: 700; color: var(--ink-3); }
 .fact dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); min-width: 0; font-variant-numeric: tabular-nums; }
 @media (min-width: 32.5em) {
-  .fact { grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: var(--s-4); align-items: baseline; }
+  /* The label takes 11rem where there is room and no more than 38% of a narrow
+     card: two source cards side by side once left a value 52px, and every
+     word in it broke (contract P6). */
+  .fact { grid-template-columns: minmax(0, min(11rem, 38%)) minmax(0, 1fr); gap: var(--s-4); align-items: baseline; }
 }
 .facts--tight .fact { padding: var(--s-1) 0; }
 .fact-claim { display: inline-flex; align-items: center; min-width: 1.75rem; min-height: 1.75rem; justify-content: center; border-radius: 50%; }
@@ -1208,6 +1211,10 @@ a.ecard:hover .ecard-name { text-decoration: underline; }
   .tbl tbody { display: table-row-group; }
   .tbl tr { display: table-row; padding: 0; }
   .tbl th, .tbl td { display: table-cell; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  /* Contract P6: the page breaks anywhere, which lets a column of a real table
+     shrink to one letter ("Revis" over "ed"). A cell breaks a word only when
+     the word alone is wider than the cell. */
+  .tbl th, .tbl td { overflow-wrap: break-word; }
   .tbl thead th { font-size: var(--t-sm); color: var(--ink-3); font-weight: 700; border-bottom: 2px solid var(--ink); }
   .tbl td::before { content: none; }
   .tbl .num { text-align: right; }

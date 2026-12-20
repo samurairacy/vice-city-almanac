@@ -259,7 +259,9 @@ ui.binding(controlEntity)         → glyphs for the reader's platform
 ui.claimCard(claim, {compact, showEntities, context})   one claim, in the treatment its status calls for
 ui.claimList(claims, {scope, sort, limit, empty, compact, more})   applies vis.split, renders cards then the veil line;
                                     more(rest, all) returns the page's own control for the notes past `limit`
-ui.claimFull(claim)               the claim page body: evidence, check history, patch effects, related
+ui.claimFull(claim, {jump})       the claim page body: evidence, check history, patch effects, related;
+                                  jump: print the "On this page" row (a string: the HTML the page prints after the note, counted in the row)
+ui.jumpRow(html)                  the "On this page" row for the section headings in html, from four up; '' under four
 ui.veil(held, scope)              the "N held back" line with a Peek control
 ui.disputeBlock(dispute, {full, brief})   brief: the question, status and count for a list; positions not printed
 ui.entityChip(entity)             inline link with type glyph; respects vis.name

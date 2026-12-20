@@ -59,10 +59,12 @@ QUICK = "--quick" in sys.argv[1:]
 
 
 # The smoke run is split across processes (tools/smoke.js --shard i/n): each
-# reader position of the route table and each case runs in one of them, and
-# --merge joins them into the report one process would print.
+# unit (a position's setup, a route at a position, a case) runs in one of
+# them, and --merge joins them into the report one process would print.
 # --smoke-shards N sets how many (1: one process, as before); the default is
-# the cores less two, at most six.
+# the cores less two, at most six. --write-smoke-costs writes this run's
+# seconds per unit to tools/smoke-costs.json, which the split is made by.
+WRITE_COSTS = "--write-smoke-costs" in sys.argv[1:]
 def smoke_shards() -> int:
     args = sys.argv[1:]
     if "--smoke-shards" in args:
@@ -146,8 +148,9 @@ def check_scripts() -> None:
 def run_smoke(node: str) -> None:
     smoke = str(ROOT / "tools" / "smoke.js")
     n = smoke_shards()
+    costs = ["--write-costs", str(ROOT / "tools" / "smoke-costs.json")] if WRITE_COSTS else []
     if n == 1:
-        r = subprocess.run([node, smoke], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([node, smoke] + costs, cwd=ROOT, capture_output=True, text=True)
         out = (r.stdout + r.stderr).strip()
         if r.returncode != 0:
             problem("smoke test failed:\n" + "\n".join(out.splitlines()[-40:]))
@@ -165,7 +168,7 @@ def run_smoke(node: str) -> None:
             problem("smoke shard(s) %s of %d did not finish:\n" % (", ".join(map(str, broken)), n)
                     + "\n".join("\n".join(outs[i - 1].splitlines()[-15:]) for i in broken))
             return
-        r = subprocess.run([node, smoke, "--merge"] + files, cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([node, smoke, "--merge"] + files + costs, cwd=ROOT, capture_output=True, text=True)
     out = (r.stdout + r.stderr).strip()
     lines = out.splitlines()
     # Each shard says how many pages it rendered; they must add up to the
@@ -179,6 +182,9 @@ def run_smoke(node: str) -> None:
         problem("smoke test failed:\n" + "\n".join(lines[-40:]))
     else:
         print(lines[0] if lines else "smoke: ok")
+        for line in lines:
+            if line.startswith(("smoke: shard times", "smoke: costs")):
+                print(line)
         print("smoke: ok (%d shards: %s renders)" % (n, " + ".join(map(str, each))))
 
 
