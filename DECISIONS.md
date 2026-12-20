@@ -2956,3 +2956,16 @@ The tenth pass was clean on every address the site can be opened at, for the sec
 | A toast inside setup | None after "Set my place": the step's Back is the undo. Outside setup the toast stays |
 | A button's words | "Run setup" for a reader who has not run it; one note is "it" |
 | The control loop at the outer positions | Read at the next pass with the browser pane in view: out of view it runs too slowly to finish |
+
+## D-101 · 2026-12-21 · An answer about a closing holds only while the closing is behind the reader
+
+The eleventh pass read every address clean for the third time and found all seven fixes of the tenth holding. It was not a clean pass: one thing, found in two halves. A reader who answered "missed" in the closing bell and then moved back kept the answers, and Today, Track and the front page stopped warning about things that could still be had.
+
+| Question | Ruling |
+| --- | --- |
+| The bell's own undo | Takes back the answers given in that bell with the move, and its label counts them. An answer given before the bell opened is put back as it was |
+| "Missed" or "not sure" on a thing whose closing mission is ahead again | Decided once, where a tracked thing's state is given, not at each undo: it reads as open everywhere that counts or lists open things, whichever press moved the reader back (an undo, the chapter picker, the mission picker, a restore). The row says so in one line |
+| The stored answer | Kept. Passing the mission again brings it back and the bell does not ask twice. "Done" is never touched, since a thing can be got early; a thing with no closing mission is never touched |
+| What a row ahead of its closing offers | Only what can be true there: done, and its undo. "Missed" and "not sure" are offered once the thing has closed |
+| Who may edit the reader's-position script for this | The play pages, in the tick and progress functions only; nothing in the visibility rule |
+| What a pass must read from now on | Every press that writes is undone by a loop, and the stored profile and Today's counts are compared before and after. The address half of the control loop moves out of the browser, which twice could not finish it without a window on screen |

@@ -5268,6 +5268,25 @@ caseOf(function closingBellRules() {
       if (profile.bookmarkOrder() !== at) fail('closing bell: "Undo: marked done" left the place at ' + profile.bookmarkOrder() + ', not ' + at + where);
       if (rec.closed !== 1) fail('closing bell: "Undo: marked done" did not close the bell' + where);
       read.single++;
+      // UX-095: "Missed all", "Done for now", then Today's own undo: the
+      // answers stay stored, read as open, and Today counts them again.
+      if (A['undo-move'] && views.openAt && views.nextClosing) {
+        stand(); profile.reset(); profile.placeAt({ mission: before(one).key });
+        const count = () => { const nc = views.nextClosing(); return nc ? views.openAt(nc).length : null; };
+        const c0 = count();
+        A.advance(null, {}, {});
+        const id2 = (rec.html.match(/data-act="bulk-tick" data-bulk="([^"]+)"/) || rec.html.match(/data-bulk="([^"]+)"[^>]*data-act="bulk-tick"/) || [])[1];
+        A['bulk-tick'](body, {}, { bulk: id2, state: 'missed' });
+        VCA.sheet.close();
+        A['undo-move'](null, {}, {});
+        if (profile.bookmarkOrder() !== at) fail('closing bell: Today\'s undo after "Done for now" left the place at ' + profile.bookmarkOrder() + where);
+        if (count() !== c0) fail('closing bell: after "Missed all", "Done for now" and Today\'s undo, Today counts ' + count() + ' things closing, not ' + c0 + ' as before the move' + where);
+        byCut[one.key].forEach((it) => {
+          if (VCA.track.state(it.key) !== 'open') fail('closing bell: after Today\'s undo ' + it.key + ' reads ' + VCA.track.state(it.key) + ' ahead of its closing mission' + where);
+          if (VCA.track.stored(it.key) !== 'missed') fail('closing bell: Today\'s undo threw away the answer stored for ' + it.key + where);
+        });
+        read.reopened = (read.reopened || 0) + 1;
+      } else fail('closing bell: undo-move, openAt or nextClosing is missing');
     }
     // 2. "I'm past it" across several closing points, and the bell over a dozen rows.
     const runs = [];
@@ -5412,6 +5431,56 @@ caseOf(function restoreUndoRules() {
     VCA.toast = keep.toast; VCA.rerender = keep.rerender; win.document.getElementById = keep.get;
     profile.reset();
   }
+})();
+
+// UX-095: "missed" and "not sure" are answers about a thing that has
+// closed. For every tracked thing with a closing mission: placed before that
+// mission, a stored "missed" reads open, counts as open on its list and its
+// row says why with only "Done" to press; placed at it, "missed" again.
+caseOf(function reopenRules() {
+  const T = VCA.track, u = VCA.ui, order = (m) => store.storyOrder(m);
+  if (!T.stored || !u.checkItem) { fail('reopened: track.stored or ui.checkItem is missing'); return; }
+  const story = store.missions().filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b));
+  const items = [];
+  store.checklists().forEach((cl) => cl.items.forEach((it) => { if (it.cutoff && T.forPlatform(it)) items.push({ it, cl }); }));
+  VCA.views.trackedItems().forEach((it) => { if (it.cutoff && !store.checklistItem(it.key)) items.push({ it, cl: null }); });
+  let read = 0, rows = 0, kept = 0;
+  const byCut = {};
+  items.forEach((x) => { (byCut[x.it.cutoff] = byCut[x.it.cutoff] || []).push(x); });
+  Object.keys(byCut).forEach((ck) => {
+    const cut = store.entity(ck), o = cut ? order(cut) : null;
+    if (o === null) return;
+    const prev = story.filter((m) => order(m) < o).pop();
+    profile.reset();
+    if (prev) profile.placeAt({ mission: prev.key }); else profile.placeAt({ stage: 'before' });
+    byCut[ck].forEach(({ it, cl }) => {
+      const open0 = cl ? T.progress(cl).open : null;
+      T.set(it.key, 'missed');
+      read++;
+      if (T.state(it.key) !== 'open') fail('reopened: ' + it.key + ' marked missed reads ' + T.state(it.key) + ' with ' + ck + ' still ahead');
+      if (T.stored(it.key) !== 'missed') fail('reopened: ' + it.key + ' lost its stored answer');
+      if (cl && T.progress(cl).open !== open0) fail('reopened: ' + cl.key + ' counts ' + T.progress(cl).open + ' open with ' + it.key + ' marked missed ahead of its close, not ' + open0);
+      if (rows < 40) {
+        const h = u.checkItem(it, { checklist: cl || undefined });
+        if (h.indexOf('data-veiled="true"') < 0) {
+          rows++;
+          if (!/open again here/.test(h)) fail('reopened: the row for ' + it.key + ' does not say it is open again');
+          if (/data-state="missed"[^>]*aria-pressed|class="tri"/.test(h)) fail('reopened: the row for ' + it.key + ' offers "Missed" or "Not sure" ahead of its close');
+        }
+      }
+      T.set(it.key, null);
+    });
+    // Placed at the closing mission: the stored answer is back.
+    const x = byCut[ck][0];
+    T.set(x.it.key, 'unsure');
+    profile.placeAt({ mission: ck });
+    if (T.state(x.it.key) !== 'unsure') fail('reopened: ' + x.it.key + ' marked not sure reads ' + T.state(x.it.key) + ' once ' + ck + ' is passed');
+    else kept++;
+    T.set(x.it.key, null);
+  });
+  profile.reset();
+  if (!read || !rows || !kept) fail('reopened: ground too small (' + read + ' things, ' + rows + ' rows, ' + kept + ' passed again)');
+  notes.push('reopened: ' + read + ' tracked thing(s) marked missed ahead of their close read open and counted open; ' + rows + ' row(s) read; ' + kept + ' closing mission(s) passed again brought the answer back');
 })();
 
 caseOf(function stuckPaged() {

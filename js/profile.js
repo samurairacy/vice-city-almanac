@@ -2154,7 +2154,31 @@
     return item ? item.tickKey : key;
   }
 
-  function tickState(itemKey) { return state.ticks[tickKey(itemKey)] || state.ticks[itemKey] || 'open'; }
+  // The answer as stored, whatever the reader's place.
+  function storedTick(itemKey) { return state.ticks[tickKey(itemKey)] || state.ticks[itemKey] || 'open'; }
+
+  // The mission at whose start this thing closes: a list row's own, or for
+  // an entry tracked outside any list, the entry's.
+  function cutoffOf(itemKey) {
+    var item = store.checklistItem(itemKey);
+    if (item) return item.cutoff || null;
+    var e = store.entity(itemKey);
+    return e && e.missable ? e.missable.cutoff || null : null;
+  }
+
+  // UX-095: "missed" and "not sure" are answers about a thing that has
+  // closed. While its closing mission is still ahead of the reader (they
+  // moved back, or restored an older place) it reads as open, everywhere
+  // that counts or lists open things. The stored answer is kept: passing
+  // the mission again brings it back. "done" is never touched (a thing can
+  // be got early), nor a thing with no closing mission.
+  function tickState(itemKey) {
+    var s = storedTick(itemKey);
+    if (s !== 'missed' && s !== 'unsure') return s;
+    var cut = cutoffOf(itemKey);
+    var o = cut ? missionOrder(cut) : null;
+    return o !== null && o > bookmarkOrder() ? 'open' : s;
+  }
 
   var askedPersist = false;
   function askToPersist() {
@@ -2419,6 +2443,7 @@
 
   VCA.track = {
     state: tickState,
+    stored: storedTick,
     set: setTick,
     progress: progress,
     isClosed: isClosed,

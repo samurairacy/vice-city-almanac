@@ -1951,6 +1951,12 @@
       if (v.open && ent && ent.missable && ent.missable.recoverHow) tags += '<span class="check-rec">' + esc(ent.missable.recoverHow) + '</span>';
     }
     if (state === 'unsure') tags += '<span class="tag-state" data-state="unsure">' + icon('unsure') + 'Not sure</span>';
+    // UX-095: an answer given further on stays stored while its closing
+    // mission is ahead again; the row reads open and says why, in one line.
+    if (state === 'open' && !closed) {
+      var kept = call(T(), 'stored', key);
+      if (kept === 'missed' || kept === 'unsure') tags += '<span class="check-rec">' + esc('You marked this ' + (kept === 'missed' ? 'missed' : 'not sure') + ' when you were further on. It is open again here.') + '</span>';
+    }
 
     // app.js toggles: pressing the state an item already has clears it, so each
     // control always names the state it stands for (stable for focus restore).
