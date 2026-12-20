@@ -1221,6 +1221,25 @@ a.ecard:hover .ecard-name { text-decoration: underline; }
   .tbl .num { text-align: right; }
 }
 
+/* the lab's raw rows: where there is room, a real table in a box of its own
+   that scrolls sideways (a wide table never moves the page); where there is
+   not, one line a row, opened for its columns */
+.lab-rows { container-type: inline-size; min-width: 0; }
+.lab-rows-wide { display: none; overflow-x: auto; max-width: 100%; border: 1px solid var(--rule); border-radius: var(--r-2); padding: 0 var(--s-3); }
+.lab-rows-wide .tbl table { width: max-content; min-width: 100%; }
+.lab-rows-wide .tbl th, .lab-rows-wide .tbl td { max-width: 26rem; }
+.lab-row { border-bottom: 1px solid var(--rule); min-width: 0; }
+.lab-row > summary { padding: var(--s-3) 0; cursor: pointer; font-family: var(--font-mono); font-size: var(--t-sm); overflow-wrap: break-word; }
+.lab-cells { margin: 0 0 var(--s-3); display: grid; gap: var(--s-1); }
+.lab-cells > div { display: grid; grid-template-columns: minmax(0, min(8rem, 38%)) minmax(0, 1fr); gap: var(--s-3); }
+.lab-cells dt { font-size: var(--t-sm); color: var(--ink-3); font-weight: 600; overflow-wrap: break-word; }
+.lab-cells dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
+.lab-sql { margin: 0; white-space: pre-wrap; overflow-wrap: break-word; font-size: var(--t-sm); background: var(--surface-2); padding: var(--s-3); border-radius: var(--r-1); }
+@container (min-width: 40em) {
+  .lab-rows-wide { display: block; }
+  .lab-rows-narrow { display: none; }
+}
+
 .prose { display: flex; flex-direction: column; gap: var(--s-3); max-width: var(--measure); }
 .prose ul { display: flex; flex-direction: column; gap: var(--s-1); }
 .prose .echip { font-size: .9em; min-height: 0; }

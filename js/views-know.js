@@ -297,6 +297,55 @@
     }
   }
 
+  // A note in a guide that this reader may not see, and whose instruction may
+  // not be shown either: all that is printed for it is a veil. Asked of the
+  // rule without a scope, so the answer is the same before and after a peek.
+  function heldNote(b) {
+    var c = b.kind === 'claim' && b.claim ? store().claim(b.claim) : null;
+    if (!c) return null;
+    var v = vis().claim(c);
+    return !v.open && !(v.action && c.action) ? c : null;
+  }
+
+  // A guide's section, block by block. Held notes that follow one another
+  // stand as one veil, not one each (UX-079): its count and its reasons are
+  // the rule's own answer for the run (vis.split), and nothing else about the
+  // notes is printed. A block's own sentence is the guide's text, so it ends a
+  // run. The scope that opens a run is made from its place in the guide (P10),
+  // and it closes the same run again.
+  function guideBlocks(g, s, i, seen) {
+    var u = ui(), out = '', run = [], runs = 0;
+    var flush = function () {
+      if (!run.length) return;
+      runs++;
+      var scope = u.sid('guide', g.key + '#' + (i + 1) + '.' + runs);
+      var split = vis().split(run, { scope: scope, noActions: true });
+      if (split.held.total === run.length) {
+        out += u.veil(split.held, scope);
+      } else {
+        // Peeked (or the rule let some through): each as its own card, a
+        // dispute once as everywhere in a guide, and one line that closes
+        // the run again whatever its cards turn out to be.
+        out += run.map(function (c) {
+          if (c.status === 'disputed' && c.dispute) {
+            if (seen[c.dispute]) return '<p class="muted">' + esc('Sources disagree here; every side is shown earlier in this guide.') + '</p>';
+            seen[c.dispute] = true;
+          }
+          return u.claimCard(c, { showEntities: true, scope: scope });
+        }).join('') + u.peekedLine(run, scope, 'note');
+      }
+      run = [];
+    };
+    s.blocks.forEach(function (b) {
+      var c = heldNote(b);
+      if (!c) { flush(); out += guideBlock(b, seen); return; }
+      if (b.prose) { flush(); out += u.prose(b.prose); }
+      run.push(c);
+    });
+    flush();
+    return out;
+  }
+
   function guidePage(key) {
     var u = ui();
     var crumbs = [BROWSE, { label: 'Guides', href: '#/guides' }];
@@ -322,8 +371,12 @@
         }).join('') + '</ol></nav>';
     }
     var seenDisputes = {};
-    g.sections.forEach(function (s, i) {
-      body += section(u.sectionHead(s.heading || '', { id: 'g-' + (i + 1) }) + s.blocks.map(function (b) { return guideBlock(b, seenDisputes); }).join(''));
+    // The sentence about the reader's place is printed once on the page, in
+    // its first veil, however many veils the guide's sections end up with.
+    u.onePlaceSentence(function () {
+      g.sections.forEach(function (s, i) {
+        body += section(u.sectionHead(s.heading || '', { id: 'g-' + (i + 1) }) + guideBlocks(g, s, i, seenDisputes));
+      });
     });
     if (!g.sections.length) body += u.empty('gap', 'This guide has no sections yet.');
     return { title: g.title, html: wrap(head, body) };

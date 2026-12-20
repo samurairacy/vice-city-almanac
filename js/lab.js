@@ -45,6 +45,7 @@
     pending: null,        // { kind: 'sql'|'preview', value }
     previews: {},         // table name → true once its rows are shown
     sql: '',
+    example: null,        // index of the worked example last chosen, while its SQL stands
     result: null
   };
 
@@ -184,6 +185,22 @@
     return esc(s);
   }
 
+  // What stands for a raw row while it is closed: its key, else its name, else
+  // its first two columns (a join table has nothing else).
+  var ROW_NAMES = ['key', 'name', 'label', 'title', 'code', 'slug'];
+  function rowName(cols, r) {
+    for (var i = 0; i < ROW_NAMES.length; i++) {
+      var at = cols.indexOf(ROW_NAMES[i]);
+      if (at >= 0 && r[at] !== null && r[at] !== undefined && r[at] !== '') return cell(r[at], 80);
+    }
+    return cols.slice(0, 2).map(function (c, j) { return '<span class="muted">' + esc(c) + '</span> ' + cell(r[j], 40); }).join(' · ');
+  }
+
+  // Raw rows (a table's first rows, a query's result), printed twice and shown
+  // once (UX-081). Where there is room: a real table in a box of its own that
+  // scrolls sideways, so a wide table never moves the page. Where there is
+  // not: one line a row, its key, and the row's columns when it is opened;
+  // twenty rows are twenty lines, not twenty screens.
   function dataTable(cols, rows, max) {
     var columns = cols.map(function (c, i) { return { key: 'c' + i, label: c, html: true }; });
     var data = rows.map(function (r) {
@@ -191,7 +208,12 @@
       cols.forEach(function (c, i) { o['c' + i] = cell(r[i], max); });
       return o;
     });
-    return ui().table(columns, data);
+    var lines = rows.map(function (r) {
+      return '<details class="lab-row"><summary><span class="lab-row-key">' + rowName(cols, r) + '</span></summary><dl class="lab-cells">' +
+        cols.map(function (c, i) { return '<div><dt>' + esc(c) + '</dt><dd>' + cell(r[i], max) + '</dd></div>'; }).join('') + '</dl></details>';
+    }).join('');
+    return '<div class="lab-rows"><div class="lab-rows-wide" tabindex="0" role="region" aria-label="Rows, scroll sideways for more columns">' +
+      ui().table(columns, data) + '</div><div class="lab-rows-narrow">' + lines + '</div></div>';
   }
 
   /* ================================================================
@@ -565,6 +587,7 @@
     var ex = EXAMPLES[parseInt(d.i, 10)];
     if (!ex) return;
     state.sql = ex.sql;
+    state.example = parseInt(d.i, 10);
     if (state.phase === 'ready') run(ex.sql);
     else state.result = null;
     VCA.rerender({ keepScroll: true });
@@ -572,7 +595,7 @@
     if (target && target.scrollIntoView) target.scrollIntoView({ block: 'start' });
   });
 
-  VCA.act('lab-clear', function () { state.result = null; state.sql = ''; VCA.rerender({ keepScroll: true }); });
+  VCA.act('lab-clear', function () { state.result = null; state.sql = ''; state.example = null; VCA.rerender({ keepScroll: true }); });
 
   VCA.act('lab-table', function (el, ev, d) {
     VCA.setQuery({ t: d.table || null });
@@ -671,8 +694,8 @@
     if (n) {
       if (state.previews[name] && state.ack) {
         var t = KB().tables[name];
-        html += u.sectionHead('First ' + Math.min(20, n) + ' rows', { level: 3, count: n }) + dataTable(t.cols, t.rows.slice(0, 20), 160) +
-          '<p>' + u.btn('Hide the rows', { act: 'lab-preview', data: { table: name }, kind: 'quiet' }) + '</p>';
+        var hide = '<p>' + u.btn('Hide the rows', { act: 'lab-preview', data: { table: name }, kind: 'quiet' }) + '</p>';
+        html += u.sectionHead('First ' + Math.min(20, n) + ' rows', { level: 3, count: n }) + hide + dataTable(t.cols, t.rows.slice(0, 20), 160) + hide;
       } else if (state.pending && state.pending.kind === 'preview' && state.pending.value === name) {
         html += ackNote();
       } else {
@@ -688,6 +711,14 @@
     var u = ui();
     var html = u.sectionHead('SQL console', { kicker: 'Query it yourself' });
     html += para('Rebuild the same database inside your browser and ask it questions in SQL. The console only reads: one SELECT, WITH, EXPLAIN or PRAGMA table_info statement at a time.');
+    // An example chosen before the engine is here: say which one is waiting,
+    // and show it, so the press is seen to have done something (UX-080).
+    var waiting = state.phase !== 'ready' && state.sql && EXAMPLES[state.example] ? EXAMPLES[state.example] : null;
+    if (waiting) {
+      html += u.note('info', '<p><b>Waiting for the engine: ' + esc(waiting.title) + '.</b> It will be in the query box once the engine has loaded. Nothing runs until you press “Run the query”.</p>' +
+        '<pre class="lab-sql">' + esc(waiting.sql) + '</pre>' +
+        '<p>' + u.btn('Take it out', { act: 'lab-clear', kind: 'quiet' }) + '</p>');
+    }
     if (state.phase === 'idle') {
       html += '<p>' + u.btn('Load the SQL engine', { act: 'lab-load', kind: 'primary' }) + '</p>' +
         para('This fetches SQLite compiled to WebAssembly (sql.js 1.10.3) from a public CDN, cdnjs.cloudflare.com. Nothing is sent anywhere: the database is built from the data already in this page.', 'muted');
@@ -720,7 +751,8 @@
     }
     var exRows = EXAMPLES.map(function (ex, idx) {
       return '<li><b>' + esc(ex.title) + '.</b> ' + esc(ex.why) + ' ' +
-        u.btn(state.phase === 'ready' ? 'Run it' : 'Put it in the box', { act: 'lab-example', data: { i: idx }, kind: 'quiet' }) + '</li>';
+        (waiting === ex ? '<span class="muted">Waiting for the engine, above.</span>'
+          : u.btn(state.phase === 'ready' ? 'Run it' : 'Put it in the box', { act: 'lab-example', data: { i: idx }, kind: 'quiet' })) + '</li>';
     }).join('');
     html += u.sectionHead('Worked examples', { level: 3, count: EXAMPLES.length }) +
       (state.phase === 'ready' ? '' : para('Load the engine to run these. Each one teaches a part of the model.', 'muted')) +

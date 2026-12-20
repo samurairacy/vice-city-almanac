@@ -755,16 +755,27 @@
   // veil(held, scope) → "N held back: …" with Peek. Empty string when nothing is held.
   // A reader who has not said where they are is offered that beside the peek:
   // most veils lift once the Almanac knows their place.
+  // onePlaceSentence(fn): while fn draws (a page with many veils, such as a
+  // guide), only the first veil carries the sentence about the reader not
+  // having given their place; the link to say it stays on each.
+  var placeOnce = null;
+  function onePlaceSentence(fn) {
+    var was = placeOnce;
+    placeOnce = { said: false };
+    try { return fn(); } finally { placeOnce = was; }
+  }
   function veil(held, scope) {
     if (!held || !held.total) return '';
     var parts = heldReasons(held);
     var what = held.total === 1 ? '1 held back' : held.total + ' held back';
     var unset = noPositionSet(held);
+    var say = unset && !(placeOnce && placeOnce.said);
+    if (unset && placeOnce) placeOnce.said = true;
     var place = (unset ? '<a class="veil-link veil-place" href="' + esc(pageHref('start')) + '">Say where you are</a>' : '') +
       '<a class="veil-link" href="' + esc(pageHref('me')) + '">Change what I see</a>';
     return '<div class="veil" role="note">' +
       '<p class="veil-text">' + icon('veil') + '<span><b>' + esc(what) + '</b>' + (parts.length ? ': ' + esc(parts.join(', ')) : '') +
-      (unset ? esc('. You have not said where you are in the story, so the Almanac treats you as just starting it.') : '') + '</span></p>' +
+      (say ? esc('. You have not said where you are in the story, so the Almanac treats you as just starting it.') : '') + '</span></p>' +
       '<div class="veil-acts">' +
       '<button type="button" class="veil-btn" data-act="peek" data-scope="' + esc(scope || 'page') + '">' + icon('eye') + '<span>Peek for this visit</span></button>' +
       place + '</div></div>';
@@ -2335,7 +2346,7 @@
     impact: impactPips, platformTag: platformTag, monogram: monogram,
     keys: keys, binding: binding,
     claimCard: claimCard, claimList: claimList, claimFull: claimFull,
-    veil: veil, disputeBlock: disputeBlock,
+    veil: veil, onePlaceSentence: onePlaceSentence, disputeBlock: disputeBlock,
     entityChip: entityChip, entityCard: entityCard, entityFigure: entityFigure, entityPicture: entityPicture, pictureCredit: pictureCredit, typeIcon: typeIcon, heldOne: heldOne, reasonShort: reasonShort, reasonWords: reasonWords, kindLabel: kindLabel, subLabel: subLabel, entityHeader: entityHeader, entityList: entityList,
     factTable: factTable, levels: levels, relations: relations,
     sourceRow: sourceRow, sourceCard: sourceCard,

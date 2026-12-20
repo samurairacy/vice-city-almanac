@@ -89,6 +89,10 @@ Check: smoke "list views".
 Why: the same date on each of the first eight cards was the loudest thing on the list.
 Check: smoke "list views" (no card says "since"; the line's count equals the cards that say "new"; neither appears on a first visit).
 
+**L15. Raw rows never move the page, and are a line each until opened.** Where there is room they are a table in a box of its own that scrolls sideways; where there is not, each row is one line, its key, and opens to its columns. The control that hides them stands above them as well as below.
+Why: twenty rows of a 21-column table scrolled the whole page sideways at 1280 and took 37 screens at 320, with "Hide the rows" at the foot.
+Check: smoke "lab states" (both forms are printed for a table with a key, a table without one and a query's result; a line reads the row's key; the hide control is on both sides). Which form shows at which width: by eye, at 320 and at 1280.
+
 ### Controls and state
 
 **C1. No two options of one control share a label.**
@@ -113,6 +117,10 @@ Check: smoke "edition".
 **C6. A control that changes what is under the reader leaves the reader there.** A tab, an order, "more notes here": the page is drawn again where the reader is, not from its top. A link says so with `data-land="here"`; a link to a section says `data-land="<id>"` and lands on that heading, the id made from its place (P10). A control that is not a link passes the same to `VCA.go`. A link that says neither opens its page at the top.
 Why: a tab pressed three thousand pixels down a chapter's page drew the page again from its top, and the reader scrolled back to find what they had asked for.
 Check: smoke "landing" (the router's rule on the cases it must tell apart; on every rendered page the attribute stands only where the router reads it, "here" only on a link to its own page, an id only if made from a place and present). That each tab row and each "more here" carries it: the pressed states of a review pass.
+
+**C7. A press is seen to have been taken.** Where what a control starts cannot happen yet, the page says what is waiting and for what.
+Why: "Put it in the box" before the SQL engine was loaded changed nothing a reader could see.
+Check: smoke "lab states" (an example chosen at each phase before ready is named as waiting, with its SQL, and can be taken out). Elsewhere: the pressed states of a review pass.
 
 ### Pages
 
@@ -152,6 +160,10 @@ Check: by eye, in the walk: on every page that tells the reader to do something,
 **P10. An element is named by its place, never by a key.** An id, an anchor, a scope or any other attribute that names a card, a group or a section is made from its place on the page (`before-dq-2`), from the story number, or from a token made for the visit. A key stands in a page only where the reader may open the thing it names: as that thing's address, built by `VCA.href`, or on the control that acts on it.
 Why: a key is public identity and can spell a name, and a card can be on the page while the name its key spells is still held. A dispute's card took its id from the dispute's key and printed a held name on a closing page at six early positions; the text of the page was clean.
 Check: smoke "pages" (the leak hunt reads every attribute and address, at every position). In review, a new id or data attribute says what it is made from.
+
+**P11. What is held in a row is said once.** In a guide, held notes that follow one another stand as one veil with their count and their reasons, and the sentence about the reader not having said where they are is printed once a page. The count and the reasons are the visibility rule's own answer for the run; nothing else about what is held is added.
+Why: a guide read by someone who had not set their place was fourteen identical veils, each with the same three lines, between the paragraphs.
+Check: smoke "guide veils" (at every position, on every guide: the veils add up to the notes the rule holds, no two stand next to each other, each prints a count, known reason words and no address of its own, the sentence at most once, and no address or control carries a held note's key). What a held note says is read by the leak hunt, smoke "pages".
 
 ### Caching and editions
 

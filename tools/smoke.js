@@ -6154,6 +6154,74 @@ caseOf(function chapterTabsKeep() {
   notes.push('chapter tabs: ' + read + ' render(s) of the reader\'s own chapter, ' + tabsRead + ' kind tab(s) read, ' + exactRead + ' "Be more exact" link(s)');
 })();
 
+/* ---------- a guide's held notes stand together ----------
+   Held notes that follow one another in a guide's section are one veil, not
+   one each, and the sentence about the reader's place is printed once a page.
+   At every position, on every guide: the notes the rule holds are counted
+   here from the rule itself, and the veils the page prints for them must add
+   up to that count; no two such veils stand next to each other; a veil
+   prints a count, known reason words, and no address but the two every veil
+   has; and no address or control on the page carries a held note's key. The case must have met a run of two or more somewhere. */
+caseOf(function guideVeilRules() {
+  const R = routes.find((r) => r.pattern === '/guides/:key?');
+  if (!R) { fail('guide veils: no guide route'); return; }
+  const SAID = 'You have not said where you are in the story';
+  const OWN = [VCA.href('page', 'start'), VCA.href('page', 'me')];
+  let pages = 0, heldNotes = 0, printed = 0, joined = 0, saidOnce = 0;
+  STATES.forEach((st) => {
+    st.setup();
+    store.guides().forEach((g) => {
+      const at = 'guide veils [' + st.name + ']: ' + g.key;
+      let h;
+      try { h = String(R.handler({ key: g.key }, {}).html || ''); } catch (e) { fail(at + ' threw: ' + e.message); return; }
+      pages++;
+      const whole = /<h1[^>]*>A guide held back</.test(h);
+      let expect = 0;
+      if (!whole) {
+        g.sections.forEach((s) => s.blocks.forEach((b) => {
+          const c = b.kind === 'claim' && b.claim ? store.claim(b.claim) : null;
+          if (!c) return;
+          const v = vis.claim(c);
+          if (v.open || (v.action && c.action)) return;
+          expect++;
+          // A held note is on the page as a count and nothing else: no address
+          // and no control carries its key. (Its words are the leak hunt's to
+          // read: the store hands this case a held note's text already redacted.)
+          if (h.indexOf(VCA.ui.esc(c.key) + '"') >= 0) fail(at + ' prints the key of a note it holds, in an address or on a control');
+        }));
+      }
+      heldNotes += expect;
+      const veils = [...h.matchAll(/<div class="veil" role="note">[\s\S]*?<\/div><\/div>/g)].map((m) => {
+        const scope = (/data-scope="([^"]*)"/.exec(m[0]) || [])[1] || '';
+        const n = Number((/<b>(\d+) held back<\/b>/.exec(m[0]) || [])[1] || NaN);
+        return { at: m.index, end: m.index + m[0].length, html: m[0], scope, n, run: /^guide-/.test(scope) };
+      });
+      let sum = 0;
+      veils.forEach((v, i) => {
+        if (!(v.n >= 1)) fail(at + ' prints a veil without a count');
+        if (v.run) { sum += v.n; if (v.n > 1) joined++; }
+        const next = veils[i + 1];
+        if (v.run && next && next.run && next.at === v.end) fail(at + ' prints two veils for held notes next to each other: ' + v.n + ' and ' + next.n + ' (they stand as one)');
+        [...v.html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].forEach((a) => { if (OWN.indexOf(a[1].replace(/&amp;/g, '&')) < 0) fail(at + ' has a veil with an address of its own: ' + a[1]); });
+        const words = v.html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+          .replace(/Peek for this visit(Say where you are)?Change what I see$/, '')
+          .replace('. ' + SAID + ', so the Almanac treats you as just starting it.', '');
+        if (!/^\d+ held back(: \d+ [a-z ]+(, \d+ [a-z ]+)*)?$/.test(words)) fail(at + ' has a veil that says more than a count and its reasons: ' + JSON.stringify(words.slice(0, 120)));
+      });
+      printed += sum;
+      if (!whole && sum !== expect) fail(at + ' holds ' + expect + ' note(s) by the rule and its veils count ' + sum);
+      const said = h.split(SAID).length - 1;
+      if (said > 1) fail(at + ' says ' + said + ' times that the reader has not given their place (once a page)');
+      if (said === 1) saidOnce++;
+    });
+  });
+  profile.reset();
+  if (!pages) fail('guide veils: no guide was rendered, so the rule was not tested');
+  if (!joined) fail('guide veils: no guide holds two notes in a row at any position, so the joining was not tested');
+  if (!saidOnce) fail('guide veils: no guide page said that the reader has not given their place, so "once a page" was not tested');
+  notes.push('guide veils: ' + pages + ' guide page(s) at ' + STATES.length + ' positions; ' + heldNotes + ' held note(s) by the rule, ' + printed + ' counted by the veils; ' + joined + ' veil(s) stand for two or more; the place sentence once on ' + saidOnce + ' page(s)');
+})();
+
 /* ---------- where a link leaves its reader ----------
    A link may carry data-land: "here" (the same page, drawn where the reader
    is) or the id of the element to land on. The router's rule is read from
@@ -6202,6 +6270,73 @@ caseOf(function landRules() {
   });
   if (!pages) fail('landing: no page was rendered, so the links were not read');
   notes.push('landing: the router\'s rule tried on 9 cases; ' + pages + ' render(s) read at ' + walkStates().length + ' positions, ' + links + ' link(s) carry data-land (' + here + ' "here", ' + ids + ' by id)');
+})();
+
+/* ---------- the lab before its engine, and its raw rows ----------
+   An example chosen before the engine is loaded is named as waiting, with
+   its SQL, at every phase but ready, and never when none was chosen. Raw
+   rows (a table's first rows, a query's result) are printed in both forms:
+   a table in the box that scrolls sideways and one line a row, each line the
+   row's key; "Hide the rows" stands above them as well as below. */
+caseOf(function labStates() {
+  const R = routes.find((r) => r.pattern === '/lab'), L = VCA.lab;
+  if (!R || !L || typeof L.state !== 'function' || !VCA.ui) { fail('lab states: no lab page, or it does not expose its state'); return; }
+  const s = L.state(), keep = Object.assign({}, s), esc = VCA.ui.esc;
+  const page = (q) => String(R.handler({}, q || {}).html || '');
+  const count = (h, re) => (h.match(re) || []).length;
+  let waits = 0, rowsRead = 0;
+  try {
+    profile.reset();
+    Object.assign(s, { phase: 'idle', sql: '', example: null, result: null, pending: null, previews: {}, ack: false });
+    if (/Waiting for the engine:/.test(page())) fail('lab states: says an example is waiting when none was chosen');
+    L.examples.forEach((ex, i) => {
+      s.sql = ex.sql; s.example = i;
+      ['idle', 'loading', 'failed'].forEach((ph) => {
+        s.phase = ph;
+        const h = page(), at = 'lab states: "' + ex.title + '" chosen while the engine is ' + ph;
+        waits++;
+        if (h.indexOf('Waiting for the engine: ' + esc(ex.title)) < 0) fail(at + ' is not named as waiting');
+        if (h.indexOf(esc(ex.sql)) < 0) fail(at + ' does not show its SQL');
+        if (count(h, /data-act="lab-example"/g) !== L.examples.length - 1) fail(at + ': the waiting example still offers to be put in the box, or another has lost its button');
+        if (count(h, /data-act="lab-clear"/g) !== 1) fail(at + ' cannot be taken out again');
+      });
+      s.phase = 'ready';
+      const hr = page();
+      if (/Waiting for the engine:/.test(hr)) fail('lab states: "' + ex.title + '" is still said to be waiting once the engine is ready');
+      if (hr.indexOf(esc(ex.sql)) < 0) fail('lab states: "' + ex.title + '" is not in the query box once the engine is ready');
+    });
+    // Raw rows: a table with a key column, and one without (a join table).
+    const KBT = (win.VCA_KB || {}).tables || {};
+    const withKey = Object.keys(KBT).find((n) => KBT[n].cols.indexOf('key') >= 0 && KBT[n].rows.length >= 20 && KBT[n].cols.length >= 6);
+    const noName = Object.keys(KBT).find((n) => !['key', 'name', 'label', 'title', 'code', 'slug'].some((c) => KBT[n].cols.indexOf(c) >= 0) && KBT[n].rows.length >= 2);
+    if (!withKey || !noName) { fail('lab states: no table with a key column and twenty rows, or none without a name column: the rows were not read'); return; }
+    Object.assign(s, { phase: 'idle', sql: '', example: null, result: null, ack: true });
+    [withKey, noName].forEach((name) => {
+      s.previews = {}; s.previews[name] = true;
+      const h = page({ t: name }), T = KBT[name], n = Math.min(20, T.rows.length), at = 'lab states: the first rows of ' + name;
+      const box = /<div class="lab-rows">[\s\S]*?<div class="lab-rows-narrow">[\s\S]*?<\/details><\/div><\/div>/.exec(h);
+      if (!box) { fail(at + ' are not in the box that scrolls sideways with a line for each row'); return; }
+      rowsRead += n;
+      if (count(box[0], /<details class="lab-row">/g) !== n) fail(at + ': ' + count(box[0], /<details class="lab-row">/g) + ' line(s) for ' + n + ' row(s)');
+      if (count(box[0].split('<div class="lab-rows-narrow">')[0], /<tr>/g) !== n + 1) fail(at + ': the table in the box has ' + (count(box[0].split('<div class="lab-rows-narrow">')[0], /<tr>/g) - 1) + ' row(s), not ' + n);
+      const sums = [...box[0].matchAll(/<summary><span class="lab-row-key">([\s\S]*?)<\/span><\/summary>/g)].map((m) => m[1]);
+      if (name === withKey) {
+        const k = T.cols.indexOf('key');
+        T.rows.slice(0, n).forEach((r, i) => { if (sums[i] !== esc(String(r[k]))) fail(at + ': line ' + (i + 1) + ' reads ' + JSON.stringify(sums[i]) + ', not the row\'s key'); });
+      } else if (sums.some((x) => x.indexOf(esc(T.cols[0])) < 0 || x.indexOf(esc(T.cols[1] || T.cols[0])) < 0)) fail(at + ': a line of a table with no key does not name its first two columns');
+      const hides = [...h.matchAll(/data-act="lab-preview"[^>]*>[\s\S]*?Hide the rows/g)].map((m) => m.index);
+      if (hides.length !== 2 || !(hides[0] < box.index && hides[1] > box.index)) fail(at + ': "Hide the rows" does not stand both above and below them');
+    });
+    // A query's result is drawn by the same component.
+    Object.assign(s, { phase: 'ready', sql: 'SELECT 1', result: { cols: ['n', 'key'], rows: [[1, 'a.b'], [2, 'c.d']], total: 2, capped: false, ms: 1 }, previews: {} });
+    const hq = page();
+    if (count(hq, /<details class="lab-row">/g) !== 2 || hq.indexOf('<div class="lab-rows-wide"') < 0) fail('lab states: a query\'s result is not drawn in the box with a line for each row');
+    rowsRead += 2;
+  } finally {
+    Object.keys(s).forEach((k) => { if (!(k in keep)) delete s[k]; });
+    Object.assign(s, keep);
+  }
+  notes.push('lab states: ' + waits + ' waiting state(s) read over ' + L.examples.length + ' examples; ' + rowsRead + ' raw row(s) read in both forms');
 })();
 
 const expected = ['/', '/today', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',
