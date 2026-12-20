@@ -2594,6 +2594,7 @@ editionRules();
 frontBriefRules();
 controlLabelRules();
 pageTrailRules();
+connectedOrderRules();
 halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
@@ -2709,6 +2710,188 @@ function relationFixture() {
   notes.push('relation fixture: ' + counted + ' "By district" heading(s) count the rows their table shows');
   profile.reset();
   notes.push('relation fixture: ' + checked + ' link(s) held by their note between open ends, at ' + STATES.length + ' positions: neither end draws the other through them; a planted one is absent while its note is held and drawn once finished');
+}
+
+/* ---------- an entry's long "Connected" rows are in order of relevance (L1, L14) ----------
+ *
+ * A row of more than twelve chips under "Connected" is put in the order the
+ * lists call relevance; a shorter row, and a row with an order of its own
+ * (missions, the pieces of a numbered set), keeps the order it had. The
+ * page says how a long row is ordered once, and only when one is. Whether a
+ * row is put in order is counted over the chips shown, so a held entry
+ * cannot tip a row of twelve over the line. And the order reads only what
+ * the reader may open: a held note, a link whose note is held, a link to a
+ * held entry and a held entry in the row itself move no chip.
+ */
+function connectedOrderRules() {
+  const vis = VCA.vis, V = VCA.views;
+  const R = routes.find((r) => r.pattern === '/e/:type/:slug'), B = routes.find((r) => r.pattern === '/browse/:type');
+  if (!R || !B || !V || typeof V.standing !== 'function') { fail('connected order: no entry route, no list route or no VCA.views.standing'); return; }
+  const OVER = 12;
+  const forget = () => { if (V.standingReset) V.standingReset(); };
+  const page = (e) => { forget(); const o = R.handler({ type: e.type, slug: e.slug }, {}); return String((o && o.html) || ''); };
+  // The rows of a page's "Connected" section, each with the entries of its
+  // chips in the order printed, and how many times the page says the order.
+  const read = (h) => {
+    const at = h.indexOf('<h2 class="shead-title">Connected</h2>');
+    if (at < 0) return { rows: [], said: 0 };
+    const sec = h.slice(at, h.indexOf('</section>', at));
+    const rows = [], re = /<div class="fact"><dt>([^<]*)<\/dt><dd><span class="cluster hub-chips"( data-order="rel")?>([\s\S]*?)<\/span><\/dd><\/div>/g;
+    let m;
+    while ((m = re.exec(sec))) {
+      const keys = [], ce = /class="echip[^"]*" href="#\/e\/([^"\/]+)\/([^"]+)"/g;
+      let c;
+      while ((c = ce.exec(m[3]))) keys.push(c[1] + ':' + c[2]);
+      rows.push({ label: m[1], ranked: !!m[2], keys: keys });
+    }
+    return { rows: rows, said: sec.split('data-conn-order').length - 1 };
+  };
+  const ownOrder = (keys) => { const t = keys.map((k) => k.split(':')[0]); return t.every((x) => x === 'mission') || t.every((x) => x === 'collectible'); };
+  // The order worked out here, from the shared score alone.
+  const byScore = (keys) => keys.slice().sort((a, b) => {
+    const ea = store.entity(a), eb = store.entity(b), x = V.standing(ea), y = V.standing(eb);
+    const na = String(ea.name || '').toLowerCase(), nb = String(eb.name || '').toLowerCase();
+    return (x.billed || Infinity) - (y.billed || Infinity) || y.score - x.score || (na < nb ? -1 : na > nb ? 1 : 0);
+  });
+  // The order the list of a kind gives the same entries by relevance.
+  const listOrder = {};
+  const inList = (type, stName) => {
+    const id = stName + '|' + type;
+    if (!listOrder[id]) {
+      const o = B.handler({ type: type }, { n: '5000', sort: 'rel' }), h = String((o && o.html) || ''), out = [], re = /class="ecard[^"]*" href="#\/e\/([^"\/]+)\/([^"]+)"/g;
+      let m;
+      while ((m = re.exec(h))) out.push(m[1] + ':' + m[2]);
+      listOrder[id] = out;
+    }
+    return listOrder[id];
+  };
+  const subsequence = (part, whole) => { let i = 0; whole.forEach((k) => { if (k === part[i]) i++; }); return i === part.length; };
+  const hubs = store.entities().filter((e) => !e.isStub && ((e.out || []).length + (e.in || []).length) > OVER);
+  // Which links of `e` make the row `keys`: the direction and relation.
+  const linksOf = (e, keys) => {
+    let found = null;
+    ['out', 'in'].forEach((dir) => {
+      const by = {};
+      vis.edges(e, dir).forEach((r) => { (by[r.relation] = by[r.relation] || []).push(dir === 'out' ? r.to : r.from); });
+      Object.keys(by).forEach((rel) => { if (!found && keys.every((k) => by[rel].indexOf(k) >= 0)) found = { dir: dir, rel: rel }; });
+    });
+    return found;
+  };
+  let pages = 0, ranked = 0, kept = 0, own = 0, againstList = 0, heldPlants = 0, tipPlants = 0, lifted = 0;
+  STATES.forEach((st) => {
+    st.setup(); forget();
+    const finished = profile.get().stage === 'finished';
+    let plantedHere = 0, tippedHere = 0;
+    hubs.forEach((e) => {
+      if (!vis.entity(e).open) return;
+      const got = read(page(e));
+      if (!got.rows.length) return;
+      pages++;
+      const anyRanked = got.rows.some((r) => r.ranked);
+      if (anyRanked && got.said !== 1) fail('connected order [' + st.name + ']: ' + e.key + ' has a row in order of relevance and says so ' + got.said + ' time(s); it is said once, above the rows (L1)');
+      if (!anyRanked && got.said) fail('connected order [' + st.name + ']: ' + e.key + ' says its rows are by relevance and none is');
+      const edgeKeys = { out: vis.edges(e, 'out').map((r) => r.to), 'in': vis.edges(e, 'in').map((r) => r.from) };
+      got.rows.forEach((row) => {
+        const long = row.keys.length > OVER, has = ownOrder(row.keys);
+        if (long && !has) {
+          ranked++;
+          if (!row.ranked) { fail('connected order [' + st.name + ']: ' + e.key + ' "' + row.label + '" has ' + row.keys.length + ' chips and is not put in order of relevance'); return; }
+          const want = byScore(row.keys);
+          const at = want.findIndex((k, i) => k !== row.keys[i]);
+          if (at >= 0) fail('connected order [' + st.name + ']: ' + e.key + ' "' + row.label + '" chip ' + (at + 1) + ' is ' + row.keys[at] + '; by the shared score it is ' + want[at]);
+          // One meaning of the word: entries of one kind stand as they do
+          // in that kind's own list by relevance.
+          const types = Array.from(new Set(row.keys.map((k) => k.split(':')[0])));
+          if (types.length === 1) {
+            const list = inList(types[0], st.name), both = row.keys.filter((k) => list.indexOf(k) >= 0);
+            if (both.length > 1) {
+              againstList++;
+              if (!subsequence(both, list)) fail('connected order [' + st.name + ']: ' + e.key + ' "' + row.label + '" orders its ' + types[0] + ' chips otherwise than the ' + types[0] + ' list does by relevance (L14)');
+            }
+          }
+        } else {
+          if (long) own++; else kept++;
+          if (row.ranked) fail('connected order [' + st.name + ']: ' + e.key + ' "' + row.label + '" (' + row.keys.length + ' chip(s)' + (has ? ', an order of its own' : '') + ') is marked as put in order of relevance');
+          else if (!subsequence(row.keys, edgeKeys.out) && !subsequence(row.keys, edgeKeys['in'])) fail('connected order [' + st.name + ']: ' + e.key + ' "' + row.label + '" is not in the order its links are recorded in, and is not marked as ordered');
+        }
+      });
+      if (finished) return;
+      // What is held moves nothing. Hung on the last chip of a row in order.
+      const row = got.rows.find((r) => r.ranked && !store.entity(r.keys[r.keys.length - 1]).isStub);
+      const heldNotes = store.claims().filter((c) => !vis.claim(c).open && !vis.claim(c).action && (c.spoiler || 0) >= 2).slice(0, 12).map((c) => c.key);
+      const heldEnt = store.entities().find((x) => !x.isStub && !vis.entity(x).open);
+      const openFar = store.entities('region').find((x) => !x.isStub && vis.entity(x).open && x.key !== e.key);
+      if (row && plantedHere < 3 && heldNotes.length && heldEnt && openFar) {
+        const last = store.entity(row.keys[row.keys.length - 1]);
+        const openNote = (last.claims || []).find((k) => { const c = store.claim(k); return c && vis.claim(c).open; }) || null;
+        const where = linksOf(e, row.keys);
+        const before = row.keys.join(' ');
+        const undo = [];
+        // held notes
+        const added = heldNotes.filter((k) => last.claims.indexOf(k) < 0);
+        added.forEach((k) => last.claims.push(k));
+        undo.push(() => added.forEach((k) => last.claims.splice(last.claims.indexOf(k), 1)));
+        // a link to an open entry whose note is held
+        const r1 = { relation: 'member-of', label: 'is a member of', to: openFar.key, claim: heldNotes[0], note: null };
+        last.out.push(r1); undo.push(() => last.out.splice(last.out.indexOf(r1), 1));
+        // a link to a held entry whose note is open (or that has no note)
+        const r2 = { relation: 'member-of', label: 'is a member of', to: heldEnt.key, claim: openNote, note: null };
+        last.out.push(r2); undo.push(() => last.out.splice(last.out.indexOf(r2), 1));
+        // a held entry in the row itself
+        if (where) {
+          const r3 = where.dir === 'in' ? { relation: where.rel, label: '', from: heldEnt.key, claim: null, note: null } : { relation: where.rel, label: '', to: heldEnt.key, claim: null, note: null };
+          e[where.dir].unshift(r3); undo.push(() => e[where.dir].splice(e[where.dir].indexOf(r3), 1));
+        }
+        let after;
+        try { const g = read(page(e)).rows.find((r) => r.label === row.label); after = g ? g.keys.join(' ') : '(no row)'; } finally { undo.reverse().forEach((f) => f()); forget(); }
+        plantedHere++; heldPlants++;
+        if (after !== before) fail('connected order [' + st.name + ']: ' + added.length + ' held note(s), a link whose note is held, a link to a held entry and a held entry in the row moved a chip in ' + e.key + ' "' + row.label + '": the order must read only what the reader may open');
+      }
+      // A held entry does not tip a short row over the line.
+      const short = got.rows.find((r) => !r.ranked && r.keys.length >= 2 && r.keys.length <= OVER && !ownOrder(r.keys));
+      if (short && !anyRanked && tippedHere < 3 && heldEnt) {
+        const where = linksOf(e, short.keys);
+        if (where) {
+          const extra = [];
+          for (let i = 0; i <= OVER; i++) extra.push(where.dir === 'in' ? { relation: where.rel, label: '', from: heldEnt.key, claim: null, note: null, plant: i } : { relation: where.rel, label: '', to: heldEnt.key, claim: null, note: null, plant: i });
+          // The same held entry many times would be one chip; the count that
+          // matters is of chips shown, so one is as good as thirteen. Both
+          // are tried: thirteen links, and thirteen different held entries.
+          const many = store.entities().filter((x) => !x.isStub && !vis.entity(x).open).slice(0, OVER + 1);
+          many.forEach((x, i) => { if (where.dir === 'in') extra[i].from = x.key; else extra[i].to = x.key; });
+          extra.forEach((r) => e[where.dir].push(r));
+          let g;
+          try { g = read(page(e)); } finally { extra.forEach((r) => e[where.dir].splice(e[where.dir].indexOf(r), 1)); forget(); }
+          tippedHere++; tipPlants++;
+          const now = g.rows.find((r) => r.label === short.label);
+          if (g.said || (now && now.ranked)) fail('connected order [' + st.name + ']: ' + (OVER + 1) + ' held entries added to ' + e.key + ' "' + short.label + '" (' + short.keys.length + ' shown) made the page say a row is in order: whether a row is ordered would count what is held');
+          if (!now || now.keys.join(' ') !== short.keys.join(' ')) fail('connected order [' + st.name + ']: held entries added to ' + e.key + ' "' + short.label + '" changed the chips shown or their order');
+        }
+      }
+    });
+  });
+  // The plant bites: with everything open, the same notes lift the last chip.
+  profile.reset(); profile.placeAt({ stage: 'finished' }); forget();
+  hubs.some((e) => {
+    const row = read(page(e)).rows.find((r) => r.ranked && !store.entity(r.keys[r.keys.length - 1]).isStub);
+    if (!row) return false;
+    const last = store.entity(row.keys[row.keys.length - 1]);
+    const extra = store.claims().filter((c) => (c.spoiler || 0) >= 2 && last.claims.indexOf(c.key) < 0).slice(0, 12).map((c) => c.key);
+    extra.forEach((k) => last.claims.push(k));
+    let now;
+    try { const g = read(page(e)).rows.find((r) => r.label === row.label); now = g ? g.keys.indexOf(last.key) : -1; } finally { extra.forEach((k) => last.claims.splice(last.claims.indexOf(k), 1)); forget(); }
+    if (now >= 0 && now < row.keys.length - 1) lifted++;
+    else fail('connected order [finished]: ' + extra.length + ' open notes did not lift the last chip of ' + e.key + ' "' + row.label + '" (' + (row.keys.length - 1) + ' to ' + now + '), so the test cannot bite');
+    return true;
+  });
+  profile.reset(); forget();
+  if (!ranked) fail('connected order: no row of more than ' + OVER + ' chips was found on any page, so nothing was compared');
+  if (!heldPlants) fail('connected order: nothing held could be planted at any position, so the order was not proved against what is held');
+  if (!tipPlants) fail('connected order: no short row could be given held entries, so the count of chips was not proved to be of those shown');
+  if (!lifted) fail('connected order: no plant with everything open, so the held plants were not shown to bite');
+  notes.push('connected order: ' + pages + ' page(s) with rows read at ' + STATES.length + ' positions; ' + ranked + ' row(s) of more than ' + OVER + ' in order of the shared score (' + againstList +
+    ' also read against their kind\'s list by relevance), ' + own + ' long row(s) with an order of their own and ' + kept + ' short row(s) left as recorded; ' + heldPlants +
+    ' plant(s) of held notes, held links and a held entry moved nothing; ' + tipPlants + ' plant(s) of ' + (OVER + 1) + ' held entries tipped no short row; ' + lifted + ' open plant lifted its chip');
 }
 
 /* ---------- the order of a list says nothing about what is held ----------
@@ -4710,6 +4893,64 @@ caseOf(function duringWindow() {
   }
   if (!planted) fail('during: the closing-order plant found no list to plant in');
   notes.push('during: ' + duringKeys.size + ' marked key(s); ' + rowsRead + ' row render(s) read, ' + doFirstRead + ' "Do first" section(s), ' + ledesRead + ' Before ledes compared with their rows, ' + stillRead + ' "Still open" section(s); closing order planted ' + planted + '; risk: ' + riskN + ' key(s), ' + riskRead + ' row render(s), Today compared at ' + todayRisk + ' position(s)');
+})();
+
+/* ---------- UX-046: "Do first" holds what is done before this mission ----------
+ * On every closing point's Before page, at every position: a note under
+ * "Do first" acts at this mission, by its links: it links this mission and no
+ * earlier closing mission. On a page that is not a point of no return, the
+ * chapter's point of no return gets one line ("Also before <mission>: N
+ * things") only while it is ahead of this page's mission, and the line
+ * links only when that mission may be named. Each check counts and fails on none. */
+caseOf(function doFirstHere() {
+  const rBefore = routes.find((r) => r.pattern === '/before/:mission?');
+  if (!rBefore) { fail('do first: /before/:mission? missing'); return; }
+  const pts = VCA.views.closingPoints ? VCA.views.closingPoints() : [];
+  const order = (m) => store.storyOrder(m);
+  const closing = new Map(pts.map((p) => [p.mission.key, p.mission]));
+  const sectionOf = (html, label) => { const i = html.indexOf('<section class="stack" aria-label="' + label + '">'); if (i < 0) return null; const j = html.indexOf('</section>', i); return html.slice(i, j < 0 ? html.length : j); };
+  let notesRead = 0, linesRead = 0, behindRead = 0, pagesRead = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    const where = ' [' + st.name + ']';
+    pts.forEach((p) => {
+      const m = p.mission, isPonr = !!(m.sub && m.sub.isPointOfNoReturn);
+      const html = String((rBefore.handler({ mission: m.slug }, {}) || {}).html || '');
+      const df = sectionOf(html, 'Do first');
+      if (df === null) return;
+      pagesRead++;
+      [...new Set([...df.matchAll(/href="#\/c\/([^"]+)"/g)].map((x) => decodeURIComponent(x[1])))].forEach((k) => {
+        const c = store.claim(k); if (!c) return;
+        notesRead++;
+        if (isPonr) return;   // a point of no return's own page keeps every note it has
+        if (c.entities.indexOf(m.key) < 0) fail('do first: ' + k + ' is under "Do first" on #/before/' + m.slug + ', but does not link that mission' + where);
+        const earlier = c.entities.filter((e) => e !== m.key && closing.has(e) && order(closing.get(e)) < order(m));
+        if (earlier.length) fail('do first: ' + k + ' is under "Do first" on #/before/' + m.slug + ', but acts at ' + earlier.join(', ') + ', which comes first' + where);
+      });
+      if (isPonr) return;
+      const ponrs = store.cutoffs().filter((x) => x.chapter === m.chapter && x.key !== m.key);
+      const lines = [...df.matchAll(/<p class="also-before">([\s\S]*?)<\/p>/g)].map((x) => x[1]);
+      ponrs.forEach((x) => {
+        if (order(x) < order(m)) {
+          behindRead++;
+          if (lines.length) fail('do first: #/before/' + m.slug + ' points to the point of no return ' + x.key + ', which is behind it' + where);
+        }
+      });
+      lines.forEach((l) => {
+        linesRead++;
+        if (!/^(?:<a href="#\/before\/[^"]+">)?Also before .+: \d+ things?(?:<\/a>)?$/.test(l)) fail('do first: #/before/' + m.slug + ' prints the line "' + l.replace(/<[^>]+>/g, '') + '"' + where);
+        const ahead = ponrs.filter((x) => order(x) > order(m));
+        if (!ahead.length) fail('do first: #/before/' + m.slug + ' has an "Also before" line with no point of no return ahead of it' + where);
+        const a = /href="#\/before\/([^"]+)"/.exec(l);
+        if (a && !ahead.some((x) => x.slug === a[1] && vis.entity(x).open)) fail('do first: #/before/' + m.slug + ' links #/before/' + a[1] + ', not an open point of no return ahead' + where);
+      });
+    });
+  }
+  if (!pagesRead) fail('do first: no Before page "Do first" section was read');
+  if (!notesRead) fail('do first: no note under "Do first" was read');
+  if (!linesRead) fail('do first: no "Also before" line was read');
+  if (!behindRead) fail('do first: no page with its chapter\'s point of no return behind it was read');
+  notes.push('do first: ' + pagesRead + ' Before page(s), ' + notesRead + ' note(s) under "Do first" read against their links; ' + linesRead + ' "Also before" line(s); ' + behindRead + ' page(s) with the point of no return behind, no line');
 })();
 
 /* ---------- Track's total counts a shared row once (round seven) ----------

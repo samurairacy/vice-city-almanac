@@ -35,11 +35,11 @@ on every page. Nothing already in the pages for it is to be removed.
 
 **L1. A list of more than 15 entries offers "Sort by", and the line above it names the order it is in.**
 Why: a reader cannot use a long list whose order they have to guess.
-Check: smoke "order fixture" (every long list offers the control and names its order).
+Check: smoke "order fixture" (every long list offers the control and names its order). A row of chips has no control: one of more than twelve under an entry's "Connected" is in order of relevance and the section says so once, smoke "connected order".
 
 **L2. An order reads only what the reader may open.** Take away everything held and no card moves.
 Why: an order that counts what is held tells the reader who or what matters later in the story.
-Check: smoke "order fixture" (held notes, a held link and a held mission are planted on an entry; no card may move in any order).
+Check: smoke "order fixture" (held notes, a held link and a held mission are planted on an entry; no card may move in any order); smoke "connected order" (the same on a row of chips: held notes, a link whose note is held, a link to a held entry and a held entry in the row move no chip, and thirteen held entries do not make a short row an ordered one).
 
 **L3. The default order is the one most readers want first: relevance, unless the kind has an order that is itself the information** (story order, menu order, a grade). The default is the bare address; an unknown `?sort=` falls back to it.
 Why: A to Z answers "where is X", which the find box already answers.

@@ -177,6 +177,19 @@
     });
   }
 
+  // UX-046: the closing mission a note acts at: the earliest, in story order,
+  // of the closing missions it links. Null when it links none.
+  function actsAt(c) {
+    var pts = views().closingPoints ? views().closingPoints() : [];
+    var best = null, bo = Infinity;
+    pts.forEach(function (p) {
+      if (c.entities.indexOf(p.mission.key) < 0) return;
+      var o = orderOf(p.mission);
+      if (o !== null && o < bo) { bo = o; best = p.mission; }
+    });
+    return best;
+  }
+
   function assistant(m) {
     var u = ui(), pr = profile(), s = store();
     var at = pr.bookmarkOrder(), order = orderOf(m);
@@ -217,6 +230,24 @@
 
     // Do first.
     var related = aboutMission(m, '*').concat(aboutMission(m, 'point-of-no-return'));
+    // UX-046: "Do first" holds a note only where it acts. A note acts at the
+    // earliest closing mission it links (by its links, not its words); one
+    // linking none acts here. A point of no return's own page keeps every
+    // note it has; another page gives that point one line, while it is ahead.
+    var isPonrPage = !!(m.sub && m.sub.isPointOfNoReturn);
+    var ponrAhead = isPonrPage ? [] : cutoffsInChapter(m.chapter).filter(function (p) { var o = orderOf(p); return p.key !== m.key && o !== null && order !== null && o > order; });
+    var ponrNotes = {};
+    if (!isPonrPage) {
+      var chPonr = cutoffsInChapter(m.chapter);
+      related = related.filter(function (c) {
+        // A note brought in only by its chapter's point-of-no-return tag acts there.
+        var at = actsAt(c) || (c.entities.indexOf(m.key) < 0 && chPonr.length === 1 && c.tags.indexOf('point-of-no-return') >= 0 ? chPonr[0] : null);
+        if (c.entities.indexOf(m.key) >= 0 && (!at || at.key === m.key)) return true;
+        var ahead = at && ponrAhead.filter(function (p) { return p.key === at.key; })[0];
+        if (ahead && ACTION_KINDS[c.kind] && vis().claim(c).open) (ponrNotes[ahead.key] = ponrNotes[ahead.key] || {})[c.key] = true;
+        return false;
+      });
+    }
     var seen = {}, act = [], duringNotes = [];
     // A note about a row had only inside this mission is not a step to take
     // before it: it goes with that row under "During this mission".
@@ -235,7 +266,14 @@
     out += section(u.sectionHead('Do first') +
       u.note('info', '<b>' + esc('Make a manual save in a new slot') + '</b> ' + esc('before you start it, so you can come back if anything here turns out wrong.')) +
       u.claimList(firm, { scope: 'before-do:' + sid, sort: 'impact', empty: 'No further confirmed steps are recorded for this one.' }) +
-      (soft.length ? u.sectionHead('Some players also report', { level: 3 }) + u.claimList(soft, { scope: 'before-soft:' + sid, sort: 'status', compact: true }) : ''), 'Do first');
+      (soft.length ? u.sectionHead('Some players also report', { level: 3 }) + u.claimList(soft, { scope: 'before-soft:' + sid, sort: 'status', compact: true }) : '') +
+      ponrAhead.map(function (p) {
+        var n = Object.keys(ponrNotes[p.key] || {}).length;
+        if (!n) return '';
+        // The name through the rule; a held point gets no link (its address would name it).
+        var label = 'Also before ' + u.cutoffPhrase(p) + ': ' + plural(n, 'thing');
+        return '<p class="also-before">' + (vis().entity(p).open ? '<a href="' + esc(href('before', p.key)) + '">' + esc(label) + '</a>' : esc(label)) + '</p>';
+      }).join(''), 'Do first');
 
     // During this mission (UX-039): what is had only inside it, with its notes.
     if (during.length) {

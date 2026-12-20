@@ -461,7 +461,7 @@ An open entry renders, in order:
 
    One veil follows. No notes: "Not documented yet", with a link to the "something missing" issue template.
 5. **Connected:**
-   - relations both ways in plain words, leaving out those the hub showed;
+   - relations both ways in plain words, leaving out those the hub showed. A row of more than twelve chips is in order of relevance, the same score the lists use (`VCA.views.standing`), and the section says so once above the rows; a shorter row, and a row with an order of its own (one made only of missions, or only of the pieces of a set), stays as recorded. Whether a row is put in order is counted over the chips shown, never over what is held;
    - **In the same notes**, up to 18;
    - one veil.
 6. **In the same list:** the facet's list buttons, and up to 8 siblings.

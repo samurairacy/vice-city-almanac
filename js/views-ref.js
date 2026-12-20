@@ -482,13 +482,26 @@
 
   // Chips for entries through the visibility rule, with the veil when any
   // is held. Returns { html, shown, held }.
-  function chipsVeiled(keys, scope) {
+  // chipsVeiled(keys, scope, {rank}): with rank, a row of more than
+  // RANK_OVER chips is put in order of relevance, the score the lists use
+  // (standing: billed cast, then the better documented, then A to Z). A row
+  // with an order of its own keeps it: one made only of missions (the
+  // story's) or only of collectibles (their set's numbers). The order is
+  // taken over the chips shown, and standing reads only what is open, so
+  // nothing held can move a chip. `ranked` says the row was put in order.
+  var RANK_OVER = 12;
+  function ownOrder(list) {
+    return list.every(function (x) { return x.type === 'mission'; }) || list.every(function (x) { return x.type === 'collectible'; });
+  }
+  function chipsVeiled(keys, scope, opts) {
     var list = [], seen = {};
     (keys || []).forEach(function (k) { var e = ent(k); if (e && !seen[e.key]) { seen[e.key] = true; list.push(e); } });
     var split = vis().split(list, { scope: scope });
-    var u = ui();
-    var html = split.shown.length ? '<span class="cluster hub-chips">' + split.shown.map(function (e) { return u.entityChip(e, { scope: scope }); }).join('') + '</span>' : '';
-    return { html: html, shown: split.shown, held: split.held };
+    var u = ui(), shown = split.shown;
+    var ranked = !!(opts && opts.rank) && shown.length > RANK_OVER && !ownOrder(shown);
+    if (ranked) shown = shown.slice().sort(orderCmp('rel'));
+    var html = shown.length ? '<span class="cluster hub-chips"' + (ranked ? ' data-order="rel"' : '') + '>' + shown.map(function (e) { return u.entityChip(e, { scope: scope }); }).join('') + '</span>' : '';
+    return { html: html, shown: shown, held: split.held, ranked: ranked };
   }
 
   function heldBits(held) {
@@ -2870,7 +2883,7 @@
     var s = store(), u = ui();
     var scope = sid('e', e.key) + ':conn';
     return openly(scope, function () {
-      var held = noHeld(), rows = [], inRel = {};
+      var held = noHeld(), rows = [], inRel = {}, ranked = 0;
       var codes = s.lookup('relation_type').map(function (r) { return r.code; });
       ['out', 'in'].forEach(function (dir) {
         var byRel = {};
@@ -2884,8 +2897,9 @@
         });
         Object.keys(byRel).sort(function (a, b) { return codes.indexOf(a) - codes.indexOf(b); }).forEach(function (rel) {
           relGroups(dir, rel, e, byRel[rel]).forEach(function (g) {
-            var c = chipsVeiled(g.keys, scope);
+            var c = chipsVeiled(g.keys, scope, { rank: true });
             addHeld(held, c.held);
+            if (c.ranked) ranked++;
             if (c.shown.length) rows.push({ k: g.k, v: c.html });
           });
         });
@@ -2910,7 +2924,9 @@
         }
       }
       if (!rows.length && !sharedHtml && !held.total) return '';
-      return section(u.sectionHead('Connected', { kicker: 'Linked entries' }) + ledger(rows) + sharedHtml + u.veil(heldBits(held), scope));
+      // How a long row is ordered, said once above the rows (L1).
+      var orderLine = ranked ? '<p class="muted" data-conn-order>' + esc('A row of more than ' + RANK_OVER + ' is by relevance: the entries with the most written about them come first.') + '</p>' : '';
+      return section(u.sectionHead('Connected', { kicker: 'Linked entries' }) + orderLine + ledger(rows) + sharedHtml + u.veil(heldBits(held), scope));
     });
   }
 
