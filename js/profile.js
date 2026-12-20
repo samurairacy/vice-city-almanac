@@ -203,8 +203,13 @@
     // UX-096: the limit goes back only where the move itself lifted it
     // (finishing) and it still stands where the move left it. A limit the
     // reader set after the move is theirs: an undo of the move never
-    // changes it, so it can never show what they asked to have held.
-    if (undo.lifted && state.ceiling === 3 && state.horizon === 'all') { state.ceiling = undo.ceiling; state.horizon = undo.horizon; }
+    // changes it, so it can never show what they asked to have held. Each
+    // of the two settings is judged on its own: a reader who changed one
+    // after finishing does not keep the lift on the other.
+    if (undo.lifted) {
+      if (state.ceiling === 3) state.ceiling = undo.ceiling;
+      if (state.horizon === 'all') state.horizon = undo.horizon;
+    }
     undo = null;
     save();
     notify({ position: true });

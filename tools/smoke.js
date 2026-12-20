@@ -5443,6 +5443,122 @@ caseOf(function restoreUndoRules() {
   }
 })();
 
+// UX-096: an undo of a move never changes the spoiler limit or "how far
+// ahead" unless the move itself changed them (finishing lifts both), and then
+// only while they still stand where the move left them, each setting judged
+// on its own: a finish, then only the limit lowered, and the undo must not
+// leave "the whole game" on. For a plain move with
+// and without a bell, a finish by "Mark done", a finish from the mission
+// picker, from You's chapter picker and from setup, and You's chapter picker
+// to another chapter: make the move, set the limit and the horizon to other
+// values with You's own control (both, or one alone), press each undo on offer (the toast's, the
+// bell's, "Done for now" then the line "Undo: ..." on You): both are the ones
+// the reader set, and the place is back. And the untouched path: finish,
+// change nothing, undo: the limit from before the finish is back.
+caseOf(function undoLimitRules() {
+  const A = VCA._acts, rMe = routes.find((r) => r.pattern === '/me');
+  const need = ['advance', 'bell-undo', 'pick-mission', 'me-chapter', 'setup-stage', 'undo-move', 'me-set', 'me-reset-confirm'];
+  if (need.some((n) => !A[n]) || !rMe || !VCA.views.trackedItems) { fail('undo and limit: an act it needs, or the /me route, is missing'); return; }
+  const order = (m) => store.storyOrder(m);
+  const story = store.missions().filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b));
+  const closes = {};
+  VCA.views.trackedItems().forEach((it) => { if (it.cutoff) closes[it.cutoff] = true; });
+  const last = story[story.length - 1], penult = story[story.length - 2];
+  // A mission well inside the story whose successor closes something (a bell) and one whose successor closes nothing (a toast).
+  const inner = story.slice(2, story.length - 4);
+  const beforeBell = inner.find((m, i) => closes[(story[story.indexOf(m) + 1] || {}).key]);
+  const beforeQuiet = inner.find((m) => !closes[(story[story.indexOf(m) + 1] || {}).key]);
+  if (!last || !penult || !beforeBell || !beforeQuiet) { fail('undo and limit: the story gives no mission before a closing point, or none before a quiet one'); return; }
+  const keep = { sheet: VCA.sheet, toast: VCA.toast, rerender: VCA.rerender, go: VCA.go };
+  let rec;
+  const body = { innerHTML: '', contains: () => true, querySelector: () => null, querySelectorAll: () => [] };
+  const stand = () => {
+    rec = { toast: null, html: '' };
+    let open = false, onClose = null;
+    VCA.sheet = {
+      open: (o) => { open = true; body.innerHTML = o.html; rec.html = o.html; onClose = o.onClose || null; },
+      close: () => { if (!open) return; open = false; rec.html = ''; const f = onClose; onClose = null; if (f) f(); },
+      isOpen: () => open, body: () => (open ? body : null)
+    };
+    VCA.toast = (msg, o) => { rec.toast = { msg, undo: (o && o.undo) || null }; };
+    VCA.rerender = () => {};
+    VCA.go = () => {};
+  };
+  const pick = (m) => ({ querySelector: () => ({ value: String(order(m)) }), getAttribute: (k) => (k === 'data-chapter' ? String(m.chapter) : k === 'data-bell' ? '1' : null) });
+  const MOVES = [
+    { name: 'Mark done where nothing closes', from: beforeQuiet, lifts: false, press: () => A.advance(null, {}, {}) },
+    { name: 'Mark done into a closing point', from: beforeBell, lifts: false, press: () => A.advance(null, {}, {}) },
+    { name: 'You\'s chapter picker to another chapter', from: beforeQuiet, lifts: false, press: () => A['me-chapter']({ value: String(beforeQuiet.chapter >= 5 ? 4 : beforeQuiet.chapter + 1) }, {}, {}) },
+    { name: 'a finish by Mark done', from: penult, lifts: true, press: () => A.advance(null, {}, {}) },
+    { name: 'a finish from the mission picker', from: penult, lifts: true, press: () => A['pick-mission'](pick(last), {}, {}) },
+    { name: 'a finish from You\'s chapter picker', from: beforeQuiet, lifts: true, press: () => A['me-chapter']({ value: 'finished' }, {}, {}) },
+    { name: 'a finish from setup', from: beforeQuiet, lifts: true, press: () => A['setup-stage'](null, {}, { value: 'finished' }) }
+  ];
+  // What the reader presses after the move: both settings (lower, higher, mixed), or one alone.
+  const SETS = [null, { ceiling: 0, horizon: 'chapter' }, { ceiling: 3, horizon: 'all' }, { ceiling: 2, horizon: 'all' }, { ceiling: 3, horizon: 'chapter' }, { ceiling: 0, horizon: 'next' },
+    { ceiling: 0 }, { ceiling: 2 }, { horizon: 'chapter' }, { horizon: 'next' }];
+  const said = (x) => (x.ceiling !== undefined ? 'limit ' + x.ceiling : '') + (x.ceiling !== undefined && x.horizon !== undefined ? ' and ' : '') + (x.horizon !== undefined ? '"' + x.horizon + '"' : '');
+  const LIFT = { ceiling: 3, horizon: 'all' };
+  const START = [{ ceiling: 1, horizon: 'next' }, { ceiling: 2, horizon: 'chapter' }];
+  const lineOnYou = () => /data-act="undo-move"/.test(String(rMe.handler({}, {}).html));
+  // Each returns false when that undo is not on offer for this move.
+  const UNDOS = {
+    'the toast': () => { if (!rec.toast || !rec.toast.undo) return false; rec.toast.undo(); },
+    'the bell': () => { if (!/data-act="bell-undo"/.test(rec.html)) return false; A['bell-undo'](null, {}, {}); },
+    'the line on You': () => { if (VCA.sheet.isOpen()) VCA.sheet.close(); if (!lineOnYou()) return false; A['undo-move'](null, {}, {}); }
+  };
+  const pressed = { 'the toast': 0, 'the bell': 0, 'the line on You': 0 };
+  let trials = 0, untouched = 0, lifted = 0, alone = 0;
+  try {
+    MOVES.forEach((mv) => {
+      START.forEach((st0) => {
+        SETS.forEach((set) => {
+          Object.keys(UNDOS).forEach((un) => {
+            stand();
+            // As a reader who reset and set a place: the page's own reset forgets the last move.
+            A['me-reset-confirm'](null, {}, {});
+            profile.placeAt({ mission: mv.from.key });
+            profile.set({ ceiling: st0.ceiling, horizon: st0.horizon });
+            rec.toast = null;
+            const at = profile.bookmarkOrder(), where = ' (' + mv.name + ', from limit ' + st0.ceiling + ' and "' + st0.horizon + '", ' + (set ? 'then ' + said(set) + ' pressed' : 'nothing set since') + ', undone by ' + un + ')';
+            mv.press();
+            const mid = profile.get();
+            if (mv.lifts && (mid.stage !== 'finished' || mid.ceiling !== 3 || mid.horizon !== 'all')) { fail('undo and limit: the move did not finish the story and lift the limit' + where); return; }
+            if (!mv.lifts && (mid.ceiling !== st0.ceiling || mid.horizon !== st0.horizon)) { fail('undo and limit: a move that is not a finish changed the limit' + where); return; }
+            if (set) {
+              // The reader's own control on You. A press that raises no toast leaves the move's toast up.
+              const t = rec.toast;
+              if (set.ceiling !== undefined) A['me-set'](null, {}, { field: 'ceiling', value: String(set.ceiling) });
+              if (set.horizon !== undefined) A['me-set'](null, {}, { field: 'horizon', value: set.horizon });
+              if (rec.toast !== t) { fail('undo and limit: setting the limit on You raised a toast, so the case no longer reads the move\'s' + where); return; }
+            }
+            if (UNDOS[un]() === false) return;
+            pressed[un]++; trials++;
+            const p = profile.get();
+            if (profile.bookmarkOrder() !== at || p.stage === 'finished') fail('undo and limit: the undo did not put the place back' + where);
+            // What is owed, setting by setting: the reader's own where they pressed one, unless it is the very
+            // value the lift left (it cannot be told from "untouched"); otherwise the one from before the move.
+            const want = {};
+            ['ceiling', 'horizon'].forEach((f) => {
+              const theirs = set && set[f] !== undefined && !(mv.lifts && set[f] === LIFT[f]);
+              want[f] = theirs ? set[f] : st0[f];
+            });
+            if (set && (set.ceiling === undefined || set.horizon === undefined)) alone++;
+            if (p.ceiling !== want.ceiling || p.horizon !== want.horizon) fail('undo and limit: after the undo the limit is ' + p.ceiling + ' and "' + p.horizon + '", owed ' + want.ceiling + ' and "' + want.horizon + '"' + where);
+            if (!set) untouched++;
+            if (!set && mv.lifts) lifted++;
+          });
+        });
+      });
+    });
+  } finally {
+    VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go;
+    profile.reset();
+  }
+  if (!pressed['the toast'] || !pressed['the bell'] || !pressed['the line on You'] || !lifted || !alone) fail('undo and limit: ground too small (toast ' + pressed['the toast'] + ', bell ' + pressed['the bell'] + ', line ' + pressed['the line on You'] + ', finishes undone untouched ' + lifted + ')');
+  notes.push('undo and limit: ' + MOVES.length + ' kinds of move, ' + trials + ' undo(s) pressed (the toast ' + pressed['the toast'] + ', the bell ' + pressed['the bell'] + ', the line on You ' + pressed['the line on You'] + '); ' + (trials - untouched) + ' after the reader set the limit (' + alone + ' with one setting alone), ' + untouched + ' untouched, ' + lifted + ' of them a finish whose lift came back');
+})();
+
 // UX-095: "missed" and "not sure" are answers about a thing that has
 // closed. For every tracked thing with a closing mission: placed before that
 // mission, a stored "missed" reads open, counts as open on its list and its
