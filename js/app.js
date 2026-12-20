@@ -382,6 +382,9 @@
 
   VCA.sheet = {
     open: function (opts) {
+      // Boot finds the element; a sheet opened before boot (the smoke
+      // harness, which never boots) looks it up itself.
+      if (!sheetEl) sheetEl = doc.getElementById('sheet');
       if (!sheetEl) return;
       opts = opts || {};
       var title = sheetEl.querySelector('[data-sheet-title]'), body = sheetEl.querySelector('[data-sheet-body]');
@@ -415,9 +418,20 @@
       if (sheetReturn && doc.contains(sheetReturn)) sheetReturn.focus({ preventScroll: true });
       sheetReturn = null;
       if (cb) cb();
+      // UX-107: what a closed sheet said is not kept in the page, hidden,
+      // under whatever profile comes next (a bell's mission, a backup's
+      // text). Emptied once onClose has run, and only if that did not open
+      // another sheet. The sheet has no closing transition: hidden is set
+      // above, so nothing is drawn empty.
+      if (sheetEl.hidden) {
+        var t = sheetEl.querySelector('[data-sheet-title]'), bd = sheetEl.querySelector('[data-sheet-body]');
+        if (t) t.textContent = '';
+        if (bd) bd.innerHTML = '';
+      }
     },
     isOpen: function () { return !!sheetEl && !sheetEl.hidden; },
-    body: function () { return sheetEl ? sheetEl.querySelector('[data-sheet-body]') : null; }
+    // A closed sheet has no body to read or draw into.
+    body: function () { return sheetEl && !sheetEl.hidden ? sheetEl.querySelector('[data-sheet-body]') : null; }
   };
 
   /* ---------- toast ---------- */
@@ -470,6 +484,17 @@
       b.setAttribute('data-act', 'toast-undo');
       b.textContent = opts.undoLabel || 'Undo';
       box.appendChild(b);
+    }
+    // opts.go: { label, href }, a page the message points at (UX-103:
+    // Catch up, after a move that brought earlier answers back).
+    if (opts.go && opts.go.href) {
+      var g = doc.createElement('button');
+      g.type = 'button';
+      g.className = 'toast__undo';
+      g.setAttribute('data-act', 'toast-go');
+      g.setAttribute('data-href', opts.go.href);
+      g.textContent = opts.go.label || 'Open';
+      box.appendChild(g);
     }
     toastEl.appendChild(box);
     toastTimer = window.setTimeout(function () { toastEl.innerHTML = ''; toastUndo = null; }, opts.ms || (toastUndo ? 6000 : 3500));
@@ -572,6 +597,11 @@
   /* ---------- built-in actions ---------- */
 
   VCA.act('sheet-close', function () { VCA.sheet.close(); });
+
+  VCA.act('toast-go', function (el, ev, d) {
+    clearToast();
+    if (d.href) VCA.go(d.href);
+  });
 
   VCA.act('toast-undo', function () {
     var fn = toastUndo;

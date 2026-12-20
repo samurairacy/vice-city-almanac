@@ -1129,7 +1129,7 @@
   });
 
   act('me-chapter', function (el) {
-    var v = el.value, pr = profile();
+    var v = el.value, pr = profile(), from = pr.bookmarkOrder();
     if (v === 'finished') {
       var undo = finishStory();
       noteMove('Story finished');
@@ -1141,7 +1141,14 @@
     else if (+v >= 1 && +v <= 5) pr.placeAt({ chapter: +v });
     else return;
     noteMove('Position changed');
-    VCA.toast('Position changed', { undo: function () { pr.undoAdvance(); forgetMove(); rerender(); } });
+    // UX-103: a move by chapter rings no bell (Catch up takes what closed),
+    // so the toast says when earlier answers stand again, by the bell's own
+    // count, and points at Catch up. Nothing for a move back.
+    var back = VCA.views.answersBack ? VCA.views.answersBack(from, pr.bookmarkOrder()).length : 0;
+    VCA.toast('Position changed' + (back ? '. ' + VCA.views.answersBackLine(back) : ''), {
+      undo: function () { pr.undoAdvance(); forgetMove(); rerender(); },
+      go: back ? { label: 'Catch up', href: href('page', 'catch-up') } : null
+    });
     rerender();
   });
 

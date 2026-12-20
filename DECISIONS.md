@@ -3030,3 +3030,15 @@ The thirteenth pass found an open closing bell outliving another tab's reset, an
 | An ordinary change from another tab (a tick, a star, a move, a limit) | Ends none of these |
 
 The console's fault was found by reading: its engine is the site's one third-party fetch and a reviewer does not press it without the owner's word, so its case stands in for the press. A pass is clean when this list was read.
+
+## D-107 · 2026-12-21 · A closed sheet keeps nothing, and the page is read for what it does not draw
+
+Pressing the day's fix by hand, the review found that a closed sheet stayed in the page with its words, hidden, until another sheet opened: after a move back, or another tab's restore, the closed bell's markup still named a mission the reader's place now holds back. Nothing was drawn. The rule is that what is withheld is not in the page in any form.
+
+| Question | Ruling |
+| --- | --- |
+| A closed sheet | Closing empties its title and body, after the sheet's own closing step has run. A closed sheet has no body to read or draw into |
+| A toast that has gone | Already leaves nothing; read and confirmed |
+| Whether anything else is in the page and not drawn | Asked once of the whole document, not of the sheet: at three positions over a worked walk, every text node not drawn, every attribute value, every field's value, the title and the history state were put to the rule's own tests. The closed sheet was the only member. Shut folds, labels for screen readers and a select's options are drawn by the views through the rule and hold nothing it would change. That reading is kept as a loop and run at each pass |
+| A move by chapter that brings earlier answers back | Its toast says how many stand again and offers Catch up. Setup says nothing more: it has no line about the move and gets no new one |
+| A bell of one thing, answered | "1 thing closed when you went past the mission. Answered." |

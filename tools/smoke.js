@@ -5224,7 +5224,7 @@ caseOf(function closingBellRules() {
       close: () => { if (!open) return; open = false; rec.closed++; const f = rec.onClose; rec.onClose = null; if (f) f(); },
       isOpen: () => open, body: () => (open ? body : null)
     };
-    VCA.toast = (msg, o) => rec.toasts.push({ msg, undo: !!(o && o.undo) });
+    VCA.toast = (msg, o) => rec.toasts.push({ msg, undo: !!(o && o.undo), go: o && o.go ? o.go.href : null });
     VCA.rerender = () => {};
   };
   // The bell's buttons under its first line, before any row or group.
@@ -5378,6 +5378,35 @@ caseOf(function closingBellRules() {
       if (rec.toasts.length !== 1) fail('closing bell: Mark done with every thing ticked done raised ' + rec.toasts.length + ' toast(s)');
       read.silent++;
     }
+    // UX-103: a move by chapter on You rings no bell; its toast says how
+    // many earlier answers stand again, by the bell's count, and points at
+    // Catch up. The path pressed at pass 13: six answered "missed" at Coming
+    // Home, back to Feng Shui, the chapter picker to Chapter 2. An answer
+    // behind the reader already (not brought back) is not counted.
+    if (A['me-chapter'] && one && views.answersBack) {
+      stand(); profile.reset(); profile.placeAt({ mission: before(one).key });
+      const behind = cuts.find((m) => order(m) < order(before(one)));
+      if (behind) VCA.track.set(byCut[behind.key][0].key, 'missed');
+      byCut[one.key].forEach((it) => VCA.track.set(it.key, 'missed'));
+      const n6 = byCut[one.key].length;
+      A['me-chapter']({ value: '2' }, {}, {});
+      const t = rec.toasts[rec.toasts.length - 1] || {};
+      const want = 'Position changed. ' + n6 + ' answers you gave earlier stand again.';
+      if (rec.opened) fail('closing bell: the chapter picker opened a bell');
+      if (t.msg !== want) fail('closing bell: the chapter picker past ' + one.key + ' with ' + n6 + ' earlier answers says "' + t.msg + '", not "' + want + '"');
+      if (!t.undo || !t.go || !/catch-up/.test(t.go)) fail('closing bell: the toast of returning answers has ' + (t.undo ? '' : 'no undo, ') + (t.go ? 'a link to ' + t.go : 'no link to Catch up'));
+      // Back to Chapter 1: a move back says "Position changed" as before.
+      stand();
+      A['me-chapter']({ value: '1' }, {}, {});
+      const t2 = rec.toasts[rec.toasts.length - 1] || {};
+      if (t2.msg !== 'Position changed' || t2.go) fail('closing bell: a move back by chapter says "' + t2.msg + '"' + (t2.go ? ' with a link' : ''));
+      // A move that brings no answer back: "Position changed" as before.
+      stand(); profile.reset(); profile.placeAt({ chapter: 1 });
+      A['me-chapter']({ value: '2' }, {}, {});
+      const t3 = rec.toasts[rec.toasts.length - 1] || {};
+      if (t3.msg !== 'Position changed' || t3.go) fail('closing bell: a move by chapter that brings no answer back says "' + t3.msg + '"' + (t3.go ? ' with a link' : ''));
+      read.chapterMove = 1;
+    } else fail('closing bell: me-chapter, a closing mission or views.answersBack is missing');
     // UX-100: a bell of one thing asks "Did you get it?".
     const lone = cuts.find((m) => byCut[m.key].length === 1 && before(m));
     if (!lone) fail('closing bell: no closing mission with one row to ring');
@@ -5388,6 +5417,14 @@ caseOf(function closingBellRules() {
       if (rec.opened !== 1) fail('closing bell: Mark done into ' + lone.key + ', where one thing closes, opened ' + rec.opened + ' bell(s)');
       else if (!/^1 thing closed [^<]*\. Did you get it\?$/.test(first)) fail('closing bell: the bell of one thing opens "' + first + '", not "1 thing closed … Did you get it?" (' + lone.key + ')');
       read.lone = 1;
+      // UX-104: answered, the bell of one says "Answered.", not "All of them".
+      if (rec.opened === 1) {
+        VCA.track.set(byCut[lone.key][0].key, 'missed');
+        body.innerHTML = '';
+        A['sheet-redraw'](body, {}, {});
+        const first2 = ((body.innerHTML.match(/<p>([\s\S]*?)<\/p>/) || [])[1] || '');
+        if (!/^1 thing closed [^<]*\. Answered\.$/.test(first2)) fail('closing bell: the bell of one thing, answered, opens "' + first2 + '", not "1 thing closed … Answered." (' + lone.key + ')');
+      }
       VCA.sheet.close();
     }
     // 4. The mission picker (Be more exact) across a closing point.
@@ -5422,7 +5459,7 @@ caseOf(function closingBellRules() {
     read.piles++;
     profile.reset();
   }
-  notes.push('closing bell: Mark done ' + read.single + ', jumps ' + read.jump + ' and ' + read.many + ' over twelve rows, ' + read.silent + ' move with no bell, ' + read.picker + ' picker, ' + read.bulk + ' group answer in the bell, ' + (read.returned || 0) + ' bell of returning answers, ' + (read.lone || 0) + ' bell of one; Catch up piles ' + read.piles);
+  notes.push('closing bell: Mark done ' + read.single + ', jumps ' + read.jump + ' and ' + read.many + ' over twelve rows, ' + read.silent + ' move with no bell, ' + read.picker + ' picker, ' + read.bulk + ' group answer in the bell, ' + (read.returned || 0) + ' bell of returning answers, ' + (read.lone || 0) + ' bell of one, ' + (read.chapterMove || 0) + ' move by chapter; Catch up piles ' + read.piles);
 })();
 
 /* ---------- UX-011: #/stuck pages its groups; "Where you are" first ----------
@@ -5683,6 +5720,67 @@ caseOf(function peekResetRules() {
   }
   if (!peeks || read < 6) fail('peek and reset: ground too small (' + peeks + ' peeks, ' + read + ' pages compared)');
   notes.push('peek and reset: ' + peeks + ' peek(s) pressed on a held entry and a later chapter; after the page\'s reset, after a restore and after "Undo the restore" none is open and ' + read + ' page(s) render as for a reader who pressed nothing');
+})();
+
+// UX-107: a closed sheet keeps nothing it said. The real VCA.sheet runs
+// here over a stand-in #sheet element (the shell is not booted): after the
+// bell's "Done for now", the bell's undo, the backup sheet's Close, the
+// reset sheet's "Keep my progress" and its confirm, and another tab's
+// replace (app.js dropStanding), the sheet's title and body are empty, so
+// no mission, no answer and no backup text stays in the page, hidden.
+caseOf(function sheetEmptyRules() {
+  const A = VCA._acts, views = VCA.views;
+  if (!A.advance || !A['sheet-close'] || !A['bell-undo'] || !A['me-export'] || !A['me-reset'] || !A['me-reset-confirm'] || !VCA.dropStanding || !views.trackedItems) { fail('sheet empty: an act, the bell or dropStanding is missing'); return; }
+  const keep = { toast: VCA.toast, rerender: VCA.rerender, go: VCA.go, get: win.document.getElementById };
+  const title = { textContent: '' };
+  const body = { innerHTML: '', scrollTop: 0, querySelectorAll: () => [], querySelector: () => null, contains: () => true };
+  // app.js keeps the element it found. Once the case ends the stand-in
+  // stays closed whatever is asked of it, so later cases meet a sheet that
+  // opens nothing, as before this case ran.
+  let live = true, hid = true;
+  const el = Object.assign(fakeEl(), { focus: noop });
+  Object.defineProperty(el, 'hidden', { get: () => (live ? hid : true), set: (v) => { if (live) hid = !!v; } });
+  el.querySelector = (sel) => (sel === '[data-sheet-title]' ? title : sel === '[data-sheet-body]' ? body : sel === '.sheet-panel' ? null : null);
+  win.document.getElementById = (id) => (id === 'sheet' ? el : keep.get(id));
+  VCA.rerender = () => {}; VCA.go = () => {};
+  const order = (m) => store.storyOrder(m);
+  const byCut = {};
+  views.trackedItems().forEach((it) => { if (it.cutoff) (byCut[it.cutoff] = byCut[it.cutoff] || []).push(it); });
+  const story = store.missions().filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b));
+  const before = (m) => story.filter((x) => order(x) < order(m)).pop();
+  const one = story.find((m) => byCut[m.key] && byCut[m.key].length >= 2 && byCut[m.key].length <= 12 && before(m));
+  let closed = 0;
+  const shut = (how) => {
+    if (VCA.sheet.isOpen()) fail('sheet empty: ' + how + ' left the sheet open');
+    if (title.textContent || body.innerHTML) fail('sheet empty: after ' + how + ' the closed sheet still holds ' + (title.textContent ? 'its title "' + title.textContent + '"' : '') + (body.innerHTML ? ' ' + body.innerHTML.length + ' characters of body' : ''));
+    if (VCA.sheet.body()) fail('sheet empty: after ' + how + ' VCA.sheet.body() still hands out the closed body');
+    closed++;
+  };
+  const opened = (what) => {
+    if (!VCA.sheet.isOpen() || !title.textContent || !body.innerHTML) { fail('sheet empty: ' + what + ' did not open a sheet with a title and a body, so the case cannot bite'); return false; }
+    return true;
+  };
+  const bell = () => { profile.reset(); profile.placeAt({ mission: before(one).key }); A.advance(null, {}, {}); return opened('Mark done into ' + one.key); };
+  try {
+    if (!one) { fail('sheet empty: no closing mission with two to twelve rows'); return; }
+    if (bell()) { A['sheet-close'](null, {}, {}); shut('the bell\'s "Done for now"'); }
+    if (bell()) { A['bell-undo'](null, {}, {}); shut('the bell\'s undo of the move'); }
+    if (bell()) { VCA.dropStanding({ external: true, replaced: true }); shut('another tab\'s reset or restore'); }
+    profile.reset(); profile.placeAt({ chapter: 2 });
+    A['me-export'](null, {}, {});
+    if (opened('the backup')) { A['sheet-close'](null, {}, {}); shut('the backup sheet\'s Close'); }
+    A['me-reset'](null, {}, {});
+    if (opened('Reset everything')) { A['sheet-close'](null, {}, {}); shut('the reset sheet\'s "Keep my progress"'); }
+    A['me-reset'](null, {}, {});
+    if (opened('Reset everything')) { A['me-reset-confirm'](null, {}, {}); shut('the reset sheet\'s confirm'); }
+  } finally {
+    if (VCA.sheet.isOpen()) VCA.sheet.close();
+    live = false; title.textContent = ''; body.innerHTML = '';
+    VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go; win.document.getElementById = keep.get;
+    profile.reset();
+  }
+  if (closed < 6) fail('sheet empty: ground too small (' + closed + ' closes read)');
+  notes.push('sheet empty: the real sheet over a stand-in element; ' + closed + ' closes (the bell\'s Done for now, its undo, another tab\'s replace, the backup, the reset\'s cancel and confirm) leave its title and body empty');
 })();
 
 // UX-101: a later chapter's "Story missions", peeked, shows what every other

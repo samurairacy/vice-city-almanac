@@ -119,11 +119,11 @@
     var open = items.filter(function (it) { return track().state(it.key) === 'open'; }).length;
     var out = '<p>' + esc(plural(items.length, 'thing') + ' closed when you went past ' + u.cutoffPhrase(last) +
       (groups.length > 1 ? ', at ' + groups.length + ' places' : '') + '. ' +
-      (open === items.length ? (items.length === 1 ? 'Did you get it?' : 'Did you get them?') : open ? open + ' not answered yet.' : 'All of them answered.')) + '</p>';
+      (open === items.length ? (items.length === 1 ? 'Did you get it?' : 'Did you get them?') : open ? open + ' not answered yet.' : items.length === 1 ? 'Answered.' : 'All of them answered.')) + '</p>';
     // UX-099: answers given before the reader moved back stand again now
     // the mission is passed again: say so, so they are not taken as new.
-    var back = (bell.back || []).filter(function (k) { var st = track().state(k); return st === 'missed' || st === 'unsure'; }).length;
-    if (back) out += '<p>' + esc((back === 1 ? 'An answer you gave earlier stands' : back + ' answers you gave earlier stand') + ' again. Change any that is no longer true.') + '</p>';
+    var back = (bell.back || []).filter(isAnswer).length;
+    if (back) out += '<p>' + esc(backLine(back) + ' Change any that is no longer true.') + '</p>';
     out += '<div class="cluster bell-top">' + u.btn('Done for now', { act: 'sheet-close', kind: 'primary' }) +
       (bell.undo ? u.btn(bellUndoLabel(), { act: 'bell-undo', kind: 'ghost', icon: 'undo' }) : '') + '</div>';
     if (many) out += '<p>' + esc('Too many to go through here. Answer a whole group below, or go through them one at a time on Catch up.') + '</p>' +
@@ -140,6 +140,26 @@
     return '<div class="stack">' + out + '<div class="cluster">' + u.btn('Done for now', { act: 'sheet-close', kind: 'primary' }) + '</div></div>';
   }
 
+  // UX-099, UX-103: the earlier answers a move brings back. The missions
+  // are the ones the move passed, so a "missed" or "not sure" on their
+  // things read open until now (UX-095): it was given before the reader
+  // moved back. One count for the bell and for a move's toast.
+  function isAnswer(k) { var st = track().state(k); return st === 'missed' || st === 'unsure'; }
+  function answersBack(missionKeys) {
+    return closingItems(missionKeys).filter(function (it) { return isAnswer(it.key); }).map(function (it) { return it.key; });
+  }
+  function backLine(n) { return (n === 1 ? 'An answer you gave earlier stands' : n + ' answers you gave earlier stand') + ' again.'; }
+  // The story missions a move from one place to another passes: after
+  // `from`, up to and including `to`. None for a move back.
+  function passed(from, to) {
+    var out = [];
+    store().missions().forEach(function (m) { var o = orderOf(m); if (o !== null && o > from && o <= to) out.push(m.key); });
+    return out;
+  }
+  VCA.views = VCA.views || {};
+  VCA.views.answersBack = function (from, to) { return answersBack(passed(from, to)); };
+  VCA.views.answersBackLine = backLine;
+
   // Opens the bell when anything that closed at these missions is still
   // open, or when an earlier answer came back with the move; says whether it
   // did, so the move's own toast is raised only when no bell carries the
@@ -150,13 +170,13 @@
   function ringBell(missionKeys, opts) {
     var items = closingItems(missionKeys);
     var open = items.filter(function (it) { return track().state(it.key) === 'open'; });
-    var back = items.filter(function (it) { var st = track().state(it.key); return st === 'missed' || st === 'unsure'; });
+    var back = answersBack(missionKeys);
     if (!open.length && !back.length) return false;
     opts = opts || {};
     var was = {};
     items.forEach(function (it) { was[it.key] = track().state(it.key); });
     bell = { missions: missionKeys, undo: opts.undo || null, undoLabel: opts.undoLabel || null, was: was,
-      back: back.map(function (it) { return it.key; }) };
+      back: back };
     VCA.sheet.open({
       title: 'Closing bell',
       html: bellHtml(),
