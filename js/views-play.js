@@ -805,6 +805,8 @@
   }
   function ofCount(n, all, want) { return want ? n + ' of ' + all : n; }
 
+  // What a list's find box reads, said where it finds nothing.
+  var FIND_READS = 'The find reads what a row prints: its name, its kind and its note.';
   function trackList(params, query) {
     var u = ui(), pr = profile();
     var cl = store().checklist(params.list);
@@ -921,10 +923,10 @@
     var orderLine = closers > 1 ? '<p class="muted">' + esc('In the order they close, soonest first. Rows that do not close come after.') + '</p>' : '';
     var listOut = '';
     if (want && !todo.length && !missed.length && !done.length) {
-      listOut += u.empty('none', 'No row on this list matches “' + find + '”.', { action: { label: 'Show every row', href: href('checklist', cl.key), kind: 'quiet' } });
+      listOut += u.empty('none', 'No row on this list matches “' + find + '”. ' + FIND_READS, { action: { label: 'Show every row', href: href('checklist', cl.key), kind: 'quiet' } });
     } else {
       listOut += section(u.sectionHead('To do', { count: want ? ofCount(todo.length, todoAll, want) : todo.length || null }) + orderLine +
-        (todo.length ? todoHtml : u.empty('none', want ? 'No row to do matches “' + find + '”.' : items.length ? 'Nothing left to do on this list.' : 'This list has no items yet.')), 'To do');
+        (todo.length ? todoHtml : u.empty('none', want ? 'No row to do matches “' + find + '”. ' + FIND_READS : items.length ? 'Nothing left to do on this list.' : 'This list has no items yet.')), 'To do');
       if (missed.length) listOut += section(u.sectionHead('Missed', { count: ofCount(missed.length, missedAll, want) }) + u.checkList(missed, opts), 'Missed');
       if (done.length) listOut += section((want ? u.sectionHead('Done', { level: 3, count: ofCount(done.length, doneAll, want) }) : '') + u.checkList(done, Object.assign({}, opts, { foldDone: !want })), 'Done');
     }

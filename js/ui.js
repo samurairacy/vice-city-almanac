@@ -1857,6 +1857,13 @@
     // A note opening "Probably not missable:" says what the calm tag says; the tag keeps it.
     var noteText = item.note && unlikelyMissable(item) ? item.note.replace(/^probably not missable\b[:;,.]?\s*/i, '') : item.note;
     if (noteText && noteText !== item.note) noteText = noteText.charAt(0).toUpperCase() + noteText.slice(1);
+    // The class of a weapon or a vehicle: it is the word a reader types into
+    // a list's find box ("pistol", "shotgun"), and the find reads only what a
+    // row prints. Said only when the row and the entry itself are open.
+    if (v.open && ent && (ent.type === 'weapon' || ent.type === 'vehicle') && visEntity(ent).open) {
+      var kindOf = kindLabel(ent);
+      if (kindOf) meta.push(esc(kindOf));
+    }
     if (v.open && noteText) meta.push(esc(noteText));
     if (item.chapter) meta.push(chapterShown(item.chapter) ? 'Ch ' + esc(item.chapter) : 'Later');
     if (item.platform) meta.push(esc(item.platform === 'ps5' ? 'PS5 only' : 'Xbox only'));

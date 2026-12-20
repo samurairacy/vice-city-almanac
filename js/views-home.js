@@ -1451,7 +1451,7 @@
   }
 
   // The reader's place as one line in the welcome band (D-091, second pass).
-  function frontPlace() {
+  function frontPlace(lines) {
     var u = ui(), pr = profile(), p = pr.get();
     if (!pr.isSet()) {
       // PLACEHOLDER
@@ -1467,7 +1467,10 @@
     }
     var f = personalFigure(p);
     return '<p class="fp-place">' + where + ' <a href="' + esc(f.href) + '">' + esc(f.text) + '</a>. ' +
-      '<a href="' + esc(href('page', 'today')) + '">Open Today</a> · <a href="' + esc(href('page', 'me')) + '">Change</a></p>';
+      '<a href="' + esc(href('page', 'today')) + '">Open Today</a> · ' +
+      // What the brief says in this line: the known problems where the reader is.
+      (lines || briefLines()).filter(function (l) { return l.place; }).map(function (l) { return l.html + ' · '; }).join('') +
+      '<a href="' + esc(href('page', 'me')) + '">Change</a></p>';
   }
 
   // The brief of the next hour (UX-I01): up to three lines for a reader who
@@ -1485,11 +1488,26 @@
     during: 'can only be had during it',
     risk: 'can be lost during it'
   };
+  // The closing point the brief speaks of. A point where nothing closes at
+  // the start (every open row is had, or can be lost, inside the mission)
+  // asks nothing of the reader until they reach it, so it earns the line only
+  // within BRIEF_NEAR story missions. Past that the line goes to the first
+  // point further on that the reader can act on now: one where something
+  // closes at the start, or a point of no return.
+  var BRIEF_NEAR = 3;
+  function briefPoint() {
+    var ahead = closingAhead();
+    for (var i = 0; i < ahead.length; i++) {
+      if (missionsUntil(ahead[i]) <= BRIEF_NEAR || ahead[i].ponr ||
+        openAt(ahead[i]).some(function (it) { return !BRIEF_WINDOWS[it.window]; })) return ahead[i];
+    }
+    return null;
+  }
   function briefLines() {
     var u = ui(), pr = profile(), p = pr.get(), s = store(), v = vis(), lines = [];
     if (!pr.isSet() || p.stage !== 'playing') return lines;
     var scope = { scope: 'front-brief' };
-    var point = nextClosing();
+    var point = briefPoint();
     if (point) {
       // The line is worded from the rows still open, a count for each window
       // (UX-039). Rows that close when the mission starts are "not ticked";
@@ -1509,8 +1527,13 @@
       // Before page's ("Before", "During") and is dropped: the line says
       // which mission, and the counts say what to do about it.
       var title = closingTitle(point).replace(/^(?:Before|During) /, '');
-      lines.push({ key: coming ? 'coming' : 'closes', icon: 'noreturn', count: n, windows: other, html: '<b>' + (coming ? 'Coming up.' : 'Closes next.') + '</b> ' +
-        '<a href="' + esc(href('before')) + '">' + esc(title.charAt(0).toUpperCase() + title.slice(1)) + '</a>' +
+      // #/before is the page of the reader's next closing point, with the
+      // later ones listed under it. A point further on is linked by its own
+      // address only when its mission may be named.
+      var first = nextClosing();
+      var to = first && first.mission.key !== point.mission.key && v.entity(point.mission).open ? href('before', point.mission.key) : href('before');
+      lines.push({ key: coming ? 'coming' : 'closes', icon: 'noreturn', count: n, windows: other, mission: point.mission.key, html: '<b>' + (coming ? 'Coming up.' : 'Closes next.') + '</b> ' +
+        '<a href="' + esc(to) + '">' + esc(title.charAt(0).toUpperCase() + title.slice(1)) + '</a>' +
         esc(', ' + (k <= 1 ? 'your next story mission' : k + ' story missions away') + ': ' +
           (said ? said + '.' : 'a point of no return, and nothing you track is open there.')) });
     }
@@ -1522,7 +1545,7 @@
       var got = v.split(v.edges(bm, 'out', 'unlocks').map(function (r) { return s.entity(r.to); })
         .filter(function (e) { return e && e.type !== 'mission'; }), scope).shown;
       if (got.length) {
-        lines.push({ key: 'opened', icon: 'star', count: got.length, html: '<b>Just opened.</b> ' +
+        lines.push({ key: 'opened', icon: 'star', under: true, count: got.length, html: '<b>Just opened.</b> ' +
           got.slice(0, 3).map(function (e) { return u.entityChip(e); }).join(' ') +
           (got.length > 3 ? ' <a href="' + esc(href('entity', bm.key)) + '">' + esc('and ' + (got.length - 3) + ' more') + '</a>' : '') });
       }
@@ -1531,15 +1554,20 @@
     // two the Stuck page puts first, counted through the rule.
     var here = [bm, pr.nextMission ? pr.nextMission() : null].filter(Boolean).map(function (m) { return m.key; });
     var probs = here.length && views().problemsFor ? v.split(views().problemsFor(here), scope).shown : [];
+    // Said in the place line, not as a line of its own (place: true): the
+    // first screen of a small phone keeps the search box.
     if (probs.length) {
-      lines.push({ key: 'stuck', icon: 'gap', count: probs.length, html: '<b>Stuck here?</b> ' +
-        '<a href="' + esc(href('page', 'stuck')) + '">' + esc(plural(probs.length, 'known problem')) + '</a>' +
-        esc(' where you are.') });
+      lines.push({ key: 'stuck', place: true, count: probs.length, html: '<a href="' + esc(href('page', 'stuck')) + '">' +
+        esc(plural(probs.length, 'known problem') + ' here') + '</a>' });
     }
     return lines;
   }
-  function frontBrief() {
-    var lines = briefLines();
+  // The brief's lines that stand as lines. A line marked `place` is said in
+  // the place line (frontPlace); one marked `under` stands under the search
+  // box, so that on a small phone the first screen holds the place, what
+  // closes and the box. part 'lead' or 'under' gives one group; none gives both.
+  function frontBrief(all, part) {
+    var lines = (all || briefLines()).filter(function (l) { return !l.place && (!part || (part === 'under') === !!l.under); });
     if (!lines.length) return '';
     return '<ul class="fp-brief" aria-label="Your next hour">' + lines.map(function (l) {
       return '<li data-brief="' + esc(l.key) + '">' + ui().icon(l.icon) + '<span>' + l.html + '</span></li>';
@@ -1555,11 +1583,13 @@
     var out = u.pageHead('Welcome to the Vice City Almanac', set ? {} : {
       lede: 'A sourced guide to Grand Theft Auto VI: missions, places, vehicles, weapons, collectibles and the rest, every fact tied to the pages and player reports it comes from. Each note carries a grade for how well it is known, and nothing is shown that lies ahead of where you have told it you are.'
     });
-    if (set) out += frontPlace() + frontBrief();
+    var brief = set ? briefLines() : [];
+    if (set) out += frontPlace(brief) + frontBrief(brief, 'lead');
     out += '<form role="search" class="fp-search" data-submit="search">' + u.field({
       type: 'search', name: 'q', label: 'Search the Almanac',
       placeholder: 'Ask a question or type a name' // COPY (fits a 320 px screen)
     }) + '<button type="submit" class="btn btn-primary fp-go">' + u.icon('search') + '<span>Search</span></button></form>';
+    if (set) out += frontBrief(brief, 'under');
     out += figs([
       { number: c.entities || 0, label: 'entries', href: href('page', 'browse'), none: 'None documented yet' },
       { number: c.claims || 0, label: 'notes', none: 'None documented yet' },
@@ -1732,6 +1762,7 @@
   VCA.views.frontPage = frontPage;
   VCA.views.frontChoice = frontChoice;
   VCA.views.frontBrief = frontBrief;
+  VCA.views.frontPlace = frontPlace;
   VCA.views.briefLines = briefLines;
   VCA.views.featureCandidates = featureCandidates;
   // The parts the day decides, as printed: smoke hunts these for every day

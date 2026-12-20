@@ -220,6 +220,8 @@ A pass is the scripted half, then the eleven steps by eye, on one named commit, 
 
 **The scripted half.** A script in the page visits every address of a fixed list (every route, one entry of each main kind, every checklist, and every address a page tool can write: an order, a filter, a find, a view). It does so at seven combinations: nothing set at 320 px light; Chapter 3 at 320 light, 360 dark, 480 dark and 600 light; finished at 768 dark, 1024 dark and 1280 light. For each address it reports four things: sideways scroll (with the elements that stick out), an empty page, a page with no heading, and the length in screens. The console is read for errors afterwards. A new route or a new address a control can write is added to the list in the change that adds it.
 
+**Loops before eyes.** Before the pass by eye, each question the pass asks of one place is asked by a loop over every place, row or bookmark where a loop can answer it: where the search box ends on the first screen with every story mission as the bookmark; a control's labels at every reader's place; every row that instructs, printed beside the note it rests on; a find tried with the word a reader would type. One look at one place has missed each of these. The eye then reads what a loop cannot judge.
+
 **By eye.** At each step: load the address, note what the first screen holds, do the task, and note every stop: a scroll past three screens, a control that needed a second try, a label that had to be guessed, a page that did not say why it was empty.
 
 1. A: the front page, then set a place through setup; every option can be told from the others (C1).
@@ -256,7 +258,7 @@ The review of a batch is finished after two passes in a row with no finding that
 - Counts, order and layout can all be right while the sentence is wrong. Read the words against the note (P9).
 - A control is read at every reader's place, not only the one being walked (C1).
 - When a diff is proved in a scratch copy that sits inside the repository, `git apply` skips a file whose header is `diff --git` and still succeeds; count the files it says it applied.
-- A new case is run once in the real file, where it is called, before its diff is sent: `node tools/smoke.js --only <case>` (`--list` names the cases, `--shard i/n` runs a part). A runner that copies a case out and calls it after everything else proves the case, not its place in the file.
+- A new case is run once in the real file, where it is called, before its diff is sent: `node tools/smoke.js --only <case>` (`--list` names the cases, `--verbose` prints what each case says it compared, `--shard i/n` runs a part). A runner that copies a case out and calls it after everything else proves the case, not its place in the file.
 - A case reads nothing declared with `const` or `let` further down the file than the place it is called from, unless that declaration is inside a function: a function is lifted to the top of the file, a `const` is not, and the run stops at the first read.
 
 ---

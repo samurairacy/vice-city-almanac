@@ -3200,7 +3200,7 @@ function frontBriefRules() {
     ['finished', () => { profile.reset(); profile.placeAt({ stage: 'finished' }); }]].forEach(([name, set]) => {
     set(); if (V.frontBrief() !== '') fail('front brief [' + name + ']: a brief is printed for a reader who is not playing');
   });
-  let places = 0, lines = 0, links = 0, hereChecked = 0, todays = 0, todayMore = 0, mixedSaid = 0;
+  let places = 0, lines = 0, links = 0, hereChecked = 0, todays = 0, todayMore = 0, mixedSaid = 0, passedOver = 0, noneNear = 0;
   const kinds = { closes: 0, coming: 0, opened: 0, stuck: 0 };
   const today = routes.find((r) => r.pattern === '/today');
   const num = (m) => (m ? +String(m[1]).replace(/,/g, '') : 0);
@@ -3209,6 +3209,8 @@ function frontBriefRules() {
   const WINDOWS = [{ code: 'during', words: 'can only be had during it', say: 'can only be had during the mission' },
     { code: 'risk', words: 'can be lost during it', say: 'can be lost during the mission' }];
   const saidOf = { during: 0, risk: 0 };
+  // How near a point where nothing closes at the start must be to earn the line.
+  const NEAR = 3;
   store.missions().forEach((m) => {
     [0, null].forEach((ceiling) => {
       profile.reset(); profile.placeAt({ mission: m.key });
@@ -3224,10 +3226,21 @@ function frontBriefRules() {
       // it (UX-039), is counted in its own words and never among the rows
       // that close when the mission starts: the line object, the printed
       // sentence and the Today page's panel must agree, window by window.
-      const point = V.nextClosing(), cl = by.closes || by.coming;
+      // The brief's point, worked out here on its own: the first point ahead
+      // that is within NEAR story missions, or has a row that closes when it
+      // starts, or is a point of no return. A point further off where
+      // nothing closes at the start asks nothing of the reader yet and is
+      // passed over.
+      const first = V.nextClosing(), nonWindow = (it) => !WINDOWS.some((w) => w.code === it.window);
+      const point = V.closingAhead().find((pt) => V.missionsUntil(pt) <= NEAR || pt.ponr || V.openAt(pt).some(nonWindow)) || null;
+      const cl = by.closes || by.coming, same = !!(first && point && first.mission.key === point.mission.key);
+      if (first && point && !same) passedOver++;
+      if (first && !point) noneNear++;
       if (by.closes && by.coming) fail(tag + 'the brief prints both "Closes next" and "Coming up"');
-      if (!!point !== !!cl) fail(tag + 'the play pages ' + (point ? 'have' : 'have no') + ' next closing point and the brief ' + (cl ? 'prints one' : 'prints none'));
+      if (!!point !== !!cl) fail(tag + 'the brief should ' + (point ? 'speak of ' + point.mission.key : 'have no closing line') + ' and ' + (cl ? 'prints one' : 'prints none'));
+      if (point && cl && cl.mission !== point.mission.key) fail(tag + 'the brief speaks of ' + cl.mission + '; the first point this reader can act on is ' + point.mission.key);
       if (point && cl) {
+        const k = V.missionsUntil(point);
         const open = V.openAt(point), n = {};
         WINDOWS.forEach((w) => { n[w.code] = open.filter((it) => it.window === w.code).length; });
         const nOther = WINDOWS.reduce((t, w) => t + n[w.code], 0), nBefore = open.length - nOther;
@@ -3237,8 +3250,16 @@ function frontBriefRules() {
         const saidBefore = num(li.match(/([\d,]+) things? you have not ticked/));
         if (saidBefore !== nBefore) fail(tag + 'the brief says ' + saidBefore + ' thing(s) "you have not ticked" and ' + nBefore + ' open row(s) close when the mission starts (' + nOther + ' more are of another window)');
         if (/^\s*(Closes next|Coming up)\.\s+(Before|During) /.test(li)) fail(tag + 'the brief\'s link keeps the Before page\'s first word: ' + li.trim().slice(0, 60));
-        // The Today page's own panel for the same point, as printed.
-        const th = text(String((today.handler({}, {}) || {}).html || ''));
+        const away = /your next story mission/.test(li) ? 1 : num(li.match(/([\d,]+) story missions away/));
+        if (away !== Math.max(k, 1)) fail(tag + 'the brief puts the point ' + away + ' story mission(s) away; it is ' + k);
+        if (cl.key === 'coming' && k > NEAR) fail(tag + 'a "Coming up" line for a point ' + k + ' story missions away: nothing closes at its start, and it is past ' + NEAR);
+        // The link: #/before is the page of the reader's next closing point.
+        // A point further on has its own address, and only when it may be named.
+        const to = (html.match(/<li data-brief="(?:closes|coming)">[\s\S]*?<a href="([^"]+)"/) || [])[1];
+        const want = !same && vis.entity(point.mission).open ? VCA.href('before', point.mission.key) : VCA.href('before');
+        if (to !== want) fail(tag + 'the closing line links ' + to + '; it should link ' + (want === VCA.href('before') ? '#/before' : 'the point\'s own page'));
+        // The Today page's own panel, as printed, when it is for the same point.
+        const th = same ? text(String((today.handler({}, {}) || {}).html || '')) : '';
         const tBefore = th.match(/([\d,]+) tracked items? still open closes? when it starts/);
         let tAny = !!tBefore, kindsHere = nBefore ? 1 : 0;
         WINDOWS.forEach((w) => {
@@ -3260,8 +3281,16 @@ function frontBriefRules() {
           else if (num(tBefore) !== nBefore) fail(tag + 'the brief says ' + nBefore + ' row(s) close when the mission starts; the Today page says ' + num(tBefore) + ' (' + unlikely + ' unlikely row(s) there)');
         }
       }
+      (html.match(/href="#\/before\/[^"]+"/g) || []).forEach((h) => {
+        const e = store.entity('mission:' + h.slice(15, -1));
+        if (!e || !vis.entity(e).open) fail(tag + 'the brief links ' + h + ', a mission this reader may not open');
+      });
       // Known problems: the number of cards the Stuck page shows under
-      // "Where you are" with all of them asked for.
+      // "Where you are" with all of them asked for. They are said in the
+      // place line, never as a line of their own.
+      const saidStuck = num(text(V.frontPlace ? V.frontPlace(got) : '').match(/([\d,]+) known problems? here/));
+      if (saidStuck !== (by.stuck ? by.stuck.count : 0)) fail(tag + 'the place line says ' + saidStuck + ' known problem(s) here and the brief counts ' + (by.stuck ? by.stuck.count : 0));
+      if (/data-brief="stuck"/.test(html)) fail(tag + 'the known problems are printed as a line of their own; they are said in the place line');
       const sh = String((stuck.handler({}, { all: 'here' }) || {}).html || ''), at = sh.indexOf('id="stuck-here"');
       const cards = at < 0 ? 0 : (sh.slice(at, sh.indexOf('</section>', at)).match(/data-claim="/g) || []).length;
       hereChecked++;
@@ -3275,7 +3304,7 @@ function frontBriefRules() {
         if (!e || !vis.entity(e).open) fail(tag + 'the brief links ' + h + ', which this reader may not open');
       });
       const t = text(html), nx = profile.nextMission ? profile.nextMission() : null;
-      const near = [point && point.mission, nx].concat((m.out || []).filter((r) => r.relation === 'unlocks').map((r) => store.entity(r.to))).filter(Boolean);
+      const near = [point && point.mission, first && first.mission, nx].concat((m.out || []).filter((r) => r.relation === 'unlocks').map((r) => store.entity(r.to))).filter(Boolean);
       near.forEach((e) => {
         if (vis.entity(e).open || String(e.name).length < 4) return;
         if (word(e.name).test(t)) fail(tag + 'the brief prints the held name of ' + e.key);
@@ -3298,7 +3327,10 @@ function frontBriefRules() {
     if (profile.get().stage !== 'playing') return false;
     const point = V.nextClosing();
     const all = store.checklists().reduce((a, c) => a.concat(c.items), []);
-    const row = point && V.openAt(point).find((it) => !WINDOWS.some((w) => w.code === it.window) && all.indexOf(it) >= 0);
+    // Two such rows, so that the point still closes something at its start
+    // with one of them planted, and the brief stays on it.
+    const plain = point ? V.openAt(point).filter((it) => !WINDOWS.some((w) => w.code === it.window)) : [];
+    const row = plain.length >= 2 && plain.find((it) => all.indexOf(it) >= 0);
     if (!row) return false;
     const was = row.window, a = V.briefLines().find((l) => l.key === 'closes');
     if (!a) return false;
@@ -3317,6 +3349,29 @@ function frontBriefRules() {
     } finally { row.window = was; }
     return true;
   });
+  // Passing over, by plant: at a place whose next closing point is further
+  // off than NEAR and is not a point of no return, every row that closes at
+  // its start is marked "during". The brief must leave that point.
+  let overPlants = 0;
+  store.missions().some((x) => {
+    profile.reset(); profile.placeAt({ mission: x.key });
+    if (profile.get().stage !== 'playing') return false;
+    const point = V.nextClosing(), all = store.checklists().reduce((a, c) => a.concat(c.items), []);
+    if (!point || point.ponr || V.missionsUntil(point) <= NEAR) return false;
+    const plain = V.openAt(point).filter((it) => !WINDOWS.some((w) => w.code === it.window));
+    const a = V.briefLines().find((l) => l.key === 'closes');
+    if (!plain.length || !a || a.mission !== point.mission.key || plain.some((it) => all.indexOf(it) < 0)) return false;
+    const was = plain.map((it) => it.window);
+    try {
+      plain.forEach((it) => { it.window = 'during'; });
+      const b = V.briefLines().find((l) => l.key === 'closes' || l.key === 'coming');
+      if (b && b.mission === point.mission.key) fail('front brief plant: with every row at ' + point.mission.key + ' (' + V.missionsUntil(point) + ' story missions away) marked as had only during it, the brief still speaks of it');
+      overPlants++;
+    } finally { plain.forEach((it, i) => { it.window = was[i]; }); }
+    return true;
+  });
+  if (!overPlants) fail('front brief plant: no place has a far next closing point made of checklist rows, so passing over could not be planted');
+  if (!passedOver) fail('front brief: at no place was a far point with nothing closing at its start passed over, so that rule was not tested');
   if (!windowPlants) fail('front brief plant: no open checklist row closes at any next closing point, so the windows could not be planted');
   // The plant: a held entry as a thing the bookmark just opened, first by a
   // link with no note (the entry's own grade must hold it), then by a link
@@ -3352,8 +3407,26 @@ function frontBriefRules() {
   profile.reset(); if (bm) profile.placeAt({ mission: bm.key });
   const front = String((routes.find((r) => r.pattern === '/').handler({}, {}) || {}).html || '');
   if (bm && front.indexOf('class="fp-brief"') < 0) fail('front brief: the front page of a reader who is playing does not carry the brief');
+  // The first screen: the place, what closes, the search box; what just
+  // opened stands under the box. Read at the first place that has both lines.
+  const both = store.missions().find((x) => {
+    profile.reset(); profile.placeAt({ mission: x.key });
+    const ks = profile.get().stage === 'playing' ? V.briefLines().map((l) => l.key) : [];
+    return ks.indexOf('opened') >= 0 && (ks.indexOf('closes') >= 0 || ks.indexOf('coming') >= 0);
+  });
+  if (!both) fail('front brief: no place has both a closing line and a thing just opened, so the order on the page could not be checked');
+  else {
+    const page = String((routes.find((r) => r.pattern === '/').handler({}, {}) || {}).html || '');
+    const iSearch = page.indexOf('class="fp-search"'), iLead = page.search(/data-brief="(closes|coming)"/), iUnder = page.indexOf('data-brief="opened"');
+    if (iSearch < 0 || iLead < 0 || iUnder < 0) fail('front brief: the front page after ' + both.key + ' lacks the closing line, the search box or what just opened');
+    else {
+      if (!(iLead < iSearch)) fail('front brief: the closing line is printed under the search box (after ' + both.key + ')');
+      if (!(iUnder > iSearch)) fail('front brief: what just opened is printed above the search box (after ' + both.key + ')');
+    }
+  }
   profile.reset();
-  notes.push('front brief: ' + lines + ' line(s) at ' + places + ' place(s) (every story mission as the bookmark, strictest and default spoiler setting): closes next ' + kinds.closes + ', coming up ' + kinds.coming + ', just opened ' + kinds.opened + ', stuck here ' + kinds.stuck +
+  notes.push('front brief: ' + lines + ' line(s) at ' + places + ' place(s) (every story mission as the bookmark, strictest and default spoiler setting): closes next ' + kinds.closes + ', coming up ' + kinds.coming + ', just opened ' + kinds.opened + ', known problems in the place line ' + kinds.stuck +
+    '; at ' + passedOver + ' place(s) a far point with nothing closing at its start is passed over for one further on, at ' + noneNear + ' there is none to speak of (' + overPlants + ' plant)' +
     '; each count equals the play pages\' own, window by window (' + todays + ' Today panels and ' + hereChecked + ' Stuck pages read; ' + saidOf.during + ' place(s) with a row had only during the mission, ' + saidOf.risk + ' with one that can be lost during it, ' + mixedSaid + ' with rows of two windows or more; ' + windowPlants + ' window plant(s) hold' +
     (todayMore ? '; at ' + todayMore + ' place(s) the Today panel counts a row marked unlikely to be missed that openAt and the brief leave out' : '') + '); ' + links + ' entry link(s), none to a held entry; ' + plants + ' held plant(s) not printed, and the open plant is');
 }
@@ -4450,7 +4523,8 @@ caseOf(function trackFindInAddress() {
   if (!r) { fail('find in address: /track/:list missing'); return; }
   const txt = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').toLowerCase();
   const rowsIn = (html) => [...String(html).matchAll(/<li class="check"[\s\S]*?<\/li>/g)].map((m) => m[0]);
-  let finds = 0, heldTried = 0;
+  const rowKey = (li) => { const tok = /data-item="([^"]+)"/.exec(li); return tok ? VCA.ui.itemFromToken(tok[1]) : ''; };
+  let finds = 0, heldTried = 0, kindFinds = 0;
   [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
     try { st.setup(); } catch (err) { return; }
     const where = ' [' + st.name + ']';
@@ -4473,6 +4547,23 @@ caseOf(function trackFindInAddress() {
       const m = /<h2 class="shead-title">To do<span class="shead-count">(\d+) of (\d+)</.exec(html);
       if (todoAll && !m) fail('find in address: ' + cl.key + ' ?find=' + word + ': the To do heading does not count "n of ' + todoAll + '"' + where);
       else if (m && +m[2] !== todoAll) fail('find in address: ' + cl.key + ' To do counts ' + m[1] + ' of ' + m[2] + ', but the list has ' + todoAll + ' to do' + where);
+      // The class of a weapon or a vehicle is printed on its row, so the
+      // word a reader types ("pistol") finds it: the first open row with a
+      // class is found by that class.
+      const classed = cl.items.find((it) => {
+        const e = it.entity ? store.entity(it.entity) : null;
+        return e && (e.type === 'weapon' || e.type === 'vehicle') && vis.item(it).open && vis.entity(e).open && VCA.ui.kindLabel(e) && rowsIn(whole).some((li) => rowKey(li) === it.key || rowKey(li) === it.tickKey);
+      });
+      if (classed) {
+        const kind = VCA.ui.kindLabel(store.entity(classed.entity)).toLowerCase();
+        const kh = String((r.handler({ list: cl.key }, { find: kind }) || {}).html || '');
+        kindFinds++;
+        if (!rowsIn(kh).some((li) => rowKey(li) === classed.key || rowKey(li) === classed.tickKey)) fail('find in address: ' + cl.key + ' ?find=' + kind + ' does not find ' + classed.key + ', which is one' + where);
+      }
+      // A find that matches nothing says what the find reads.
+      const none = String((r.handler({ list: cl.key }, { find: 'zzqqxx' }) || {}).html || '');
+      if (rowsIn(none).length) fail('find in address: ' + cl.key + ' ?find=zzqqxx prints a row' + where);
+      else if (txt(none).indexOf('the find reads what a row prints') < 0) fail('find in address: ' + cl.key + ' finds nothing for "zzqqxx" and does not say what the find reads' + where);
       // A held row's name finds nothing.
       cl.items.forEach((it) => {
         if (!it.entity || heldTried > 40) return;
@@ -4486,7 +4577,8 @@ caseOf(function trackFindInAddress() {
     });
   });
   if (!finds) fail('find in address: no list with a find box was read');
-  notes.push('find in address: ' + finds + ' find(s) read, ' + heldTried + ' held name(s) tried');
+  if (!kindFinds) fail('find in address: no row of a weapon or a vehicle was found by its class, so that was not tested');
+  notes.push('find in address: ' + finds + ' find(s) read, ' + kindFinds + ' row(s) found by the class they print, ' + heldTried + ' held name(s) tried');
 })();
 
 /* ---------- UX-039: a row had only during its mission ----------

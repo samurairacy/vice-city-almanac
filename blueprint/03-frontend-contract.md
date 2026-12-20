@@ -338,12 +338,17 @@ only. It also points the You tile at `#/today` once a place is set and at
 `#/me` before. A link that means the reader's Today is `VCA.href('page',
 'today')`; a link that means home is `#/`.
 
-The brief of the next hour. Under the place line, a reader who is playing gets up to three lines, each left
-out when it has nothing to say: what closes next (the play pages' `nextClosing`, `missionsUntil`, `openAt`,
-`closingTitle`), what the story mission just finished opened (its "unlocks" links through `vis.edges`, the far
-ends through `vis.split`, as chips), and how many known problems are recorded for the last and the next story
-mission (`VCA.views.problemsFor` through `vis.split`). It reads the reader's own place and nothing else, compares
-no grade, and writes no name itself. It says where things close, never what to do first. The closing line counts
+The brief of the next hour. A reader who is playing gets up to three things, each left out when it has nothing
+to say: what closes next (the play pages' `closingAhead`, `missionsUntil`, `openAt`, `closingTitle`), as a line
+under the place line; what the story mission just finished opened (its "unlocks" links through `vis.edges`, the
+far ends through `vis.split`, as chips), as a line under the search box; and how many known problems are
+recorded for the last and the next story mission (`VCA.views.problemsFor` through `vis.split`), as a link in the
+place line. The order is the first screen of a small phone: the place, what closes, the search box. It reads
+the reader's own place and nothing else, compares no grade, and writes no name itself. It says where things
+close, never what to do first. The closing line speaks of the first point ahead the reader can act on: one
+within three story missions, or one where something closes at the start, or a point of no return; a point
+further off where everything is had or lost inside the mission is passed over. `#/before` is linked for the
+reader's next closing point, and a point further on by its own address only when its mission is open. It counts
 the open rows by their window: the ones that close when the mission starts are "not ticked"; a row had only
 inside the mission ("during") or one that can be lost inside it ("risk") is said in those words and never
 counted among the others, and with only such rows the line reads "Coming up", not "Closes next". A window the
@@ -356,9 +361,12 @@ VCA.views.frontPage(date?)      the front page; date 'YYYY-MM-DD', default today
 VCA.views.frontChoice(date)     → {day, feature, featureCount, behindCount, dyk, dykCount, faces}: all the day decides
 VCA.views.featureCandidates()   the features this reader may get, in rotation order
 VCA.views.frontDaily(choice)    the featured entry and "Did you know" as printed for one day (smoke hunts every day)
-VCA.views.frontBrief()          the brief of the next hour, for a reader who is playing ('' for any other)
+VCA.views.frontBrief(lines, part) the brief's lines that stand as lines ('' when none): part 'lead' (above the
+                                search box) or 'under' (below it); with no part, both
+VCA.views.frontPlace(lines)     the place line, with the brief's lines marked `place` said in it
 VCA.views.briefLines()          → [{key: 'closes'|'coming'|'opened'|'stuck', icon, count, html}]: the brief's lines;
-                                the closing line also has windows: {during: n, risk: n}, and its count leaves those rows out
+                                the closing line also has windows: {during: n, risk: n}, its count leaves those rows out, and
+                                mission is its point's key; a line may be marked place or under (where it is printed)
 VCA.views.kindGroups()          (views-ref) Browse's groups of kinds: [[group, [type]]]
 VCA.views.typeCard(t, {face})   (views-ref) Browse's card for a kind, with an optional picture
 VCA.views.typeTile(t, {picture}) (views-ref) the front page's tile for a kind: picture or icon, name, count
