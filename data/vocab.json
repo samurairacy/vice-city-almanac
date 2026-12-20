@@ -713,6 +713,42 @@
       "entity_type": "character",
       "value_type": "number",
       "note": "Where the publisher's own cast page lists the character, from 1, as the cited note gives it."
+    },
+    {
+      "code": "weapon_price",
+      "label": "Price",
+      "entity_type": "weapon",
+      "value_type": "number",
+      "unit": "$",
+      "note": "What a gun store asks for the weapon, in whole dollars, as the cited note gives it: the list price, not a discounted or bundled one. No row where no note gives one figure, or where two notes disagree."
+    },
+    {
+      "code": "magazine",
+      "label": "Magazine",
+      "entity_type": "weapon",
+      "value_type": "number",
+      "note": "Rounds in one magazine as the weapon comes, as the cited note gives it."
+    },
+    {
+      "code": "ammo",
+      "label": "Ammunition",
+      "entity_type": "weapon",
+      "value_type": "text",
+      "note": "The calibre or round, in the cited note's words (9mm, 12-Gauge, 40mm Grenade)."
+    },
+    {
+      "code": "fire_mode",
+      "label": "Firing",
+      "entity_type": "weapon",
+      "value_type": "text",
+      "note": "How it fires, in the cited note's words: semi-auto, full auto, 3-round burst, pump action, break action, bolt action or single shot."
+    },
+    {
+      "code": "available_from",
+      "label": "Can be had from",
+      "entity_type": "weapon",
+      "value_type": "text",
+      "note": "When the weapon can first be had: a chapter, or a mission within one, in the cited note's terms. A story fact: graded with its note."
     }
   ],
   "search": {
