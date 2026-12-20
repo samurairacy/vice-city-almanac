@@ -2376,7 +2376,7 @@
     factTable: factTable, levels: levels, relations: relations,
     sourceRow: sourceRow, sourceCard: sourceCard,
     checkItem: checkItem, checkList: checkList, progress: progress,
-    pin: pin, clearPins: clearPins, placeState: placeState, cutoffPhrase: cutoffPhrase, peekedLine: peekedLine,
+    pin: pin, clearPins: clearPins, placeState: placeState, cutoffPhrase: cutoffPhrase, peekedLine: peekedLine, peekedFlag: peekedFlag,
     itemToken: itemToken, itemFromToken: itemFromToken, unlikelyMissable: unlikelyMissable, gradedGuide: gradedGuide, visGuide: visGuide, splitGuides: splitGuides,
     ponrPanel: ponrPanel, figure: figure, figures: figures,
     sectionHead: sectionHead, pageHead: pageHead,

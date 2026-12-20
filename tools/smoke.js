@@ -5290,6 +5290,26 @@ caseOf(function closingBellRules() {
           if (VCA.track.stored(it.key) !== 'missed') fail('closing bell: Today\'s undo threw away the answer stored for ' + it.key + where);
         });
         read.reopened = (read.reopened || 0) + 1;
+        // UX-099: passing the mission again brings the answers back, and the
+        // bell opens to show them answered: nothing unanswered, the group's
+        // answer marked, a word that they are earlier answers.
+        stand();
+        A.advance(null, {}, {});
+        const h3 = rec.html, n3 = byCut[one.key].length;
+        if (rec.opened !== 1) fail('closing bell: passing ' + one.key + ' again with ' + n3 + ' earlier "missed" answers opened ' + rec.opened + ' bell(s)' + where);
+        else {
+          if (rec.toasts.length) fail('closing bell: the bell of returning answers came with a toast: "' + rec.toasts[0].msg + '"' + where);
+          const first = ((h3.match(/<p>([\s\S]*?)<\/p>/) || [])[1] || '');
+          if (!/All of them answered\.$/.test(first)) fail('closing bell: the bell of returning answers opens "' + first + '", not with "All of them answered."' + where);
+          const want = (n3 === 1 ? 'An answer you gave earlier stands' : n3 + ' answers you gave earlier stand') + ' again.';
+          if (h3.indexOf(want) < 0) fail('closing bell: the bell of returning answers does not say "' + want + '"' + where);
+          const rows = [...h3.matchAll(/<li class="check" data-state="([^"]+)"/g)].map((m) => m[1]);
+          if (rows.length !== n3 || rows.some((st) => st !== 'missed')) fail('closing bell: the returning answers are drawn as ' + rows.join(',') + ', not ' + n3 + ' rows answered missed' + where);
+          if (n3 > 1 && h3.indexOf(n3 + ' of ' + n3 + ' answered: missed') < 0) fail('closing bell: the group of returning answers has no "' + n3 + ' of ' + n3 + ' answered: missed" line' + where);
+          if (n3 > 1 && !/aria-pressed="true"[^>]*data-act="bulk-tick"[^>]*data-state="missed"|data-act="bulk-tick"[^>]*data-state="missed"[^>]*aria-pressed="true"/.test(h3)) fail('closing bell: the group\'s "missed" answer is not marked in the bell of returning answers' + where);
+          read.returned = (read.returned || 0) + 1;
+        }
+        VCA.sheet.close();
       } else fail('closing bell: undo-move, openAt or nextClosing is missing');
     }
     // 2. "I'm past it" across several closing points, and the bell over a dozen rows.
@@ -5348,6 +5368,28 @@ caseOf(function closingBellRules() {
       if (rec.toasts.length !== 1 || !rec.toasts[0].undo) fail('closing bell: Mark done with no bell raised ' + rec.toasts.length + ' toast(s), ' + (rec.toasts[0] && rec.toasts[0].undo ? 'with' : 'without') + ' an undo');
       read.silent++;
     }
+    // UX-099: things all ticked done before the move bring no answer back:
+    // still no bell, still the toast.
+    if (one) {
+      stand(); profile.reset(); profile.placeAt({ mission: before(one).key });
+      byCut[one.key].forEach((it) => VCA.track.set(it.key, 'done'));
+      A.advance(null, {}, {});
+      if (rec.opened) fail('closing bell: Mark done into ' + one.key + ' with every thing there ticked done opened a bell');
+      if (rec.toasts.length !== 1) fail('closing bell: Mark done with every thing ticked done raised ' + rec.toasts.length + ' toast(s)');
+      read.silent++;
+    }
+    // UX-100: a bell of one thing asks "Did you get it?".
+    const lone = cuts.find((m) => byCut[m.key].length === 1 && before(m));
+    if (!lone) fail('closing bell: no closing mission with one row to ring');
+    else {
+      stand(); profile.reset(); profile.placeAt({ mission: before(lone).key });
+      A.advance(null, {}, {});
+      const first = ((rec.html.match(/<p>([\s\S]*?)<\/p>/) || [])[1] || '');
+      if (rec.opened !== 1) fail('closing bell: Mark done into ' + lone.key + ', where one thing closes, opened ' + rec.opened + ' bell(s)');
+      else if (!/^1 thing closed [^<]*\. Did you get it\?$/.test(first)) fail('closing bell: the bell of one thing opens "' + first + '", not "1 thing closed … Did you get it?" (' + lone.key + ')');
+      read.lone = 1;
+      VCA.sheet.close();
+    }
     // 4. The mission picker (Be more exact) across a closing point.
     if (one && A['pick-mission']) {
       stand(); profile.reset(); profile.placeAt({ mission: before(one).key });
@@ -5380,7 +5422,7 @@ caseOf(function closingBellRules() {
     read.piles++;
     profile.reset();
   }
-  notes.push('closing bell: Mark done ' + read.single + ', jumps ' + read.jump + ' and ' + read.many + ' over twelve rows, ' + read.silent + ' move with no bell, ' + read.picker + ' picker, ' + read.bulk + ' group answer in the bell; Catch up piles ' + read.piles);
+  notes.push('closing bell: Mark done ' + read.single + ', jumps ' + read.jump + ' and ' + read.many + ' over twelve rows, ' + read.silent + ' move with no bell, ' + read.picker + ' picker, ' + read.bulk + ' group answer in the bell, ' + (read.returned || 0) + ' bell of returning answers, ' + (read.lone || 0) + ' bell of one; Catch up piles ' + read.piles);
 })();
 
 /* ---------- UX-011: #/stuck pages its groups; "Where you are" first ----------
@@ -5641,6 +5683,64 @@ caseOf(function peekResetRules() {
   }
   if (!peeks || read < 6) fail('peek and reset: ground too small (' + peeks + ' peeks, ' + read + ' pages compared)');
   notes.push('peek and reset: ' + peeks + ' peek(s) pressed on a held entry and a later chapter; after the page\'s reset, after a restore and after "Undo the restore" none is open and ' + read + ' page(s) render as for a reader who pressed nothing');
+})();
+
+// UX-101: a later chapter's "Story missions", peeked, shows what every other
+// peeked list shows: the names, each row marked "Peeked", the peeked line
+// with its count and "Hide again" on the same scope. Before the press and
+// after "Hide again" (or the page's reset) no name of those missions is in
+// the page, its title or any attribute: the page is the one from before.
+caseOf(function chapterPeekRules() {
+  const A = VCA._acts, vis = VCA.vis, esc = VCA.ui.esc;
+  const rCh = routes.find((r) => r.pattern === '/chapter/:n');
+  if (!rCh || !vis.peek || !vis.unpeek || !vis.isPeeked || !vis.reveal || !A['me-reset-confirm']) { fail('chapter peek: the chapter route, vis.peek or the reset is missing'); return; }
+  const keep = { sheet: VCA.sheet, toast: VCA.toast, rerender: VCA.rerender, go: VCA.go };
+  VCA.sheet = { open: () => {}, close: () => {}, isOpen: () => false, body: () => null };
+  VCA.toast = () => {}; VCA.rerender = () => {}; VCA.go = () => {};
+  const scope = 'chapter-missions:5';
+  const page = () => { const r = rCh.handler({ n: '5' }, {}); return { html: String(r.html), title: String(r.title) }; };
+  const section = (h) => (h.split('<section').find((x) => /<h2 class="shead-title">Story missions</.test(x)) || '');
+  const button = (h, word) => { const m = h.match(new RegExp('data-act="peek" data-scope="([^"]+)">[^]*?<span>' + word + '</span>')); return m ? m[1] : null; };
+  let rows = 0;
+  try {
+    profile.reset(); profile.placeAt({ chapter: 1 });
+    if (vis.isPeeked(scope)) vis.unpeek(scope);
+    const held = store.missions(5).filter((m) => !vis.entity(m).open && m.name && m.name.length > 3);
+    if (!held.length) { fail('chapter peek: no mission of Chapter 5 is held at Chapter 1, so the case cannot bite'); return; }
+    // The name as printed past the redactor: esc() alone would give the stand-in.
+    const real = {}; held.forEach((m) => { real[m.key] = vis.reveal(() => esc(m.name)); });
+    const named = (p) => held.filter((m) => p.html.indexOf(real[m.key]) >= 0 || p.title.indexOf(m.name) >= 0).map((m) => m.key);
+    const p0 = page();
+    if (named(p0).length) fail('chapter peek: before the press Chapter 5 names ' + named(p0).join(', '));
+    const sc = button(section(p0.html), 'Peek for this visit');
+    if (sc !== scope) { fail('chapter peek: the story missions offer a peek on ' + sc + ', not ' + scope); return; }
+    vis.peek(sc);
+    const p1 = page(), s1 = section(p1.html);
+    const trs = s1.split('<tr>').slice(1).filter((x) => x.indexOf('<th scope="row"') >= 0);
+    rows = trs.length;
+    const unmarked = trs.filter((x) => x.indexOf('peeked-flag') < 0).length;
+    if (rows !== held.length) fail('chapter peek: after the peek the table has ' + rows + ' rows, not the ' + held.length + ' held missions');
+    if (unmarked) fail('chapter peek: after the peek ' + unmarked + ' of ' + rows + ' rows are not marked "Peeked"');
+    const missing = held.filter((m) => s1.indexOf(real[m.key]) < 0).map((m) => m.key);
+    if (missing.length) fail('chapter peek: after the peek ' + missing.length + ' rows still read veiled (' + missing.slice(0, 3).join(', ') + ')');
+    const line = (s1.match(/<p class="peeked-text">[^]*?<span>(\d+) story missions? shown because you peeked\./) || [])[1];
+    if (+line !== rows) fail('chapter peek: the peeked line counts ' + line + ' story missions over ' + rows + ' rows');
+    const hide = button(s1, 'Hide again');
+    if (hide !== scope) { fail('chapter peek: the peeked table has ' + (hide ? '"Hide again" on ' + hide : 'no "Hide again"') + ', not on ' + scope); return; }
+    vis.unpeek(hide);
+    const p2 = page();
+    if (p2.html !== p0.html || p2.title !== p0.title) fail('chapter peek: after "Hide again" the page is not the one from before the press' + (named(p2).length ? ' (it names ' + named(p2).join(', ') + ')' : ''));
+    vis.peek(scope);
+    A['me-reset-confirm'](null, {}, {});
+    profile.placeAt({ chapter: 1 });
+    const p3 = page();
+    if (p3.html !== p0.html || p3.title !== p0.title) fail('chapter peek: after the page\'s reset the page is not the one from before the press' + (named(p3).length ? ' (it names ' + named(p3).join(', ') + ')' : ''));
+  } finally {
+    VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go;
+    if (vis.isPeeked(scope)) vis.unpeek(scope);
+    profile.reset();
+  }
+  notes.push('chapter peek: Chapter 5 from Chapter 1, ' + rows + ' rows peeked open and marked, hidden again and reset to the page from before');
 })();
 
 // UX-102: another tab's reset or restore replaces the profile this tab shows:

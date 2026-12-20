@@ -74,7 +74,7 @@
      Mark done, "I'm past it" and the closing bell
      ================================================================ */
 
-  var bell = null; // { missions: [key], undo: fn, undoLabel, was: {key: state} }
+  var bell = null; // { missions: [key], undo: fn, undoLabel, was: {key: state}, back: [key] }
 
   // UX-093: what changed in the bell since it opened. Its undo takes back
   // the move and these answers with it: they are answers about things the
@@ -113,7 +113,11 @@
     var open = items.filter(function (it) { return track().state(it.key) === 'open'; }).length;
     var out = '<p>' + esc(plural(items.length, 'thing') + ' closed when you went past ' + u.cutoffPhrase(last) +
       (groups.length > 1 ? ', at ' + groups.length + ' places' : '') + '. ' +
-      (open === items.length ? 'Did you get them?' : open ? open + ' not answered yet.' : 'All of them answered.')) + '</p>';
+      (open === items.length ? (items.length === 1 ? 'Did you get it?' : 'Did you get them?') : open ? open + ' not answered yet.' : 'All of them answered.')) + '</p>';
+    // UX-099: answers given before the reader moved back stand again now
+    // the mission is passed again: say so, so they are not taken as new.
+    var back = (bell.back || []).filter(function (k) { var st = track().state(k); return st === 'missed' || st === 'unsure'; }).length;
+    if (back) out += '<p>' + esc((back === 1 ? 'An answer you gave earlier stands' : back + ' answers you gave earlier stand') + ' again. Change any that is no longer true.') + '</p>';
     out += '<div class="cluster bell-top">' + u.btn('Done for now', { act: 'sheet-close', kind: 'primary' }) +
       (bell.undo ? u.btn(bellUndoLabel(), { act: 'bell-undo', kind: 'ghost', icon: 'undo' }) : '') + '</div>';
     if (many) out += '<p>' + esc('Too many to go through here. Answer a whole group below, or go through them one at a time on Catch up.') + '</p>' +
@@ -131,15 +135,22 @@
   }
 
   // Opens the bell when anything that closed at these missions is still
-  // open; says whether it did, so the move's own toast is raised only when
-  // no bell carries the undo. opts: { undo, undoLabel }.
+  // open, or when an earlier answer came back with the move; says whether it
+  // did, so the move's own toast is raised only when no bell carries the
+  // undo. opts: { undo, undoLabel }.
+  // UX-099: the missions are the ones this move passed, so a "missed" or
+  // "not sure" on their things read open until now (UX-095): it was given
+  // before the reader moved back. The bell shows it answered.
   function ringBell(missionKeys, opts) {
-    var open = closingItems(missionKeys).filter(function (it) { return track().state(it.key) === 'open'; });
-    if (!open.length) return false;
+    var items = closingItems(missionKeys);
+    var open = items.filter(function (it) { return track().state(it.key) === 'open'; });
+    var back = items.filter(function (it) { var st = track().state(it.key); return st === 'missed' || st === 'unsure'; });
+    if (!open.length && !back.length) return false;
     opts = opts || {};
     var was = {};
-    closingItems(missionKeys).forEach(function (it) { was[it.key] = track().state(it.key); });
-    bell = { missions: missionKeys, undo: opts.undo || null, undoLabel: opts.undoLabel || null, was: was };
+    items.forEach(function (it) { was[it.key] = track().state(it.key); });
+    bell = { missions: missionKeys, undo: opts.undo || null, undoLabel: opts.undoLabel || null, was: was,
+      back: back.map(function (it) { return it.key; }) };
     VCA.sheet.open({
       title: 'Closing bell',
       html: bellHtml(),
@@ -858,9 +869,16 @@
     function row(m) {
       var o = orderOf(m);
       var state = !pr.isSet() ? '' : o <= at ? 'Done' : next && next.key === m.key ? 'Next' : 'Ahead';
-      var flag = m.sub.isPointOfNoReturn && vis().entity(m, { scope: scope }).open
+      var vo = { scope: scope }, v = vis().entity(m, vo);
+      var flag = m.sub.isPointOfNoReturn && v.open
         ? ' <a href="' + esc(href('before', m.key)) + '">' + esc('Point of no return') + '</a>' : '';
-      return { order: o, mission: u.entityChip(m) + flag, state: state };
+      // UX-101: a peek on this list opens the names, each marked "Peeked",
+      // as every other peeked list does (the chip printed past the
+      // redactor, as views-ref's openly does); the peeked line under the
+      // table closes it again.
+      var peeked = v.peeked && !vis().entity(m).open;
+      var chip = peeked && vis().reveal ? vis().reveal(function () { return u.entityChip(m, vo); }) : u.entityChip(m, vo);
+      return { order: o, mission: chip + (peeked ? u.peekedFlag() : '') + flag, state: state };
     }
     var cols = [{ key: 'order', label: '#', num: true }, { key: 'mission', label: 'Mission', html: true }, { key: 'state', label: 'For you' }];
     var doneRows = split.shown.filter(function (m) { return pr.isSet() && orderOf(m) <= at; }).map(row);
@@ -873,7 +891,7 @@
       if (doneRows.length) mHtml += '<p>' + esc(plural(doneRows.length, 'story mission') + ' done in this chapter.') + '</p>' +
         '<div class="ms-line">' + (doneRows.length > 3 ? u.table(cols, doneRows.slice(-3), { caption: 'The last three you finished' }) : u.table(cols, doneRows, { caption: 'Done' })) + '</div>';
       if (restRows.length) mHtml += '<div class="ms-line">' + u.table(cols, restRows, { caption: doneRows.length ? 'Still to come' : 'Story missions in order' }) + '</div>';
-      mHtml += u.veil(split.held, scope);
+      mHtml += u.veil(split.held, scope) + u.peekedLine(missions, scope, 'story mission');
       if (next && next.chapter === n) {
         mHtml += '<div class="cluster">' + u.btn('Mark the next one done', { act: 'advance', kind: 'you', icon: 'check' }) +
           (you === n && !query.exact ? u.btn('Be more exact', { href: href('chapter', n, kindKeep ? { exact: 1, kind: kindKeep } : { exact: 1 }), kind: 'ghost', land: 'exact-1' }) : '') + '</div>';

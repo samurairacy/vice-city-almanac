@@ -3003,3 +3003,14 @@ A tab follows the profile another tab of the same browser writes. When that tab 
 | A tab still on the script from before the mark | Writes none, so its first write reads here as a replacement until it reloads. That holds more, not less, and is left |
 | The backup text | Carries the mark; a restore writes a new one over it. A profile stored before the mark existed reads as unchanged until its first reset or restore |
 | Who built it | The spoiler-rule engineer, who owns the reader's-position script, with a case that runs a real second context over the same storage; out in one commit with its case |
+
+## D-105 · 2026-12-21 · A peek shows what it says it shows, and an answer that returns is seen to return
+
+The twelfth pass's three cosmetic findings, and what a pass reads from here on.
+
+| Question | Ruling |
+| --- | --- |
+| A later chapter's story missions, peeked | The peek opened a table whose every row still read "A later mission": a press that showed nothing. It now shows what every other peek shows: the names, each row marked "Peeked", the count line and "Hide again". The decision stays the visibility rule's, asked with the list's own scope; no name is in the page, the title or an attribute before the press or after "Hide again" |
+| Earlier answers that return when their closing mission is passed again | The bell opens as it does for open things, with those rows and groups shown as answered and a line saying how many earlier answers stand again. Things all done still ring nothing |
+| A bell of one thing | "Did you get it?" |
+| What a pass reads | Everything a visit holds that an address does not is listed in the review's record (the stored profile's fields; and in the visit only, the peeks, the last move and its undo, the restore line, the open bell, a held row, the console's box, a toast's undo). A clean pass is one in which that list was read: by the undo loop, the reset loop, the comparison of a worked visit with a fresh load at seven endings, and two tabs by hand |
