@@ -3026,6 +3026,7 @@ function orderFixture() {
   };
   const cards = (html) => { const out = [], re = /class="ecard[^"]*" href="#\/e\/([^"]+)"/g; let m; while ((m = re.exec(html))) out.push(m[1]); return out; };
   const SORTS = ['', 'rel', 'notes', 'new', 'name', 'chapter'];
+  const FACT_KEYS = { location: ['price', 'membership', 'slots'], vehicle: ['sale', 'register', 'seats'], tattoo: ['price'], animal: ['pelt'], media: ['tracks'] };
   const orders = (type) => SORTS.map((k) => cards(list(type, k)).join(' '));
   const openNote = (e) => (e.claims || []).some((k) => { const c = store.claim(k); return c && vis.claim(c).open; });
   // Hang notes, a link and (for a character) a mission on `e`; returns the undo.
@@ -3197,6 +3198,49 @@ function orderFixture() {
   profile.placeAt({ chapter: 1 }); forget();
   if (!offers()) fail('order fixture [chapter 1]: "Your chapter first" is not offered to a reader who is playing');
   profile.reset(); forget();
+  // UX-084: a choice in the address stays offered and shown as chosen after
+  // a chip press that leaves the list unable to order by it (no entry from
+  // the reader's chapter; fewer than two with the fact). The rows' order is
+  // not judged here. For the Chapter 3 reader, every chip of every list that
+  // offers "Your chapter first", and of the lists with a fact order, the
+  // first fact order offered.
+  const sortSel = (html) => { const m = /<select[^>]*name="sort"[^>]*>([\s\S]*?)<\/select>/.exec(html); return m ? m[1] : null; };
+  const chosenIn = (sel) => { const m = /<option value="([^"]*)" selected>/.exec(sel || ''); return m ? m[1] : null; };
+  const ch3 = STATES.filter((s) => /^mid chapter 3/.test(s.name))[0] || STATES.filter((s) => /chapter 3/.test(s.name))[0];
+  let presses = 0, fellBack = 0;
+  const fellOn = new Set();
+  if (!ch3) fail('order fixture: no Chapter 3 reader among the positions, so the kept choice cannot be tested');
+  else {
+    ch3.setup(); forget();
+    store.types().forEach((t) => {
+      const plainHtml = String((R.handler({ type: t.code }, {}) || {}).html || '');
+      const plainSel = sortSel(plainHtml);
+      if (!plainSel) return;
+      const wants = [];
+      if (/<option value="chapter"/.test(plainSel)) wants.push('chapter');
+      const fk = (FACT_KEYS[t.code] || []).filter((k) => new RegExp('<option value="' + k + '"').test(plainSel))[0];
+      if (fk) wants.push(fk);
+      wants.forEach((want) => {
+        const base = String((R.handler({ type: t.code }, { sort: want }) || {}).html || '');
+        const chips = [], re = /data-act="facet" data-group="([^"]+)" data-value="([^"]+)"/g;
+        let m;
+        while ((m = re.exec(base))) chips.push([m[1], m[2].replace(/&amp;/g, '&')]);
+        chips.forEach((c) => {
+          const q = { sort: want }; q[c[0]] = c[1];
+          const h = String((R.handler({ type: t.code }, q) || {}).html || ''), sel = sortSel(h);
+          if (!sel) return;
+          presses++;
+          const order = (/role="status" data-order="([^"]+)"/.exec(h) || [])[1];
+          if (order !== want) { fellBack++; fellOn.add(t.code + ':' + want); }
+          if (chosenIn(sel) !== want) fail('order fixture [' + ch3.name + ']: ?sort=' + want + '&' + c[0] + '=' + c[1] + ' on the ' + t.code + ' list shows "Sort by" as "' + (chosenIn(sel) || 'nothing') + '", not the choice in the address');
+          if ((sel.match(new RegExp('<option value="' + want + '"', 'g')) || []).length !== 1) fail('order fixture [' + ch3.name + ']: ?sort=' + want + '&' + c[0] + '=' + c[1] + ' on the ' + t.code + ' list does not offer the choice in the address once');
+        });
+      });
+    });
+    if (!fellBack) fail('order fixture [' + ch3.name + ']: no chip press left a list unable to order by the choice in its address, so the kept choice cannot bite');
+    profile.reset(); forget();
+  }
+  notes.push('order fixture: ' + presses + ' chip press(es) with ?sort= at ' + (ch3 ? ch3.name : 'no position') + '; ' + fellBack + ' left the list unable to order by it, on ' + fellOn.size + ' list(s) and order(s): ' + Array.from(fellOn).join(', '));
   notes.push('order fixture: ' + old + ' old ?sort= address(es) keep their order; "Your chapter first" only for a reader who is playing');
   notes.push('order fixture: held notes, a held link and a held mission planted on the last open entry with a note, ' + planted + ' time(s) over 2 kinds (' + skipped +
     ' position(s) with nothing held to plant), and a held entry of the same kind named in an entry\'s open notes ' + shared + ' time(s), and a billing place with a held note ' + billed + ' time(s); no card moved in any of ' + SORTS.length + ' orders; open, the same plant lifts the entry; ' + lists + ' long list(s) offer "Sort by" and name their order');
@@ -5887,6 +5931,56 @@ caseOf(function frontTileCredits() {
     });
   }
   notes.push('front page: tile credits checked with each face held in turn, ' + checked + ' page(s)');
+})();
+
+/* ---------- where a link leaves its reader ----------
+   A link may carry data-land: "here" (the same page, drawn where the reader
+   is) or the id of the element to land on. The router's rule is read from
+   js/app.js and tried on the cases it must tell apart; then every rendered
+   page, at five positions: the attribute stands only on a link the router
+   reads (a plain "#" address, no act of its own), "here" only on a link to
+   the page it is on, and an id is made from a place (letters, then numbers),
+   never from a key, and is on the page when the link stays on it. */
+caseOf(function landRules() {
+  const L = VCA.land && VCA.land.decide;
+  if (typeof L !== 'function') { fail('landing: js/app.js does not expose the rule the router lands by'); return; }
+  const t = (got, want, what) => { if (got !== want) fail('landing: ' + what + ' gives ' + JSON.stringify(got) + ', not ' + JSON.stringify(want)); };
+  t(L({ hash: '#/chapter/3?kind=warning', land: 'here' }, '#/chapter/3?kind=warning', '/chapter/3'), 'here', 'a tab of the page the reader is on');
+  t(L({ hash: '#/browse/location?kind=mini golf', land: 'here' }, '#/browse/location?kind=mini%20golf', '/browse/location'), 'here', 'the same address written two ways');
+  t(L({ hash: '#/chapter/3?kind=warning', land: 'here' }, '#/chapter/4', '/chapter/3'), null, 'an instruction given for another address');
+  t(L({ hash: '#/chapter/4', land: 'here' }, '#/chapter/4', '/chapter/3'), null, '"here" on a link to another page');
+  t(L({ hash: '#/guides/a-guide', land: 'g-3' }, '#/guides/a-guide', '/guides'), 'g-3', 'a section of another page');
+  t(L({ hash: '#/guides/a-guide', land: 'g-3' }, '#/guides/another', '/guides'), null, 'an id given for another address');
+  t(L({ hash: '#/a', land: 'x" onclick="' }, '#/a', '/a'), null, 'a value that is not a name');
+  t(L({ hash: '#/a', land: '' }, '#/a', '/a'), null, 'an empty value');
+  t(L(null, '#/a', '/a'), null, 'no instruction');
+  const pathOf = (r, params) => r.pattern.split('/').map((seg) => {
+    const m = /^:(\w+)\??$/.exec(seg);
+    return m ? (params[m[1]] === undefined || params[m[1]] === null ? null : encodeURIComponent(String(params[m[1]]))) : seg;
+  }).filter((x) => x !== null).join('/') || '/';
+  let pages = 0, links = 0, here = 0, ids = 0;
+  eachRender((r, params, html, st) => {
+    pages++;
+    const own = pathOf(r, params);
+    [...html.matchAll(/<([a-zA-Z][\w-]*)\b((?:"[^"]*"|'[^']*'|[^>"'])*)\sdata-land="([^"]*)"((?:"[^"]*"|'[^']*'|[^>"'])*)>/g)].forEach((m) => {
+      links++;
+      const at = 'landing [' + st.name + ']: ' + own + ' data-land="' + m[3] + '"', attrs = m[2] + ' ' + m[4];
+      const href = (/\shref="([^"]*)"/.exec(' ' + attrs) || [])[1];
+      if (m[1].toLowerCase() !== 'a' || !href || href.charAt(0) !== '#') { fail(at + ' is not on a link to a page of the site: the router does not read it'); return; }
+      if (/\sdata-act="/.test(' ' + attrs)) { fail(at + ' is on a link with an act of its own: the act decides, the router does not read it'); return; }
+      const to = decodeURIComponent(href.slice(1).split('?')[0].replace(/&amp;/g, '&')).replace(/\/+$/, '') || '/';
+      if (m[3] === 'here') {
+        here++;
+        if (to !== decodeURIComponent(own)) fail(at + ' leads to ' + to + ': "here" holds only on the page the reader is on');
+      } else {
+        ids++;
+        if (!/^[a-z]+(-\d+)+$/.test(m[3])) fail(at + ' is not an id made from a place (letters, then numbers)');
+        else if (to === decodeURIComponent(own) && html.indexOf(' id="' + m[3] + '"') < 0) fail(at + ' names an element this page does not have');
+      }
+    });
+  });
+  if (!pages) fail('landing: no page was rendered, so the links were not read');
+  notes.push('landing: the router\'s rule tried on 9 cases; ' + pages + ' render(s) read at ' + walkStates().length + ' positions, ' + links + ' link(s) carry data-land (' + here + ' "here", ' + ids + ' by id)');
 })();
 
 const expected = ['/', '/today', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',

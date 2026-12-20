@@ -1222,10 +1222,26 @@
     var key = fact ? fact.key : plain.indexOf(want) >= 0 && want !== 'own' ? want : def;
     var options = plain.map(function (k) { return { value: k === def ? '' : k, label: names(k)[0] }; })
       .concat(facts.map(function (d) { return { value: d.key, label: d.label }; }));
+    // A choice in the address that this list cannot order by (a chip left no
+    // entry from the reader's chapter, or fewer than two with the fact) stays
+    // offered and shown as chosen, so "Sort by" does not jump to another
+    // choice without a word (UX-084). The rows keep the order they fall back
+    // to; taking the chip off orders them by the choice again.
+    var shown = key === def ? '' : key;
+    if (want && want !== key) {
+      var wantFact = (FACT_SORTS[type] || []).filter(function (d) { return d.key === want; })[0] || null;
+      var kept = wantFact ? { value: want, label: wantFact.label }
+        : want === 'chapter' && here && type !== 'chapter' ? { value: want, label: names('chapter')[0] } : null;
+      if (kept) {
+        if (wantFact) options.push(kept);
+        else options.splice(Math.max(0, plain.indexOf('rel')) + 1, 0, kept);
+        shown = want;
+      }
+    }
     return {
       key: key, isDefault: key === def, cmp: fact ? null : key === 'own' && type === 'challenge' ? challengeCmp : orderCmp(key), fact: fact,
       label: fact ? fact.label : names(key)[0], words: fact ? lc(fact.label) : names(key)[1],
-      value: key === def ? '' : key, options: options
+      value: shown, options: options
     };
   }
 

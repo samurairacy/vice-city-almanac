@@ -123,6 +123,40 @@
     }
   }
 
+  /* A link may say where its reader should be once the page it leads to is
+     drawn (interface contract, C6):
+       data-land="here"   the same page, drawn again where the reader is: a tab,
+                          "more notes here", a sort, any link that changes what
+                          is under the reader's thumb and nothing above it
+       data-land="<id>"   the element with that id is brought to the top: a
+                          section's heading. The id is made from its place
+                          (P10), never from a key.
+     Without the attribute a link opens its page at the top, as before.
+     VCA.go(hash, { land: ... }) says the same for a control that is not a link.
+     The instruction holds for the address it was given with and for the next
+     drawing only; "here" holds only when that address is the same page. */
+  var landNext = null;
+  function sameAddress(a, b) {
+    var pa = parseHash(a), pb = parseHash(b);
+    return buildHash(pa.path, pa.query) === buildHash(pb.path, pb.query);
+  }
+  // landFor(note, liveHash, leavingPath) → 'here', an id, or null (open at the top).
+  function landFor(note, liveHash, leavingPath) {
+    if (!note || typeof note.land !== 'string' || !note.land || typeof note.hash !== 'string') return null;
+    if (!sameAddress(note.hash, liveHash)) return null;
+    if (note.land === 'here') return parseHash(liveHash).path === leavingPath ? 'here' : null;
+    return /^[A-Za-z][\w-]*$/.test(note.land) ? note.land : null;
+  }
+  function landOn(id) {
+    var t = doc.getElementById(id);
+    if (!t || !outlet.contains(t)) return false;
+    (t.closest('.shead') || t).scrollIntoView({ block: 'start', behavior: 'auto' });
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+    return true;
+  }
+  VCA.land = { decide: landFor };
+
   function foldText(d) {
     var sm = d.querySelector('summary');
     return sm ? sm.textContent.replace(/\d+/g, '#').trim() : '';
@@ -133,6 +167,8 @@
     var parsed = parseHash(window.location.hash);
     var leaving = current.hash;
     if (leaving && !opts.keepScroll) scrollMemory[leaving] = window.scrollY;
+    var land = landFor(landNext, window.location.hash, current.path);
+    landNext = null;
 
     // Remember what had focus so a re-render (ticking a box) does not lose it.
     var focusSel = null;
@@ -145,7 +181,7 @@
     // reader's place inside a folded group closes under them. Matched by
     // position and summary text, so a changed page does not open the wrong one.
     var openFolds = [];
-    if (opts.keepScroll && parseHash(window.location.hash).path === current.path) {
+    if ((opts.keepScroll || land === 'here') && parsed.path === current.path) {
       Array.prototype.forEach.call(outlet.querySelectorAll('details'), function (d, i) {
         if (d.open) openFolds.push({ i: i, text: foldText(d) });
       });
@@ -184,6 +220,14 @@
         var again = outlet.querySelector(focusSel);
         if (again) again.focus({ preventScroll: true });
       }
+    } else if (land === 'here') {
+      window.scrollTo(0, y);
+      var pressed = Array.prototype.filter.call(outlet.querySelectorAll('a[data-land="here"]'), function (a) {
+        return sameAddress(a.getAttribute('href') || '', current.hash);
+      })[0];
+      if (pressed) pressed.focus({ preventScroll: true });
+    } else if (land && landOn(land)) {
+      // placed on the heading the link named
     } else if (!navByLink && !firstRender && scrollMemory[current.hash] !== undefined) {
       window.scrollTo(0, scrollMemory[current.hash]); // back or forward
     } else if (!landed) {
@@ -215,6 +259,7 @@
   VCA.go = function (hash, opts) {
     if (hash.charAt(0) !== '#') hash = '#' + hash;
     navByLink = true;
+    landNext = opts && opts.land ? { hash: hash, land: opts.land } : null;
     if (opts && opts.replace) {
       window.history.replaceState(null, '', hash);
       render(opts.keepScroll ? { keepScroll: true } : {});
@@ -602,6 +647,9 @@
     if (link && link.getAttribute('href').charAt(0) === '#' && !link.hasAttribute('data-act')) {
       navByLink = true;
       if (VCA.sheet.isOpen()) { sheetPushed = false; VCA.sheet.close(true); }
+      // Read only on a plain press: a link opened in another tab changes nothing here.
+      var plain = !ev.defaultPrevented && !ev.button && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.altKey;
+      landNext = plain && link.hasAttribute('data-land') ? { hash: link.getAttribute('href'), land: link.getAttribute('data-land') } : null;
       if (link.getAttribute('href') === window.location.hash) { ev.preventDefault(); render({}); }
       return;
     }

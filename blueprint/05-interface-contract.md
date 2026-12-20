@@ -110,6 +110,10 @@ Check: by eye, in the walk.
 **C5. A page says when it is old.** See E2 and E3.
 Check: smoke "edition".
 
+**C6. A control that changes what is under the reader leaves the reader there.** A tab, an order, "more notes here": the page is drawn again where the reader is, not from its top. A link says so with `data-land="here"`; a link to a section says `data-land="<id>"` and lands on that heading, the id made from its place (P10). A control that is not a link passes the same to `VCA.go`. A link that says neither opens its page at the top.
+Why: a tab pressed three thousand pixels down a chapter's page drew the page again from its top, and the reader scrolled back to find what they had asked for.
+Check: smoke "landing" (the router's rule on the cases it must tell apart; on every rendered page the attribute stands only where the router reads it, "here" only on a link to its own page, an id only if made from a place and present). That each tab row and each "more here" carries it: the pressed states of a review pass.
+
 ### Pages
 
 **P1. The first screen at 320 by 640 holds what the page is for.** On the front page, once a place is set: the place, then what closes next. On search: the first result. On a list: its first row within a screen and a half. More than ten filter chips above a list wait in a fold that names what it filters by, open while a filter is on. A page that is a list leads with its find box and its rows; what explains the list (the table of tiers on Sources) waits in a fold that says what it is, one press from the first screen.
