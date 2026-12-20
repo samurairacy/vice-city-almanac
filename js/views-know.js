@@ -724,18 +724,20 @@
      Changes: what each research run did
      ================================================================ */
 
-  // A run's heading: its date, then what it looked at (its own domains, by
-  // their labels), so the runs of one busy day do not all read alike. Past
-  // three subjects the rest are counted.
+  // A run's heading is its date. What it looked at (its own domains, by
+  // their labels) is one line under it, so the heading stays short at 320;
+  // the tab title carries both, so the runs of one busy day do not all read
+  // alike in a tab. Past three subjects the rest are counted.
   var RUN_SUBJECTS = 3;
-  function runTitle(run) {
-    var t = 'Research run of ' + ui().date(run.endedOn || run.startedOn, 'long');
+  function runDate(run) { return 'Research run of ' + ui().date(run.endedOn || run.startedOn, 'long'); }
+  function runSubjects(run) {
     var ds = (run.domains || []).filter(function (d, i, a) { return d && a.indexOf(d) === i; }).map(function (d) { return label('domain', d); });
-    if (!ds.length) return t;
+    if (!ds.length) return '';
     var shown = ds.slice(0, RUN_SUBJECTS), rest = ds.length - shown.length;
-    var list = rest ? shown.join(', ') + ' and ' + plural(rest, 'more subject') : shown.length > 1 ? shown.slice(0, -1).join(', ') + ' and ' + shown[shown.length - 1] : shown[0];
-    return t + ': ' + list;
+    return rest ? shown.join(', ') + ' and ' + plural(rest, 'more subject') : shown.length > 1 ? shown.slice(0, -1).join(', ') + ' and ' + shown[shown.length - 1] : shown[0];
   }
+  function runTitle(run) { var l = runSubjects(run); return runDate(run) + (l ? ': ' + l : ''); }
+  function runSubjectsLine(run) { var l = runSubjects(run); return l ? '<p class="muted run-subjects">' + esc('Subjects: ' + l) + '</p>' : ''; }
 
   function initialChecks(run) {
     var n = 0;
@@ -866,7 +868,7 @@
     if (runs.length === 1 && !newest.changes.length) {
       body += u.note('info', '<b>This is the first edition.</b> Everything in the Almanac comes from one research run, finished on ' +
         esc(u.date(newest.endedOn, 'long')) + '. Nothing has been re-checked yet, so there are no changes to list. The next run will fill this page.');
-      body += section(u.sectionHead(runTitle(newest), { href: href('run', newest.key), linkLabel: 'The run' }) + runSummary(newest));
+      body += section(u.sectionHead(runDate(newest), { href: href('run', newest.key), linkLabel: 'The run' }) + runSubjectsLine(newest) + runSummary(newest));
       body += editionContents() + recheckExplainer();
     } else {
       var rows = runs.map(function (r) {
@@ -879,8 +881,8 @@
       });
       // The newest run is what a returning reader came for: it leads, and
       // the table of every run follows, twenty at a time.
-      body += section(u.sectionHead('Latest: ' + runTitle(newest), { href: href('run', newest.key), linkLabel: 'The run' }) +
-        runSummary(newest) + u.sectionHead('Status changes', { level: 3, count: newest.changes.length || null }) + changeTable(newest, query));
+      body += section(u.sectionHead('Latest: ' + runDate(newest), { href: href('run', newest.key), linkLabel: 'The run' }) +
+        runSubjectsLine(newest) + runSummary(newest) + u.sectionHead('Status changes', { level: 3, count: newest.changes.length || null }) + changeTable(newest, query));
       var allRuns = query.runs === 'all' || rows.length <= RUNS_PAGE + 5;
       body += section(u.sectionHead('Runs', { count: runs.length }) + u.table([
         { key: 'run', label: 'Run', html: true }, { key: 'kind', label: 'Kind', html: true },
@@ -905,7 +907,7 @@
       (run.changes.length ? changeTable(run, query)
         : u.empty('none', run.kind === 'initial' ? 'This was the first run: it created the notes, so it has no changes to show.' : 'This run changed no status.')));
     if (run.kind === 'initial') body += editionContents();
-    return { title: runTitle(run), html: wrap(u.pageHead(runTitle(run), { kicker: label('run_kind', run.kind), crumbs: crumbs }), body) };
+    return { title: runTitle(run), html: wrap(u.pageHead(runDate(run), { kicker: label('run_kind', run.kind), crumbs: crumbs, meta: runSubjectsLine(run) || null }), body) };
   }
 
   route('/changes/:run?', function (params, query) {
@@ -1191,7 +1193,10 @@
     // before. The tab title is the same string, so a held title never
     // reaches it. A peek does not change the heading.
     var vs = vis().source(src);
-    var name = vs.open && !vs.redacted && src.title && vis().redact(src.title) === src.title ? src.title : sourceName(src);
+    // A placeholder left where a post was taken down ("[removed]") or a blank
+    // title is no title: the publisher stands in.
+    var own = (src.title || '').trim(), usable = own && !/^\[(removed|deleted)\]$/i.test(own);
+    var name = usable && vs.open && !vs.redacted && vis().redact(src.title) === src.title ? src.title : sourceName(src);
     if (name !== src.title && (vis().redact(name) !== name || vs.redacted)) {
       var kind = label('source_kind', src.kind), pub = src.publisher || '';
       name = pub && kind ? pub + ' · ' + kind : (pub || kind || 'Source');

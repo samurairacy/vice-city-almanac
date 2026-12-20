@@ -28,14 +28,21 @@
 
   // The "On this page" row (ui.jumpRow) on a play page of four or more
   // sections (UX-060, UX-068), built from the sections it prints, placed
-  // before the section that holds the first section heading.
-  function withJump(html) {
+  // before the section that holds the first section heading; with `after`,
+  // before the second, so the section the page leads with stays on the
+  // first screen (Track and Catch up, UX-074).
+  function withJump(html, after) {
     var h = html.indexOf('<h2 class="shead-title"');
     if (h < 0) return html;
     var i = html.lastIndexOf('<section', h);
     if (i < 0) i = h;
     var row = ui().jumpRow(html.slice(i));
-    return row ? html.slice(0, i) + row + html.slice(i) : html;
+    if (!row) return html;
+    if (after) {
+      var h2 = html.indexOf('<h2 class="shead-title"', h + 1), j = h2 < 0 ? -1 : html.lastIndexOf('<section', h2);
+      if (j > i) i = j;
+    }
+    return html.slice(0, i) + row + html.slice(i);
   }
   function page(html) { return '<div class="page stack">' + html + '</div>'; }
   function section(html, label) {
@@ -707,7 +714,7 @@
           { scope: 'catchup-notes', sort: 'none', limit: 6, compact: true, moreHref: href('tag', 'missables') })), 'Notes on missables');
     }
     if (nc) out += '<div class="cluster">' + u.btn('Before the next place things close', { href: href('before'), kind: 'you', icon: 'chev' }) + '</div>';
-    return { title: 'Catch up', html: page(withJump(out)) };
+    return { title: 'Catch up', html: page(withJump(out, true)) };
   }
 
   /* ================================================================
@@ -936,7 +943,7 @@
     if (loose.length) out += section(u.sectionHead('Missables not yet in a checklist', { count: loose.length }) +
       '<p class="muted">' + esc('Documented as missable, but not yet on any list above. They can be ticked here.') + '</p>' +
       u.fold('Show all ' + loose.length, documentedMissables('track-missables')), 'Other missables');
-    return { title: 'Track', html: page(withJump(out)) };
+    return { title: 'Track', html: page(withJump(out, true)) };
   }
 
   // UX-017 / UX-042: a find box on a checklist over FIND_AT rows. The words

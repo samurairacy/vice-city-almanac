@@ -2902,3 +2902,23 @@ questions for the kinds nobody discusses one by one.
 | Weapon facts | Price, magazine, ammunition, firing mode and when it can first be had are facts resting on notes (296 on 122 weapons). The four stat bars are held: the figures on record are two guide sites' readings, which differ on eight guns, and no note says they were read off the game's card. Two prices where one is nine tenths of the other are both given, with the statement that no page on record says which was charged |
 | A correction to the bank rule | A patch that only sets facts is a change to search: the store puts each fact's label and value into the entry's search document. It is asked the seed bank before and after, like a patch that adds entries. Measured for the weapon facts: identical (340 of 352, 881 of 988) |
 | The review's loops | A loop in the interface review runs over the whole of its ground, never a sample: both faults of the fifth pass were found by widening a loop the fourth had run on part of the rows |
+
+## D-098 · 2026-12-20 · An element is named by its place, a long page says what is on it, and the leak hunt reads only where a name could be
+
+The afternoon's rulings after D-097, taken while the site was worked on live (D-095).
+
+| Question | Ruling |
+| --- | --- |
+| What an element's id may be built from | Its place on the page, never a key. A dispute card's id was built from the dispute's key, which spelled a held character's name into six early positions' pages; the quick check caught it before the push. The rule is P10 of the interface contract, with a leak hunt over every attribute of the closing pages |
+| Where an argued question stands | Once, compact, on the earliest closing page its positions link, under "Good to know", and compact on Community. A compact card drops its positions only where it links to the question's own page; a card that cannot link (its address would spell a held name) prints them |
+| A long page | A page of four or more sections has an "On this page" row, one component for every page, its buttons numbered by place. The front page is the exception: its first screen is the reader's place and what closes next. On Track and Catch up the row stands after the first section, which is what those pages lead with |
+| A long run | A source's and a run's page, a note's related notes and a subject's page stop at a screenful or so and say how many more there are |
+| What heads a source and a run | A source's title where the visibility rule prints it whole, the publisher otherwise, and the tab says the same; a title that is a placeholder is no title. A run is headed by its date, with its subjects on a line beneath and in the tab |
+| A subject's entries | The button carries the subject to the list, which shows that subject's entries with its own chip row open and the other rows as they are on the plain list |
+| Setup's counter | Three steps on every path. The total depended on answers that can still change, so the three "where are you" screens are one step |
+| A list's title is search text | The shorter title for the unique-weapons checklist (UX-056) moved a search-order case and was backed out; the long title stays. A change to a list's title, alias or summary gets the search-order case as well as the seed bank before its push |
+| The stat bars' heading | "Out of 10: the game's four bars, as guide sites read them"; where two sites differ no bar is drawn and the page says so |
+| How the leak hunt is split | By route and reader position, from measured seconds per unit (tools/smoke-costs.json, generated). A unit missing from the file still runs. Proved line for line against the unsharded run on 31,181 renders, with a planted name caught in one shard |
+| Which names the hunt reads for on a page | Only those whose key letters occur in the page (the held-name prefilter). Proved by a run that reads every name on every page and fails if a skipped pair matches: 17.64 million pairs, 16.72 million skipped, none matched. The check takes about nine minutes at six shards, from fourteen |
+| The ten-minute target | Not chased by re-balancing: the first half landed at 676 s against 600 and was shipped as it stood, because the second half was the lever |
+| The interface review's stopping rule | Two passes in a row with nothing that blocks or slows. Pass 8 was the first; the ground never read (mission sheet, closing bell, guides end to end) is read before the second. The SQL console's engine is not fetched by a reviewer without the owner's word |

@@ -55,7 +55,7 @@ if (ARGV.includes('--shard')) {
 if (RUN.only && RUN.shard) { console.error('smoke: --only and --shard do not combine'); process.exit(2); }
 // A flag this file does not know stops the run, rather than starting a full
 // one ("--help" is not a request for an hour of smoke).
-const KNOWN_FLAGS = ['--verbose', '--list', '--times', '--merge', '--only', '--shard', '--out', '--write-costs'];
+const KNOWN_FLAGS = ['--verbose', '--list', '--times', '--merge', '--only', '--shard', '--out', '--write-costs', '--verify-prefilter'];
 const VALUE_FLAGS = ['--only', '--shard', '--out', '--write-costs'];
 ARGV.forEach((a, i) => {
   if (/^--/.test(a) && KNOWN_FLAGS.indexOf(a) < 0) { console.error('smoke: unknown flag ' + a + '; flags: ' + KNOWN_FLAGS.join(' ')); process.exit(2); }
@@ -1918,6 +1918,50 @@ function sourceTitles() {
  * "Ocean Beach Lab") and a one-word alias at the front of a longer name
  * ("Tommy" in "Tommy Vercetti") are not the held thing.
  */
+/* ---------- the hunt's prefilter (round thirty-six) ----------
+ * A held name's regex runs over a page only when the page holds that name's
+ * key: the longest run of three or more ASCII letters or digits that every
+ * spelling the built pattern accepts holds as a fixed literal. The key is read
+ * from the pattern itself, not from the name, so a later change to the
+ * builder that lets part of a name vary (a character class, an optional part,
+ * \s between words) gives no key, and that name's regex then always runs.
+ * Today the builder emits each spelling as an escaped literal: no class for
+ * apostrophes, hyphens, spaces or accents, no optional article inside a
+ * spelling (the bare form is a second alternative), no possessive (the
+ * lookahead only forbids a letter or digit after), no entities (the page is
+ * decoded first). --verify-prefilter runs every regex on every page, as
+ * before, and fails on a page the prefilter would have skipped. */
+const PREFILTER_VERIFY = ARGV.includes('--verify-prefilter');
+const PREFILTER_SEEN = { pairs: 0, skipped: 0, nokey: 0 };
+function prefilterKey(re) {
+  const head = '(^|[^\\p{L}\\p{N}])(', tail = ')(?![\\p{L}\\p{N}])';
+  const src = re.source;
+  if (!src.startsWith(head) || !src.endsWith(tail) || !re.flags.includes('i')) return null;
+  const body = src.slice(head.length, src.length - tail.length), alts = [];
+  let cur = '';
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (c === '\\') {
+      const n = body[i + 1];
+      if (n === undefined || /[A-Za-z0-9]/.test(n)) return null; // \s, \p{..}, \d: a part that varies
+      cur += n; i++; continue;
+    }
+    if (c === '|') { alts.push(cur); cur = ''; continue; }
+    if ('.*+?^$()[]{}'.indexOf(c) >= 0) return null; // a class, a group or a quantifier
+    cur += c;
+  }
+  alts.push(cur);
+  const runs = (alts[0].match(/[A-Za-z0-9]{3,}/g) || []).map((r) => r.toLowerCase())
+    .filter((r) => alts.every((a) => a.toLowerCase().indexOf(r) >= 0))
+    .sort((a, b) => b.length - a.length);
+  return runs[0] || null;
+}
+// Lower case, as the i and u flags compare. Under those flags only two
+// characters outside ASCII fold to an ASCII letter: the Kelvin sign (U+212A),
+// which toLowerCase already makes "k", and the long s (U+017F), which stays
+// itself in lower case and is mapped to "s" here.
+function huntFold(s) { return s.toLowerCase().replace(/\u017f/g, 's'); }
+
 function huntSetup(VCA) {
   const vis = VCA.vis, store = VCA.store;
   const held = vis.heldNames ? vis.heldNames() : vis.veiledNames().map((n) => ({ name: n, key: n, alias: false }));
@@ -1939,7 +1983,10 @@ function huntSetup(VCA) {
       slug: (vis.slugCounts ? vis.slugCounts(w, e && e.type) : w.length >= 2) ? new RegExp('(^|[^a-z0-9])' + w.map(reEsc).join('(?:[-_+ ]|%20)') + '(?![a-z0-9])') : null,
       slugText: w.join('-'), own
     };
-  });
+  }).map((x) => Object.assign(x, { key: prefilterKey(x.re) }));
+  // Kept honest where no page can: each name's own spellings, which its
+  // regex must match, hold its key.
+  hunters.forEach((x) => { if (x.key) x.exact.forEach((n) => { x.re.lastIndex = 0; if (x.re.test(n) && huntFold(n).indexOf(x.key) < 0) fail('prefilter key not in a spelling: the name pattern changed (' + x.h.key + ')'); }); x.re.lastIndex = 0; });
   // Whole words in any alphabet, with a possessive or plural ending, as the
   // redactor guards them: an open name is no blank on the start of a longer
   // held one ("Brian" in "Briana", "Jos" in "José").
@@ -2055,14 +2102,22 @@ function huntPage(hs, html, title, typed, own) {
   const raw = hay, blank = (m) => ' '.repeat(m.length);
   if (typed) hay = hay.split(typed).join(blank(typed));
   if (hs.protRe) hay = hay.replace(hs.protRe, (m, pre) => pre + blank(m.slice(pre.length)));
+  const low = huntFold(hay); // the string the regexes run on, folded once
   const addrs = [];
   String(html || '').replace(/\s(?:href|src|action|id|data-[a-z-]+)="([^"]*)"/gi, (m, v) => { addrs.push(huntDecode(v).toLowerCase()); return m; });
   hs.hunters.forEach((x) => {
     if (typedLc && x.exact.some((n) => typedLc.indexOf(n.toLowerCase()) >= 0)) return;
     x.re.lastIndex = 0;
     let m;
-    while ((m = x.re.exec(hay))) {
+    // The prefilter: no key in the page, no match possible.
+    const skip = !!x.key && low.indexOf(x.key) < 0;
+    if (PREFILTER_VERIFY) { PREFILTER_SEEN.pairs++; if (skip) PREFILTER_SEEN.skipped++; if (!x.key) PREFILTER_SEEN.nokey++; }
+    let missed = false;
+    while ((!skip || PREFILTER_VERIFY) && (m = x.re.exec(hay))) {
       const hit = m[2], start = m.index + m[1].length, after = hay.slice(start + hit.length);
+      // Kept honest: a match the regex finds always holds the key.
+      if (x.key && huntFold(hit).indexOf(x.key) < 0) fail('prefilter key not in a match: the name pattern changed (' + x.h.key + ')');
+      if (skip && !missed) { missed = true; fail('prefilter: a page its key would skip matches ' + x.h.key); }
       let isName;
       if (x.exact.indexOf(hit) >= 0) isName = true;
       else if (!x.multi) isName = /^[A-Z]/.test(hit);
@@ -2449,7 +2504,7 @@ let currentState = '';
 // What the report counts over the whole run, read at each segment's edges.
 COUNTERS = () => {
   const c = { calls, frontRenders, imagesSeen, kept: KEPT ? KEPT.tested : 0, street: STREET.tested, ahead: AHEAD ? AHEAD.shownWithin : 0,
-    clipHeld: CLIP ? CLIP.drawnHeld : 0, clipOpen: CLIP ? CLIP.drawnOpen : 0, fixHeld: FIX ? FIX.seenHeld : 0, fixAction: FIX ? FIX.seenAction : 0, phrases: PHRASES };
+    clipHeld: CLIP ? CLIP.drawnHeld : 0, clipOpen: CLIP ? CLIP.drawnOpen : 0, fixHeld: FIX ? FIX.seenHeld : 0, fixAction: FIX ? FIX.seenAction : 0, phrases: PHRASES, pfPairs: PREFILTER_SEEN.pairs, pfSkipped: PREFILTER_SEEN.skipped, pfNoKey: PREFILTER_SEEN.nokey };
   OTHER_SEEN.forEach((v, k) => { c['other:' + k] = v; });
   return c;
 };
@@ -3435,6 +3490,8 @@ function sectionJumpRules() {
         rows++; rowOn[p] = (rowOn[p] || 0) + 1;
         if (hd.all < 4) fail(at + ' prints an "On this page" row over ' + hd.all + ' section(s) (P3: four or more)');
         if (buttons !== hd.all) fail(at + ' has ' + hd.all + ' section headings and ' + buttons + ' button(s) in its "On this page" row');
+        const second = [...h.matchAll(/<h2 class="shead-title"/g)][1];
+        if (second && h.indexOf('<nav class="jump"') > second.index) fail(at + ' prints its "On this page" row after its second section heading');
         if (hd.shut) fail(at + ' has an "On this page" button for a section a closed fold holds');
         const ns = []; const re = /data-act="ref-jump-n" data-n="(\d+)"/g; let m; while ((m = re.exec(h))) ns.push(Number(m[1]));
         if (ns.some((n, i) => n !== i)) fail(at + ' numbers its "On this page" buttons out of order');
@@ -5657,7 +5714,7 @@ caseOf(function sourceHeadings() {
   const h1 = (html) => { const m = /<h1 class="phead-title[^"]*">([\s\S]*?)<\/h1>/.exec(html); return m ? unesc(m[1]) : null; };
   const cardTitle = (html) => { const m = /<h3 class="scard-title">([\s\S]*?)<\/h3>/.exec(html); return m ? unesc(m[1].replace(/<span class="sr-only">[\s\S]*?<\/span>/, '')) : null; };
   const sources = store.sources();
-  let pages = 0, titled = 0, heldSeen = 0;
+  let pages = 0, titled = 0, heldSeen = 0, placeholder = 0, removedSeen = 0;
   for (const st of STATES) {
     try { st.setup(); } catch (err) { continue; }
     const byHead = new Map();
@@ -5676,6 +5733,8 @@ caseOf(function sourceHeadings() {
         if (head.indexOf(cut) >= 0 || tab.indexOf(cut) >= 0) fail('source headings: ' + src.key + ' prints a title the card does not print whole [' + st.name + ']');
       }
       if (vis.redact(head) !== head) fail('source headings: the heading of ' + src.key + ' carries something the redactor holds [' + st.name + ']');
+      if (!head.trim() || /^\[(removed|deleted)\]$/i.test(head.trim())) { placeholder++; fail('source headings: ' + src.key + ' is headed "' + head + '", a placeholder, not a name [' + st.name + ']'); }
+      if (src.title && /^\s*\[(removed|deleted)\]\s*$/i.test(src.title)) removedSeen++;
       if (whole) {
         titled++;
         const k = head, t = src.title.trim();
@@ -5686,16 +5745,32 @@ caseOf(function sourceHeadings() {
     byHead.forEach((ts, h) => { if (ts.size > 1) fail('source headings: ' + ts.size + ' different titles share the heading "' + h.slice(0, 60) + '" [' + st.name + ']'); });
   }
   if (!titled) fail('source headings: no source printed its title whole, so the case cannot bite');
-  // Runs: a run with subjects names at least the first of them after the date.
+  if (!removedSeen) fail('source headings: no source titled "[removed]" was read, so the placeholder check cannot bite');
+  // Runs (UX-072): the heading is the date alone; the subjects stand on one
+  // line under it and name the first of them; the tab title carries both.
+  // The "Latest:" heading on Changes is split the same way.
+  const subjLine = (html) => { const m = /<p class="muted run-subjects">([\s\S]*?)<\/p>/.exec(html); return m ? unesc(m[1]) : null; };
+  const dateOf = (run) => 'Research run of ' + VCA.ui.date(run.endedOn || run.startedOn, 'long');
   let runs = 0;
   store.runs().forEach((run) => {
     const ds = (run.domains || []).filter(Boolean);
-    if (!ds.length) return;
-    const o = RP.handler({ run: run.key }, {}), head = h1(String((o && o.html) || '')) || '';
+    const o = RP.handler({ run: run.key }, {}), page = String((o && o.html) || ''), head = h1(page) || '', tab = String((o && o.title) || '');
     runs++;
-    if (head.indexOf(store.label('domain', ds[0])) < 0) fail('source headings: run ' + run.key + ' is headed "' + head + '", without its subjects');
+    if (head !== dateOf(run)) fail('source headings: run ' + run.key + ' is headed "' + head + '", not its date alone');
+    const line = subjLine(page);
+    if (!ds.length) { if (line) fail('source headings: run ' + run.key + ' has no subjects but prints a subjects line'); return; }
+    const first = store.label('domain', ds[0]);
+    if (!line || line.indexOf(first) < 0) fail('source headings: run ' + run.key + ' has no subjects line naming ' + first);
+    if (tab.indexOf(head) !== 0 || tab.indexOf(first) < 0) fail('source headings: the tab title of run ' + run.key + ' is "' + tab + '", not its date and subjects');
   });
-  notes.push('source headings: ' + pages + ' source page(s) at ' + STATES.length + ' position(s); ' + titled + ' headed with an open title; ' + heldSeen + ' with a title held or redacted; ' + runs + ' run heading(s)');
+  const CP = RP.handler({}, {}), cpage = String((CP && CP.html) || ''), newest = store.runs()[0];
+  if (newest) {
+    const m = /<h2 class="shead-title"[^>]*>(Latest: [\s\S]*?)<\/h2>/.exec(cpage);
+    if (m && unesc(m[1]) !== 'Latest: ' + dateOf(newest)) fail('source headings: Changes heads the newest run "' + unesc(m[1]) + '", not its date alone');
+    const nd = (newest.domains || []).filter(Boolean);
+    if (nd.length && (subjLine(cpage) || '').indexOf(store.label('domain', nd[0])) < 0) fail('source headings: Changes prints no subjects line for the newest run');
+  }
+  notes.push('source headings: ' + pages + ' source page(s) at ' + STATES.length + ' position(s); ' + titled + ' headed with an open title; ' + heldSeen + ' with a title held or redacted; ' + removedSeen + ' placeholder title(s) read; ' + runs + ' run heading(s)');
 })();
 
 // UX-069: a subject page's entries buttons open the list of that kind on
@@ -5707,9 +5782,25 @@ caseOf(function subjectLists() {
   const TP = R('/topic/:domain'), BP = R('/browse/:type');
   if (!TP || !BP) { fail('subject lists: no /topic or /browse route'); return; }
   const html = (r, params, q) => { const o = r.handler(params || {}, q || {}); return String((o && o.html) || ''); };
-  let buttons = 0, compact = 0;
+  // The chip rows above a list's first card: which group each row is, and
+  // whether it stands open (outside a fold, or in an open one).
+  const rowsOf = (h) => {
+    const top = h.slice(0, Math.max(0, h.indexOf('<div id="ref-list"')));
+    const re = /<details class="fold"( open)?>|<\/details>|<div class="facet-row" role="group" aria-label="([^"]*)">((?:(?!<\/div>)[\s\S])*?data-group="([^"]+)")?/g;
+    const stack = [], out = [];
+    let m;
+    while ((m = re.exec(top))) {
+      if (m[0].indexOf('<details') === 0) stack.push(!!m[1]);
+      else if (m[0] === '</details>') stack.pop();
+      else out.push({ group: m[4] || m[2], open: stack.every(Boolean) });
+    }
+    return out;
+  };
+  const openRows = (rows) => rows.filter((r) => r.open).length;
+  let buttons = 0, compact = 0, rowsRead = 0, worst = 0, plainWorst = 0;
   for (const st of STATES) {
     try { st.setup(); } catch (err) { continue; }
+    const plainOf = new Map();
     for (const d of store.domains()) {
       const page = html(TP, { domain: d.code }, { n: '100000' });
       const nav = /<nav class="cluster" aria-label="Entries on this subject">([\s\S]*?)<\/nav>/.exec(page);
@@ -5725,6 +5816,20 @@ caseOf(function subjectLists() {
           const list = html(BP, { type: type }, { subject: d.code, n: '100000' });
           if (!/Clear filters/.test(list)) fail('subject lists: the ' + type + ' list on ' + d.code + ' offers no "Clear filters" [' + st.name + ']');
           if (!/data-act="facet"[^>]*data-group="subject"|data-group="subject"[^>]*data-act="facet"/.test(list) && list.indexOf('>Subject<') < 0) fail('subject lists: the ' + type + ' list on ' + d.code + ' does not say it is filtered by subject [' + st.name + ']');
+          // UX-073: only the subject's row stands open of those the plain
+          // list does not show open; every other row stands as it does on
+          // the list without the subject.
+          if (!plainOf.has(type)) plainOf.set(type, rowsOf(html(BP, { type: type }, { n: '100000' })));
+          const plain = plainOf.get(type), rows = rowsOf(list);
+          rowsRead += rows.length;
+          const subj = rows.filter((r) => r.group === 'subject');
+          if (!subj.length || !subj.every((r) => r.open)) fail('subject lists: the subject row on the ' + type + ' list on ' + d.code + ' does not stand open [' + st.name + ']');
+          const was = new Map(plain.map((r) => [r.group, r.open]));
+          rows.forEach((r) => {
+            if (r.group === 'subject' || !r.open) return;
+            if (!was.get(r.group)) fail('subject lists: the ' + r.group + ' row stands open on the ' + type + ' list on ' + d.code + ' but is folded on the plain list [' + st.name + ']');
+          });
+          worst = Math.max(worst, openRows(rows)); plainWorst = Math.max(plainWorst, openRows(plain));
         }
         if (!any) fail('subject lists: could not read the entries buttons on ' + d.code);
       }
@@ -5738,7 +5843,8 @@ caseOf(function subjectLists() {
   }
   if (!buttons) fail('subject lists: no entries button was read, so the case cannot bite');
   if (!compact) fail('subject lists: no linked argued question on any subject page, so the compact line cannot bite');
-  notes.push('subject lists: ' + buttons + ' entries button(s) and ' + compact + ' linked question(s) read at ' + STATES.length + ' position(s)');
+  if (!rowsRead) fail('subject lists: no chip row was read on any subject list, so the fold check cannot bite');
+  notes.push('subject lists: ' + buttons + ' entries button(s) and ' + compact + ' linked question(s) read at ' + STATES.length + ' position(s); ' + rowsRead + ' chip row(s) read; at most ' + worst + ' open row(s) above the first card on a subject list, ' + plainWorst + ' on a plain list');
 })();
 
 // The tile credits under Browse (D-078, D-091): one credit per tile picture,
@@ -5917,6 +6023,7 @@ function finalReport(R) {
     const [kind, state] = id.split('|');
     fail('redaction wording [' + state + ']: ' + kind + ': ' + examples.map((e) => '"' + e.slice(0, 160) + '"').join('; '));
   });
+  if (C.pfPairs) notes.push('prefilter verify: ' + C.pfPairs + ' (page, name) pair(s) scanned in full, ' + (C.pfSkipped || 0) + ' of them ones the prefilter skips, ' + (C.pfNoKey || 0) + ' with no key (always scanned); a skipped one that matches fails the run');
   M.otherStale.forEach((u) => notes.push('other-name uses: "' + u.phrase + '" (' + u.where + ') no longer occurs in the data; take it out of tools/other-name-uses.json'));
   const other = Object.keys(C).filter((k) => /^other:/.test(k) && C[k] > 0);
   const otherSummary = 'other-name uses: ' + M.otherUses + ' reviewed phrase(s), ' + M.otherDistinct + ' distinct; ' +

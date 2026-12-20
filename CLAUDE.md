@@ -39,6 +39,8 @@ data/                   AUTHORING files: sources, entities, claims per domain;
 db/schema.sql           the database schema, with its own integrity views
 tools/build.py          data/ + schema → SQLite → js/kb.js (stdlib Python)
 tools/check.py          the gate. Must pass before any push
+tools/smoke-costs.json  GENERATED seconds per leak-hunt unit, which the sharded hunt is split by;
+                        python tools/check.py --quick --write-smoke-costs writes it. Never edit by hand
 tools/ask.js            the question harness: asks the seed bank the way the search
                         page does, at four reader positions; part of the gate
 tools/build_index.js    writes js/kb-index.js; called by build.py (needs node)

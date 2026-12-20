@@ -946,7 +946,21 @@
     if (missables) groups.push({ group: 'missable', label: 'Missable', options: [{ value: '1', label: 'Missable only', count: missables }] });
     var active = {};
     groups.forEach(function (g) { if (set.query[g.group]) active[g.group] = set.query[g.group]; });
-    return Object.assign(set, { groups: groups, active: active });
+    // A row that shows only while it is on (the subject) stands open by
+    // itself; the other rows fold as they would on the list without it, so a
+    // list opened from a subject's button starts where the plain list does.
+    var restChips = null;
+    groups.forEach(function (g) { if (g.onlyActive && active[g.group]) g.pinned = true; });
+    if (groups.some(function (g) { return g.pinned; })) {
+      var plain = {};
+      groups.forEach(function (g) { if (g.pinned) plain[g.group] = null; });
+      restChips = chipCount(typeLists(type, Object.assign({}, query, plain)).groups);
+    }
+    return Object.assign(set, { groups: groups, active: active, restChips: restChips });
+  }
+
+  function chipCount(groups) {
+    return groups.reduce(function (sum, g) { return sum + (g.options || []).length + (g.all === false ? 0 : 1); }, 0);
   }
 
   function serviceGroup(set) {
@@ -1390,7 +1404,7 @@
       : '';
     var html = u.pageHead(info.title, { kicker: groupOf(type), lede: info.about || null, crumbs: [browseCrumb()] }) +
       filterBox + (regionBox || sortBox ? '<div class="hub-pickers">' + regionBox + sortBox + '</div>' : '') +
-      u.filterChips(t.groups, t.active) + clear +
+      u.filterChips(t.groups, t.active, { restChips: t.restChips }) + clear +
       '<div id="ref-list" class="stack">' + typeBody(type, query, find) + '</div>' +
       stubsSection(t.stubs, 'type:' + type + ':stubs');
     return { title: info.title, html: page(html) };
