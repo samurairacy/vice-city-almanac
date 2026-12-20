@@ -388,6 +388,7 @@
       sheetReturn = doc.activeElement;
       sheetOnClose = opts.onClose || null;
       sheetRedraw = opts.redraw || null;
+      clearToast();
       sheetEl.hidden = false;
       // The Back button closes the sheet instead of leaving the page.
       try { window.history.pushState({ vcaSheet: true }, ''); sheetPushed = true; } catch (err) { sheetPushed = false; }
@@ -404,6 +405,7 @@
       sheetPushed = false;
       sheetEl.hidden = true;
       sheetEl.removeAttribute('data-open');
+      sheetSaid('');
       doc.documentElement.removeAttribute('data-sheet-open');
       var cb = sheetOnClose;
       sheetOnClose = null;
@@ -418,10 +420,37 @@
 
   /* ---------- toast ---------- */
 
-  var toastEl = null, toastTimer = null, toastUndo = null;
+  var toastEl = null, toastTimer = null, toastUndo = null, saidTimer = null;
+
+  // No toast stands over an open sheet (UX-076): its words go to a line at
+  // the sheet's foot, in the flow and over nothing, with no undo there. An
+  // answer in a sheet shows its state in place and can be changed in place;
+  // the closing bell carries its own undo of the move.
+  function clearToast() {
+    if (!toastEl) return;
+    window.clearTimeout(toastTimer);
+    toastEl.innerHTML = '';
+    toastUndo = null;
+  }
+  function sheetSaid(text) {
+    var panel = sheetEl ? sheetEl.querySelector('.sheet-panel') : null;
+    var p = panel ? panel.querySelector('.sheet-said') : null;
+    if (!p && panel && text) {
+      p = doc.createElement('p');
+      p.className = 'sheet-said';
+      p.setAttribute('role', 'status');
+      panel.appendChild(p);
+    }
+    if (!p) return;
+    window.clearTimeout(saidTimer);
+    p.textContent = text || '';
+    p.hidden = !text;
+    if (text) saidTimer = window.setTimeout(function () { p.textContent = ''; p.hidden = true; }, 3500);
+  }
 
   VCA.toast = function (message, opts) {
     if (!toastEl) return;
+    if (VCA.sheet.isOpen()) { clearToast(); sheetSaid(message); return; }
     opts = opts || {};
     window.clearTimeout(toastTimer);
     toastUndo = opts.undo || null;

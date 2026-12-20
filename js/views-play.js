@@ -74,28 +74,58 @@
      Mark done, "I'm past it" and the closing bell
      ================================================================ */
 
-  var bell = null; // { missions: [key], title }
+  var bell = null; // { missions: [key], undo: fn, undoLabel }
 
+  // UX-078: the rows are grouped by the mission that closed them, in story
+  // order, each group with its count and Catch up's answers for the whole
+  // group. Over BELL_ROWS rows the bell lists no row of a group of two or
+  // more: it says how many, keeps the groups' answers and hands the rows over
+  // to Catch up. "Done for now" and the bell's own undo of the move (UX-076)
+  // stand under its first line, before the rows; "Done for now" again at
+  // the foot, where the last answer is given.
+  var BELL_ROWS = 12, bellSets = {};
   function bellHtml() {
-    var u = ui();
+    var u = ui(), s = store();
     var items = closingItems(bell.missions);
-    var last = store().entity(bell.missions[bell.missions.length - 1]);
-    return '<div class="stack">' +
-      '<p>' + esc('These closed when you went past ' + ui().cutoffPhrase(last) + '. Did you get them?') + '</p>' +
-      u.checkList(items, { scope: 'bell', foldDone: false }) +
-      '<p class="muted">' + esc('Nothing is assumed. Anything you leave unanswered stays on your tracker as closed, unanswered.') + '</p>' +
-      '<div class="cluster">' + u.btn('Done for now', { act: 'sheet-close', kind: 'primary' }) + '</div></div>';
+    var last = s.entity(bell.missions[bell.missions.length - 1]);
+    var groups = [], byKey = {};
+    items.forEach(function (it) {
+      if (!byKey[it.cutoff]) { byKey[it.cutoff] = { cut: s.entity(it.cutoff), items: [] }; groups.push(byKey[it.cutoff]); }
+      byKey[it.cutoff].items.push(it);
+    });
+    groups.sort(function (a, b) { return (orderOf(a.cut) || 0) - (orderOf(b.cut) || 0); });
+    bellSets = {};
+    var many = items.length > BELL_ROWS;
+    var out = '<p>' + esc(plural(items.length, 'thing') + ' closed when you went past ' + u.cutoffPhrase(last) +
+      (groups.length > 1 ? ', at ' + groups.length + ' places' : '') + '. Did you get them?') + '</p>';
+    out += '<div class="cluster bell-top">' + u.btn('Done for now', { act: 'sheet-close', kind: 'primary' }) +
+      (bell.undo ? u.btn(bell.undoLabel || 'Undo', { act: 'bell-undo', kind: 'ghost', icon: 'undo' }) : '') + '</div>';
+    if (many) out += '<p>' + esc('Too many to go through here. Answer a whole group below, or go through them one at a time on Catch up.') + '</p>' +
+      '<div class="cluster">' + u.btn('Go through them on Catch up', { href: href('page', 'catch-up'), kind: 'quiet', icon: 'chev' }) + '</div>';
+    out += groups.map(function (g, i) {
+      var head = 'Closed at ' + u.cutoffPhrase(g.cut);
+      head = head.charAt(0).toUpperCase() + head.slice(1);
+      return '<div class="stack">' + (groups.length > 1 || many ? u.sectionHead(head, { level: 3, count: g.items.length }) : '') +
+        bulkButtons(g.items, head, bellSets) + (many && g.items.length > 1 ? '' : u.checkList(g.items, { scope: 'bell:' + i, foldDone: false })) + '</div>';
+    }).join('');
+    out += '<p class="muted">' + esc('Nothing is assumed. Anything you leave unanswered stays on your tracker as closed, unanswered.') + '</p>';
+    return '<div class="stack">' + out + '<div class="cluster">' + u.btn('Done for now', { act: 'sheet-close', kind: 'primary' }) + '</div></div>';
   }
 
-  function ringBell(missionKeys) {
+  // Opens the bell when anything that closed at these missions is still
+  // open; says whether it did, so the move's own toast is raised only when
+  // no bell carries the undo. opts: { undo, undoLabel }.
+  function ringBell(missionKeys, opts) {
     var open = closingItems(missionKeys).filter(function (it) { return track().state(it.key) === 'open'; });
-    if (!open.length) return;
-    bell = { missions: missionKeys };
+    if (!open.length) return false;
+    opts = opts || {};
+    bell = { missions: missionKeys, undo: opts.undo || null, undoLabel: opts.undoLabel || null };
     VCA.sheet.open({
       title: 'Closing bell',
       html: bellHtml(),
       onClose: function () { bell = null; VCA.rerender({ keepScroll: true }); }
     });
+    return true;
   }
   VCA.views = VCA.views || {};
   VCA.views.ringBell = ringBell;
@@ -104,6 +134,11 @@
     var body = VCA.sheet.body();
     if (bell && body) body.innerHTML = bellHtml();
     else VCA.rerender({ keepScroll: true });
+  });
+
+  act('bell-undo', function () {
+    var f = bell && bell.undo;
+    if (f) f();
   });
 
   // data-mission given: move to just after that mission ("I'm past it").
@@ -130,11 +165,9 @@
     }
     var said = 'Marked done: ' + vis().name(last);
     if (views().noteMove) views().noteMove(said);
-    VCA.toast(said, {
-      undo: function () { pr.undoAdvance(); VCA.sheet.close(); VCA.rerender({ keepScroll: true }); }
-    });
+    var undo = function () { pr.undoAdvance(); VCA.sheet.close(); VCA.rerender({ keepScroll: true }); };
     VCA.rerender({ keepScroll: true });
-    ringBell(crossed);
+    if (!ringBell(crossed, { undo: undo, undoLabel: 'Undo: marked done' })) VCA.toast(said, { undo: undo });
   });
 
   /* ================================================================
@@ -542,15 +575,17 @@
   // Bulk answers. The keys of a group stay in this script, never in the page:
   // a row's key can name what a veiled row is. The page carries a group id.
   var bulkSets = {}, bulkSeq = 0;
-  function bulkId(keys) { var id = 'g' + (++bulkSeq); bulkSets[id] = keys.slice(); return id; }
+  // The bell keeps its groups in a map of its own: Catch up drawn behind an
+  // open bell starts its map again.
+  function bulkId(keys, sets) { var id = 'g' + (++bulkSeq); (sets || bulkSets)[id] = keys.slice(); return id; }
 
   // UX-041: short words, one row of three at 320 px; the group's label says
   // what "all" means.
   var BULK_WORDS = { done: 'Got all', missed: 'Missed all', unsure: 'Not sure' };
-  function bulkButtons(items, label) {
+  function bulkButtons(items, label, sets) {
     var u = ui();
     if (items.length < 2) return '';
-    var id = bulkId(items.map(function (it) { return it.key; }));
+    var id = bulkId(items.map(function (it) { return it.key; }), sets);
     return '<div class="cluster bulk" role="group" aria-label="' + esc(label) + '">' +
       ['done', 'missed', 'unsure'].map(function (st) {
         return u.btn(BULK_WORDS[st], { act: 'bulk-tick', data: { bulk: id, state: st }, kind: st === 'done' ? 'quiet' : 'ghost' });
@@ -558,10 +593,14 @@
   }
 
   act('bulk-tick', function (el, ev, d) {
-    var keys = bulkSets[d.bulk];
+    var keys = bulkSets[d.bulk] || bellSets[d.bulk];
     if (!keys || !keys.length || !d.state) return;
     var prev = keys.map(function (k) { return track().state(k); });
     keys.forEach(function (k) { track().set(k, d.state); });
+    // In the bell the rows show their answers in place, and no toast lies
+    // over them (UX-076).
+    var body = VCA.sheet && VCA.sheet.isOpen() ? VCA.sheet.body() : null;
+    if (bell && body && body.contains && body.contains(el)) { body.innerHTML = bellHtml(); return; }
     var words = { done: 'done', missed: 'missed', unsure: 'not sure' }[d.state];
     VCA.toast(plural(keys.length, 'item') + ' marked ' + words, {
       undo: function () { keys.forEach(function (k, i) { track().set(k, prev[i]); }); VCA.rerender({ keepScroll: true }); }
@@ -576,7 +615,7 @@
     var u = ui(), pr = profile(), s = store();
     var at = pr.bookmarkOrder(), ch = pr.chapterNow();
     var nc = views().nextClosing ? views().nextClosing() : null;
-    var piles = { soon: [], recover: [], gone: [], unsure: [], nocut: [], calm: [] };
+    var piles = { soon: [], recover: [], unknown: [], gone: [], unsure: [], nocut: [], calm: [] };
     var done = 0;
     trackedItems().forEach(function (it) {
       // Sort by the state the row had when the reader arrived, so a tick
@@ -602,7 +641,7 @@
         var rec = recoveryOf(it);
         if (RECOVERABLE[rec]) piles.recover.push(it);
         else if (rec === 'never') piles.gone.push(it);
-        else piles.unsure.push(it);
+        else piles.unknown.push(it); // answered, and no source says whether it returns (UX-077)
       } else {
         piles.unsure.push(it); // ticked "not sure", or closed and not answered yet
       }
@@ -639,6 +678,7 @@
     out += '<div class="figs">' +
       u.figure(piles.soon.length, 'still open, closing in this chapter', { accent: true, none: 'None closing soon' }) +
       u.figure(piles.recover.length, 'missed, recoverable', { none: 'None' }) +
+      u.figure(piles.unknown.length, 'missed, return not known', { none: 'None' }) +
       u.figure(piles.gone.length, 'missed for good', { none: 'None' }) +
       u.figure(piles.unsure.length, 'not sure or unanswered', { none: 'None' }) + '</div>';
     if (done) out += '<p class="muted">' + esc(plural(done, 'tracked item') + ' already done.') + '</p>';
@@ -691,6 +731,8 @@
     out += unsurePile();
     out += pile('Missed, but recoverable', 'Each says how to get it back.', piles.recover, 'catchup-recover',
       piles.unsure.length ? 'Nothing is marked missed and recoverable yet. Answer the rows above, and anything you missed that can be got back moves here with how.' : 'Nothing you marked missed can be recovered.');
+    out += pile('Missed, and no source says whether it returns', 'You answered these. When a source says whether one can be got back, it moves to the pile that says so.', piles.unknown, 'catchup-unknown',
+      'Nothing you marked missed is waiting on a source.');
     out += pile('Missed for good', 'Gone for this save. Worth knowing, not worth worrying about.', piles.gone, 'catchup-gone', 'Nothing marked missed for good.');
 
     if (piles.calm.length) {

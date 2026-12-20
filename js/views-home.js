@@ -1049,15 +1049,17 @@
     var done = form.getAttribute('data-done');
     var text = target ? 'Placed after ' + vis().name(target) : 'Placed at the start of Chapter ' + n;
     if (done) forgetMove(); else noteMove(text);
-    VCA.toast(text, { undo: function () { pr.undoAdvance(); forgetMove(); rerender(); } });
-    if (done) { VCA.go(done); return; }
+    var undo = function () { pr.undoAdvance(); forgetMove(); if (VCA.sheet.isOpen()) VCA.sheet.close(); rerender(); };
+    if (done) { VCA.toast(text, { undo: undo }); VCA.go(done); return; }
     rerender();
-    // Moving forward past places where things close: ask about them.
+    // Moving forward past places where things close: ask about them. The
+    // bell then carries the undo, and no toast lies over it (UX-076).
+    var crossed = [];
     if (form.getAttribute('data-bell') && target && VCA.views.ringBell) {
-      var to = orderOf(target), crossed = [];
+      var to = orderOf(target);
       store().missions().forEach(function (m) { var o = orderOf(m); if (o > from && o <= to) crossed.push(m.key); });
-      if (crossed.length) VCA.views.ringBell(crossed);
     }
+    if (!(crossed.length && VCA.views.ringBell(crossed, { undo: undo, undoLabel: 'Undo: placed' }))) VCA.toast(text, { undo: undo });
   });
 
   act('step-yes', function (el, ev, d) {

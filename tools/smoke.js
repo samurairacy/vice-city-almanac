@@ -5094,6 +5094,158 @@ caseOf(function catchUpFolded() {
   notes.push('catch up folds: ' + closed + ' closed group(s) across positions print no rows; at most ' + most + ' tick controls on one page; ' + bulks + ' whole-group answer(s) read');
 })();
 
+/* ---------- the closing bell and Catch up's answered piles (UX-076 to 078) ----------
+ * The acts are pressed as the page presses them, with the sheet, the toast
+ * and the redraw stood in by recorders. A move that rings the bell raises no
+ * toast: the bell carries "Undo: marked done" (or "Undo: placed") beside
+ * "Done for now" under its first line, before its rows, and the undo puts
+ * the place back. A move that rings
+ * no bell raises its toast with an undo. A whole-group answer in the bell
+ * redraws the bell and raises no toast. The bell's rows are grouped by the
+ * mission that closed them, in story order, each group headed with its count
+ * when there are several, with a whole-group answer for two rows or more;
+ * over twelve rows it lists no row of a group of two or more and hands over
+ * to Catch up. On Catch up a row answered "Missed" whose return no source
+ * gives stands in a pile and a tile of its own, and leaves "not sure or
+ * unanswered". Where the toast stands over the sheet at 320 is read in a
+ * browser (app.js keeps no toast while a sheet is open); this case reads
+ * what the acts do. */
+caseOf(function closingBellRules() {
+  const A = VCA._acts, u = VCA.ui, views = VCA.views;
+  if (!A.advance || !A['bell-undo'] || !A['bulk-tick'] || !views.ringBell || !views.trackedItems) { fail('closing bell: an act or view it needs is missing'); return; }
+  const order = (m) => store.storyOrder(m);
+  const items = views.trackedItems().filter((it) => it.cutoff && store.entity(it.cutoff));
+  const byCut = {};
+  items.forEach((it) => { (byCut[it.cutoff] = byCut[it.cutoff] || []).push(it); });
+  const cuts = Object.keys(byCut).map((k) => store.entity(k)).filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b));
+  const story = store.missions().filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b));
+  const before = (m) => story.filter((x) => order(x) < order(m)).pop();
+  const keep = { sheet: VCA.sheet, toast: VCA.toast, rerender: VCA.rerender };
+  let rec;
+  const body = { innerHTML: '', contains: () => true, querySelector: () => null, querySelectorAll: () => [] };
+  const stand = () => {
+    rec = { opened: 0, closed: 0, toasts: [], html: '' };
+    let open = false;
+    VCA.sheet = {
+      open: (o) => { open = true; rec.opened++; body.innerHTML = o.html; rec.html = o.html; rec.onClose = o.onClose; },
+      close: () => { if (!open) return; open = false; rec.closed++; const f = rec.onClose; rec.onClose = null; if (f) f(); },
+      isOpen: () => open, body: () => (open ? body : null)
+    };
+    VCA.toast = (msg, o) => rec.toasts.push({ msg, undo: !!(o && o.undo) });
+    VCA.rerender = () => {};
+  };
+  // The bell's buttons under its first line, before any row or group.
+  const foot = (h) => { const m = h.match(/<div class="cluster bell-top">([\s\S]*?)<\/div>/); return m && m.index < Math.min.apply(null, [h.length].concat(['<li class="check"', '<h3 ', 'data-act="bulk-tick"'].map((x) => (h.indexOf(x) < 0 ? h.length : h.indexOf(x))))) ? m[1] : ''; };
+  const label = (h, act) => [...h.matchAll(new RegExp('<button[^>]*data-act="' + act + '"[^>]*>([\\s\\S]*?)<\\/button>', 'g'))].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+  const heads = (h) => [...h.matchAll(/<h3 class="shead-title"[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => {
+    const parts = m[1].split('<span class="shead-count">');
+    return { text: parts[0].replace(/<[^>]+>/g, '').trim(), n: parts[1] ? parseInt(parts[1], 10) : null };
+  });
+  let read = { single: 0, jump: 0, many: 0, silent: 0, bulk: 0, picker: 0, piles: 0 };
+  try {
+    // 1. Mark done across one closing point, from the mission before it.
+    const one = cuts.find((m) => byCut[m.key].length >= 2 && byCut[m.key].length <= 12 && before(m));
+    if (!one) fail('closing bell: no closing mission with two to twelve rows to ring');
+    else {
+      stand(); profile.reset(); profile.placeAt({ mission: before(one).key });
+      const at = profile.bookmarkOrder();
+      A.advance(null, {}, {});
+      const h = rec.html, where = ' (Mark done into ' + one.key + ')';
+      if (rec.opened !== 1) fail('closing bell: Mark done into a closing point opened ' + rec.opened + ' bell(s)' + where);
+      if (rec.toasts.length) fail('closing bell: Mark done raised a toast over the bell: "' + rec.toasts[0].msg + '"' + where);
+      const f = foot(h);
+      if (label(f, 'sheet-close').join() !== 'Done for now') fail('closing bell: "Done for now" does not stand before the bell\'s rows' + where);
+      if (label(f, 'bell-undo').join() !== 'Undo: marked done') fail('closing bell: no "Undo: marked done" beside "Done for now" before the rows' + where);
+      if ((h.match(/<li class="check"/g) || []).length !== byCut[one.key].length) fail('closing bell: ' + byCut[one.key].length + ' rows closed and the bell prints ' + (h.match(/<li class="check"/g) || []).length + ' rows' + where);
+      if (heads(h).length) fail('closing bell: one closing point is headed as a group' + where);
+      if (label(h, 'bulk-tick').length !== 3) fail('closing bell: ' + byCut[one.key].length + ' rows and no whole-group answer' + where);
+      // A whole-group answer in the bell: no toast, the bell drawn again, the rows answered.
+      const id = (h.match(/data-act="bulk-tick" data-bulk="([^"]+)"/) || h.match(/data-bulk="([^"]+)"[^>]*data-act="bulk-tick"/) || [])[1];
+      body.innerHTML = '';
+      A['bulk-tick'](body, {}, { bulk: id, state: 'missed' });
+      if (rec.toasts.length) fail('closing bell: a whole-group answer in the bell raised a toast' + where);
+      if (!body.innerHTML) fail('closing bell: a whole-group answer did not draw the bell again' + where);
+      byCut[one.key].forEach((it) => { if (VCA.track.state(it.key) !== 'missed') fail('closing bell: "Missed all" left ' + it.key + ' ' + VCA.track.state(it.key) + where); });
+      read.bulk++;
+      A['bell-undo']();
+      if (profile.bookmarkOrder() !== at) fail('closing bell: "Undo: marked done" left the place at ' + profile.bookmarkOrder() + ', not ' + at + where);
+      if (rec.closed !== 1) fail('closing bell: "Undo: marked done" did not close the bell' + where);
+      read.single++;
+    }
+    // 2. "I'm past it" across several closing points, and the bell over a dozen rows.
+    const runs = [];
+    for (let i = 0; i < cuts.length; i++) for (let j = i + 1; j < cuts.length; j++) {
+      const span = cuts.slice(i, j + 1), n = span.reduce((a, m) => a + byCut[m.key].length, 0);
+      if (before(cuts[i])) runs.push({ from: before(cuts[i]), to: cuts[j], span, n });
+    }
+    const small = runs.filter((r) => r.n <= 12).sort((a, b) => b.span.length - a.span.length)[0];
+    const big = runs.filter((r) => r.n > 12 && r.span.some((m) => byCut[m.key].length > 1)).sort((a, b) => b.span.length - a.span.length)[0];
+    [small, big].forEach((r) => {
+      if (!r) { fail('closing bell: no jump across closing points of ' + (r === small ? 'twelve rows or fewer' : 'more than twelve rows') + ' to ring'); return; }
+      stand(); profile.reset(); profile.placeAt({ mission: r.from.key });
+      A.advance(null, {}, { mission: r.to.key });
+      const h = rec.html, where = ' (past ' + r.to.key + ' from ' + r.from.key + ', ' + r.n + ' rows at ' + r.span.length + ' places)';
+      if (rec.opened !== 1 || rec.toasts.length) fail('closing bell: the jump opened ' + rec.opened + ' bell(s) and raised ' + rec.toasts.length + ' toast(s)' + where);
+      const got = heads(h), want = r.span.map((m) => { const t = 'Closed at ' + u.cutoffPhrase(m); return { text: t.charAt(0).toUpperCase() + t.slice(1), n: byCut[m.key].length }; });
+      if (JSON.stringify(got) !== JSON.stringify(want)) fail('closing bell: the groups read ' + JSON.stringify(got) + ', in story order they are ' + JSON.stringify(want) + where);
+      const bulks = label(h, 'bulk-tick').length / 3, wantBulks = r.span.filter((m) => byCut[m.key].length > 1).length;
+      if (bulks !== wantBulks) fail('closing bell: ' + bulks + ' whole-group answers for ' + wantBulks + ' groups of two rows or more' + where);
+      const ticks = (h.match(/<li class="check"/g) || []).length;
+      const wantTicks = r.n > 12 ? r.span.filter((m) => byCut[m.key].length === 1).length : r.n;
+      if (ticks !== wantTicks) fail('closing bell: ' + ticks + ' rows printed, ' + wantTicks + ' expected' + where);
+      const hands = new RegExp('href="' + VCA.href('page', 'catch-up').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"').test(h);
+      if (r.n > 12 && !hands) fail('closing bell: over twelve rows and no way on to Catch up' + where);
+      else if (r.n > 12 && h.indexOf('href="' + VCA.href('page', 'catch-up') + '"') > h.indexOf('<h3 ')) fail('closing bell: the way on to Catch up stands after the first group' + where);
+      if (r.n <= 12 && hands) fail('closing bell: twelve rows or fewer and the rows are handed to Catch up' + where);
+      if (!new RegExp('^<div class="stack"><p>' + r.n + ' things closed').test(h)) fail('closing bell: the bell does not open with how many closed' + where);
+      if (!/^<button/.test(foot(h)) || label(foot(h), 'bell-undo').length !== 1) fail('closing bell: the jump\'s bell has no undo beside "Done for now" before its groups' + where);
+      read[r.n > 12 ? 'many' : 'jump']++;
+      VCA.sheet.close();
+    });
+    // 3. A move that closes nothing open rings no bell and keeps its toast.
+    const quiet = story.find((m, i) => i > 0 && !byCut[m.key]);
+    if (quiet) {
+      stand(); profile.reset(); profile.placeAt({ mission: before(quiet).key });
+      A.advance(null, {}, {});
+      if (rec.opened) fail('closing bell: Mark done into ' + quiet.key + ', where nothing closes, opened a bell');
+      if (rec.toasts.length !== 1 || !rec.toasts[0].undo) fail('closing bell: Mark done with no bell raised ' + rec.toasts.length + ' toast(s), ' + (rec.toasts[0] && rec.toasts[0].undo ? 'with' : 'without') + ' an undo');
+      read.silent++;
+    }
+    // 4. The mission picker (Be more exact) across a closing point.
+    if (one && A['pick-mission']) {
+      stand(); profile.reset(); profile.placeAt({ mission: before(one).key });
+      const form = { querySelector: () => ({ value: String(order(one)) }), getAttribute: (k) => (k === 'data-chapter' ? String(one.chapter) : k === 'data-bell' ? '1' : null) };
+      A['pick-mission'](form, {}, {});
+      if (rec.opened !== 1 || rec.toasts.length) fail('closing bell: the picker past ' + one.key + ' opened ' + rec.opened + ' bell(s) and raised ' + rec.toasts.length + ' toast(s)');
+      else if (label(foot(rec.html), 'bell-undo').join() !== 'Undo: placed') fail('closing bell: the picker\'s bell has no "Undo: placed" beside "Done for now"');
+      read.picker++;
+      VCA.sheet.close();
+    }
+  } finally { VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; }
+  // 5. Catch up: "Missed" with no word on its return has a pile and a tile of its own.
+  const cu = routes.find((r) => r.pattern === '/catch-up');
+  const unknown = items.filter((it) => { const e = it.entity ? store.entity(it.entity) : null; const rcv = e && e.missable ? e.missable.recovery || 'unknown' : 'unknown'; return rcv === 'unknown' && !(u.unlikelyMissable && u.unlikelyMissable(it)); });
+  const last = cuts[cuts.length - 1];
+  if (!cu || !unknown.length || !last) fail('closing bell: Catch up, a row of unknown return or a last closing point is missing');
+  else {
+    const fig = (h, words) => { const m = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').match(new RegExp('(\\d+|None) ' + words)); return m ? (m[1] === 'None' ? 0 : +m[1]) : null; };
+    profile.reset(); profile.placeAt({ mission: last.key }); u.clearPins && u.clearPins();
+    const h0 = String(cu.handler({}, {}).html);
+    const take = unknown.slice(0, 3);
+    take.forEach((it) => VCA.track.set(it.key, 'missed')); u.clearPins && u.clearPins();
+    const h1 = String(cu.handler({}, {}).html);
+    const a0 = fig(h0, 'not sure or unanswered'), a1 = fig(h1, 'not sure or unanswered'), k1 = fig(h1, 'missed, return not known');
+    if (a0 === null || a1 === null) fail('closing bell: Catch up gives no "not sure or unanswered" count');
+    else if (a0 - a1 !== take.length) fail('closing bell: ' + take.length + ' rows answered "Missed" with no word on their return moved "not sure or unanswered" from ' + a0 + ' to ' + a1);
+    if (k1 !== take.length) fail('closing bell: Catch up\'s "missed, return not known" reads ' + k1 + ' after ' + take.length + ' such answers');
+    const sec = (h1.split(/<section/).find((x) => />Missed, and no source says whether it returns</.test(x)) || '');
+    if ((sec.match(/<li class="check"/g) || []).length !== take.length) fail('closing bell: the pile "Missed, and no source says whether it returns" holds ' + (sec.match(/<li class="check"/g) || []).length + ' rows, not ' + take.length);
+    read.piles++;
+    profile.reset();
+  }
+  notes.push('closing bell: Mark done ' + read.single + ', jumps ' + read.jump + ' and ' + read.many + ' over twelve rows, ' + read.silent + ' move with no bell, ' + read.picker + ' picker, ' + read.bulk + ' group answer in the bell; Catch up piles ' + read.piles);
+})();
+
 /* ---------- UX-011: #/stuck pages its groups; "Where you are" first ----------
  * At every position: no list of notes prints more than 5 cards before its
  * "more" link (leads, folded apart, aside); with a bookmark, the problems

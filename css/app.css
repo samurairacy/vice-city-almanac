@@ -476,6 +476,7 @@ code { background: var(--surface-2); padding: .05em .35em; border-radius: var(--
 .sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: var(--s-4); min-width: 0; display: flex; flex-direction: column; gap: var(--s-4); }
 .sheet-body > * { min-width: 0; }
 .sheet-panel:focus-visible { outline: none; }
+.sheet-said { margin: 0; padding: var(--s-2) var(--s-4); border-top: 1px solid var(--rule); color: var(--ink-2); font-size: var(--t-sm); }
 
 @media (min-width: 60em) {
   .sheet { align-items: center; padding: var(--s-6); }
