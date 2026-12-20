@@ -189,6 +189,14 @@
   // backup text of the profile from before it, for the rest of the visit.
   // { line, before } — before is null when nothing was set.
   var lastRestore = null;
+  // UX-097: the undo is one step, like a move's. The reader's next write of
+  // any kind (a tick, a star, a limit, a lens, a move, another restore)
+  // withdraws it, so it can never take what was done after the restore. The
+  // count line stays for the visit without its button.
+  var restoring = false;
+  if (VCA.profile && VCA.profile.onChange) VCA.profile.onChange(function () {
+    if (!restoring && lastRestore) lastRestore.before = null;
+  });
   function profileSummary(st) {
     var where = st.stage === 'before' ? 'not started' : st.stage === 'finished' ? 'story finished' : 'Chapter ' + st.chapter;
     var ticks = Object.keys(st.ticks || {}).length, stars = (st.stars || []).length;
@@ -1171,7 +1179,9 @@
     if (!String(text).trim()) { VCA.toast('Paste your backup text first'); return; }
     var pr = profile();
     var was = pr.isSet() ? { text: pr.exportText(), sum: profileSummary(pr.get()) } : null;
-    var r = pr.importText(text);
+    restoring = true;
+    var r;
+    try { r = pr.importText(text); } finally { restoring = false; }
     if (!r.ok) { VCA.toast(r.error); return; }
     // The move undo belonged to the profile that was replaced.
     forgetMove();
@@ -1186,8 +1196,12 @@
   });
 
   function undoRestore() {
-    if (!lastRestore || !lastRestore.before) return;
-    var r = profile().importText(lastRestore.before);
+    // The toast's Undo can outlive the step by a few seconds: say why it
+    // does nothing.
+    if (!lastRestore || !lastRestore.before) { VCA.toast('Not undone: something changed after the restore'); return; }
+    restoring = true;
+    var r;
+    try { r = profile().importText(lastRestore.before); } finally { restoring = false; }
     lastRestore = null;
     forgetMove();
     VCA.toast(r.ok ? 'Put back what this browser held before the restore' : r.error);

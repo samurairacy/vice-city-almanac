@@ -5427,6 +5427,16 @@ caseOf(function restoreUndoRules() {
     A['me-import-undo'](null, {}, {});
     if (storage['vca-profile'] !== stored) fail('restore: the undo did not put back the stored profile exactly');
     if (/data-act="me-import-undo"/.test(String(rMe.handler({}, {}).html))) fail('restore: the undo is still offered after it was used');
+    // 3. UX-097: one step. A tick after the restore withdraws the undo; the
+    // count line stays, and the undo can no longer take the tick.
+    profile.reset(); profile.placeAt({ chapter: 1 }); VCA.track.set(keys[2], 'done');
+    A['me-import'](null, {}, {});
+    VCA.track.set(keys[2], 'missed');
+    const after = storage['vca-profile'];
+    if (/data-act="me-import-undo"/.test(String(rMe.handler({}, {}).html))) fail('restore: a tick after the restore left "Undo the restore" on You');
+    if (me().indexOf(line) < 0) fail('restore: a tick after the restore took away the count line');
+    A['me-import-undo'](null, {}, {});
+    if (storage['vca-profile'] !== after) fail('restore: the restore\'s undo, pressed after a tick, changed the stored profile');
   } finally {
     VCA.toast = keep.toast; VCA.rerender = keep.rerender; win.document.getElementById = keep.get;
     profile.reset();
