@@ -28,8 +28,20 @@
       v: VERSION, set: false, stage: 'playing', chapter: 1, bookmark: null,
       ceiling: 1, horizon: 'next', floor: 'anecdotal', platform: 'ps5',
       lenses: [], theme: 'system', ticks: {}, stars: [], dismissed: [],
-      seenRun: null, lastVisit: null, thisVisit: null, lastExport: null
+      seenRun: null, lastVisit: null, thisVisit: null, lastExport: null,
+      replaced: null
     };
+  }
+
+  // UX-102: a mark that a reset or a restore writes into the stored profile,
+  // different every time, so another tab can tell "this profile replaced the
+  // one I was showing" from a tick, a star, a move or a limit made under the
+  // same profile. Time and chance together: it never comes round again, as a
+  // counter that a reset returns to 0 would. A profile stored before the mark
+  // existed has none (null), which reads as unchanged until its first reset
+  // or restore.
+  function newMark() {
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
   }
 
   /* ---------- dates ---------- */
@@ -78,6 +90,7 @@
     if (typeof raw.seenRun === 'string') p.seenRun = raw.seenRun;
     if (typeof raw.lastVisit === 'string') p.lastVisit = raw.lastVisit;
     if (typeof raw.thisVisit === 'string') p.thisVisit = raw.thisVisit;
+    if (typeof raw.replaced === 'string' && raw.replaced.length <= 40) p.replaced = raw.replaced;
     return p;
   }
 
@@ -114,12 +127,23 @@
     });
   }
 
-  // Another tab changed the profile: follow it.
+  // Another tab changed the profile: follow it. When that tab reset the
+  // profile or restored one (UX-102: its mark changed), what this tab peeked
+  // and the snapshot its last move could be undone to belong to the profile
+  // that was replaced, and go with it before any page is drawn again; the
+  // notice says so, so the pages drop their own lines about the last move
+  // and the last restore. A tick, a star, a move or a limit in the other tab
+  // keeps this tab's peeks.
   window.addEventListener('storage', function (ev) {
     if (ev.key !== STORAGE_KEY) return;
+    var was = state.replaced;
     state = load();
     stamp++;
-    notify({ external: true });
+    if (state.replaced !== was) {
+      peeked = Object.create(null);
+      undo = null;
+      notify({ external: true, replaced: true });
+    } else notify({ external: true });
   });
 
   /* ---------- position ---------- */
@@ -2317,8 +2341,11 @@
       if (!raw || typeof raw !== 'object') return { ok: false, error: 'That does not look like an Almanac profile.' };
       state = clean(raw);
       state.set = true;
-      // UX-098: a restored profile starts with nothing peeked.
+      state.replaced = newMark();
+      // UX-098: a restored profile starts with nothing peeked, and the move
+      // made under the profile it replaced can no longer be undone.
       peeked = Object.create(null);
+      undo = null;
       save();
       notify({ position: true, imported: true });
       return { ok: true };
@@ -2357,7 +2384,7 @@
     // address is shared with other projects on the same host.
     // UX-098: what was peeked in this visit goes with the profile it was
     // peeked under, before any page is drawn again.
-    reset: function () { state = defaults(); state.thisVisit = today(); undo = null; peeked = Object.create(null); save(); notify({ position: true, reset: true }); },
+    reset: function () { state = defaults(); state.thisVisit = today(); state.replaced = newMark(); undo = null; peeked = Object.create(null); save(); notify({ position: true, reset: true }); },
     exportText: exportText,
     markExported: function () { state.lastExport = today(); save(); notify({ exported: true }); },
     importText: importText,

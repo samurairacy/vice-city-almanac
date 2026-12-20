@@ -153,6 +153,9 @@ function bindCases(names) {
 
 const storage = {};
 const noop = () => {};
+// The window's own listeners, kept so a case can deliver a storage event to
+// them as the browser would (otherTabRules).
+const WIN_ON = {};
 const fakeEl = () => ({
   setAttribute: noop, removeAttribute: noop, getAttribute: () => null, appendChild: noop,
   addEventListener: noop, querySelector: () => null, querySelectorAll: () => [],
@@ -166,7 +169,7 @@ const win = {
     setItem: (k, v) => { storage[k] = String(v); },
     removeItem: (k) => { delete storage[k]; }
   },
-  addEventListener: noop, removeEventListener: noop,
+  addEventListener: (t, fn) => { (WIN_ON[t] = WIN_ON[t] || []).push(fn); }, removeEventListener: noop,
   setTimeout, clearTimeout,
   matchMedia: () => ({ matches: true, addEventListener: noop, addListener: noop }),
   navigator: { storage: null, clipboard: null, userAgent: 'smoke' },
@@ -182,6 +185,7 @@ const win = {
     activeElement: null, title: ''
   }
 };
+const WIN_BASE = Object.keys(win); // what a second tab's window is built from
 win.window = win;
 win.self = win;
 win.globalThis = win;
@@ -5387,6 +5391,7 @@ caseOf(function closingBellRules() {
 // carries an undo that puts back the stored profile exactly; it stays on You
 // for the visit. Into a browser with nothing set: the count, no undo.
 caseOf(function restoreUndoRules() {
+  const sansMark = (t) => { const o = JSON.parse(t); delete o.replaced; return JSON.stringify(o); };
   const A = VCA._acts, rMe = routes.find((r) => r.pattern === '/me');
   if (!A['me-import'] || !A['me-import-undo'] || !rMe) { fail('restore: me-import, me-import-undo or the /me route is missing'); return; }
   const keys = VCA.views.trackedItems().map((it) => it.key).slice(0, 3);
@@ -5425,7 +5430,10 @@ caseOf(function restoreUndoRules() {
     if (!/data-act="me-import-undo"/.test(h2)) fail('restore: You carries no undo of the restore');
     else if (h2.indexOf('data-act="me-import-undo"') < h2.indexOf('data-act="me-import"')) fail('restore: the undo stands before the restore box');
     A['me-import-undo'](null, {}, {});
-    if (storage['vca-profile'] !== stored) fail('restore: the undo did not put back the stored profile exactly');
+    // UX-102: the undo of a restore is a restore, so it writes a new mark;
+    // everything else must be back exactly.
+    if (sansMark(storage['vca-profile']) !== sansMark(stored)) fail('restore: the undo did not put back the stored profile exactly');
+    if (JSON.parse(storage['vca-profile']).replaced === JSON.parse(stored).replaced) fail('restore: the undo of a restore wrote no new mark');
     if (/data-act="me-import-undo"/.test(String(rMe.handler({}, {}).html))) fail('restore: the undo is still offered after it was used');
     // 3. UX-097: one step. A tick after the restore withdraws the undo; the
     // count line stays, and the undo can no longer take the tick.
@@ -5567,7 +5575,7 @@ caseOf(function undoLimitRules() {
 caseOf(function peekResetRules() {
   const A = VCA._acts, vis = VCA.vis;
   const rEnt = routes.find((r) => r.pattern === '/e/:type/:slug'), rCh = routes.find((r) => r.pattern === '/chapter/:n');
-  if (!A['me-reset-confirm'] || !A['me-import'] || !rEnt || !rCh || !vis.peek || !vis.isPeeked) { fail('peek and reset: an act, a route or vis.peek is missing'); return; }
+  if (!A['me-reset-confirm'] || !A['me-import'] || !A['me-import-undo'] || !rEnt || !rCh || !vis.peek || !vis.isPeeked) { fail('peek and reset: an act, a route or vis.peek is missing'); return; }
   const order = (m) => store.storyOrder(m);
   const story = store.missions().filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b));
   const last = story[story.length - 1];
@@ -5584,6 +5592,8 @@ caseOf(function peekResetRules() {
     // What a reader who pressed nothing is shown: with nothing set, and with a backup restored.
     profile.reset();
     const fresh = { ent: ent(), chap: chap() };
+    profile.placeAt({ chapter: 1 });
+    const atOne = { ent: ent(), chap: chap() };
     profile.placeAt({ chapter: 2 });
     pasted = profile.exportText();
     const restored = { ent: ent(), chap: chap() };
@@ -5612,12 +5622,145 @@ caseOf(function peekResetRules() {
     if (ent() !== restored.ent) fail('peek and reset: after a restore the peeked entry\'s page does not render as for a reader who pressed nothing' + (ent().indexOf(last.name) >= 0 ? ' (it names the mission)' : ''));
     if (chap() !== restored.chap) fail('peek and reset: after a restore the later chapter\'s page does not render as for a reader who pressed nothing');
     read += 2;
+    // 3. A restore, a peek under the restored profile, then "Undo the restore":
+    // what comes back is the profile from before, and it starts with nothing peeked.
+    profile.reset(); profile.placeAt({ chapter: 1 });
+    A['me-import'](null, {}, {});
+    if (profile.get().chapter !== 2) { fail('peek and reset: the second restore did not come in'); return; }
+    scopes = peekAll();
+    if (ent().indexOf(last.name) < 0) { fail('peek and reset: the peek under the restored profile does not open the entry, so the case cannot bite'); return; }
+    A['me-import-undo'](null, {}, {});
+    if (profile.get().chapter !== 1) { fail('peek and reset: "Undo the restore" did not put the earlier profile back'); return; }
+    scopes.forEach((sc) => { if (vis.isPeeked(sc)) fail('peek and reset: after "Undo the restore" the peek of ' + sc + ' is still open'); });
+    if (ent() !== atOne.ent) fail('peek and reset: after "Undo the restore" the peeked entry\'s page does not render as for a reader who pressed nothing' + (ent().indexOf(last.name) >= 0 ? ' (it names the mission)' : ''));
+    if (chap() !== atOne.chap) fail('peek and reset: after "Undo the restore" the later chapter\'s page does not render as for a reader who pressed nothing');
+    read += 2;
   } finally {
     VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go; win.document.getElementById = keep.get;
     profile.reset();
   }
-  if (!peeks || read < 4) fail('peek and reset: ground too small (' + peeks + ' peeks, ' + read + ' pages compared)');
-  notes.push('peek and reset: ' + peeks + ' peek(s) pressed on a held entry and a later chapter; after the page\'s reset and after a restore none is open and ' + read + ' page(s) render as for a reader who pressed nothing');
+  if (!peeks || read < 6) fail('peek and reset: ground too small (' + peeks + ' peeks, ' + read + ' pages compared)');
+  notes.push('peek and reset: ' + peeks + ' peek(s) pressed on a held entry and a later chapter; after the page\'s reset, after a restore and after "Undo the restore" none is open and ' + read + ' page(s) render as for a reader who pressed nothing');
+})();
+
+// UX-102: another tab's reset or restore replaces the profile this tab shows:
+// this tab's peeks, its move's snapshot and its lines about the last move and
+// the last restore go with the profile they were made under. A tick, a star,
+// a move or a limit in the other tab keeps the profile and so keeps the peeks.
+// The other tab is a real one: a second context that loads the scripts up to
+// js/profile.js over the same storage, whose writes reach this tab as the
+// browser would deliver them (the value already stored, then the event).
+caseOf(function otherTabRules() {
+  const A = VCA._acts, vis = VCA.vis, K = 'vca-profile';
+  const rEnt = routes.find((r) => r.pattern === '/e/:type/:slug'), rCh = routes.find((r) => r.pattern === '/chapter/:n');
+  const rMe = routes.find((r) => r.pattern === '/me'), rToday = routes.find((r) => r.pattern === '/today');
+  if (!A.advance || !A['me-import'] || !rEnt || !rCh || !rMe || !rToday || !vis.peek || !(WIN_ON.storage || []).length) { fail('other tab: an act, a route, vis.peek or the storage listener is missing'); return; }
+  // Tab B.
+  const bw = {}, bOn = {};
+  WIN_BASE.forEach((k) => { bw[k] = win[k]; });
+  bw.addEventListener = (t, fn) => { (bOn[t] = bOn[t] || []).push(fn); };
+  bw.window = bw; bw.self = bw; bw.globalThis = bw;
+  const bc = vm.createContext(bw), order0 = scriptOrder();
+  for (const rel of order0.slice(0, order0.findIndex((r) => /(^|\/)profile\.js$/.test(r)) + 1)) vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), bc, { filename: 'tab B: ' + rel });
+  const B = bw.VCA;
+  const event = (oldValue) => ({ key: K, oldValue, newValue: storage[K] === undefined ? null : storage[K], storageArea: win.localStorage, url: 'http://localhost/' });
+  const notices = [];
+  profile.onChange((st, what) => notices.push(what || {}));
+  // B first follows whatever this tab wrote; then it acts; its write reaches this tab.
+  let sent = 0;
+  const inB = (fn) => {
+    (bOn.storage || []).forEach((h) => h(event(null)));
+    const old = storage[K] === undefined ? null : storage[K];
+    fn(B);
+    if ((storage[K] === undefined ? null : storage[K]) === old) { fail('other tab: tab B\'s step wrote nothing, so the case cannot bite'); return null; }
+    notices.length = 0; sent++;
+    WIN_ON.storage.forEach((h) => h(event(old)));
+    return notices[notices.length - 1] || null;
+  };
+  const order = (m) => store.storyOrder(m);
+  const story = store.missions().filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b));
+  const last = story[story.length - 1];
+  const ent = () => String(rEnt.handler({ type: 'mission', slug: last.slug }, {}).html);
+  const chap = () => String(rCh.handler({ n: '5' }, {}).html);
+  const page = (r) => String(r.handler({}, {}).html);
+  const scopesOf = (html) => { const out = [], re = /data-act="peek" data-scope="([^"]+)"/g; let m; while ((m = re.exec(html))) if (out.indexOf(m[1]) < 0) out.push(m[1]); return out; };
+  const keep = { sheet: VCA.sheet, toast: VCA.toast, rerender: VCA.rerender, go: VCA.go, get: win.document.getElementById };
+  let pasted = '';
+  VCA.sheet = { open: () => {}, close: () => {}, isOpen: () => false, body: () => null };
+  VCA.toast = () => {}; VCA.rerender = () => {}; VCA.go = () => {};
+  win.document.getElementById = (id) => (id === 'me-import-text' ? { value: pasted } : null);
+  const keys = VCA.views.trackedItems().map((it) => it.key);
+  const claim = store.claims ? store.claims()[0] : null;
+  let peeks = 0, read = 0, undos = 0, kept = 0;
+  const peekAll = () => {
+    const scopes = scopesOf(ent()).concat(scopesOf(chap()));
+    scopes.forEach((sc) => { if (!vis.isPeeked(sc)) { vis.peek(sc); peeks++; } });
+    return scopes;
+  };
+  try {
+    // What a reader who pressed nothing is shown: nothing set, and the backup restored.
+    profile.reset();
+    const fresh = { ent: ent(), chap: chap() };
+    profile.placeAt({ chapter: 2 });
+    pasted = profile.exportText();
+    const restored = { ent: ent(), chap: chap() };
+    if (fresh.ent.indexOf(last.name) >= 0 || restored.ent.indexOf(last.name) >= 0) { fail('other tab: the last story mission is named to a reader who has not reached it, so the case cannot bite'); return; }
+    const REPLACE = [
+      ['resets', (b) => b.profile.reset(), fresh, 1],
+      ['restores a backup made elsewhere', (b) => { const r = b.profile.importText(pasted); if (!r.ok) fail('other tab: tab B could not restore the backup'); }, restored, 2]
+    ];
+    // (i) and (ii): peeks here at Chapter 1; the other tab replaces the profile.
+    REPLACE.forEach(([how, step, want, ch]) => {
+      profile.reset(); profile.placeAt({ chapter: 1 });
+      const scopes = peekAll();
+      if (scopes.length < 2 || ent().indexOf(last.name) < 0) { fail('other tab: the peeks do not open the held entry (' + scopes.length + ' scope(s)), so the case cannot bite'); return; }
+      const n = inB(step);
+      if (!n) return;
+      if (profile.get().chapter !== ch || profile.isSet() !== (ch === 2)) fail('other tab: after the other tab ' + how + ' this tab does not follow it');
+      if (!n.replaced) fail('other tab: after the other tab ' + how + ' the notice does not say the profile was replaced');
+      scopes.forEach((sc) => { if (vis.isPeeked(sc)) fail('other tab: after the other tab ' + how + ' the peek of ' + sc + ' is still open here'); });
+      if (ent() !== want.ent) fail('other tab: after the other tab ' + how + ' the peeked entry\'s page does not render as for a reader who pressed nothing' + (ent().indexOf(last.name) >= 0 ? ' (it names the mission)' : ''));
+      if (chap() !== want.chap) fail('other tab: after the other tab ' + how + ' the later chapter\'s page does not render as for a reader who pressed nothing');
+      read += 2;
+    });
+    // (iii): a restore and then a move here; the other tab replaces the profile.
+    REPLACE.forEach(([how, step]) => {
+      profile.reset(); profile.placeAt({ chapter: 1 });
+      A['me-import'](null, {}, {});
+      profile.placeAt({ chapter: 3 });
+      A.advance(null, {}, {});
+      const offers = () => /data-act="undo-move"/.test(page(rMe)) || /data-act="undo-move"/.test(page(rToday));
+      if (!profile.canUndo() || !offers() || page(rMe).indexOf('Restored:') < 0) { fail('other tab: the move here offers no undo, or You has no restore line, so the case cannot bite'); return; }
+      if (!inB(step)) return;
+      if (profile.canUndo()) fail('other tab: after the other tab ' + how + ' this tab can still undo its move');
+      if (offers()) fail('other tab: after the other tab ' + how + ' a page here still offers the undo of the move');
+      if (page(rMe).indexOf('Restored:') >= 0) fail('other tab: after the other tab ' + how + ' You still says what this tab restored');
+      undos++;
+    });
+    // (iv): peeks here; the other tab only ticks, stars, moves or changes a limit.
+    profile.reset(); profile.placeAt({ chapter: 1 });
+    const scopes = peekAll();
+    const SAME = [
+      ['ticks', (b) => b.track.set(keys[0], 'done'), () => VCA.track.stored(keys[0]) === 'done'],
+      ['stars a note', (b) => { if (claim) b.track.star(claim.key, true); else b.track.set(keys[1], 'missed'); }, () => (claim ? VCA.track.isStarred(claim.key) : VCA.track.stored(keys[1]) === 'missed')],
+      ['moves', (b) => b.profile.placeAt({ chapter: 2 }), () => profile.get().chapter === 2],
+      ['lowers the limit', (b) => b.profile.set({ ceiling: 0 }), () => profile.get().ceiling === 0],
+      ['changes how far ahead', (b) => b.profile.set({ horizon: 'chapter' }), () => profile.get().horizon === 'chapter']
+    ];
+    SAME.forEach(([how, step, followed]) => {
+      const n = inB(step);
+      if (!n) return;
+      if (!followed()) fail('other tab: after the other tab ' + how + ' this tab does not follow it');
+      if (n.replaced) fail('other tab: the notice says the profile was replaced when the other tab only ' + how);
+      scopes.forEach((sc) => { if (!vis.isPeeked(sc)) fail('other tab: the other tab ' + how + ' and the peek of ' + sc + ' here closed'); });
+      kept++;
+    });
+  } finally {
+    VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go; win.document.getElementById = keep.get;
+    profile.reset();
+  }
+  if (!peeks || read < 4 || undos < 2 || kept < 5) fail('other tab: ground too small (' + peeks + ' peeks, ' + read + ' pages compared, ' + undos + ' undo(s), ' + kept + ' kept)');
+  notes.push('other tab: ' + sent + ' write(s) from a second tab over the same storage; after its reset and its restore no peek is open here, ' + read + ' page(s) render as for a reader who pressed nothing and the move here cannot be undone (' + undos + '); after its tick, star, move and two limits (' + kept + ') every peek here stays open');
 })();
 
 // UX-095: "missed" and "not sure" are answers about a thing that has

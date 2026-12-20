@@ -2991,3 +2991,15 @@ The twelfth pass found that "Reset everything" kept what the reader had peeked i
 | Reset and restore | Each empties the peeks before any page is drawn again. The undo of a restore is a restore, and empties them too |
 | A limit lowered after a peek | Does not close the peek. The peek was the reader's own press on that scope for the visit, and "Hide again" stands beside it |
 | How the fix went out | With its case, by the rule D-102 set: the case fails on the commit before and passes on the change |
+
+## D-104 · 2026-12-21 · Another tab's reset or restore ends what this tab held of the profile it replaced
+
+A tab follows the profile another tab of the same browser writes. When that tab reset the profile or restored one, this tab kept what it had peeked and the undo of its last move, and showed or applied them under the profile that replaced its own.
+
+| Question | Ruling |
+| --- | --- |
+| How a tab tells a replacement from an ordinary change | A reset and a restore each write a mark into the stored profile, different every time. A tab that follows a change and finds the mark changed empties its peeks and its move's undo, and the pages drop their lines about the last move and the last restore |
+| A tick, a star, a move or a limit in another tab | Changes no mark, and this tab's peeks stay: a reader with a guide in one tab and the tracker in another does not lose the guide's peeks at every tick |
+| A tab still on the script from before the mark | Writes none, so its first write reads here as a replacement until it reloads. That holds more, not less, and is left |
+| The backup text | Carries the mark; a restore writes a new one over it. A profile stored before the mark existed reads as unchanged until its first reset or restore |
+| Who built it | The spoiler-rule engineer, who owns the reader's-position script, with a case that runs a real second context over the same storage; out in one commit with its case |

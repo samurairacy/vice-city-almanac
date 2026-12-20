@@ -194,7 +194,10 @@
   // withdraws it, so it can never take what was done after the restore. The
   // count line stays for the visit without its button.
   var restoring = false;
-  if (VCA.profile && VCA.profile.onChange) VCA.profile.onChange(function () {
+  if (VCA.profile && VCA.profile.onChange) VCA.profile.onChange(function (st, what) {
+    // UX-102: another tab reset or restored the profile: the last move and
+    // the last restore were this tab's, under the profile it replaced.
+    if (what && what.replaced) { lastMove = null; lastRestore = null; return; }
     if (!restoring && lastRestore) lastRestore.before = null;
   });
   function profileSummary(st) {
