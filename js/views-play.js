@@ -789,7 +789,11 @@
       out += '<p class="muted">' + esc('Notes about the chapter as a whole are on its entry: ') + u.entityChip(ce, { scope: 'chapter-entry:' + n }) + '</p>';
     }
 
-    if (query.exact && you === n) {
+    // UX-083: the kind tabs and "Be more exact" each carry the other's
+    // choice, so neither drops what the other set.
+    var exactOn = !!(query.exact && you === n);
+    var kindKeep = query.kind && KIND_ORDER.indexOf(query.kind) >= 0 ? query.kind : null;
+    if (exactOn) {
       out += section(u.sectionHead('Find your exact place') +
         (views().exactPlace ? views().exactPlace(n, { doneHref: null, bell: true, id: 'chapter' }) : ''), 'Find your exact place');
     }
@@ -820,7 +824,7 @@
       mHtml += u.veil(split.held, scope);
       if (next && next.chapter === n) {
         mHtml += '<div class="cluster">' + u.btn('Mark the next one done', { act: 'advance', kind: 'you', icon: 'check' }) +
-          (you === n && !query.exact ? u.btn('Be more exact', { href: href('chapter', n, { exact: 1 }), kind: 'ghost' }) : '') + '</div>';
+          (you === n && !query.exact ? u.btn('Be more exact', { href: href('chapter', n, kindKeep ? { exact: 1, kind: kindKeep } : { exact: 1 }), kind: 'ghost' }) : '') + '</div>';
       }
     }
     out += section(u.sectionHead('Story missions', { count: missions.length || null }) + mHtml, 'Story missions');
@@ -845,8 +849,10 @@
     claims.forEach(function (c) { (byKind[c.kind] = byKind[c.kind] || []).push(c); });
     var kinds = KIND_ORDER.filter(function (k) { return byKind[k]; });
     var active = byKind[query.kind] ? query.kind : 'top';
-    var ktabs = [{ key: 'top', label: 'Most useful', href: href('chapter', n) }].concat(kinds.map(function (k) {
-      return { key: k, label: s.label('claim_kind', k), href: href('chapter', n, { kind: k }), count: byKind[k].length };
+    // UX-082: a kind tab changes the list under it and leaves the reader
+    // where they are (contract C6).
+    var ktabs = [{ key: 'top', label: 'Most useful', href: href('chapter', n, exactOn ? { exact: 1 } : undefined), land: 'here' }].concat(kinds.map(function (k) {
+      return { key: k, label: s.label('claim_kind', k), href: href('chapter', n, exactOn ? { exact: 1, kind: k } : { kind: k }), count: byKind[k].length, land: 'here' };
     }));
     var list = active === 'top'
       ? u.claimList(topVisible(claims.slice().sort(function (a, b) { return b.impact - a.impact; }), 8, 'chapter-top:' + n), { scope: 'chapter-top:' + n, sort: 'none', limit: 8 })

@@ -2145,7 +2145,7 @@
       var on = String(t.key) === String(active);
       var inner = '<span>' + esc(t.label) + '</span>' + (t.count === null || t.count === undefined ? '' : '<span class="tab-n">' + esc(fmtNum(t.count)) + '</span>');
       return '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + (t.href
-        ? '<a class="tab" href="' + esc(t.href) + '"' + (on ? ' aria-current="page"' : '') + '>' + inner + '</a>'
+        ? '<a class="tab" href="' + esc(t.href) + '"' + (t.land ? ' data-land="' + esc(t.land) + '"' : '') + (on ? ' aria-current="page"' : '') + '>' + inner + '</a>'
         : '<button type="button" class="tab" data-act="tab" data-key="' + esc(t.key) + '" aria-pressed="' + on + '">' + inner + '</button>') + '</li>';
     };
     var extra = opts.keep && list.length > (opts.over || 4) ? list.filter(function (t) {

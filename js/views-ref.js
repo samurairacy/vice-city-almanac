@@ -1640,19 +1640,24 @@
           });
         });
       }
-      var out = order.map(function (g) {
+      // A group's heading carries an id made from its place among the
+      // groups (notes-1, notes-2…; P10), the same on the first page and on
+      // the page with all notes, so "N more notes here" lands on its own
+      // group's heading in the longer page, not at the top of it (C6).
+      var out = order.map(function (g, gi) {
         var items = groups[g[0]];
         if (!items.length) return '';
         var onFirst = paged ? items.filter(function (c) { return picked[c.key] || c.status === 'lead'; }) : items;
         var rest = items.length - onFirst.length;
-        var moreLine = rest ? '<p class="more"><a href="' + esc(allHref) + '">' + esc(plural(rest, 'more note') + ' here, shown with all notes') + '</a></p>' : '';
-        if (!onFirst.length) return section(u.sectionHead(g[1], { level: 3, count: items.length }) + moreLine);
+        var gid = 'notes-' + (gi + 1);
+        var moreLine = rest ? '<p class="more"><a href="' + esc(allHref) + '" data-land="' + gid + '">' + esc(plural(rest, 'more note') + ' here, shown with all notes') + '</a></p>' : '';
+        if (!onFirst.length) return section(u.sectionHead(g[1], { level: 3, count: items.length, id: gid }) + moreLine);
         var listHtml = u.claimList(onFirst, Object.assign({ scope: scope, sort: 'none' }, card)) + moreLine;
         // A bug here is one of many: the Stuck page groups them by symptom.
         if (g[0] === 'trouble' && items.some(function (c) { return c.kind === 'bug'; })) {
           listHtml += '<p class="muted">' + link(href('page', 'stuck'), 'More known problems') + ', grouped by what goes wrong.</p>';
         }
-        return many ? section(u.sectionHead(g[1], { level: 3, count: items.length }) + listHtml) : listHtml;
+        return many ? section(u.sectionHead(g[1], { level: 3, count: items.length, id: gid }) + listHtml) : listHtml;
       }).join('');
       if (!shown.length && !split.held.total) out = u.empty('none', 'No notes with this status.');
       var more = paged

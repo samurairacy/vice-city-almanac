@@ -3385,7 +3385,7 @@ function longRunRules() {
   const card = (n) => n.cls.indexOf(' ecard ') >= 0, isNote = (n) => n.tag === 'article' && (n.cls.indexOf(' claim ') >= 0 || n.cls.indexOf(' dispute ') >= 0), row = (n) => n.tag === 'tr';
   // The contract's numbers, each with the few a page prints rather than a control for them.
   const ENTRIES = 60, ENTRY_NOTES = 24, SOURCE_NOTES = 20, TABLE = 30, RELATED = 12;
-  let topics = 0, topicsCut = 0, related = 0, relatedCut = 0, lists = 0, listsCut = 0, entries = 0, entriesCut = 0, sources = 0, sourcesCut = 0, runs = 0, runsCut = 0, positions = 0;
+  let topics = 0, topicsCut = 0, related = 0, relatedCut = 0, lists = 0, listsCut = 0, entries = 0, entriesCut = 0, sources = 0, sourcesCut = 0, runs = 0, runsCut = 0, positions = 0, morePresses = 0;
   [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
     st.setup(); positions++;
     const where = 'long runs [' + st.name + ']: ';
@@ -3401,6 +3401,26 @@ function longRunRules() {
         entries++;
         if (n > ENTRY_NOTES) fail(where + 'the entry for ' + e.key + ' prints ' + n + ' notes in a row (L5: ' + ENTRY_NOTES + ')');
         if (/data-act="ref-more"[^>]*data-param="notes"|data-param="notes"[^>]*data-act="ref-more"/.test(h)) entriesCut++;
+        // UX-082 (C6): "N more notes here" lands on its own group's heading
+        // in the page with all notes: the link names an id, the heading it
+        // stands under carries that id, and the longer page has a heading
+        // with the same id and the same title.
+        const heads = (x) => { const out = []; for (const m of x.matchAll(/<h3 class="shead-title" id="([^"]+)">([\s\S]*?)<\/h3>/g)) out.push({ id: m[1], at: m.index, title: m[2].split('<span class="shead-count">')[0].trim() }); return out; };
+        const mores = [...h.matchAll(/<p class="more"><a href="([^"]+)"( data-land="([^"]*)")?>[^<]* more notes? here, shown with all notes<\/a><\/p>/g)];
+        if (!mores.length) return;
+        const hh = heads(h);
+        let whole = null;
+        mores.forEach((m) => {
+          morePresses++;
+          const id = m[3], at = where + 'the entry for ' + e.key + ': "more notes here"';
+          if (!id) { fail(at + ' has no data-land, so a press opens the longer page at its top'); return; }
+          const above = hh.filter((x) => x.at < m.index).pop();
+          if (!above || above.id !== id) { fail(at + ' lands on ' + id + ', not the heading of its own group (' + (above ? above.id : 'none') + ')'); return; }
+          if (whole === null) whole = heads(html('/e/:type/:slug', { type: e.type, slug: e.slug }, { notes: 'all' }));
+          const there = whole.filter((x) => x.id === id)[0];
+          if (!there) fail(at + ' lands on ' + id + ', which the page with all notes does not have');
+          else if (there.title !== above.title) fail(at + ' lands on "' + there.title + '" in the page with all notes, not on "' + above.title + '"');
+        });
       });
     });
     store.sources().filter((x) => (x.claims || []).length > SOURCE_NOTES).forEach((x) => {
@@ -3458,6 +3478,8 @@ function longRunRules() {
   });
   if (!listsCut) fail('long runs: no list of a kind reached ' + ENTRIES + ' entries, so the stop was not read');
   if (!entries || !entriesCut) fail('long runs: no entry page with more notes than it prints was read (' + entries + ' read)');
+  if (!morePresses) fail('long runs: no "more notes here" line was read on an entry page, so its landing cannot bite');
+  notes.push('long runs: ' + morePresses + ' "more notes here" line(s) read, each landing on its own group\'s heading in the page with all notes');
   if (!sourcesCut) fail('long runs: no source with more notes than a group prints was read (' + sources + ' read)');
   if (!runsCut) fail('long runs: no run with more changes than its table prints was read (' + runs + ' read)');
   if (!topicsCut) fail('long runs: no subject with more notes than its page prints was read (' + topics + ' read)');
@@ -6083,6 +6105,53 @@ caseOf(function frontTileCredits() {
     });
   }
   notes.push('front page: tile credits checked with each face held in turn, ' + checked + ' page(s)');
+})();
+
+/* ---------- a chapter's kind tabs and "Be more exact" (UX-082, UX-083) ----------
+ * On the reader's own chapter, with and without each parameter: every kind
+ * tab is a link that lands "here" (it changes the list under it, C6); with
+ * "Find your exact place" open every kind tab keeps it open, and with a kind
+ * chosen "Be more exact" keeps the kind. The chapter tabs lead to other
+ * pages and carry no landing. */
+caseOf(function chapterTabsKeep() {
+  const r = routes.find((x) => x.pattern === '/chapter/:n');
+  if (!r) { fail('chapter tabs: /chapter/:n missing'); return; }
+  const unamp = (x) => x.replace(/&amp;/g, '&');
+  const navs = (h) => [...h.matchAll(/<nav class="tabs"[^>]*>([\s\S]*?)<\/nav>/g)].map((m) => m[1]);
+  const links = (x) => [...x.matchAll(/<a class="tab" href="([^"]*)"([^>]*)>/g)].map((m) => ({ href: unamp(m[1]), land: (/data-land="([^"]*)"/.exec(m[2]) || [])[1] || null }));
+  let read = 0, tabsRead = 0, exactRead = 0;
+  for (let n = 1; n <= 5; n++) {
+    profile.reset(); profile.placeAt({ chapter: n });
+    const base = String(r.handler({ n: String(n) }, {}).html);
+    const ks = navs(base).find((x) => />Most useful</.test(x));
+    if (!ks) continue;
+    const kind = (links(ks).map((l) => (/[?&]kind=([^&]+)/.exec(l.href) || [])[1]).filter(Boolean))[0];
+    [{}, { kind }, { exact: '1' }, { exact: '1', kind }].forEach((q) => {
+      const h = String(r.handler({ n: String(n) }, q).html), where = ' (Chapter ' + n + ', ' + JSON.stringify(q) + ')';
+      read++;
+      const all = navs(h), kt = all.find((x) => />Most useful</.test(x));
+      if (!kt) { fail('chapter tabs: no kind tabs' + where); return; }
+      all.filter((x) => x !== kt).forEach((x) => links(x).forEach((l) => { if (l.land) fail('chapter tabs: ' + l.href + ' leads to another page and lands "' + l.land + '"' + where); }));
+      links(kt).forEach((l) => {
+        tabsRead++;
+        if (l.land !== 'here') fail('chapter tabs: the kind tab ' + l.href + ' does not land "here"' + where);
+        if (q.exact && !/[?&]exact=1\b/.test(l.href)) fail('chapter tabs: the kind tab ' + l.href + ' closes "Find your exact place"' + where);
+        if (!q.exact && /[?&]exact=/.test(l.href)) fail('chapter tabs: the kind tab ' + l.href + ' opens "Find your exact place"' + where);
+      });
+      const exact = [...h.matchAll(/<a[^>]*href="([^"]*)"[^>]*>(?:<[^>]+>)*Be more exact/g)].map((m) => unamp(m[1]));
+      if (q.exact) { if (exact.length) fail('chapter tabs: "Be more exact" shows with the exact place already open' + where); }
+      else if (exact.length !== 1) fail('chapter tabs: ' + exact.length + ' "Be more exact" link(s) on the reader\'s own chapter' + where);
+      else {
+        exactRead++;
+        if (!/[?&]exact=1\b/.test(exact[0])) fail('chapter tabs: "Be more exact" (' + exact[0] + ') does not open the exact place' + where);
+        if (q.kind && exact[0].indexOf('kind=' + q.kind) < 0) fail('chapter tabs: "Be more exact" (' + exact[0] + ') drops the kind tab ' + q.kind + where);
+        if (!q.kind && /[?&]kind=/.test(exact[0])) fail('chapter tabs: "Be more exact" (' + exact[0] + ') chooses a kind' + where);
+      }
+    });
+  }
+  profile.reset();
+  if (!exactRead) fail('chapter tabs: no "Be more exact" was read');
+  notes.push('chapter tabs: ' + read + ' render(s) of the reader\'s own chapter, ' + tabsRead + ' kind tab(s) read, ' + exactRead + ' "Be more exact" link(s)');
 })();
 
 /* ---------- where a link leaves its reader ----------
