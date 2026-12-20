@@ -2317,6 +2317,8 @@
       if (!raw || typeof raw !== 'object') return { ok: false, error: 'That does not look like an Almanac profile.' };
       state = clean(raw);
       state.set = true;
+      // UX-098: a restored profile starts with nothing peeked.
+      peeked = Object.create(null);
       save();
       notify({ position: true, imported: true });
       return { ok: true };
@@ -2353,7 +2355,9 @@
     isPersisted: function () { return persisted; },
     // Reset rewrites this app's one key. It never clears storage: the
     // address is shared with other projects on the same host.
-    reset: function () { state = defaults(); state.thisVisit = today(); undo = null; save(); notify({ position: true, reset: true }); },
+    // UX-098: what was peeked in this visit goes with the profile it was
+    // peeked under, before any page is drawn again.
+    reset: function () { state = defaults(); state.thisVisit = today(); undo = null; peeked = Object.create(null); save(); notify({ position: true, reset: true }); },
     exportText: exportText,
     markExported: function () { state.lastExport = today(); save(); notify({ exported: true }); },
     importText: importText,

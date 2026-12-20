@@ -2981,3 +2981,13 @@ A loop that undoes every press that writes, built after the eleventh pass, found
 | The undo of a restore from backup | One step, like a move's: the reader's next write of any kind withdraws it. The line saying what was restored and what it replaced stays for the visit |
 | An undo pressed after it was withdrawn | Says it did nothing and why |
 | The first cut of the limit fix | Tested the two settings together, so a reader who changed one after finishing kept the lift on the other when the finish was undone. Found by the review within the hour; each setting is now judged on its own, and the case presses one setting alone as well as both (260 undos over seven kinds of move). A fix to the rule goes out with its case from now on, not ahead of it |
+
+## D-103 · 2026-12-21 · What a reader peeked goes when the profile it was peeked under goes
+
+The twelfth pass found that "Reset everything" kept what the reader had peeked in the visit, and so did a restore from backup: the peeks lived apart from the profile and only a reload emptied them. A loop that pressed every peek on the walked addresses, reset, and read every address again found 78 of 112 showing more than a fresh visit; with no peek pressed, none differed. Old behaviour, and the case that matters is a shared device.
+
+| Question | Ruling |
+| --- | --- |
+| Reset and restore | Each empties the peeks before any page is drawn again. The undo of a restore is a restore, and empties them too |
+| A limit lowered after a peek | Does not close the peek. The peek was the reader's own press on that scope for the visit, and "Hide again" stands beside it |
+| How the fix went out | With its case, by the rule D-102 set: the case fails on the commit before and passes on the change |

@@ -5559,6 +5559,67 @@ caseOf(function undoLimitRules() {
   notes.push('undo and limit: ' + MOVES.length + ' kinds of move, ' + trials + ' undo(s) pressed (the toast ' + pressed['the toast'] + ', the bell ' + pressed['the bell'] + ', the line on You ' + pressed['the line on You'] + '); ' + (trials - untouched) + ' after the reader set the limit (' + alone + ' with one setting alone), ' + untouched + ' untouched, ' + lifted + ' of them a finish whose lift came back');
 })();
 
+// UX-098: a peek is "for this visit" under the profile it was pressed under.
+// "Reset everything" and a restore forget every peek before any page is drawn
+// again: a peeked entry's page and a peeked list then render exactly as they
+// do for a reader who pressed nothing. A peek that survived would show a
+// later mission's name and notes to a reader with nothing set.
+caseOf(function peekResetRules() {
+  const A = VCA._acts, vis = VCA.vis;
+  const rEnt = routes.find((r) => r.pattern === '/e/:type/:slug'), rCh = routes.find((r) => r.pattern === '/chapter/:n');
+  if (!A['me-reset-confirm'] || !A['me-import'] || !rEnt || !rCh || !vis.peek || !vis.isPeeked) { fail('peek and reset: an act, a route or vis.peek is missing'); return; }
+  const order = (m) => store.storyOrder(m);
+  const story = store.missions().filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b));
+  const last = story[story.length - 1];
+  const ent = () => String(rEnt.handler({ type: 'mission', slug: last.slug }, {}).html);
+  const chap = () => String(rCh.handler({ n: '5' }, {}).html);
+  const scopesOf = (html) => { const out = [], re = /data-act="peek" data-scope="([^"]+)"/g; let m; while ((m = re.exec(html))) if (out.indexOf(m[1]) < 0) out.push(m[1]); return out; };
+  const keep = { sheet: VCA.sheet, toast: VCA.toast, rerender: VCA.rerender, go: VCA.go, get: win.document.getElementById };
+  let pasted = '';
+  VCA.sheet = { open: () => {}, close: () => {}, isOpen: () => false, body: () => null };
+  VCA.toast = () => {}; VCA.rerender = () => {}; VCA.go = () => {};
+  win.document.getElementById = (id) => (id === 'me-import-text' ? { value: pasted } : null);
+  let peeks = 0, read = 0;
+  try {
+    // What a reader who pressed nothing is shown: with nothing set, and with a backup restored.
+    profile.reset();
+    const fresh = { ent: ent(), chap: chap() };
+    profile.placeAt({ chapter: 2 });
+    pasted = profile.exportText();
+    const restored = { ent: ent(), chap: chap() };
+    if (fresh.ent.indexOf(last.name) >= 0 || restored.ent.indexOf(last.name) >= 0) { fail('peek and reset: the last story mission is named to a reader who has not reached it, so the case cannot bite'); return; }
+    const peekAll = () => {
+      const scopes = scopesOf(ent()).concat(scopesOf(chap()));
+      scopes.forEach((sc) => { if (!vis.isPeeked(sc)) { vis.peek(sc); peeks++; } });
+      return scopes;
+    };
+    // 1. Peek at Chapter 1, then the page's own reset.
+    profile.reset(); profile.placeAt({ chapter: 1 });
+    let scopes = peekAll();
+    if (scopes.length < 2) { fail('peek and reset: the held entry and the later chapter offer ' + scopes.length + ' peek(s); ground too small'); return; }
+    if (ent().indexOf(last.name) < 0) { fail('peek and reset: the peek does not open the entry, so the case cannot bite'); return; }
+    A['me-reset-confirm'](null, {}, {});
+    scopes.forEach((sc) => { if (vis.isPeeked(sc)) fail('peek and reset: after "Reset everything" the peek of ' + sc + ' is still open'); });
+    if (ent() !== fresh.ent) fail('peek and reset: after "Reset everything" the peeked entry\'s page does not render as for a reader who pressed nothing' + (ent().indexOf(last.name) >= 0 ? ' (it names the mission)' : ''));
+    if (chap() !== fresh.chap) fail('peek and reset: after "Reset everything" the later chapter\'s page does not render as for a reader who pressed nothing');
+    read += 2;
+    // 2. Peek at Chapter 1, then a restore of a backup made elsewhere.
+    profile.reset(); profile.placeAt({ chapter: 1 });
+    scopes = peekAll();
+    A['me-import'](null, {}, {});
+    if (profile.get().chapter !== 2) { fail('peek and reset: the restore did not come in'); return; }
+    scopes.forEach((sc) => { if (vis.isPeeked(sc)) fail('peek and reset: after a restore the peek of ' + sc + ' is still open'); });
+    if (ent() !== restored.ent) fail('peek and reset: after a restore the peeked entry\'s page does not render as for a reader who pressed nothing' + (ent().indexOf(last.name) >= 0 ? ' (it names the mission)' : ''));
+    if (chap() !== restored.chap) fail('peek and reset: after a restore the later chapter\'s page does not render as for a reader who pressed nothing');
+    read += 2;
+  } finally {
+    VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go; win.document.getElementById = keep.get;
+    profile.reset();
+  }
+  if (!peeks || read < 4) fail('peek and reset: ground too small (' + peeks + ' peeks, ' + read + ' pages compared)');
+  notes.push('peek and reset: ' + peeks + ' peek(s) pressed on a held entry and a later chapter; after the page\'s reset and after a restore none is open and ' + read + ' page(s) render as for a reader who pressed nothing');
+})();
+
 // UX-095: "missed" and "not sure" are answers about a thing that has
 // closed. For every tracked thing with a closing mission: placed before that
 // mission, a stored "missed" reads open, counts as open on its list and its
