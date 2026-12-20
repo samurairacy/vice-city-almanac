@@ -347,6 +347,8 @@
       // The Back button closes the sheet instead of leaving the page.
       try { window.history.pushState({ vcaSheet: true }, ''); sheetPushed = true; } catch (err) { sheetPushed = false; }
       sheetEl.setAttribute('data-open', 'true');
+      // A sheet starts at its first line, wherever the last one was left.
+      if (body) body.scrollTop = 0;
       doc.documentElement.setAttribute('data-sheet-open', 'true');
       var first = body ? focusable(body)[0] : null;
       (first || sheetEl.querySelector('[data-act="sheet-close"]') || sheetEl).focus({ preventScroll: true });
