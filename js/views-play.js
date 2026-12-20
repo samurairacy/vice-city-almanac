@@ -26,6 +26,13 @@
   // VCA.route and VCA.act are defined in store.js, the first script to load.
   var route = VCA.route, act = VCA.act;
 
+  // UX-060: a closing page gets the entry pages' "On this page" row, built
+  // from the sections it prints (their own headings), before the first one.
+  function withJump(html) {
+    var i = html.indexOf('<section class="stack"');
+    var row = i >= 0 && views().jumpRow ? views().jumpRow(html.slice(i)) : '';
+    return row ? html.slice(0, i) + row + html.slice(i) : html;
+  }
   function page(html) { return '<div class="page stack">' + html + '</div>'; }
   function section(html, label) {
     return '<section class="stack"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>' + html + '</section>';
@@ -193,6 +200,18 @@
   // Schema 11: when a note applies at a closing point. Its own window, or
   // 'before' when it has an action (store); a note on one of the point's rows
   // takes the row's window; anything else is something to know.
+  // A dispute's positions (its notes still marked disputed), and the earliest
+  // closing mission any of them acts at (null: none links one).
+  function positionsOf(k) {
+    var d = store().dispute(k);
+    return d ? (d.claims || []).map(function (x) { return typeof x === 'string' ? store().claim(x) : x; }).filter(function (c) { return c && isDisputed(c); }) : [];
+  }
+  function disputeActsAt(k) {
+    var best = null;
+    positionsOf(k).forEach(function (c) { var a = actsAt(c); if (a && (!best || orderOf(a) < orderOf(best))) best = a; });
+    return best;
+  }
+
   // A position of an open dispute: placed with its dispute, never by its own window.
   function isDisputed(c) { return c.status === 'disputed' && !!c.dispute && !!store().dispute(c.dispute); }
 
@@ -300,23 +319,41 @@
       if (!(c.tags.indexOf('missables') >= 0 || c.tags.indexOf('missable') >= 0) ||
         !(c.entities.indexOf(m.key) >= 0 || (c.chapterTo === m.chapter && cutoffsInChapter(m.chapter).length === 1))) return false;
       if (!isDisputed(c)) return true;
-      // A position brought in by its chapter acts where its links say (UX-046).
-      var at = actsAt(c);
-      if (!at || at.key === m.key) takeDispute(c);
+      takeDispute(c);
       return false;
     });
     // One card per dispute, in the order its positions came; a "Do first"
     // line only where a position the reader can see carries its own action
     // (the cautious step, as the data words it), saying it is argued over.
     var dOrder = [], dBy = {};
-    disputed.forEach(function (c) { if (!dBy[c.dispute]) { dBy[c.dispute] = []; dOrder.push(c.dispute); } dBy[c.dispute].push(c); });
+    disputed.forEach(function (c) { if (!dBy[c.dispute]) { dBy[c.dispute] = []; dOrder.push(c.dispute); } });
+    // UX-059: a dispute stands where its positions say taken together: on the
+    // page of the earliest closing mission any of them links, and on every
+    // page that reaches it only when none links one. One reached by none of
+    // its positions here still stands on its own closing mission's page.
+    dOrder = dOrder.filter(function (k) { var a = disputeActsAt(k); return !a || a.key === m.key; });
+    s.disputes().forEach(function (d) {
+      if (dOrder.indexOf(d.key) < 0 && positionsOf(d.key).length) { var a = disputeActsAt(d.key); if (a && a.key === m.key) dOrder.push(d.key); }
+    });
+    dOrder.forEach(function (k) { dBy[k] = positionsOf(k); });
     // The card's id is its place on the page, never the dispute's key: a key can
     // spell a name the reader may not see yet, and an id is in the page for all.
     var dId = function (k) { return 'before-dq-' + (dOrder.indexOf(k) + 1); };
+    // A step whose earliest linked story mission the reader has already
+    // finished can no longer be taken: no line, the card stays.
+    var stepPassed = function (c) {
+      var os = c.entities.map(function (k) { var e = s.entity(k); return e && e.type === 'mission' ? orderOf(e) : null; })
+        .filter(function (o) { return o !== null && o !== undefined; });
+      return os.length > 0 && Math.min.apply(null, os) <= at;
+    };
     var dSteps = dOrder.map(function (k) {
-      var c = dBy[k].filter(function (x) { return x.action && vis().claim(x).open; })[0];
+      var c = dBy[k].filter(function (x) { return x.action && vis().claim(x).open && !stepPassed(x); })[0];
       if (!c) return '';
-      return '<p class="dispute-step">' + esc(c.action) + ' <a href="' + esc(href('dispute', k)) + '" data-act="before-jump" data-target="' + esc(dId(k)) + '">' +
+      // The fallback address is the dispute's page, unless its key spells a
+      // name this reader may not see (disputes have no key backstop of their
+      // own): then this page's own address, which the reader is already on.
+      var to = vis().keySpellsHeld({ key: k, entities: [] }) ? href('before', m.key) : href('dispute', k);
+      return '<p class="dispute-step">' + esc(c.action) + ' <a href="' + esc(to) + '" data-act="before-jump" data-target="' + esc(dId(k)) + '">' +
         esc('Whether you need to is argued over: see the question under Good to know') + '</a></p>';
     }).join('');
     out += section(u.sectionHead('Do first') +
@@ -367,7 +404,13 @@
     // before it nor a tactic inside it.
     if (know.length || dOrder.length) out += section(u.sectionHead('Good to know') +
       (know.length ? u.claimList(know, { scope: 'before-know:' + sid, sort: 'impact', compact: true }) : '') +
-      dOrder.map(function (k) { return '<div class="before-dq" id="' + esc(dId(k)) + '">' + u.claimList(dBy[k], { scope: 'before-dq:' + sid, sort: 'none', compact: true }) + '</div>'; }).join(''), 'Good to know');
+      // UX-059: compact here (the question, how many positions, what would
+      // settle it, the way to its page); its positions are on that page.
+      // None open: the list's veil, as before.
+      dOrder.map(function (k) {
+        var open = dBy[k].some(function (c) { return vis().claim(c).open; });
+        return '<div class="before-dq" id="' + esc(dId(k)) + '">' + (open ? u.disputeBlock(s.dispute(k), { summary: true }) : u.claimList(dBy[k], { scope: 'before-dq:' + sid, sort: 'none', compact: true })) + '</div>';
+      }).join(''), 'Good to know');
 
     // What carries over.
     var carry = s.claims({ tag: 'chapter-transition' }).filter(function (c) {
@@ -456,7 +499,7 @@
         return { title: 'Where things close', html: page(u.pageHead('Where things close', { crumbs: [{ label: 'Track', href: href('page', 'track') }, { label: 'Where things close', href: href('before') }, { label: 'Not found' }] }) +
           u.empty('none', 'There is no mission at this address. It may have been renamed.', { action: { label: 'Every closing point', href: href('before') } })) };
       }
-      return { title: beforeTitle(m), html: page(assistant(m) + section(u.sectionHead('Every place things close') + closingList(m.key))) };
+      return { title: beforeTitle(m), html: page(withJump(assistant(m) + section(u.sectionHead('Every place things close') + closingList(m.key)))) };
     }
     if (!pr.isSet()) {
       return { title: 'Where things close', html: page(u.pageHead('Where things close', { lede: 'Story missions after which things close for good: points of no return, and the missions that end a missable.', crumbs: trail }) +
@@ -469,7 +512,7 @@
         '<div class="cluster">' + u.btn('Catch up', { href: href('page', 'catch-up'), kind: 'you', icon: 'chev' }) + '</div>' + closingList()) };
     }
     var nc = views().nextClosing ? views().nextClosing() : null;
-    if (nc) return { title: beforeTitle(nc.mission), html: page(assistant(nc.mission) + section(u.sectionHead('Later places where things close') + closingList(nc.mission.key))) };
+    if (nc) return { title: beforeTitle(nc.mission), html: page(withJump(assistant(nc.mission) + section(u.sectionHead('Later places where things close') + closingList(nc.mission.key)))) };
     return { title: 'Where things close', html: page(u.pageHead('Where things close', { crumbs: trail }) +
       u.note('info', esc('Nothing tracked closes ahead of you, and you are past every documented point of no return.')) + closingList()) };
   }

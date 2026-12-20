@@ -1106,6 +1106,8 @@
     return (standings.map[e.key] = { billed: typeof billed === 'number' ? billed : 0, score: score, open: open, newest: newest, fresh: fresh, since: since });
   }
   VCA.views.standing = standing;
+  // The Before pages use the same row (UX-060): defined below, hoisted.
+  VCA.views.jumpRow = jumpRow;
   VCA.views.standingReset = function () { standings.sig = null; standings.givers = null; };
 
   function byName(a, b) { return cmp(lc(a.name), lc(b.name)); }
@@ -2202,7 +2204,7 @@
     return keys;
   }
   function priceHeld(w, scope) { return heldGives(w, priceKeys(w), scope, function (t) { return /\$\s?\d/.test(t); }); }
-  function statsHeld(w, scope) { return heldGives(w, null, scope, function (t) { return STAT_SLASH.test(t) || STAT_WORDS.test(t); }); }
+  function statsHeld(w, scope) { return heldGives(w, null, scope, function (t) { return STAT_SLASH.test(t) || STAT_WORDS.test(t) || STAT_NOTE.test(t); }); }
 
   function statusLink(c) {
     return '<a href="' + esc(href('claim', c.key)) + '">' + ui().statusMark(c.status) + ' ' + esc(label('claim_status', c.status)) + '</a>';
@@ -2219,11 +2221,14 @@
       // range, not a price; say so rather than pick one.
       // The statement first; when it gives none, its detail (where guides
       // that disagree give their figures: shown as the range they span).
-      var all = figuresIn(c.text);
-      if (!all.length) all = figuresIn(c.detail);
+      var all = figuresIn(c.text), fromDetail = false;
+      if (!all.length) { all = figuresIn(c.detail); fromDetail = true; }
       if (!all.length) continue;
       var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
-      return { amount: lo, high: hi > lo ? hi : null, claim: c };
+      // Two figures from guides that disagree are one price or the other,
+      // not a range: "$1,557 or $1,730". More than two stay a span.
+      var distinct = all.filter(function (v, j) { return all.indexOf(v) === j; }).length;
+      return { amount: lo, high: hi > lo ? hi : null, either: fromDetail && distinct === 2, claim: c };
     }
     return null;
   }
@@ -2235,7 +2240,7 @@
     return all;
   }
 
-  function priceText(p) { return p.from ? 'from ' + money(p.amount) : p.high ? money(p.amount) + ' to ' + money(p.high) : money(p.amount); }
+  function priceText(p) { return p.from ? 'from ' + money(p.amount) : p.high ? money(p.amount) + (p.either ? ' or ' : ' to ') + money(p.high) : money(p.amount); }
 
   // A price declared as a fact (`price_from`, a starting price in whole
   // dollars: tattoos): used only when the reader may see the note behind it.
@@ -2254,6 +2259,22 @@
   function factHeld(x, attr) {
     var f = factOf(x, attr);
     return !!f && f.value !== null && f.value !== undefined && f.value !== '' && factValue(x, attr) === null;
+  }
+
+  // A bars note the reader may see but whose figures are not one set: two
+  // guide sites give different bars ("Dexerto 4.2/4/7.9/4, GTABase
+  // 4.2/5/6.9/4"). The page points at it instead of saying there is none.
+  var STAT_NOTE = /stat bars \(damage\/accuracy\/handling\/range, of 10\)/i;
+  var STAT_SET = /\d+(?:\.\d+)?\/\d+(?:\.\d+)?\/\d+(?:\.\d+)?\/\d+(?:\.\d+)?/g;
+  function weaponStatsNote(w, scope) {
+    var cs = (w.claims || []).map(function (k) { return openNote(k, scope); });
+    for (var i = 0; i < cs.length; i++) {
+      var c = cs[i];
+      if (!c || NOT_A_FIGURE[c.status] || !aboutOnly(c, w)) continue;
+      var t = (c.text || '') + ' ' + (c.detail || '');
+      if (STAT_NOTE.test(t)) return { claim: c, sets: (t.match(STAT_SET) || []).length };
+    }
+    return null;
   }
 
   function weaponStats(w, scope) {
@@ -2285,6 +2306,26 @@
     }).join(' · ') + '</span>';
   }
 
+  // "How to get it" with the price taken out: the figure prints once, as the
+  // Price fact (shown or held back with its note) or, with no fact, as the
+  // Price row read from the note. Stores, conditions and unlock stay.
+  function weaponAcquisition(e, scope) {
+    var t = e.sub && e.sub.acquisition;
+    if (!t) return t;
+    var drop = {};
+    var f = factOf(e, 'weapon_price');
+    if (f && f.value !== null && f.value !== undefined && f.value !== '') drop[Number(f.value)] = true;
+    else {
+      var p = weaponPrice(e, scope);
+      if (p) { drop[p.amount] = true; if (p.high) drop[p.high] = true; }
+    }
+    if (!Object.keys(drop).length) return t;
+    var out = String(t).replace(/(,\s*|\s+)?(?:from |at )?\$\s?([\d,]+)/g, function (m, lead, n) { return drop[dollars(n)] ? '' : m; });
+    // A range in brackets whose figures both went leaves "(-)": take it out.
+    out = out.replace(/\s*\(\s*(?:[-\u2013]|to)?\s*\)/g, '').replace(/\s{2,}/g, ' ').replace(/^[\s,;]+/, '').replace(/\s+([;,)])/g, '$1');
+    return out || t;
+  }
+
   function weaponHub(e, h) {
     var s = store(), u = ui(), scope = h.scope;
     var rows = [];
@@ -2292,10 +2333,12 @@
     if (at.length > 1) rows.push(h.row('Found at', at, 'out:located-in'));
 
     // Where it is sold, and for how much. Not sold: How to get it says how.
+    // A declared Price fact is the figure (the fact table prints it, or holds
+    // it back): no second Price row.
     var shops = relKeys(e, 'out', 'sold-at');
     var price = weaponPrice(e, scope);
     if (shops.length) rows.push(h.row('Sold at', shops, 'out:sold-at'));
-    rows.push({ k: 'Price', v: price
+    if (!hasFact(e, 'weapon_price')) rows.push({ k: 'Price', v: price
       ? '<b>' + esc(priceText(price)) + '</b> <span class="muted">·</span> ' + statusLink(price.claim)
       : '<span class="muted">' + (priceHeld(e, scope) ? HELD_FIGURE : shops.length ? 'Not documented yet' : e.sub && e.sub.acquisition ? 'No shop documented: see How to get it' : 'No shop documented') + '</span>' }); // the pointer only where the section prints
 
@@ -2307,9 +2350,15 @@
     }
 
     var st = weaponStats(e, scope);
-    var html = section(u.sectionHead('Stat bars', { kicker: 'Out of 10, as the game shows them' }) + (st
-      ? statBars(st) + '<p class="muted">' + esc((st.magazine ? 'Magazine: ' + st.magazine + ' rounds. ' : '') + 'From a note: ') + statusLink(st.claim) + '</p>'
-      : muted((statsHeld(e, scope) ? HELD_FIGURE + '.' : 'Not documented yet for this weapon.') + (base ? ' Variants can differ from their base, so the base\'s bars are not copied here.' : ''))));
+    // The game's card has four bars out of 10; the figures are guide sites'
+    // readings of them (two sites differ on some guns), not the game's own.
+    // The magazine is a fact in "At a glance" where one is declared.
+    var magHere = st && st.magazine && !hasFact(e, 'magazine'), sn = null;
+    var html = section(u.sectionHead('Stat bars', { kicker: 'Out of 10: the game\'s four bars, as guide sites read them' }) + (st
+      ? statBars(st) + '<p class="muted">' + esc((magHere ? 'Magazine: ' + st.magazine + ' rounds. ' : '') + 'From a note: ') + statusLink(st.claim) + '</p>'
+      : statsHeld(e, scope) ? muted(HELD_FIGURE + '.' + (base ? ' Variants can differ from their base, so the base\'s bars are not copied here.' : ''))
+      : (sn = weaponStatsNote(e, scope)) ? '<p class="muted">' + esc(sn.sets > 1 ? 'Two guide sites give different figures for these bars, so none are drawn here. The note: ' : 'A note gives bars that could not be read as one set. The note: ') + statusLink(sn.claim) + '</p>'
+      : muted('Not documented yet for this weapon.' + (base ? ' Variants can differ from their base, so the base\'s bars are not copied here.' : ''))));
 
     var variants = s.entities('weapon').filter(function (w) { return w.sub && w.sub.baseWeapon === e.key; });
     if (variants.length) {
@@ -3025,6 +3074,12 @@
     }
     // A mission's order and giver are in its own rows, in words.
     if (e.type === 'mission') plain = Object.assign({}, plain, { sub: Object.assign({}, plain.sub, { storyOrder: null, giver: null }) });
+    // A weapon's price prints once, in its Price fact or row: "How to get it"
+    // keeps the stores and the unlock and drops its own copy of the figure.
+    if (e.type === 'weapon' && plain.sub && plain.sub.acquisition) {
+      var acq = weaponAcquisition(e, h.scope);
+      if (acq !== plain.sub.acquisition) plain = Object.assign({}, plain, { sub: Object.assign({}, plain.sub, { acquisition: acq }) });
+    }
     var glance = openly(h.scope, function () { return joinFacts(u.factTable(plain), ledger(extraRows(e).concat(rows))) + h.veil(); });
     if (glance) parts.push(section(u.sectionHead('At a glance', { kicker: label('entity_type', e.type) }) + glance));
     parts.push(valuablesBlock(e));

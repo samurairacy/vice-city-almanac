@@ -753,7 +753,8 @@
     return html;
   }
 
-  function changeTable(run) {
+  var CHANGES_PAGE = 25;
+  function changeTable(run, query) {
     var u = ui();
     var s = store();
     var scope = 'run:' + run.key;
@@ -776,12 +777,19 @@
       };
     });
     if (!rows.length && !split.held.total) return u.empty('none', 'This run changed no status.');
+    // Contract L5: a run can change over a thousand notes. The table prints
+    // its first CHANGES_PAGE rows and a control that asks for the rest; the
+    // choice is in the address (?changes=all).
+    var all = (query && query.changes === 'all') || rows.length <= CHANGES_PAGE + 5;
     return (rows.length ? u.table([
       { key: 'note', label: 'Note', html: true },
       { key: 'from', label: 'From', html: true },
       { key: 'to', label: 'To', html: true },
       { key: 'outcome', label: 'What the check found', html: true }
-    ], rows) : '') + u.veil(split.held, scope);
+    ], all ? rows : rows.slice(0, CHANGES_PAGE)) : '') +
+      (all ? '' : '<div class="cluster">' + u.btn('Show all ' + num(rows.length) + ' changes', { act: 'ref-more', data: { param: 'changes', value: 'all' }, kind: 'ghost', icon: 'chev' }) +
+        '<span class="muted">' + esc('The first ' + CHANGES_PAGE + ' are shown.') + '</span></div>') +
+      u.veil(split.held, scope);
   }
 
   function editionContents() {
@@ -858,7 +866,7 @@
       // The newest run is what a returning reader came for: it leads, and
       // the table of every run follows, twenty at a time.
       body += section(u.sectionHead('Latest: ' + runTitle(newest), { href: href('run', newest.key), linkLabel: 'The run' }) +
-        runSummary(newest) + u.sectionHead('Status changes', { level: 3, count: newest.changes.length || null }) + changeTable(newest));
+        runSummary(newest) + u.sectionHead('Status changes', { level: 3, count: newest.changes.length || null }) + changeTable(newest, query));
       var allRuns = query.runs === 'all' || rows.length <= RUNS_PAGE + 5;
       body += section(u.sectionHead('Runs', { count: runs.length }) + u.table([
         { key: 'run', label: 'Run', html: true }, { key: 'kind', label: 'Kind', html: true },
@@ -871,7 +879,7 @@
     return { title: 'Changes', html: wrap(head, body) };
   }
 
-  function runPage(key) {
+  function runPage(key, query) {
     var u = ui();
     var crumbs = [BROWSE, { label: 'Changes', href: page('changes') }];
     var run = store().run(key);
@@ -880,14 +888,14 @@
     if (runs[0] && runs[0].key === run.key) VCA.profile.markRunSeen(run.key);
     var body = runSummary(run);
     body += section(u.sectionHead('Status changes', { count: run.changes.length || null }) +
-      (run.changes.length ? changeTable(run)
+      (run.changes.length ? changeTable(run, query)
         : u.empty('none', run.kind === 'initial' ? 'This was the first run: it created the notes, so it has no changes to show.' : 'This run changed no status.')));
     if (run.kind === 'initial') body += editionContents();
     return { title: runTitle(run), html: wrap(u.pageHead(runTitle(run), { kicker: label('run_kind', run.kind), crumbs: crumbs }), body) };
   }
 
   route('/changes/:run?', function (params, query) {
-    return params.run ? runPage(params.run) : changesIndex(query);
+    return params.run ? runPage(params.run, query) : changesIndex(query);
   });
 
   /* ================================================================
@@ -1145,7 +1153,12 @@
     return 's' + h.toString(36);
   }
 
-  function sourcePage(key) {
+  // Contract L5: a source can stand behind hundreds of notes. Each group
+  // prints its first SOURCE_NOTES and a control that asks for more; how many
+  // each group shows is in the address, one parameter a group.
+  var SOURCE_NOTES = 20, SOURCE_STEP = 40;
+  var SOURCE_PARAM = { supports: 'n', contradicts: 'nc', mentions: 'nm' };
+  function sourcePage(key, query) {
     var u = ui(), s = store();
     var crumbs = [BROWSE, { label: 'Sources', href: page('sources') }];
     var src = s.source(key);
@@ -1227,15 +1240,20 @@
     ['supports', 'contradicts', 'mentions'].forEach(function (st) {
       if (!groups[st].length) return;
       any = true;
+      var asked = parseInt((query || {})[SOURCE_PARAM[st]], 10);
+      var limit = asked > SOURCE_NOTES ? asked : SOURCE_NOTES;
       body += section(u.sectionHead(heads[st], { kicker: label('stance', st), count: groups[st].length }) +
-        u.claimList(groups[st], { scope: scope + ':' + st, compact: true }));
+        u.claimList(groups[st], { scope: scope + ':' + st, compact: true, limit: limit, more: function (rest) {
+          return '<div class="cluster">' + u.btn('Show ' + num(Math.min(SOURCE_STEP, rest)) + ' more', { act: 'know-more', data: { param: SOURCE_PARAM[st], n: limit + SOURCE_STEP } }) +
+            '<span class="muted">' + esc(plural(rest, 'more', 'more')) + ' not shown yet</span></div>';
+        } }));
     });
     if (!any) body += u.empty('gap', 'No note rests on this source. It was recorded for an entry, not a note.');
     return { title: name, html: wrap(head, body) };
   }
 
   route('/sources/:key?', function (params, query) {
-    return params.key ? sourcePage(params.key) : sourcesIndex(query);
+    return params.key ? sourcePage(params.key, query) : sourcesIndex(query);
   });
 
   /* ================================================================

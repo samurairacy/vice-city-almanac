@@ -1029,6 +1029,10 @@
         var v = visClaim(c, { scope: scope });
         return v.open ? claimCard(c, Object.assign({ _open: true }, cardOpts)) : (c.action ? actionCard(c, scope, cardOpts) : '');
       }).join(''), { count: cut });
+    } else if (cut && typeof opts.more === 'function') {
+      // opts.more (contract L5): the page's own control that asks for the rest,
+      // given how many cards are left and how many there are of them all.
+      html += opts.more(cut, main.length);
     } else if (cut) {
       html += '<p class="more">' + (opts.moreHref
         ? '<a href="' + esc(opts.moreHref) + '">' + esc(plural(cut, 'more note')) + icon('chev') + '</a>'
@@ -1216,16 +1220,22 @@
     // held back, the question could name what they hide, so it is held too.
     var allHeld = claims.length > 0 && held.total === claims.length;
     var q = allHeld ? 'A question about a part of the story you have not reached' : (d.question || 'Sources disagree');
+    // The dispute's address prints its key. It links only when a position is
+    // open and the key spells no name held from this reader (the rule's own
+    // test, as for a note's key); otherwise the question is plain text.
+    var linked = !opts.full && !allHeld && !(V() && V().keySpellsHeld && V().keySpellsHeld({ key: d.key, entities: [] }));
     var head = '<div class="claim-head">' + statusChip(resolved ? 'confirmed' : 'disputed', { quiet: resolved }) +
       (resolved ? '<span class="s-extra">Resolved ' + timeTag(d.resolvedOn) + '</span>' : '<span class="s-extra">' + plural(groups.length, 'position') + '</span>') + '</div>';
     var brief = !!opts.brief && !opts.full;
-    var body = brief ? '' : '<div class="dpos" data-n="' + groups.length + '">' + positions.join('') + '</div>';
+    // summary (UX-059): the question, the count, what would settle it and the
+    // way to its page, no position's text.
+    var body = brief || (opts.summary && !opts.full) ? '' : '<div class="dpos" data-n="' + groups.length + '">' + positions.join('') + '</div>';
     var settle = d.settleBy && !resolved && !allHeld && !brief ? '<div class="settle"><p class="plate">What would settle it</p><p>' + esc(d.settleBy) + '</p></div>' : '';
     var res = resolved && d.resolution && !allHeld && !brief ?'<div class="settle settle--done"><p class="plate">How it was settled</p><p>' + esc(d.resolution) + '</p></div>' : '';
     var foot = opts.full && !d.openedOn ? '' : '<div class="prov">' + (d.openedOn && !opts.full ? '<span><span class="prov-l">Open since</span> ' + timeTag(d.openedOn) + '</span>' : '') +
-      (opts.full || allHeld ? '' : '<a class="prov-ev" href="' + esc(href('dispute', d.key)) + '">The whole question' + icon('chev') + '</a>') + '</div>';
+      (linked ? '<a class="prov-ev" href="' + esc(href('dispute', d.key)) + '">The whole question' + icon('chev') + '</a>' : '') + '</div>';
     return '<article class="dispute' + (resolved ? ' is-resolved' : '') + '" data-s="' + (resolved ? 'confirmed' : 'disputed') + '">' +
-      head + '<h3 class="dq">' + (opts.full || allHeld ? esc(q) : '<a href="' + esc(href('dispute', d.key)) + '">' + esc(q) + '</a>') + '</h3>' +
+      head + '<h3 class="dq">' + (linked ? '<a href="' + esc(href('dispute', d.key)) + '">' + esc(q) + '</a>' : esc(q)) + '</h3>' +
       settle + body + (held.total ? veil(held, scope) : '') + res + foot + '</article>';
   }
 

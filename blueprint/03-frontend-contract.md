@@ -238,6 +238,7 @@ track.star(claimKey, on?) / track.isStarred(claimKey) / track.starred()
 track.dismiss(claimKey, on?) / track.isDismissed(claimKey)       "Got it": drop a claim from Today
 track.closingAt(missionKey)   → checklist items that close when that mission starts
 profile.placeAt({stage} | {chapter} | {mission})                 set the position outright
+                              (a profile call does not redraw the open page: the act that moves the reader calls VCA.rerender; a change from another tab redraws it through the storage event)
 profile.canUndo() / profile.isPersisted() / profile.chapterNow() / profile.markRunSeen(key)
 ```
 
@@ -256,7 +257,8 @@ ui.keys(inputString)              → keycap glyphs for a binding string such as
 ui.binding(controlEntity)         → glyphs for the reader's platform
 
 ui.claimCard(claim, {compact, showEntities, context})   one claim, in the treatment its status calls for
-ui.claimList(claims, {scope, sort, limit, empty, compact})   applies vis.split, renders cards then the veil line
+ui.claimList(claims, {scope, sort, limit, empty, compact, more})   applies vis.split, renders cards then the veil line;
+                                    more(rest, all) returns the page's own control for the notes past `limit`
 ui.claimFull(claim)               the claim page body: evidence, check history, patch effects, related
 ui.veil(held, scope)              the "N held back" line with a Peek control
 ui.disputeBlock(dispute, {full, brief})   brief: the question, status and count for a list; positions not printed

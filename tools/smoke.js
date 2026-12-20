@@ -2596,6 +2596,7 @@ controlLabelRules();
 pageTrailRules();
 connectedOrderRules();
 findReadsKindRules();
+longRunRules();
 halfTitleFixture();
 priceCellFixture();
 groupHeadsFixture();
@@ -3253,6 +3254,97 @@ function interfaceRules() {
  * card says "N new" and no date: since when is said once, in the line
  * above the list, with the number of cards that say it. The Topic chips on Disputes narrow the list to that topic.
  */
+// Contract L5: no page prints a long run of rows before a control that asks
+// for more. The page is parsed into a tree and the children of one shape are
+// counted under each parent; what a closed <details> holds is not printed.
+// Ground: every list of a kind in both views, every entry with more notes
+// than its page holds, every source that stands behind more notes than a
+// group holds, every run that changed more notes than its table holds.
+function longRunRules() {
+  const R = (p) => routes.find((r) => r.pattern === p);
+  const html = (p, params, q) => { const o = R(p).handler(params || {}, q || {}); return String((o && o.html) || ''); };
+  const VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, source: 1, track: 1, wbr: 1 };
+  // The longest run under one parent of the children `want` names, and how many of them the page prints in all.
+  const runOf = (h, want) => {
+    const root = { tag: '#root', cls: '', kids: [], open: true }, stack = [root];
+    const re = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g; let m;
+    while ((m = re.exec(h))) {
+      const tag = m[2].toLowerCase();
+      if (m[1]) { for (let i = stack.length - 1; i > 0; i--) if (stack[i].tag === tag) { stack.length = i; break; } continue; }
+      const c = /\bclass="([^"]*)"/.exec(m[3]);
+      const node = { tag, cls: c ? ' ' + c[1] + ' ' : '', kids: [], open: tag !== 'details' || /\sopen\b/.test(m[3]) };
+      stack[stack.length - 1].kids.push(node);
+      if (!VOID[tag] && !/\/\s*$/.test(m[3])) stack.push(node);
+    }
+    let longest = 0, all = 0;
+    const walk = (n) => { if (!n.open) return; const k = n.kids.filter(want).length; all += k; if (k > longest) longest = k; n.kids.forEach(walk); };
+    walk(root);
+    return { longest, all };
+  };
+  // A note is printed as its card or, when it is argued over, as its dispute's card.
+  const card = (n) => n.cls.indexOf(' ecard ') >= 0, isNote = (n) => n.tag === 'article' && (n.cls.indexOf(' claim ') >= 0 || n.cls.indexOf(' dispute ') >= 0), row = (n) => n.tag === 'tr';
+  // The contract's numbers, each with the few a page prints rather than a control for them.
+  const ENTRIES = 60, ENTRY_NOTES = 24, SOURCE_NOTES = 20, TABLE = 30;
+  let lists = 0, listsCut = 0, entries = 0, entriesCut = 0, sources = 0, sourcesCut = 0, runs = 0, runsCut = 0, positions = 0;
+  [STATES[0], STATES[Math.floor(STATES.length / 2)], STATES[STATES.length - 1]].forEach((st) => {
+    st.setup(); positions++;
+    const where = 'long runs [' + st.name + ']: ';
+    store.types().forEach((t) => {
+      [{}, { view: 'compact' }].forEach((q) => {
+        const h = html('/browse/:type', { type: t.code }, q), n = runOf(h, card).longest;
+        lists++;
+        if (n > ENTRIES) fail(where + 'the list of ' + t.code + (q.view ? ', one line each,' : '') + ' prints ' + n + ' entries in a row (L5: ' + ENTRIES + ')');
+        if (n === ENTRIES) { listsCut++; if (!/data-act="ref-more"/.test(h)) fail(where + 'the list of ' + t.code + (q.view ? ', one line each,' : '') + ' stops at ' + ENTRIES + ' with no control that asks for more'); }
+      });
+      store.entities(t.code).filter((e) => (e.claims || []).length > ENTRY_NOTES).forEach((e) => {
+        const h = html('/e/:type/:slug', { type: e.type, slug: e.slug }), n = runOf(h, isNote).longest;
+        entries++;
+        if (n > ENTRY_NOTES) fail(where + 'the entry for ' + e.key + ' prints ' + n + ' notes in a row (L5: ' + ENTRY_NOTES + ')');
+        if (/data-act="ref-more"[^>]*data-param="notes"|data-param="notes"[^>]*data-act="ref-more"/.test(h)) entriesCut++;
+      });
+    });
+    store.sources().filter((x) => (x.claims || []).length > SOURCE_NOTES).forEach((x) => {
+      const bare = html('/sources/:key?', { key: x.key }), b = runOf(bare, isNote);
+      const whole = runOf(html('/sources/:key?', { key: x.key }, { n: 100000, nc: 100000, nm: 100000 }), isNote);
+      const asks = /data-act="know-more"/.test(bare);
+      sources++;
+      if (b.longest > SOURCE_NOTES) fail(where + 'a source that stands behind ' + x.claims.length + ' notes prints ' + b.longest + ' of them in a row (L5: ' + SOURCE_NOTES + ')');
+      if (whole.all > b.all && !asks) fail(where + 'a source prints ' + b.all + ' of the ' + whole.all + ' notes it could and has no control that asks for more');
+      if (whole.all === b.all && asks) fail(where + 'a source prints every note it has and still asks for more');
+      if (whole.all > b.all) {
+        sourcesCut++;
+        const m = /data-act="know-more" data-param="([a-z]+)" data-n="(\d+)"/.exec(bare) || /data-param="([a-z]+)" data-n="(\d+)"[^>]*data-act="know-more"/.exec(bare);
+        if (!m) fail(where + 'a source\'s control that asks for more names no number to show');
+        else {
+          const q = {}; q[m[1]] = m[2];
+          const next = runOf(html('/sources/:key?', { key: x.key }, q), isNote);
+          if (next.all <= b.all) fail(where + 'a source\'s "Show more" (?' + m[1] + '=' + m[2] + ') prints no more notes than the bare address');
+          if (next.longest > Number(m[2])) fail(where + 'a source\'s "Show more" (?' + m[1] + '=' + m[2] + ') prints ' + next.longest + ' notes in a row');
+        }
+      }
+    });
+    store.runs().filter((r) => (r.changes || []).length > TABLE).forEach((r) => {
+      const bare = html('/changes/:run?', { run: r.key }), b = runOf(bare, row);
+      const whole = runOf(html('/changes/:run?', { run: r.key }, { changes: 'all' }), row);
+      const asks = /data-act="ref-more"[^>]*data-param="changes"|data-param="changes"[^>]*data-act="ref-more"/.test(bare);
+      runs++;
+      if (b.longest > TABLE) fail(where + 'the run ' + r.key + ' prints a table of ' + b.longest + ' rows (L5: ' + TABLE + ')');
+      if (whole.all > b.all && !asks) fail(where + 'the run ' + r.key + ' prints ' + b.all + ' of ' + whole.all + ' rows and has no control that asks for the rest');
+      if (whole.all === b.all && asks) fail(where + 'the run ' + r.key + ' prints every row and still asks for more');
+      if (whole.all > b.all) runsCut++;
+    });
+    const index = runOf(html('/changes/:run?', {}, {}), row).longest;
+    if (index > TABLE) fail(where + 'the Changes page prints a table of ' + index + ' rows (L5: ' + TABLE + ')');
+  });
+  if (!listsCut) fail('long runs: no list of a kind reached ' + ENTRIES + ' entries, so the stop was not read');
+  if (!entries || !entriesCut) fail('long runs: no entry page with more notes than it prints was read (' + entries + ' read)');
+  if (!sourcesCut) fail('long runs: no source with more notes than a group prints was read (' + sources + ' read)');
+  if (!runsCut) fail('long runs: no run with more changes than its table prints was read (' + runs + ' read)');
+  notes.push('long runs: ' + lists + ' list render(s), ' + listsCut + ' stopped at ' + ENTRIES + ' with a control for more; ' + entries + ' render(s) of entries with over ' + ENTRY_NOTES + ' notes, ' + entriesCut +
+    ' with "Show all"; ' + sources + ' render(s) of sources behind over ' + SOURCE_NOTES + ' notes, ' + sourcesCut + ' cut with a control that shows more; ' + runs + ' render(s) of runs with over ' + TABLE +
+    ' changes, ' + runsCut + ' cut with "Show all"; at ' + positions + ' positions');
+}
+
 function listViewRules() {
   const vis = VCA.vis, R = (p) => routes.find((r) => r.pattern === p);
   const html = (p, params, q) => { const o = R(p).handler(params || {}, q || {}); return String((o && o.html) || ''); };
@@ -5040,7 +5132,27 @@ caseOf(function doFirstHere() {
   // A dispute is placed once on a page, by the dispute: never under "Do
   // first", its question in one section only, and a "Do first" line for it
   // goes to its card on the same page.
-  let disputesRead = 0, disputeLines = 0;
+  let disputesRead = 0, disputeLines = 0, stepsPassed = 0, huntedPages = 0, huntFails = 0, attrsRead = 0;
+  // UX-059: a dispute stands on one closing page (its positions' earliest
+  // closing mission) unless none of them links one; its card there is
+  // compact (no position's text). UX-060: a page of four or more sections
+  // has an "On this page" row, one button a section, in order.
+  let compactRead = 0, manyPlaced = 0, rowsRead = 0;
+  const disputeAt = (k) => {
+    const d = store.dispute(k); if (!d) return null;
+    let best = null;
+    (d.claims || []).map((x) => (typeof x === 'string' ? store.claim(x) : x)).filter((c) => c && c.status === 'disputed').forEach((c) => {
+      c.entities.forEach((e) => { const mm = closing.get(e); if (mm && (!best || order(mm) < order(best))) best = mm; });
+    });
+    return best;
+  };
+  // A dispute's line is a step still to take: none once the reader has
+  // finished the earliest story mission its position links.
+  const firstOrder = (c) => {
+    const os = c.entities.map((k) => { const e = store.entity(k); return e && e.type === 'mission' ? store.storyOrder(e) : null; }).filter((o) => o !== null && o !== undefined);
+    return os.length ? Math.min(...os) : null;
+  };
+  const unesc = (t) => t.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   const sectionsOf = (html) => {
     const at = [...html.matchAll(/<section class="stack" aria-label="([^"]+)">/g)];
     return at.map((x, i) => [x[1], html.slice(x.index, i + 1 < at.length ? at[i + 1].index : html.length)]);
@@ -5049,9 +5161,51 @@ caseOf(function doFirstHere() {
   for (const st of STATES) {
     try { st.setup(); } catch (err) { continue; }
     const where = ' [' + st.name + ']';
+    // The leak hunt on these pages (the route sweep's), and an exact one: no
+    // attribute holds the key of a note, an entry or a dispute the reader may not see.
+    const hunt = st.name !== 'finished' ? huntSetup(VCA) : null;
+    const heldKeys = [];
+    if (hunt) {
+      store.claims().forEach((c) => { if (!vis.claim(c).open) heldKeys.push(c.key); });
+      store.entities().forEach((e) => { if (!vis.entity(e).open) heldKeys.push(e.key); });
+      (store.disputes ? store.disputes() : []).forEach((d) => {
+        const cs = store.claims().filter((c) => c.dispute === d.key);
+        if (cs.length && cs.every((c) => !vis.claim(c).open)) heldKeys.push(d.key, d.key.replace(/^dispute\./, ''));
+      });
+    }
+    const placedOn = {};
     pts.forEach((p) => {
       const m = p.mission, isPonr = !!(m.sub && m.sub.isPointOfNoReturn);
       const html = String((rBefore.handler({ mission: m.slug }, {}) || {}).html || '');
+      [...html.matchAll(/<article class="dispute[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].forEach((x) => {
+        compactRead++;
+        if (/class="pos[ "]/.test(x[1]) || /class="dpos"/.test(x[1])) fail('do first: #/before/' + m.slug + ' prints a dispute card with its positions, not compact' + where);
+        const q = /<h3 class="dq">(?:<a href="#\/disputes\/([^"]+)">)?([^<]*)/.exec(x[1]);
+        const k = q && q[1] ? 'dispute.' + decodeURIComponent(q[1]) : (q ? q[2] : '?');
+        (placedOn[k] = placedOn[k] || []).push(m.slug);
+      });
+      const heads = [...html.matchAll(/<h2 class="shead-title"[^>]*>([\s\S]*?)<\/h2>/g)].map((x) => x[1].split('<span class="shead-count">')[0].replace(/<[^>]+>/g, '').trim());
+      const row = /<nav class="jump" aria-label="On this page">([\s\S]*?)<\/nav>/.exec(html);
+      if (heads.length >= 4 && !row) fail('do first: #/before/' + m.slug + ' has ' + heads.length + ' sections and no "On this page" row' + where);
+      if (row) {
+        rowsRead++;
+        const btns = [...row[1].matchAll(/<button[^>]*data-act="ref-jump-n" data-n="(\d+)"[^>]*>([\s\S]*?)<\/button>/g)];
+        const labels = btns.map((b) => b[2].split('<span class="jump-n">')[0].replace(/<[^>]+>/g, '').trim());
+        if (labels.join(' / ') !== heads.join(' / ')) fail('do first: #/before/' + m.slug + ' "On this page" reads ' + labels.join(' / ') + ', the sections are ' + heads.join(' / ') + where);
+        btns.forEach((b, i) => { if (+b[1] !== i) fail('do first: #/before/' + m.slug + ' "On this page" button ' + (i + 1) + ' is named by data-n="' + b[1] + '", not its place' + where); });
+      }
+      if (hunt) {
+        huntedPages++;
+        huntPage(hunt, html, '', null, [m.slug]).forEach((f) => {
+          if (huntFails++ < 10) fail('do first: leak hunt on #/before/' + m.slug + ': ' + f.kind + ' ' + f.name + ' (' + f.key + ')' + (f.at ? ' ' + f.at : '') + where);
+        });
+        [...html.matchAll(/\s(id|href|data-[a-z-]+)="([^"]*)"/g)].forEach((x) => {
+          attrsRead++;
+          const v = decodeURIComponent(x[2].replace(/&amp;/g, '&'));
+          const k = heldKeys.find((hk) => v === hk || v.indexOf(hk + '"') >= 0 || new RegExp('(^|[^a-z0-9.-])' + hk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9-])').test(v));
+          if (k && huntFails++ < 10) fail('do first: #/before/' + m.slug + ' prints ' + x[1] + '="' + x[2] + '", the key of ' + k + ', held for this reader' + where);
+        });
+      }
       const df = sectionOf(html, 'Do first');
       if (df === null) return;
       pagesRead++;
@@ -5064,6 +5218,16 @@ caseOf(function doFirstHere() {
           seenQ[q] = seenQ[q] || label;
         });
       });
+      const readerAt = profile.bookmarkOrder();
+      const lineActs = [...df.matchAll(/<p class="dispute-step">([^<]*) <a /g)].map((x) => unesc(x[1]));
+      sectionsOf(html).forEach(([, part]) => questionsIn(part).forEach((q) => {
+        store.claims().filter((c) => c.dispute === q && c.status === 'disputed' && c.action && vis.claim(c).open).forEach((c) => {
+          const o = firstOrder(c);
+          if (o === null || o > readerAt) return;
+          stepsPassed++;
+          if (lineActs.indexOf(c.action) >= 0) fail('do first: #/before/' + m.slug + ' prints the step "' + c.action + '" for ' + q + ', but the reader has finished its mission' + where);
+        });
+      }));
       [...df.matchAll(/<p class="dispute-step">[\s\S]*?data-target="([^"]+)"[\s\S]*?<\/p>/g)].forEach((x) => {
         disputeLines++;
         const i = html.indexOf('id="' + x[1] + '"');
@@ -5104,15 +5268,44 @@ caseOf(function doFirstHere() {
         if (a && !ahead.some((x) => x.slug === a[1] && vis.entity(x).open)) fail('do first: #/before/' + m.slug + ' links #/before/' + a[1] + ', not an open point of no return ahead' + where);
       });
     });
+    Object.keys(placedOn).forEach((k) => {
+      if (placedOn[k].length < 2) return;
+      manyPlaced++;
+      const at = disputeAt(k);
+      if (at) fail('do first: ' + k + ' stands on ' + placedOn[k].length + ' closing pages (' + placedOn[k].join(', ') + '), but its positions link ' + at.key + where);
+    });
   }
   if (!pagesRead) fail('do first: no Before page "Do first" section was read');
+  if (!compactRead) fail('do first: no dispute card was read on a Before page');
+  if (!rowsRead) fail('do first: no "On this page" row was read on a Before page');
   if (!notesRead) fail('do first: no note under "Do first" was read');
   if (!linesRead) fail('do first: no "Also before" line was read');
   if (!behindRead) fail('do first: no page with its chapter\'s point of no return behind it was read');
   Object.keys(placed).forEach((l) => { if (!placed[l]) fail('do first: no note card was read under "' + l + '"'); });
   if (!disputesRead) fail('do first: no dispute card was read on a Before page');
   if (!disputeLines) fail('do first: no "Do first" line for a dispute was read');
-  notes.push('do first: ' + pagesRead + ' Before page(s), ' + notesRead + ' note(s) under "Do first" read against their links; ' + linesRead + ' "Also before" line(s); ' + behindRead + ' page(s) with the point of no return behind, no line; cards by window: Do first ' + placed['Do first'] + ', How to play it ' + placed['How to play it'] + ', Good to know ' + placed['Good to know'] + '; ' + disputesRead + ' dispute card(s), ' + disputeLines + ' dispute line(s)');
+  if (!stepsPassed) fail('do first: no dispute step the reader has already passed was read');
+  if (!huntedPages || !attrsRead) fail('do first: no Before page was hunted for held names and keys');
+  // Fixture (no data reaches it today): a dispute whose key spells a name held
+  // from the reader, with one position made open. Its card must not link the
+  // dispute's address; for a finished reader it does.
+  (() => {
+    const real = store.dispute('dispute.randy-chapter-4-cars-deadline');
+    if (!real) { fail('do first: the fixture dispute dispute.randy-chapter-4-cars-deadline is missing'); return; }
+    profile.reset();
+    const open = store.claims().find((c) => !c.dispute && c.status === 'confirmed' && vis.claim(c).open);
+    if (!vis.keySpellsHeld({ key: real.key, entities: [] }) || !open) { fail('do first: fixture: an unset reader does not hold the name in ' + real.key + ', or has no open note'); return; }
+    const fx = Object.assign({}, real, { claims: [open.key] });
+    const addr = '#/disputes/' + real.key.replace(/^dispute\./, '');
+    const held = VCA.ui.disputeBlock(fx, {});
+    if (held.indexOf(addr) >= 0) fail('do first: fixture: the card of ' + real.key + ' links ' + addr + ' for a reader from whom its key\'s name is held');
+    if (!/<h3 class="dq">[^<]/.test(held)) fail('do first: fixture: the card of ' + real.key + ' does not print its question as plain text');
+    profile.placeAt({ stage: 'finished' });
+    if (VCA.ui.disputeBlock(fx, {}).indexOf(addr) < 0) fail('do first: fixture: the card of ' + real.key + ' does not link ' + addr + ' for a finished reader');
+    profile.reset();
+    notes.push('do first: fixture: a dispute whose key spells a held name, one position open: question unlinked; linked for a finished reader');
+  })();
+  notes.push('do first: ' + pagesRead + ' Before page(s), ' + notesRead + ' note(s) under "Do first" read against their links; ' + linesRead + ' "Also before" line(s); ' + behindRead + ' page(s) with the point of no return behind, no line; cards by window: Do first ' + placed['Do first'] + ', How to play it ' + placed['How to play it'] + ', Good to know ' + placed['Good to know'] + '; ' + disputesRead + ' dispute card(s), ' + disputeLines + ' dispute line(s), ' + stepsPassed + ' passed step(s) without a line; ' + huntedPages + ' page(s) hunted, ' + attrsRead + ' attribute(s) read; ' + compactRead + ' compact dispute card(s), ' + manyPlaced + ' on several pages (no closing link), ' + rowsRead + ' "On this page" row(s)');
 })();
 
 /* ---------- Track's total counts a shared row once (round seven) ----------
@@ -5232,6 +5425,55 @@ caseOf(function frontChoiceRule() {
   }
   notes.push('front page: day lines hunted on ' + huntedAll + ' day(s) across all positions, ' + huntFailsAll + ' finding(s) in all');
   notes.push(late('front page: {frontRenders} full renders over 14 days; ' + seen.join('; ')));
+})();
+
+/* A weapon's figures print once (UX, 20 Dec): where a Price or Magazine fact
+ * is declared, "At a glance" shows it as the fact and nowhere else in that
+ * section (not again in "How to get it", not as a second Price row), and the
+ * stat bars do not repeat the magazine. Every weapon, every reader position. */
+caseOf(function weaponFiguresOnce() {
+  const route = routes.find((r) => r.pattern === '/e/:type/:slug');
+  if (!route) { fail('weapon figures: no entry route'); return; }
+  const text = (h) => h.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
+  const glanceOf = (html) => {
+    const i = html.indexOf('>At a glance<');
+    if (i < 0) return '';
+    const end = html.indexOf('</section>', i);
+    return html.slice(i, end < 0 ? html.length : end);
+  };
+  const weapons = store.entities('weapon').filter((w) => !w.isStub);
+  const withFacts = weapons.filter((w) => (w.facts || []).some((f) => f.attribute === 'weapon_price' || f.attribute === 'magazine'));
+  if (!withFacts.length) notes.push('weapon figures: no weapon has a declared Price or Magazine; the case checks repeats only');
+  let pages = 0, pricedSeen = 0, barsSeen = 0;
+  for (const st of STATES) {
+    try { st.setup(); } catch (err) { continue; }
+    for (const w of weapons) {
+      let html;
+      try { const o = route.handler({ type: w.type, slug: w.slug }, {}); html = String(o && o.html || ''); } catch (err) { fail('weapon figures: ' + w.key + ' failed to render [' + st.name + ']: ' + err.message); continue; }
+      pages++;
+      const g = text(glanceOf(html));
+      const dollars = g.match(/\$\s?[\d,]+/g) || [];
+      const seen = {};
+      dollars.forEach((d) => {
+        const v = d.replace(/[$,\s]/g, '');
+        if (seen[v]) fail('weapon figures: $' + v + ' printed twice in At a glance on ' + w.key + ' [' + st.name + ']');
+        seen[v] = true;
+      });
+      const prices = (g.match(/(^| )Price /g) || []).length;
+      if (prices > 1) fail('weapon figures: ' + prices + ' Price rows in At a glance on ' + w.key + ' [' + st.name + ']');
+      if ((w.facts || []).some((f) => f.attribute === 'weapon_price')) pricedSeen++;
+      // A weapon with a bars note the reader may see never says it has none.
+      const barsNote = (w.claims || []).some((k) => { const c = store.claim(k); return c && vis.claim(c).open && /stat bars \(/i.test((c.text || '') + ' ' + (c.detail || '')) && (c.entities || []).filter((x) => x.indexOf('weapon:') === 0).length === 1; });
+      if (barsNote && /Not documented yet for this weapon/.test(html)) fail('weapon figures: ' + w.key + ' has an open bars note but prints "Not documented yet" under the bars [' + st.name + ']');
+      if (barsNote) barsSeen++;
+      if ((w.facts || []).some((f) => f.attribute === 'magazine') && /Magazine: \d+ rounds/.test(text(html))) {
+        fail('weapon figures: the magazine prints as a fact and again under the stat bars on ' + w.key + ' [' + st.name + ']');
+      }
+    }
+  }
+  if (withFacts.length && !pricedSeen) fail('weapon figures: no weapon with a declared Price was rendered, so the case cannot bite');
+  if (!barsSeen) fail('weapon figures: no weapon with an open bars note was rendered, so the bars line cannot bite');
+  notes.push('weapon figures: ' + pages + ' weapon page(s) at ' + STATES.length + ' position(s); ' + withFacts.length + ' weapon(s) with a declared Price or Magazine');
 })();
 
 // The tile credits under Browse (D-078, D-091): one credit per tile picture,

@@ -809,7 +809,7 @@
     // UX-053: the chapter goes in the small line above, so the picker starts
     // under a short heading at 320.
     return pickerNumber(label, setupChrome.bind(null, 3, 'Your last story mission',
-      'Pick the last story mission you finished: one choice, saved when you press the button. Points of no return and what closes there follow from it.',
+      'Pick the last story mission you finished. Points of no return and what closes there follow from it.',
       body, next, label));
   }
 

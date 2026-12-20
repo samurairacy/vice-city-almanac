@@ -49,9 +49,9 @@ Check: smoke "order fixture" for the bare address and the fallback. Which order 
 Why: "31 notes" over a page that opens none is a promise broken, and a count of held notes says more than a veil may.
 Check: smoke "open counts".
 
-**L5. No page prints a long run of rows before a control that asks for more.** A list of entries stops at 60, a group of notes at about 6, a table of runs at 25.
-Why: one page once printed 482 note cards, 39 screens on a phone.
-Check: smoke "stuck paging" (known problems), "catch up folds" (Catch up) and "interface rules" (the Changes page). For the lists of a kind and the note groups of an entry page: no check yet.
+**L5. No page prints a long run of rows before a control that asks for more.** A list of entries stops at 60, an entry's notes at 20, the notes a source stands behind at 20 a group, a folded group of notes on a play page at about 6, a table of runs or of one run's changes at 25. A page may print a handful over its number in place of a control for them. What the reader asked for is in the address (C2).
+Why: one page once printed 482 note cards, 39 screens on a phone. While this rule's check read "no check yet" for the pages nobody opened, a source's page printed 643 note cards, 259 screens, and a run's page a table of 1,214 rows, 577 screens.
+Check: smoke "stuck paging" (known problems), "catch up folds" (Catch up), "interface rules" (the Changes page) and "long runs": every list of a kind in both views, every entry with more notes than its page holds, every source behind more than twenty notes and every run with more changes than its table holds is parsed, and the longest run under one parent is counted, leaving out what a closed fold holds; the control that asks for more is there when there is more, is not there when there is not, and shows more when its address is opened. Every other page: the review's loop counts the longest run of every shape on every address the route table can make (see "Loops before eyes"); a shape nobody named is how the two pages above were found.
 
 **L6. A list or checklist of more than 30 rows has a find box.**
 Why: finding one name in 135 rows by scrolling.
@@ -122,7 +122,7 @@ Check: smoke "interface rules" (a note page's heading is quiet).
 
 **P3. A page of four or more sections gives a way to jump to each.**
 Why: a section sat on screen 23 of 27.
-Check: entry pages: smoke "interface rules" (an "On this page" row with one button a section, and none on a shorter page). Other pages: by eye, in the walk.
+Check: entry pages: smoke "interface rules" (an "On this page" row with one button a section, and none on a shorter page). Closing (Before) pages: smoke `doFirstHere` (a row on every page of four or more sections, its buttons the printed sections in order, each named by its place). Other pages: by eye, in the walk.
 
 **P4. Sections come in the same order on every kind:** what to do, then background, then bugs and disputes.
 Why: a reader learns the page once.
@@ -144,6 +144,10 @@ Check: by eye, in the walk.
 **P9. A sentence that tells the reader to act is checked against the note it rests on.** A wording shared by every row of a kind is a claim about every row.
 Why: every closing row was worded "gone once you start" its mission, and seven of them were things found only inside that mission. Counts, order and layout were all right; the instruction could not be followed.
 Check: by eye, in the walk: on every page that tells the reader to do something, take five rows, open each row's note, and ask whether the sentence can be followed as worded. On the Before page, smoke `doFirstHere` checks each note card against its claim window (schema 11): "Do first" holds only steps before the mission, "How to play it" only tactics inside it, "Good to know" the rest; the build refuses an unmarked note at a closing mission (`chk_claim_window_unplaced`). The wording itself stays by eye.
+
+**P10. An element is named by its place, never by a key.** An id, an anchor, a scope or any other attribute that names a card, a group or a section is made from its place on the page (`before-dq-2`), from the story number, or from a token made for the visit. A key stands in a page only where the reader may open the thing it names: as that thing's address, built by `VCA.href`, or on the control that acts on it.
+Why: a key is public identity and can spell a name, and a card can be on the page while the name its key spells is still held. A dispute's card took its id from the dispute's key and printed a held name on a closing page at six early positions; the text of the page was clean.
+Check: smoke "pages" (the leak hunt reads every attribute and address, at every position). In review, a new id or data attribute says what it is made from.
 
 ### Caching and editions
 
@@ -220,7 +224,7 @@ A pass is the scripted half, then the eleven steps by eye, on one named commit, 
 
 **The scripted half.** A script in the page visits every address of a fixed list (every route, one entry of each main kind, every checklist, and every address a page tool can write: an order, a filter, a find, a view). It does so at seven combinations: nothing set at 320 px light; Chapter 3 at 320 light, 360 dark, 480 dark and 600 light; finished at 768 dark, 1024 dark and 1280 light. For each address it reports four things: sideways scroll (with the elements that stick out), an empty page, a page with no heading, and the length in screens. The console is read for errors afterwards. A new route or a new address a control can write is added to the list in the change that adds it.
 
-**Loops before eyes.** Before the pass by eye, each question the pass asks of one place is asked by a loop over every place, row or bookmark where a loop can answer it: where the search box ends on the first screen with every story mission as the bookmark; a control's labels at every reader's place; every row that instructs, printed beside the note it rests on; a find tried with the word a reader would type; where the first row starts on every list. One look at one place has missed each of these. The eye then reads what a loop cannot judge.
+**Loops before eyes.** Before the pass by eye, each question the pass asks of one place is asked by a loop over every place, row or bookmark where a loop can answer it: where the search box ends on the first screen with every story mission as the bookmark; a control's labels at every reader's place; every row that instructs, printed beside the note it rests on; a find tried with the word a reader would type; where the first row starts on every list; the longest run of one shape under one parent on every address the route table can make, at three positions, naming no shape in advance. One look at one place has missed each of these. The eye then reads what a loop cannot judge.
 
 **By eye.** At each step: load the address, note what the first screen holds, do the task, and note every stop: a scroll past three screens, a control that needed a second try, a label that had to be guessed, a page that did not say why it was empty.
 
