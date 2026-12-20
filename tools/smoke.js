@@ -969,6 +969,10 @@ function dataKindFixture() {
   // that is itself held gives no such span (round twenty-six).
   const nameIn = (t, w) => {
     t = String(t);
+    // The name as typed must be in the text for its word pattern below to
+    // match (the pattern is case-sensitive and the name is escaped), so a
+    // text without it is answered before the walk over every entity's name.
+    if (t.indexOf(w) < 0) return false;
     const lw = w.toLowerCase(), lt = t.toLowerCase(), spans = [];
     store.entities().forEach((x) => {
       const ln = name(x).toLowerCase();
