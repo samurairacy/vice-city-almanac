@@ -167,10 +167,12 @@
 
   // Finishing the story lifts the spoiler limit to everything (overseer
   // ruling, matching what onboarding promises). The snapshot taken before
-  // the move keeps the old limit, so undoAdvance() puts it back.
+  // the move keeps the old limit and notes that this move lifted it, so
+  // undoAdvance() can put it back.
   function liftForFinish() {
     state.ceiling = 3;
     state.horizon = 'all';
+    if (undo) undo.lifted = true;
   }
 
   function placeAfter(mission) {
@@ -198,7 +200,11 @@
   function undoAdvance() {
     if (!undo) return false;
     state.stage = undo.stage; state.chapter = undo.chapter; state.bookmark = undo.bookmark; state.set = undo.set;
-    if (undo.ceiling !== undefined) { state.ceiling = undo.ceiling; state.horizon = undo.horizon; }
+    // UX-096: the limit goes back only where the move itself lifted it
+    // (finishing) and it still stands where the move left it. A limit the
+    // reader set after the move is theirs: an undo of the move never
+    // changes it, so it can never show what they asked to have held.
+    if (undo.lifted && state.ceiling === 3 && state.horizon === 'all') { state.ceiling = undo.ceiling; state.horizon = undo.horizon; }
     undo = null;
     save();
     notify({ position: true });

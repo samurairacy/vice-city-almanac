@@ -2969,3 +2969,14 @@ The eleventh pass read every address clean for the third time and found all seve
 | What a row ahead of its closing offers | Only what can be true there: done, and its undo. "Missed" and "not sure" are offered once the thing has closed |
 | Who may edit the reader's-position script for this | The play pages, in the tick and progress functions only; nothing in the visibility rule |
 | What a pass must read from now on | Every press that writes is undone by a loop, and the stored profile and Today's counts are compared before and after. The address half of the control loop moves out of the browser, which twice could not finish it without a window on screen |
+
+## D-102 · 2026-12-21 · An undo takes back its own step and nothing the reader did after it
+
+A loop that undoes every press that writes, built after the eleventh pass, found two undos that reached past their own step. One was of the leak kind: undoing a move wrote back the spoiler limit from before the move, over a limit the reader had lowered since, and pages then showed what the reader had asked to have held.
+
+| Question | Ruling |
+| --- | --- |
+| The undo of a move and the spoiler limit | An undo of a move changes the limit and "how far ahead" only where the move itself changed them (finishing the story lifts both) and only while they still stand where the move left them. A limit the reader set after the move is theirs, in either direction |
+| Who made the change | The overseer, in the two functions of the reader's-position script that take and restore the snapshot, without waiting for a diff: it was live and it was two lines. The check for it follows from the review as a case |
+| The undo of a restore from backup | One step, like a move's: the reader's next write of any kind withdraws it. The line saying what was restored and what it replaced stays for the visit |
+| An undo pressed after it was withdrawn | Says it did nothing and why |
