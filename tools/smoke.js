@@ -5867,6 +5867,275 @@ caseOf(function chapterPeekRules() {
   notes.push('chapter peek: Chapter 5 from Chapter 1, ' + rows + ' rows peeked open and marked, hidden again and reset to the page from before');
 })();
 
+// UX-112: a double press. After "Mark done" the page is drawn again and the
+// next control stands under the pointer: the next mission's "Mark done", the
+// bell's "Done for now", or the toast's Undo. A second pointer press at the
+// same point within the time does nothing, whatever stands there: the place
+// moved by one, nothing more is written, the bell stays open, the undo is not
+// pressed. The same press 600 ms later, or 100 px away, or from the keyboard,
+// is taken. A press after an act or an in-app link is held; after a link
+// out of the site it is not.
+// The harness has no pointer: the click handler itself is pressed through its
+// seam (VCA._press.click, the event's point and the time passed in).
+caseOf(function doublePressRules() {
+  const A = VCA._acts, P = VCA._press;
+  if (!P || !P.click || !P.reset || !A.advance || !A['sheet-close'] || !A['toast-undo']) { fail('double press: the click handler\'s seam (VCA._press) or an act it presses is missing'); return; }
+  const K = 'vca-profile';
+  const keep = { sheet: VCA.sheet, toast: VCA.toast, rerender: VCA.rerender, go: VCA.go, undo: A['toast-undo'] };
+  let rec, open = false;
+  const stand = () => {
+    rec = { opened: 0, closed: 0, toasts: 0, undone: 0 }; open = false;
+    VCA.sheet = { open: () => { open = true; rec.opened++; }, close: () => { if (open) { open = false; rec.closed++; } }, isOpen: () => open, body: () => null };
+    VCA.toast = () => { rec.toasts++; };
+    VCA.rerender = () => {}; VCA.go = () => {};
+  };
+  // The toast's own undo needs the toast element; a stand-in counts presses.
+  A['toast-undo'] = () => { rec.undone++; };
+  const button = (act) => ({ tagName: 'BUTTON', disabled: false, dataset: {},
+    getAttribute: (a) => (a === 'data-act' ? act : null), hasAttribute: (a) => a === 'data-act',
+    closest: function (sel) { return sel === '[data-act]' ? this : null; } });
+  const link = (h) => ({ tagName: 'A', dataset: {}, getAttribute: (a) => (a === 'href' ? h : null), hasAttribute: () => false,
+    closest: function (sel) { return sel === 'a[href]' ? this : null; } });
+  const press = (el, t, x, y, keyboard) => {
+    // A keyboard click carries no press (detail 0); its point is left at the
+    // press point, so only that tells it apart.
+    const ev = { target: el, detail: keyboard ? 0 : 1, clientX: x, clientY: y, button: 0,
+      defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    P.click(ev, t);
+    return ev;
+  };
+  const order = (m) => store.storyOrder(m);
+  const story = store.missions().filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b));
+  const read = { places: 0, held: 0, bell: 0, next: 0, undo: 0, taken: 0 };
+  const place = (i) => { P.reset(); stand(); profile.reset(); profile.placeAt({ mission: story[i].key }); };
+  try {
+    for (let i = 0; i + 1 < story.length; i++) {
+      const where = ' (from ' + story[i].key + ')';
+      place(i);
+      const o0 = profile.bookmarkOrder();
+      press(button('advance'), 1000, 200, 300);
+      const at = profile.bookmarkOrder();
+      if (!(at > o0)) { fail('double press: the first "Mark done" did not move the place' + where); continue; }
+      read.places++;
+      const s1 = storage[K], o1 = open, t1 = rec.toasts, c1 = rec.closed;
+      const kind = open ? 'sheet-close' : (i % 2 ? 'toast-undo' : 'advance');
+      const ev = press(button(kind), 1150, 205, 296);
+      const what = ' (second press on ' + kind + ' 150 ms later, 6 px away)' + where;
+      if (profile.bookmarkOrder() !== at) fail('double press: the place moved on again' + what);
+      if (storage[K] !== s1) fail('double press: the second press wrote to the profile' + what);
+      if (open !== o1 || rec.closed !== c1) fail('double press: the second press closed the bell' + what);
+      if (rec.undone) fail('double press: the second press pressed the toast\'s undo' + what);
+      if (rec.toasts !== t1) fail('double press: the second press raised a toast' + what);
+      if (!ev.defaultPrevented) fail('double press: the held press was passed on to the browser' + what);
+      read.held++; read[kind === 'sheet-close' ? 'bell' : kind === 'advance' ? 'next' : 'undo']++;
+      if (i % 4 || !profile.nextCutoff || !story.some((m) => order(m) > at)) continue;
+      // Taken: later, elsewhere, from the keyboard.
+      [[600, 0, false, '600 ms later'], [100, 100, false, '100 px away, 100 ms later'], [100, 0, true, 'from the keyboard, 100 ms later']].forEach(([dt, dx, kb, how]) => {
+        place(i);
+        press(button('advance'), 1000, 200, 300);
+        const a1 = profile.bookmarkOrder();
+        press(button('advance'), 1000 + dt, 200 + dx, 300, kb);
+        if (!(profile.bookmarkOrder() > a1)) fail('double press: a second "Mark done" ' + how + ' was not taken' + where);
+        else read.taken++;
+      });
+    }
+    // A link after an act is held; a press after an in-app link is held; a
+    // press after a link out of the site is taken.
+    place(0);
+    press(button('advance'), 1000, 200, 300);
+    if (!press(link('#/browse'), 1100, 200, 300).defaultPrevented) fail('double press: a link pressed 100 ms after "Mark done", at the same point, was followed');
+    P.reset();
+    press(link('#/browse'), 2000, 200, 300);
+    const atLink = profile.bookmarkOrder();
+    press(button('advance'), 2100, 200, 300);
+    if (profile.bookmarkOrder() !== atLink) fail('double press: "Mark done" pressed 100 ms after an in-app link, at the same point, was taken');
+    P.reset();
+    press(link('https://example.org/'), 3000, 200, 300);
+    if (press(link('#/track'), 3100, 200, 300).defaultPrevented) fail('double press: a press 100 ms after a link out of the site was held');
+  } finally {
+    A['toast-undo'] = keep.undo;
+    VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go;
+    P.reset(); profile.reset();
+  }
+  if (read.places < 20 || !read.bell || !read.next || !read.undo) fail('double press: ground too small (' + JSON.stringify(read) + ')');
+  notes.push('double press: ' + read.held + ' places held the second press (' + read.next + ' on the next Mark done, ' + read.undo + ' on the undo, ' + read.bell + ' on the bell\'s Done for now); ' + read.taken + ' later, farther or keyboard presses taken');
+})();
+
+// UX-112, set-up: a new reader's double press. Each step is drawn at once
+// after a choice, with the next step's choices under the pointer ("I am
+// playing", then "Chapter 3"). For every choice of every step (its acts, its
+// in-app links, its form's submit button), a press, then a second press at
+// once at the same point on each thing the next drawn step offers: the second
+// is held, and the profile is what the one press gave, with no further page.
+// The pages are the real route's; the presses go through the click handler's
+// seam (VCA._press.click), with the elements built from the drawn markup.
+caseOf(function setupDoublePressRules() {
+  const A = VCA._acts, P = VCA._press, K = 'vca-profile';
+  const rStart = routes.find((r) => r.pattern === '/start');
+  if (!P || !P.click || !rStart || !A['setup-stage'] || !A['setup-chapter'] || !A['pick-mission']) { fail('set-up double press: the seam, the /start route or a set-up act is missing'); return; }
+  const keep = { sheet: VCA.sheet, toast: VCA.toast, rerender: VCA.rerender, go: VCA.go };
+  let gone = [];
+  VCA.sheet = { open: () => {}, close: () => {}, isOpen: () => false, body: () => null };
+  VCA.toast = () => {}; VCA.rerender = () => {}; VCA.go = (h) => { gone.push(h); };
+  const unesc = (v) => v.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const attrs = (src) => { const o = {}; src.replace(/([\w-]+)="([^"]*)"/g, (_, k, v) => { o[k] = unesc(v); return ''; }); return o; };
+  const camel = (k) => k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  // What a step offers to a press: acts, in-app links, a form's submit button.
+  const pressables = (html) => {
+    const out = [];
+    const forms = [...html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/g)].map((m) => ({ at: m.index, end: m.index + m[0].length, a: attrs(m[1]), inner: m[2] }));
+    for (const m of html.matchAll(/<(a|button|input)\b([^>]*)>/g)) {
+      const tag = m[1].toUpperCase(), a = attrs(m[2]);
+      const form = forms.find((f) => m.index > f.at && m.index < f.end && f.a['data-submit']);
+      const kind = a['data-act'] ? 'act' : tag === 'A' && a.href && a.href.charAt(0) === '#' ? 'link'
+        : form && tag !== 'A' && (a.type || 'submit') === 'submit' ? 'submit' : null;
+      if (!kind || 'disabled' in a) continue;
+      const ds = {}; Object.keys(a).filter((k) => k.indexOf('data-') === 0).forEach((k) => { ds[camel(k)] = a[k]; });
+      out.push({ tag, a, kind, ds, form, label: (a['data-act'] || a.href || 'submit') + (a['data-value'] !== undefined ? '=' + a['data-value'] : '') + (a['data-field'] ? ':' + a['data-field'] : '') });
+    }
+    return out;
+  };
+  const elementOf = (x) => {
+    const formEl = x.form ? { tagName: 'FORM', getAttribute: (k) => (k in x.form.a ? x.form.a[k] : null), dataset: {} } : null;
+    const el = { tagName: x.tag, type: x.a.type || (x.tag === 'BUTTON' ? 'submit' : ''), disabled: false, dataset: Object.assign({}, x.ds),
+      getAttribute: (k) => (k in x.a ? x.a[k] : null), hasAttribute: (k) => k in x.a };
+    el.closest = (sel) => {
+      if (sel === '[data-act]') return x.kind === 'act' ? el : null;
+      if (sel === 'a[href]') return x.tag === 'A' && x.a.href ? el : null;
+      if (sel === 'button, input') return x.tag !== 'A' ? el : null;
+      if (sel === 'form[data-submit]') return formEl;
+      return null;
+    };
+    if (formEl) formEl.querySelector = (sel) => {
+      if (sel !== 'select') return null;
+      const opt = (x.form.inner.match(/<option\b[^>]*value="([^"]+)"/) || [])[1];
+      return opt ? { value: unesc(opt) } : null;
+    };
+    return { el, formEl };
+  };
+  const press = (x, t, keyboard) => {
+    const { el, formEl } = elementOf(x);
+    const ev = { target: el, detail: keyboard ? 0 : 1, clientX: 160, clientY: 300, button: 0,
+      defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    P.click(ev, t);
+    // The browser sends the form when its submit button's click is not held.
+    if (x.kind === 'submit' && !ev.defaultPrevented) A[x.form.a['data-submit']](formEl, ev, {});
+    return ev;
+  };
+  const query = (h) => { const q = {}; const m = String(h).match(/^#?\/start(?:\?(.*))?$/); if (!m) return null; (m[1] || '').split('&').filter(Boolean).forEach((kv) => { const [k, v] = kv.split('='); q[decodeURIComponent(k)] = decodeURIComponent(v || ''); }); return q; };
+  const page = (q) => String(rStart.handler({}, q).html);
+  // Where each step starts, as a new reader comes to it.
+  const starts = [
+    { q: {}, set: () => {} },
+    { q: { step: '2' }, set: () => {} },
+    { q: { step: '3', ch: '1' }, set: () => profile.placeAt({ chapter: 1 }) },
+    { q: { step: '3', ch: '3' }, set: () => profile.placeAt({ chapter: 3 }) },
+    { q: { step: '4' }, set: () => profile.placeAt({ chapter: 1 }) },
+    { q: { step: '5' }, set: () => profile.placeAt({ chapter: 1 }) }
+  ];
+  const read = { firsts: 0, held: 0 };
+  let playing = null;
+  try {
+    starts.forEach((st) => {
+      const where = ' (step ' + (st.q.step || '1') + (st.q.ch ? ', Chapter ' + st.q.ch : '') + ')';
+      const firsts = pressables(page(st.q));
+      if (!firsts.length) fail('set-up double press: nothing to press' + where);
+      firsts.forEach((c, ci) => {
+        const begin = () => { P.reset(); gone = []; profile.reset(); st.set(); };
+        begin();
+        const s0 = storage[K];
+        press(c, 1000);
+        const s1 = storage[K], g1 = gone.slice();
+        const to = g1.length ? query(g1[g1.length - 1]) : c.kind === 'link' ? query(c.a.href) : st.q;
+        const nexts = to ? pressables(page(to)) : firsts;
+        read.firsts++;
+        if (st.q.step === undefined && c.ds.value === 'playing') playing = { s0, s1, to, n: nexts.length };
+        nexts.forEach((d, di) => {
+          begin();
+          press(c, 1000);
+          const s1b = storage[K], g = gone.length;
+          const ev = press(d, 1150);
+          const what = ' (' + c.label + ', then ' + d.label + ' 150 ms later at the same point)' + where;
+          if (!ev.defaultPrevented) fail('set-up double press: the second press was passed on' + what);
+          if (storage[K] !== s1b) fail('set-up double press: the second press changed the profile' + what);
+          if (gone.length !== g) fail('set-up double press: the second press went to ' + gone[gone.length - 1] + what);
+          read.held++;
+        });
+      });
+    });
+    // "I am playing": step 2, nothing set.
+    if (!playing) fail('set-up double press: no "I am playing" on step 1');
+    else {
+      const blank = playing.s0;
+      if (!playing.to || playing.to.step !== '2') fail('set-up double press: "I am playing" did not go to step 2');
+      if (playing.s1 !== blank) { const x = JSON.parse(blank), y = JSON.parse(playing.s1); fail('set-up double press: "I am playing" alone set ' + Object.keys(y).filter((k) => JSON.stringify(x[k]) !== JSON.stringify(y[k])).map((k) => k + '=' + JSON.stringify(y[k]) + ' (was ' + JSON.stringify(x[k]) + ')').join(', ')); }
+      if (playing.n < 6) fail('set-up double press: step 2 offers ' + playing.n + ' things to press, so the case cannot bite');
+    }
+    // Taken: the same second press from the keyboard, or 600 ms later.
+    const p1 = pressables(page({})).find((c) => c.ds.value === 'playing');
+    const ch3 = pressables(page({ step: '2' })).find((c) => c.a['data-act'] === 'setup-chapter' && c.ds.value === '3' && !c.ds.unsure);
+    [[600, false, '600 ms later'], [150, true, 'from the keyboard']].forEach(([dt, kb, how]) => {
+      P.reset(); gone = []; profile.reset();
+      press(p1, 1000); press(ch3, 1000 + dt, kb);
+      if (profile.get().chapter !== 3) fail('set-up double press: "Chapter 3" ' + how + ' after "I am playing" was not taken');
+    });
+  } finally {
+    VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go;
+    P.reset(); profile.reset();
+  }
+  if (read.held < 50) fail('set-up double press: ground too small (' + JSON.stringify(read) + ')');
+  notes.push('set-up double press: ' + read.firsts + ' first presses over steps 1 to 5, ' + read.held + ' second presses on what the next step draws, all held; Chapter 3 after I am playing taken 600 ms later and from the keyboard');
+})();
+
+// UX-113: storage refused. The first refused write in a visit raises the
+// notice, once, and it stands; with storage working, no notice. Setup's last
+// step, a tick and Mark done are each pressed from a fresh visit, then all
+// three in one visit.
+caseOf(function unsavedRules() {
+  const A = VCA._acts, U = VCA.unsaved;
+  if (!U || !U.reset || !A.advance || !A['pick-mission'] || !VCA.track || !VCA.track.set || !VCA.views.trackedItems) { fail('unsaved: VCA.unsaved, an act or the tracker is missing'); return; }
+  const keep = { sheet: VCA.sheet, toast: VCA.toast, rerender: VCA.rerender, go: VCA.go, setItem: win.localStorage.setItem };
+  VCA.sheet = { open: () => {}, close: () => {}, isOpen: () => false, body: () => null };
+  VCA.toast = () => {}; VCA.rerender = () => {}; VCA.go = () => {};
+  const refuse = (on) => { win.localStorage.setItem = on ? () => { throw new Error('QuotaExceededError'); } : keep.setItem; };
+  const order = (m) => store.storyOrder(m);
+  const m1 = store.missions(1).filter((m) => order(m) !== null).sort((a, b) => order(a) - order(b))[1];
+  const item = VCA.views.trackedItems().find((it) => !it.cutoff) || VCA.views.trackedItems()[0];
+  const presses = {
+    'setup\'s last step': () => A['pick-mission']({ querySelector: () => ({ value: String(order(m1)) }), getAttribute: (a) => (a === 'data-chapter' ? '1' : a === 'data-done' ? '#/' : null) }, {}, {}),
+    'a tick': () => VCA.track.set(item.key, VCA.track.state(item.key) === 'done' ? 'open' : 'done'),
+    'Mark done': () => A.advance(null, {}, {})
+  };
+  let read = 0;
+  try {
+    if (!m1 || !item) { fail('unsaved: no Chapter 1 mission or tracked item to press'); return; }
+    [true, false].forEach((refused) => {
+      Object.keys(presses).forEach((name) => {
+        refuse(false); profile.reset(); profile.placeAt({ chapter: 1 }); U.reset();
+        refuse(refused);
+        presses[name]();
+        const n = U.raised(), st = U.standing();
+        if (refused && (n !== 1 || !st)) fail('unsaved: with storage refused, ' + name + ' raised the notice ' + n + ' time(s)' + (st ? '' : ', and it is not standing'));
+        if (!refused && (n || st)) fail('unsaved: with storage working, ' + name + ' raised the notice');
+        read++;
+      });
+    });
+    refuse(false); profile.reset(); profile.placeAt({ chapter: 1 }); U.reset();
+    refuse(true);
+    Object.keys(presses).forEach((name) => presses[name]());
+    presses['a tick']();
+    if (U.raised() !== 1) fail('unsaved: four refused writes in one visit raised the notice ' + U.raised() + ' times');
+    A['unsaved-dismiss'](null, {}, {});
+    presses['a tick']();
+    if (U.standing() || U.raised() !== 1) fail('unsaved: a refused write after "Dismiss" raised the notice again');
+  } finally {
+    refuse(false);
+    VCA.sheet = keep.sheet; VCA.toast = keep.toast; VCA.rerender = keep.rerender; VCA.go = keep.go;
+    profile.reset(); U.reset();
+  }
+  notes.push('unsaved: ' + read + ' presses from a fresh visit (setup\'s last step, a tick, Mark done; refused and working); one visit of four refused writes says it once');
+})();
+
 // UX-102: another tab's reset or restore replaces the profile this tab shows:
 // this tab's peeks, its move's snapshot and its lines about the last move and
 // the last restore go with the profile they were made under. A tick, a star,

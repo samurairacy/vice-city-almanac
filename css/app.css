@@ -489,7 +489,7 @@ code { background: var(--surface-2); padding: .05em .35em; border-radius: var(--
 .toast-region {
   position: fixed; z-index: 70; left: 0; right: 0;
   bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + var(--s-3));
-  display: flex; justify-content: center; padding-inline: var(--s-3);
+  display: flex; flex-direction: column; align-items: center; gap: var(--s-2); padding-inline: var(--s-3);
   pointer-events: none;
 }
 .toast {
@@ -510,6 +510,11 @@ code { background: var(--surface-2); padding: .05em .35em; border-radius: var(--
   font-weight: 700;
 }
 .toast__msg:only-child { padding-right: var(--s-2); }
+/* UX-113: the notice that storage is refused stays; over a sheet it waits,
+   and the sheet's foot says it instead. */
+.toast--stay { font-weight: 500; font-size: var(--t-sm); }
+.toast--stay a { color: inherit; }
+[data-sheet-open] .toast--stay { display: none; }
 @media (min-width: 60em) {
   .toast-region { bottom: var(--s-5); padding-left: calc(var(--rail-w) + var(--s-3)); }
 }

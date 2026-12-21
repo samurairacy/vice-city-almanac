@@ -394,6 +394,7 @@
       sheetOnClose = opts.onClose || null;
       sheetRedraw = opts.redraw || null;
       clearToast();
+      unsavedDraw();
       sheetEl.hidden = false;
       // The Back button closes the sheet instead of leaving the page.
       try { window.history.pushState({ vcaSheet: true }, ''); sheetPushed = true; } catch (err) { sheetPushed = false; }
@@ -438,6 +439,70 @@
 
   var toastEl = null, toastTimer = null, toastUndo = null, saidTimer = null;
 
+  // A toast goes; the notice that storage is refused (below) stays.
+  function dropToast() {
+    Array.prototype.slice.call(toastEl.childNodes || []).forEach(function (n) { if (n !== stayEl) toastEl.removeChild(n); });
+  }
+
+  // UX-113: the browser refuses to store the profile (private browsing, a
+  // full quota, storage blocked). The profile goes on in memory, and every
+  // press reads as saved, so the first refusal in a visit is said where the
+  // reader is: a notice in the toast region that does not time out, kept
+  // when a toast comes and goes, until the reader dismisses it. While a
+  // sheet is open the same words stand at the sheet's foot (no toast stands
+  // over a sheet, UX-076). Said once a visit, never at each press; You
+  // keeps its own line. It reads the profile's isPersisted() after each
+  // change (every write that notifies), and once at boot (the visit's own
+  // write at load notifies no one).
+  var stayEl = null, unsaved = { raised: 0, standing: false };
+  var UNSAVED = 'Not saved: this browser is refusing to store your progress. It will last until you close this page.';
+  function unsavedNode(tag, cls) {
+    var box = doc.createElement(tag);
+    box.className = cls;
+    var msg = doc.createElement('span');
+    msg.className = 'toast__msg';
+    msg.textContent = UNSAVED + ' ';
+    var a = doc.createElement('a');
+    a.href = VCA.href('page', 'me');
+    a.textContent = 'Why, and how to keep a copy';
+    msg.appendChild(a);
+    box.appendChild(msg);
+    var b = doc.createElement('button');
+    b.type = 'button';
+    b.className = 'toast__undo';
+    b.setAttribute('data-act', 'unsaved-dismiss');
+    b.textContent = 'Dismiss';
+    box.appendChild(b);
+    return box;
+  }
+  function unsavedDraw() {
+    if (!toastEl) toastEl = doc.getElementById('toast');
+    if (stayEl && !unsaved.standing) { if (stayEl.parentNode) stayEl.parentNode.removeChild(stayEl); stayEl = null; }
+    if (toastEl && !stayEl && unsaved.standing) {
+      stayEl = unsavedNode('div', 'toast toast--stay');
+      toastEl.insertBefore(stayEl, toastEl.firstChild || null);
+    }
+    var panel = sheetEl ? sheetEl.querySelector('.sheet-panel') : null;
+    var line = panel ? panel.querySelector('.sheet-stay') : null;
+    if (line && !unsaved.standing) line.parentNode.removeChild(line);
+    if (panel && !line && unsaved.standing) panel.appendChild(unsavedNode('p', 'sheet-said sheet-stay'));
+  }
+  function unsavedCheck() {
+    if (unsaved.raised || !VCA.profile.isPersisted || VCA.profile.isPersisted()) return false;
+    unsaved.raised++;
+    unsaved.standing = true;
+    unsavedDraw();
+    return true;
+  }
+  VCA.profile.onChange(function () { unsavedCheck(); });
+  VCA.unsaved = {
+    check: unsavedCheck,
+    raised: function () { return unsaved.raised; },
+    standing: function () { return unsaved.standing; },
+    // The smoke harness: a fresh visit.
+    reset: function () { unsaved.raised = 0; unsaved.standing = false; unsavedDraw(); }
+  };
+
   // No toast stands over an open sheet (UX-076): its words go to a line at
   // the sheet's foot, in the flow and over nothing, with no undo there. An
   // answer in a sheet shows its state in place and can be changed in place;
@@ -445,7 +510,7 @@
   function clearToast() {
     if (!toastEl) return;
     window.clearTimeout(toastTimer);
-    toastEl.innerHTML = '';
+    dropToast();
     toastUndo = null;
   }
   function sheetSaid(text) {
@@ -470,7 +535,7 @@
     opts = opts || {};
     window.clearTimeout(toastTimer);
     toastUndo = opts.undo || null;
-    toastEl.innerHTML = '';
+    dropToast();
     var box = doc.createElement('div');
     box.className = 'toast';
     var msg = doc.createElement('span');
@@ -497,7 +562,7 @@
       box.appendChild(g);
     }
     toastEl.appendChild(box);
-    toastTimer = window.setTimeout(function () { toastEl.innerHTML = ''; toastUndo = null; }, opts.ms || (toastUndo ? 6000 : 3500));
+    toastTimer = window.setTimeout(function () { dropToast(); toastUndo = null; }, opts.ms || (toastUndo ? 6000 : 3500));
   };
   VCA.toast.clear = clearToast;
 
@@ -603,11 +668,16 @@
     if (d.href) VCA.go(d.href);
   });
 
+  VCA.act('unsaved-dismiss', function () {
+    unsaved.standing = false;
+    unsavedDraw();
+  });
+
   VCA.act('toast-undo', function () {
     var fn = toastUndo;
     toastUndo = null;
     window.clearTimeout(toastTimer);
-    toastEl.innerHTML = '';
+    dropToast();
     if (fn) fn();
   });
 
@@ -722,19 +792,54 @@
     return true;
   }
 
-  function onClick(ev) {
+  // UX-112: a double press. A press draws the page again, and what stands
+  // under the pointer then is often the next control of its kind (the next
+  // mission's "Mark done", the bell's "Done for now", the toast's Undo,
+  // set-up's next step). So after a press that changed what is drawn (an
+  // act, an in-app link the router takes, a form's submit button), a
+  // pointer press within PRESS_MS and PRESS_PX of that press's point does
+  // nothing, whatever stands there now: no act, no link followed, no form
+  // sent, no box ticked (its default is prevented), and nothing shown. A
+  // press elsewhere in that time is taken at once, and holds the next one in
+  // its turn. A tap is the same rule on the click it produces. A keyboard
+  // press (a click with no pointer: detail 0) is never held and holds
+  // nothing. A press that changed nothing (a link out of the site, plain
+  // text, the bare page) holds nothing, and a hold already standing stays.
+  // `at` is the smoke harness's clock; the browser passes only the event.
+  var PRESS_MS = 500, PRESS_PX = 24, lastPress = null;
+  function pressPoint(ev) {
+    return ev && ev.detail > 0 && typeof ev.clientX === 'number' ? { x: ev.clientX, y: ev.clientY } : null;
+  }
+  function pressHeld(t, p) {
+    if (!p || !lastPress) return false;
+    var dt = t - lastPress.t, dx = p.x - lastPress.x, dy = p.y - lastPress.y;
+    return dt >= 0 && dt < PRESS_MS && dx * dx + dy * dy <= PRESS_PX * PRESS_PX;
+  }
+
+  function onClick(ev, at) {
+    var t = typeof at === 'number' ? at : (window.performance && window.performance.now ? window.performance.now() : Date.now());
+    var p = pressPoint(ev);
+    if (pressHeld(t, p)) { ev.preventDefault(); return; }
+    var hold = function () { lastPress = p ? { t: t, x: p.x, y: p.y } : null; };
     var link = ev.target.closest ? ev.target.closest('a[href]') : null;
     if (link && link.getAttribute('href').charAt(0) === '#' && !link.hasAttribute('data-act')) {
       navByLink = true;
       if (VCA.sheet.isOpen()) { sheetPushed = false; VCA.sheet.close(true); }
       // Read only on a plain press: a link opened in another tab changes nothing here.
       var plain = !ev.defaultPrevented && !ev.button && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.altKey;
+      if (plain) hold();
       landNext = plain && link.hasAttribute('data-land') ? { hash: link.getAttribute('href'), land: link.getAttribute('data-land') } : null;
       if (link.getAttribute('href') === window.location.hash) { ev.preventDefault(); render({}); }
       return;
     }
     var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
-    if (!el || el.disabled) return;
+    if (!el) {
+      // A form's submit button: the submit listener below runs its act.
+      var sub = ev.target.closest ? ev.target.closest('button, input') : null;
+      if (sub && sub.type === 'submit' && !sub.disabled && sub.closest('form[data-submit]')) hold();
+      return;
+    }
+    if (el.disabled) return;
     var tag = el.tagName;
     // Selects, text inputs and forms act on change / input / submit instead.
     if (tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'FORM') return;
@@ -742,8 +847,10 @@
     var fn = acts[el.getAttribute('data-act')];
     if (!fn) return;
     if (tag === 'A' || tag === 'BUTTON') ev.preventDefault();
+    hold();
     fn(el, ev, el.dataset);
   }
+  VCA._press = { click: onClick, ms: PRESS_MS, px: PRESS_PX, reset: function () { lastPress = null; } };
 
   function onKeydown(ev) {
     if (ev.key === 'Escape' && VCA.sheet.isOpen()) { ev.preventDefault(); VCA.sheet.close(); return; }
@@ -764,6 +871,7 @@
     sheetEl = doc.getElementById('sheet');
     toastEl = doc.getElementById('toast');
     if (sheetEl) sheetEl.hidden = true;
+    if (!unsavedCheck()) unsavedDraw();
 
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
 

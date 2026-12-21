@@ -3053,3 +3053,15 @@ An open name that contains a held one (a region whose name holds a held shop's o
 | The leak hunt | Reads the page a second time with protected names left in, for the held names whose spelling contains one, and counts a hit that wraps a protected span and is longer. Its first reading is unchanged, so nothing it found before can change |
 | Open names that hold a held one | Lose nothing: the protected list is the same size at every position and each still prints whole |
 | How it was found | By the review's reading of everything in a page against the rule's own tests: 395 of 397 held names changed inside a sentence, and the two that did not were followed up. A fault in the rule and in its own net, found before any text showed it |
+
+## D-109 · 2026-12-21 · A second press where one was meant does nothing, and a refused save is said where the reader is
+
+The fourteenth pass was clean. The fifteenth read the same pages by questions no pass had asked, and the first to find anything was "two presses where one was meant". A double click or double tap on "Mark done" marked two missions done, because the page drawn after the first press put the next "Mark done" under the pointer; in set-up, a double press on "I am playing" took "Chapter 3", drawn under it, and placed a new reader there. The page then opened a mission, or a chapter, the reader had not chosen. The rule was not at fault: the profile said what the page showed.
+
+| Question | Ruling |
+| --- | --- |
+| A second press at the same place | After a press that changed what is drawn (an act, a form sent, a link the page handles itself), a second pointer press within half a second and about 24 px of the first does nothing, whatever stands there now: the next button, a sheet's button, a toast's undo. One guard where every press is heard, not a rule for each control |
+| A press elsewhere in that time | Taken as before, so a reader ticking down a list quickly loses nothing |
+| The keyboard | Not guarded: it has no place for a second control to be drawn under |
+| When the browser refuses to store | The first refused write of a visit puts a notice where the reader is, once, and it stays until dismissed: the progress is not saved and will last until the page is closed, with a link to the page that explains it. Over an open sheet the same words stand at the sheet's foot. Before this only that one page said so, and set-up, a tick and "Mark done" all read as saved |
+| What a clean pass is | The fixed list, and new questions, listed, that came back empty. A second reading of unchanged pages by the same list would be a replay |
