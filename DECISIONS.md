@@ -3077,3 +3077,15 @@ The fifteenth pass treated the address and the find box as inputs. Every find bo
 | What a list's find matches | The text after the rule, not the raw data: a held name inside an open card's summary or alias matches nothing, an open name, an open alias and any ordinary word match as before. Built on top of this change, with honest finds in its case |
 | A search for a held name | The existing rule (a note whose only match is a held name is not listed) is extended to held mission titles of several words and to held trophies, with the question bank before its push. One-word titles are ordinary words and stay out; makes of vehicle and weapon stay out |
 | An address naming a property every object has | Gets the page an unknown name gets, not an error |
+
+## D-111 · 2026-12-21 · A stored place is one the page could have written, and stored progress follows a renamed key
+
+The fifteenth pass put a stored profile and a backup to the page as inputs: an old one, a broken one, one made by hand.
+
+| Question | Ruling |
+| --- | --- |
+| A place whose chapter and last mission disagree | Cannot be made by any control; a backup edited by hand could say Chapter 1 with a last mission late in the story, and the page then said Chapter 1 while the rule opened what that mission opens. On load and on restore the place is settled to a pair the page could have written, and where the two disagree the earlier place wins: when unsure, hold more. A last mission that is not a story mission is dropped. A finish that settles to a place in the story does not keep the limits a finish lifts |
+| Progress stored under a key that was renamed | Addresses and the last mission already followed the redirect table; ticks, saved notes and notes kept off Today did not, so an answer given before a rename read as unanswered. On load and on restore each is carried to the key it resolves to. Where both keys hold an answer the current key's stays. A key that resolves to nothing is kept as stored, since it is the reader's, and is not counted or listed as a note. The carry is held in memory and written at the reader's next write, never as a write on load |
+| A backup wrapped by a mail program | White space inside a backup's text is removed before it is read |
+| Text that is not a backup | An object with none of the profile's fields is refused, saying it is not an Almanac backup and that nothing was changed. Before, any object was taken as a profile and the reader's progress replaced |
+| The rule in a sentence | The gate now writes every held name and alias into a sentence at each of its twelve positions and fails if one prints whole, and every protected name must print unchanged. Before, the gate read three positions and the review's own loop read the rest |

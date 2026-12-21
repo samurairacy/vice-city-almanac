@@ -140,7 +140,11 @@
   // Everything a reader might type to find an open entry: its name, other
   // names, summary, the kind its card prints ("Point of interest": the
   // field holds a code, "poi", and a reader types the word they see), and
-  // the text of its type-specific fields.
+  // the text of its type-specific fields. UX-115: each piece as the rule
+  // gives it (VCA.vis.redact), so a held name inside an open entry's text
+  // is its stand-in here too: typing it finds nothing the reader cannot
+  // see, and the stand-in's own words find the cards that print them. An
+  // open alias or field the entry page shows still matches.
   function haystack(e) {
     var bits = [e.name, e.summary].concat(e.aliases || []);
     var s = e.sub || {};
@@ -158,14 +162,15 @@
       }
     });
     if (s.context) bits.push(label('control_context', s.context));
-    return norm(bits.join(' '));
+    var redact = vis().redact;
+    return norm(bits.map(function (b) { return b === null || b === undefined ? '' : redact ? redact(String(b)) : String(b); }).join(' '));
   }
 
   function matcher(find) {
-    var words = norm(find).split(' ').filter(Boolean);
+    var words = norm(find).split(' ').filter(Boolean), memo = {};
     return function (e) {
       if (!words.length) return true;
-      var h = haystack(e);
+      var h = memo[e.key] === undefined ? (memo[e.key] = haystack(e)) : memo[e.key];
       return words.every(function (w) { return h.indexOf(w) >= 0; });
     };
   }

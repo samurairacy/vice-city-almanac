@@ -86,12 +86,101 @@
     }
     if (Array.isArray(raw.stars)) p.stars = raw.stars.filter(function (s) { return typeof s === 'string'; });
     if (Array.isArray(raw.dismissed)) p.dismissed = raw.dismissed.filter(function (s) { return typeof s === 'string'; });
+    carryKeys(p);
+    settlePlace(p);
     if (typeof raw.lastExport === 'string') p.lastExport = raw.lastExport;
     if (typeof raw.seenRun === 'string') p.seenRun = raw.seenRun;
     if (typeof raw.lastVisit === 'string') p.lastVisit = raw.lastVisit;
     if (typeof raw.thisVisit === 'string') p.thisVisit = raw.thisVisit;
     if (typeof raw.replaced === 'string' && raw.replaced.length <= 40) p.replaced = raw.replaced;
     return p;
+  }
+
+  var hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+
+  // UX-109: progress kept under a key that has since been renamed is carried
+  // to the key the store resolves it to (data/redirects.json): a tick to the
+  // entry's key (or a list row's tick key), a saved or dismissed note to the
+  // note's key. Where the old and the new key both hold an answer, the one
+  // under the current key stays (the stored shape carries no time); nothing
+  // is listed twice. A key that resolves to nothing is kept as stored: it is
+  // the reader's, and the entry may come back. This is a step of the
+  // cleaning, held in memory: the stored text changes at the reader's next
+  // write, never on load.
+  function tickHome(k) {
+    var item = store.checklistItem(k);
+    if (item) return item.tickKey;
+    var e = store.entity(k);
+    return e ? e.key : k;
+  }
+  function claimHome(k) {
+    var c = store.claim(k);
+    return c ? c.key : k;
+  }
+  function carryList(list) {
+    var own = Object.create(null), out = [], seen = Object.create(null);
+    list.forEach(function (k) { if (claimHome(k) === k) own[k] = true; });
+    list.forEach(function (k) {
+      var to = claimHome(k);
+      if (to !== k && own[to]) return; // the current key holds it, in its own place
+      if (seen[to]) return;
+      seen[to] = true;
+      out.push(to);
+    });
+    return out;
+  }
+  function carryKeys(p) {
+    var ticks = {}, moved = [];
+    Object.keys(p.ticks).forEach(function (k) {
+      var to = tickHome(k);
+      if (to === k) ticks[k] = p.ticks[k];
+      else moved.push([to, p.ticks[k]]);
+    });
+    if (moved.length) {
+      moved.forEach(function (x) { if (!hasOwn(ticks, x[0])) ticks[x[0]] = x[1]; });
+      p.ticks = ticks;
+    }
+    p.stars = carryList(p.stars);
+    p.dismissed = carryList(p.dismissed);
+  }
+
+  // UX-111: a stored or restored place is always a pair that placeAt could
+  // have written. A bookmark that is not a story mission (after redirects)
+  // is dropped. Where the stored chapter and stage disagree with the place
+  // placeAt({ mission }) gives for the bookmark, the earlier of the two
+  // wins (when unsure, hold more): an earlier chapter keeps the chapter and
+  // drops the bookmark, as placeAt({ chapter }) does; a later one takes the
+  // bookmark's place. "Not started" is the earliest place: it keeps no
+  // bookmark and stands in Chapter 1. "Finished" is the latest: with a
+  // bookmark that is not the last story mission it takes the bookmark's
+  // place; with no bookmark it is the finish placeAt writes only in Chapter
+  // 5, so a finish stored in another chapter is that chapter's start. When a
+  // stored finish comes out as a place in the story, the limits the finish
+  // lifted are not kept: a limit of 3 becomes the default 1, "everything
+  // ahead" becomes the default "the next chapter"; a lower limit or a
+  // nearer horizon stands.
+  function settlePlace(p) {
+    var wasFinished = p.stage === 'finished';
+    var m = p.bookmark !== null ? store.entity(p.bookmark) : null;
+    if (m && store.storyOrder(m) === null) m = null;
+    p.bookmark = m ? m.key : null;
+    if (p.stage === 'before') {
+      p.chapter = 1; p.bookmark = null;
+    } else if (m) {
+      var o = store.storyOrder(m), list = store.missions(), next = null;
+      for (var i = 0; i < list.length; i++) if (list[i].sub.storyOrder > o) { next = list[i]; break; }
+      var stage = next ? 'playing' : 'finished', chapter = next ? (next.chapter || p.chapter) : p.chapter;
+      var rank = function (st, ch) { return st === 'finished' ? 6 : ch; };
+      if (p.stage === stage && p.chapter === chapter) { /* a pair placeAt writes */ }
+      else if (rank(p.stage, p.chapter) < rank(stage, chapter)) { p.stage = 'playing'; p.bookmark = null; }
+      else { p.stage = stage; p.chapter = chapter; }
+    } else if (p.stage === 'finished' && p.chapter !== 5) {
+      p.stage = 'playing';
+    }
+    if (wasFinished && p.stage !== 'finished') {
+      if (p.ceiling === 3) p.ceiling = defaults().ceiling;
+      if (p.horizon === 'all') p.horizon = defaults().horizon;
+    }
   }
 
   var persisted = true;
@@ -2339,13 +2428,30 @@
     return 'vca' + VERSION + '.' + window.btoa(unescape(encodeURIComponent(json)));
   }
 
+  // Some field of a profile holds a value the profile takes as it is.
+  function isBackup(raw) {
+    if (Array.isArray(raw)) return false;
+    return Object.keys(defaults()).some(function (k) {
+      if (!hasOwn(raw, k)) return false;
+      var one = {}; one[k] = raw[k];
+      return JSON.stringify(clean(one)[k]) === JSON.stringify(raw[k]);
+    });
+  }
+
   function importText(text) {
     try {
       var s = String(text || '').trim();
+      // UX-110: a backup that a mail program wrapped, or that picked up
+      // spaces, is read as one line.
+      if (/^vca/.test(s)) s = s.replace(/\s+/g, '');
       var m = /^vca(\d+)\.([A-Za-z0-9+/=]+)$/.exec(s);
       var json = m ? decodeURIComponent(escape(window.atob(m[2]))) : s;
       var raw = JSON.parse(json);
       if (!raw || typeof raw !== 'object') return { ok: false, error: 'That does not look like an Almanac profile.' };
+      // An object with none of a profile's fields, or none holding a value a
+      // profile could ({}, another program's settings), is not taken as an
+      // empty profile.
+      if (!isBackup(raw)) return { ok: false, error: 'That is not an Almanac backup. Nothing was changed.' };
       state = clean(raw);
       state.set = true;
       state.replaced = newMark();
@@ -2501,8 +2607,10 @@
     star: star,
     dismiss: dismiss,
     isDismissed: function (claimKey) { return state.dismissed.indexOf(claimKey) >= 0; },
-    dismissed: function () { return state.dismissed.slice(); },
+    // A key kept as stored that resolves to no note (UX-109) is neither
+    // counted nor listed.
+    dismissed: function () { return state.dismissed.filter(function (k) { return !!store.claim(k); }); },
     isStarred: function (claimKey) { return state.stars.indexOf(claimKey) >= 0; },
-    starred: function () { return state.stars.slice(); }
+    starred: function () { return state.stars.filter(function (k) { return !!store.claim(k); }); }
   };
 })();

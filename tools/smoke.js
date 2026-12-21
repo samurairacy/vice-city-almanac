@@ -3842,7 +3842,40 @@ function typedEcho() {
   const render = (p, params, q) => { const o = R(p).handler(params || {}, q || {}) || {}; return { html: String(o.html || ''), title: String(o.title || '') }; };
   const escH = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const forms = (v) => [v, escH(v), encodeURIComponent(v), encodeURIComponent(v).replace(/%20/g, '+'), v.toLowerCase(), escH(v.toLowerCase())].sort((x, y) => y.length - x.length);
-  const aside = (o, v) => { let t = o.html + '\n' + o.title; forms(v).forEach((x) => { t = t.split(x).join('~'); }); return t; };
+  // The words set aside where a page prints them: in the text between tags
+  // and in attribute values, never inside a tag or an attribute's name
+  // ("abe" is in aria-label).
+  const asideIn = (t, v) => { forms(v).forEach((x) => { t = t.split(x).join('~'); }); return t; };
+  const aside = (o, v) => o.html.replace(/<[^>]*>|[^<]+/g, (m) => m.charAt(0) !== '<' ? asideIn(m, v) : m.replace(/="([^"]*)"/g, (q, val) => '="' + asideIn(val, v) + '"')) + '\n' + asideIn(o.title, v);
+  // UX-115: an entry's find text after the rule, read here from the data and
+  // the rule alone: every string it holds, each through VCA.vis.redact.
+  const fold = (x) => String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9$%+]+/g, ' ').trim();
+  const strings = (v, out) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach((x) => strings(x, out)); else if (v && typeof v === 'object') Object.keys(v).forEach((k) => strings(v[k], out)); return out; };
+  const afterRule = (e) => ' ' + fold(strings([e.name, e.summary, e.aliases || [], e.sub || {}, VCA.ui.kindLabel ? VCA.ui.kindLabel(e) : ''], []).map((x) => vis.redact(x)).join(' ')) + ' ';
+  const listedKeys = (x) => new Set([...x.matchAll(/href="#\/e\/([^"?/]+)\/([^"?/]+)"/g)].map((m) => decodeURIComponent(m[1]) + ':' + decodeURIComponent(m[2])));
+  let byList = 0, listChecked = 0, honest = 0, honestKinds = { name: 0, summary: 0, alias: 0, field: 0 }, candidatesAsked = 0, namedField = 0;
+  // The held names the oracle by the list could answer (UX-115): on each
+  // list, every held name whose words all stand in an open entry's raw text
+  // and not in its text after the rule. Read from the data, no render.
+  const candidates = (boxes, held) => {
+    const out = [];
+    boxes.filter((pg) => pg.p === '/browse/:type' || pg.p === '/glossary').forEach((pg) => {
+      const list = vis.split(pg.p === '/glossary' ? store.entities('term') : store.entities(pg.params.type), { scope: 'cand' }).shown;
+      const rows = list.map((e) => ({ raw: ' ' + fold(strings([e.name, e.summary, e.aliases || [], e.sub || {}], []).join(' ')) + ' ', e }));
+      held.forEach((h) => {
+        const ws = fold(h.name).split(' ').filter(Boolean);
+        if (!ws.length) return;
+        if (rows.some((r) => ws.every((w) => r.raw.indexOf(w) >= 0) && !ws.every((w) => afterRule(r.e).indexOf(w) >= 0))) out.push([pg, h]);
+      });
+    });
+    // The one the oracle was found on first (a held mission named in an open
+    // mission's summary), then one a list, to 12. A held name whose words
+    // stand in an open alias is no candidate: the alias is open text.
+    const FOUND = ['mission:heavy-lifting'], seen = {};
+    const pick = out.filter((x) => FOUND.indexOf(x[1].key) >= 0).concat(out.filter((x) => { const k = x[0].p + (x[0].params.type || ''); if (seen[k] || FOUND.indexOf(x[1].key) >= 0) return false; seen[k] = 1; return true; })).slice(0, 12);
+    candidatesAsked += pick.length;
+    return pick;
+  };
   const count = (hay, needle) => needle ? hay.split(needle).length - 1 : 0;
   const pages = [];
   store.types().forEach((t) => pages.push({ p: '/browse/:type', params: { type: t.code }, nm: 'find', kind: 'list' }));
@@ -3886,6 +3919,20 @@ function typedEcho() {
       if (count(sa0.toLowerCase(), st) > count(sb0.toLowerCase(), st)) { listed++; listedBy[pg.kind] = (listedBy[pg.kind] || 0) + 1; }
     }
     if (sa0 !== sb0) { differ++; differBy[pg.kind] = (differBy[pg.kind] || 0) + 1; }
+    // UX-115, the oracle by the list: a card the held name lists and the
+    // nonsense word does not must hold the typed words in its text after
+    // the rule; one that holds them only in text the reader cannot see
+    // answers the guess.
+    if (pg.kind === 'list' || pg.kind === 'glossary') {
+      const la = listedKeys(a.html), lb = listedKeys(b.html), ws = fold(h.name).split(' ').filter(Boolean);
+      la.forEach((k) => {
+        if (lb.has(k)) return;
+        const e = store.entity(k); if (!e) return;
+        listChecked++;
+        const t = afterRule(e);
+        if (!ws.every((w) => t.indexOf(w) >= 0)) { byList++; fail(at + ' lists ' + k + ', whose text after the rule does not hold the typed words: the name matched what the reader cannot see'); }
+      });
+    }
     if (!withHunt) return;
     // The hunt allows the echo, and only the echo.
     hunted++;
@@ -3911,15 +3958,62 @@ function typedEcho() {
         boxes.forEach((pg, bi) => spread(names, 1).concat(spread(aliases, 1)).forEach((h) => ask(pg, h, where, bi % 3 === 0 || pg.kind === 'search')));
         const cheap = boxes.find((pg) => pg.p === '/browse/:type' && pg.params.type === 'trophy') || boxes[0];
         held.forEach((h) => ask(cheap, h, where, false));
+        candidates(boxes, held).forEach(([pg, h]) => ask(pg, h, where, false));
+        // Pass 15's honest field match: a short held name that is part of a
+        // word in an open trophy's requirement (which its card does not
+        // print, its page does) still lists that trophy.
+        const rob = held.find((h) => h.key === 'character:rob' && !h.alias), bowl = store.entity('trophy:lets-go-bowling');
+        if (rob && bowl && vis.entity(bowl).open) {
+          renders++; namedField++;
+          if (!listedKeys(render('/browse/:type', { type: 'trophy' }, { find: rob.name, n: 5000 }).html).has(bowl.key)) fail('typed echo [' + where + ']: a find whose words stand in an open trophy\'s requirement no longer lists it (trophy:lets-go-bowling): the find withholds what the reader can see');
+        } else notes.push('typed echo: the named requirement match (trophy:lets-go-bowling) is not in the data as it was, so it was not asked');
       } else {
         // One box of each kind; the sources list (a second a render) only at no position set.
         const one = {}; boxes.forEach((pg) => { if (!one[pg.kind] && pg.kind !== 'sources') one[pg.kind] = pg; });
         Object.values(one).forEach((pg) => spread(names, 2).concat(spread(aliases, 1)).forEach((h) => ask(pg, h, where, pg.kind === 'search')));
+        candidates(boxes, held).forEach(([pg, h]) => ask(pg, h, where, false));
       }
+      // Honest finds (UX-115): the fix must not withhold what the reader can
+      // see. For a spread of open entries, a find for the entry's own name,
+      // for a word of its printed summary, for an open alias and for a word
+      // of an open field its card does not print lists it.
+      const BIG = { n: 5000 };
+      const open = [], aliased = [];
+      store.types().forEach((t) => {
+        const pg = boxes.find((x) => x.p === '/browse/:type' && x.params.type === t.code); if (!pg) return;
+        const list = vis.split(store.entities(t.code), { scope: 'honest' }).shown.filter((e) => !e.isStub);
+        if (list.length) open.push([pg, list[Math.floor(list.length / 2)]]);
+        const al = list.filter((e) => (e.aliases || []).some((x) => vis.redact(x) === x && x.length >= 4))[0]; if (al) aliased.push([pg, al, 'alias']);
+      });
+      // A spread: eight entries of eight kinds, and three open aliases.
+      const spreadOf = (l, n) => l.filter((x, i) => i % Math.max(1, Math.floor(l.length / n)) === 0).slice(0, n);
+      open.splice(0, open.length, ...spreadOf(open, 8), ...spreadOf(aliased, 3));
+      const word = (text, not) => (fold(vis.redact(text || '')).split(' ').filter((w) => w.length >= 6 && /^[a-z]+$/.test(w) && not.indexOf(w) < 0)[0]) || null;
+      open.forEach(([pg, e, only]) => {
+        const tries = [];
+        const nm = vis.name ? vis.name(e) : e.name;
+        if (!only) {
+          if (nm && vis.redact(nm) === nm) tries.push(['name', nm]);
+          const w = word(e.summary, fold(nm).split(' ')); if (w) tries.push(['summary', w]);
+          const printed = fold(render(pg.p, pg.params, { find: nm }).html.replace(/<[^>]+>/g, ' '));
+          // The fields the find reads: a string that is not a code, and the strings in a list.
+          const read = []; Object.keys(e.sub || {}).forEach((k) => { const v = e.sub[k]; if (typeof v === 'string' && v.indexOf(':') < 0) read.push(v); else if (Array.isArray(v)) strings(v, read); });
+          const fw = read.map((x) => word(x, fold(nm).split(' '))).filter((x) => x && printed.indexOf(x) < 0)[0];
+          if (fw) tries.push(['field', fw]);
+          renders++;
+        } else tries.push(['alias', (e.aliases || []).find((x) => vis.redact(x) === x && x.length >= 4)]);
+        tries.forEach(([kind, f]) => {
+          renders++;
+          if (!listedKeys(render(pg.p, pg.params, Object.assign({ find: f }, BIG)).html).has(e.key)) fail('typed echo [' + where + ']: an honest find for ' + e.key + ' (its ' + kind + ') does not list it: the find withholds what the reader can see');
+          else { honest++; honestKinds[kind]++; }
+        });
+      });
     });
   } finally { profile.reset(); }
+  if (!honestKinds.name || !honestKinds.summary || !honestKinds.alias || !honestKinds.field) fail('typed echo: an honest find of each kind was not asked (' + JSON.stringify(honestKinds) + '): the step cannot bite');
+  if (!listChecked) fail('typed echo: no card listed for a held name and not for the nonsense word was read, so the list half cannot bite');
   if (!asked || !hunted || !caught) fail('typed echo: ' + asked + ' name(s) asked, ' + hunted + ' hunted, ' + caught + ' planted name(s) caught: the ground is missing');
-  notes.push('typed echo: ' + asked + ' held name(s) and alias(es) typed into ' + boxesSeen + ' find box(es) at 3 positions (' + renders + ' renders), each against a nonsense word of the same shape: no stand-in answers; ' + differ + ' page(s) list something else (' + Object.keys(differBy).map((k) => k + ' ' + differBy[k]).join(', ') + '), as the list rule gives, ' + listed + ' of them with the stand-in in what is listed (' + Object.keys(listedBy).map((k) => k + ' ' + listedBy[k]).join(', ') + '); ' + hunted + ' hunted, the echo allowed and the same name planted beside it found ' + caught + ' time(s)');
+  notes.push('typed echo: ' + asked + ' held name(s) and alias(es) typed into ' + boxesSeen + ' find box(es) at 3 positions (' + renders + ' renders), each against a nonsense word of the same shape: no stand-in answers; ' + differ + ' page(s) list something else (' + Object.keys(differBy).map((k) => k + ' ' + differBy[k]).join(', ') + '), as the list rule gives, ' + listed + ' of them with the stand-in in what is listed (' + Object.keys(listedBy).map((k) => k + ' ' + listedBy[k]).join(', ') + '); ' + hunted + ' hunted, the echo allowed and the same name planted beside it found ' + caught + ' time(s); ' + listChecked + ' card(s) listed for a held name and not for the nonsense word, each holding the words after the rule (' + candidatesAsked + ' of the asks: held names whose words stand in an open entry\'s raw text only); ' + honest + ' honest find(s) listed (' + Object.keys(honestKinds).map((k) => k + ' ' + honestKinds[k]).join(', ') + ')');
 }
 
 /* ---------- a name in the address that every object has ----------
@@ -7920,6 +8014,241 @@ caseOf(function guardWrapRules() {
   } finally { profile.reset(); }
   if (!feng || atFeng < 2 || !kept) fail('guard wrap: ground too small (' + atFeng + ' held name(s) wrapping a protected one at Feng Shui, ' + kept + ' open name(s) holding a held one)');
   notes.push('guard wrap: ' + wrapped + ' held name(s) wrapping a protected one at three early positions, each redacted whole and read by the hunt when printed raw; ' + kept + ' open name(s) that hold a held one still printed whole and not flagged; ' + pages + ' note page with a held bank planted');
+})();
+
+// The rule in a sentence at every position the gate reads (UX-108's second
+// alias was first left whole at "not started", which the case above does not
+// read at every limit). At each of the twelve positions: every held name and
+// alias the rule holds, written into two sentences, no longer prints whole;
+// every protected name (an open name that holds a held one), written into a
+// sentence, prints whole. The names that wrap a protected one keep their own
+// steps above. Failures name keys, never a held name.
+caseOf(function heldSentenceRules() {
+  const vis = VCA.vis;
+  if (!vis.heldNames || !vis.protectedNames || !vis.redact) { fail('held sentence: heldNames, protectedNames or redact is missing'); return; }
+  const FRAMES = [(n) => 'Then you meet ' + n + ' at the dock.', (n) => n + ' is where it starts, and the crew leaves ' + n + ' behind.'];
+  const ALNUM = /[\p{L}\p{N}]/u;
+  // Whole-word copies of n in t, case folded.
+  const count = (t, n) => {
+    t = String(t).toLowerCase(); n = String(n).toLowerCase();
+    let k = 0;
+    for (let i = t.indexOf(n); i >= 0; i = t.indexOf(n, i + 1)) if (!(i > 0 && ALNUM.test(t[i - 1])) && !ALNUM.test(t[i + n.length] || '')) k++;
+    return k;
+  };
+  const left = new Map(), broken = new Map();
+  let states = 0, withHeld = 0, asked = 0, sentences = 0, protAsked = 0, maxHeld = 0;
+  try {
+    STATES.forEach((st) => {
+      st.setup(); states++;
+      const held = vis.heldNames(), prot = vis.protectedNames();
+      if (held.length) withHeld++;
+      maxHeld = Math.max(maxHeld, held.length);
+      held.forEach((h) => {
+        asked++;
+        FRAMES.forEach((f) => {
+          sentences++;
+          // More copies than the frame's own words hold: the name printed whole.
+          if (count(vis.redact(f(h.name)), h.name) > count(f('\u0000'), h.name)) {
+            const id = h.key + (h.alias ? ' (an alias)' : ' (its name)'), slot = left.get(id) || { n: 0, first: st.name };
+            if (!slot.seen || slot.seen !== st.name) { slot.n++; slot.seen = st.name; }
+            left.set(id, slot);
+          }
+        });
+      });
+      prot.forEach((p) => {
+        protAsked++;
+        const s = 'They drove out to ' + p + ' in the morning.';
+        if (vis.redact(s) !== s) { const slot = broken.get(p) || { n: 0, first: st.name }; slot.n++; broken.set(p, slot); }
+      });
+    });
+  } finally { profile.reset(); }
+  left.forEach((v, id) => fail('held sentence: ' + id + ' still prints whole in a sentence at ' + v.n + ' position(s), first at ' + v.first));
+  broken.forEach((v, p) => fail('held sentence: the protected name ' + JSON.stringify(p) + ' no longer prints whole at ' + v.n + ' position(s), first at ' + v.first));
+  if (states !== STATES.length || withHeld < STATES.length - 2 || asked < 1000 || !protAsked) fail('held sentence: ground too small (' + states + ' position(s), ' + withHeld + ' with a held name, ' + asked + ' name(s) asked, ' + protAsked + ' protected name(s) asked)');
+  notes.push('held sentence: at ' + states + ' position(s) (' + withHeld + ' with a held name, at most ' + maxHeld + '), ' + asked + ' held name(s) and alias(es) in ' + sentences + ' sentence(s), none printed whole; ' + protAsked + ' protected name(s) in a sentence, each printed whole');
+})();
+
+// UX-111: a stored or restored place is a pair that placeAt could have
+// written; where the chapter (or stage) and the bookmark disagree, the
+// earlier place wins. By restore and by the loader (another tab's write,
+// read through the storage listener): for every chapter and every story
+// mission as bookmark, the profile equals what placeAt gives for the earlier
+// of the two (judged by the rule's own bookmarkOrder); "not started" with any
+// bookmark is not started; a finish with any bookmark is the bookmark's
+// place, its lifted limits not kept; the honest places (every mission, every
+// chapter, the finish, not started) come through byte for byte; and the
+// analyst's pair (Chapter 1 with a bookmark late in Chapter 5) holds as many
+// names as an honest Chapter 1.
+caseOf(function placePairRules() {
+  const K = 'vca-profile', listeners = WIN_ON.storage || [];
+  if (!listeners.length || !profile.importText || !VCA.vis.heldNames) { fail('place pair: the storage listener, importText or heldNames is missing'); return; }
+  const enc = (o) => 'vca1.' + Buffer.from(JSON.stringify(o), 'utf8').toString('base64');
+  const strip = (o) => { o = Object.assign({}, o); delete o.replaced; delete o.lastVisit; delete o.thisVisit; return JSON.stringify(o); };
+  const viaRestore = (raw) => { const r = profile.importText(enc(raw)); return r.ok ? strip(profile.get()) : 'refused'; };
+  const viaLoad = (raw) => { const old = storage[K]; storage[K] = JSON.stringify(raw); listeners.forEach((h) => h({ key: K, oldValue: old, newValue: storage[K], storageArea: win.localStorage })); return strip(profile.get()); };
+  const story = store.missions().filter((m) => store.storyOrder(m) !== null).sort((a, b) => store.storyOrder(a) - store.storyOrder(b));
+  const placed = (how) => { profile.reset(); how(); return { raw: JSON.parse(JSON.stringify(profile.get())), order: profile.bookmarkOrder(), held: VCA.vis.heldNames().length }; };
+  let pairs = 0, honest = 0, mixed = 0, finishMixed = 0, beforeMixed = 0, analyst = null;
+  try {
+    const atCh = [1, 2, 3, 4, 5].map((c) => placed(() => profile.placeAt({ chapter: c })));
+    const atM = story.map((m) => placed(() => profile.placeAt({ mission: m.key })));
+    const fin = placed(() => profile.placeAt({ stage: 'finished' })), before = placed(() => profile.placeAt({ stage: 'before' }));
+    const last = story[story.length - 1], finLast = placed(() => { profile.placeAt({ stage: 'finished' }); profile.placeAt({ mission: last.key }); });
+    const check = (what, raw, want) => {
+      pairs++;
+      const r = viaRestore(raw), l = viaLoad(raw), w = strip(want.raw);
+      if (r !== w) fail('place pair: restored, ' + what + ' became ' + r.slice(0, 160) + ', not ' + w.slice(0, 160));
+      if (l !== w) fail('place pair: loaded, ' + what + ' became ' + l.slice(0, 160) + ', not ' + w.slice(0, 160));
+    };
+    // Every chapter with every story mission as bookmark.
+    atCh.forEach((ch, ci) => atM.forEach((bm, mi) => {
+      const raw = Object.assign({}, ch.raw, { bookmark: story[mi].key });
+      const same = bm.raw.stage === ch.raw.stage && bm.raw.chapter === ch.raw.chapter;
+      if (!same) mixed++;
+      check('Chapter ' + (ci + 1) + ' with ' + story[mi].key, raw, same || bm.order <= ch.order ? bm : ch);
+    }));
+    // Not started with any bookmark, in any chapter: not started.
+    story.forEach((m, i) => { if (i % 4) return; beforeMixed++; check('not started with ' + m.key, Object.assign({}, before.raw, { bookmark: m.key, chapter: 1 + (i % 5) }), before); });
+    // A finish with any bookmark: the bookmark's place, the lift not kept; with the last mission, a finish placeAt writes.
+    story.forEach((m, i) => { finishMixed++; check('finished with ' + m.key, Object.assign({}, fin.raw, { bookmark: m.key }), m === last ? finLast : atM[i]); });
+    // A finish stored outside Chapter 5 with no bookmark: that chapter's start, the lift not kept.
+    [1, 2, 3, 4].forEach((c) => { finishMixed++; check('finished in Chapter ' + c, Object.assign({}, fin.raw, { chapter: c }), atCh[c - 1]); });
+    // A bookmark that is no story mission is dropped.
+    const notStory = store.entities().find((e) => e.type !== 'mission') || {};
+    check('Chapter 2 with a bookmark that is not a mission', Object.assign({}, atCh[1].raw, { bookmark: notStory.key || 'x:y' }), atCh[1]);
+    check('Chapter 2 with a bookmark that does not exist', Object.assign({}, atCh[1].raw, { bookmark: 'mission:no-such-mission' }), atCh[1]);
+    // The honest places, byte for byte, by the loader; by restore, all but the new mark.
+    atCh.concat(atM, [fin, before, finLast]).forEach((h) => {
+      honest++;
+      const text = JSON.stringify(h.raw), old = storage[K];
+      storage[K] = text;
+      listeners.forEach((fn) => fn({ key: K, oldValue: old, newValue: text, storageArea: win.localStorage }));
+      if (JSON.stringify(profile.get()) !== text) fail('place pair: the honest place ' + text.slice(0, 120) + ' is not loaded byte for byte');
+      if (viaRestore(h.raw) !== strip(h.raw)) fail('place pair: the honest place ' + text.slice(0, 120) + ' is not restored as it was');
+    });
+    // The analyst's pair: Chapter 1 with a bookmark late in Chapter 5.
+    const ch5 = story.filter((m) => (m.chapter || 1) === 5), late = ch5[ch5.length - 2];
+    if (late) {
+      profile.importText(enc(Object.assign({}, atCh[0].raw, { bookmark: late.key })));
+      analyst = { held: VCA.vis.heldNames().length, honest: atCh[0].held };
+      if (analyst.held !== analyst.honest) fail('place pair: Chapter 1 with a bookmark late in Chapter 5 holds ' + analyst.held + ' name(s), an honest Chapter 1 ' + analyst.honest);
+    }
+  } finally { profile.reset(); }
+  if (story.length < 20 || !mixed || !analyst) fail('place pair: ground too small (' + story.length + ' story mission(s), ' + mixed + ' mixed pair(s), ' + (analyst ? 'the analyst\'s pair' : 'no late Chapter 5 mission') + ')');
+  notes.push('place pair: ' + pairs + ' stored place(s), each restored and loaded (' + mixed + ' chapter-and-bookmark pairs that disagree, ' + beforeMixed + ' not started with a bookmark, ' + finishMixed + ' finishes with a bookmark or outside Chapter 5), each the earlier place placeAt writes; ' + honest + ' honest place(s) through byte for byte; the analyst\'s pair holds ' + (analyst ? analyst.held : '?') + ' name(s), as an honest Chapter 1');
+})();
+
+// UX-109: progress kept under a renamed key is carried to the key the store
+// resolves it to, in the cleaning, without a write. For every redirect in
+// the built data: a profile holding a tick under each old entry key and a
+// saved and a dismissed note under each old note key is, restored or loaded,
+// the profile holding them under the new keys, and draws the same You,
+// Today and lists; holding both, the current key's answer stays and each
+// note is listed once; a key that resolves to nothing is kept as stored and
+// neither counted nor listed; and loading writes nothing.
+caseOf(function renamedProgressRules() {
+  const K = 'vca-profile', listeners = WIN_ON.storage || [], t = win.VCA_KB && win.VCA_KB.tables;
+  const rMe = routes.find((r) => r.pattern === '/me'), rToday = routes.find((r) => r.pattern === '/today'), rTrack = routes.find((r) => r.pattern === '/track/:list');
+  if (!listeners.length || !t || !rMe || !rToday || !rTrack) { fail('renamed progress: the storage listener, the export or a page is missing'); return; }
+  const oldKeys = (name) => { const tb = t[name]; if (!tb) return []; const i = tb.cols.indexOf('old_key'); return tb.rows.map((r) => r[i]); };
+  const ents = oldKeys('entity_redirect').map((o) => [o, store.entity(o)]).filter((x) => x[1] && x[1].key !== x[0]).map((x) => [x[0], x[1].key]);
+  const claims = oldKeys('claim_redirect').map((o) => [o, store.claim(o)]).filter((x) => x[1] && x[1].key !== x[0]).map((x) => [x[0], x[1].key]);
+  const enc = (o) => 'vca1.' + Buffer.from(JSON.stringify(o), 'utf8').toString('base64');
+  const strip = (o) => { o = Object.assign({}, o); delete o.replaced; delete o.lastVisit; delete o.thisVisit; return JSON.stringify(o); };
+  const load = (raw) => { const old = storage[K], text = JSON.stringify(raw); storage[K] = text; listeners.forEach((h) => h({ key: K, oldValue: old, newValue: text, storageArea: win.localStorage })); return text; };
+  const uniq = (a) => a.filter((x, i) => a.indexOf(x) === i);
+  const lists = uniq(store.checklists().filter((cl) => cl.items.some((it) => ents.some((x) => x[1] === it.tickKey))).map((cl) => cl.key));
+  const pages = () => [rMe.handler({}, {}).html, rToday.handler({}, {}).html].concat(lists.map((k) => rTrack.handler({ list: k }, {}).html)).map(String);
+  const POS = [['finished', () => profile.placeAt({ stage: 'finished' })], ['chapter 1 start', () => profile.placeAt({ chapter: 1 })]];
+  let drawn = 0;
+  try {
+    POS.forEach(([nm, place]) => {
+      profile.reset(); place();
+      const base = JSON.parse(JSON.stringify(profile.get()));
+      const make = (tk, ck) => Object.assign({}, base, { ticks: Object.fromEntries(ents.map((x) => [tk(x), 'done'])), stars: uniq(claims.map(ck)), dismissed: uniq(claims.map(ck)) });
+      const OLD = make((x) => x[0], (x) => x[0]), NEW = make((x) => x[1], (x) => x[1]);
+      profile.importText(enc(NEW)); const wantState = strip(profile.get()), want = pages();
+      profile.importText(enc(OLD));
+      if (strip(profile.get()) !== wantState) fail('renamed progress [' + nm + ']: restored under the old keys, the profile is not the one under the new keys');
+      if (JSON.stringify(pages()) !== JSON.stringify(want)) fail('renamed progress [' + nm + ']: restored under the old keys, You, Today or a list draws differently');
+      const text = load(OLD);
+      if (strip(profile.get()) !== wantState) fail('renamed progress [' + nm + ']: loaded under the old keys, the profile is not the one under the new keys');
+      if (JSON.stringify(pages()) !== JSON.stringify(want)) fail('renamed progress [' + nm + ']: loaded under the old keys, You, Today or a list draws differently');
+      if (storage[K] !== text) fail('renamed progress [' + nm + ']: loading wrote the carried keys back');
+      drawn += 2 * (2 + lists.length);
+    });
+    // Both keys held: the current key's answer stays, each note once.
+    profile.reset(); profile.placeAt({ stage: 'finished' });
+    const both = Object.assign(JSON.parse(JSON.stringify(profile.get())), {
+      ticks: Object.fromEntries([].concat(ents.map((x) => [x[0], 'missed']), ents.map((x) => [x[1], 'done']))),
+      stars: [].concat(claims.map((x) => x[0]), claims.map((x) => x[1])), dismissed: [].concat(claims.map((x) => x[1]), claims.map((x) => x[0]))
+    });
+    profile.importText(enc(both));
+    const st = profile.get(), news = uniq(claims.map((x) => x[1]));
+    if (ents.some((x) => st.ticks[x[1]] !== 'done' || x[0] in st.ticks)) fail('renamed progress: with both keys ticked, the old key\'s answer won or stayed behind');
+    if (VCA.track.starred().length !== news.length || st.stars.length !== news.length || st.dismissed.length !== news.length) fail('renamed progress: with both keys saved, a note is listed twice (' + VCA.track.starred().length + ' saved, ' + news.length + ' notes)');
+    if (news.some((k) => !VCA.track.isStarred(k) || !VCA.track.isDismissed(k))) fail('renamed progress: with both keys saved, a note does not read as saved and kept off Today');
+    // A key that resolves to nothing: kept as stored, neither counted nor listed.
+    const gone = Object.assign(JSON.parse(JSON.stringify(profile.get())), { ticks: { 'entity:no-such-entry': 'done' }, stars: ['no-such.note'], dismissed: ['no-such.note'] });
+    profile.importText(enc(gone));
+    const g = profile.get();
+    if (g.ticks['entity:no-such-entry'] !== 'done' || g.stars[0] !== 'no-such.note' || g.dismissed[0] !== 'no-such.note') fail('renamed progress: a key that resolves to nothing was not kept as stored');
+    if (VCA.track.starred().length || VCA.track.dismissed().length) fail('renamed progress: a note that does not exist is counted as saved or kept off Today');
+    if (/Marked “Got it”/.test(String(rMe.handler({}, {}).html))) fail('renamed progress: You counts a note that does not exist as kept off Today');
+  } finally { profile.reset(); }
+  if (ents.length < 50 || claims.length < 50 || !drawn) fail('renamed progress: ground too small (' + ents.length + ' entry redirect(s), ' + claims.length + ' note redirect(s), ' + drawn + ' page(s) drawn)');
+  const kinds = {}; ents.forEach((x) => { const k = x[1].split(':')[0]; kinds[k] = (kinds[k] || 0) + 1; });
+  notes.push('renamed progress: ' + ents.length + ' entry redirect(s) as ticks (' + Object.keys(kinds).sort().map((k) => kinds[k] + ' ' + k).join(', ') + '), ' + claims.length + ' note redirect(s) as saved and dismissed notes; no list-row redirects exist; restored and loaded, each the profile under the new keys, ' + drawn + ' page(s) drawn alike over ' + lists.length + ' list(s); both keys held, once each; a key that resolves to nothing kept, not counted');
+})();
+
+// UX-110: Restore reads a backup that a mail program wrapped or that picked
+// up spaces as the backup itself, and refuses an object that is not a
+// profile without touching the stored one. For every honest place's backup,
+// wrapped at 76 (line breaks and CR LF) and with spaces: the same stored
+// profile as unwrapped. {} and three other programs' settings, bare and
+// encoded: refused, saying so, the stored profile byte for byte as before.
+// A damaged backup keeps the refusal it had.
+caseOf(function backupTextRules() {
+  const K = 'vca-profile';
+  const enc = (o) => 'vca1.' + Buffer.from(JSON.stringify(o), 'utf8').toString('base64');
+  const strip = (t) => { const o = JSON.parse(t); delete o.replaced; return JSON.stringify(o); };
+  const wrap = (s, n, sep) => s.replace(new RegExp('(.{' + n + '})', 'g'), '$1' + sep);
+  const story = store.missions().filter((m) => store.storyOrder(m) !== null);
+  const keys = VCA.views.trackedItems().map((it) => it.key).slice(0, 2), claim = store.claims()[0];
+  const PLACES = [() => profile.placeAt({ stage: 'before' }), () => profile.placeAt({ stage: 'finished' })]
+    .concat([1, 2, 3, 4, 5].map((c) => () => profile.placeAt({ chapter: c })), story.map((m) => () => profile.placeAt({ mission: m.key })));
+  const FOREIGN = [{}, { theme: 'blue', volume: 7, name: 'x' }, { set: 'yes', stage: 'level 3', ticks: [1, 2] }, { settings: { dark: true }, version: '2.1' }];
+  let wrapped = 0, refused = 0;
+  try {
+    PLACES.forEach((place, i) => {
+      profile.reset(); place();
+      if (i % 3 === 0) { keys.forEach((k) => VCA.track.set(k, 'done')); if (claim) VCA.track.star(claim.key, true); }
+      const text = profile.exportText();
+      profile.reset();
+      if (!profile.importText(text).ok) { fail('backup text: a backup the page wrote is refused'); return; }
+      const want = strip(storage[K]);
+      [['wrapped at 76', wrap(text, 76, '\n')], ['wrapped at 76 with CR LF', wrap(text, 76, '\r\n')], ['with spaces', wrap(text, 40, ' ') + ' \t'], ['a line break in the middle', text.slice(0, 30) + '\n' + text.slice(30)]].forEach(([how, t]) => {
+        profile.reset(); wrapped++;
+        const r = profile.importText(t);
+        if (!r.ok || strip(storage[K]) !== want) fail('backup text: a backup ' + how + ' is ' + (r.ok ? 'restored to another profile' : 'refused (' + r.error + ')'));
+      });
+    });
+    // Not a backup: refused, saying so, the profile untouched.
+    profile.reset(); profile.placeAt({ chapter: 3 }); VCA.track.set(keys[0], 'missed');
+    const before = storage[K];
+    FOREIGN.forEach((o) => [JSON.stringify(o), enc(o)].forEach((t) => {
+      refused++;
+      const r = profile.importText(t);
+      if (r.ok) fail('backup text: ' + JSON.stringify(o) + (t[0] === 'v' ? ', encoded,' : '') + ' is taken as a profile');
+      else if (!/not an Almanac backup/.test(r.error || '')) fail('backup text: ' + JSON.stringify(o) + ' is refused with ' + JSON.stringify(r.error) + ', which does not say it is not a backup');
+      if (storage[K] !== before) fail('backup text: refusing ' + JSON.stringify(o) + ' changed the stored profile');
+    }));
+    // A damaged backup keeps the refusal it had.
+    const good = profile.exportText(), cut = profile.importText(good.slice(0, Math.floor(good.length / 2)));
+    if (cut.ok || !/could not be read/.test(cut.error || '') || storage[K] !== before) fail('backup text: a backup cut short is not refused as it was, or the profile changed');
+  } finally { profile.reset(); }
+  if (wrapped < 100 || refused !== 8) fail('backup text: ground too small (' + wrapped + ' wrapped backup(s), ' + refused + ' foreign object(s))');
+  notes.push('backup text: ' + wrapped + ' wrapped or spaced backup(s) of ' + PLACES.length + ' place(s), each restored to the same stored profile as unwrapped; ' + refused + ' other object(s) ({} and three foreign, bare and encoded) refused, the profile byte for byte as before; a backup cut short refused as before');
 })();
 
 const expected = ['/', '/today', '/start', '/me', '/before/:mission?', '/catch-up', '/chapter/:n', '/browse', '/browse/:type',
