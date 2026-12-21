@@ -608,6 +608,25 @@
   }
 
   // empty(kind, message, {action}) kind: none (nothing here) · gap (known gap) · held (hidden by you)
+  // typed(words) — the reader's own find or search words, printed back as
+  // typed: escaped, never redacted, so a held name and a nonsense word read
+  // the same (UX-114). The words already stand in the box and the tab title.
+  // The span marks them for the leak hunt, which allows them there and
+  // nowhere else. typed(fn) renders fn's output the same way (the box).
+  // typed(words, line): the line escaped as any text, each \u0001 in it
+  // standing for the words.
+  function typed(words, line) {
+    var V = window.VCA && VCA.vis;
+    if (typeof words === 'function') return V && V.reveal ? V.reveal(words) : words();
+    var w = String(words === null || words === undefined ? '' : words);
+    var out = '<span class="typed">' + (V && V.reveal ? V.reveal(function () { return esc(w); }) : esc(w)) + '</span>';
+    if (line === undefined) return out;
+    return esc(String(line)).split('\u0001').join(out);
+  }
+  // A message that may hold the reader's words: a string is escaped; { html }
+  // (built with esc and typed) is printed as it is.
+  function textOf(m) { return m && typeof m === 'object' && typeof m.html === 'string' ? m.html : esc(m); }
+
   function empty(kind, message, opts) {
     var k = ['none', 'gap', 'held'].indexOf(kind) >= 0 ? kind : 'none';
     var ic = { none: 'empty', gap: 'gap', held: 'veil' }[k];
@@ -615,7 +634,7 @@
     var action = '';
     if (typeof a === 'string') action = a;
     else if (a && a.label) action = btn(a.label, a);
-    return '<div class="empty" data-kind="' + k + '">' + icon(ic) + '<div><p>' + esc(message || 'Nothing here yet.') + '</p>' +
+    return '<div class="empty" data-kind="' + k + '">' + icon(ic) + '<div><p>' + textOf(message || 'Nothing here yet.') + '</p>' +
       (action ? '<div class="cluster">' + action + '</div>' : '') + '</div></div>';
   }
 
@@ -2364,7 +2383,7 @@
      ================================================================ */
 
   VCA.ui = {
-    esc: esc, href: href, icon: icon, date: date, time: timeTag,
+    esc: esc, typed: typed, href: href, icon: icon, date: date, time: timeTag,
     statusMark: statusMark, statusChip: statusChip,
     tierStamp: tierStamp, sourceMark: sourceMark, spoilerTag: spoilerTag,
     freshGauge: freshGauge, chapterTag: chapterTag, kindTag: kindTag,

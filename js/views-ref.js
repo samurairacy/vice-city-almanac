@@ -29,6 +29,10 @@
      ================================================================ */
 
   function ui() { return VCA.ui; }
+  // A name from the address looked up in a table of this file: its own
+  // entries only, so "constructor" or "__proto__" is an unknown name, not
+  // a property every object has.
+  function ownOf(table, name) { return Object.prototype.hasOwnProperty.call(table, name) ? table[name] : undefined; }
   function store() { return VCA.store; }
   function vis() { return VCA.vis; }
   function esc(s) { return VCA.ui.esc(s); }
@@ -73,7 +77,7 @@
   function openly(scope, fn) { return vis().isPeeked(scope) && vis().reveal ? vis().reveal(fn) : fn(); }
 
   // What the reader typed goes back into the field as typed, not redacted.
-  function typed(fn) { return vis().reveal ? vis().reveal(fn) : fn(); }
+  function typed(fn) { return ui().typed(fn); }
 
   // Peek scope for one entry or claim. Must match the ids ui.entityHeader and
   // ui.claimFull use, and must not spell out the key: a data-scope that
@@ -197,7 +201,7 @@
   function entitiesPagedRaw(list, scope, n, step, opts) {
     var u = ui();
     var p = paged(list, scope, n, opts.find);
-    var none = opts.find && !p.matched ? u.empty('none', 'Nothing here matches “' + opts.find + '”.') : '';
+    var none = opts.find && !p.matched ? u.empty('none', { html: u.typed(opts.find, 'Nothing here matches “\u0001”.') }) : '';
     if (!p.shown.length && !p.held.total) return none || u.empty('none', opts.empty || 'None documented yet.');
     return none + (p.shown.length ? u.entityList(p.shown, { scope: scope, meta: opts.meta }) : '') +
       u.veil(p.held, scope) + moreControl(p.rest, opts.param || 'n', n + step, step, ['more entry', 'more entries']);
@@ -247,7 +251,7 @@
   };
 
   function typeInfo(code) {
-    var t = TYPES[code];
+    var t = ownOf(TYPES, code);
     if (t) return { title: t[0], one: t[1], many: t[2], about: t[3] };
     // A kind declared in data (D-067) describes itself in its entity_type row.
     var r = store().lookup('entity_type').byCode.get(code) || {}, l = label('entity_type', code);
@@ -469,7 +473,7 @@
     var all = store().entities(type);
     var docs = all.filter(function (e) { return !e.isStub; });
     var stubs = all.filter(function (e) { return e.isStub; });
-    var defs = (FACETS[type] || []).concat([SUBJECT_FACET]);
+    var defs = (ownOf(FACETS, type) || []).concat([SUBJECT_FACET]);
     var region = query.region ? ent(query.region) : null;
     if (region && region.type !== 'region') region = null;
     var q = Object.assign({}, query, { region: region ? region.key : null });
@@ -769,7 +773,7 @@
   }
 
   function noMatch(find) {
-    return ui().empty('none', 'Nothing here matches “' + find + '”. Try one word, or clear the filter.');
+    return ui().empty('none', { html: ui().typed(find, 'Nothing here matches “\u0001”. Try one word, or clear the filter.') });
   }
 
   function forConsole(list) {
@@ -1330,7 +1334,7 @@
     var by = list.length > 1 ? ', ' + order.words : '';
     if (find) {
       var open = vis().split(list, { scope: scope }).shown.filter(matcher(find)).length;
-      line = (open ? plural(open, info.one, info.many) : 'None') + ' match “' + find + '”' + (open > 1 ? by : '');
+      line = (open ? plural(open, info.one, info.many) : 'None') + ' match “\u0001”' + (open > 1 ? by : '');
     } else {
       var words = filterWords(t);
       line = filtered ? (list.length ? plural(list.length, info.one, info.many) : 'None') + (words ? ': ' + words : ' match') + ', of ' + fmt(docs.length) : plural(docs.length, info.one, info.many);
@@ -1347,7 +1351,7 @@
     }
     var why = by ? orderWhy(type, order, info) : '';
     if (query.view === 'compact') body = '<div class="is-compact">' + body + '</div>';
-    return '<p class="muted" role="status" data-order="' + esc(order.key) + '">' + esc(line) + '</p>' +
+    return '<p class="muted" role="status" data-order="' + esc(order.key) + '">' + ui().typed(find, line) + '</p>' +
       (why ? ui().fold('How is this ordered?', '<p>' + esc(why) + '</p>') : '') + body;
   }
 
@@ -3477,8 +3481,8 @@
     if (find && !words.length) termHtml = noMatch(find);
     else if (!termHtml && !split.held.total) termHtml = u.empty('gap', 'No game terms documented yet.');
     var findBox = split.shown.length > 15 && typeof u.field === 'function'
-      ? '<div role="search">' + u.field({ type: 'search', name: 'find', label: 'Find a word', value: find, placeholder: 'A word, an app, a stat', input: 'find-text' }) + '</div>' +
-        (find && words.length ? '<p class="muted" role="status">' + esc(plural(words.length, 'word') + (words.length === 1 ? ' matches' : ' match') + ' “' + find + '”') + '</p>' : '')
+      ? '<div role="search">' + u.typed(function () { return u.field({ type: 'search', name: 'find', label: 'Find a word', value: find, placeholder: 'A word, an app, a stat', input: 'find-text' }); }) + '</div>' +
+        (find && words.length ? '<p class="muted" role="status">' + u.typed(find, plural(words.length, 'word') + (words.length === 1 ? ' matches' : ' match') + ' “\u0001”') + '</p>' : '')
       : '';
 
     var html = u.pageHead('Glossary', {

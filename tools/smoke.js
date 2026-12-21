@@ -2103,16 +2103,63 @@ function otherUsesStale() {
   const all = hay.join('\n');
   return OTHER_USES.filter((u) => all.indexOf(u.phrase) < 0);
 }
+// UX-114: the reader's own typed words are allowed where the page prints
+// them back as typed and nowhere else: inside ui.typed's span (the words
+// whole, or one word of them: search names each word it searched for), as
+// the value of the q or find box, as the q= or find= value of an address, and in the
+// tab title (from `bodyLen` on). Anywhere else on the page the same words
+// are read like any other text, so a held name printed beside the echo is
+// still found. → `hay` with those places blanked (same length).
+function typedAllowed(hay, bodyLen, typedAll, blank) {
+  if (!typedAll.length) return hay;
+  const forms = new Set(), whole = new Set(), parts = new Set();
+  typedAll.forEach((t) => {
+    [t, t.trim(), t.trim().slice(0, 80)].forEach((w) => {
+      if (!w) return;
+      whole.add(w.toLowerCase());
+      [w, encodeURIComponent(w), encodeURIComponent(w).replace(/%20/g, '+')].forEach((f) => forms.add(f));
+      w.split(/[^A-Za-z0-9\u00c0-\u024f'’-]+/).filter(Boolean).forEach((p) => parts.add(p.toLowerCase()));
+    });
+  });
+  const byLen = [...forms].sort((a, b) => b.length - a.length);
+  const cut = (s, from, to) => s.slice(0, from) + blank(s.slice(from, to)) + s.slice(to);
+  let out = hay;
+  const re = /<span class="typed">([^<]*)<\/span>|<input\b[^>]*\sname="(?:q|find)"[^>]*?\svalue="([^"]*)"|\s(?:href|action|data-[a-z-]+)="([^"]*)"/g;
+  let m;
+  while ((m = re.exec(hay)) && m.index < bodyLen) {
+    if (m[1] !== undefined) {
+      const v = m[1].trim().toLowerCase();
+      if (whole.has(v) || parts.has(v)) { const at = m.index + m[0].indexOf('>') + 1; out = cut(out, at, at + m[1].length); }
+    } else if (m[2] !== undefined) {
+      if (whole.has(m[2].trim().toLowerCase())) { const at = m.index + m[0].length - 1 - m[2].length; out = cut(out, at, at + m[2].length); }
+    } else {
+      const v = m[3], base = m.index + m[0].indexOf('"') + 1;
+      const qre = /[?&](?:q|find)=([^&"]*)/g; let qm;
+      while ((qm = qre.exec(v))) {
+        const val = qm[1], f = byLen.find((x) => val === x);
+        if (f) { const at = base + qm.index + qm[0].length - val.length; out = cut(out, at, at + val.length); }
+      }
+    }
+  }
+  // The tab title: what follows the page.
+  let tail = out.slice(bodyLen);
+  byLen.forEach((f) => { tail = tail.split(f).join(blank(f)); });
+  return out.slice(0, bodyLen) + tail;
+}
 function huntPage(hs, html, title, typed, own) {
   const out = [];
   const ownLc = (own || []).filter((v) => typeof v === 'string' && v).map((v) => v.toLowerCase());
-  const typedLc = String(typed || '').toLowerCase();
-  let hay = huntText(html) + '\n' + String(title || '');
-  // What the reader typed and the open names are blanked, not cut, so the
-  // page as rendered (`raw`) keeps the same positions: a byline row is
-  // checked against the card's links there ("sniper" is a word of a key).
+  // `typed`: the words in the address the reader typed (search's q, a find
+  // box's find), one string or several.
+  const typedAll = (Array.isArray(typed) ? typed : [typed]).filter((t) => typeof t === 'string' && t.trim());
+  const typedLc = typedAll.join('\n').toLowerCase();
+  const body = huntText(html);
+  let hay = body + '\n' + String(title || '');
+  // What the reader typed is blanked, not cut, so the page as rendered
+  // (`raw`) keeps the same positions: a byline row is checked against the
+  // card's links there ("sniper" is a word of a key).
   const raw = hay, blank = (m) => ' '.repeat(m.length);
-  if (typed) hay = hay.split(typed).join(blank(typed));
+  hay = typedAllowed(hay, body.length, typedAll, blank);
   // UX-108: a protected span spares only what lies inside it. The first pass
   // reads the page with every protected span blanked; the second reads it
   // whole, and counts only a hit that wholly holds a protected span and is
@@ -2132,7 +2179,6 @@ function huntPage(hs, html, title, typed, own) {
   const addrs = [];
   String(html || '').replace(/\s(?:href|src|action|id|data-[a-z-]+)="([^"]*)"/gi, (m, v) => { addrs.push(huntDecode(v).toLowerCase()); return m; });
   hs.hunters.forEach((x) => {
-    if (typedLc && x.exact.some((n) => typedLc.indexOf(n.toLowerCase()) >= 0)) return;
     for (const pass of spans.length && x.wrapsProt ? [0, 1] : [0]) {
     const hay = pass ? whole : hayBlank, low = pass ? lowWhole : lowBlank;
     x.re.lastIndex = 0;
@@ -2650,7 +2696,7 @@ for (const st of STATES) {
         // A search title repeats what the reader typed; the hunt allows that too.
         if (!query.q) titleCheck(out, st.name, where.replace(/ \[[^\]]*\]$/, ''));
         if (hunt) {
-          huntPage(hunt, out.html, out.title, query.q, Object.values(params)).forEach((f) => {
+          huntPage(hunt, out.html, out.title, [query.q, query.find], Object.values(params)).forEach((f) => {
             const id = f.kind + '|' + st.name + '|' + f.name + ' (' + f.key + ')';
             if (!leaks.has(id)) leaks.set(id, []);
             const list = leaks.get(id);
@@ -2674,6 +2720,8 @@ orderFixture();
 openCountRules();
 interfaceRules();
 listViewRules();
+typedEcho();
+addressNames();
 pageToolRules();
 editionRules();
 frontBriefRules();
@@ -3771,6 +3819,130 @@ function listViewRules() {
   });
   if (!newLines) fail('list views: no list said how many of its cards have new notes, so that line was not tested');
   notes.push('list views: ' + lists + ' list(s) hold the same entries in the same order one line each; ' + figures + ' card(s) count as new only notes the reader may open, and ' + newLines + ' list(s) say once since when; ' + chips.length + ' Disputes topic chip(s), three checked against their lists; ?find= narrows ' + finds + ' list(s) to cards already in them; a table cell of several pieces stays one value');
+}
+
+/* ---------- the reader's own words, printed back as typed (UX-114) ----------
+ * A find box and the search page print the reader's words back ("None
+ * match …", "N results for …"). They print them as typed, escaped and not
+ * redacted, through ui.typed: a held name typed in is not answered with its
+ * stand-in, so a guess is not confirmed. Asked of every page with a find box
+ * (and search's q) for a held name and for a nonsense word of the same
+ * shape: the echo holds the words as typed, and the page for the name holds
+ * the name's stand-in no more often than the page for the nonsense word.
+ * Pages that differ in what they list (a word that is also part of open
+ * text, search's ranking) are counted, not failed: the list is the rule's.
+ * The hunt: the words are allowed only where ui.typed, the box, an address
+ * or the title prints them; the same name printed anywhere else is found.
+ * Ground: at no position set every find box with two held names (a name and
+ * an alias) and the cheapest box with every held name and alias; at Chapter
+ * 1 and Chapter 3 (the suggested limit) one box of each kind but the sources
+ * list (a second a render) with three. */
+function typedEcho() {
+  const R = (p) => routes.find((r) => r.pattern === p);
+  const render = (p, params, q) => { const o = R(p).handler(params || {}, q || {}) || {}; return { html: String(o.html || ''), title: String(o.title || '') }; };
+  const escH = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const forms = (v) => [v, escH(v), encodeURIComponent(v), encodeURIComponent(v).replace(/%20/g, '+'), v.toLowerCase(), escH(v.toLowerCase())].sort((x, y) => y.length - x.length);
+  const aside = (o, v) => { let t = o.html + '\n' + o.title; forms(v).forEach((x) => { t = t.split(x).join('~'); }); return t; };
+  const count = (hay, needle) => needle ? hay.split(needle).length - 1 : 0;
+  const pages = [];
+  store.types().forEach((t) => pages.push({ p: '/browse/:type', params: { type: t.code }, nm: 'find', kind: 'list' }));
+  pages.push({ p: '/glossary', params: {}, nm: 'find', kind: 'glossary' }, { p: '/sources/:key?', params: {}, nm: 'find', kind: 'sources' });
+  store.checklists().forEach((l) => pages.push({ p: '/track/:list', params: { list: l.key.replace(/^checklist[:.]/, '') }, nm: 'find', kind: 'track' }));
+  pages.push({ p: '/search', params: {}, nm: 'q', kind: 'search' });
+  const POS = [['no position set', () => profile.reset()], ['Chapter 1', () => { profile.reset(); profile.placeAt({ chapter: 1 }); }], ['Chapter 3', () => { profile.reset(); profile.placeAt({ chapter: 3 }); }]];
+  let asked = 0, renders = 0, differ = 0, hunted = 0, caught = 0, boxesSeen = 0, boxes = null, listed = 0;
+  const differBy = {}, listedBy = {};
+  const hunt = huntSetup(VCA);
+  const ask = (pg, h, where, withHunt) => {
+    const fake = h.name.replace(/[A-Za-z0-9]/g, 'q');
+    const a = render(pg.p, pg.params, { [pg.nm]: h.name }), b = render(pg.p, pg.params, { [pg.nm]: fake });
+    renders += 2;
+    if (!new RegExp('name="' + pg.nm + '"').test(b.html)) return; // no box here at this position
+    asked++;
+    const at = 'typed echo [' + where + ']: ' + pg.p.replace(/:\w+\??/, (m) => pg.params[m.replace(/\W/g, '')] || '') + '?' + pg.nm + '=(a held ' + (h.alias ? 'alias' : 'name') + ', ' + h.key + ')';
+    // The echo: each place that prints the words back holds them as typed
+    // (whole, or one word of them), and the page prints them back where it
+    // prints the nonsense word back.
+    const spans = (x) => [...x.matchAll(/<span class="typed">([^<]*)<\/span>/g)].map((m) => m[1]);
+    const words = (v) => [escH(v)].concat(v.split(/\s+/).map(escH));
+    const ea = spans(a.html), eb = spans(b.html);
+    if (!ea.length !== !eb.length) fail(at + ' prints the words back ' + ea.length + ' time(s), the nonsense word ' + eb.length);
+    const odd = ea.filter((x) => words(h.name).indexOf(x) < 0);
+    if (odd.length) fail(at + ' prints ' + odd.length + ' echo(es) that are not the words as typed');
+    // The answer: with the words set aside, the lines that print them back
+    // hold the name's stand-in no more often than for the nonsense word.
+    // What the list shows (a card the find matches, search's ranking) is not
+    // this case's question: a stand-in there is counted, not failed.
+    const stand = vis.redact(h.name);
+    // The lines that print the words back: a list's status line, an empty
+    // page's message, search's status (found by where they stand, not by the
+    // mark ui.typed puts on the words, so a page without it is read too).
+    const lines = (x) => [...x.matchAll(/<p\b[^>]*(?:role="status"|id="search-status")[^>]*>[\s\S]*?<\/p>|<div class="empty"[\s\S]*?<\/p>/g)].map((m) => m[0]).join('\n');
+    const sa0 = aside(a, h.name), sb0 = aside(b, fake);
+    if (stand && stand !== h.name) {
+      // Read without case: a stand-in begins with a capital only at the start of a sentence.
+      const st = escH(stand).toLowerCase(), sa = count(lines(sa0).toLowerCase(), st), sb = count(lines(sb0).toLowerCase(), st);
+      if (sa > sb) fail(at + ' is answered with the name\'s stand-in (' + sa + ' time(s), ' + sb + ' for a nonsense word of the same shape): the guess is confirmed');
+      if (count(sa0.toLowerCase(), st) > count(sb0.toLowerCase(), st)) { listed++; listedBy[pg.kind] = (listedBy[pg.kind] || 0) + 1; }
+    }
+    if (sa0 !== sb0) { differ++; differBy[pg.kind] = (differBy[pg.kind] || 0) + 1; }
+    if (!withHunt) return;
+    // The hunt allows the echo, and only the echo.
+    hunted++;
+    const own = huntPage(hunt, a.html, a.title, [h.name], Object.values(pg.params)).filter((f) => f.key === h.key && f.kind === 'text');
+    if (own.length) fail(at + ': the leak hunt reads the reader\'s own words, printed back as typed, as the held name: ' + own[0].at);
+    const planted = a.html.replace('</h1>', '</h1><p>' + escH(h.name) + '</p>');
+    if (planted === a.html) { fail(at + ': no heading to plant the name beside'); return; }
+    if (huntPage(hunt, planted, a.title, [h.name], Object.values(pg.params)).some((f) => f.key === h.key && f.kind === 'text')) caught++;
+    else fail(at + ': the held name printed outside the echo, with the same words in the address, is not found by the leak hunt');
+  };
+  try {
+    POS.forEach(([where, set], pi) => {
+      set();
+      const held = vis.heldNames().filter((h) => h.name && h.name.length >= 3);
+      if (!held.length) { fail('typed echo [' + where + ']: nothing is held, so nothing was asked'); return; }
+      // The pages with a box, found once (with no position set, where most is held).
+      if (!boxes) { boxes = pages.filter((pg) => new RegExp('name="' + pg.nm + '"').test(render(pg.p, pg.params, { [pg.nm]: 'qqqqqq' }).html)); renders += pages.length; }
+      if (!boxes.length) { fail('typed echo [' + where + ']: no page has a find box'); return; }
+      const names = held.filter((h) => !h.alias), aliases = held.filter((h) => h.alias);
+      const spread = (list, n) => list.filter((h, i) => i % Math.max(1, Math.floor(list.length / n)) === 0).slice(0, n);
+      if (pi === 0) {
+        boxesSeen = boxes.length;
+        boxes.forEach((pg, bi) => spread(names, 1).concat(spread(aliases, 1)).forEach((h) => ask(pg, h, where, bi % 3 === 0 || pg.kind === 'search')));
+        const cheap = boxes.find((pg) => pg.p === '/browse/:type' && pg.params.type === 'trophy') || boxes[0];
+        held.forEach((h) => ask(cheap, h, where, false));
+      } else {
+        // One box of each kind; the sources list (a second a render) only at no position set.
+        const one = {}; boxes.forEach((pg) => { if (!one[pg.kind] && pg.kind !== 'sources') one[pg.kind] = pg; });
+        Object.values(one).forEach((pg) => spread(names, 2).concat(spread(aliases, 1)).forEach((h) => ask(pg, h, where, pg.kind === 'search')));
+      }
+    });
+  } finally { profile.reset(); }
+  if (!asked || !hunted || !caught) fail('typed echo: ' + asked + ' name(s) asked, ' + hunted + ' hunted, ' + caught + ' planted name(s) caught: the ground is missing');
+  notes.push('typed echo: ' + asked + ' held name(s) and alias(es) typed into ' + boxesSeen + ' find box(es) at 3 positions (' + renders + ' renders), each against a nonsense word of the same shape: no stand-in answers; ' + differ + ' page(s) list something else (' + Object.keys(differBy).map((k) => k + ' ' + differBy[k]).join(', ') + '), as the list rule gives, ' + listed + ' of them with the stand-in in what is listed (' + Object.keys(listedBy).map((k) => k + ' ' + listedBy[k]).join(', ') + '); ' + hunted + ' hunted, the echo allowed and the same name planted beside it found ' + caught + ' time(s)');
+}
+
+/* ---------- a name in the address that every object has ----------
+ * A list kind or a Pulse shelf is read from the address and looked up in a
+ * table of the page's own: "constructor", "toString" or "__proto__" is a
+ * name the table does not have, and gets the page an unknown name gets,
+ * not a throw. */
+function addressNames() {
+  const R = (p) => routes.find((r) => r.pattern === p);
+  const ASK = [['/browse/:type', 'type', ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'valueOf']], ['/pulse/:shelf?', 'shelf', ['constructor', '__proto__', 'toString']]];
+  let n = 0;
+  profile.reset();
+  ASK.forEach(([p, key, names]) => {
+    const page = (v) => { const o = R(p).handler({ [key]: v }, {}) || {}; return { html: String(o.html || '').split(v).join('~'), title: String(o.title || '') }; };
+    const unknown = page('zz-no-such-name');
+    names.forEach((v) => {
+      n++;
+      let got;
+      try { got = page(v); } catch (err) { fail('address names: ' + p.replace(/:\w+\??/, v) + ' throws in its handler (' + String(err && err.message || err).slice(0, 80) + ')'); return; }
+      if (got.title !== unknown.title || got.html !== unknown.html.split('zz-no-such-name').join('~')) fail('address names: ' + p.replace(/:\w+\??/, v) + ' does not give the page an unknown name gets ("' + got.title + '", not "' + unknown.title + '")');
+    });
+  });
+  notes.push('address names: ' + n + ' address(es) naming a property every object has, each given the page an unknown name gets');
 }
 
 /* ---------- page tools: find boxes on Sources and the glossary, topic filters, shelf order ----------

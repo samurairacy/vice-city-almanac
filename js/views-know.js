@@ -21,6 +21,10 @@
   var VCA = (window.VCA = window.VCA || {});
 
   function ui() { return VCA.ui; }
+  // A name from the address looked up in a table of this file: its own
+  // entries only, so "constructor" or "__proto__" is an unknown name, not
+  // a property every object has.
+  function ownOf(table, name) { return Object.prototype.hasOwnProperty.call(table, name) ? table[name] : undefined; }
   function store() { return VCA.store; }
   function vis() { return VCA.vis; }
   function esc(s) { return VCA.ui.esc(s); }
@@ -553,7 +557,7 @@
 
   function pulseShelf(key, query) {
     var u = ui();
-    var sh = SHELVES[key];
+    var sh = ownOf(SHELVES, key);
     var crumbs = [BROWSE, { label: 'Pulse', href: page('pulse') }];
     if (!sh) return notFound('No such shelf', 'Pulse', 'Pulse has four shelves: discoveries, debates, myths and mood.', crumbs, { label: 'Back to Pulse', href: page('pulse') });
     var counts = shelfCounts();
@@ -1189,12 +1193,12 @@
     if (order === 'cited') shown = shown.slice().sort(function (a, b) { return (b.claims || []).length - (a.claims || []).length || sourceName(a).localeCompare(sourceName(b)); });
     if (order === 'new') shown = shown.slice().sort(function (a, b) { return String(b.published || b.retrieved || '').localeCompare(String(a.published || a.retrieved || '')) || sourceName(a).localeCompare(sourceName(b)); });
     var tools = u.field ? '<div class="hub-pickers">' +
-      '<div role="search">' + u.field({ type: 'search', name: 'find', label: 'Find a source', value: find, placeholder: 'Publisher or title', input: 'find-text' }) + '</div>' +
+      '<div role="search">' + u.typed(function () { return u.field({ type: 'search', name: 'find', label: 'Find a source', value: find, placeholder: 'Publisher or title', input: 'find-text' }); }) + '</div>' +
       '<div class="hub-sort">' + u.field({ type: 'select', name: 'sort', label: 'Sort by', change: 'know-order', value: order,
         options: [{ value: '', label: 'As recorded' }, { value: 'cited', label: 'Most notes rest on it' }, { value: 'new', label: 'Newest' }] }) + '</div></div>' : '';
     var orderWords = order === 'cited' ? ', most cited first' : order === 'new' ? ', newest first' : '';
-    var findLine = find || order ? '<p class="muted" role="status">' + esc((find
-      ? (shown.length ? plural(shown.length, 'source') + ' you can open ' + (shown.length === 1 ? 'matches' : 'match') : 'None you can open match') + ' “' + find + '”'
+    var findLine = find || order ? '<p class="muted" role="status">' + u.typed(find, (find
+      ? (shown.length ? plural(shown.length, 'source') + ' you can open ' + (shown.length === 1 ? 'matches' : 'match') : 'None you can open match') + ' “\u0001”'
       : plural(openCount, 'source')) + orderWords) + '</p>' : '';
     var limit = intParam(query.n, 30, 1, 5000);
     var filtered = active.tier || active.kind || active.pub || active.access;

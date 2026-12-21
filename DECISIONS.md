@@ -3065,3 +3065,15 @@ The fourteenth pass was clean. The fifteenth read the same pages by questions no
 | The keyboard | Not guarded: it has no place for a second control to be drawn under |
 | When the browser refuses to store | The first refused write of a visit puts a notice where the reader is, once, and it stays until dismissed: the progress is not saved and will last until the page is closed, with a link to the page that explains it. Over an open sheet the same words stand at the sheet's foot. Before this only that one page said so, and set-up, a tick and "Mark done" all read as saved |
 | What a clean pass is | The fixed list, and new questions, listed, that came back empty. A second reading of unchanged pages by the same list would be a replay |
+
+## D-110 · 2026-12-21 · A page answers a typed name and a nonsense word alike
+
+The fifteenth pass treated the address and the find box as inputs. Every find box and the search heading printed the reader's typed words back through the redactor, so a typed held name came back as its stand-in ("None match a character you have not met") where a nonsense word came back as itself: a guess was confirmed, with the kind of thing it named and sometimes its chapter. The reader has to type the name, so no page showed it unasked; it is the harm the search ruling of round twenty-two names, telling the reader the name is real.
+
+| Question | Ruling |
+| --- | --- |
+| The reader's own find or search words, printed back | As typed, escaped and never redacted, by one function every such line uses. A real name and a nonsense word read the same. The words already stood in the box and the tab title |
+| The leak hunt | Allows the reader's typed words only where that function prints them, in the box, in the address and in the tab title, and hunts them everywhere else on the page. Before, it set them aside over the whole page, which was wider |
+| What a list's find matches | The text after the rule, not the raw data: a held name inside an open card's summary or alias matches nothing, an open name, an open alias and any ordinary word match as before. Built on top of this change, with honest finds in its case |
+| A search for a held name | The existing rule (a note whose only match is a held name is not listed) is extended to held mission titles of several words and to held trophies, with the question bank before its push. One-word titles are ordinary words and stay out; makes of vehicle and weapon stay out |
+| An address naming a property every object has | Gets the page an unknown name gets, not an error |

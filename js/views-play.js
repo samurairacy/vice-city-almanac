@@ -1229,18 +1229,20 @@
     var orderLine = closers > 1 ? '<p class="muted">' + esc('In the order they close, soonest first. Rows that do not close come after.') + '</p>' : '';
     var listOut = '';
     if (want && !todo.length && !missed.length && !done.length) {
-      listOut += u.empty('none', 'No row on this list matches “' + find + '”. ' + FIND_READS, { action: { label: 'Show every row', href: href('checklist', cl.key), kind: 'quiet' } });
+      listOut += u.empty('none', { html: u.typed(find, 'No row on this list matches “\u0001”. ' + FIND_READS) }, { action: { label: 'Show every row', href: href('checklist', cl.key), kind: 'quiet' } });
     } else {
       listOut += section(u.sectionHead('To do', { count: want ? ofCount(todo.length, todoAll, want) : todo.length || null }) + orderLine +
-        (todo.length ? todoHtml : u.empty('none', want ? 'No row to do matches “' + find + '”. ' + FIND_READS : items.length ? 'Nothing left to do on this list.' : 'This list has no items yet.')), 'To do');
+        (todo.length ? todoHtml : u.empty('none', want ? { html: u.typed(find, 'No row to do matches “\u0001”. ' + FIND_READS) } : items.length ? 'Nothing left to do on this list.' : 'This list has no items yet.')), 'To do');
       if (missed.length) listOut += section(u.sectionHead('Missed', { count: ofCount(missed.length, missedAll, want) }) + u.checkList(missed, opts), 'Missed');
       if (done.length) listOut += section((want ? u.sectionHead('Done', { level: 3, count: ofCount(done.length, doneAll, want) }) : '') + u.checkList(done, Object.assign({}, opts, { foldDone: !want })), 'Done');
     }
     if (hasFind && typeof u.field === 'function') {
       var n = todo.length + missed.length + done.length;
-      out += '<div role="search" class="track-find">' + u.field({
-        type: 'search', name: 'find', label: 'Find on this list', value: find,
-        placeholder: 'Type part of a name', input: 'find-text'
+      out += '<div role="search" class="track-find">' + u.typed(function () {
+        return u.field({
+          type: 'search', name: 'find', label: 'Find on this list', value: find,
+          placeholder: 'Type part of a name', input: 'find-text'
+        });
       }) + '<p class="muted" id="track-find-n" aria-live="polite">' +
         esc(want ? (n ? n + ' of ' + (todoAll + missedAll + doneAll) + (n === 1 ? ' row matches.' : ' rows match.') : '') : '') + '</p></div>';
     }

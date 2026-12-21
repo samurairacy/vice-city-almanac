@@ -43,7 +43,7 @@
   function openly(scope, fn) { return vis().isPeeked(scope) && vis().reveal ? vis().reveal(fn) : fn(); }
 
   // What the reader typed goes back into the field as typed, not redacted.
-  function typed(fn) { return vis().reveal ? vis().reveal(fn) : fn(); }
+  function typed(fn) { return ui().typed(fn); }
 
   function page(html) { return '<div class="page stack">' + html + '</div>'; }
   function section(html) { return html ? '<section class="stack">' + html + '</section>' : ''; }
@@ -399,7 +399,7 @@
     if (fixes.length) {
       lines.push('<p class="search-fix">' + typed(function () {
         return 'Showing results for ' + fixes.map(function (f) { return '<b>' + esc(f.used) + '</b>'; }).join(', ') +
-          ' <span class="muted">(you typed ' + fixes.map(function (f) { return '“' + esc(f.typed) + '”'; }).join(', ') + ')</span>';
+          ' <span class="muted">(you typed ' + fixes.map(function (f) { return '“' + ui().typed(f.typed) + '”'; }).join(', ') + ')</span>';
       }) + '</p>');
     }
 
@@ -424,14 +424,14 @@
           : why
           ? 'None of these notes matches all of that; each shares only some of its words.'
           : 'No single entry you can see matches every word, so these come closest.') +
-          (absent.length ? ' Nothing documented that you can open mentions ' + absent.map(function (w) { return '“' + esc(w) + '”'; }).join(' or ') + '.' : '') +
+          (absent.length ? ' Nothing documented that you can open mentions ' + absent.map(function (w) { return '“' + ui().typed(w) + '”'; }).join(' or ') + '.' : '') +
           ' If something is not working, ' + link(href('page', 'stuck'), 'Stuck? lists known problems by symptom') + '.';
       }) + '</p>');
     }
 
     if (r.ignored && r.ignored.length && terms.length) {
       lines.push('<p class="search-terms muted">' + typed(function () {
-        return 'Searched for ' + terms.map(function (t) { return '<span class="search-word">' + esc(t.word) + '</span>'; }).join(' ') +
+        return 'Searched for ' + terms.map(function (t) { return '<span class="search-word">' + ui().typed(t.word) + '</span>'; }).join(' ') +
           '<span class="sr-only">; common words were left out</span>';
       }) + '</p>');
     }
@@ -565,7 +565,7 @@
       var gone = !(r.terms || []).length;
       return out + u.empty('gap', gone
         ? 'Those are all very common words. Name a thing in the game: a mission, a place, a setting.'
-        : 'The Almanac has nothing documented on “' + q + '” yet' + (tag ? ' among notes with that tag' : '') + '.',
+        : { html: u.typed(q, 'The Almanac has nothing documented on “\u0001” yet' + (tag ? ' among notes with that tag' : '') + '.') },
         { action: (readsAsProblem(q) ? stuckLink() : '') +
           u.btn('Browse instead', { href: href('page', 'browse'), kind: 'ghost', icon: 'browse' }) +
           (readsAsProblem(q) ? '' : stuckLink('Stuck? Known problems')) +
@@ -710,15 +710,22 @@
     return hits.filter(function (h) { var v = kinds[h.kind] && hitView(h, terms); return v && !v.open && !v.partial; }).length;
   }
 
-  function statusText(q, query) {
+  // statusText(q, query, asHtml): with asHtml, the line as HTML, the
+  // reader's words printed as typed (ui.typed); without, plain text for the
+  // live region's textContent, which no redactor reads.
+  function statusText(q, query, asHtml) {
+    var line = statusLine(q, query);
+    return asHtml ? ui().typed(q, line) : line.split('\u0001').join(q);
+  }
+  function statusLine(q, query) {
     if (!q) return '';
     if (indexComing()) return COMING;
     // The count the tabs give (All): a hit the held-name rule takes off the
     // page is not counted here either.
     var r = runQuery(q), n = keptCount(tagged(r.hits || [], query.tag || null), r.terms || []);
-    if (n) return plural(n, 'result') + ' for ' + q;
+    if (n) return plural(n, 'result') + ' for \u0001';
     var held = heldCount(tagged(r.hits || [], query.tag || null), r.terms || []);
-    return held ? 'Everything for ' + q + ' is held back by your settings (' + plural(held, 'result') + ')' : 'Nothing documented yet for ' + q;
+    return held ? 'Everything for \u0001 is held back by your settings (' + plural(held, 'result') + ')' : 'Nothing documented yet for \u0001';
   }
 
   function searchPage(params, query) {
@@ -735,7 +742,7 @@
     // Once there is a question the answer is what the reader came for: no lede and a smaller heading, so the
     // box and the first result are in the first screen at 320 (UX-019). The lede is for the empty page.
     var html = (q ? u.pageHead('Search') : u.pageHead('Search', { kicker: 'Find', lede: 'Ask the way you would ask a friend. Anything held back by your settings is counted, not shown.' })) +
-      form + '<p id="search-status" class="sr-only" aria-live="polite">' + esc(statusText(q, query)) + '</p>' +
+      form + '<p id="search-status" class="sr-only" aria-live="polite">' + statusText(q, query, true) + '</p>' +
       '<div id="search-results" class="stack">' + resultsFor(q, query) + '</div>';
     return {
       title: title,
